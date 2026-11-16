@@ -1,0 +1,32 @@
+{
+  "audit": "Codivara Session 1 V73 whole-library content quality and traceability audit",
+  "status": "PASS_STRUCTURAL_VALIDATION_ONLY",
+  "languages": 15,
+  "topics": 180,
+  "records": 540,
+  "records_by_type": {
+    "reference": 180,
+    "tutorial": 180,
+    "interview": 180
+  },
+  "word_count_min": 279,
+  "word_count_max": 1548,
+  "catalogue_source_candidates": 439,
+  "catalogue_source_statuses": {
+    "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 84,
+    "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 72,
+    "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_CLAIM_REVIEW_PENDING": 12,
+    "EXACT_OFFICIAL_SECTIONS_IDENTIFIED_AND_OPENED_EDITORIAL_REVIEW_PENDING": 12
+  },
+  "dedicated_non_python_source_map_files": 14,
+  "dedicated_non_python_topic_maps": 168,
+  "duplicate_reference_examples_within_track": 0,
+  "php_interview_rubrics_updated": 12,
+  "issues": [],
+  "limitations": [
+    "URL presence and section metadata do not prove live URL availability or claim accuracy.",
+    "Source claim review and independent editorial review remain pending for most records.",
+    "Local example smoke tests are not trusted-runner or hostile-workload certification.",
+    "Legal clearance is not provided by this structural audit."
+  ]
+}

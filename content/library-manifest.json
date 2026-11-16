@@ -1,0 +1,37 @@
+{
+  "language_count": 15,
+  "topic_count": 180,
+  "reference_drafts": 180,
+  "tutorial_drafts": 180,
+  "interview_drafts": 180,
+  "content_records": 540,
+  "source_records": 630,
+  "content_relationships": 360,
+  "all_records_status": "DRAFT",
+  "source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; SOURCE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "editorial_review_status": "PENDING_INDEPENDENT_EDITORIAL_REVIEW_ALL_TRACKS; V73 targeted rubric improvements are author-side edits only.",
+  "code_examples_status": "PENDING_TRUSTED_RUNNER: local-only Python (12), Go (12), C (12 compiled; 11 run; 5 representative ASan/UBSan), TypeScript (9 standalone compiler checks), JavaScript (11 Node + 1 mocked DOM), and Java (12) evidence is not trusted-runner approval; V59 starter syntax smoke only: C++ 12, Kotlin 12, PHP 12, Ruby 12, Swift 12 parsed; Dart/Rust unavailable. C#/.NET and SQL/MySQL examples remain without qualifying local execution; live runner security gates remain open. V66 PHP: 12/12 syntax checks; 11/12 runtime smoke checks on PHP 8.4.24 CLI; PDO example not run because pdo_sqlite is unavailable. Not trusted-runner evidence. V67 Ruby: 12/12 syntax and runtime smoke checks passed on Ruby 3.3.8 CLI; this is local smoke evidence, not trusted-runner certification. V67 Ruby: 12/12 syntax and runtime smoke checks passed on Ruby 3.3.8 CLI; local smoke evidence only, not trusted-runner certification. V68 Rust: 36 topic-specific Rust specimens authored; rustc and Cargo unavailable, so compile/runtime checks NOT RUN; no trusted-runner evidence. Swift V69: 12/12 unique topic reference specimens compiled and ran with Swift 6.2.1 on x86_64-unknown-linux-gnu; local-only smoke evidence, not trusted-runner certification or Apple SDK coverage.",
+  "expected_outputs": "Local-only outputs recorded for 12 Python, 12 Go, 12 C compile checks (11 runtime examples; one multi-translation-unit exercise compile/link only; 5 representative ASan/UBSan), 9 standalone TypeScript compiler snippets, 11 Node.js + 1 mocked DOM, and 12 Java examples; V59 syntax-only/parse starter checks for C++/Kotlin/PHP/Ruby/Swift (12 each); Dart and Rust toolchains unavailable; newly authored track snippets do not have topic-level trusted runtime evidence; publication requires trusted-runner and independent review. V68 Rust: 36 topic-specific code specimens and static content validation only; rustc/Cargo unavailable, no compile/runtime checks. Swift V69: 12/12 topic-specific standalone specimens compiled and ran locally on Swift 6.2.1 Linux; no full Apple-platform/package matrix or trusted-runner result claimed.",
+  "source_policy": "V75 completed author-side claim-to-source mapping for all 180 reference topics across 15 tracks: 867 central factual claims mapped to 524 topic-specific source entries across 434 unique URLs. Exact page-body evidence is tracked per URL; 114 claims use a clearly labelled topic-source bundle when a single-section match is ambiguous. Evidence snapshot: 59 prior-batch source bodies, 39 exact source pages read in V75, 4 official Swift source pages read, 3 Microsoft Learn pages with access warnings, 1 Go release search result, 1 Go page-cache version mismatch; 417 source entries remain mapped but not body-verified. Independent editorial/legal review remains pending, and database source-review gates are intentionally not promoted. All 540 learning records remain DRAFT and NOT_PUBLISHED.",
+  "generated_on": "2026-11-16",
+  "content_revision": "session1-v73-whole-library-qa-and-interview-rubric-improvements",
+  "claim_to_source_review_summary": {
+    "topics_reviewed": 180,
+    "tracks_reviewed": 15,
+    "claims_mapped": 867,
+    "topic_source_entries": 524,
+    "unique_source_urls": 434,
+    "topic_source_bundle_fallback_claims": 114,
+    "source_body_evidence_counts": {
+      "PRIOR_BATCH_BODY_OPENED": 59,
+      "EXACT_URL_BODY_OPENED": 39,
+      "OFFICIAL_SWIFT_SOURCE_REPOSITORY_BODY_OPENED": 4,
+      "PARTIAL_BODY_READ_ACCESS_WARNING": 3,
+      "SEARCH_RESULT_CONTENT_VERIFIED": 1,
+      "PAGE_BODY_CACHED_VERSION_MISMATCH": 1,
+      "MAPPED_NOT_BODY_VERIFIED": 417
+    },
+    "review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.md",
+    "validation_artifact": "content/v75-claim-to-source-review-validation.json"
+  }
+}

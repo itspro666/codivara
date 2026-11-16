@@ -1,0 +1,1 @@
+public class GrowthCountsDemo { public static void main(String[] args) { int n=4, pairs=0; for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) pairs++; System.out.println("n="+n+" linear="+n+" pairwise="+pairs); } }

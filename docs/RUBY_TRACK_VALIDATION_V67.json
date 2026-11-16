@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "runtime": "ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]",
+  "topics": 12,
+  "records": 36,
+  "min_words": 464,
+  "median_words": 802.5,
+  "total_words": 25921,
+  "duplicate_reference_examples": 0,
+  "syntax_passed": 12,
+  "runtime_passed": 12,
+  "smoke_tests": [
+    {
+      "topic": "arrays-hashes-ranges-and-enumerables",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "paid=2 total=4350\n[1, 2, 3, 4]\n"
+    },
+    {
+      "topic": "blocks-procs-lambdas-and-closures",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "1700\n10\n"
+    },
+    {
+      "topic": "classes-modules-and-mixins",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "Invoice:42\n"
+    },
+    {
+      "topic": "control-flow-methods-and-blocks",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "1298\n799\n"
+    },
+    {
+      "topic": "exceptions-files-and-resource-handling",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "test\n"
+    },
+    {
+      "topic": "fibers-threads-and-concurrency-model",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "job-0\njob-1\njob-2\n"
+    },
+    {
+      "topic": "gems-bundler-and-project-structure",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "{\"service\":\"codivara\",\"runtime\":\"3.3.8\",\"status\":\"ready\"}\n"
+    },
+    {
+      "topic": "inheritance-method-lookup-and-visibility",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "base,csv\nTOTAL\n[CsvReport, BaseReport, Object, Kernel, BasicObject]\n"
+    },
+    {
+      "topic": "objects-literals-variables-and-expressions",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "codivara-ruby\n{:nil_value=>nil, :false_value=>false, :zero_truthy=>true, :empty_string_truthy=>true}\n"
+    },
+    {
+      "topic": "ruby-installation-irb-and-script-execution",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "Ruby: 3.3.8\nPlatform: x86_64-linux-gnu\nExecutable: /usr/bin/ruby3.3\nWorking directory: /mnt/data/codivara_v73_work\nArguments: []\n"
+    },
+    {
+      "topic": "symbols-reflection-and-metaprogramming",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "12\n[:requests, :errors]\n"
+    },
+    {
+      "topic": "testing-profiling-and-performance",
+      "syntax": "PASS",
+      "runtime": "PASS",
+      "stdout": "Run options: --seed 55102\n\n# Running:\n\n..\n\nFinished in 0.000663s, 3018.4396 runs/s, 4527.6595 assertions/s.\n\n2 runs, 3 assertions, 0 failures, 0 errors, 0 skips\n"
+    }
+  ],
+  "limitations": [
+    "Ruby 3.3.8 CLI only; other Ruby versions and implementations not tested.",
+    "Bundler, native extensions, framework integration and deployment not tested.",
+    "No trusted-runner certification.",
+    "Independent claim-to-source, version/platform, licensing and editorial review pending.",
+    "All records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

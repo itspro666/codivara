@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 18,
+  "implementationCount": 72,
+  "topics": [
+    {
+      "slug": "algorithm-analysis",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "backtracking",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "binary-search-trees",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "binary-trees",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "counting-radix-sort",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "frequency-counting",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "graph-representations",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "greedy",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "minimum-spanning-trees",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "monotonic-stack",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "problem-solving-patterns",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "shortest-paths",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "sorting-fundamentals",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "strings",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "topological-sort",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "tree-traversals",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "tries",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "union-find",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    }
+  ]
+}

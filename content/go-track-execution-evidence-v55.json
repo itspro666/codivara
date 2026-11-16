@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "scope": "12 existing Go reference example packages re-executed during V55 authoring increment",
+  "status": "LOCAL_EXECUTION_ONLY_NOT_TRUSTED_RUNNER",
+  "toolchain": "go version go1.23.2 linux/amd64",
+  "platform": [
+    "linux",
+    "amd64"
+  ],
+  "results": {
+    "arrays-slices-maps-and-strings": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "array=[12 7 5] copied=[99 7 5]\nslice=[99 7 5] view=[99 7]\nmap=0 present=false\nstring_bytes=5 runes=4 valid=true\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "4c2eeb511d756821c5bd3187b7344be4a5fde5a6c0cb745005a5b736f3299128",
+        "main.go": "48a103d823c0dc5099588dc63b9b1553f7f276e6ddff9bb564af66c7a8360a52"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "context-networking-and-standard-library": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "payload=request endpoint=127.0.0.1:8080\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "940dcedf03dc1b322103d269d9f23f484efa6974a56d763426af3c2a94d624d0",
+        "main.go": "8a57eb4ce95705ebeb7721ea6b03a5edd1571dfc634b23c7cfdd142395ae6ca2"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "control-flow-functions-and-multiple-returns": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "large total: 24\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "956d80b280dddb44f450d4ed980e3155bdeae8ab0258b502d698dff02bcdd95b",
+        "main.go": "a2522a8105c4f5208108f25acb9942c6a17e08f33412bbea7d8e966247b5b54a"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "declarations-types-and-zero-values": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "zero=0,\"\",false,[],map[],{ID:0 Name: Active:false}\ninferred=int:42\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "5692494904f6d7dc148e572c6dc013fcc5ff760ea916c223d02a5cb20c14ce2f",
+        "main.go": "94361ebe5e06627f4849327e7216f5c50c00c25067ffae89cc4254cd7ab6ce30"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "errors-panic-and-recover": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "quantity=12 err=<nil>\ninvalid=true\nboundary: recovered panic at process boundary: unexpected state\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "65fd0b4ee2f5082066ed141197f64997a7b7c47c3e3c475147abefc60f207ee0",
+        "main.go": "cbd14eedf755d1f7ed014c6e93d0f40df20617f99d23f027d360f79aaaf0c8de"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "go-toolchain-workspace-and-package-structure": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "toolchain=go1.23.2\ntarget=linux/amd64\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "1c8ca56b6496456f603ad3a7d89b63490ecc47b74c01e1d965626fb88803f0cb",
+        "main.go": "aea35d953e0d73eb1742fa2138f261ee5b26a62e3dc03dbb51a8df7c4fbf2652"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "goroutines-channels-and-select": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "sum: 10\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "385c26ee37634cc79c155aaf24940fb8178d7ccdecfae8744e66d9800cad1062",
+        "main.go": "104d69626fea96eeb96a01d3739e169c5fc8cc9bd8cc61ed342f9748417aa5e2"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "interfaces-and-type-assertions": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "email:ops@example.test\nasserted=true address=ops@example.test\nemail destination: ops@example.test\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "15493427b4af388d275973522c71cae7773e1879550d2996313ddef4d5c41ff5",
+        "main.go": "190a3d4a95223ac304b05e4d536bfcb1987b6c6f1cc38dcf02687d00d4287532"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "packages-modules-and-dependency-management": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "$12.50\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "a4f04d29bea9f684705c21055d14eef00ac7004160eda7d3751ba11b07a1ac4d",
+        "main.go": "66e932fa23727761127add54ae3ee8912b716431ac25ce94c610819df55e9ed8",
+        "money/money.go": "3f8e86baa945c349057171c0001fd86930554ba40e7a377b156cf0671ee20d13"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "structs-methods-and-embedding": {
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "owner:system total=40\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "5e64744a7b88b1ebdb3c355b8194cefbb668881b31e7316263191b4d5207ade6",
+        "main.go": "f51fec848bc39a9ff24e908ae7508d0bc8ea3025d57fd8d1d06cd994444c101c"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "synchronization-and-memory-model": {
+      "command": [
+        "go",
+        "run",
+        "-race",
+        "."
+      ],
+      "exitCode": 0,
+      "stdout": "total: 3\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "go.mod": "73a764bc4278b74b17540bd959a88c93f043d425c874fc6c0fbf06343ad4c023",
+        "main.go": "13a8b93e8b42f703571233c410245676c902d0a092b0ef307fde8bb52a3ce9f7"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    },
+    "testing-profiling-and-tooling": {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-cover",
+        "./..."
+      ],
+      "exitCode": 0,
+      "stdout": "ok  \texample.com/codivara/testing\t1.042s\tcoverage: 100.0% of statements\n",
+      "stderr": "",
+      "expectedStdoutMatched": true,
+      "filesSha256": {
+        "billing.go": "667f1fd63dce4b8cb0c66d3d3a43d6ed7fba3964d52c000dd533a90e0f63c71f",
+        "billing_test.go": "3f48b581d534411139e277c9ed728f63f88a522b79bb68854c65669eab98731d",
+        "go.mod": "2423fb2537981d201627486b8273878b76f44850fce53fa0ac7a3842dd9546dc"
+      },
+      "status": "PASS_LOCAL_ONLY"
+    }
+  },
+  "publicationEligible": false,
+  "notes": "These runs validate the existing reference examples only. They do not validate Go 1.27 trusted-runner behavior, sandbox isolation, or the separate tutorial/interview prose. The testing topic uses go test -race -cover; synchronization uses go run -race."
+}

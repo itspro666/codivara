@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Validate critical Codivara CI wiring without requiring a YAML dependency.
+
+This checks workflow references and safety invariants; GitHub Actions remains the
+source of truth for actual job execution and runner behavior.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / '.github/workflows/ci.yml'
+
+
+def main() -> None:
+    text = WORKFLOW.read_text(encoding='utf-8')
+    checks = 0
+
+    def check(condition: bool, message: str) -> None:
+        nonlocal checks
+        checks += 1
+        if not condition:
+            raise SystemExit(f'FAIL: {message}')
+        print(f'PASS: {message}')
+
+    check('permissions:\n  contents: read' in text,
+          'workflow token permissions remain read-only')
+
+    script_refs = sorted(set(re.findall(
+        r'python(?:3)?\s+(scripts/[A-Za-z0-9_.-]+\.py)', text
+    )))
+    missing = [name for name in script_refs if not (ROOT / name).is_file()]
+    check(not missing,
+          f'all {len(script_refs)} referenced Python scripts exist' +
+          (f'; missing={missing}' if missing else ''))
+
+    check('python scripts/validate_session1_claim_source_review_v75.py' in text,
+          '180-topic claim-to-source traceability and 540-record draft gate are part of CI')
+
+    check('python -m unittest discover -s runner/tests -v' in text,
+          'runner unit tests are part of CI')
+    check('mvn --batch-mode --no-transfer-progress verify' in text,
+          'backend Maven verification is part of CI')
+    check('run: npm test' in text and 'run: npm run typecheck' in text
+          and 'run: npm run build' in text,
+          'frontend tests, typecheck and production build are part of CI')
+    check('docker compose down --remove-orphans' in text,
+          'Docker cleanup preserves named volumes')
+    check(not re.search(r'docker\s+compose\s+down[^\n]*\s-v(?:\s|$)', text),
+          'CI does not delete Docker volumes')
+    check('needs: [content-validation, backend, frontend, runner-validation]' in text,
+          'Docker integration waits for all prerequisite jobs')
+
+    print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
+    print('Static workflow inspection only; GitHub-hosted job execution is separate.')
+
+
+if __name__ == '__main__':
+    main()

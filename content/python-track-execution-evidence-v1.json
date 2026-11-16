@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "scope": "Python curriculum track content examples only",
+  "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+  "publicationEligible": false,
+  "reason": "Codivara publication requires matching TRUSTED_RUNNER evidence; local subprocess checks are not trusted-runner evidence.",
+  "results": {
+    "getting-started-and-execution": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "def main() -> None:\n    print(\"Codivara script entry\")\n\n\nif __name__ == \"__main__\":\n    main()"
+      ],
+      "sourceCode": "def main() -> None:\n    print(\"Codivara script entry\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "7987c69cfcdde20beeaf9e711c358389c00ba5192ab75f90fde663543c8f9000",
+      "stdout": "Codivara script entry\n",
+      "stderr": "",
+      "stdoutSha256": "c13df3b13dc59749027e7569454a5a06fe70627cb764df91060a5f5b27f1a360",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "names-objects-and-built-in-types": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "original = [\"red\"]\nalias = original\nalias.append(\"blue\")\n\nprint(original)\nprint(original is alias)\nprint(original == [\"red\", \"blue\"])"
+      ],
+      "sourceCode": "original = [\"red\"]\nalias = original\nalias.append(\"blue\")\n\nprint(original)\nprint(original is alias)\nprint(original == [\"red\", \"blue\"])",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "f0208c27ac4940f3125f459c3e5e46260c559e2720baf7eb2dd11c62925c5e10",
+      "stdout": "['red', 'blue']\nTrue\nTrue\n",
+      "stderr": "",
+      "stdoutSha256": "321ede20060b1913de0c3e15e48d24adfa6a08bc9231c5d597554e2d3d80b230",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "expressions-operators-and-control-flow": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "def discount_cents(subtotal_cents: int, member: bool) -> int:\n    if subtotal_cents < 0:\n        raise ValueError(\"subtotal cannot be negative\")\n    if member or subtotal_cents >= 10_000:\n        return subtotal_cents * 9 // 10\n    return subtotal_cents\n\n\nfor subtotal, member in ((8_000, False), (8_000, True), (10_000, False)):\n    print(discount_cents(subtotal, member))"
+      ],
+      "sourceCode": "def discount_cents(subtotal_cents: int, member: bool) -> int:\n    if subtotal_cents < 0:\n        raise ValueError(\"subtotal cannot be negative\")\n    if member or subtotal_cents >= 10_000:\n        return subtotal_cents * 9 // 10\n    return subtotal_cents\n\n\nfor subtotal, member in ((8_000, False), (8_000, True), (10_000, False)):\n    print(discount_cents(subtotal, member))",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "1616f28964d5d267e1752b3e7f8eeb2e55e7e9035e3eafb25c639b9cb7d61671",
+      "stdout": "8000\n7200\n9000\n",
+      "stderr": "",
+      "stdoutSha256": "68a427e6d291fba4f40729cddd2360f2f182f6da64dabd598c1d5dcd3b7275d7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "functions-scope-and-closures": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "def make_counter(start: int = 0):\n    count = start\n\n    def increment(step: int = 1) -> int:\n        nonlocal count\n        count += step\n        return count\n\n    return increment\n\n\ncounter = make_counter(2)\nprint(counter())\nprint(counter(3))"
+      ],
+      "sourceCode": "def make_counter(start: int = 0):\n    count = start\n\n    def increment(step: int = 1) -> int:\n        nonlocal count\n        count += step\n        return count\n\n    return increment\n\n\ncounter = make_counter(2)\nprint(counter())\nprint(counter(3))",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "4760243418d704d19a7d4bf6276fea6fc7ce814ca2e416413bebbd8014d63917",
+      "stdout": "3\n6\n",
+      "stderr": "",
+      "stdoutSha256": "a720da503907cb3cf32c2e510a1e19ebfc4369e9e460bf8870a93aa0fbbd15c4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "collections-comprehensions-and-iterators": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "values = [1, 2, 3, 4, 5]\nevens = [value for value in values if value % 2 == 0]\nsquared_total = sum(value * value for value in evens)\niterator = iter(evens)\n\nprint(evens)\nprint(squared_total)\nprint(next(iterator), next(iterator), next(iterator, \"done\"))"
+      ],
+      "sourceCode": "values = [1, 2, 3, 4, 5]\nevens = [value for value in values if value % 2 == 0]\nsquared_total = sum(value * value for value in evens)\niterator = iter(evens)\n\nprint(evens)\nprint(squared_total)\nprint(next(iterator), next(iterator), next(iterator, \"done\"))",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "9edb5263614166a33e44e671c162e6cdd80432d07e84c537cf25966eab72bc6a",
+      "stdout": "[2, 4]\n20\n2 4 done\n",
+      "stderr": "",
+      "stdoutSha256": "3cd602f33f92d78a11fb8b2b82c06d84ab2339a71064738ae3c75ba0fc36dd47",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "modules-packages-and-import-system": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "import json\n\nrecord = json.loads('{\"language\": \"Python\", \"topics\": 12}')\nprint(record[\"language\"], record[\"topics\"])\nprint(json.dumps({\"active\": True}, sort_keys=True))"
+      ],
+      "sourceCode": "import json\n\nrecord = json.loads('{\"language\": \"Python\", \"topics\": 12}')\nprint(record[\"language\"], record[\"topics\"])\nprint(json.dumps({\"active\": True}, sort_keys=True))",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "898f3d59f8c8a9025e12a4cf48d33750efafb667c7e883c0d2184a1da9c28a22",
+      "stdout": "Python 12\n{\"active\": true}\n",
+      "stderr": "",
+      "stdoutSha256": "1e75412061aab5db01415ecf194e49b704fe2e31c66979ff81b06f9ab663ebfe",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "classes-data-model-and-object-protocols": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "class ReadingQueue:\n    def __init__(self, titles: list[str]) -> None:\n        self._titles = list(titles)\n\n    def __len__(self) -> int:\n        return len(self._titles)\n\n    def __iter__(self):\n        return iter(self._titles)\n\n\nqueue = ReadingQueue([\"Reference\", \"Tutorial\"])\nprint(len(queue))\nprint(list(queue))"
+      ],
+      "sourceCode": "class ReadingQueue:\n    def __init__(self, titles: list[str]) -> None:\n        self._titles = list(titles)\n\n    def __len__(self) -> int:\n        return len(self._titles)\n\n    def __iter__(self):\n        return iter(self._titles)\n\n\nqueue = ReadingQueue([\"Reference\", \"Tutorial\"])\nprint(len(queue))\nprint(list(queue))",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "f266499acf2be518b1a264b60e78a97c5bfb57e97dfacb9d7cc338f5668c47a0",
+      "stdout": "2\n['Reference', 'Tutorial']\n",
+      "stderr": "",
+      "stdoutSha256": "7069c8a603fce0254e34f93e1a7c00a336ee9d798e80388ce09e797848666ca4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "exceptions-context-managers-and-resource-handling": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"lesson.txt\"\n    path.write_text(\"Codivara\\n\", encoding=\"utf-8\")\n    print(path.read_text(encoding=\"utf-8\").strip())\n\nprint(path.exists())"
+      ],
+      "sourceCode": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"lesson.txt\"\n    path.write_text(\"Codivara\\n\", encoding=\"utf-8\")\n    print(path.read_text(encoding=\"utf-8\").strip())\n\nprint(path.exists())",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "129be9250b2cb5561467d40c76d782e5193c0b8c634feda1c46ff248f0f5f0fe",
+      "stdout": "Codivara\nFalse\n",
+      "stderr": "",
+      "stdoutSha256": "eb33dad45a51e54b7e55174212137cccd87c7bd629d052bb6769fc421df05b5d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "generators-coroutines-and-asynchronous-i-o": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "import asyncio\n\n\ndef batches(values: list[int], size: int):\n    for start in range(0, len(values), size):\n        yield values[start : start + size]\n\n\nasync def async_values(values: list[int]):\n    for value in values:\n        await asyncio.sleep(0)\n        yield value\n\n\nasync def main() -> None:\n    chunks = list(batches([1, 2, 3, 4, 5], 2))\n    total = 0\n    async for value in async_values([1, 2, 3]):\n        total += value\n    print(chunks, total)\n\n\nasyncio.run(main())"
+      ],
+      "sourceCode": "import asyncio\n\n\ndef batches(values: list[int], size: int):\n    for start in range(0, len(values), size):\n        yield values[start : start + size]\n\n\nasync def async_values(values: list[int]):\n    for value in values:\n        await asyncio.sleep(0)\n        yield value\n\n\nasync def main() -> None:\n    chunks = list(batches([1, 2, 3, 4, 5], 2))\n    total = 0\n    async for value in async_values([1, 2, 3]):\n        total += value\n    print(chunks, total)\n\n\nasyncio.run(main())",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "400e5e517bc0932f5b78fb0eb65de29bf86fabd1ecaf2bd6906a34560e536b49",
+      "stdout": "[[1, 2], [3, 4], [5]] 6\n",
+      "stderr": "",
+      "stdoutSha256": "743b9f59d1132341f1fcb817b59403578461c1fc167a75136a4a97f1a7fdf583",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "typing-descriptors-and-metaprogramming": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "from __future__ import annotations\n\n\nclass NonNegativeInt:\n    def __set_name__(self, owner: type, name: str) -> None:\n        self.storage_name = f\"_{name}\"\n\n    def __get__(self, instance: object | None, owner: type | None = None) -> int | NonNegativeInt:\n        if instance is None:\n            return self\n        return getattr(instance, self.storage_name, 0)\n\n    def __set__(self, instance: object, value: int) -> None:\n        if isinstance(value, bool) or not isinstance(value, int) or value < 0:\n            raise ValueError(\"value must be a non-negative integer\")\n        setattr(instance, self.storage_name, value)\n\n\nclass Course:\n    enrolled = NonNegativeInt()\n\n\ncourse = Course()\ncourse.enrolled = 12\nprint(course.enrolled)\ntry:\n    course.enrolled = -1\nexcept ValueError:\n    print(\"rejected\")"
+      ],
+      "sourceCode": "from __future__ import annotations\n\n\nclass NonNegativeInt:\n    def __set_name__(self, owner: type, name: str) -> None:\n        self.storage_name = f\"_{name}\"\n\n    def __get__(self, instance: object | None, owner: type | None = None) -> int | NonNegativeInt:\n        if instance is None:\n            return self\n        return getattr(instance, self.storage_name, 0)\n\n    def __set__(self, instance: object, value: int) -> None:\n        if isinstance(value, bool) or not isinstance(value, int) or value < 0:\n            raise ValueError(\"value must be a non-negative integer\")\n        setattr(instance, self.storage_name, value)\n\n\nclass Course:\n    enrolled = NonNegativeInt()\n\n\ncourse = Course()\ncourse.enrolled = 12\nprint(course.enrolled)\ntry:\n    course.enrolled = -1\nexcept ValueError:\n    print(\"rejected\")",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "22ffc8412fd3b35948062d26ae084ca2969771daee47215d56b8d7ad7f66b437",
+      "stdout": "12\nrejected\n",
+      "stderr": "",
+      "stdoutSha256": "c96033e54c6bfe328f77557f305c1addc5ee449113b8837f9f054408b92f0a18",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "concurrency-threads-processes-and-asyncio": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "from concurrent.futures import ThreadPoolExecutor\n\n\ndef square(value: int) -> int:\n    return value * value\n\n\nwith ThreadPoolExecutor(max_workers=3) as pool:\n    results = list(pool.map(square, [1, 2, 3, 4]))\n\nprint(results)"
+      ],
+      "sourceCode": "from concurrent.futures import ThreadPoolExecutor\n\n\ndef square(value: int) -> int:\n    return value * value\n\n\nwith ThreadPoolExecutor(max_workers=3) as pool:\n    results = list(pool.map(square, [1, 2, 3, 4]))\n\nprint(results)",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "efaffec6db8c0cbf22d4186b8774658160e3bc1c551a959220361e16f47cb285",
+      "stdout": "[1, 4, 9, 16]\n",
+      "stderr": "",
+      "stdoutSha256": "0819ca05d0e98d78f8c6081942f1f6767badaafbb3cc4a827e27401492223bfc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    },
+    "packaging-testing-profiling-and-performance": {
+      "toolchain": "CPython",
+      "toolchainVersion": "3.13.5",
+      "implementation": "cpython",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-I",
+        "-S",
+        "-c",
+        "import io\nimport unittest\n\n\ndef active_names(values: list[str]) -> list[str]:\n    return [value.strip() for value in values if value.strip()]\n\n\nclass ActiveNamesTests(unittest.TestCase):\n    def test_trims_and_filters_blank_values(self) -> None:\n        self.assertEqual(active_names([\" Ada \", \"\", \"Grace\"]), [\"Ada\", \"Grace\"])\n\n    def test_empty_input(self) -> None:\n        self.assertEqual(active_names([]), [])\n\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(ActiveNamesTests)\nresult = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\nprint(f\"tests_passed={result.testsRun}; successful={result.wasSuccessful()}\")\nif not result.wasSuccessful():\n    raise SystemExit(1)"
+      ],
+      "sourceCode": "import io\nimport unittest\n\n\ndef active_names(values: list[str]) -> list[str]:\n    return [value.strip() for value in values if value.strip()]\n\n\nclass ActiveNamesTests(unittest.TestCase):\n    def test_trims_and_filters_blank_values(self) -> None:\n        self.assertEqual(active_names([\" Ada \", \"\", \"Grace\"]), [\"Ada\", \"Grace\"])\n\n    def test_empty_input(self) -> None:\n        self.assertEqual(active_names([]), [])\n\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(ActiveNamesTests)\nresult = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)\nprint(f\"tests_passed={result.testsRun}; successful={result.wasSuccessful()}\")\nif not result.wasSuccessful():\n    raise SystemExit(1)",
+      "workingDirectoryPolicy": "fresh temporary directory",
+      "pythonFlags": [
+        "-I",
+        "-S"
+      ],
+      "executionScope": "local curated sample subprocess; not an operating-system security sandbox",
+      "networkRestricted": false,
+      "codeSha256": "4d226d0a9f289d7bda70ea749ace1052fb98374621d5b350a433d61b3e44d996",
+      "stdout": "tests_passed=2; successful=True\n",
+      "stderr": "",
+      "stdoutSha256": "bff586efb8aebe418a1946cb72fe9397ebd76580febdf6b8e71c8ea1ee25e124",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER",
+      "executedOn": "2026-11-15"
+    }
+  }
+}

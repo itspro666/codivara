@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 6,
+  "implementationCount": 24,
+  "topics": [
+    {
+      "slug": "recursion",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "merge-sort",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "quicksort",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "bit-manipulation",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "dynamic-programming",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "heaps-and-priority-queues",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+# Ruby fibers, threads and concurrency model — Ruby practical tutorial
+
+## Outcome
+Build and explain an executable specimen that demonstrates the topic. The aim is to understand not only the happy path but also its failure behavior, runtime assumptions and regression tests.
+
+## Step 1 — Establish the runtime
+Run `ruby -v`, `ruby -e 'puts RUBY_DESCRIPTION'` and record the executable path, platform and gem environment. If the project uses Bundler, record its version and run project commands through `bundle exec`. Do not assume your shell, IDE and CI use the same interpreter.
+
+## Step 2 — Define the contract
+Ruby threads support concurrent execution and Fibers provide cooperative execution. CRuby’s Global VM Lock constrains simultaneous Ruby bytecode execution in one process, while threads can overlap blocking IO. Ractors provide isolated parallel execution with sharing constraints. Synchronization remains necessary for shared state.
+
+Write down accepted inputs, observable output, mutation, resource ownership, expected errors and version/dependency assumptions.
+
+## Step 3 — Run the specimen
+```ruby
+require "thread"
+queue = Queue.new
+worker = Thread.new do
+  3.times { |i| queue << "job-#{i}" }
+  queue << :done
+end
+loop do
+  item = queue.pop
+  break if item == :done
+  puts item
+end
+worker.join
+```
+
+Save it as `topic_smoke.rb`; run `ruby -c topic_smoke.rb` and `ruby topic_smoke.rb`. Record command, runtime, exit code, stdout and stderr. Syntax checking is not runtime testing.
+
+## Step 4 — Boundary cases
+1. Run shared-counter threads with and without Mutex to expose races.
+2. Test producer/consumer Queue shutdown, worker exceptions and join.
+3. Suspend and resume a Fiber to demonstrate cooperative scheduling.
+
+## Step 5 — Diagnose failure modes
+- The GVL does not make multi-step shared-state operations logically atomic. Reproduce it with a minimal test, identify the responsible language/runtime/library layer, and record a correction that preserves the contract.
+- Thread.kill is not a substitute for coordinated shutdown. Reproduce it with a minimal test, identify the responsible language/runtime/library layer, and record a correction that preserves the contract.
+- Fibers are not parallel threads and Ractors cannot share arbitrary mutable objects. Reproduce it with a minimal test, identify the responsible language/runtime/library layer, and record a correction that preserves the contract.
+
+## Step 6 — Explain and review
+Answer these questions: What behavior is guaranteed by Ruby? What depends on CRuby, a gem, a version or the operating system? Which minimal test catches a regression? What evidence is needed to diagnose a production failure?
+
+
+## Learning model and scope
+Ruby threads support concurrent execution and Fibers provide cooperative execution. CRuby’s Global VM Lock constrains simultaneous Ruby bytecode execution in one process, while threads can overlap blocking IO. Ractors provide isolated parallel execution with sharing constraints. Synchronization remains necessary for shared state.
+
+This track uses Ruby 3.3-compatible syntax and standard-library APIs as its conservative local compatibility target. The available verification runtime is Ruby 3.3.8. This is not a claim that Ruby 3.3 is the newest supported or recommended production series. Teams should select a currently maintained patch release and evaluate upgrades against their application and gem support matrix. Ruby implementation details, especially concurrency behavior, must not be generalized to every Ruby implementation without checking the implementation documentation.
+
+## Worked specimen
+```ruby
+require "thread"
+queue = Queue.new
+worker = Thread.new do
+  3.times { |i| queue << "job-#{i}" }
+  queue << :done
+end
+loop do
+  item = queue.pop
+  break if item == :done
+  puts item
+end
+worker.join
+```
+
+The specimen isolates the topic’s core behavior. It is not a complete production system. Review each input, output, mutation, exception and dependency before extending it.
+
+## Engineering and verification checklist
+- Run shared-counter threads with and without Mutex to expose races.
+- Test producer/consumer Queue shutdown, worker exceptions and join.
+- Suspend and resume a Fiber to demonstrate cooperative scheduling.
+
+## Common failure modes
+- The GVL does not make multi-step shared-state operations logically atomic.
+- Thread.kill is not a substitute for coordinated shutdown.
+- Fibers are not parallel threads and Ractors cannot share arbitrary mutable objects.
+
+## Source research
+
+## Official source research
+- [Thread](https://docs.ruby-lang.org/en/3.3/Thread.html) — Official documentation.
+- [Fiber](https://docs.ruby-lang.org/en/3.3/Fiber.html) — Official documentation.
+- [Queue](https://docs.ruby-lang.org/en/3.3/Thread/Queue.html) — Official documentation.
+- [Ractor](https://docs.ruby-lang.org/en/3.3/Ractor.html) — Official documentation.
+
+These official pages are topic-level source candidates. Their presence does not establish that every claim has been independently checked against the exact section or version. Claim-level verification, licensing and editorial approval remain pending.
+
+---
+Status: DRAFT
+Language: Ruby
+Compatibility target: Ruby 3.3-compatible syntax and standard-library APIs; newer version features must be explicitly version-labelled
+Local runtime: Ruby 3.3.8 CLI
+Source review: TOPIC_SPECIFIC_OFFICIAL_SOURCE_LOCATIONS_MAPPED; CLAIM_LEVEL_REVIEW_PENDING
+Claim-to-source review: PENDING_INDEPENDENT_CLAIM_TO_SOURCE_REVIEW
+Editorial review: PENDING_INDEPENDENT_REVIEW
+Licensing review: PENDING
+Publication: NOT_PUBLISHED
+

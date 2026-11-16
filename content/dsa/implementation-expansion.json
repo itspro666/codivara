@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 6,
+  "implementationCount": 24,
+  "topics": [
+    {
+      "slug": "two-pointers",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "sliding-window",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "prefix-sums",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "hash-tables",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "breadth-first-search",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    },
+    {
+      "slug": "depth-first-search",
+      "status": "DRAFT",
+      "languages": [
+        "cpp",
+        "java",
+        "javascript",
+        "python"
+      ]
+    }
+  ]
+}

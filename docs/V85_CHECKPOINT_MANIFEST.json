@@ -1,0 +1,35 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V85 production administrator email policy",
+  "baseline": "V84 actuator access control",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V85-PRODUCTION-ADMIN-EMAIL-POLICY.zip",
+  "source_file_count_excluding_manifest": 1533,
+  "file_count_including_manifest": 1534,
+  "source_tree_content_digest_before_manifest": "23d893ed23de2d4bf94d64e2faca396986bb706fd0a7e301b04a46f903842796",
+  "v84_baseline_path_count": 1529,
+  "v84_missing_paths": [],
+  "v84_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "backend/src/main/java/com/backendatlas/config/ProductionSecurityGuard.java",
+    "backend/src/test/java/com/backendatlas/config/ProductionSecurityGuardTest.java",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v84_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V85.md",
+    "docs/SESSION_PROGRESS_V85.md",
+    "scripts/build_codivara_v85_checkpoint.py",
+    "scripts/validate_production_admin_email_contracts_v85.py"
+  ],
+  "new_paths_since_v84_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V85.md",
+    "docs/SESSION_PROGRESS_V85.md",
+    "docs/V85_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v85_checkpoint.py",
+    "scripts/validate_production_admin_email_contracts_v85.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V85.md"
+}

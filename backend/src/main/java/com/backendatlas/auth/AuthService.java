@@ -1,0 +1,56 @@
+package com.backendatlas.auth;
+
+import com.backendatlas.common.ApiDtos.*;
+import com.backendatlas.security.JwtService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+
+@Service
+public class AuthService {
+    private final AppUserRepository users;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    public AuthService(AppUserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
+        this.users=users; this.passwordEncoder=passwordEncoder; this.jwtService=jwtService;
+    }
+    @Transactional
+    public AuthResponse register(RegisterRequest request) {
+        String email = normalizeEmail(request.email());
+        validateBcryptPasswordLength(request.password());
+        if (users.existsByEmailIgnoreCase(email)) throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
+        AppUser user=users.save(new AppUser(request.displayName().trim(), email, passwordEncoder.encode(request.password()), "USER"));
+        return response(user);
+    }
+    @Transactional(readOnly=true)
+    public AuthResponse login(LoginRequest request) {
+        AppUser user=users.findByEmailIgnoreCase(normalizeEmail(request.email()))
+                .orElseThrow(() -> new IllegalArgumentException("Email or password is incorrect."));
+        if (!user.isEnabled() || !passwordEncoder.matches(request.password(), user.getPasswordHash()))
+            throw new IllegalArgumentException("Email or password is incorrect.");
+        return response(user);
+    }
+    public AuthResponse response(AppUser user) {
+        return new AuthResponse(jwtService.createToken(user.getId(), user.getEmail(), user.getRole()), "Bearer",
+                jwtService.getExpirationSeconds(), new UserDto(user.getId(), user.getDisplayName(), user.getEmail(), user.getRole()));
+    }
+
+    private String normalizeEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("A valid email address is required.");
+        }
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    /** BCrypt only incorporates the first 72 UTF-8 bytes; reject longer new passwords to avoid prefix collisions. */
+    private void validateBcryptPasswordLength(String password) {
+        if (password == null || password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalArgumentException("Password must not exceed 72 UTF-8 bytes.");
+        }
+    }
+}

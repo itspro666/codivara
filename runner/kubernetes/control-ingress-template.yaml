@@ -1,0 +1,29 @@
+# Deploy only after configuring an ingress controller, DNS and a TLS certificate.
+# The service must be exposed exclusively over HTTPS; never expose port 8080 publicly.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: codivara-runner-control
+  namespace: codivara-runner-control
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "6m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "65"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "65"
+    # Replace with the backend's static egress CIDR(s) before applying this template.
+    nginx.ingress.kubernetes.io/whitelist-source-range: "<BACKEND_EGRESS_CIDR>"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [runner.codivara.example]
+      secretName: codivara-runner-tls
+  rules:
+    - host: runner.codivara.example
+      http:
+        paths:
+          - path: /v1/execute
+            pathType: Exact
+            backend:
+              service:
+                name: codivara-runner-control
+                port:
+                  number: 8080

@@ -1,0 +1,280 @@
+name: Codivara CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  content-validation:
+    name: Content structure and publication policy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate CI workflow references and safety invariants
+        run: python scripts/validate_ci_workflow_contracts_v78.py
+      - name: Validate 15-language content inventory and SQL seed structure
+        run: python scripts/validate_learning_library.py
+      - name: Validate Session 1 claim-to-source traceability and draft-only publication state
+        run: python scripts/validate_session1_claim_source_review_v75.py
+      - name: Validate platform stabilization contracts
+        run: python scripts/validate_platform_stabilization.py
+      - name: Validate account-scoped study goals and learning streaks
+        run: python scripts/validate_study_plan.py
+      - name: Validate personalized learning recommendations
+        run: python scripts/validate_recommendations.py
+      - name: Validate account-scoped project workspace
+        run: python scripts/validate_project_workspace.py
+      - name: Validate account-scoped interview journal
+        run: python scripts/validate_interview_journal.py
+      - name: Validate interview readiness overview
+        run: python scripts/validate_interview_readiness.py
+      - name: Validate progressive DSA practice feedback
+        run: python scripts/validate_dsa_practice_feedback.py
+      - name: Validate DSA curriculum and publication gates
+        run: python scripts/validate_dsa_platform.py
+      - name: Audit DSA lesson, exercise and interview editorial completeness
+        run: python scripts/audit_dsa_content_quality.py
+      - name: Regenerate and check deterministic V23 lesson-depth migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_lesson_quality_expansion_v23.py
+          git diff --exit-code -- content/dsa/lesson-quality-expansion-v23.json backend/src/main/resources/db/migration/V23__deepen_dsa_foundation_lessons.sql content/dsa/lessons
+      - name: Regenerate and check deterministic V24 lesson-depth migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_lesson_quality_expansion_v24.py
+          git diff --exit-code -- content/dsa/lesson-quality-expansion-v24.json backend/src/main/resources/db/migration/V24__deepen_dsa_intermediate_lessons.sql content/dsa/lessons
+      - name: Regenerate and check deterministic V24/V25 lesson-depth migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_lesson_quality_expansion_v24.py
+          python scripts/build_dsa_lesson_quality_expansion_v25.py
+          git diff --exit-code -- content/dsa/lesson-quality-expansion-v24.json content/dsa/lesson-quality-expansion-v25.json backend/src/main/resources/db/migration/V24__deepen_dsa_intermediate_lessons.sql backend/src/main/resources/db/migration/V25__deepen_dsa_advanced_lessons.sql content/dsa/lessons
+      - name: Validate DSA online code-judge contracts and privacy boundaries
+        run: python scripts/validate_dsa_code_judge.py
+      - name: Validate standalone secure Code Playground contracts
+        run: python scripts/validate_code_playground.py
+      - name: Validate backend account isolation and runner privacy contracts
+        run: python scripts/validate_backend_security_contracts_v77.py
+      - name: Validate API security response-header policy
+        run: python scripts/validate_security_headers_contracts_v80.py
+      - name: Validate locale-safe authentication registration policy
+        run: python scripts/validate_auth_registration_contracts_v79.py
+      - name: Validate safe registration uniqueness conflict handling
+        run: python scripts/validate_auth_conflict_contracts_v81.py
+      - name: Validate production credential and CORS startup guards
+        run: python scripts/validate_production_security_guard_v82.py
+      - name: Validate strict production CORS origin parsing
+        run: python scripts/validate_production_cors_origin_contracts_v83.py
+      - name: Validate actuator operational endpoint access
+        run: python scripts/validate_actuator_access_contracts_v84.py
+      - name: Validate production bootstrap administrator email policy
+        run: python scripts/validate_production_admin_email_contracts_v85.py
+      - name: Validate stateless API CORS credential mode
+        run: python scripts/validate_cors_credentials_contracts_v86.py
+      - name: Validate fail-closed production Compose overlay
+        run: python scripts/validate_production_compose_overlay_v87.py
+      - name: Validate production Compose network exposure policy
+        run: python scripts/validate_production_compose_network_v88.py
+      - name: Validate production TLS reverse-proxy deployment contract
+        run: python scripts/validate_production_tls_proxy_v89.py
+      - name: Validate DSA judge candidate coverage and draft-only import policy
+        run: python scripts/validate_dsa_judge_candidate_coverage.py
+      - name: Validate DSA judge testcase and implementation migration safety
+        run: python scripts/validate_dsa_judge_migration.py
+      - name: Verify all 70 executable DSA candidate sample oracles
+        run: python scripts/verify_dsa_judge_samples.py
+      - name: Verify all 70 hidden DRAFT boundary testcase oracles
+        run: python scripts/verify_dsa_judge_test_suites.py
+      - name: Verify all 70 distinct hidden DRAFT stress/regression testcase oracles
+        run: python scripts/verify_dsa_judge_stress_cases.py
+      - name: Verify all 70 distinct hidden DRAFT edge testcase oracles
+        run: python scripts/verify_dsa_judge_edge_cases.py
+      - name: Regenerate and check deterministic V26 additional public-sample suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_judge_public_cases_v26.py
+          git diff --exit-code -- content/dsa/judge-public-samples-v26.json backend/src/main/resources/db/migration/V26__add_dsa_public_sample_cases.sql
+          python scripts/verify_dsa_judge_public_cases.py
+      - name: Regenerate and verify deterministic V32 hidden regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_judge_regression_cases_v32.py
+          git diff --exit-code -- content/dsa/judge-regression-cases-v32.json backend/src/main/resources/db/migration/V32__add_dsa_judge_regression_cases.sql
+          python scripts/verify_dsa_judge_regression_cases_v32.py
+      - name: Regenerate and verify deterministic V27 exercise-quality expansion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_exercise_quality_expansion_v27.py
+          git diff --exit-code -- content/dsa/exercises content/dsa/exercise-quality-expansion-v27.json backend/src/main/resources/db/migration/V27__deepen_dsa_foundational_exercise_solutions.sql
+          python scripts/verify_dsa_exercise_quality_v27.py
+      - name: Regenerate and verify deterministic V28 exercise-quality expansion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_exercise_quality_expansion_v28.py
+          git diff --exit-code -- content/dsa/exercises content/dsa/exercise-quality-expansion-v28.json backend/src/main/resources/db/migration/V28__deepen_dsa_intermediate_exercise_solutions.sql
+          python scripts/verify_dsa_exercise_quality_v28.py
+      - name: Regenerate and verify deterministic V29 exercise-quality expansion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_exercise_quality_expansion_v29.py
+          git diff --exit-code -- content/dsa/exercises content/dsa/exercise-quality-expansion-v29.json backend/src/main/resources/db/migration/V29__deepen_dsa_advanced_exercise_solutions.sql
+          python scripts/verify_dsa_exercise_quality_v29.py
+      - name: Regenerate and verify deterministic V30 exercise-quality expansion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_exercise_quality_expansion_v30.py
+          git diff --exit-code -- content/dsa/exercises content/dsa/exercise-quality-expansion-v30.json backend/src/main/resources/db/migration/V30__deepen_dsa_patterns_and_data_structures.sql
+          python scripts/verify_dsa_exercise_quality_v30.py
+      - name: Regenerate and verify deterministic V31 exercise-quality expansion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_exercise_quality_expansion_v31.py
+          git diff --exit-code -- content/dsa/exercises content/dsa/exercise-quality-expansion-v31.json backend/src/main/resources/db/migration/V31__deepen_dsa_remaining_exercise_solutions.sql
+          python scripts/verify_dsa_exercise_quality_v31.py
+      - name: Regenerate and check deterministic V21 edge-suite migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_judge_edge_migration.py
+          git diff --exit-code -- backend/src/main/resources/db/migration/V21__add_dsa_judge_edge_cases.sql
+      - name: Verify all seeded DSA candidate sample cases
+        run: python scripts/verify_dsa_candidate_samples.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate and check deterministic V22 implementation migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build_dsa_implementation_expansion_v22.py
+          git diff --exit-code -- content/dsa/implementation-expansion-v22.json backend/src/main/resources/db/migration/V22__expand_dsa_language_implementations_batch_3.sql
+      - name: Validate four-language coverage across all 36 DSA topics
+        run: python scripts/validate_dsa_implementation_coverage.py
+      - name: Compile and execute all 144 seeded DSA implementations
+        run: python scripts/verify_dsa_implementations.py --jobs 4
+      - name: Validate no environment secrets enter Docker build contexts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in backend/.dockerignore frontend/.dockerignore; do
+            grep -Fx '.env' "$file"
+            grep -Fx '.env.*' "$file"
+            grep -Fx '**/.env' "$file"
+            grep -Fx '**/.env.*' "$file"
+          done
+
+  runner-validation:
+    name: Isolated runner protocol, toolchain and infrastructure validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install runner protocol and infrastructure-test dependencies
+        run: python -m pip install -r runner/requirements.txt
+      - name: Run runner API, job orchestration and execution-agent tests
+        run: python -m unittest discover -s runner/tests -v
+      - name: Validate runner Kubernetes security and deployment contracts
+        run: python scripts/validate_runner_infrastructure.py
+      - name: Compile Python runner modules
+        run: python -m compileall -q runner/control runner/agent runner/tests
+
+  backend:
+    name: Backend Java 21 Maven verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run backend tests and verification
+        working-directory: backend
+        run: mvn --batch-mode --no-transfer-progress verify
+
+  frontend:
+    name: Frontend TypeScript and production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install --no-audit --no-fund
+      - name: Run dependency-free frontend source-byte tests
+        working-directory: frontend
+        run: npm test
+      - name: Type-check frontend
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Build production frontend
+        working-directory: frontend
+        run: npm run build
+
+  docker-integration:
+    name: Docker integration and security smoke tests
+    runs-on: ubuntu-latest
+    needs: [content-validation, backend, frontend, runner-validation]
+    env:
+      JWT_SECRET: Codivara-CI-Only-Secret-That-Is-Longer-Than-32-Bytes-2026
+      ADMIN_EMAIL: codivara-ci-admin-${{ github.run_id }}@example.invalid
+      ADMIN_PASSWORD: CI-Admin-Password#2026
+      APP_KAFKA_ENABLED: 'true'
+      JUDGE_ENABLED: 'false'
+      DB_PASSWORD: Codivara-CI-Only-Database-Password-2026
+      MYSQL_ROOT_PASSWORD: Codivara-CI-Only-Root-Password-2026
+      CORS_ALLOWED_ORIGINS: https://codivara-ci.example.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate development Compose configuration
+        run: docker compose config --quiet
+      - name: Validate production Compose merge and network exposure
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json > "$RUNNER_TEMP/codivara-production-compose.json"
+          python scripts/validate_production_compose_network_v88.py --rendered-config "$RUNNER_TEMP/codivara-production-compose.json"
+      - name: Build and start full Docker Compose stack
+        run: docker compose up --build -d
+      - name: Run integration assertions
+        run: python3 scripts/ci_docker_integration.py
+      - name: Print service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=250
+      - name: Stop containers without deleting persistent volumes
+        if: always()
+        run: docker compose down --remove-orphans

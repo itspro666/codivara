@@ -1,0 +1,4346 @@
+{
+  "validator": "Codivara Session 1 Metadata Validator V70",
+  "result": "PASS",
+  "tracks": 15,
+  "topics": 180,
+  "records": 540,
+  "missing_markdown_files": 0,
+  "records_missing_draft_marker": 0,
+  "records_without_explicit_not_published_annotation": 0,
+  "records_missing_source_section_marker": 0,
+  "publication_annotations_added_in_v70": 150,
+  "kotlin_topic_source_sections_normalized_in_v70": 24,
+  "kotlin_topic_mapping_count": 12,
+  "publication_states_promoted": 0,
+  "independent_claim_reviews_completed": 0,
+  "editorial_approvals_completed": 0,
+  "source_catalogue_topics": 180,
+  "source_catalogue_reference_candidates": 439,
+  "record_inventory": [
+    {
+      "path": "content/library/c/arrays-strings-and-pointer-arithmetic/reference.md",
+      "track": "c",
+      "topic": "arrays-strings-and-pointer-arithmetic",
+      "kind": "reference",
+      "sha256": "c9c6cac1837135b38d8a752420503718dda9ae268e341d6c9ff1796b24471017",
+      "word_count": 584
+    },
+    {
+      "path": "content/library/c/arrays-strings-and-pointer-arithmetic/tutorial.md",
+      "track": "c",
+      "topic": "arrays-strings-and-pointer-arithmetic",
+      "kind": "tutorial",
+      "sha256": "114adc0b9509470010f089023250653818f421dfc19060a597c7b43025d610ea",
+      "word_count": 541
+    },
+    {
+      "path": "content/library/c/arrays-strings-and-pointer-arithmetic/interview.md",
+      "track": "c",
+      "topic": "arrays-strings-and-pointer-arithmetic",
+      "kind": "interview",
+      "sha256": "77a763b8ad1eff85da3683415b6cf6d696d77f5e7fab36db3518fc5a9b4d9da9",
+      "word_count": 530
+    },
+    {
+      "path": "content/library/c/build-systems-debugging-and-sanitizers/reference.md",
+      "track": "c",
+      "topic": "build-systems-debugging-and-sanitizers",
+      "kind": "reference",
+      "sha256": "9230873af80ad36c2695c7b1be0647ffbea7a7e119d283a3f448c77a78d4b276",
+      "word_count": 516
+    },
+    {
+      "path": "content/library/c/build-systems-debugging-and-sanitizers/tutorial.md",
+      "track": "c",
+      "topic": "build-systems-debugging-and-sanitizers",
+      "kind": "tutorial",
+      "sha256": "1867f029429749ea8fa382124f6f8739abd6923f8e13eff5bcec974ed11d0821",
+      "word_count": 511
+    },
+    {
+      "path": "content/library/c/build-systems-debugging-and-sanitizers/interview.md",
+      "track": "c",
+      "topic": "build-systems-debugging-and-sanitizers",
+      "kind": "interview",
+      "sha256": "309cb1a84f8395b3208d7da1aa296fc88fbf7c4d2a6e0ce121c8e7d5878a5442",
+      "word_count": 483
+    },
+    {
+      "path": "content/library/c/compilation-model-and-translation-units/reference.md",
+      "track": "c",
+      "topic": "compilation-model-and-translation-units",
+      "kind": "reference",
+      "sha256": "b7b6c9917e0d1415e3b95ff57289e7968a7287db6484c931fbd785f77a2a6627",
+      "word_count": 536
+    },
+    {
+      "path": "content/library/c/compilation-model-and-translation-units/tutorial.md",
+      "track": "c",
+      "topic": "compilation-model-and-translation-units",
+      "kind": "tutorial",
+      "sha256": "6ccd28e24ffdf96fb4706f19b944d8672e7ccf5a3b088dc61bdfab04416eb29b",
+      "word_count": 535
+    },
+    {
+      "path": "content/library/c/compilation-model-and-translation-units/interview.md",
+      "track": "c",
+      "topic": "compilation-model-and-translation-units",
+      "kind": "interview",
+      "sha256": "f15ac72a9e34e81b37011945c3d0764f4f03f9b8c772bc9b5d0dd7c5822ee556",
+      "word_count": 516
+    },
+    {
+      "path": "content/library/c/dynamic-allocation-and-object-lifetime/reference.md",
+      "track": "c",
+      "topic": "dynamic-allocation-and-object-lifetime",
+      "kind": "reference",
+      "sha256": "111c4d9e5875a9c3cd44e34e4a13f479e6a6aeb1e672d8bdca89d504db4010a8",
+      "word_count": 572
+    },
+    {
+      "path": "content/library/c/dynamic-allocation-and-object-lifetime/tutorial.md",
+      "track": "c",
+      "topic": "dynamic-allocation-and-object-lifetime",
+      "kind": "tutorial",
+      "sha256": "96103047372efdb0fa88bbd22cfcfd859c65b43da23d9466353372d1334e06f7",
+      "word_count": 532
+    },
+    {
+      "path": "content/library/c/dynamic-allocation-and-object-lifetime/interview.md",
+      "track": "c",
+      "topic": "dynamic-allocation-and-object-lifetime",
+      "kind": "interview",
+      "sha256": "fc15429aa0064abc54dd56ad6611bffe21b2cfe8881588515ea9a58209bfabe7",
+      "word_count": 540
+    },
+    {
+      "path": "content/library/c/expressions-operators-and-control-flow/reference.md",
+      "track": "c",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "reference",
+      "sha256": "af8bb08496de012b091dd3d849ad12a29399c664c993dbb6092017ad59e4c710",
+      "word_count": 542
+    },
+    {
+      "path": "content/library/c/expressions-operators-and-control-flow/tutorial.md",
+      "track": "c",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "tutorial",
+      "sha256": "df073000a50832dd2b7672c43656da6eb1069d500df2f177f21966d4e28e3ead",
+      "word_count": 507
+    },
+    {
+      "path": "content/library/c/expressions-operators-and-control-flow/interview.md",
+      "track": "c",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "interview",
+      "sha256": "5d03a9d4cd28137fdd6e0f3229b281bea5f1c3e7a00cde4f000e3f905de7bb31",
+      "word_count": 485
+    },
+    {
+      "path": "content/library/c/file-i-o-and-standard-library/reference.md",
+      "track": "c",
+      "topic": "file-i-o-and-standard-library",
+      "kind": "reference",
+      "sha256": "ace7ddc75b8d6c6c1610ad3862af26193fd1c3f2419165784a629975227acec1",
+      "word_count": 563
+    },
+    {
+      "path": "content/library/c/file-i-o-and-standard-library/tutorial.md",
+      "track": "c",
+      "topic": "file-i-o-and-standard-library",
+      "kind": "tutorial",
+      "sha256": "38750e4260a6bb936b5d8d84ffa7756753ce6a0fe8edd470250e54912cce183a",
+      "word_count": 541
+    },
+    {
+      "path": "content/library/c/file-i-o-and-standard-library/interview.md",
+      "track": "c",
+      "topic": "file-i-o-and-standard-library",
+      "kind": "interview",
+      "sha256": "2129a07e0b9de0cdf0f72c6f1790efe0cc984e081923f8a947fb3e50d14d8b7e",
+      "word_count": 537
+    },
+    {
+      "path": "content/library/c/function-pointers-and-callbacks/reference.md",
+      "track": "c",
+      "topic": "function-pointers-and-callbacks",
+      "kind": "reference",
+      "sha256": "d4bb05439d15c3879b74583f867613ed11b58d23ae35e737d17432831326af84",
+      "word_count": 558
+    },
+    {
+      "path": "content/library/c/function-pointers-and-callbacks/tutorial.md",
+      "track": "c",
+      "topic": "function-pointers-and-callbacks",
+      "kind": "tutorial",
+      "sha256": "50a16e1169c47197a331638ad0756cc3bbd1f5f4be2cd94cfcd86e3edd8e7e0b",
+      "word_count": 529
+    },
+    {
+      "path": "content/library/c/function-pointers-and-callbacks/interview.md",
+      "track": "c",
+      "topic": "function-pointers-and-callbacks",
+      "kind": "interview",
+      "sha256": "7629658b0213049b4cf886a342037bbdf7af7004b7e36df7cec727c18e2e49d9",
+      "word_count": 525
+    },
+    {
+      "path": "content/library/c/functions-linkage-and-storage-duration/reference.md",
+      "track": "c",
+      "topic": "functions-linkage-and-storage-duration",
+      "kind": "reference",
+      "sha256": "d93b2978d7c59f813a43220a05c1969ed778db867153ca42e1133ebbb71e9e08",
+      "word_count": 577
+    },
+    {
+      "path": "content/library/c/functions-linkage-and-storage-duration/tutorial.md",
+      "track": "c",
+      "topic": "functions-linkage-and-storage-duration",
+      "kind": "tutorial",
+      "sha256": "c0e00fe9efeaed9c630079d0281524091a1053e9d5573d3074ce1fa571810a5e",
+      "word_count": 529
+    },
+    {
+      "path": "content/library/c/functions-linkage-and-storage-duration/interview.md",
+      "track": "c",
+      "topic": "functions-linkage-and-storage-duration",
+      "kind": "interview",
+      "sha256": "97cf107d2a7db0261307cab507955502f50390aa4e224fc9104e5c8ccf8dc49c",
+      "word_count": 522
+    },
+    {
+      "path": "content/library/c/preprocessor-headers-and-macros/reference.md",
+      "track": "c",
+      "topic": "preprocessor-headers-and-macros",
+      "kind": "reference",
+      "sha256": "91e52605ebb9b77f54347c9d842f78bd7299964067243b1935da0a9750dbdf28",
+      "word_count": 519
+    },
+    {
+      "path": "content/library/c/preprocessor-headers-and-macros/tutorial.md",
+      "track": "c",
+      "topic": "preprocessor-headers-and-macros",
+      "kind": "tutorial",
+      "sha256": "ec0cc130962238c8967ecd039314975bdf76c2a71c12ca163a98ee966170d9a3",
+      "word_count": 503
+    },
+    {
+      "path": "content/library/c/preprocessor-headers-and-macros/interview.md",
+      "track": "c",
+      "topic": "preprocessor-headers-and-macros",
+      "kind": "interview",
+      "sha256": "462bae837a19570b8542859d92e213e2b958537c7151e58f1855b70456845e9c",
+      "word_count": 470
+    },
+    {
+      "path": "content/library/c/structs-unions-enums-and-bit-fields/reference.md",
+      "track": "c",
+      "topic": "structs-unions-enums-and-bit-fields",
+      "kind": "reference",
+      "sha256": "973caeec12626f30d7fc8f6c347104ddf1beddc2c67aeb9168aef95176538360",
+      "word_count": 579
+    },
+    {
+      "path": "content/library/c/structs-unions-enums-and-bit-fields/tutorial.md",
+      "track": "c",
+      "topic": "structs-unions-enums-and-bit-fields",
+      "kind": "tutorial",
+      "sha256": "71b9d45535a9d18b0ab2707041631a1f05411f35a1e1081f009d620e4c2b1ed3",
+      "word_count": 554
+    },
+    {
+      "path": "content/library/c/structs-unions-enums-and-bit-fields/interview.md",
+      "track": "c",
+      "topic": "structs-unions-enums-and-bit-fields",
+      "kind": "interview",
+      "sha256": "98e7d7197899d79512260d33b1ba895138c70de8fdb4f495e6395265564ac656",
+      "word_count": 525
+    },
+    {
+      "path": "content/library/c/types-declarations-and-conversions/reference.md",
+      "track": "c",
+      "topic": "types-declarations-and-conversions",
+      "kind": "reference",
+      "sha256": "f97ce9d5b01a73394fffec44fab28f9ee8d8716d3576bb1ac05db495e0b95ad7",
+      "word_count": 563
+    },
+    {
+      "path": "content/library/c/types-declarations-and-conversions/tutorial.md",
+      "track": "c",
+      "topic": "types-declarations-and-conversions",
+      "kind": "tutorial",
+      "sha256": "63646b158d537fc490e1cbc89dae2b99112750f55c9e4aac586313285929bfa1",
+      "word_count": 517
+    },
+    {
+      "path": "content/library/c/types-declarations-and-conversions/interview.md",
+      "track": "c",
+      "topic": "types-declarations-and-conversions",
+      "kind": "interview",
+      "sha256": "ac87dcb4d73c71410acc535a7440fc770351e1e59d1113b635e71ac5a60f4f29",
+      "word_count": 514
+    },
+    {
+      "path": "content/library/c/undefined-behavior-alignment-and-portability/reference.md",
+      "track": "c",
+      "topic": "undefined-behavior-alignment-and-portability",
+      "kind": "reference",
+      "sha256": "ab5525f1dd5ac63652e253454a6df91687755ee446f058137aef36ba7b80c73b",
+      "word_count": 593
+    },
+    {
+      "path": "content/library/c/undefined-behavior-alignment-and-portability/tutorial.md",
+      "track": "c",
+      "topic": "undefined-behavior-alignment-and-portability",
+      "kind": "tutorial",
+      "sha256": "d561268bbb57d4aeb181ab236326b56ba3317822c8e02ad93ee28b48f6526965",
+      "word_count": 559
+    },
+    {
+      "path": "content/library/c/undefined-behavior-alignment-and-portability/interview.md",
+      "track": "c",
+      "topic": "undefined-behavior-alignment-and-portability",
+      "kind": "interview",
+      "sha256": "8c2d19fd7067c3ac6fd9d2e3d0407cbbcd5029428737d520a6b3ce93692f7281",
+      "word_count": 538
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/reference.md",
+      "track": "cpp",
+      "topic": "classes-constructors-destructors-and-raii",
+      "kind": "reference",
+      "sha256": "c0515ff3c7e78fba5022f407735e558cde260869f804956682c2885703abb1f1",
+      "word_count": 677
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/tutorial.md",
+      "track": "cpp",
+      "topic": "classes-constructors-destructors-and-raii",
+      "kind": "tutorial",
+      "sha256": "e365e9049740db2bc4993f1c7c9e3333e3ab94b14a32ef9f82ce31e5fe463364",
+      "word_count": 830
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/interview.md",
+      "track": "cpp",
+      "topic": "classes-constructors-destructors-and-raii",
+      "kind": "interview",
+      "sha256": "8f7b3c8e458fb2ac9974800eca8901a8be85ae5ff84003b70e8f491276058194",
+      "word_count": 933
+    },
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/reference.md",
+      "track": "cpp",
+      "topic": "compilation-translation-units-and-build-model",
+      "kind": "reference",
+      "sha256": "e725b78c735c07a75088ebc76ae64cc9468547f731f9c143ee240a7ccab637e6",
+      "word_count": 650
+    },
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/tutorial.md",
+      "track": "cpp",
+      "topic": "compilation-translation-units-and-build-model",
+      "kind": "tutorial",
+      "sha256": "1a12d769a5d483d7f5122048d5c351043665dafaa3105c29df9cb54e0db1720a",
+      "word_count": 833
+    },
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/interview.md",
+      "track": "cpp",
+      "topic": "compilation-translation-units-and-build-model",
+      "kind": "interview",
+      "sha256": "1eb9b5cef26b7db9b8f50c7058674110740f5ba0516dc9ad0add5cb5da30faf4",
+      "word_count": 942
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/reference.md",
+      "track": "cpp",
+      "topic": "concurrency-and-memory-model",
+      "kind": "reference",
+      "sha256": "69dc25a650b943412e2961c92a9125ff65bf9b987982ddc31e6a14c0309a95ee",
+      "word_count": 655
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/tutorial.md",
+      "track": "cpp",
+      "topic": "concurrency-and-memory-model",
+      "kind": "tutorial",
+      "sha256": "a1600179990a6b944f8bb86a0ec6483da2573566897d540156e8afdb50aee973",
+      "word_count": 826
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/interview.md",
+      "track": "cpp",
+      "topic": "concurrency-and-memory-model",
+      "kind": "interview",
+      "sha256": "9e8fb40b77d7d891990c41d78d78d049fd311c8476cf55e662343753e438f400",
+      "word_count": 911
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/reference.md",
+      "track": "cpp",
+      "topic": "exceptions-error-handling-and-resource-safety",
+      "kind": "reference",
+      "sha256": "b3d71413b3535ed8018c29deeab9c36faba4696bb68ac5f58041da07d06f6761",
+      "word_count": 706
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/tutorial.md",
+      "track": "cpp",
+      "topic": "exceptions-error-handling-and-resource-safety",
+      "kind": "tutorial",
+      "sha256": "8d00e770de66144dabfa82ffadc98e1f31a2fee45ea1449310da2e3dc2c14fdf",
+      "word_count": 823
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/interview.md",
+      "track": "cpp",
+      "topic": "exceptions-error-handling-and-resource-safety",
+      "kind": "interview",
+      "sha256": "c378d0e451d71d5451f7221b01330593241cf0ad940c431ede0ab15b1d9be733",
+      "word_count": 931
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/reference.md",
+      "track": "cpp",
+      "topic": "inheritance-polymorphism-and-virtual-dispatch",
+      "kind": "reference",
+      "sha256": "db02f23c063de9ecbcc371e92e127c5f096cea18626ce66a6266b862a770f770",
+      "word_count": 650
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/tutorial.md",
+      "track": "cpp",
+      "topic": "inheritance-polymorphism-and-virtual-dispatch",
+      "kind": "tutorial",
+      "sha256": "ffc4d515d7ec9125a8f63c99b800ecd4bedd5577851e7bf942343e79d4b38f6c",
+      "word_count": 811
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/interview.md",
+      "track": "cpp",
+      "topic": "inheritance-polymorphism-and-virtual-dispatch",
+      "kind": "interview",
+      "sha256": "f411d5efebb9211719441795fed5752f3d26836d27fcf70f6349a6775d49624e",
+      "word_count": 907
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/reference.md",
+      "track": "cpp",
+      "topic": "lambdas-ranges-and-modern-c-features",
+      "kind": "reference",
+      "sha256": "6e424161718abe4f6fd540adac1aa0dcfb53f0d6568c96a27c3ed4783c68dd81",
+      "word_count": 629
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/tutorial.md",
+      "track": "cpp",
+      "topic": "lambdas-ranges-and-modern-c-features",
+      "kind": "tutorial",
+      "sha256": "14237e7d91d75dfaecda4cbaac3b78fa2082e007c2842f81c76a5a4dc91c37d5",
+      "word_count": 804
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/interview.md",
+      "track": "cpp",
+      "topic": "lambdas-ranges-and-modern-c-features",
+      "kind": "interview",
+      "sha256": "716c77c63694e360058955ec68a73abd54b1ae4d20adede4d40896f2ce6adbc8",
+      "word_count": 887
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/reference.md",
+      "track": "cpp",
+      "topic": "move-semantics-and-value-categories",
+      "kind": "reference",
+      "sha256": "4f417ac0788ecbf324934abe9817c68110cc2f8210ddb2d56c551ba24a8b02f9",
+      "word_count": 667
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/tutorial.md",
+      "track": "cpp",
+      "topic": "move-semantics-and-value-categories",
+      "kind": "tutorial",
+      "sha256": "ed6e2de21f7ae390c852e8d38f9a95d7c406b5d7675fdb55391a933db3cbc8d8",
+      "word_count": 826
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/interview.md",
+      "track": "cpp",
+      "topic": "move-semantics-and-value-categories",
+      "kind": "interview",
+      "sha256": "291b576edfe041671f011a182e6465c71d45ff3bf694bb119587e548ce48be61",
+      "word_count": 902
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/reference.md",
+      "track": "cpp",
+      "topic": "references-pointers-and-object-lifetime",
+      "kind": "reference",
+      "sha256": "f52695ff82e03650d9175f803269767ef91cd3e67744e70cefea0628a1766e18",
+      "word_count": 676
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/tutorial.md",
+      "track": "cpp",
+      "topic": "references-pointers-and-object-lifetime",
+      "kind": "tutorial",
+      "sha256": "cc7a531919fdc3092b5e97cbe2e1fc20de8d2b7af223895b607c773581734bc7",
+      "word_count": 838
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/interview.md",
+      "track": "cpp",
+      "topic": "references-pointers-and-object-lifetime",
+      "kind": "interview",
+      "sha256": "9e694cab4902e8d5c303bfdcc3c1be0690f8f25e43375eb11936289bd1c57c83",
+      "word_count": 925
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/reference.md",
+      "track": "cpp",
+      "topic": "stl-containers-iterators-and-algorithms",
+      "kind": "reference",
+      "sha256": "62fdd44d7856859d5d1878d6fb5421bee1b4052c6fb4e40920d772af1ada425a",
+      "word_count": 610
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/tutorial.md",
+      "track": "cpp",
+      "topic": "stl-containers-iterators-and-algorithms",
+      "kind": "tutorial",
+      "sha256": "62ad1c354c37463737407e484c74ff8c30d8e3d2652dbdaabdf732751374cd26",
+      "word_count": 792
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/interview.md",
+      "track": "cpp",
+      "topic": "stl-containers-iterators-and-algorithms",
+      "kind": "interview",
+      "sha256": "9a560b5664c74381515a183b52d4169b0c877fd7305a3af16c97b800412b7525",
+      "word_count": 866
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/reference.md",
+      "track": "cpp",
+      "topic": "templates-concepts-and-generic-programming",
+      "kind": "reference",
+      "sha256": "06b3c9fd11c6a62db977f23a9836142b4c588b01ee2ab50d214d1cb33af5ea94",
+      "word_count": 608
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/tutorial.md",
+      "track": "cpp",
+      "topic": "templates-concepts-and-generic-programming",
+      "kind": "tutorial",
+      "sha256": "4c7f47183abe72f7727fd17a233d2119915436421e2c13016a704cc85b11f8bf",
+      "word_count": 795
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/interview.md",
+      "track": "cpp",
+      "topic": "templates-concepts-and-generic-programming",
+      "kind": "interview",
+      "sha256": "563e8a0f76fc039f9e5d317301576f399bc99077737a0bad9f212ef4e558ee42",
+      "word_count": 854
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/reference.md",
+      "track": "cpp",
+      "topic": "types-initialization-and-expressions",
+      "kind": "reference",
+      "sha256": "6e5d3ac3e12b8484622ca2438c18a806623e6567e080d6fc533c661f14172517",
+      "word_count": 639
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/tutorial.md",
+      "track": "cpp",
+      "topic": "types-initialization-and-expressions",
+      "kind": "tutorial",
+      "sha256": "d38327bcf0cdfb6de160ca7ece5af9a0f12e6ad91f738649d5c7b1776e4cce7f",
+      "word_count": 811
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/interview.md",
+      "track": "cpp",
+      "topic": "types-initialization-and-expressions",
+      "kind": "interview",
+      "sha256": "9a7c7b99e9a01a8e068b33bd03aab406dffcef474327f2729c1638ffa52c0816",
+      "word_count": 879
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/reference.md",
+      "track": "cpp",
+      "topic": "undefined-behavior-optimization-and-tooling",
+      "kind": "reference",
+      "sha256": "80159f976c31a8cc606b4de21ba67ed181123167ebf56988d1e6717c0da67a7a",
+      "word_count": 679
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/tutorial.md",
+      "track": "cpp",
+      "topic": "undefined-behavior-optimization-and-tooling",
+      "kind": "tutorial",
+      "sha256": "9dfc8243259a74fb3f6e41c38682f0c7650ef46b5f7662717baf83cf362a8a40",
+      "word_count": 850
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/interview.md",
+      "track": "cpp",
+      "topic": "undefined-behavior-optimization-and-tooling",
+      "kind": "interview",
+      "sha256": "930e4d9d989dd973db0f35513d1efe25bec4575cfa811365143608a5457703ad",
+      "word_count": 920
+    },
+    {
+      "path": "content/library/csharp/classes-structs-records-and-interfaces/reference.md",
+      "track": "csharp",
+      "topic": "classes-structs-records-and-interfaces",
+      "kind": "reference",
+      "sha256": "3ae10586f0f8842c73a49abacb9b31a87309c20d15b6a0f3e2df5b36dd434f0f",
+      "word_count": 454
+    },
+    {
+      "path": "content/library/csharp/classes-structs-records-and-interfaces/tutorial.md",
+      "track": "csharp",
+      "topic": "classes-structs-records-and-interfaces",
+      "kind": "tutorial",
+      "sha256": "40d99f2a30975146c1e8f5dac27681dd12c804431a04d01da2b755225cb59be6",
+      "word_count": 353
+    },
+    {
+      "path": "content/library/csharp/classes-structs-records-and-interfaces/interview.md",
+      "track": "csharp",
+      "topic": "classes-structs-records-and-interfaces",
+      "kind": "interview",
+      "sha256": "185de362d7794350f0904379277982d098fbf664c4f1f00758c2bc34d695b830",
+      "word_count": 355
+    },
+    {
+      "path": "content/library/csharp/compilation-project-model-and-net-runtime/reference.md",
+      "track": "csharp",
+      "topic": "compilation-project-model-and-net-runtime",
+      "kind": "reference",
+      "sha256": "3a46f11928af250e839c5bc02744a36124fb972dd11b3678589ee3c1b98ae2a1",
+      "word_count": 400
+    },
+    {
+      "path": "content/library/csharp/compilation-project-model-and-net-runtime/tutorial.md",
+      "track": "csharp",
+      "topic": "compilation-project-model-and-net-runtime",
+      "kind": "tutorial",
+      "sha256": "c891aa95a575ba5e873f124db5383b0d51ceef836513eadd482415030b0eb7fa",
+      "word_count": 323
+    },
+    {
+      "path": "content/library/csharp/compilation-project-model-and-net-runtime/interview.md",
+      "track": "csharp",
+      "topic": "compilation-project-model-and-net-runtime",
+      "kind": "interview",
+      "sha256": "1798df4c7edf66cae2af6bda3f269ba6d0d5e79040ddd1b7f860a43f863401b7",
+      "word_count": 299
+    },
+    {
+      "path": "content/library/csharp/control-flow-methods-and-parameters/reference.md",
+      "track": "csharp",
+      "topic": "control-flow-methods-and-parameters",
+      "kind": "reference",
+      "sha256": "cc311c5399f6a37cf3287bd8eaffd135a4fad8fdd6280ad873d540294c28f3c3",
+      "word_count": 406
+    },
+    {
+      "path": "content/library/csharp/control-flow-methods-and-parameters/tutorial.md",
+      "track": "csharp",
+      "topic": "control-flow-methods-and-parameters",
+      "kind": "tutorial",
+      "sha256": "fbc2b1a3755b84aefaf0d8e1b2ca7d7f37688a46aae5eb642d222e34f8ad300a",
+      "word_count": 322
+    },
+    {
+      "path": "content/library/csharp/control-flow-methods-and-parameters/interview.md",
+      "track": "csharp",
+      "topic": "control-flow-methods-and-parameters",
+      "kind": "interview",
+      "sha256": "9f87ada4295d38b840f80ec770938b6663c3f81753a1e4153341733703f81242",
+      "word_count": 337
+    },
+    {
+      "path": "content/library/csharp/delegates-events-and-lambda-expressions/reference.md",
+      "track": "csharp",
+      "topic": "delegates-events-and-lambda-expressions",
+      "kind": "reference",
+      "sha256": "3cb67bdad27d766b925f1f2a068000f3908a34d27f23af8d2cf89f8b84f316fc",
+      "word_count": 418
+    },
+    {
+      "path": "content/library/csharp/delegates-events-and-lambda-expressions/tutorial.md",
+      "track": "csharp",
+      "topic": "delegates-events-and-lambda-expressions",
+      "kind": "tutorial",
+      "sha256": "98a494fc3c85e4d16c08800b712091ea0c53cf87faf5cb4c82bf2d47f49dd6ba",
+      "word_count": 304
+    },
+    {
+      "path": "content/library/csharp/delegates-events-and-lambda-expressions/interview.md",
+      "track": "csharp",
+      "topic": "delegates-events-and-lambda-expressions",
+      "kind": "interview",
+      "sha256": "9a7391369249ba5ff6f292f1df97d2ab41e7ee31cc75f70b111c12ae13124d34",
+      "word_count": 311
+    },
+    {
+      "path": "content/library/csharp/exceptions-resource-disposal-and-using/reference.md",
+      "track": "csharp",
+      "topic": "exceptions-resource-disposal-and-using",
+      "kind": "reference",
+      "sha256": "a7e2aef6d68a546a3a70670745366bed949b9d3d336d6969bc6bb91bf577a0e5",
+      "word_count": 421
+    },
+    {
+      "path": "content/library/csharp/exceptions-resource-disposal-and-using/tutorial.md",
+      "track": "csharp",
+      "topic": "exceptions-resource-disposal-and-using",
+      "kind": "tutorial",
+      "sha256": "393dd828e50df483171c90b11590bd6ee53b5a6f3dac5d1c0045c6bbf0418d17",
+      "word_count": 288
+    },
+    {
+      "path": "content/library/csharp/exceptions-resource-disposal-and-using/interview.md",
+      "track": "csharp",
+      "topic": "exceptions-resource-disposal-and-using",
+      "kind": "interview",
+      "sha256": "7d984bf2f6940613b74008562f540e2511f438d199f2bc0e63a4ac1df71358cf",
+      "word_count": 279
+    },
+    {
+      "path": "content/library/csharp/garbage-collection-spans-and-memory/reference.md",
+      "track": "csharp",
+      "topic": "garbage-collection-spans-and-memory",
+      "kind": "reference",
+      "sha256": "7c68d1b152aced0c5302567c3787bfa980a8415b5155773bdd94c5480359578b",
+      "word_count": 393
+    },
+    {
+      "path": "content/library/csharp/garbage-collection-spans-and-memory/tutorial.md",
+      "track": "csharp",
+      "topic": "garbage-collection-spans-and-memory",
+      "kind": "tutorial",
+      "sha256": "7ca3acea77fe4dda33f9dc7aaef744149d14fb5cd4c4e565e7c416df256e4008",
+      "word_count": 302
+    },
+    {
+      "path": "content/library/csharp/garbage-collection-spans-and-memory/interview.md",
+      "track": "csharp",
+      "topic": "garbage-collection-spans-and-memory",
+      "kind": "interview",
+      "sha256": "83d75c30109dfe4a0b53f9631f0f7c22aad9ecde3511449c8bf2afc02b9bf502",
+      "word_count": 308
+    },
+    {
+      "path": "content/library/csharp/generics-collections-and-linq/reference.md",
+      "track": "csharp",
+      "topic": "generics-collections-and-linq",
+      "kind": "reference",
+      "sha256": "c234fc67e41635fae5b405edb34439617f4216b7195c379371757189314cc75a",
+      "word_count": 387
+    },
+    {
+      "path": "content/library/csharp/generics-collections-and-linq/tutorial.md",
+      "track": "csharp",
+      "topic": "generics-collections-and-linq",
+      "kind": "tutorial",
+      "sha256": "b27d82b720a02c475abeb3c236b0850491d87eef78bbd45a5e884110923c1db3",
+      "word_count": 302
+    },
+    {
+      "path": "content/library/csharp/generics-collections-and-linq/interview.md",
+      "track": "csharp",
+      "topic": "generics-collections-and-linq",
+      "kind": "interview",
+      "sha256": "d1bcd3147e727ba540c59b16214dada96fa916650aa1e2c134c2cfe66a82ff09",
+      "word_count": 305
+    },
+    {
+      "path": "content/library/csharp/inheritance-polymorphism-and-pattern-matching/reference.md",
+      "track": "csharp",
+      "topic": "inheritance-polymorphism-and-pattern-matching",
+      "kind": "reference",
+      "sha256": "3a480d5fe211b0dd326245d87c4a79d154459e1bdfe4c384a5d64e0b33a22e62",
+      "word_count": 415
+    },
+    {
+      "path": "content/library/csharp/inheritance-polymorphism-and-pattern-matching/tutorial.md",
+      "track": "csharp",
+      "topic": "inheritance-polymorphism-and-pattern-matching",
+      "kind": "tutorial",
+      "sha256": "041b3c3aad7fd2cac2adb5b309fb1fb528324d01af735ff0459402c497e88002",
+      "word_count": 335
+    },
+    {
+      "path": "content/library/csharp/inheritance-polymorphism-and-pattern-matching/interview.md",
+      "track": "csharp",
+      "topic": "inheritance-polymorphism-and-pattern-matching",
+      "kind": "interview",
+      "sha256": "1b000f795397edc5994428cc94d0d3f17da84680aaf43ddf68678b5ac06a0773",
+      "word_count": 333
+    },
+    {
+      "path": "content/library/csharp/nullable-reference-types-and-type-system/reference.md",
+      "track": "csharp",
+      "topic": "nullable-reference-types-and-type-system",
+      "kind": "reference",
+      "sha256": "b8c927b6acb45fbc4feb0a36b18eebb6ae5bc8dbbf37793a4805a63862a28155",
+      "word_count": 373
+    },
+    {
+      "path": "content/library/csharp/nullable-reference-types-and-type-system/tutorial.md",
+      "track": "csharp",
+      "topic": "nullable-reference-types-and-type-system",
+      "kind": "tutorial",
+      "sha256": "c02eb4afa23709c1c8d2b557fdf77e099bea790bba8e335378603480fe406a66",
+      "word_count": 284
+    },
+    {
+      "path": "content/library/csharp/nullable-reference-types-and-type-system/interview.md",
+      "track": "csharp",
+      "topic": "nullable-reference-types-and-type-system",
+      "kind": "interview",
+      "sha256": "6f6eea63458000e4b3ffbe6df216550e2cae480d72d6473d21294b52fefb7a16",
+      "word_count": 292
+    },
+    {
+      "path": "content/library/csharp/reflection-attributes-and-performance/reference.md",
+      "track": "csharp",
+      "topic": "reflection-attributes-and-performance",
+      "kind": "reference",
+      "sha256": "12b3b5a8010f13d55e8ed005689e02494ee777a96b9d129bf13447ce76493d9b",
+      "word_count": 427
+    },
+    {
+      "path": "content/library/csharp/reflection-attributes-and-performance/tutorial.md",
+      "track": "csharp",
+      "topic": "reflection-attributes-and-performance",
+      "kind": "tutorial",
+      "sha256": "7389ba7da754b00b66da8b6f8f29963ddb5f01fc3570d5beee56407926beaf59",
+      "word_count": 338
+    },
+    {
+      "path": "content/library/csharp/reflection-attributes-and-performance/interview.md",
+      "track": "csharp",
+      "topic": "reflection-attributes-and-performance",
+      "kind": "interview",
+      "sha256": "42c364a9a0d12d473300bd418dd66f2fd399b48c821254b8b29d3bdddc179125",
+      "word_count": 332
+    },
+    {
+      "path": "content/library/csharp/tasks-async-await-and-concurrency/reference.md",
+      "track": "csharp",
+      "topic": "tasks-async-await-and-concurrency",
+      "kind": "reference",
+      "sha256": "ccc7a8b88c9d726cbe4a939e1a09f062883631ba7e58e8bd65ee4379cfa5f4f2",
+      "word_count": 401
+    },
+    {
+      "path": "content/library/csharp/tasks-async-await-and-concurrency/tutorial.md",
+      "track": "csharp",
+      "topic": "tasks-async-await-and-concurrency",
+      "kind": "tutorial",
+      "sha256": "4460994c677c8182ff5a9f5aa7c843e8decc471cd30410b1e7a5cb9cf21dfa00",
+      "word_count": 299
+    },
+    {
+      "path": "content/library/csharp/tasks-async-await-and-concurrency/interview.md",
+      "track": "csharp",
+      "topic": "tasks-async-await-and-concurrency",
+      "kind": "interview",
+      "sha256": "50f676c45fbe6a446fab2594a14a02b015093387d0b2b23f93462fe491eff859",
+      "word_count": 318
+    },
+    {
+      "path": "content/library/csharp/types-variables-conversions-and-operators/reference.md",
+      "track": "csharp",
+      "topic": "types-variables-conversions-and-operators",
+      "kind": "reference",
+      "sha256": "95c00662d12bd7cff80deae5f669fadaf19e25ba354eff349778ae54e49e1b09",
+      "word_count": 409
+    },
+    {
+      "path": "content/library/csharp/types-variables-conversions-and-operators/tutorial.md",
+      "track": "csharp",
+      "topic": "types-variables-conversions-and-operators",
+      "kind": "tutorial",
+      "sha256": "2e994ae2fc145cac70891c7bd606c8edbbdbac163127290d87d66b3c3d26f936",
+      "word_count": 328
+    },
+    {
+      "path": "content/library/csharp/types-variables-conversions-and-operators/interview.md",
+      "track": "csharp",
+      "topic": "types-variables-conversions-and-operators",
+      "kind": "interview",
+      "sha256": "468a9d9a509bacec7fc3f6de95a007ca960ddf6449309ac98bf2afc8779be7a4",
+      "word_count": 312
+    },
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/reference.md",
+      "track": "dart",
+      "topic": "classes-mixins-extensions-and-enums",
+      "kind": "reference",
+      "sha256": "9c77fc1d16b8a4a428af596244b98c5a047e7f07869e5a078b2dae6a741aa0f2",
+      "word_count": 698
+    },
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/tutorial.md",
+      "track": "dart",
+      "topic": "classes-mixins-extensions-and-enums",
+      "kind": "tutorial",
+      "sha256": "04138356efaa3431ab2bc4cff7f1d8095231e634d9502ea65ffec9f01343f44e",
+      "word_count": 671
+    },
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/interview.md",
+      "track": "dart",
+      "topic": "classes-mixins-extensions-and-enums",
+      "kind": "interview",
+      "sha256": "387f8019359312d5a512cca297af21e8a2f66d4abc0527c08af7f9a4aae55af5",
+      "word_count": 722
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/reference.md",
+      "track": "dart",
+      "topic": "collections-records-and-iterables",
+      "kind": "reference",
+      "sha256": "a51ae5766d94658bffc17152cd8231acc5602fee7f97a7c17a085e6d947279d7",
+      "word_count": 716
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/tutorial.md",
+      "track": "dart",
+      "topic": "collections-records-and-iterables",
+      "kind": "tutorial",
+      "sha256": "b04aca58575739df4f00d41bd3ed3ab84c78a81f9c099a2f84d07435e3032a75",
+      "word_count": 650
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/interview.md",
+      "track": "dart",
+      "topic": "collections-records-and-iterables",
+      "kind": "interview",
+      "sha256": "98a7a2cb1754749adc671505237bd0697d802948b6eb03d6cfbfe214af29e6bf",
+      "word_count": 692
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/reference.md",
+      "track": "dart",
+      "topic": "dart-sdk-project-structure-and-execution",
+      "kind": "reference",
+      "sha256": "f46323c1ad118eb37585484e99afd2409318ed9820faf9623f86a70505f95880",
+      "word_count": 756
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/tutorial.md",
+      "track": "dart",
+      "topic": "dart-sdk-project-structure-and-execution",
+      "kind": "tutorial",
+      "sha256": "b0f88adbbcda19b2531df6e5c6997988881571b16877e049e7ded048090e2ffd",
+      "word_count": 671
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/interview.md",
+      "track": "dart",
+      "topic": "dart-sdk-project-structure-and-execution",
+      "kind": "interview",
+      "sha256": "de25b11cce932ee5568a650dee7cdc76baabd58b5bbfbfcd0aa6b683df7e4e31",
+      "word_count": 720
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/reference.md",
+      "track": "dart",
+      "topic": "exceptions-and-asynchronous-errors",
+      "kind": "reference",
+      "sha256": "283efafea1298e0e590b8ea5e99ae52bf29bd2e584d4588b86ad9657f1191d97",
+      "word_count": 781
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/tutorial.md",
+      "track": "dart",
+      "topic": "exceptions-and-asynchronous-errors",
+      "kind": "tutorial",
+      "sha256": "3a4c28e3c5aeae361ab257aa7c680ad228f34c204ff1ca85e4f3685169f5d85d",
+      "word_count": 672
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/interview.md",
+      "track": "dart",
+      "topic": "exceptions-and-asynchronous-errors",
+      "kind": "interview",
+      "sha256": "5c6d83d46b8a010f7aa4d3cc7ef98c5ba7bd85db60057617726713067d9a10a1",
+      "word_count": 763
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/reference.md",
+      "track": "dart",
+      "topic": "functions-lexical-scope-and-closures",
+      "kind": "reference",
+      "sha256": "777e76db9427a4eb752861b27f378bdc6ccfd65497b949b4cecf286372702108",
+      "word_count": 743
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/tutorial.md",
+      "track": "dart",
+      "topic": "functions-lexical-scope-and-closures",
+      "kind": "tutorial",
+      "sha256": "8ba33a27a66792c5459127096864e567c88c7e93675886bb402898a8d1e3d3cf",
+      "word_count": 648
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/interview.md",
+      "track": "dart",
+      "topic": "functions-lexical-scope-and-closures",
+      "kind": "interview",
+      "sha256": "52744b8fb172d8aaba493847f69197b9374d6c038d6e32ac7d07c69ae5c4d7c8",
+      "word_count": 722
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/reference.md",
+      "track": "dart",
+      "topic": "futures-async-await-and-streams",
+      "kind": "reference",
+      "sha256": "cb298fcc705554c3999359b11c38299db00dc5c92a44263fa31b0403ce816e2c",
+      "word_count": 786
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/tutorial.md",
+      "track": "dart",
+      "topic": "futures-async-await-and-streams",
+      "kind": "tutorial",
+      "sha256": "a725842d7f3c25ddfb78cbf7f26dde8fcb6058cf64a674802cfb441d42fcf128",
+      "word_count": 718
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/interview.md",
+      "track": "dart",
+      "topic": "futures-async-await-and-streams",
+      "kind": "interview",
+      "sha256": "c441f7c573afbaa65488b6925b9fd71024e705e5c260ea9a5d3f28c9269a1a39",
+      "word_count": 771
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/reference.md",
+      "track": "dart",
+      "topic": "generics-and-type-system",
+      "kind": "reference",
+      "sha256": "0a5b830806035044e9f5522324c838ffce659970690aa148ff906eecae0f907a",
+      "word_count": 788
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/tutorial.md",
+      "track": "dart",
+      "topic": "generics-and-type-system",
+      "kind": "tutorial",
+      "sha256": "0004e4c88f17f5c67c534706955a9a6f7e05f3491fa6cb0c57bd442c15746e34",
+      "word_count": 664
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/interview.md",
+      "track": "dart",
+      "topic": "generics-and-type-system",
+      "kind": "interview",
+      "sha256": "a418e7e7f706224339d5809e5aa3a0afb1092d4b09a09bca5952fcc2d8c1b848",
+      "word_count": 755
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/reference.md",
+      "track": "dart",
+      "topic": "interop-performance-and-testing",
+      "kind": "reference",
+      "sha256": "0a1ded589d58b50d69cffa46d738268ff4713bc602f0df4a8fefa5dbb82f9afa",
+      "word_count": 769
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/tutorial.md",
+      "track": "dart",
+      "topic": "interop-performance-and-testing",
+      "kind": "tutorial",
+      "sha256": "4044f4792e346d958b6a4d33070614e80dd78fb49a84a6eec456eb90d5686949",
+      "word_count": 704
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/interview.md",
+      "track": "dart",
+      "topic": "interop-performance-and-testing",
+      "kind": "interview",
+      "sha256": "20bffac0319ecf565ec66e4812c1704d7e9a3ce6962d758c3587ce600d6128f5",
+      "word_count": 748
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/reference.md",
+      "track": "dart",
+      "topic": "isolates-and-concurrency",
+      "kind": "reference",
+      "sha256": "8591c47a23a6dc8ee32b39569ac0ea7649422313fcfda7f1bc56a6b988a73119",
+      "word_count": 756
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/tutorial.md",
+      "track": "dart",
+      "topic": "isolates-and-concurrency",
+      "kind": "tutorial",
+      "sha256": "438d0ef5433808ab1c4fb5f9ec640ecac87fdff98a5a38ac85673818608f26d1",
+      "word_count": 635
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/interview.md",
+      "track": "dart",
+      "topic": "isolates-and-concurrency",
+      "kind": "interview",
+      "sha256": "7b2d6764f6d5499fe39339ff4b0c8c5041e6963ca80e93925dc6ca67046101f2",
+      "word_count": 715
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/reference.md",
+      "track": "dart",
+      "topic": "libraries-packages-and-pub-tooling",
+      "kind": "reference",
+      "sha256": "32771b9ffc01e6781233e95bbe4805c7a7f016c0acf2961147cffc17ef69cb4d",
+      "word_count": 743
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/tutorial.md",
+      "track": "dart",
+      "topic": "libraries-packages-and-pub-tooling",
+      "kind": "tutorial",
+      "sha256": "fba2a227ff5d1f7b75426ef174db301bc86a38660ec152135e1d4df8b2813ce1",
+      "word_count": 650
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/interview.md",
+      "track": "dart",
+      "topic": "libraries-packages-and-pub-tooling",
+      "kind": "interview",
+      "sha256": "19acc56d8e9e2879d54bc8b3da4b4323b84def1babd3ca4483041a8a2dae31e4",
+      "word_count": 724
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/reference.md",
+      "track": "dart",
+      "topic": "operators-control-flow-and-pattern-matching",
+      "kind": "reference",
+      "sha256": "69617a09995c48cbe5fc68b538321ad00b79ec61f71dde10fa0da319b5cc1cc0",
+      "word_count": 708
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/tutorial.md",
+      "track": "dart",
+      "topic": "operators-control-flow-and-pattern-matching",
+      "kind": "tutorial",
+      "sha256": "5321ee215d91eb3d02c618ebb12ee2af8a91e3399f1b5a4cabd5c34152b8bc92",
+      "word_count": 624
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/interview.md",
+      "track": "dart",
+      "topic": "operators-control-flow-and-pattern-matching",
+      "kind": "interview",
+      "sha256": "3ec6e1144db05734779567c9e4a188f91a9d9d2c9b2701fff5e9ffb4375a0aaf",
+      "word_count": 692
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/reference.md",
+      "track": "dart",
+      "topic": "variables-built-in-types-and-null-safety",
+      "kind": "reference",
+      "sha256": "511536c78acf7d4d9f8b80e7a118fac5e1a3369057ca6d876c444d0b4208d524",
+      "word_count": 1548
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/tutorial.md",
+      "track": "dart",
+      "topic": "variables-built-in-types-and-null-safety",
+      "kind": "tutorial",
+      "sha256": "c0978236d7bc47762da69538907da1de4b51ded5b77528c4eacf9e604bc43f42",
+      "word_count": 993
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/interview.md",
+      "track": "dart",
+      "topic": "variables-built-in-types-and-null-safety",
+      "kind": "interview",
+      "sha256": "b09ad7cfda16d72a6a98619cf1c5ae1d6962a6e875757d91930a8b7292d9424a",
+      "word_count": 1175
+    },
+    {
+      "path": "content/library/go/arrays-slices-maps-and-strings/reference.md",
+      "track": "go",
+      "topic": "arrays-slices-maps-and-strings",
+      "kind": "reference",
+      "sha256": "029ba4882d68099c4d5b0bb2991afb32eb767d2de0e7e85d8b78ba76358483ce",
+      "word_count": 544
+    },
+    {
+      "path": "content/library/go/arrays-slices-maps-and-strings/tutorial.md",
+      "track": "go",
+      "topic": "arrays-slices-maps-and-strings",
+      "kind": "tutorial",
+      "sha256": "05411c89284d2f079246adc112058120e09118d20b547ea47b14cc761551ed24",
+      "word_count": 475
+    },
+    {
+      "path": "content/library/go/arrays-slices-maps-and-strings/interview.md",
+      "track": "go",
+      "topic": "arrays-slices-maps-and-strings",
+      "kind": "interview",
+      "sha256": "f028eb06be97b87074650c2911814a4bede5b68e5b4c99e2cc5fd906a6bacfb3",
+      "word_count": 382
+    },
+    {
+      "path": "content/library/go/context-networking-and-standard-library/reference.md",
+      "track": "go",
+      "topic": "context-networking-and-standard-library",
+      "kind": "reference",
+      "sha256": "2252a2bb159bd4d431e2732b96e83a4a95caf586934930fb50ee5ad68cb8f123",
+      "word_count": 527
+    },
+    {
+      "path": "content/library/go/context-networking-and-standard-library/tutorial.md",
+      "track": "go",
+      "topic": "context-networking-and-standard-library",
+      "kind": "tutorial",
+      "sha256": "84e1da9b056517f8354e99ca183d8832a1ff8c71b65d2fadd251022a2112ac5d",
+      "word_count": 468
+    },
+    {
+      "path": "content/library/go/context-networking-and-standard-library/interview.md",
+      "track": "go",
+      "topic": "context-networking-and-standard-library",
+      "kind": "interview",
+      "sha256": "af5ecc813a0cbd674fc0ba98249f4c0d7662d5d1d2c26c5f6b42f53a58ff510c",
+      "word_count": 377
+    },
+    {
+      "path": "content/library/go/control-flow-functions-and-multiple-returns/reference.md",
+      "track": "go",
+      "topic": "control-flow-functions-and-multiple-returns",
+      "kind": "reference",
+      "sha256": "5e03826284c13553cb15bb468d294066933615040f91417f2bc11642afce85d0",
+      "word_count": 524
+    },
+    {
+      "path": "content/library/go/control-flow-functions-and-multiple-returns/tutorial.md",
+      "track": "go",
+      "topic": "control-flow-functions-and-multiple-returns",
+      "kind": "tutorial",
+      "sha256": "cebd75501e8168d38cc426d5d6086f9a3063cb54220aa0e96fea75bdfaac6c72",
+      "word_count": 453
+    },
+    {
+      "path": "content/library/go/control-flow-functions-and-multiple-returns/interview.md",
+      "track": "go",
+      "topic": "control-flow-functions-and-multiple-returns",
+      "kind": "interview",
+      "sha256": "958597396c0765673e5b998ef5ed4c01ac76dc5b69bb263bb556d94b0c9e871a",
+      "word_count": 365
+    },
+    {
+      "path": "content/library/go/declarations-types-and-zero-values/reference.md",
+      "track": "go",
+      "topic": "declarations-types-and-zero-values",
+      "kind": "reference",
+      "sha256": "319e6b67cae782ea57f096dbb5b4fed5d1459faabbff8dec346fb0cc54a111f2",
+      "word_count": 505
+    },
+    {
+      "path": "content/library/go/declarations-types-and-zero-values/tutorial.md",
+      "track": "go",
+      "topic": "declarations-types-and-zero-values",
+      "kind": "tutorial",
+      "sha256": "315232051e662a9bdd209f2d188a8e38c485d568e79bc074cae93e504784b085",
+      "word_count": 447
+    },
+    {
+      "path": "content/library/go/declarations-types-and-zero-values/interview.md",
+      "track": "go",
+      "topic": "declarations-types-and-zero-values",
+      "kind": "interview",
+      "sha256": "095eaa82664f854e5fb7db8b062a28aa97a53bca818cc36c4789f8f8b372f538",
+      "word_count": 400
+    },
+    {
+      "path": "content/library/go/errors-panic-and-recover/reference.md",
+      "track": "go",
+      "topic": "errors-panic-and-recover",
+      "kind": "reference",
+      "sha256": "6e787561416e1c6561dc085bb0dd2f7796e2610120acd207151d02663db6050f",
+      "word_count": 569
+    },
+    {
+      "path": "content/library/go/errors-panic-and-recover/tutorial.md",
+      "track": "go",
+      "topic": "errors-panic-and-recover",
+      "kind": "tutorial",
+      "sha256": "f8449549c1d562035af8c9c198800c0b2c4d2008a4c37db94f0dc2e60516aca6",
+      "word_count": 516
+    },
+    {
+      "path": "content/library/go/errors-panic-and-recover/interview.md",
+      "track": "go",
+      "topic": "errors-panic-and-recover",
+      "kind": "interview",
+      "sha256": "7c6d1da27732daec10ab6512b66f4a9fda6d9f61ba51fe77873b23d354f5473c",
+      "word_count": 397
+    },
+    {
+      "path": "content/library/go/go-toolchain-workspace-and-package-structure/reference.md",
+      "track": "go",
+      "topic": "go-toolchain-workspace-and-package-structure",
+      "kind": "reference",
+      "sha256": "c3d30a335a09a0b73b875aaa1d24de4a6f233e29ae4695cd2a551fefde59c584",
+      "word_count": 512
+    },
+    {
+      "path": "content/library/go/go-toolchain-workspace-and-package-structure/tutorial.md",
+      "track": "go",
+      "topic": "go-toolchain-workspace-and-package-structure",
+      "kind": "tutorial",
+      "sha256": "c401d747cab0c502d8ffad9c70156af972981e41dc0f6de9a62c39f8a150ba4f",
+      "word_count": 479
+    },
+    {
+      "path": "content/library/go/go-toolchain-workspace-and-package-structure/interview.md",
+      "track": "go",
+      "topic": "go-toolchain-workspace-and-package-structure",
+      "kind": "interview",
+      "sha256": "7ef7bc236d772a8ba1f926354784b8e3c80e0b54f314ded47faf07813deeab88",
+      "word_count": 452
+    },
+    {
+      "path": "content/library/go/goroutines-channels-and-select/reference.md",
+      "track": "go",
+      "topic": "goroutines-channels-and-select",
+      "kind": "reference",
+      "sha256": "59ce10125109a96d9d104abf77a070013f59127f3e0b5cb90a810e7ee7b9bd92",
+      "word_count": 480
+    },
+    {
+      "path": "content/library/go/goroutines-channels-and-select/tutorial.md",
+      "track": "go",
+      "topic": "goroutines-channels-and-select",
+      "kind": "tutorial",
+      "sha256": "0f6392f53e608610fdef400d3ad2e4a8163655cdbab8c16ceaec7ef0df6fa7e8",
+      "word_count": 405
+    },
+    {
+      "path": "content/library/go/goroutines-channels-and-select/interview.md",
+      "track": "go",
+      "topic": "goroutines-channels-and-select",
+      "kind": "interview",
+      "sha256": "35ef2f7923ad85683872781f08b3cf8b454c7cf0a7fde5ff582dc8c138ed704b",
+      "word_count": 356
+    },
+    {
+      "path": "content/library/go/interfaces-and-type-assertions/reference.md",
+      "track": "go",
+      "topic": "interfaces-and-type-assertions",
+      "kind": "reference",
+      "sha256": "5f4811c5b16592778b60d9ff35a3926cd4809489b1b66e3a9520e32b18018a56",
+      "word_count": 540
+    },
+    {
+      "path": "content/library/go/interfaces-and-type-assertions/tutorial.md",
+      "track": "go",
+      "topic": "interfaces-and-type-assertions",
+      "kind": "tutorial",
+      "sha256": "eae2322a5c383077580abb76a8251c17cbe100f71e119ddd1ef9438dd783e970",
+      "word_count": 460
+    },
+    {
+      "path": "content/library/go/interfaces-and-type-assertions/interview.md",
+      "track": "go",
+      "topic": "interfaces-and-type-assertions",
+      "kind": "interview",
+      "sha256": "563ca9cc8c3ff92ac7c075983ccea8921257f1bd0163b3e89cfbb62edb870030",
+      "word_count": 368
+    },
+    {
+      "path": "content/library/go/packages-modules-and-dependency-management/reference.md",
+      "track": "go",
+      "topic": "packages-modules-and-dependency-management",
+      "kind": "reference",
+      "sha256": "526a2a2d389a856e9cb3928079e6ab0ce51bf6ccb447ec123b714b8f5a2d0eef",
+      "word_count": 509
+    },
+    {
+      "path": "content/library/go/packages-modules-and-dependency-management/tutorial.md",
+      "track": "go",
+      "topic": "packages-modules-and-dependency-management",
+      "kind": "tutorial",
+      "sha256": "abed2f4840b0ae58f38311155a3801c513a4388f146e5a53fcf3698d66d04d5d",
+      "word_count": 444
+    },
+    {
+      "path": "content/library/go/packages-modules-and-dependency-management/interview.md",
+      "track": "go",
+      "topic": "packages-modules-and-dependency-management",
+      "kind": "interview",
+      "sha256": "631a72ec00123bce63d42ad161af32f61f245b47f7439c7238fdac89b1bd4c5c",
+      "word_count": 404
+    },
+    {
+      "path": "content/library/go/structs-methods-and-embedding/reference.md",
+      "track": "go",
+      "topic": "structs-methods-and-embedding",
+      "kind": "reference",
+      "sha256": "fa2ca7c20b31f1769409edfdfcf97a9e360ab2bf8cbfd24d96793c3b10ae6a9c",
+      "word_count": 472
+    },
+    {
+      "path": "content/library/go/structs-methods-and-embedding/tutorial.md",
+      "track": "go",
+      "topic": "structs-methods-and-embedding",
+      "kind": "tutorial",
+      "sha256": "af83e535475de2571eec65005be75b5131438eb45f07b710d2c6f74fa46adcd7",
+      "word_count": 438
+    },
+    {
+      "path": "content/library/go/structs-methods-and-embedding/interview.md",
+      "track": "go",
+      "topic": "structs-methods-and-embedding",
+      "kind": "interview",
+      "sha256": "d7844daa770287b3d0c1ca961b30985c3b463610d176b3b12e0d2d1354e07dc9",
+      "word_count": 360
+    },
+    {
+      "path": "content/library/go/synchronization-and-memory-model/reference.md",
+      "track": "go",
+      "topic": "synchronization-and-memory-model",
+      "kind": "reference",
+      "sha256": "c5c78075fc73556a8feee3fccb83ad914a0460ffaf776816aee5611677590d8a",
+      "word_count": 487
+    },
+    {
+      "path": "content/library/go/synchronization-and-memory-model/tutorial.md",
+      "track": "go",
+      "topic": "synchronization-and-memory-model",
+      "kind": "tutorial",
+      "sha256": "8e49b90384bf0bd3624a6c00d63e257098ed11c03be235404b240b03552b240a",
+      "word_count": 436
+    },
+    {
+      "path": "content/library/go/synchronization-and-memory-model/interview.md",
+      "track": "go",
+      "topic": "synchronization-and-memory-model",
+      "kind": "interview",
+      "sha256": "512bdc0cebb83448bd55026e314d601cfd40d425862dae426180c8b5c52b6e6a",
+      "word_count": 402
+    },
+    {
+      "path": "content/library/go/testing-profiling-and-tooling/reference.md",
+      "track": "go",
+      "topic": "testing-profiling-and-tooling",
+      "kind": "reference",
+      "sha256": "b26b901075c590f123d6950db9a35ce02a7932076869be98d3e740bbb0235902",
+      "word_count": 589
+    },
+    {
+      "path": "content/library/go/testing-profiling-and-tooling/tutorial.md",
+      "track": "go",
+      "topic": "testing-profiling-and-tooling",
+      "kind": "tutorial",
+      "sha256": "e46eefaf89e4dc169cfc1c1bd7c78c8348d640889c51701cbf68ffba14e19a88",
+      "word_count": 530
+    },
+    {
+      "path": "content/library/go/testing-profiling-and-tooling/interview.md",
+      "track": "go",
+      "topic": "testing-profiling-and-tooling",
+      "kind": "interview",
+      "sha256": "f6cf14faade793765391f495c5141cb4d5c5001d33b41d10fb2a01bc726bfa05",
+      "word_count": 398
+    },
+    {
+      "path": "content/library/java/classes-objects-constructors-and-records/reference.md",
+      "track": "java",
+      "topic": "classes-objects-constructors-and-records",
+      "kind": "reference",
+      "sha256": "93ee348ad8f4c7ed5eab6fd2f6e8faff6fac154fb24b81e8b95e231bb7eebc3e",
+      "word_count": 364
+    },
+    {
+      "path": "content/library/java/classes-objects-constructors-and-records/tutorial.md",
+      "track": "java",
+      "topic": "classes-objects-constructors-and-records",
+      "kind": "tutorial",
+      "sha256": "06a42f2d7beb26166bee7744e37c0cca910fb7e54b26b7b240468bcf0e719dc6",
+      "word_count": 368
+    },
+    {
+      "path": "content/library/java/classes-objects-constructors-and-records/interview.md",
+      "track": "java",
+      "topic": "classes-objects-constructors-and-records",
+      "kind": "interview",
+      "sha256": "e1e168eb2caf3ec775451bf4336f61de6bab699a73543cdfa63d0d01f58b674c",
+      "word_count": 384
+    },
+    {
+      "path": "content/library/java/concurrency-threads-and-virtual-threads/reference.md",
+      "track": "java",
+      "topic": "concurrency-threads-and-virtual-threads",
+      "kind": "reference",
+      "sha256": "45a34d0d3d0798aad3555bfe23c72e34f5ef1fbec21305bc74e93bcb1feba992",
+      "word_count": 378
+    },
+    {
+      "path": "content/library/java/concurrency-threads-and-virtual-threads/tutorial.md",
+      "track": "java",
+      "topic": "concurrency-threads-and-virtual-threads",
+      "kind": "tutorial",
+      "sha256": "dbf113558ebdfa4b7478c190859290a55c0049d3c45355c1b1d2006c5b9f1e7f",
+      "word_count": 378
+    },
+    {
+      "path": "content/library/java/concurrency-threads-and-virtual-threads/interview.md",
+      "track": "java",
+      "topic": "concurrency-threads-and-virtual-threads",
+      "kind": "interview",
+      "sha256": "8dc6b626cc967448192c51628abc47e09c27100d851a71d07ce0ae0c3a7eff69",
+      "word_count": 409
+    },
+    {
+      "path": "content/library/java/control-flow-arrays-and-strings/reference.md",
+      "track": "java",
+      "topic": "control-flow-arrays-and-strings",
+      "kind": "reference",
+      "sha256": "6ddb38cc8d504d6c14bbaa95a9e4a4a072d005b72ff2cbe9db5ddbcbb7609cc2",
+      "word_count": 385
+    },
+    {
+      "path": "content/library/java/control-flow-arrays-and-strings/tutorial.md",
+      "track": "java",
+      "topic": "control-flow-arrays-and-strings",
+      "kind": "tutorial",
+      "sha256": "f05968feb0c4ae047498c77337d8632bc92bc50b1f8d21fdf6cdfc5e97de2e70",
+      "word_count": 388
+    },
+    {
+      "path": "content/library/java/control-flow-arrays-and-strings/interview.md",
+      "track": "java",
+      "topic": "control-flow-arrays-and-strings",
+      "kind": "interview",
+      "sha256": "47fc12da55baa14cf2aee0036b0c0a9c7ec926076a3fe3f724791a2678b26195",
+      "word_count": 409
+    },
+    {
+      "path": "content/library/java/exceptions-packages-and-access-control/reference.md",
+      "track": "java",
+      "topic": "exceptions-packages-and-access-control",
+      "kind": "reference",
+      "sha256": "6d1e8a2ec4f82a930255df3315bc8a3e1479a67d87bcc9cb1295fbb92966aaf0",
+      "word_count": 378
+    },
+    {
+      "path": "content/library/java/exceptions-packages-and-access-control/tutorial.md",
+      "track": "java",
+      "topic": "exceptions-packages-and-access-control",
+      "kind": "tutorial",
+      "sha256": "a0a39de6dadc86e4faa835cd235633113ed7aaada72d50f8fb33bba31e7bdaa2",
+      "word_count": 396
+    },
+    {
+      "path": "content/library/java/exceptions-packages-and-access-control/interview.md",
+      "track": "java",
+      "topic": "exceptions-packages-and-access-control",
+      "kind": "interview",
+      "sha256": "3e516561a120dea6f09b758a37d5d3dfc2111e6b6b786f48f18f31b486d08445",
+      "word_count": 406
+    },
+    {
+      "path": "content/library/java/garbage-collection-and-performance-tuning/reference.md",
+      "track": "java",
+      "topic": "garbage-collection-and-performance-tuning",
+      "kind": "reference",
+      "sha256": "6e9f02f550cfd41e1b89400226f524be0456f45d6a1a3ca82360b941b0c572cf",
+      "word_count": 365
+    },
+    {
+      "path": "content/library/java/garbage-collection-and-performance-tuning/tutorial.md",
+      "track": "java",
+      "topic": "garbage-collection-and-performance-tuning",
+      "kind": "tutorial",
+      "sha256": "9a0a133e920d3b0c9907eccb022e58e8604940ab1276bd4077087d607c6a5a34",
+      "word_count": 367
+    },
+    {
+      "path": "content/library/java/garbage-collection-and-performance-tuning/interview.md",
+      "track": "java",
+      "topic": "garbage-collection-and-performance-tuning",
+      "kind": "interview",
+      "sha256": "4e6964c4afa5afa643096304f22cebfac35fbc6014e1e68f2441b67765453cad",
+      "word_count": 373
+    },
+    {
+      "path": "content/library/java/generics-and-collections-framework/reference.md",
+      "track": "java",
+      "topic": "generics-and-collections-framework",
+      "kind": "reference",
+      "sha256": "d84a6cd76fe42916bbd5657a80298ccc70b19e459c11b1c9caab985a5fd950d0",
+      "word_count": 396
+    },
+    {
+      "path": "content/library/java/generics-and-collections-framework/tutorial.md",
+      "track": "java",
+      "topic": "generics-and-collections-framework",
+      "kind": "tutorial",
+      "sha256": "7ec38bea211a896cd3f2c0bfc4c4337d7d4eedcee2c3a1f4e17b36937c3a665a",
+      "word_count": 386
+    },
+    {
+      "path": "content/library/java/generics-and-collections-framework/interview.md",
+      "track": "java",
+      "topic": "generics-and-collections-framework",
+      "kind": "interview",
+      "sha256": "9666183a9be32c9a1ef2a098dc3806941f8e7b6080a034069b5284f5d7d34605",
+      "word_count": 407
+    },
+    {
+      "path": "content/library/java/inheritance-interfaces-and-polymorphism/reference.md",
+      "track": "java",
+      "topic": "inheritance-interfaces-and-polymorphism",
+      "kind": "reference",
+      "sha256": "21b4c3215290d8716a3c3805be6fddf5c370d6a308dc193bc99737aa2bceb695",
+      "word_count": 341
+    },
+    {
+      "path": "content/library/java/inheritance-interfaces-and-polymorphism/tutorial.md",
+      "track": "java",
+      "topic": "inheritance-interfaces-and-polymorphism",
+      "kind": "tutorial",
+      "sha256": "159fb89ddcd63378ec24d4f5020ad1dd26f8fbf42a43f70b7aa9788388c6dbae",
+      "word_count": 352
+    },
+    {
+      "path": "content/library/java/inheritance-interfaces-and-polymorphism/interview.md",
+      "track": "java",
+      "topic": "inheritance-interfaces-and-polymorphism",
+      "kind": "interview",
+      "sha256": "9a56494442a89d17a549f730eb60a842665e9c557ff76793672495b2eb41191d",
+      "word_count": 372
+    },
+    {
+      "path": "content/library/java/jdk-source-files-and-program-execution/reference.md",
+      "track": "java",
+      "topic": "jdk-source-files-and-program-execution",
+      "kind": "reference",
+      "sha256": "f3a8413584fe0da59bf73bb94810e853fb1455db7e8665579c16daa456e3c6c3",
+      "word_count": 377
+    },
+    {
+      "path": "content/library/java/jdk-source-files-and-program-execution/tutorial.md",
+      "track": "java",
+      "topic": "jdk-source-files-and-program-execution",
+      "kind": "tutorial",
+      "sha256": "589f033bc4b156668064bb4632a3049e0474da997c3384cc0be2bf06c64433ad",
+      "word_count": 351
+    },
+    {
+      "path": "content/library/java/jdk-source-files-and-program-execution/interview.md",
+      "track": "java",
+      "topic": "jdk-source-files-and-program-execution",
+      "kind": "interview",
+      "sha256": "2fdbcba451555a4e2a492a6c82699f93785e8ff9d5c515e79c5b26a2cba330e7",
+      "word_count": 375
+    },
+    {
+      "path": "content/library/java/jvm-class-loading-and-memory-areas/reference.md",
+      "track": "java",
+      "topic": "jvm-class-loading-and-memory-areas",
+      "kind": "reference",
+      "sha256": "9bc5bf14cec262d14fb261ecd69a192348c1014d9b16b5c458e679f1dd0e1306",
+      "word_count": 343
+    },
+    {
+      "path": "content/library/java/jvm-class-loading-and-memory-areas/tutorial.md",
+      "track": "java",
+      "topic": "jvm-class-loading-and-memory-areas",
+      "kind": "tutorial",
+      "sha256": "4d42a07a53e52b5771619e09b6235f25b836cb46c4ffe7a03091127190108cd1",
+      "word_count": 364
+    },
+    {
+      "path": "content/library/java/jvm-class-loading-and-memory-areas/interview.md",
+      "track": "java",
+      "topic": "jvm-class-loading-and-memory-areas",
+      "kind": "interview",
+      "sha256": "066ec80a30dc894df4127f0cf56ce906c9a816a1706118a7155b51e3f635f3b9",
+      "word_count": 350
+    },
+    {
+      "path": "content/library/java/lambdas-functional-interfaces-and-stream-api/reference.md",
+      "track": "java",
+      "topic": "lambdas-functional-interfaces-and-stream-api",
+      "kind": "reference",
+      "sha256": "89790adbd01195aa2a8e3995bed6249d9027d8240ae750a223b6392d1ca51497",
+      "word_count": 371
+    },
+    {
+      "path": "content/library/java/lambdas-functional-interfaces-and-stream-api/tutorial.md",
+      "track": "java",
+      "topic": "lambdas-functional-interfaces-and-stream-api",
+      "kind": "tutorial",
+      "sha256": "cbcf5b5088486352660a5ee7d78093719719e731199b2764735ac6e82cf0f4f9",
+      "word_count": 365
+    },
+    {
+      "path": "content/library/java/lambdas-functional-interfaces-and-stream-api/interview.md",
+      "track": "java",
+      "topic": "lambdas-functional-interfaces-and-stream-api",
+      "kind": "interview",
+      "sha256": "39c5410661ac3fd13e67c73c333e0aaed3621c285ee05f03487d43d6e908729a",
+      "word_count": 383
+    },
+    {
+      "path": "content/library/java/primitive-types-references-and-operators/reference.md",
+      "track": "java",
+      "topic": "primitive-types-references-and-operators",
+      "kind": "reference",
+      "sha256": "ce30282d2e4afd163318b04e279ab48e40d68133fe14a553eb74a97f271f8223",
+      "word_count": 364
+    },
+    {
+      "path": "content/library/java/primitive-types-references-and-operators/tutorial.md",
+      "track": "java",
+      "topic": "primitive-types-references-and-operators",
+      "kind": "tutorial",
+      "sha256": "706f44bfca7c891d5c12022ff111f5201fd361574ef71c40ce40d0121ac6b908",
+      "word_count": 350
+    },
+    {
+      "path": "content/library/java/primitive-types-references-and-operators/interview.md",
+      "track": "java",
+      "topic": "primitive-types-references-and-operators",
+      "kind": "interview",
+      "sha256": "be6a1cb7894966f685ed5305fb65f47a390adc7a71886d5feeeb0866af5b6bf0",
+      "word_count": 405
+    },
+    {
+      "path": "content/library/java/reflection-annotations-modules-and-i-o/reference.md",
+      "track": "java",
+      "topic": "reflection-annotations-modules-and-i-o",
+      "kind": "reference",
+      "sha256": "a6b27cd35b3bfda96bcd0cb4388b6ac6d44ec67bd02c945f75aea47c433d02ea",
+      "word_count": 389
+    },
+    {
+      "path": "content/library/java/reflection-annotations-modules-and-i-o/tutorial.md",
+      "track": "java",
+      "topic": "reflection-annotations-modules-and-i-o",
+      "kind": "tutorial",
+      "sha256": "314b8aa2cc1ca9d62ed37e1e0b349e2e657750dfafac1172ec7c5ec6003c146c",
+      "word_count": 396
+    },
+    {
+      "path": "content/library/java/reflection-annotations-modules-and-i-o/interview.md",
+      "track": "java",
+      "topic": "reflection-annotations-modules-and-i-o",
+      "kind": "interview",
+      "sha256": "3e872bc3ff2db99ca32fd4cd234ed90ebb822bc281428ebf1c250ed48e211603",
+      "word_count": 406
+    },
+    {
+      "path": "content/library/javascript/arrays-maps-sets-and-built-in-collections/reference.md",
+      "track": "javascript",
+      "topic": "arrays-maps-sets-and-built-in-collections",
+      "kind": "reference",
+      "sha256": "ad3134aea2c014e2574cb3927756f4dd654a0c183f21988ced31624dfb42c76a",
+      "word_count": 444
+    },
+    {
+      "path": "content/library/javascript/arrays-maps-sets-and-built-in-collections/tutorial.md",
+      "track": "javascript",
+      "topic": "arrays-maps-sets-and-built-in-collections",
+      "kind": "tutorial",
+      "sha256": "c08a13edfaf3d036b998849047bfdab713b52001dcc1753ceb7e2ca63a3e0a39",
+      "word_count": 357
+    },
+    {
+      "path": "content/library/javascript/arrays-maps-sets-and-built-in-collections/interview.md",
+      "track": "javascript",
+      "topic": "arrays-maps-sets-and-built-in-collections",
+      "kind": "interview",
+      "sha256": "ec78aaf2017ac83ced69a12673af5141370c9d3639b85f5fe8fc5fd7209c2380",
+      "word_count": 368
+    },
+    {
+      "path": "content/library/javascript/bindings-scope-and-control-flow/reference.md",
+      "track": "javascript",
+      "topic": "bindings-scope-and-control-flow",
+      "kind": "reference",
+      "sha256": "545c02cc6e66d9b074ec4817a32a54ea7f75c65b1e30782dc10a68c4b71d61c3",
+      "word_count": 398
+    },
+    {
+      "path": "content/library/javascript/bindings-scope-and-control-flow/tutorial.md",
+      "track": "javascript",
+      "topic": "bindings-scope-and-control-flow",
+      "kind": "tutorial",
+      "sha256": "ef9532dc1344fa4ba70ea895cb23433bb91d2a86eb3bea829a68300586604b17",
+      "word_count": 312
+    },
+    {
+      "path": "content/library/javascript/bindings-scope-and-control-flow/interview.md",
+      "track": "javascript",
+      "topic": "bindings-scope-and-control-flow",
+      "kind": "interview",
+      "sha256": "f83c608a97d6fa3b7927c9bcd2130d97e04e593ba861ba856803186a070e6dca",
+      "word_count": 305
+    },
+    {
+      "path": "content/library/javascript/browser-apis-and-dom-host-environment/reference.md",
+      "track": "javascript",
+      "topic": "browser-apis-and-dom-host-environment",
+      "kind": "reference",
+      "sha256": "318ed4088c72239c0a8905464664689941ccb498811c08fa2631b0b34b18658c",
+      "word_count": 476
+    },
+    {
+      "path": "content/library/javascript/browser-apis-and-dom-host-environment/tutorial.md",
+      "track": "javascript",
+      "topic": "browser-apis-and-dom-host-environment",
+      "kind": "tutorial",
+      "sha256": "9c93d234cd4ab0552411518f6c282f224d1760f6b32549d4da9fb5a3ffd200ac",
+      "word_count": 390
+    },
+    {
+      "path": "content/library/javascript/browser-apis-and-dom-host-environment/interview.md",
+      "track": "javascript",
+      "topic": "browser-apis-and-dom-host-environment",
+      "kind": "interview",
+      "sha256": "725e4c5c005b9cbce2915c1fb7e4df00a7b8bade164164dc37edd4b2df8c0c18",
+      "word_count": 384
+    },
+    {
+      "path": "content/library/javascript/ecmascript-overview-and-execution-contexts/reference.md",
+      "track": "javascript",
+      "topic": "ecmascript-overview-and-execution-contexts",
+      "kind": "reference",
+      "sha256": "3663edaccf634d656b06443d9da5cc8cad139dbcf86e49c0726fc2ddbf21addb",
+      "word_count": 394
+    },
+    {
+      "path": "content/library/javascript/ecmascript-overview-and-execution-contexts/tutorial.md",
+      "track": "javascript",
+      "topic": "ecmascript-overview-and-execution-contexts",
+      "kind": "tutorial",
+      "sha256": "d5f1ea5cde31b0e723f3e6ea7bdfd87ad02b37a7e14e3baca9681c6dec9192dd",
+      "word_count": 307
+    },
+    {
+      "path": "content/library/javascript/ecmascript-overview-and-execution-contexts/interview.md",
+      "track": "javascript",
+      "topic": "ecmascript-overview-and-execution-contexts",
+      "kind": "interview",
+      "sha256": "dea75fc3f922924ae3974b67f73c502f617a30896c1834ba6c1b75a7a36e049b",
+      "word_count": 306
+    },
+    {
+      "path": "content/library/javascript/errors-debugging-and-memory-behavior/reference.md",
+      "track": "javascript",
+      "topic": "errors-debugging-and-memory-behavior",
+      "kind": "reference",
+      "sha256": "276dc670be5b8b5ec7790a298ae6925bd1465fe9a2c0e59e9360128c002d6aed",
+      "word_count": 457
+    },
+    {
+      "path": "content/library/javascript/errors-debugging-and-memory-behavior/tutorial.md",
+      "track": "javascript",
+      "topic": "errors-debugging-and-memory-behavior",
+      "kind": "tutorial",
+      "sha256": "76eacd4e123d24eeb4ee0d3fe5f168a5cee5f9ecca8c09159948eac91d6f4ade",
+      "word_count": 349
+    },
+    {
+      "path": "content/library/javascript/errors-debugging-and-memory-behavior/interview.md",
+      "track": "javascript",
+      "topic": "errors-debugging-and-memory-behavior",
+      "kind": "interview",
+      "sha256": "3cc4ae1d9e4ab18f6798de1865d5d1030695ec60852aadc0da3c90ebf8003f14",
+      "word_count": 347
+    },
+    {
+      "path": "content/library/javascript/functions-closures-and-lexical-this/reference.md",
+      "track": "javascript",
+      "topic": "functions-closures-and-lexical-this",
+      "kind": "reference",
+      "sha256": "fab96cc4d0716cdd2733c644fe49477a3452159a7e5e903bae009de1b9ce45a8",
+      "word_count": 413
+    },
+    {
+      "path": "content/library/javascript/functions-closures-and-lexical-this/tutorial.md",
+      "track": "javascript",
+      "topic": "functions-closures-and-lexical-this",
+      "kind": "tutorial",
+      "sha256": "06127e9797b69b63cd98650c256066ef96c2fccfefaa7a5d56bf19b1e27bbc6d",
+      "word_count": 325
+    },
+    {
+      "path": "content/library/javascript/functions-closures-and-lexical-this/interview.md",
+      "track": "javascript",
+      "topic": "functions-closures-and-lexical-this",
+      "kind": "interview",
+      "sha256": "b5a2b7e512dcb65973573d313c2a1c7da729d6ad8a4a83c8acd5bc1868df0538",
+      "word_count": 334
+    },
+    {
+      "path": "content/library/javascript/iterators-generators-and-metaprogramming/reference.md",
+      "track": "javascript",
+      "topic": "iterators-generators-and-metaprogramming",
+      "kind": "reference",
+      "sha256": "ebadeddffc92514b7bbdd7317c34057b208a4530de3a1c19051ce68e46265baa",
+      "word_count": 419
+    },
+    {
+      "path": "content/library/javascript/iterators-generators-and-metaprogramming/tutorial.md",
+      "track": "javascript",
+      "topic": "iterators-generators-and-metaprogramming",
+      "kind": "tutorial",
+      "sha256": "e85b6c2205326922bb53940f9c1b9b54115935963660339f199a2013c63f715c",
+      "word_count": 330
+    },
+    {
+      "path": "content/library/javascript/iterators-generators-and-metaprogramming/interview.md",
+      "track": "javascript",
+      "topic": "iterators-generators-and-metaprogramming",
+      "kind": "interview",
+      "sha256": "90dc7fd0a67ddf77f92bbb540d247f9736e1424b06c96abd2103d19e003a9c46",
+      "word_count": 345
+    },
+    {
+      "path": "content/library/javascript/modules-and-module-resolution/reference.md",
+      "track": "javascript",
+      "topic": "modules-and-module-resolution",
+      "kind": "reference",
+      "sha256": "ff55387e81d30cc0d69fa3e705d5bfc14422dc60df5a540606b77362d29cf0b6",
+      "word_count": 443
+    },
+    {
+      "path": "content/library/javascript/modules-and-module-resolution/tutorial.md",
+      "track": "javascript",
+      "topic": "modules-and-module-resolution",
+      "kind": "tutorial",
+      "sha256": "34b60e97e38b74e948b96c029aaf764f3c5dbe27e36c9a1bbe69126843c5ef9d",
+      "word_count": 360
+    },
+    {
+      "path": "content/library/javascript/modules-and-module-resolution/interview.md",
+      "track": "javascript",
+      "topic": "modules-and-module-resolution",
+      "kind": "interview",
+      "sha256": "2d7dfef94de5706b6f13e1c4adc5292d1ab80cfa34e53f6c3c79cf7e5c068271",
+      "word_count": 364
+    },
+    {
+      "path": "content/library/javascript/node-js-apis-and-runtime-host-environment/reference.md",
+      "track": "javascript",
+      "topic": "node-js-apis-and-runtime-host-environment",
+      "kind": "reference",
+      "sha256": "83a5559b40d7fd884dc4653badc1873dbc9a6b58118050fc92e13a4651c4c498",
+      "word_count": 474
+    },
+    {
+      "path": "content/library/javascript/node-js-apis-and-runtime-host-environment/tutorial.md",
+      "track": "javascript",
+      "topic": "node-js-apis-and-runtime-host-environment",
+      "kind": "tutorial",
+      "sha256": "183c22a7b4f0999a46dcba9b490a527da9c7ab153201f4094454a214dd3198c7",
+      "word_count": 389
+    },
+    {
+      "path": "content/library/javascript/node-js-apis-and-runtime-host-environment/interview.md",
+      "track": "javascript",
+      "topic": "node-js-apis-and-runtime-host-environment",
+      "kind": "interview",
+      "sha256": "1261d93bddcde1b74b8159a712229918764d844ed794db5a9e0068318cc352f0",
+      "word_count": 387
+    },
+    {
+      "path": "content/library/javascript/objects-prototypes-and-classes/reference.md",
+      "track": "javascript",
+      "topic": "objects-prototypes-and-classes",
+      "kind": "reference",
+      "sha256": "318507b2704ec9a0a9e958d25b8a4410d9d3b1aa1367fc438082f743de58f03b",
+      "word_count": 447
+    },
+    {
+      "path": "content/library/javascript/objects-prototypes-and-classes/tutorial.md",
+      "track": "javascript",
+      "topic": "objects-prototypes-and-classes",
+      "kind": "tutorial",
+      "sha256": "8480b1fd6b63b5c85267e9f2eb0f8ab2e9aba801e2a02c5245ecb1d743982e9c",
+      "word_count": 359
+    },
+    {
+      "path": "content/library/javascript/objects-prototypes-and-classes/interview.md",
+      "track": "javascript",
+      "topic": "objects-prototypes-and-classes",
+      "kind": "interview",
+      "sha256": "2dd997eaad8f4d2825984dd23194256c7b6bcb4d778e32ba09c7c21d68058562",
+      "word_count": 349
+    },
+    {
+      "path": "content/library/javascript/promises-async-functions-and-event-loop/reference.md",
+      "track": "javascript",
+      "topic": "promises-async-functions-and-event-loop",
+      "kind": "reference",
+      "sha256": "239b22e8037a988875983f89fda0f82558dd30fcdddba0f04257db96de2fb557",
+      "word_count": 405
+    },
+    {
+      "path": "content/library/javascript/promises-async-functions-and-event-loop/tutorial.md",
+      "track": "javascript",
+      "topic": "promises-async-functions-and-event-loop",
+      "kind": "tutorial",
+      "sha256": "b9bd4f6d004e7ff6062f254e11ac3ff58ab763eb308f8aa8ece2d9a519a287de",
+      "word_count": 322
+    },
+    {
+      "path": "content/library/javascript/promises-async-functions-and-event-loop/interview.md",
+      "track": "javascript",
+      "topic": "promises-async-functions-and-event-loop",
+      "kind": "interview",
+      "sha256": "d95b80f5aa2b1a5f9fc6dd5b20df831fd1418e0319de38b540df4550a324a7fc",
+      "word_count": 324
+    },
+    {
+      "path": "content/library/javascript/values-types-coercion-and-equality/reference.md",
+      "track": "javascript",
+      "topic": "values-types-coercion-and-equality",
+      "kind": "reference",
+      "sha256": "8a45877357145fa6cc77f997d4dbd0013ee109134e1c12e212f0ddc0c877d899",
+      "word_count": 394
+    },
+    {
+      "path": "content/library/javascript/values-types-coercion-and-equality/tutorial.md",
+      "track": "javascript",
+      "topic": "values-types-coercion-and-equality",
+      "kind": "tutorial",
+      "sha256": "a8b5b39b608222f8f6c61932dfd44cd8ddd7403ca6743217481bd94a75160d6c",
+      "word_count": 306
+    },
+    {
+      "path": "content/library/javascript/values-types-coercion-and-equality/interview.md",
+      "track": "javascript",
+      "topic": "values-types-coercion-and-equality",
+      "kind": "interview",
+      "sha256": "9c99978468953843b8370d3dc47831d5c8648ec3281de0108d5ae4b6a4085b29",
+      "word_count": 335
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/reference.md",
+      "track": "kotlin",
+      "topic": "classes-objects-data-classes-and-inheritance",
+      "kind": "reference",
+      "sha256": "178db0998f3f87f003ca37a4e9ccf3ba431cc19363c32cc0334764e4489eb05f",
+      "word_count": 674
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/tutorial.md",
+      "track": "kotlin",
+      "topic": "classes-objects-data-classes-and-inheritance",
+      "kind": "tutorial",
+      "sha256": "66432b655b423a8d7c9cbba579e66373dfccdd55a2da9dd504be1124eb210b0f",
+      "word_count": 788
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/interview.md",
+      "track": "kotlin",
+      "topic": "classes-objects-data-classes-and-inheritance",
+      "kind": "interview",
+      "sha256": "fb4506d304d322a8f755612dfa45e7bf4808d25b4c236750ccb37c211aec8af8",
+      "word_count": 794
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/reference.md",
+      "track": "kotlin",
+      "topic": "collections-sequences-and-higher-order-functions",
+      "kind": "reference",
+      "sha256": "23fa35cc527bb49d3c8e743c4b214d8ecc77ba92df75215495befa87b766e2aa",
+      "word_count": 641
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/tutorial.md",
+      "track": "kotlin",
+      "topic": "collections-sequences-and-higher-order-functions",
+      "kind": "tutorial",
+      "sha256": "3c5884c9e9f063fc7920a90e253fedd973cd78e056ede62309353ef93a694579",
+      "word_count": 776
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/interview.md",
+      "track": "kotlin",
+      "topic": "collections-sequences-and-higher-order-functions",
+      "kind": "interview",
+      "sha256": "133f9860efeb67243f051a100c3d595acdf846d0f78d7936f4bc06e489faee08",
+      "word_count": 804
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/reference.md",
+      "track": "kotlin",
+      "topic": "coroutines-cancellation-and-structured-concurrency",
+      "kind": "reference",
+      "sha256": "e25ef0efd4015a4a36b63cd2bdce5e217486ff2a48b275e7f8173859e7a8a168",
+      "word_count": 649
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/tutorial.md",
+      "track": "kotlin",
+      "topic": "coroutines-cancellation-and-structured-concurrency",
+      "kind": "tutorial",
+      "sha256": "a3663b3b81fb02c333a1e069d2b009066288bfc93822976dad6a3a920384684a",
+      "word_count": 761
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/interview.md",
+      "track": "kotlin",
+      "topic": "coroutines-cancellation-and-structured-concurrency",
+      "kind": "interview",
+      "sha256": "f6955f3a30960edd893b5b1a847c0b902ab0dd88fd07e5a282a139067cfbe50e",
+      "word_count": 776
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/reference.md",
+      "track": "kotlin",
+      "topic": "exceptions-scope-functions-and-dsls",
+      "kind": "reference",
+      "sha256": "a42c815242b3866c5fe96e9e24da4d50d95e55113535c59d61850cdcd6f90450",
+      "word_count": 644
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/tutorial.md",
+      "track": "kotlin",
+      "topic": "exceptions-scope-functions-and-dsls",
+      "kind": "tutorial",
+      "sha256": "e4a0d7fffb2ce70d45ff5020b47b5941a38dbc192339444c9a65def427f42a1a",
+      "word_count": 760
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/interview.md",
+      "track": "kotlin",
+      "topic": "exceptions-scope-functions-and-dsls",
+      "kind": "interview",
+      "sha256": "6519dfaa544d94fb4979c2e484b337374f840c03ecb9872c36a2ade4a6a45d0a",
+      "word_count": 782
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/reference.md",
+      "track": "kotlin",
+      "topic": "functions-default-arguments-and-lambdas",
+      "kind": "reference",
+      "sha256": "99e51b9a59b28672e32d74cf38d7fa6950daa11cabe2577759ffdcc004652255",
+      "word_count": 645
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/tutorial.md",
+      "track": "kotlin",
+      "topic": "functions-default-arguments-and-lambdas",
+      "kind": "tutorial",
+      "sha256": "4a974a3a6c011415460192609ef6f6d243739bae0592fc6fbcb12121b08373dd",
+      "word_count": 762
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/interview.md",
+      "track": "kotlin",
+      "topic": "functions-default-arguments-and-lambdas",
+      "kind": "interview",
+      "sha256": "e1eb03ed6bb1f9b1a862ca341e07ec7d6fa115a65c0801ba8de30b03d70200f6",
+      "word_count": 785
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/reference.md",
+      "track": "kotlin",
+      "topic": "generics-variance-and-type-erasure",
+      "kind": "reference",
+      "sha256": "c862aecb1ae5cdc4529179d20ae84d264cd841b63d99fdb47987ed7c75178d6f",
+      "word_count": 676
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/tutorial.md",
+      "track": "kotlin",
+      "topic": "generics-variance-and-type-erasure",
+      "kind": "tutorial",
+      "sha256": "17849b405f8309f2a108a99e1a487416d867dcb85d190ea95f9e43c1c5cfb195",
+      "word_count": 819
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/interview.md",
+      "track": "kotlin",
+      "topic": "generics-variance-and-type-erasure",
+      "kind": "interview",
+      "sha256": "98322b85cc8e8146601ade0db81824b2b5d75e9dc80d77f49b0597a8148f8efb",
+      "word_count": 841
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/reference.md",
+      "track": "kotlin",
+      "topic": "interfaces-delegation-and-sealed-hierarchies",
+      "kind": "reference",
+      "sha256": "98f39a9bbe7d0c947a2377ccb7c6a2728f4a687cef1c8222de432c1ab3955c13",
+      "word_count": 669
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/tutorial.md",
+      "track": "kotlin",
+      "topic": "interfaces-delegation-and-sealed-hierarchies",
+      "kind": "tutorial",
+      "sha256": "d69a5f6f6b798aea6f8ba18036b7da554ac6f5dea04196eb5293c043e4f221b8",
+      "word_count": 785
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/interview.md",
+      "track": "kotlin",
+      "topic": "interfaces-delegation-and-sealed-hierarchies",
+      "kind": "interview",
+      "sha256": "0844e88f875a9f8b309abd8a22b09cff536ed798e8348d06f1199f14c0fbbc62",
+      "word_count": 796
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/reference.md",
+      "track": "kotlin",
+      "topic": "java-interoperability-and-jvm-behavior",
+      "kind": "reference",
+      "sha256": "7dfff51a3f17e12ec3a7248d08d2f32a5ccb8dc90c0887312edc4f064437b9a7",
+      "word_count": 674
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/tutorial.md",
+      "track": "kotlin",
+      "topic": "java-interoperability-and-jvm-behavior",
+      "kind": "tutorial",
+      "sha256": "a3bf436b79e7e2e8fdbdff8c6fb906576b3fe5470fbe85ba05ca50f241fa12b6",
+      "word_count": 794
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/interview.md",
+      "track": "kotlin",
+      "topic": "java-interoperability-and-jvm-behavior",
+      "kind": "interview",
+      "sha256": "9feaaa732ea67749f43079063bc410c024cc4ffe0588cbb85bdf6ff147751612",
+      "word_count": 788
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/reference.md",
+      "track": "kotlin",
+      "topic": "multiplatform-source-sets-and-tooling",
+      "kind": "reference",
+      "sha256": "67986b9c19ca41b36db1a1c7e8a470923ded4bf2ac39bb2a5f2bd5058a8b7fcb",
+      "word_count": 633
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/tutorial.md",
+      "track": "kotlin",
+      "topic": "multiplatform-source-sets-and-tooling",
+      "kind": "tutorial",
+      "sha256": "762b24eeb732c9f663d1415967cc704729fb7007bb68fc38d27200bf9ba5c967",
+      "word_count": 789
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/interview.md",
+      "track": "kotlin",
+      "topic": "multiplatform-source-sets-and-tooling",
+      "kind": "interview",
+      "sha256": "e798a54efd6092854898eeeca9d8e977b9f280d978e08e0476ef66189982d5fd",
+      "word_count": 826
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/reference.md",
+      "track": "kotlin",
+      "topic": "null-safety-and-type-checks",
+      "kind": "reference",
+      "sha256": "ce6792e3a84cc6cf9ac55ef1ef8079e031906dea3362f8110c90dd59174c4833",
+      "word_count": 627
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/tutorial.md",
+      "track": "kotlin",
+      "topic": "null-safety-and-type-checks",
+      "kind": "tutorial",
+      "sha256": "cba474414f9452084c0dc9a5b39583b27beaf0ab9c3caf1fc1f9f62df18d88ae",
+      "word_count": 749
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/interview.md",
+      "track": "kotlin",
+      "topic": "null-safety-and-type-checks",
+      "kind": "interview",
+      "sha256": "9e7bb735c5478070c253454ddfaf2200f93d6151cec81376d6c26d65c9d1e56d",
+      "word_count": 790
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/reference.md",
+      "track": "kotlin",
+      "topic": "toolchain-syntax-and-kotlin-project-model",
+      "kind": "reference",
+      "sha256": "a4ab3212a24dc5a9eea1e283a60bb1b7144a79823ffcba539d4eb1d0bc0360e7",
+      "word_count": 636
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/tutorial.md",
+      "track": "kotlin",
+      "topic": "toolchain-syntax-and-kotlin-project-model",
+      "kind": "tutorial",
+      "sha256": "410a47b7be4b2aa6000d450e0fb906d51fb12be887c3e427699b228f2c72a6fc",
+      "word_count": 791
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/interview.md",
+      "track": "kotlin",
+      "topic": "toolchain-syntax-and-kotlin-project-model",
+      "kind": "interview",
+      "sha256": "6d8b58fa24f57ce0b17e5ef6adf5496075e6aab174ad4411a742a6e8aabaedc9",
+      "word_count": 854
+    },
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/reference.md",
+      "track": "kotlin",
+      "topic": "variables-types-operators-and-control-flow",
+      "kind": "reference",
+      "sha256": "7bb2f7f6a67400d1050c633b9b967f036493d9199e012aaad9e5353ce5ee50e6",
+      "word_count": 632
+    },
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/tutorial.md",
+      "track": "kotlin",
+      "topic": "variables-types-operators-and-control-flow",
+      "kind": "tutorial",
+      "sha256": "4664495e87d457a9bf484f97a1a659a821f817a2bb1744d36ac2bc21eeecb997",
+      "word_count": 768
+    },
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/interview.md",
+      "track": "kotlin",
+      "topic": "variables-types-operators-and-control-flow",
+      "kind": "interview",
+      "sha256": "b637d696776699e35da03be34b9379eb12438b8c13c00f2d9e2c861f31f520df",
+      "word_count": 799
+    },
+    {
+      "path": "content/library/php/arrays-strings-and-common-library-functions/reference.md",
+      "track": "php",
+      "topic": "arrays-strings-and-common-library-functions",
+      "kind": "reference",
+      "sha256": "3d57224363dcc676933d8e2262e00da078cbd1547a432ffccd6480769925abdf",
+      "word_count": 688
+    },
+    {
+      "path": "content/library/php/arrays-strings-and-common-library-functions/tutorial.md",
+      "track": "php",
+      "topic": "arrays-strings-and-common-library-functions",
+      "kind": "tutorial",
+      "sha256": "55f503747ad6f0b5ddff24ce97761dabc11ccbd6f0c0a8aedaff46d8698d0a44",
+      "word_count": 724
+    },
+    {
+      "path": "content/library/php/arrays-strings-and-common-library-functions/interview.md",
+      "track": "php",
+      "topic": "arrays-strings-and-common-library-functions",
+      "kind": "interview",
+      "sha256": "0e136d399ea71d2dbe7f48f8e27e59bea1dc22c87a2d1f603b2e69ef9cf363f4",
+      "word_count": 669
+    },
+    {
+      "path": "content/library/php/classes-objects-traits-and-interfaces/reference.md",
+      "track": "php",
+      "topic": "classes-objects-traits-and-interfaces",
+      "kind": "reference",
+      "sha256": "7722492ee60110e2a26e15908e491b3b055678c1f668978454a436f385a7fefb",
+      "word_count": 703
+    },
+    {
+      "path": "content/library/php/classes-objects-traits-and-interfaces/tutorial.md",
+      "track": "php",
+      "topic": "classes-objects-traits-and-interfaces",
+      "kind": "tutorial",
+      "sha256": "9ce5fe3837d4958dd2f01178ce3af73d99a925bc5b861faebb27c81e5f6c9c31",
+      "word_count": 739
+    },
+    {
+      "path": "content/library/php/classes-objects-traits-and-interfaces/interview.md",
+      "track": "php",
+      "topic": "classes-objects-traits-and-interfaces",
+      "kind": "interview",
+      "sha256": "6f0672ec0bfe663c25fea6ac807ee089a474a11313fff49750064a57b61e9f59",
+      "word_count": 677
+    },
+    {
+      "path": "content/library/php/control-structures-and-functions/reference.md",
+      "track": "php",
+      "topic": "control-structures-and-functions",
+      "kind": "reference",
+      "sha256": "39a5926f9d85d1b8e189851f0c9eae704aecec0ba66023057ea4840002ac9d9d",
+      "word_count": 671
+    },
+    {
+      "path": "content/library/php/control-structures-and-functions/tutorial.md",
+      "track": "php",
+      "topic": "control-structures-and-functions",
+      "kind": "tutorial",
+      "sha256": "59f06134e4b03e979c3b740a84f345ada9a4d60ca3bcbed93b8394870c515333",
+      "word_count": 707
+    },
+    {
+      "path": "content/library/php/control-structures-and-functions/interview.md",
+      "track": "php",
+      "topic": "control-structures-and-functions",
+      "kind": "interview",
+      "sha256": "0db3a2a6f2ed8ca9a5a8ddf447b06c0365b4c81062073c928fd8b93fccff0b60",
+      "word_count": 654
+    },
+    {
+      "path": "content/library/php/exceptions-errors-and-error-handling/reference.md",
+      "track": "php",
+      "topic": "exceptions-errors-and-error-handling",
+      "kind": "reference",
+      "sha256": "32e1f41dd6cf949bac40a33f2d69961982e487aebaf2b5ba696dc31f0506effb",
+      "word_count": 693
+    },
+    {
+      "path": "content/library/php/exceptions-errors-and-error-handling/tutorial.md",
+      "track": "php",
+      "topic": "exceptions-errors-and-error-handling",
+      "kind": "tutorial",
+      "sha256": "bf10028f6e943b12ddbb511fca4f6be722392ec9f04ba532c9e24f8fa8b2ec7a",
+      "word_count": 729
+    },
+    {
+      "path": "content/library/php/exceptions-errors-and-error-handling/interview.md",
+      "track": "php",
+      "topic": "exceptions-errors-and-error-handling",
+      "kind": "interview",
+      "sha256": "bf46bbff8d5649a5fec3a40209b337e978d626a07005b1f1333a9db0efba7898",
+      "word_count": 688
+    },
+    {
+      "path": "content/library/php/generators-iterators-and-attributes/reference.md",
+      "track": "php",
+      "topic": "generators-iterators-and-attributes",
+      "kind": "reference",
+      "sha256": "d74663bfa3c7da1b1b8327785b094b41619614e37f14a14c98b67d51ab1e5008",
+      "word_count": 681
+    },
+    {
+      "path": "content/library/php/generators-iterators-and-attributes/tutorial.md",
+      "track": "php",
+      "topic": "generators-iterators-and-attributes",
+      "kind": "tutorial",
+      "sha256": "b919ab1770be211f9d2ada0721fe7f77c3360f2146d05467d67fb8e91570f570",
+      "word_count": 717
+    },
+    {
+      "path": "content/library/php/generators-iterators-and-attributes/interview.md",
+      "track": "php",
+      "topic": "generators-iterators-and-attributes",
+      "kind": "interview",
+      "sha256": "b6426d5f770acb091039239e4799c0895ea5caa4678a180986b9613df6f0faa2",
+      "word_count": 671
+    },
+    {
+      "path": "content/library/php/http-input-sessions-and-security-boundaries/reference.md",
+      "track": "php",
+      "topic": "http-input-sessions-and-security-boundaries",
+      "kind": "reference",
+      "sha256": "6598db521388c5346edd950164a8d3e35965e45474d3b03ec5daf771319772a9",
+      "word_count": 694
+    },
+    {
+      "path": "content/library/php/http-input-sessions-and-security-boundaries/tutorial.md",
+      "track": "php",
+      "topic": "http-input-sessions-and-security-boundaries",
+      "kind": "tutorial",
+      "sha256": "dc97f8758fd08f2a1ba809cd9a70b1f5f90c8299be3e334e57df5437bacfc7bd",
+      "word_count": 730
+    },
+    {
+      "path": "content/library/php/http-input-sessions-and-security-boundaries/interview.md",
+      "track": "php",
+      "topic": "http-input-sessions-and-security-boundaries",
+      "kind": "interview",
+      "sha256": "2e97e65c36d948bf83b5554c9871c710e4d3d0ec5ca241efcaeb6135e70037ca",
+      "word_count": 671
+    },
+    {
+      "path": "content/library/php/namespaces-autoloading-and-composer/reference.md",
+      "track": "php",
+      "topic": "namespaces-autoloading-and-composer",
+      "kind": "reference",
+      "sha256": "d44b0e6c55427f91b5d196f02b06353d1b9055d0b54d2722f7323428fa2b153b",
+      "word_count": 664
+    },
+    {
+      "path": "content/library/php/namespaces-autoloading-and-composer/tutorial.md",
+      "track": "php",
+      "topic": "namespaces-autoloading-and-composer",
+      "kind": "tutorial",
+      "sha256": "a87d28ee43c47dea85a9e70ca2879104459152fbb6485b70036f135eea46880d",
+      "word_count": 700
+    },
+    {
+      "path": "content/library/php/namespaces-autoloading-and-composer/interview.md",
+      "track": "php",
+      "topic": "namespaces-autoloading-and-composer",
+      "kind": "interview",
+      "sha256": "a1ef22b87b03bdcf14b55cdffb6de5c957e96cf30a31f817ac2cd2aef3c3272e",
+      "word_count": 645
+    },
+    {
+      "path": "content/library/php/opcache-performance-and-deployment-concerns/reference.md",
+      "track": "php",
+      "topic": "opcache-performance-and-deployment-concerns",
+      "kind": "reference",
+      "sha256": "0f4ad9b294f4994b27d2fa42b4a7f876aeeac9d0eb93c8c596e12d43e205f1bd",
+      "word_count": 674
+    },
+    {
+      "path": "content/library/php/opcache-performance-and-deployment-concerns/tutorial.md",
+      "track": "php",
+      "topic": "opcache-performance-and-deployment-concerns",
+      "kind": "tutorial",
+      "sha256": "8de18731388e4b53fb12235fc33f59835c0fff4198271aa32c885b26c9a56c75",
+      "word_count": 710
+    },
+    {
+      "path": "content/library/php/opcache-performance-and-deployment-concerns/interview.md",
+      "track": "php",
+      "topic": "opcache-performance-and-deployment-concerns",
+      "kind": "interview",
+      "sha256": "b6ace6b2623aaf0e0fc78e03a1bb89ea72e30b91d88a7312d7d629a1dbc62549",
+      "word_count": 644
+    },
+    {
+      "path": "content/library/php/pdo-database-access-and-transactions/reference.md",
+      "track": "php",
+      "topic": "pdo-database-access-and-transactions",
+      "kind": "reference",
+      "sha256": "76283b172891e290e46a0021c0214b253c10604ca2c0a0e774df97ba8ba77dde",
+      "word_count": 713
+    },
+    {
+      "path": "content/library/php/pdo-database-access-and-transactions/tutorial.md",
+      "track": "php",
+      "topic": "pdo-database-access-and-transactions",
+      "kind": "tutorial",
+      "sha256": "3423a517d00940f59d590ade7b474d235b85883dff4346fde9f61fcbb9ae0ca6",
+      "word_count": 749
+    },
+    {
+      "path": "content/library/php/pdo-database-access-and-transactions/interview.md",
+      "track": "php",
+      "topic": "pdo-database-access-and-transactions",
+      "kind": "interview",
+      "sha256": "a7c1c161c8e7bf6f35763e25069df521461fa3818b5dfed4dd0928ff028071f2",
+      "word_count": 694
+    },
+    {
+      "path": "content/library/php/php-runtime-cli-and-web-execution-model/reference.md",
+      "track": "php",
+      "topic": "php-runtime-cli-and-web-execution-model",
+      "kind": "reference",
+      "sha256": "e8f1b393c45c12017ff642ad1c5cb1c710248296c70f02c2d9dd244a7778d69f",
+      "word_count": 673
+    },
+    {
+      "path": "content/library/php/php-runtime-cli-and-web-execution-model/tutorial.md",
+      "track": "php",
+      "topic": "php-runtime-cli-and-web-execution-model",
+      "kind": "tutorial",
+      "sha256": "7eee5fdc37edfbe0e11595d2c78bcb8af679df8f1ac3ed3f4ab327caf08f33ed",
+      "word_count": 709
+    },
+    {
+      "path": "content/library/php/php-runtime-cli-and-web-execution-model/interview.md",
+      "track": "php",
+      "topic": "php-runtime-cli-and-web-execution-model",
+      "kind": "interview",
+      "sha256": "92a631074b9651dd039fda70cfe777c1402fca3ca281bbded08c7619def567be",
+      "word_count": 658
+    },
+    {
+      "path": "content/library/php/types-union-types-and-static-analysis/reference.md",
+      "track": "php",
+      "topic": "types-union-types-and-static-analysis",
+      "kind": "reference",
+      "sha256": "7cc0bad654a642e55e8fe1ae51b266442b087ca46761974995ab42d58a459897",
+      "word_count": 690
+    },
+    {
+      "path": "content/library/php/types-union-types-and-static-analysis/tutorial.md",
+      "track": "php",
+      "topic": "types-union-types-and-static-analysis",
+      "kind": "tutorial",
+      "sha256": "39b251b4c4ba3ca943c4f48518a324dd6f30cb00674321083b4a4889cb7f7289",
+      "word_count": 726
+    },
+    {
+      "path": "content/library/php/types-union-types-and-static-analysis/interview.md",
+      "track": "php",
+      "topic": "types-union-types-and-static-analysis",
+      "kind": "interview",
+      "sha256": "d17b83584c1f6d468af4468fe551d4918f226f5502a5c2ba50eded317627c5ab",
+      "word_count": 669
+    },
+    {
+      "path": "content/library/php/variables-types-operators-and-expressions/reference.md",
+      "track": "php",
+      "topic": "variables-types-operators-and-expressions",
+      "kind": "reference",
+      "sha256": "68f1d862d84fcf9b2b5fd0e8befb1756f71605ee769e148f5531075738f9a8d8",
+      "word_count": 674
+    },
+    {
+      "path": "content/library/php/variables-types-operators-and-expressions/tutorial.md",
+      "track": "php",
+      "topic": "variables-types-operators-and-expressions",
+      "kind": "tutorial",
+      "sha256": "550202471804e505f672debfbb1fe11ca6ca244d40d8f2596253da1caa908207",
+      "word_count": 710
+    },
+    {
+      "path": "content/library/php/variables-types-operators-and-expressions/interview.md",
+      "track": "php",
+      "topic": "variables-types-operators-and-expressions",
+      "kind": "interview",
+      "sha256": "1597dc8f5f5c6d9c329ebdc67b5bfcb0f33566b2ba68ccd7f74f2aec704f6575",
+      "word_count": 663
+    },
+    {
+      "path": "content/library/python/classes-data-model-and-object-protocols/reference.md",
+      "track": "python",
+      "topic": "classes-data-model-and-object-protocols",
+      "kind": "reference",
+      "sha256": "1dd335efed3739f9de9e1b6110dffd6a706fefcfb1dd9ee77d5a64b662309208",
+      "word_count": 554
+    },
+    {
+      "path": "content/library/python/classes-data-model-and-object-protocols/tutorial.md",
+      "track": "python",
+      "topic": "classes-data-model-and-object-protocols",
+      "kind": "tutorial",
+      "sha256": "8281add822acd06e8979b4cbd251b2c187cc5045f488d0a96e707cb52c244b6b",
+      "word_count": 426
+    },
+    {
+      "path": "content/library/python/classes-data-model-and-object-protocols/interview.md",
+      "track": "python",
+      "topic": "classes-data-model-and-object-protocols",
+      "kind": "interview",
+      "sha256": "4794529145c376322868cd570dd1b15a887f72d22d7ac71eb0fd86ffee342b98",
+      "word_count": 383
+    },
+    {
+      "path": "content/library/python/collections-comprehensions-and-iterators/reference.md",
+      "track": "python",
+      "topic": "collections-comprehensions-and-iterators",
+      "kind": "reference",
+      "sha256": "a224d7d7c32773072c600f9e428f4dba9350a6af6d8d5732aaf63b3b9a02d114",
+      "word_count": 627
+    },
+    {
+      "path": "content/library/python/collections-comprehensions-and-iterators/tutorial.md",
+      "track": "python",
+      "topic": "collections-comprehensions-and-iterators",
+      "kind": "tutorial",
+      "sha256": "2ae2766a0b1f082c11c1d2cb1a0fb1bc1eae96d2590ffa3c0ca67aadf1861972",
+      "word_count": 484
+    },
+    {
+      "path": "content/library/python/collections-comprehensions-and-iterators/interview.md",
+      "track": "python",
+      "topic": "collections-comprehensions-and-iterators",
+      "kind": "interview",
+      "sha256": "4f58061aceb8bdc7dffd7a8f6f8d6506578e02606b5e1b1222100ff83050a10b",
+      "word_count": 404
+    },
+    {
+      "path": "content/library/python/concurrency-threads-processes-and-asyncio/reference.md",
+      "track": "python",
+      "topic": "concurrency-threads-processes-and-asyncio",
+      "kind": "reference",
+      "sha256": "fbb2e12a28417c4f292da5859ebbe2b33e7a8bf9f7c971aba80ddf27334e7376",
+      "word_count": 623
+    },
+    {
+      "path": "content/library/python/concurrency-threads-processes-and-asyncio/tutorial.md",
+      "track": "python",
+      "topic": "concurrency-threads-processes-and-asyncio",
+      "kind": "tutorial",
+      "sha256": "bdd7be8cf5895090960e41bd78c3ae76b7547c9698c054fdb39e41415d552686",
+      "word_count": 479
+    },
+    {
+      "path": "content/library/python/concurrency-threads-processes-and-asyncio/interview.md",
+      "track": "python",
+      "topic": "concurrency-threads-processes-and-asyncio",
+      "kind": "interview",
+      "sha256": "2e881b4e50994d65c258bfae571c3c718474096c2f60d1a0a4e0ef124e8fce56",
+      "word_count": 445
+    },
+    {
+      "path": "content/library/python/exceptions-context-managers-and-resource-handling/reference.md",
+      "track": "python",
+      "topic": "exceptions-context-managers-and-resource-handling",
+      "kind": "reference",
+      "sha256": "b72193e194552ecdb64acab03f0b0719f20b3d226e2a65b73a5f37bc7edb0c51",
+      "word_count": 599
+    },
+    {
+      "path": "content/library/python/exceptions-context-managers-and-resource-handling/tutorial.md",
+      "track": "python",
+      "topic": "exceptions-context-managers-and-resource-handling",
+      "kind": "tutorial",
+      "sha256": "6b04b5f0ced66b86b12e509958bec6b6ba32de2bd3d97baa7f813d2f04bbf89f",
+      "word_count": 444
+    },
+    {
+      "path": "content/library/python/exceptions-context-managers-and-resource-handling/interview.md",
+      "track": "python",
+      "topic": "exceptions-context-managers-and-resource-handling",
+      "kind": "interview",
+      "sha256": "050dfd57b2bddc89523147e57a0b76381b83da46179212e7e47f01be55a4f6ee",
+      "word_count": 405
+    },
+    {
+      "path": "content/library/python/expressions-operators-and-control-flow/reference.md",
+      "track": "python",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "reference",
+      "sha256": "e596f5efc6399e49581350753e4b1c512503a331491979d60b4197f2c635d500",
+      "word_count": 584
+    },
+    {
+      "path": "content/library/python/expressions-operators-and-control-flow/tutorial.md",
+      "track": "python",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "tutorial",
+      "sha256": "db585c89b33e8d9b81360cc1bc8c35ae47472143a8c3b1e0fe9b148804d0468b",
+      "word_count": 439
+    },
+    {
+      "path": "content/library/python/expressions-operators-and-control-flow/interview.md",
+      "track": "python",
+      "topic": "expressions-operators-and-control-flow",
+      "kind": "interview",
+      "sha256": "83c7b994f7bdc6b69b45f3692757edd947acb89fe3f11ff5b7f5062cedd501bd",
+      "word_count": 391
+    },
+    {
+      "path": "content/library/python/functions-scope-and-closures/reference.md",
+      "track": "python",
+      "topic": "functions-scope-and-closures",
+      "kind": "reference",
+      "sha256": "556bae676325e9dae71b559fa8e79b955c6dc893d1a6da4931756b836d3074b5",
+      "word_count": 585
+    },
+    {
+      "path": "content/library/python/functions-scope-and-closures/tutorial.md",
+      "track": "python",
+      "topic": "functions-scope-and-closures",
+      "kind": "tutorial",
+      "sha256": "a8795752f01b6bb6648bdf13c50fee83d1f7c7e99631256685f30b86f0df5ea8",
+      "word_count": 428
+    },
+    {
+      "path": "content/library/python/functions-scope-and-closures/interview.md",
+      "track": "python",
+      "topic": "functions-scope-and-closures",
+      "kind": "interview",
+      "sha256": "7e9d62abc0731b2aa8fa8b4f6935a0a72b4f9691b104fef303292ee15af3a197",
+      "word_count": 390
+    },
+    {
+      "path": "content/library/python/generators-coroutines-and-asynchronous-i-o/reference.md",
+      "track": "python",
+      "topic": "generators-coroutines-and-asynchronous-i-o",
+      "kind": "reference",
+      "sha256": "6a7e7f1a3e8e8316e8d1d67f6e395bedccea0e8ceae6e1898e6a27f4ceed1d4a",
+      "word_count": 650
+    },
+    {
+      "path": "content/library/python/generators-coroutines-and-asynchronous-i-o/tutorial.md",
+      "track": "python",
+      "topic": "generators-coroutines-and-asynchronous-i-o",
+      "kind": "tutorial",
+      "sha256": "804beba61015863135c3051cf9dc616bd3e8487c6e3e6a2ed87e35a685893ac7",
+      "word_count": 503
+    },
+    {
+      "path": "content/library/python/generators-coroutines-and-asynchronous-i-o/interview.md",
+      "track": "python",
+      "topic": "generators-coroutines-and-asynchronous-i-o",
+      "kind": "interview",
+      "sha256": "e5e321933e7f70c4045b7e24def80aea161c1588a876ea7c01af1b974da83d09",
+      "word_count": 409
+    },
+    {
+      "path": "content/library/python/getting-started-and-execution/reference.md",
+      "track": "python",
+      "topic": "getting-started-and-execution",
+      "kind": "reference",
+      "sha256": "70c626bce8e04ea1bc57c27d5e714f38f3a295b2b716c6e94727290d647f07ca",
+      "word_count": 565
+    },
+    {
+      "path": "content/library/python/getting-started-and-execution/tutorial.md",
+      "track": "python",
+      "topic": "getting-started-and-execution",
+      "kind": "tutorial",
+      "sha256": "ce9353a724be6959a8ab902b6cbca4b4f1519c8d51374aa4393d59575bb3cb98",
+      "word_count": 430
+    },
+    {
+      "path": "content/library/python/getting-started-and-execution/interview.md",
+      "track": "python",
+      "topic": "getting-started-and-execution",
+      "kind": "interview",
+      "sha256": "ae76e9a332aca79dfb750dba2341e0fa1fb495f5112f35b1cbab3869f6b54214",
+      "word_count": 391
+    },
+    {
+      "path": "content/library/python/modules-packages-and-import-system/reference.md",
+      "track": "python",
+      "topic": "modules-packages-and-import-system",
+      "kind": "reference",
+      "sha256": "6c48ed65410ff64f99cddaf3a7bdbcc1f6b27b95bd16bb2650b1ba93ef620a36",
+      "word_count": 600
+    },
+    {
+      "path": "content/library/python/modules-packages-and-import-system/tutorial.md",
+      "track": "python",
+      "topic": "modules-packages-and-import-system",
+      "kind": "tutorial",
+      "sha256": "360cca524c69f74fa6813ee363980fac17dede45727e6e74d4483f0678f84549",
+      "word_count": 430
+    },
+    {
+      "path": "content/library/python/modules-packages-and-import-system/interview.md",
+      "track": "python",
+      "topic": "modules-packages-and-import-system",
+      "kind": "interview",
+      "sha256": "a3600d8378bf5c52a5f299bfbdc55e6a0a55c68bfd5bf0749ecfd2816d379fa4",
+      "word_count": 406
+    },
+    {
+      "path": "content/library/python/names-objects-and-built-in-types/reference.md",
+      "track": "python",
+      "topic": "names-objects-and-built-in-types",
+      "kind": "reference",
+      "sha256": "b80e19a1aab5e06d620c43c8316307d39628c06c18cc3413e2ee49d18e667c43",
+      "word_count": 558
+    },
+    {
+      "path": "content/library/python/names-objects-and-built-in-types/tutorial.md",
+      "track": "python",
+      "topic": "names-objects-and-built-in-types",
+      "kind": "tutorial",
+      "sha256": "81d5eeff269d821f29b34f7c13e1fb8315471a694b57a15fce0c3bc57bed3439",
+      "word_count": 431
+    },
+    {
+      "path": "content/library/python/names-objects-and-built-in-types/interview.md",
+      "track": "python",
+      "topic": "names-objects-and-built-in-types",
+      "kind": "interview",
+      "sha256": "bc0c2798fb906387f16b2b0bd55f874cbb28bf8c61c99040b919431700d8dc2e",
+      "word_count": 382
+    },
+    {
+      "path": "content/library/python/packaging-testing-profiling-and-performance/reference.md",
+      "track": "python",
+      "topic": "packaging-testing-profiling-and-performance",
+      "kind": "reference",
+      "sha256": "e395d95e72a4ece50d80417d96a4f3974b7ba09055c3f43aacf8d1b15e0db327",
+      "word_count": 725
+    },
+    {
+      "path": "content/library/python/packaging-testing-profiling-and-performance/tutorial.md",
+      "track": "python",
+      "topic": "packaging-testing-profiling-and-performance",
+      "kind": "tutorial",
+      "sha256": "12299fac6ccdc56fb61fd0ff98f70afe7215db29a1b543fbf3c43b34ee00db03",
+      "word_count": 545
+    },
+    {
+      "path": "content/library/python/packaging-testing-profiling-and-performance/interview.md",
+      "track": "python",
+      "topic": "packaging-testing-profiling-and-performance",
+      "kind": "interview",
+      "sha256": "9a3e1a7e042f14a0821d76961f0c52a664b25e8b5f7f7dd27e16fe237a869b84",
+      "word_count": 456
+    },
+    {
+      "path": "content/library/python/typing-descriptors-and-metaprogramming/reference.md",
+      "track": "python",
+      "topic": "typing-descriptors-and-metaprogramming",
+      "kind": "reference",
+      "sha256": "66430661c5cd912744c585072eaffbaa50c99d87c4f400b1a36b84268d096193",
+      "word_count": 639
+    },
+    {
+      "path": "content/library/python/typing-descriptors-and-metaprogramming/tutorial.md",
+      "track": "python",
+      "topic": "typing-descriptors-and-metaprogramming",
+      "kind": "tutorial",
+      "sha256": "242eaa33f02b909ce70a71d00bad5fc904c253b896990cfaf3ca69ffe4dc9381",
+      "word_count": 486
+    },
+    {
+      "path": "content/library/python/typing-descriptors-and-metaprogramming/interview.md",
+      "track": "python",
+      "topic": "typing-descriptors-and-metaprogramming",
+      "kind": "interview",
+      "sha256": "3b468a1ea141929d571ac4a6651992d9d28f3ed0958f786c26e51d8e6077793d",
+      "word_count": 403
+    },
+    {
+      "path": "content/library/ruby/arrays-hashes-ranges-and-enumerables/reference.md",
+      "track": "ruby",
+      "topic": "arrays-hashes-ranges-and-enumerables",
+      "kind": "reference",
+      "sha256": "a916ab520c070ee15ba4316985e57d963552d80511b44f86e663da3bb60421a8",
+      "word_count": 485
+    },
+    {
+      "path": "content/library/ruby/arrays-hashes-ranges-and-enumerables/tutorial.md",
+      "track": "ruby",
+      "topic": "arrays-hashes-ranges-and-enumerables",
+      "kind": "tutorial",
+      "sha256": "401954a6d742c2856231e322d617e891f28567517c166f861fa6a235a2bcc910",
+      "word_count": 773
+    },
+    {
+      "path": "content/library/ruby/arrays-hashes-ranges-and-enumerables/interview.md",
+      "track": "ruby",
+      "topic": "arrays-hashes-ranges-and-enumerables",
+      "kind": "interview",
+      "sha256": "22ce1b2b5d8cb280e1a17e9c6140f9216d1de1d2c48a91f818166e06e71a7a74",
+      "word_count": 816
+    },
+    {
+      "path": "content/library/ruby/blocks-procs-lambdas-and-closures/reference.md",
+      "track": "ruby",
+      "topic": "blocks-procs-lambdas-and-closures",
+      "kind": "reference",
+      "sha256": "91dcada1ab734299051ab53c7f8e4bc4c7cf2898e821670594cf01fab5294a6c",
+      "word_count": 490
+    },
+    {
+      "path": "content/library/ruby/blocks-procs-lambdas-and-closures/tutorial.md",
+      "track": "ruby",
+      "topic": "blocks-procs-lambdas-and-closures",
+      "kind": "tutorial",
+      "sha256": "7c9f8ad433008799c8ad7037316f4766662ec3b1e45e152b79f32a09cac13959",
+      "word_count": 763
+    },
+    {
+      "path": "content/library/ruby/blocks-procs-lambdas-and-closures/interview.md",
+      "track": "ruby",
+      "topic": "blocks-procs-lambdas-and-closures",
+      "kind": "interview",
+      "sha256": "4d9ebfa6a973f9a12ef4128ee925b4af8ab3e4baf2d02e292ecf8211f729b6bc",
+      "word_count": 817
+    },
+    {
+      "path": "content/library/ruby/classes-modules-and-mixins/reference.md",
+      "track": "ruby",
+      "topic": "classes-modules-and-mixins",
+      "kind": "reference",
+      "sha256": "c5dc4647c54beff2f19eeb8ec452bb9bf2ecf0b4e729449011550a8d4a552706",
+      "word_count": 464
+    },
+    {
+      "path": "content/library/ruby/classes-modules-and-mixins/tutorial.md",
+      "track": "ruby",
+      "topic": "classes-modules-and-mixins",
+      "kind": "tutorial",
+      "sha256": "1956b4df59be38045f6dc9e803b7d979cc27412cd2541e566b911cf1e0f298d1",
+      "word_count": 742
+    },
+    {
+      "path": "content/library/ruby/classes-modules-and-mixins/interview.md",
+      "track": "ruby",
+      "topic": "classes-modules-and-mixins",
+      "kind": "interview",
+      "sha256": "c3ecf1f448b47c1c9394e48991c51438ac59293f1d4c8cac5769f244a3ebac75",
+      "word_count": 788
+    },
+    {
+      "path": "content/library/ruby/control-flow-methods-and-blocks/reference.md",
+      "track": "ruby",
+      "topic": "control-flow-methods-and-blocks",
+      "kind": "reference",
+      "sha256": "1fac26fcc51d4efafeff5b0983b7f5ebcc5837264a8d0eb6c88732b5a85989c5",
+      "word_count": 481
+    },
+    {
+      "path": "content/library/ruby/control-flow-methods-and-blocks/tutorial.md",
+      "track": "ruby",
+      "topic": "control-flow-methods-and-blocks",
+      "kind": "tutorial",
+      "sha256": "615d439d007885408aacadad3120fd4961781f239bd570e4c3e37e0e81442eb9",
+      "word_count": 751
+    },
+    {
+      "path": "content/library/ruby/control-flow-methods-and-blocks/interview.md",
+      "track": "ruby",
+      "topic": "control-flow-methods-and-blocks",
+      "kind": "interview",
+      "sha256": "06ceed4ec8db9b4049cc7d03a45801d5a745e9e199a9ee79fc05c28a40e58e38",
+      "word_count": 800
+    },
+    {
+      "path": "content/library/ruby/exceptions-files-and-resource-handling/reference.md",
+      "track": "ruby",
+      "topic": "exceptions-files-and-resource-handling",
+      "kind": "reference",
+      "sha256": "9be335261ef134b16df3fa17032f398e6364e2fc5d6123c1c29ff6d2989b169e",
+      "word_count": 514
+    },
+    {
+      "path": "content/library/ruby/exceptions-files-and-resource-handling/tutorial.md",
+      "track": "ruby",
+      "topic": "exceptions-files-and-resource-handling",
+      "kind": "tutorial",
+      "sha256": "38a6f661e2a4d80f58484b70506219ff1e8bfd56ebe4b452486ccbd8461d81a4",
+      "word_count": 823
+    },
+    {
+      "path": "content/library/ruby/exceptions-files-and-resource-handling/interview.md",
+      "track": "ruby",
+      "topic": "exceptions-files-and-resource-handling",
+      "kind": "interview",
+      "sha256": "6aa9d67fc388fa6f15f40db14690265f8ad6560ac00383b1f8fd9ffe6c2ed378",
+      "word_count": 869
+    },
+    {
+      "path": "content/library/ruby/fibers-threads-and-concurrency-model/reference.md",
+      "track": "ruby",
+      "topic": "fibers-threads-and-concurrency-model",
+      "kind": "reference",
+      "sha256": "6432832604d090f3f6ebf46cf7a2a4f6a39fad4f596aac9b5b299ec379508b01",
+      "word_count": 496
+    },
+    {
+      "path": "content/library/ruby/fibers-threads-and-concurrency-model/tutorial.md",
+      "track": "ruby",
+      "topic": "fibers-threads-and-concurrency-model",
+      "kind": "tutorial",
+      "sha256": "7bd922c2f9be1b6fd83bde0a44e895ae8e94a73b0499856cd66f6d7febb75f50",
+      "word_count": 774
+    },
+    {
+      "path": "content/library/ruby/fibers-threads-and-concurrency-model/interview.md",
+      "track": "ruby",
+      "topic": "fibers-threads-and-concurrency-model",
+      "kind": "interview",
+      "sha256": "9106091d9ae51df32c8342e49e607e36acd513f29374c374ed9a62e14bc2b5cc",
+      "word_count": 823
+    },
+    {
+      "path": "content/library/ruby/gems-bundler-and-project-structure/reference.md",
+      "track": "ruby",
+      "topic": "gems-bundler-and-project-structure",
+      "kind": "reference",
+      "sha256": "6638601f561460292994a7f6c0db0a2ad24a104a88fdbdced409936408ab94c0",
+      "word_count": 464
+    },
+    {
+      "path": "content/library/ruby/gems-bundler-and-project-structure/tutorial.md",
+      "track": "ruby",
+      "topic": "gems-bundler-and-project-structure",
+      "kind": "tutorial",
+      "sha256": "6bc55f00fcb690aee43e497fba161fa52393da17b22ce6401157142c4539214c",
+      "word_count": 738
+    },
+    {
+      "path": "content/library/ruby/gems-bundler-and-project-structure/interview.md",
+      "track": "ruby",
+      "topic": "gems-bundler-and-project-structure",
+      "kind": "interview",
+      "sha256": "fdae274655af3c606eaeec131b53d06a79b8a5c24366d0c273d43fed94267fa4",
+      "word_count": 768
+    },
+    {
+      "path": "content/library/ruby/inheritance-method-lookup-and-visibility/reference.md",
+      "track": "ruby",
+      "topic": "inheritance-method-lookup-and-visibility",
+      "kind": "reference",
+      "sha256": "5da94ed657ae19d715fa58a23df0b0f084915f4173c63af1fb569b06d73bed80",
+      "word_count": 479
+    },
+    {
+      "path": "content/library/ruby/inheritance-method-lookup-and-visibility/tutorial.md",
+      "track": "ruby",
+      "topic": "inheritance-method-lookup-and-visibility",
+      "kind": "tutorial",
+      "sha256": "13709fb71cabdc9fae103c99dcb708a0a6295e36bdff62452c4a20242e09a6b8",
+      "word_count": 772
+    },
+    {
+      "path": "content/library/ruby/inheritance-method-lookup-and-visibility/interview.md",
+      "track": "ruby",
+      "topic": "inheritance-method-lookup-and-visibility",
+      "kind": "interview",
+      "sha256": "7578dcc64cf92e65216fe8072a9e8d5e633d69660cba1a225f59aba15027adde",
+      "word_count": 810
+    },
+    {
+      "path": "content/library/ruby/objects-literals-variables-and-expressions/reference.md",
+      "track": "ruby",
+      "topic": "objects-literals-variables-and-expressions",
+      "kind": "reference",
+      "sha256": "4b4549a0cc264059f84a0248354b72b4848b5065a47127f3ff3af8204f25dfdb",
+      "word_count": 471
+    },
+    {
+      "path": "content/library/ruby/objects-literals-variables-and-expressions/tutorial.md",
+      "track": "ruby",
+      "topic": "objects-literals-variables-and-expressions",
+      "kind": "tutorial",
+      "sha256": "4d760a25dbf8d12fcd3ef69f54de5a4368ac069c65d02200ade43444eb57b2e5",
+      "word_count": 742
+    },
+    {
+      "path": "content/library/ruby/objects-literals-variables-and-expressions/interview.md",
+      "track": "ruby",
+      "topic": "objects-literals-variables-and-expressions",
+      "kind": "interview",
+      "sha256": "e36382b75edb33836ac6107acae27080c901b12d1e9e738d125b797271ed6b5a",
+      "word_count": 777
+    },
+    {
+      "path": "content/library/ruby/ruby-installation-irb-and-script-execution/reference.md",
+      "track": "ruby",
+      "topic": "ruby-installation-irb-and-script-execution",
+      "kind": "reference",
+      "sha256": "f98961823dbd1cb50433dbec8e2749c6d774234788fca6a89dc8339d8e1bc117",
+      "word_count": 450
+    },
+    {
+      "path": "content/library/ruby/ruby-installation-irb-and-script-execution/tutorial.md",
+      "track": "ruby",
+      "topic": "ruby-installation-irb-and-script-execution",
+      "kind": "tutorial",
+      "sha256": "7a7de6c5a5b45799c875f8ce3a9be5c8c1dc9d38bad088bbd327525b13fbbb98",
+      "word_count": 719
+    },
+    {
+      "path": "content/library/ruby/ruby-installation-irb-and-script-execution/interview.md",
+      "track": "ruby",
+      "topic": "ruby-installation-irb-and-script-execution",
+      "kind": "interview",
+      "sha256": "ec1fb1c4f91acd03cad152b34419d47684619530d6631c8c8a9eb80d335ac55a",
+      "word_count": 767
+    },
+    {
+      "path": "content/library/ruby/symbols-reflection-and-metaprogramming/reference.md",
+      "track": "ruby",
+      "topic": "symbols-reflection-and-metaprogramming",
+      "kind": "reference",
+      "sha256": "80d2040e95fe589b0adbafd75ebb5c3f10e3a90daa76dfc19de9735110a51eee",
+      "word_count": 485
+    },
+    {
+      "path": "content/library/ruby/symbols-reflection-and-metaprogramming/tutorial.md",
+      "track": "ruby",
+      "topic": "symbols-reflection-and-metaprogramming",
+      "kind": "tutorial",
+      "sha256": "382ed2035329fa0d0dd30f25a9b0669a22ce8f2921116724f2ad2c74aca22ce2",
+      "word_count": 791
+    },
+    {
+      "path": "content/library/ruby/symbols-reflection-and-metaprogramming/interview.md",
+      "track": "ruby",
+      "topic": "symbols-reflection-and-metaprogramming",
+      "kind": "interview",
+      "sha256": "2ba2d2f46cca213e13e85ba72493c25f539f8e230555afff3c3ba15a037438b5",
+      "word_count": 825
+    },
+    {
+      "path": "content/library/ruby/testing-profiling-and-performance/reference.md",
+      "track": "ruby",
+      "topic": "testing-profiling-and-performance",
+      "kind": "reference",
+      "sha256": "bb2e7c2ba3120aa9f9ba8816bdc70ba3b06820cfb48069e407014b70aba31e41",
+      "word_count": 478
+    },
+    {
+      "path": "content/library/ruby/testing-profiling-and-performance/tutorial.md",
+      "track": "ruby",
+      "topic": "testing-profiling-and-performance",
+      "kind": "tutorial",
+      "sha256": "056e27b27efd9c33986972a93358b7a9310ac0258e3b8595083ae5327f2e644e",
+      "word_count": 773
+    },
+    {
+      "path": "content/library/ruby/testing-profiling-and-performance/interview.md",
+      "track": "ruby",
+      "topic": "testing-profiling-and-performance",
+      "kind": "interview",
+      "sha256": "e0eb8dd166095680b203b2e93c1f040183ebf4d2496b6400a60a25862e4abcb5",
+      "word_count": 808
+    },
+    {
+      "path": "content/library/rust/collections-iterators-and-closures/reference.md",
+      "track": "rust",
+      "topic": "collections-iterators-and-closures",
+      "kind": "reference",
+      "sha256": "770232b41328049119854412b25f70e4e8bd860906b68096e35503e0afa11e1d",
+      "word_count": 586
+    },
+    {
+      "path": "content/library/rust/collections-iterators-and-closures/tutorial.md",
+      "track": "rust",
+      "topic": "collections-iterators-and-closures",
+      "kind": "tutorial",
+      "sha256": "e6d7f4b41756225817c114340bd77a2ef4b6d24ef0ce3748019b2fccb39269bc",
+      "word_count": 704
+    },
+    {
+      "path": "content/library/rust/collections-iterators-and-closures/interview.md",
+      "track": "rust",
+      "topic": "collections-iterators-and-closures",
+      "kind": "interview",
+      "sha256": "203cedec096ba4637b6f0e63baf571fbc8dc7dd8ea4b8adba93508cb5eddfcaf",
+      "word_count": 704
+    },
+    {
+      "path": "content/library/rust/concurrency-send-and-sync/reference.md",
+      "track": "rust",
+      "topic": "concurrency-send-and-sync",
+      "kind": "reference",
+      "sha256": "df38c9395751b0ab49e06f813e30dc5fcd5976dbc20367d07e64f901bd14bcc5",
+      "word_count": 588
+    },
+    {
+      "path": "content/library/rust/concurrency-send-and-sync/tutorial.md",
+      "track": "rust",
+      "topic": "concurrency-send-and-sync",
+      "kind": "tutorial",
+      "sha256": "aeaf51210b0802e5e539a34ba0c32db5fcefcfd32f7cdf18ab61a686378abf4c",
+      "word_count": 716
+    },
+    {
+      "path": "content/library/rust/concurrency-send-and-sync/interview.md",
+      "track": "rust",
+      "topic": "concurrency-send-and-sync",
+      "kind": "interview",
+      "sha256": "bcea12de69ade34ff7c65cb857ea5128ebf773300bf38646be9d018acad22b8c",
+      "word_count": 720
+    },
+    {
+      "path": "content/library/rust/error-handling-result-option-and/reference.md",
+      "track": "rust",
+      "topic": "error-handling-result-option-and",
+      "kind": "reference",
+      "sha256": "bc4b3472a54897db0ecd60ba89a1a161fe3bc4735a686e5646d800cf2a7e31df",
+      "word_count": 567
+    },
+    {
+      "path": "content/library/rust/error-handling-result-option-and/tutorial.md",
+      "track": "rust",
+      "topic": "error-handling-result-option-and",
+      "kind": "tutorial",
+      "sha256": "c283ed483d63a1d30bc58d8b6a891b85025987e6256db5b77e1d9ba1887accbe",
+      "word_count": 691
+    },
+    {
+      "path": "content/library/rust/error-handling-result-option-and/interview.md",
+      "track": "rust",
+      "topic": "error-handling-result-option-and",
+      "kind": "interview",
+      "sha256": "fe140b2869431178c333a14881c24ab26a81eff60b72d47d02b507319456efb0",
+      "word_count": 691
+    },
+    {
+      "path": "content/library/rust/macros-async-rust-and-performance/reference.md",
+      "track": "rust",
+      "topic": "macros-async-rust-and-performance",
+      "kind": "reference",
+      "sha256": "510d38ea1ab009511fce26949707d7c8d45b415c36a4ac4c8c11675045b1036d",
+      "word_count": 619
+    },
+    {
+      "path": "content/library/rust/macros-async-rust-and-performance/tutorial.md",
+      "track": "rust",
+      "topic": "macros-async-rust-and-performance",
+      "kind": "tutorial",
+      "sha256": "a0f47e1e243efdc0dbff411465e02ba25bdf5c5a3ab9656fc195f4a694042a30",
+      "word_count": 732
+    },
+    {
+      "path": "content/library/rust/macros-async-rust-and-performance/interview.md",
+      "track": "rust",
+      "topic": "macros-async-rust-and-performance",
+      "kind": "interview",
+      "sha256": "b3f2a9760bebd87e6fa82f5057525775af9c178f37b7b7f0e11b257bcee66e2f",
+      "word_count": 741
+    },
+    {
+      "path": "content/library/rust/modules-crates-and-visibility/reference.md",
+      "track": "rust",
+      "topic": "modules-crates-and-visibility",
+      "kind": "reference",
+      "sha256": "4523e0e0863c84240012bbf5be27d81bd45441df192d8928c29f075bf6a930ec",
+      "word_count": 542
+    },
+    {
+      "path": "content/library/rust/modules-crates-and-visibility/tutorial.md",
+      "track": "rust",
+      "topic": "modules-crates-and-visibility",
+      "kind": "tutorial",
+      "sha256": "d2ab80edcabc10a38f3e76cfb8a7a05c77b500934a9aa0499c51b42a9de10122",
+      "word_count": 667
+    },
+    {
+      "path": "content/library/rust/modules-crates-and-visibility/interview.md",
+      "track": "rust",
+      "topic": "modules-crates-and-visibility",
+      "kind": "interview",
+      "sha256": "5a761b0e4bd69f94917267cd11b269468b8fe66b43b0cc509d3d8923a12d279a",
+      "word_count": 662
+    },
+    {
+      "path": "content/library/rust/ownership-moves-and-borrowing/reference.md",
+      "track": "rust",
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "reference",
+      "sha256": "1e22440e479c2f5b4c8b0b545feb10cf8e3dc4db191063bef2744c7bd0908d7a",
+      "word_count": 563
+    },
+    {
+      "path": "content/library/rust/ownership-moves-and-borrowing/tutorial.md",
+      "track": "rust",
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "tutorial",
+      "sha256": "00043dc9eb9b7b6f437a98a7f43493f742e8ea7203f3acca910afb32756d0cd4",
+      "word_count": 685
+    },
+    {
+      "path": "content/library/rust/ownership-moves-and-borrowing/interview.md",
+      "track": "rust",
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "interview",
+      "sha256": "d7861664a7d4c86315d1f4f1e8cfe8c11deef434ee8829431115e170b46df043",
+      "word_count": 696
+    },
+    {
+      "path": "content/library/rust/references-slices-and-lifetimes/reference.md",
+      "track": "rust",
+      "topic": "references-slices-and-lifetimes",
+      "kind": "reference",
+      "sha256": "ef9c225f9df034c2ecf709591d0f094d96e0346162d0810ba53371b157d0ee23",
+      "word_count": 608
+    },
+    {
+      "path": "content/library/rust/references-slices-and-lifetimes/tutorial.md",
+      "track": "rust",
+      "topic": "references-slices-and-lifetimes",
+      "kind": "tutorial",
+      "sha256": "f871ab6cf393a0f3d487b0157de91edc7743e73e336dc300094310d25dc75008",
+      "word_count": 726
+    },
+    {
+      "path": "content/library/rust/references-slices-and-lifetimes/interview.md",
+      "track": "rust",
+      "topic": "references-slices-and-lifetimes",
+      "kind": "interview",
+      "sha256": "8829e087644b02bd496d5219bbcb2aa2ec47dbcf76561db913b5d18a2d05e1c0",
+      "word_count": 731
+    },
+    {
+      "path": "content/library/rust/structs-enums-and-pattern-matching/reference.md",
+      "track": "rust",
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "reference",
+      "sha256": "e74c61f5f881cb9930aced659fc08cc32909118c16b9ec5ccb059689bddb864d",
+      "word_count": 562
+    },
+    {
+      "path": "content/library/rust/structs-enums-and-pattern-matching/tutorial.md",
+      "track": "rust",
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "tutorial",
+      "sha256": "7368cb2dcf0735462c6cdf028c90b69b8395ba8c6068e2cf2b923fe5bfff82e6",
+      "word_count": 690
+    },
+    {
+      "path": "content/library/rust/structs-enums-and-pattern-matching/interview.md",
+      "track": "rust",
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "interview",
+      "sha256": "9c90eb757cd1ce3bcfd80dd24aaf7d05b727d3ff332202489145360b2b967d9e",
+      "word_count": 690
+    },
+    {
+      "path": "content/library/rust/toolchain-cargo-and-crate-structure/reference.md",
+      "track": "rust",
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "reference",
+      "sha256": "f15c36d8e43e3122ed00ab36d5fd0e86f255dde8818d4199dcbb4161c9493639",
+      "word_count": 527
+    },
+    {
+      "path": "content/library/rust/toolchain-cargo-and-crate-structure/tutorial.md",
+      "track": "rust",
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "tutorial",
+      "sha256": "c4edf26fede77de86b8d0181f76490776202c4908e02c86042df5634e9611a9f",
+      "word_count": 668
+    },
+    {
+      "path": "content/library/rust/toolchain-cargo-and-crate-structure/interview.md",
+      "track": "rust",
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "interview",
+      "sha256": "ade2ec9d647593cf2f636523eec5778ce34e2305017136b2568aae19e64a2fae",
+      "word_count": 659
+    },
+    {
+      "path": "content/library/rust/traits-generics-and-trait-bounds/reference.md",
+      "track": "rust",
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "reference",
+      "sha256": "fe97fca5a569972637583473759b1902b50e1a013331ce474b4d78ee33876afb",
+      "word_count": 571
+    },
+    {
+      "path": "content/library/rust/traits-generics-and-trait-bounds/tutorial.md",
+      "track": "rust",
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "tutorial",
+      "sha256": "df4f36f953a7b494dadd91320e8179f8dedf0947e4e709a54b33ae6580953579",
+      "word_count": 697
+    },
+    {
+      "path": "content/library/rust/traits-generics-and-trait-bounds/interview.md",
+      "track": "rust",
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "interview",
+      "sha256": "15ec29a30a52a6ea1d1ce36757254012e64aec1b9b49762754718c00244b7773",
+      "word_count": 696
+    },
+    {
+      "path": "content/library/rust/unsafe-rust-and-ffi-boundaries/reference.md",
+      "track": "rust",
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "reference",
+      "sha256": "87f783947bed1f64d162ecd6ddbb24122033f523f58b28c49b41df635785822e",
+      "word_count": 599
+    },
+    {
+      "path": "content/library/rust/unsafe-rust-and-ffi-boundaries/tutorial.md",
+      "track": "rust",
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "tutorial",
+      "sha256": "da9ede4d29d1d1af26e0caec7799d2cb53fc2d6b0a017c97f9546b0349cb2f9f",
+      "word_count": 725
+    },
+    {
+      "path": "content/library/rust/unsafe-rust-and-ffi-boundaries/interview.md",
+      "track": "rust",
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "interview",
+      "sha256": "d43e3df5f5a33d1ce3eb8aaf66a4a92e5afd1ffb815fbd5507d274e8edde0d70",
+      "word_count": 743
+    },
+    {
+      "path": "content/library/rust/variables-mutability-and-scalar-types/reference.md",
+      "track": "rust",
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "reference",
+      "sha256": "2735a102d28a9dffe5353ec3c62d8c8d809ba813c0c7b2f184df277c423b2267",
+      "word_count": 554
+    },
+    {
+      "path": "content/library/rust/variables-mutability-and-scalar-types/tutorial.md",
+      "track": "rust",
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "tutorial",
+      "sha256": "f50259a355781d60baacd8d62188d2453114d5cef6837a3579638c8b9222f51c",
+      "word_count": 675
+    },
+    {
+      "path": "content/library/rust/variables-mutability-and-scalar-types/interview.md",
+      "track": "rust",
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "interview",
+      "sha256": "bd7666a8606bc4df3bd2939b01913b58792db56f73731c322fc38c9ff9566768",
+      "word_count": 684
+    },
+    {
+      "path": "content/library/sql/aggregate-functions-group-by-and-having/reference.md",
+      "track": "sql",
+      "topic": "aggregate-functions-group-by-and-having",
+      "kind": "reference",
+      "sha256": "e17fbfe8f1bbac7561d1161abd368f6d2829834abf814a57fbe3d1ea23dbf0bc",
+      "word_count": 479
+    },
+    {
+      "path": "content/library/sql/aggregate-functions-group-by-and-having/tutorial.md",
+      "track": "sql",
+      "topic": "aggregate-functions-group-by-and-having",
+      "kind": "tutorial",
+      "sha256": "e468f24c218cf03b959656d985a678660edebd6f7c9b8d9b6f1e733a76d4809b",
+      "word_count": 473
+    },
+    {
+      "path": "content/library/sql/aggregate-functions-group-by-and-having/interview.md",
+      "track": "sql",
+      "topic": "aggregate-functions-group-by-and-having",
+      "kind": "interview",
+      "sha256": "fc17af77f217015e0319f58bc75ab9ccd703f658bafea6b2e1e9e1c6833ac424",
+      "word_count": 490
+    },
+    {
+      "path": "content/library/sql/constraints-keys-and-data-integrity/reference.md",
+      "track": "sql",
+      "topic": "constraints-keys-and-data-integrity",
+      "kind": "reference",
+      "sha256": "c224faa4cf9dcf08210b161e7898a3196199ec3abea69d8f45624780c43c567c",
+      "word_count": 605
+    },
+    {
+      "path": "content/library/sql/constraints-keys-and-data-integrity/tutorial.md",
+      "track": "sql",
+      "topic": "constraints-keys-and-data-integrity",
+      "kind": "tutorial",
+      "sha256": "6c31e2115de3d334944ccb7823d5ad570fc4139f99c129804a24121a0fe78b32",
+      "word_count": 582
+    },
+    {
+      "path": "content/library/sql/constraints-keys-and-data-integrity/interview.md",
+      "track": "sql",
+      "topic": "constraints-keys-and-data-integrity",
+      "kind": "interview",
+      "sha256": "bfb3301cea2d6ce49b91a44f4eb27fdc86fa4074b085e712899e0605967e1b5d",
+      "word_count": 593
+    },
+    {
+      "path": "content/library/sql/indexes-query-plans-and-optimization/reference.md",
+      "track": "sql",
+      "topic": "indexes-query-plans-and-optimization",
+      "kind": "reference",
+      "sha256": "5506ba1014b0a92523b7e91bc6326677105bc061ac78f29d9222e9da0b523a9b",
+      "word_count": 527
+    },
+    {
+      "path": "content/library/sql/indexes-query-plans-and-optimization/tutorial.md",
+      "track": "sql",
+      "topic": "indexes-query-plans-and-optimization",
+      "kind": "tutorial",
+      "sha256": "90ee4b3753b51767d1d872418dca44c5e11ba8fa01d6ee016cb19166f8763c33",
+      "word_count": 497
+    },
+    {
+      "path": "content/library/sql/indexes-query-plans-and-optimization/interview.md",
+      "track": "sql",
+      "topic": "indexes-query-plans-and-optimization",
+      "kind": "interview",
+      "sha256": "76928673e1648558ec380479b758b21a68755d74c02ba1a6a97e2e174fcc766b",
+      "word_count": 528
+    },
+    {
+      "path": "content/library/sql/insert-update-delete-and-merge/reference.md",
+      "track": "sql",
+      "topic": "insert-update-delete-and-merge",
+      "kind": "reference",
+      "sha256": "6ec25af2ac109cbb8fcbcf4f2b048ce618e896fd89c5f0e400db59f88cbb0d15",
+      "word_count": 506
+    },
+    {
+      "path": "content/library/sql/insert-update-delete-and-merge/tutorial.md",
+      "track": "sql",
+      "topic": "insert-update-delete-and-merge",
+      "kind": "tutorial",
+      "sha256": "2224f7d12bd4915889fc71315c9a89184a872976fb3500931c632b6414927602",
+      "word_count": 506
+    },
+    {
+      "path": "content/library/sql/insert-update-delete-and-merge/interview.md",
+      "track": "sql",
+      "topic": "insert-update-delete-and-merge",
+      "kind": "interview",
+      "sha256": "51f0d38da5b3d3dedad39e0cfe088abf17da8e7ddc8e69a8a2d7f464732d5708",
+      "word_count": 544
+    },
+    {
+      "path": "content/library/sql/joins-set-operations-and-relationships/reference.md",
+      "track": "sql",
+      "topic": "joins-set-operations-and-relationships",
+      "kind": "reference",
+      "sha256": "79467267a5cebd2ee0d6055f18394b50e96aeeb6e1b5803e2e6f2b0d42b64dc1",
+      "word_count": 528
+    },
+    {
+      "path": "content/library/sql/joins-set-operations-and-relationships/tutorial.md",
+      "track": "sql",
+      "topic": "joins-set-operations-and-relationships",
+      "kind": "tutorial",
+      "sha256": "63a060ccc4572c2c9c0bfa5bde1df252d8868278f2d6674747602d6a1a631659",
+      "word_count": 505
+    },
+    {
+      "path": "content/library/sql/joins-set-operations-and-relationships/interview.md",
+      "track": "sql",
+      "topic": "joins-set-operations-and-relationships",
+      "kind": "interview",
+      "sha256": "d8bb7925443a5dd23726943423165764a87b6cb93596dcd06f77095ef3aa1883",
+      "word_count": 545
+    },
+    {
+      "path": "content/library/sql/null-semantics-and-three-valued-logic/reference.md",
+      "track": "sql",
+      "topic": "null-semantics-and-three-valued-logic",
+      "kind": "reference",
+      "sha256": "575694a82751370a872768405e16efc2f8492094094b814fb89d8fbcb734bf1e",
+      "word_count": 883
+    },
+    {
+      "path": "content/library/sql/null-semantics-and-three-valued-logic/tutorial.md",
+      "track": "sql",
+      "topic": "null-semantics-and-three-valued-logic",
+      "kind": "tutorial",
+      "sha256": "7bbd923c3c89266316e6a3956e9065b7807a1fa8e02dd6f256210f23373baa69",
+      "word_count": 774
+    },
+    {
+      "path": "content/library/sql/null-semantics-and-three-valued-logic/interview.md",
+      "track": "sql",
+      "topic": "null-semantics-and-three-valued-logic",
+      "kind": "interview",
+      "sha256": "aca5d713735e237522972c9960d72a5b72521adfeb70893b95dc6a9ca277de27",
+      "word_count": 700
+    },
+    {
+      "path": "content/library/sql/relational-model-tables-and-sql-dialects/reference.md",
+      "track": "sql",
+      "topic": "relational-model-tables-and-sql-dialects",
+      "kind": "reference",
+      "sha256": "6b6a4c4555ed212817309e34fc807ed474eb4c542a995e9a449b096cb7951b4d",
+      "word_count": 533
+    },
+    {
+      "path": "content/library/sql/relational-model-tables-and-sql-dialects/tutorial.md",
+      "track": "sql",
+      "topic": "relational-model-tables-and-sql-dialects",
+      "kind": "tutorial",
+      "sha256": "fb9b8899944937c157d00dae284ed215f6dcbb59264ab4daaeb23c3f4cb424ff",
+      "word_count": 538
+    },
+    {
+      "path": "content/library/sql/relational-model-tables-and-sql-dialects/interview.md",
+      "track": "sql",
+      "topic": "relational-model-tables-and-sql-dialects",
+      "kind": "interview",
+      "sha256": "e013145da5f5af711694a5f855b81828a7e063406cd0011c3f9b003700d0322f",
+      "word_count": 562
+    },
+    {
+      "path": "content/library/sql/select-projection-filtering-and-ordering/reference.md",
+      "track": "sql",
+      "topic": "select-projection-filtering-and-ordering",
+      "kind": "reference",
+      "sha256": "74ede3fef68fbd9b3d5c5612e664d00de4b18f39aba3607e566c7286946d4a8b",
+      "word_count": 1071
+    },
+    {
+      "path": "content/library/sql/select-projection-filtering-and-ordering/tutorial.md",
+      "track": "sql",
+      "topic": "select-projection-filtering-and-ordering",
+      "kind": "tutorial",
+      "sha256": "46288f1c5a0557a3979d78da30a7c4a83c52a74581f67ce7ee5facacba88cece",
+      "word_count": 924
+    },
+    {
+      "path": "content/library/sql/select-projection-filtering-and-ordering/interview.md",
+      "track": "sql",
+      "topic": "select-projection-filtering-and-ordering",
+      "kind": "interview",
+      "sha256": "48cca4008013d4aeaef068effae44e6c07367f0d7c71a78dd92765c24a5588e0",
+      "word_count": 833
+    },
+    {
+      "path": "content/library/sql/subqueries-ctes-and-recursive-queries/reference.md",
+      "track": "sql",
+      "topic": "subqueries-ctes-and-recursive-queries",
+      "kind": "reference",
+      "sha256": "e1599d9250ba7b1aef029fc65013bc2fa2fade2ccd69cde07bd34dfdd6a64b38",
+      "word_count": 486
+    },
+    {
+      "path": "content/library/sql/subqueries-ctes-and-recursive-queries/tutorial.md",
+      "track": "sql",
+      "topic": "subqueries-ctes-and-recursive-queries",
+      "kind": "tutorial",
+      "sha256": "c12e9d459edbac4919468d291089e77198ec6085d6699bfea90db90f680a6f37",
+      "word_count": 464
+    },
+    {
+      "path": "content/library/sql/subqueries-ctes-and-recursive-queries/interview.md",
+      "track": "sql",
+      "topic": "subqueries-ctes-and-recursive-queries",
+      "kind": "interview",
+      "sha256": "28cd2887313d32f1f3d1e6f4384da5465a3f3e1e7ba2d613f7ccf870757fbe7f",
+      "word_count": 495
+    },
+    {
+      "path": "content/library/sql/transactions-isolation-and-locking/reference.md",
+      "track": "sql",
+      "topic": "transactions-isolation-and-locking",
+      "kind": "reference",
+      "sha256": "9aa93606f9f43c7d2fa9259d90a0b4fd9ca298a8d9318af98bc5bbc54b369e90",
+      "word_count": 580
+    },
+    {
+      "path": "content/library/sql/transactions-isolation-and-locking/tutorial.md",
+      "track": "sql",
+      "topic": "transactions-isolation-and-locking",
+      "kind": "tutorial",
+      "sha256": "f152fb156d4e5bdc0a6e9ce348a566469db1a0b9f07fa2b268eaa108993b7498",
+      "word_count": 544
+    },
+    {
+      "path": "content/library/sql/transactions-isolation-and-locking/interview.md",
+      "track": "sql",
+      "topic": "transactions-isolation-and-locking",
+      "kind": "interview",
+      "sha256": "c145cea3939ccb9494eeceac9b4f9527134330a364624a0e66cc0ac12aaa2e07",
+      "word_count": 580
+    },
+    {
+      "path": "content/library/sql/views-procedures-triggers-and-functions/reference.md",
+      "track": "sql",
+      "topic": "views-procedures-triggers-and-functions",
+      "kind": "reference",
+      "sha256": "84c2253784bacb926525164cc62ce526bb8905c5f5193692ef6fe24a442345aa",
+      "word_count": 654
+    },
+    {
+      "path": "content/library/sql/views-procedures-triggers-and-functions/tutorial.md",
+      "track": "sql",
+      "topic": "views-procedures-triggers-and-functions",
+      "kind": "tutorial",
+      "sha256": "e571977f295ee0794908427973f48fd2b7922521b9537e6f22d01dd656ce3469",
+      "word_count": 613
+    },
+    {
+      "path": "content/library/sql/views-procedures-triggers-and-functions/interview.md",
+      "track": "sql",
+      "topic": "views-procedures-triggers-and-functions",
+      "kind": "interview",
+      "sha256": "cc6035a488bdd4ef4d5660791b67d77318a4d1325f1190b349eb3921a27d913f",
+      "word_count": 622
+    },
+    {
+      "path": "content/library/sql/window-functions-and-analytical-queries/reference.md",
+      "track": "sql",
+      "topic": "window-functions-and-analytical-queries",
+      "kind": "reference",
+      "sha256": "f730d71cfaa53a128332156c798ce0d743d0884bf434001edc4de02f760e2784",
+      "word_count": 604
+    },
+    {
+      "path": "content/library/sql/window-functions-and-analytical-queries/tutorial.md",
+      "track": "sql",
+      "topic": "window-functions-and-analytical-queries",
+      "kind": "tutorial",
+      "sha256": "b07a0fdaad5dbb5d5553c2f00fd5a65249f2e4a184f9c814b876306cf61d6dce",
+      "word_count": 588
+    },
+    {
+      "path": "content/library/sql/window-functions-and-analytical-queries/interview.md",
+      "track": "sql",
+      "topic": "window-functions-and-analytical-queries",
+      "kind": "interview",
+      "sha256": "cab78550521ffb993f7aa2abc77e201f3122b0d77784321b1b094f74d76e0e8e",
+      "word_count": 623
+    },
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/reference.md",
+      "track": "swift",
+      "topic": "concurrency-tasks-actors-and-isolation",
+      "kind": "reference",
+      "sha256": "17789294a17a739afea49273ff53eefe6beeb4bdcf7010665425966b74f40149",
+      "word_count": 1019
+    },
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/tutorial.md",
+      "track": "swift",
+      "topic": "concurrency-tasks-actors-and-isolation",
+      "kind": "tutorial",
+      "sha256": "3e1d39c6edcee99b4b0dc06e39b8bd87aaa6855f267c8da21dbfc9727e086816",
+      "word_count": 1026
+    },
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/interview.md",
+      "track": "swift",
+      "topic": "concurrency-tasks-actors-and-isolation",
+      "kind": "interview",
+      "sha256": "41c082fb3d8f3587c798425efb34f46b3be074662a1b78c9c25267d19e435ffc",
+      "word_count": 846
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/reference.md",
+      "track": "swift",
+      "topic": "constants-variables-and-basic-types",
+      "kind": "reference",
+      "sha256": "91f1abfedc06a3e3e7db521acddadb2592785357209b80090935a7e980d796c0",
+      "word_count": 933
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/tutorial.md",
+      "track": "swift",
+      "topic": "constants-variables-and-basic-types",
+      "kind": "tutorial",
+      "sha256": "6dbc8053bf1ec8653fe7e2c94c04a7d04c34b72f875310f15e7a54ae14fcec36",
+      "word_count": 951
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/interview.md",
+      "track": "swift",
+      "topic": "constants-variables-and-basic-types",
+      "kind": "interview",
+      "sha256": "7de7021fb1ec2eca7ecc71f08554473ed396bed70fc90700a7fdd55a05c69acf",
+      "word_count": 781
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/reference.md",
+      "track": "swift",
+      "topic": "control-flow-functions-and-closures",
+      "kind": "reference",
+      "sha256": "63cec05d2db722aa641c7d5b30daae44e64f547ec5877d5d736490dc58b4935b",
+      "word_count": 947
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/tutorial.md",
+      "track": "swift",
+      "topic": "control-flow-functions-and-closures",
+      "kind": "tutorial",
+      "sha256": "4d5bbe4c24ec734c030a0dbe21f404f5f2875926ae281f4ba44b4953db645bf0",
+      "word_count": 983
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/interview.md",
+      "track": "swift",
+      "topic": "control-flow-functions-and-closures",
+      "kind": "interview",
+      "sha256": "f71c0136557cbc027918650181d8480e2559a1bb97e79ca0e4219251ce8ca17a",
+      "word_count": 822
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/reference.md",
+      "track": "swift",
+      "topic": "error-handling-and-memory-management",
+      "kind": "reference",
+      "sha256": "4d0f8d9e363c97195128ecb5c4385a859c401ff465eaae1e61e23f7104e93b16",
+      "word_count": 983
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/tutorial.md",
+      "track": "swift",
+      "topic": "error-handling-and-memory-management",
+      "kind": "tutorial",
+      "sha256": "07d95aac9170f18e0740d7fa6cc7b40b561937d45c8ee174ee54dc8468cfb248",
+      "word_count": 1008
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/interview.md",
+      "track": "swift",
+      "topic": "error-handling-and-memory-management",
+      "kind": "interview",
+      "sha256": "f99cc09f02812f70976200ad9baf18f60f4979ed678043b060557ec4ea413c8f",
+      "word_count": 829
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/reference.md",
+      "track": "swift",
+      "topic": "generics-associated-types-and-opaque-types",
+      "kind": "reference",
+      "sha256": "78712a212ee7b9219f393b157fb13b93212734b36c548d6996ec38d3b03ae7c8",
+      "word_count": 946
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/tutorial.md",
+      "track": "swift",
+      "topic": "generics-associated-types-and-opaque-types",
+      "kind": "tutorial",
+      "sha256": "7090ef62d52175bebb893a315e1e1d3fe7a8780a10da7e3ca7ddef59e5d3dd1b",
+      "word_count": 979
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/interview.md",
+      "track": "swift",
+      "topic": "generics-associated-types-and-opaque-types",
+      "kind": "interview",
+      "sha256": "66bd02ba97a54b2b37f4a650a51456824cac8958906c3b9098067e02ee560258",
+      "word_count": 824
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/reference.md",
+      "track": "swift",
+      "topic": "modules-swift-package-manager-and-interoperability",
+      "kind": "reference",
+      "sha256": "fd7449b6598fb841279ec582cd1f73e4f33242fbf78fdce4e13e3ceda32c7520",
+      "word_count": 1098
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/tutorial.md",
+      "track": "swift",
+      "topic": "modules-swift-package-manager-and-interoperability",
+      "kind": "tutorial",
+      "sha256": "59f65647178fe4d68bd048c296c7f7e40b43e9c5f759fdae2039ac29425fade6",
+      "word_count": 1064
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/interview.md",
+      "track": "swift",
+      "topic": "modules-swift-package-manager-and-interoperability",
+      "kind": "interview",
+      "sha256": "f663dc9ad52816d255eb4a64040b6762cba116f70035de04f6b363d43b12c887",
+      "word_count": 880
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/reference.md",
+      "track": "swift",
+      "topic": "optionals-and-safe-unwrapping",
+      "kind": "reference",
+      "sha256": "bea18d4626998bbe3cdf6f6ed4c058d0711e91d1c0758dcdbc27a74b42c3ab03",
+      "word_count": 939
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/tutorial.md",
+      "track": "swift",
+      "topic": "optionals-and-safe-unwrapping",
+      "kind": "tutorial",
+      "sha256": "aaf0cdab2f174b83c84d71fbc42e5092d4a061132bab08877337924dc5b3b432",
+      "word_count": 964
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/interview.md",
+      "track": "swift",
+      "topic": "optionals-and-safe-unwrapping",
+      "kind": "interview",
+      "sha256": "6120e542b8ce77f1fa5de8c78c7d88a07279fa90db57dada633112a8f1ad978a",
+      "word_count": 788
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/reference.md",
+      "track": "swift",
+      "topic": "ownership-features-and-performance",
+      "kind": "reference",
+      "sha256": "79883e9765d025640b1f4ec26104f30a2f832b66d1d974c2ed811a78d9950761",
+      "word_count": 935
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/tutorial.md",
+      "track": "swift",
+      "topic": "ownership-features-and-performance",
+      "kind": "tutorial",
+      "sha256": "70eeedca624a0ca4ba00968899bd865fa07fdf50979f46d61328b4245ce1d3a3",
+      "word_count": 971
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/interview.md",
+      "track": "swift",
+      "topic": "ownership-features-and-performance",
+      "kind": "interview",
+      "sha256": "0c141a27354ec2602158a725d722b27c7a3c8ee278b92306b623b2a65cfe819b",
+      "word_count": 803
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/reference.md",
+      "track": "swift",
+      "topic": "properties-methods-and-access-control",
+      "kind": "reference",
+      "sha256": "ae0161b727b2a7e5891edb25a3db04f7b3981200bd43f8013831dbe713dba762",
+      "word_count": 949
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/tutorial.md",
+      "track": "swift",
+      "topic": "properties-methods-and-access-control",
+      "kind": "tutorial",
+      "sha256": "99f7d67f9a7c171dec93eea5d2d1a6b77ef9301e902313c8bc8b5ab398fa8eed",
+      "word_count": 984
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/interview.md",
+      "track": "swift",
+      "topic": "properties-methods-and-access-control",
+      "kind": "interview",
+      "sha256": "986616cb553aa30725f53a60ca45377b93ff7cf1321c8890946019be23acd9de",
+      "word_count": 799
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/reference.md",
+      "track": "swift",
+      "topic": "protocols-extensions-and-protocol-oriented-design",
+      "kind": "reference",
+      "sha256": "24ca562d998c15a8035c144810c61c4a77dda1d6ea4ff48b26ea1eaffda68784",
+      "word_count": 896
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/tutorial.md",
+      "track": "swift",
+      "topic": "protocols-extensions-and-protocol-oriented-design",
+      "kind": "tutorial",
+      "sha256": "e86f9c1b726eafadad008c0a743f79d026b89edfcd988cc94ed6c6988b19680a",
+      "word_count": 943
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/interview.md",
+      "track": "swift",
+      "topic": "protocols-extensions-and-protocol-oriented-design",
+      "kind": "interview",
+      "sha256": "e5d44e42ea713ad2c8f7052fdd8273c96344cdba6132b953b7df4175e49bd5b9",
+      "word_count": 770
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/reference.md",
+      "track": "swift",
+      "topic": "structures-classes-and-enumerations",
+      "kind": "reference",
+      "sha256": "b679f0d3dd301206544e0c603aac5fa51f35e5ac48299342ab7c0df7cfa456ca",
+      "word_count": 934
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/tutorial.md",
+      "track": "swift",
+      "topic": "structures-classes-and-enumerations",
+      "kind": "tutorial",
+      "sha256": "fa48f930f2d811e652424a6e75a89990d174b5b48b4385ee7547b404cbe89fd8",
+      "word_count": 990
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/interview.md",
+      "track": "swift",
+      "topic": "structures-classes-and-enumerations",
+      "kind": "interview",
+      "sha256": "cbb778b8ea51cba70708e91f38dd200e23aa7e99057e5d2125b08b1c4c560941",
+      "word_count": 811
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/reference.md",
+      "track": "swift",
+      "topic": "toolchain-packages-and-program-structure",
+      "kind": "reference",
+      "sha256": "74b1d13a35dabc0c6993af50029dfbeb18f35a8eff3f325b6593697d018c69f4",
+      "word_count": 918
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/tutorial.md",
+      "track": "swift",
+      "topic": "toolchain-packages-and-program-structure",
+      "kind": "tutorial",
+      "sha256": "7d8b9dabc2bd077a9cf8dc143ccb2257ac8e5feb93235ca0e213a095f87761cf",
+      "word_count": 965
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/interview.md",
+      "track": "swift",
+      "topic": "toolchain-packages-and-program-structure",
+      "kind": "interview",
+      "sha256": "6e6a4305103836140824bbee61e6676d715b3e12af5c6d8c7330e483426ea69f",
+      "word_count": 789
+    },
+    {
+      "path": "content/library/typescript/classes-access-modifiers-and-abstract-classes/reference.md",
+      "track": "typescript",
+      "topic": "classes-access-modifiers-and-abstract-classes",
+      "kind": "reference",
+      "sha256": "bf93e0d23bb66f5419460faa0cfb673881d259387e99896e5db80f5b9dd7c448",
+      "word_count": 381
+    },
+    {
+      "path": "content/library/typescript/classes-access-modifiers-and-abstract-classes/tutorial.md",
+      "track": "typescript",
+      "topic": "classes-access-modifiers-and-abstract-classes",
+      "kind": "tutorial",
+      "sha256": "53bafc5c7792a426a8f558c5af64a38fb1d0872ee41195bfd6e2c29b6e188271",
+      "word_count": 513
+    },
+    {
+      "path": "content/library/typescript/classes-access-modifiers-and-abstract-classes/interview.md",
+      "track": "typescript",
+      "topic": "classes-access-modifiers-and-abstract-classes",
+      "kind": "interview",
+      "sha256": "7cc9a32c9b8328398b51e4e701d651e9bc24a8142947aa3d9e0bd697fec35ef6",
+      "word_count": 369
+    },
+    {
+      "path": "content/library/typescript/compiler-options-build-and-project-references/reference.md",
+      "track": "typescript",
+      "topic": "compiler-options-build-and-project-references",
+      "kind": "reference",
+      "sha256": "c33053a15cb51f44f3b88de32b5c79ab5de3455e41de787843406da322ed5cf8",
+      "word_count": 342
+    },
+    {
+      "path": "content/library/typescript/compiler-options-build-and-project-references/tutorial.md",
+      "track": "typescript",
+      "topic": "compiler-options-build-and-project-references",
+      "kind": "tutorial",
+      "sha256": "012afa9217f5553f47f83b99fb348b08fffa9df663a755e4200f494b23f1337c",
+      "word_count": 483
+    },
+    {
+      "path": "content/library/typescript/compiler-options-build-and-project-references/interview.md",
+      "track": "typescript",
+      "topic": "compiler-options-build-and-project-references",
+      "kind": "interview",
+      "sha256": "85f354bacb2609eb655b4f8b1e6f898c100d8baea62f436f50611a5cc3c979df",
+      "word_count": 340
+    },
+    {
+      "path": "content/library/typescript/conditional-mapped-and-template-literal-types/reference.md",
+      "track": "typescript",
+      "topic": "conditional-mapped-and-template-literal-types",
+      "kind": "reference",
+      "sha256": "1a378ec6cae2e92814f45557fc1183a76308117b78f00e76809358bb70300337",
+      "word_count": 381
+    },
+    {
+      "path": "content/library/typescript/conditional-mapped-and-template-literal-types/tutorial.md",
+      "track": "typescript",
+      "topic": "conditional-mapped-and-template-literal-types",
+      "kind": "tutorial",
+      "sha256": "83ead227fa0b1c904ae213edba9cd9860b17a73213a6ddac144458a7bc0668b5",
+      "word_count": 513
+    },
+    {
+      "path": "content/library/typescript/conditional-mapped-and-template-literal-types/interview.md",
+      "track": "typescript",
+      "topic": "conditional-mapped-and-template-literal-types",
+      "kind": "interview",
+      "sha256": "b7bb38d6feddbcd6b1ba2608e7f02414002db886af8a3f2d04f2926719ff1b18",
+      "word_count": 368
+    },
+    {
+      "path": "content/library/typescript/everyday-types-and-type-inference/reference.md",
+      "track": "typescript",
+      "topic": "everyday-types-and-type-inference",
+      "kind": "reference",
+      "sha256": "e356804db9121cf1841f98010555da3cb1d9a107bfb8a31da9e0c753cf68310f",
+      "word_count": 370
+    },
+    {
+      "path": "content/library/typescript/everyday-types-and-type-inference/tutorial.md",
+      "track": "typescript",
+      "topic": "everyday-types-and-type-inference",
+      "kind": "tutorial",
+      "sha256": "44a850633bd252ffa1828af4a31dabc9e7800109ebf63a1c57afea7d3a0caee4",
+      "word_count": 501
+    },
+    {
+      "path": "content/library/typescript/everyday-types-and-type-inference/interview.md",
+      "track": "typescript",
+      "topic": "everyday-types-and-type-inference",
+      "kind": "interview",
+      "sha256": "0abb23b37bf6975ef9d6b7bed427a0316c0b196596440bdd4e61891c04a79633",
+      "word_count": 353
+    },
+    {
+      "path": "content/library/typescript/functions-object-types-and-arrays/reference.md",
+      "track": "typescript",
+      "topic": "functions-object-types-and-arrays",
+      "kind": "reference",
+      "sha256": "214809198b37ed9d917c799e723804dea7ffaa06e1c768c1ed5285bef5089c25",
+      "word_count": 406
+    },
+    {
+      "path": "content/library/typescript/functions-object-types-and-arrays/tutorial.md",
+      "track": "typescript",
+      "topic": "functions-object-types-and-arrays",
+      "kind": "tutorial",
+      "sha256": "8adba6aaebf22e0b0c8745709fce84b4ff5b2bc7e99176e7b92d50d95ad67d8c",
+      "word_count": 532
+    },
+    {
+      "path": "content/library/typescript/functions-object-types-and-arrays/interview.md",
+      "track": "typescript",
+      "topic": "functions-object-types-and-arrays",
+      "kind": "interview",
+      "sha256": "498171d807a76505030798c044c21928e4f5282bd2a4afd64c3ac3a86299d875",
+      "word_count": 385
+    },
+    {
+      "path": "content/library/typescript/generics-and-reusable-type-safe-apis/reference.md",
+      "track": "typescript",
+      "topic": "generics-and-reusable-type-safe-apis",
+      "kind": "reference",
+      "sha256": "915bc388a8cbfe0930dd1a311e649e9ccd1ff45aa1b42ae4a805545caded9be1",
+      "word_count": 366
+    },
+    {
+      "path": "content/library/typescript/generics-and-reusable-type-safe-apis/tutorial.md",
+      "track": "typescript",
+      "topic": "generics-and-reusable-type-safe-apis",
+      "kind": "tutorial",
+      "sha256": "8c77f22c851f838edc4b5214e48c5586f4c6206fb6fbd3a57b7f031c77db8ab2",
+      "word_count": 498
+    },
+    {
+      "path": "content/library/typescript/generics-and-reusable-type-safe-apis/interview.md",
+      "track": "typescript",
+      "topic": "generics-and-reusable-type-safe-apis",
+      "kind": "interview",
+      "sha256": "75170a49146eb96907dcab8eabf50db124c30f8be62589d33ab28236e2b65472",
+      "word_count": 341
+    },
+    {
+      "path": "content/library/typescript/interfaces-type-aliases-and-structural-typing/reference.md",
+      "track": "typescript",
+      "topic": "interfaces-type-aliases-and-structural-typing",
+      "kind": "reference",
+      "sha256": "19f0bf506b17847b043f4d65627f1583fa13d4c886dfeddb83ef06b3172e33b0",
+      "word_count": 380
+    },
+    {
+      "path": "content/library/typescript/interfaces-type-aliases-and-structural-typing/tutorial.md",
+      "track": "typescript",
+      "topic": "interfaces-type-aliases-and-structural-typing",
+      "kind": "tutorial",
+      "sha256": "a7507e457217fe5c35fcea88d61e3c3d72eef9aa686fee8163ed2d8f8e811aef",
+      "word_count": 496
+    },
+    {
+      "path": "content/library/typescript/interfaces-type-aliases-and-structural-typing/interview.md",
+      "track": "typescript",
+      "topic": "interfaces-type-aliases-and-structural-typing",
+      "kind": "interview",
+      "sha256": "5d5d6201c4c4b65a83f8ba00fecf78cd858100006c5085e49d5a39a0d273a5da",
+      "word_count": 357
+    },
+    {
+      "path": "content/library/typescript/javascript-interoperability-and-runtime-validation/reference.md",
+      "track": "typescript",
+      "topic": "javascript-interoperability-and-runtime-validation",
+      "kind": "reference",
+      "sha256": "663dde1259044702b04f6f94207c073cb20cf2c7810a5cb6c34727f2e8829c3f",
+      "word_count": 467
+    },
+    {
+      "path": "content/library/typescript/javascript-interoperability-and-runtime-validation/tutorial.md",
+      "track": "typescript",
+      "topic": "javascript-interoperability-and-runtime-validation",
+      "kind": "tutorial",
+      "sha256": "9524eca9f2b90fa279f7ad42c8ee67e68ec6855e36b4eb1c094958682cb255de",
+      "word_count": 606
+    },
+    {
+      "path": "content/library/typescript/javascript-interoperability-and-runtime-validation/interview.md",
+      "track": "typescript",
+      "topic": "javascript-interoperability-and-runtime-validation",
+      "kind": "interview",
+      "sha256": "df87f53e0dea719090a8aa7f7b476cba8aa065d750bd57f644dcf6c0b7859fc0",
+      "word_count": 448
+    },
+    {
+      "path": "content/library/typescript/modules-declaration-files-and-module-resolution/reference.md",
+      "track": "typescript",
+      "topic": "modules-declaration-files-and-module-resolution",
+      "kind": "reference",
+      "sha256": "afb152bf13d1f1f88ee3fecd146b7647cd37b71d09b7bc76408912120283fee9",
+      "word_count": 389
+    },
+    {
+      "path": "content/library/typescript/modules-declaration-files-and-module-resolution/tutorial.md",
+      "track": "typescript",
+      "topic": "modules-declaration-files-and-module-resolution",
+      "kind": "tutorial",
+      "sha256": "c9dfd50498d627134a0fccb52f28ce2c9809c66a95607c5f8bc80c9ae57a9514",
+      "word_count": 522
+    },
+    {
+      "path": "content/library/typescript/modules-declaration-files-and-module-resolution/interview.md",
+      "track": "typescript",
+      "topic": "modules-declaration-files-and-module-resolution",
+      "kind": "interview",
+      "sha256": "7669f0ab19793941bb7ed240f28884bae1ce805935fc58868973f4a5ec0d9a0e",
+      "word_count": 379
+    },
+    {
+      "path": "content/library/typescript/typescript-setup-compiler-and-project-configuration/reference.md",
+      "track": "typescript",
+      "topic": "typescript-setup-compiler-and-project-configuration",
+      "kind": "reference",
+      "sha256": "71b3b49959a8fe3f12228c821e9baf640510d83acb4faebb13093b2f667cc14d",
+      "word_count": 340
+    },
+    {
+      "path": "content/library/typescript/typescript-setup-compiler-and-project-configuration/tutorial.md",
+      "track": "typescript",
+      "topic": "typescript-setup-compiler-and-project-configuration",
+      "kind": "tutorial",
+      "sha256": "8120296ccafa8a5d9ffd315202a01b50caa51a307d3fd0b123ba0093166fb9a8",
+      "word_count": 475
+    },
+    {
+      "path": "content/library/typescript/typescript-setup-compiler-and-project-configuration/interview.md",
+      "track": "typescript",
+      "topic": "typescript-setup-compiler-and-project-configuration",
+      "kind": "interview",
+      "sha256": "d4caa04e23f3cc292138ee81f0210c94a54ba7c8e10bfe93989a1991e617bfa5",
+      "word_count": 322
+    },
+    {
+      "path": "content/library/typescript/unions-intersections-and-narrowing/reference.md",
+      "track": "typescript",
+      "topic": "unions-intersections-and-narrowing",
+      "kind": "reference",
+      "sha256": "6c663efeefaf56d89ac03458346f3bb46c5da6a7975848436ac0f93f3b9407b1",
+      "word_count": 371
+    },
+    {
+      "path": "content/library/typescript/unions-intersections-and-narrowing/tutorial.md",
+      "track": "typescript",
+      "topic": "unions-intersections-and-narrowing",
+      "kind": "tutorial",
+      "sha256": "28904e28cc4ea750145dc68a12d8364be3de607ed95fe096b56f6c8f458e14f1",
+      "word_count": 513
+    },
+    {
+      "path": "content/library/typescript/unions-intersections-and-narrowing/interview.md",
+      "track": "typescript",
+      "topic": "unions-intersections-and-narrowing",
+      "kind": "interview",
+      "sha256": "ce17b9f023ecd360efab3c95846465a7a405a443b7b61caa01fad880f5dbfe5d",
+      "word_count": 354
+    },
+    {
+      "path": "content/library/typescript/utility-types-and-type-level-programming/reference.md",
+      "track": "typescript",
+      "topic": "utility-types-and-type-level-programming",
+      "kind": "reference",
+      "sha256": "056a70b67b3fdee4c19950a5d04f1bf6666095fab1f2f2f6f4734ac6ad0ae50a",
+      "word_count": 355
+    },
+    {
+      "path": "content/library/typescript/utility-types-and-type-level-programming/tutorial.md",
+      "track": "typescript",
+      "topic": "utility-types-and-type-level-programming",
+      "kind": "tutorial",
+      "sha256": "b2953e3cf99650a7038431b25df71524d259d079c259080f438e6ffc51f652b1",
+      "word_count": 488
+    },
+    {
+      "path": "content/library/typescript/utility-types-and-type-level-programming/interview.md",
+      "track": "typescript",
+      "topic": "utility-types-and-type-level-programming",
+      "kind": "interview",
+      "sha256": "f51021d0b0f738054ac47b7fbbd7513409faed89a592fa9a79d7171ad5e4d101",
+      "word_count": 347
+    }
+  ],
+  "limitations": [
+    "A structural marker verifies presence of a source section, not claim accuracy or editorial approval.",
+    "The 24 Kotlin source blocks reuse the pre-existing topic mapping; source claims remain review pending.",
+    "All 540 records remain DRAFT and NOT_PUBLISHED; no release gate is waived."
+  ]
+}

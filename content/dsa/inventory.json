@@ -1,0 +1,356 @@
+{
+  "version": 3,
+  "generatedOn": "2026-11-14",
+  "categoryCount": 8,
+  "topicCount": 36,
+  "lessonDraftCount": 36,
+  "publishedLessonCount": 0,
+  "lessonPublicationStatus": "DRAFT",
+  "exerciseCount": 72,
+  "interviewQuestionCount": 36,
+  "implementationCount": 24,
+  "implementationLanguages": [
+    "Python",
+    "Java",
+    "C++",
+    "JavaScript"
+  ],
+  "publicationPolicy": "The implementation records are DRAFT and hidden from learner APIs until trusted-runner evidence is attached. Local execution checks are not treated as trusted-runner publication evidence.",
+  "categories": [
+    {
+      "slug": "foundations",
+      "title": "Foundations",
+      "topicCount": 3
+    },
+    {
+      "slug": "arrays-strings",
+      "title": "Arrays & Strings",
+      "topicCount": 5
+    },
+    {
+      "slug": "linear-data-structures",
+      "title": "Linear Data Structures",
+      "topicCount": 4
+    },
+    {
+      "slug": "hashing",
+      "title": "Hashing & Lookup",
+      "topicCount": 2
+    },
+    {
+      "slug": "searching-sorting",
+      "title": "Searching & Sorting",
+      "topicCount": 6
+    },
+    {
+      "slug": "trees-heaps",
+      "title": "Trees & Heaps",
+      "topicCount": 4
+    },
+    {
+      "slug": "graphs",
+      "title": "Graphs",
+      "topicCount": 7
+    },
+    {
+      "slug": "algorithmic-paradigms",
+      "title": "Algorithmic Paradigms",
+      "topicCount": 5
+    }
+  ],
+  "topics": [
+    {
+      "category": "foundations",
+      "slug": "algorithm-analysis",
+      "title": "Algorithm Analysis and Big-O",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "foundations",
+      "slug": "recursion",
+      "title": "Recursion and the Call Stack",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "foundations",
+      "slug": "problem-solving-patterns",
+      "title": "Problem-Solving Patterns",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "arrays-strings",
+      "slug": "arrays",
+      "title": "Arrays and Dynamic Arrays",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "arrays-strings",
+      "slug": "strings",
+      "title": "Strings and Character Sequences",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "arrays-strings",
+      "slug": "two-pointers",
+      "title": "Two Pointers",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "arrays-strings",
+      "slug": "sliding-window",
+      "title": "Sliding Window",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "arrays-strings",
+      "slug": "prefix-sums",
+      "title": "Prefix Sums",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "linear-data-structures",
+      "slug": "linked-lists",
+      "title": "Singly and Doubly Linked Lists",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "linear-data-structures",
+      "slug": "stacks",
+      "title": "Stacks",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "linear-data-structures",
+      "slug": "queues-and-deques",
+      "title": "Queues and Deques",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "linear-data-structures",
+      "slug": "monotonic-stack",
+      "title": "Monotonic Stack and Queue",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "hashing",
+      "slug": "hash-tables",
+      "title": "Hash Tables, Maps, and Sets",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "hashing",
+      "slug": "frequency-counting",
+      "title": "Frequency Counting and Grouping",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "linear-search",
+      "title": "Linear Search",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "binary-search",
+      "title": "Binary Search and Bounds",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "sorting-fundamentals",
+      "title": "Sorting Fundamentals",
+      "level": "BEGINNER",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "merge-sort",
+      "title": "Merge Sort",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "quicksort",
+      "title": "Quicksort and Partitioning",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "searching-sorting",
+      "slug": "counting-radix-sort",
+      "title": "Counting and Radix Sort",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "trees-heaps",
+      "slug": "binary-trees",
+      "title": "Binary Trees",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "trees-heaps",
+      "slug": "tree-traversals",
+      "title": "Tree Traversals",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "trees-heaps",
+      "slug": "binary-search-trees",
+      "title": "Binary Search Trees",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "trees-heaps",
+      "slug": "heaps-and-priority-queues",
+      "title": "Heaps and Priority Queues",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "graph-representations",
+      "title": "Graph Representations",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "breadth-first-search",
+      "title": "Breadth-First Search",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "depth-first-search",
+      "title": "Depth-First Search",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "topological-sort",
+      "title": "Topological Sorting",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "union-find",
+      "title": "Disjoint Set Union",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "shortest-paths",
+      "title": "Shortest Path Algorithms",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "graphs",
+      "slug": "minimum-spanning-trees",
+      "title": "Minimum Spanning Trees",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "algorithmic-paradigms",
+      "slug": "greedy",
+      "title": "Greedy Algorithms",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "algorithmic-paradigms",
+      "slug": "backtracking",
+      "title": "Backtracking",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "algorithmic-paradigms",
+      "slug": "dynamic-programming",
+      "title": "Dynamic Programming",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "algorithmic-paradigms",
+      "slug": "bit-manipulation",
+      "title": "Bit Manipulation",
+      "level": "INTERMEDIATE",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    },
+    {
+      "category": "algorithmic-paradigms",
+      "slug": "tries",
+      "title": "Tries and Prefix Trees",
+      "level": "ADVANCED",
+      "lessonDraftAvailable": true,
+      "lessonPublished": false
+    }
+  ],
+  "sourceReviewStatus": "PENDING",
+  "coverageNote": "All 36 roadmap topics now have DRAFT lesson, exercise and interview source files; source verification and editorial review remain pending.",
+  "sourceCandidateCount": 36,
+  "visualTraceCount": 36,
+  "lastMigration": "V13__expand_dsa_curriculum.sql"
+}

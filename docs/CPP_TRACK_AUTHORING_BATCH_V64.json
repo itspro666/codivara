@@ -1,0 +1,253 @@
+{
+  "version": "V64",
+  "baseline": "V63 cumulative checkpoint",
+  "session": "Session 1 \u2014 Learning Content Completion",
+  "track": "C++",
+  "topics_authored": 12,
+  "records_authored": 36,
+  "records_total": 36,
+  "topic_slugs": [
+    "compilation-translation-units-and-build-model",
+    "types-initialization-and-expressions",
+    "references-pointers-and-object-lifetime",
+    "classes-constructors-destructors-and-raii",
+    "inheritance-polymorphism-and-virtual-dispatch",
+    "templates-concepts-and-generic-programming",
+    "stl-containers-iterators-and-algorithms",
+    "move-semantics-and-value-categories",
+    "lambdas-ranges-and-modern-c-features",
+    "exceptions-error-handling-and-resource-safety",
+    "concurrency-and-memory-model",
+    "undefined-behavior-optimization-and-tooling"
+  ],
+  "record_files": [
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/reference.md",
+      "sha256": "e725b78c735c07a75088ebc76ae64cc9468547f731f9c143ee240a7ccab637e6",
+      "bytes": 4889,
+      "words": 636
+    },
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/tutorial.md",
+      "sha256": "1a12d769a5d483d7f5122048d5c351043665dafaa3105c29df9cb54e0db1720a",
+      "bytes": 6113,
+      "words": 815
+    },
+    {
+      "path": "content/library/cpp/compilation-translation-units-and-build-model/interview.md",
+      "sha256": "1eb9b5cef26b7db9b8f50c7058674110740f5ba0516dc9ad0add5cb5da30faf4",
+      "bytes": 6746,
+      "words": 925
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/reference.md",
+      "sha256": "6e5d3ac3e12b8484622ca2438c18a806623e6567e080d6fc533c661f14172517",
+      "bytes": 4918,
+      "words": 625
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/tutorial.md",
+      "sha256": "d38327bcf0cdfb6de160ca7ece5af9a0f12e6ad91f738649d5c7b1776e4cce7f",
+      "bytes": 5997,
+      "words": 793
+    },
+    {
+      "path": "content/library/cpp/types-initialization-and-expressions/interview.md",
+      "sha256": "9a7c7b99e9a01a8e068b33bd03aab406dffcef474327f2729c1638ffa52c0816",
+      "bytes": 6472,
+      "words": 863
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/reference.md",
+      "sha256": "f52695ff82e03650d9175f803269767ef91cd3e67744e70cefea0628a1766e18",
+      "bytes": 4877,
+      "words": 662
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/tutorial.md",
+      "sha256": "cc7a531919fdc3092b5e97cbe2e1fc20de8d2b7af223895b607c773581734bc7",
+      "bytes": 5995,
+      "words": 820
+    },
+    {
+      "path": "content/library/cpp/references-pointers-and-object-lifetime/interview.md",
+      "sha256": "9e694cab4902e8d5c303bfdcc3c1be0690f8f25e43375eb11936289bd1c57c83",
+      "bytes": 6450,
+      "words": 909
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/reference.md",
+      "sha256": "72d869b27e2fb4602e4a3c113c68ec7dce799a9b7782157a86e612a39e8da920",
+      "bytes": 5083,
+      "words": 662
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/tutorial.md",
+      "sha256": "f11846a0ebc365b1e47c55c012600f6c657ee72b4fe464489f8285ebb57745a7",
+      "bytes": 6106,
+      "words": 811
+    },
+    {
+      "path": "content/library/cpp/classes-constructors-destructors-and-raii/interview.md",
+      "sha256": "acb9bc0ec95ab2b24a22912ede388e7a607afdbcd794ab001285ceb6006f4f83",
+      "bytes": 6752,
+      "words": 916
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/reference.md",
+      "sha256": "db02f23c063de9ecbcc371e92e127c5f096cea18626ce66a6266b862a770f770",
+      "bytes": 4869,
+      "words": 637
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/tutorial.md",
+      "sha256": "ffc4d515d7ec9125a8f63c99b800ecd4bedd5577851e7bf942343e79d4b38f6c",
+      "bytes": 5942,
+      "words": 794
+    },
+    {
+      "path": "content/library/cpp/inheritance-polymorphism-and-virtual-dispatch/interview.md",
+      "sha256": "f411d5efebb9211719441795fed5752f3d26836d27fcf70f6349a6775d49624e",
+      "bytes": 6442,
+      "words": 892
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/reference.md",
+      "sha256": "06b3c9fd11c6a62db977f23a9836142b4c588b01ee2ab50d214d1cb33af5ea94",
+      "bytes": 4675,
+      "words": 594
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/tutorial.md",
+      "sha256": "4c7f47183abe72f7727fd17a233d2119915436421e2c13016a704cc85b11f8bf",
+      "bytes": 5825,
+      "words": 778
+    },
+    {
+      "path": "content/library/cpp/templates-concepts-and-generic-programming/interview.md",
+      "sha256": "563e8a0f76fc039f9e5d317301576f399bc99077737a0bad9f212ef4e558ee42",
+      "bytes": 6282,
+      "words": 836
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/reference.md",
+      "sha256": "62fdd44d7856859d5d1878d6fb5421bee1b4052c6fb4e40920d772af1ada425a",
+      "bytes": 4695,
+      "words": 597
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/tutorial.md",
+      "sha256": "62ad1c354c37463737407e484c74ff8c30d8e3d2652dbdaabdf732751374cd26",
+      "bytes": 5810,
+      "words": 775
+    },
+    {
+      "path": "content/library/cpp/stl-containers-iterators-and-algorithms/interview.md",
+      "sha256": "9a560b5664c74381515a183b52d4169b0c877fd7305a3af16c97b800412b7525",
+      "bytes": 6328,
+      "words": 851
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/reference.md",
+      "sha256": "4f417ac0788ecbf324934abe9817c68110cc2f8210ddb2d56c551ba24a8b02f9",
+      "bytes": 4811,
+      "words": 654
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/tutorial.md",
+      "sha256": "ed6e2de21f7ae390c852e8d38f9a95d7c406b5d7675fdb55391a933db3cbc8d8",
+      "bytes": 5960,
+      "words": 809
+    },
+    {
+      "path": "content/library/cpp/move-semantics-and-value-categories/interview.md",
+      "sha256": "291b576edfe041671f011a182e6465c71d45ff3bf694bb119587e548ce48be61",
+      "bytes": 6318,
+      "words": 887
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/reference.md",
+      "sha256": "6e424161718abe4f6fd540adac1aa0dcfb53f0d6568c96a27c3ed4783c68dd81",
+      "bytes": 4600,
+      "words": 615
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/tutorial.md",
+      "sha256": "14237e7d91d75dfaecda4cbaac3b78fa2082e007c2842f81c76a5a4dc91c37d5",
+      "bytes": 5778,
+      "words": 787
+    },
+    {
+      "path": "content/library/cpp/lambdas-ranges-and-modern-c-features/interview.md",
+      "sha256": "716c77c63694e360058955ec68a73abd54b1ae4d20adede4d40896f2ce6adbc8",
+      "bytes": 6188,
+      "words": 871
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/reference.md",
+      "sha256": "b3d71413b3535ed8018c29deeab9c36faba4696bb68ac5f58041da07d06f6761",
+      "bytes": 5272,
+      "words": 690
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/tutorial.md",
+      "sha256": "8d00e770de66144dabfa82ffadc98e1f31a2fee45ea1449310da2e3dc2c14fdf",
+      "bytes": 6055,
+      "words": 806
+    },
+    {
+      "path": "content/library/cpp/exceptions-error-handling-and-resource-safety/interview.md",
+      "sha256": "c378d0e451d71d5451f7221b01330593241cf0ad940c431ede0ab15b1d9be733",
+      "bytes": 6700,
+      "words": 913
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/reference.md",
+      "sha256": "69dc25a650b943412e2961c92a9125ff65bf9b987982ddc31e6a14c0309a95ee",
+      "bytes": 5003,
+      "words": 639
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/tutorial.md",
+      "sha256": "a1600179990a6b944f8bb86a0ec6483da2573566897d540156e8afdb50aee973",
+      "bytes": 5988,
+      "words": 807
+    },
+    {
+      "path": "content/library/cpp/concurrency-and-memory-model/interview.md",
+      "sha256": "9e8fb40b77d7d891990c41d78d78d049fd311c8476cf55e662343753e438f400",
+      "bytes": 6544,
+      "words": 893
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/reference.md",
+      "sha256": "80159f976c31a8cc606b4de21ba67ed181123167ebf56988d1e6717c0da67a7a",
+      "bytes": 5137,
+      "words": 666
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/tutorial.md",
+      "sha256": "9dfc8243259a74fb3f6e41c38682f0c7650ef46b5f7662717baf83cf362a8a40",
+      "bytes": 6153,
+      "words": 833
+    },
+    {
+      "path": "content/library/cpp/undefined-behavior-optimization-and-tooling/interview.md",
+      "sha256": "930e4d9d989dd973db0f35513d1efe25bec4575cfa811365143608a5457703ad",
+      "bytes": 6764,
+      "words": 905
+    }
+  ],
+  "edition_policy": {
+    "curriculum_target": "C++20",
+    "iso_14882_2020": "Withdrawn 2024-10-19; historical normative edition for C++20 claims",
+    "iso_14882_2024": "Published 2024-10-19; not silently adopted as curriculum target",
+    "eel_is": "Living working draft; navigational research aid only; clause-by-clause C++20 reconciliation remains pending"
+  },
+  "validation_policy": "DRAFT only; local static structure validation is not compiler/runtime evidence or independent approval",
+  "code_execution": "No new topic-level C++ runtime verification claimed in this authoring batch; earlier 12/12 syntax-only starter checks remain historical evidence only.",
+  "publication": "NOT_PUBLISHED",
+  "env_policy": "No .env or .env.* files read, modified, or included.",
+  "cpp20_clause_research": "Mapped candidate N4860 clauses for all 12 topics; this is a research map, not a completed claim-level reconciliation.",
+  "public_reference": "WG21 N4860 Draft International Standard PDF; published ISO/IEC 14882:2020 remains authoritative and its claim-level comparison is pending."
+}

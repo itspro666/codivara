@@ -1,0 +1,33 @@
+{
+  "version": "V62",
+  "baseline": "V61 learning-content-gap-audit",
+  "session": "Session 1 \u2014 Learning Content Completion",
+  "increment": "Substantive authoring of Dart variables, built-in types and null safety reference/tutorial/interview records",
+  "topic": "dart/variables-built-in-types-and-null-safety",
+  "files_modified": [
+    "content/library/dart/variables-built-in-types-and-null-safety/reference.md",
+    "content/library/dart/variables-built-in-types-and-null-safety/tutorial.md",
+    "content/library/dart/variables-built-in-types-and-null-safety/interview.md"
+  ],
+  "record_count_authored": 3,
+  "topic_count_authored": 1,
+  "status": "DRAFT; source review, SDK pinning, execution and independent editorial review pending",
+  "toolchain": {
+    "dart_sdk_available": false,
+    "execution": "NOT_RUN",
+    "reason": "Dart SDK unavailable in authoring environment"
+  },
+  "publication": "NOT_PUBLISHED",
+  "source_urls": [
+    "https://dart.dev/language/variables",
+    "https://dart.dev/language/built-in-types",
+    "https://dart.dev/language/type-system",
+    "https://dart.dev/null-safety",
+    "https://dart.dev/null-safety/understanding-null-safety"
+  ],
+  "sha256": {
+    "reference.md": "511536c78acf7d4d9f8b80e7a118fac5e1a3369057ca6d876c444d0b4208d524",
+    "tutorial.md": "c0978236d7bc47762da69538907da1de4b51ded5b77528c4eacf9e604bc43f42",
+    "interview.md": "b09ad7cfda16d72a6a98619cf1c5ae1d6962a6e875757d91930a8b7292d9424a"
+  }
+}

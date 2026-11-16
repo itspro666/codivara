@@ -1,0 +1,47 @@
+{
+  "artifact": "Codivara Session 1 V71 source review validation",
+  "status": "PASS_STRUCTURAL_VALIDATION_ONLY",
+  "tracks": 15,
+  "topics": 180,
+  "records": 540,
+  "candidate_references": 439,
+  "sample_topics_reviewed": 15,
+  "sample_topics_fraction": 0.0833,
+  "sample_reference_records_reviewed": 15,
+  "sample_record_fraction": 0.0278,
+  "sample_record_types": [
+    "reference"
+  ],
+  "tutorial_and_interview_records_reviewed": 0,
+  "sample_review_status_counts": {
+    "PARTIAL_CORE_CLAIMS_SUPPORTED": 2,
+    "CORE_TOOLCHAIN_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_DRAFT_STANDARD_CAVEAT": 1,
+    "CORE_TRANSLATION_CLAIM_SUPPORTED_DRAFT_ONLY": 1,
+    "PARTIAL_PROJECT_MODEL_SUPPORTED": 1,
+    "PARTIAL_CONFIG_CLAIMS_SUPPORTED": 1,
+    "CORE_SAPI_CLAIMS_SUPPORTED": 1,
+    "CORE_PACKAGE_CLAIMS_SUPPORTED": 1,
+    "CORE_CARGO_CLAIMS_SUPPORTED": 1,
+    "CORE_ENTRYPOINT_CLAIM_SUPPORTED": 1,
+    "SOURCE_LANDING_PAGE_ONLY_BODY_UNAVAILABLE": 1,
+    "SOURCE_BASELINE_MISMATCH_REQUIRES_RECONCILIATION": 1,
+    "CORE_SDK_CLI_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_MYSQL_DIALECT_CLAIMS_SUPPORTED": 1
+  },
+  "license_register_tracks": 15,
+  "legal_clearances": 0,
+  "source_review_states_promoted": 0,
+  "published_records": 0,
+  "all_records_draft": true,
+  "all_records_not_published": true,
+  "missing_markdown_records": 0,
+  "env_files_read": false,
+  "limitations": [
+    "No independent human editorial review.",
+    "No legal clearance or legal advice.",
+    "Only first-topic reference records sampled.",
+    "No URL-liveness crawl.",
+    "No source-review state promoted."
+  ]
+}

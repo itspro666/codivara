@@ -1,0 +1,1 @@
+public class BinarySearch { public static void main(String[] args) { int[] a = {2, 4, 7, 9, 12, 16, 21}; int target = 16, low = 0, high = a.length; while (low < high) { int mid = low + (high - low) / 2; if (a[mid] < target) low = mid + 1; else high = mid; } System.out.println(low < a.length && a[low] == target ? low : -1); } }

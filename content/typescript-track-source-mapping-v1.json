@@ -1,0 +1,127 @@
+{
+  "revision": "typescript-track-source-mapping-v1",
+  "language": "TypeScript",
+  "sourceEdition": "TypeScript 5.9.x documentation baseline; pin exact compiler, Node/browser host, module mode and target during verification",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "typescript-setup-compiler-and-project-configuration": [
+      {
+        "title": "TSConfig Reference",
+        "url": "https://www.typescriptlang.org/tsconfig/",
+        "section": "Compiler options; strict; target; module; moduleResolution; lib; include; exclude; project invocation"
+      }
+    ],
+    "everyday-types-and-type-inference": [
+      {
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "section": "The primitives; arrays; any; type annotations; inference; unknown; type assertions"
+      }
+    ],
+    "functions-object-types-and-arrays": [
+      {
+        "title": "More on Functions",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+        "section": "Function type expressions; optional parameters; rest parameters; parameter destructuring; void; callbacks"
+      },
+      {
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+        "section": "Property modifiers; optional properties; readonly properties; excess property checks; index signatures"
+      }
+    ],
+    "unions-intersections-and-narrowing": [
+      {
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "section": "typeof guards; truthiness; equality; in operator; discriminated unions; never and exhaustiveness"
+      },
+      {
+        "title": "Unions and Intersections",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types",
+        "section": "Union types and intersection types"
+      }
+    ],
+    "interfaces-type-aliases-and-structural-typing": [
+      {
+        "title": "Object Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+        "section": "Type aliases; interfaces; extending; intersection types; excess property checks"
+      },
+      {
+        "title": "Type Compatibility",
+        "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
+        "section": "Structural typing; compatibility; function parameter and return compatibility"
+      }
+    ],
+    "generics-and-reusable-type-safe-apis": [
+      {
+        "title": "Generics",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+        "section": "Generic functions; inference; constraints; keyof; generic parameter defaults"
+      }
+    ],
+    "classes-access-modifiers-and-abstract-classes": [
+      {
+        "title": "Classes",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+        "section": "Class members; readonly; constructors; visibility; static members; abstract classes; implements; ECMAScript private fields"
+      }
+    ],
+    "modules-declaration-files-and-module-resolution": [
+      {
+        "title": "Modules",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+        "section": "Module detection; imports and exports; module resolution; package exports and conditions"
+      },
+      {
+        "title": "Declaration Files",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/type-declarations.html",
+        "section": "Declaration files; ambient modules; publishing declarations"
+      }
+    ],
+    "conditional-mapped-and-template-literal-types": [
+      {
+        "title": "Creating Types from Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html",
+        "section": "Conditional types; infer; distributive conditional types; mapped types; template literal types; key remapping"
+      }
+    ],
+    "utility-types-and-type-level-programming": [
+      {
+        "title": "Utility Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+        "section": "Partial; Required; Pick; Omit; Record; ReturnType; Parameters; utility type contracts"
+      }
+    ],
+    "javascript-interoperability-and-runtime-validation": [
+      {
+        "title": "Everyday Types",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        "section": "unknown; any; type assertions; type guards and static-only type semantics"
+      },
+      {
+        "title": "Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "section": "Runtime typeof, in, equality and user-defined type guards"
+      },
+      {
+        "title": "JSON.parse",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+        "section": "JSON parsing returns JavaScript runtime values and can throw SyntaxError; parsed values require application validation"
+      }
+    ],
+    "compiler-options-build-and-project-references": [
+      {
+        "title": "Project References",
+        "url": "https://www.typescriptlang.org/docs/handbook/project-references.html",
+        "section": "References; composite; declaration outputs; build mode; incremental build; clean builds"
+      }
+    ]
+  },
+  "notes": "Official source sections mapped for all 12 topics. Independent review and trusted-runner verification remain pending.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

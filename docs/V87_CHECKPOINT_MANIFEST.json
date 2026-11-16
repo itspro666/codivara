@@ -1,0 +1,35 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V87 production Compose overlay",
+  "baseline": "V86 stateless API CORS credential mode",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V87-PRODUCTION-COMPOSE-OVERLAY.zip",
+  "source_file_count_excluding_manifest": 1544,
+  "file_count_including_manifest": 1545,
+  "source_tree_content_digest_before_manifest": "480df5bbf19f7fde16d3dd4375f171158fa619a0116848d73dc6d1ce49250099",
+  "v86_baseline_path_count": 1539,
+  "v86_missing_paths": [],
+  "v86_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v86_excluding_manifest": [
+    "docker-compose.production.yml",
+    "docs/SESSION_HANDOFF_2026-11-16_V87.md",
+    "docs/SESSION_PROGRESS_V87.md",
+    "scripts/build_codivara_v87_checkpoint.py",
+    "scripts/validate_production_compose_overlay_v87.py"
+  ],
+  "new_paths_since_v86_including_manifest": [
+    "docker-compose.production.yml",
+    "docs/SESSION_HANDOFF_2026-11-16_V87.md",
+    "docs/SESSION_PROGRESS_V87.md",
+    "docs/V87_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v87_checkpoint.py",
+    "scripts/validate_production_compose_overlay_v87.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V87.md"
+}

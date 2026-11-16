@@ -1,0 +1,279 @@
+{
+  "revision": "php-track-source-mapping-v2-v66",
+  "language": "PHP",
+  "sourceEdition": "Rolling PHP Manual accessed 2026-11-15. Course compatibility baseline PHP 8.4; PHP 8.5 stable is separately labelled. Local smoke checks used PHP 8.4.24 CLI. PHP 8.6.0 was still a release candidate as of this checkpoint and is not the course baseline.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "php-runtime-cli-and-web-execution-model": [
+      {
+        "title": "PHP Manual — Installation and configuration",
+        "url": "https://www.php.net/manual/en/install.php",
+        "section": "Installation, SAPIs and configuration; Installation, SAPIs and configuration; Installation, SAPIs and configuration."
+      },
+      {
+        "title": "PHP Manual — Basic syntax",
+        "url": "https://www.php.net/manual/en/language.basic-syntax.php",
+        "section": "PHP source-file syntax and execution entry points; PHP source-file syntax and execution entry points; PHP source-file syntax and execution entry points."
+      },
+      {
+        "title": "PHP CLI usage / PHP CLI usage / PHP Manual — Command line usage",
+        "url": "https://www.php.net/manual/en/features.commandline.php",
+        "section": "CLI invocation, options and execution context; CLI invocation, options and execution context; CLI invocation and command-line options."
+      },
+      {
+        "title": "PHP-FPM",
+        "url": "https://www.php.net/manual/en/install.fpm.php",
+        "section": "FastCGI Process Manager and pool configuration"
+      },
+      {
+        "title": "Configuration file",
+        "url": "https://www.php.net/manual/en/configuration.file.php",
+        "section": "php.ini loading and configuration directives"
+      }
+    ],
+    "variables-types-operators-and-expressions": [
+      {
+        "title": "PHP Manual — Variables",
+        "url": "https://www.php.net/manual/en/language.variables.php",
+        "section": "Variable semantics and scope; Variable semantics and scope; Variable semantics and scope."
+      },
+      {
+        "title": "PHP types / PHP types / PHP Manual — Types",
+        "url": "https://www.php.net/manual/en/language.types.php",
+        "section": "PHP type system and runtime values; PHP type system and runtime values; PHP type system and type juggling."
+      },
+      {
+        "title": "Type declarations",
+        "url": "https://www.php.net/manual/en/language.types.declarations.php",
+        "section": "Parameter, return and property type declarations"
+      },
+      {
+        "title": "Operators / Operators / PHP Manual — Operators",
+        "url": "https://www.php.net/manual/en/language.operators.php",
+        "section": "Operator semantics and precedence; Operator semantics and precedence; Operators, precedence and evaluation."
+      }
+    ],
+    "control-structures-and-functions": [
+      {
+        "title": "Control structures / Control structures / PHP Manual — Control structures",
+        "url": "https://www.php.net/manual/en/language.control-structures.php",
+        "section": "Conditionals, loops, match and control transfer; Conditionals, loops, match and control transfer; Conditionals, loops, include and require."
+      },
+      {
+        "title": "Functions / Functions / PHP Manual — Functions",
+        "url": "https://www.php.net/manual/en/language.functions.php",
+        "section": "Function declarations, arguments, scope and return values; Function declarations, arguments, scope and return values; Function declarations, arguments, scope and return values."
+      },
+      {
+        "title": "Match expression",
+        "url": "https://www.php.net/manual/en/control-structures.match.php",
+        "section": "Strict matching and expression results"
+      }
+    ],
+    "arrays-strings-and-common-library-functions": [
+      {
+        "title": "Arrays / Arrays / PHP Manual — Arrays",
+        "url": "https://www.php.net/manual/en/language.types.array.php",
+        "section": "Ordered maps, keys and array semantics; Ordered maps, keys and array semantics; Array type, keys, iteration and operations."
+      },
+      {
+        "title": "Array functions",
+        "url": "https://www.php.net/manual/en/ref.array.php",
+        "section": "Transformation, filtering and reduction APIs"
+      },
+      {
+        "title": "Strings / Strings / PHP Manual — Strings",
+        "url": "https://www.php.net/manual/en/language.types.string.php",
+        "section": "String representation and byte semantics; String representation and byte semantics; String representation, interpolation and operations."
+      },
+      {
+        "title": "Multibyte strings",
+        "url": "https://www.php.net/manual/en/book.mbstring.php",
+        "section": "Multibyte-aware string processing"
+      }
+    ],
+    "classes-objects-traits-and-interfaces": [
+      {
+        "title": "Classes and objects / Classes and objects / PHP Manual — Classes and Objects",
+        "url": "https://www.php.net/manual/en/language.oop5.php",
+        "section": "Class declarations, properties, methods and inheritance; Class declarations, properties, methods and inheritance; Classes, properties, methods, inheritance and object behavior."
+      },
+      {
+        "title": "Interfaces",
+        "url": "https://www.php.net/manual/en/language.oop5.interfaces.php",
+        "section": "Public contracts and implementation"
+      },
+      {
+        "title": "Traits / Traits / PHP Manual — Traits",
+        "url": "https://www.php.net/manual/en/language.oop5.traits.php",
+        "section": "Horizontal code reuse and conflict resolution; Horizontal code reuse and conflict resolution; Horizontal code reuse with traits."
+      }
+    ],
+    "namespaces-autoloading-and-composer": [
+      {
+        "title": "PHP Manual — Autoloading",
+        "url": "https://www.php.net/manual/en/language.oop5.autoload.php",
+        "section": "Autoloading classes and SPL autoload registration; Autoloading classes and SPL autoload registration; Autoloading classes and SPL autoload registration."
+      },
+      {
+        "title": "Namespaces / Namespaces / PHP Manual — Namespaces",
+        "url": "https://www.php.net/manual/en/language.namespaces.php",
+        "section": "Namespace declaration and name resolution; Namespace declaration and name resolution; Namespaces, imports and aliasing."
+      },
+      {
+        "title": "Composer basics / Composer basics / Composer — Basic usage",
+        "url": "https://getcomposer.org/doc/01-basic-usage.md",
+        "section": "Dependency declarations and lockfile workflow; Dependency declarations and lockfile workflow; Composer dependency management and autoload configuration."
+      },
+      {
+        "title": "Autoloading",
+        "url": "https://getcomposer.org/doc/04-schema.md#autoload",
+        "section": "Composer autoload schema and PSR-4"
+      }
+    ],
+    "exceptions-errors-and-error-handling": [
+      {
+        "title": "PHP Manual — Error handling",
+        "url": "https://www.php.net/manual/en/language.errors.php",
+        "section": "Errors, Throwable hierarchy and diagnostics; use this canonical page, not legacy guessed exception URLs; Errors, Throwable hierarchy and diagnostics; use this canonical page, not legacy guessed exception URLs; Errors, Throwable hierarchy and diagnostics; use this canonical page, not legacy guessed exception URLs."
+      },
+      {
+        "title": "PHP Manual — Throwable interface / PHP Throwable interface manual",
+        "url": "https://www.php.net/manual/en/class.throwable.php",
+        "section": "Throwable base interface for thrown Error and Exception objects; Throwable base interface for Error and Exception; Throwable base interface for thrown Error and Exception objects; Throwable base interface for Error and Exception; Throwable base interface for thrown Error and Exception objects."
+      },
+      {
+        "title": "Exceptions / PHP Exceptions manual",
+        "url": "https://www.php.net/manual/en/language.exceptions.php",
+        "section": "Throw, catch, finally and exception chaining; Throw, try/catch/finally, exception propagation and PHP 8 behavior; Throw, catch, finally and exception chaining; Throw, try/catch/finally, exception propagation and PHP 8 behavior"
+      },
+      {
+        "title": "Errors",
+        "url": "https://www.php.net/manual/en/class.error.php",
+        "section": "Engine errors and Throwable hierarchy"
+      },
+      {
+        "title": "Error handling",
+        "url": "https://www.php.net/manual/en/book.errorfunc.php",
+        "section": "Error reporting and handlers"
+      }
+    ],
+    "generators-iterators-and-attributes": [
+      {
+        "title": "PHP Manual — Iterators",
+        "url": "https://www.php.net/manual/en/language.oop5.iterations.php",
+        "section": "Iterator and Traversable interfaces; Iterator and Traversable interfaces; Iterator and Traversable interfaces."
+      },
+      {
+        "title": "PHP Manual — Attributes",
+        "url": "https://www.php.net/manual/en/language.attributes.overview.php",
+        "section": "Attribute syntax and reflection access; Attribute syntax and reflection access; Attribute syntax and reflection access."
+      },
+      {
+        "title": "Generators / Generators / PHP Manual — Generators",
+        "url": "https://www.php.net/manual/en/language.generators.php",
+        "section": "yield, generator lifecycle and delegation; yield, generator lifecycle and delegation; Generator functions and yield."
+      },
+      {
+        "title": "Iterators",
+        "url": "https://www.php.net/manual/en/spl.iterators.php",
+        "section": "SPL iterator interfaces and implementations"
+      },
+      {
+        "title": "Attributes",
+        "url": "https://www.php.net/manual/en/language.attributes.php",
+        "section": "Structured metadata and reflection"
+      }
+    ],
+    "types-union-types-and-static-analysis": [
+      {
+        "title": "PHP Manual — Type comparisons",
+        "url": "https://www.php.net/manual/en/language.operators.type.php",
+        "section": "Type comparison and identity operations; Type comparison and identity operations; Type comparison and identity operations."
+      },
+      {
+        "title": "Type declarations / Type declarations / PHP Manual — Type declarations",
+        "url": "https://www.php.net/manual/en/language.types.declarations.php",
+        "section": "Native parameter, return and property declarations; Native parameter, return and property declarations; Type declarations, union/intersection types and variance-related constraints."
+      },
+      {
+        "title": "Union types",
+        "url": "https://www.php.net/manual/en/language.types.type-system.php",
+        "section": "Type system overview and compound types"
+      },
+      {
+        "title": "PHPStan PHPDoc types",
+        "url": "https://phpstan.org/writing-php-code/phpdoc-types",
+        "section": "Static-analysis refinements and PHPDoc contracts"
+      }
+    ],
+    "http-input-sessions-and-security-boundaries": [
+      {
+        "title": "PHP Manual — Sessions",
+        "url": "https://www.php.net/manual/en/features.sessions.php",
+        "section": "Session lifecycle, cookies and server-side session data; Session lifecycle, cookies and server-side session data; Session lifecycle, cookies and server-side session data."
+      },
+      {
+        "title": "PHP Manual — Security",
+        "url": "https://www.php.net/manual/en/security.php",
+        "section": "General security model and user-supplied data boundaries; General security model and user-supplied data boundaries; General security model and user-supplied data boundaries."
+      },
+      {
+        "title": "Filtering input",
+        "url": "https://www.php.net/manual/en/book.filter.php",
+        "section": "Input validation and sanitization APIs"
+      },
+      {
+        "title": "Sessions",
+        "url": "https://www.php.net/manual/en/book.session.php",
+        "section": "Session lifecycle and cookie configuration"
+      },
+      {
+        "title": "Password hashing",
+        "url": "https://www.php.net/manual/en/book.password.php",
+        "section": "Password hashing and verification"
+      }
+    ],
+    "pdo-database-access-and-transactions": [
+      {
+        "title": "PDO / PDO / PHP Manual — PDO",
+        "url": "https://www.php.net/manual/en/book.pdo.php",
+        "section": "PDO connections, statements and transactions; PDO connections, statements and transactions; PDO database abstraction and connection APIs."
+      },
+      {
+        "title": "Prepared statements",
+        "url": "https://www.php.net/manual/en/pdo.prepared-statements.php",
+        "section": "Parameter binding and statement execution"
+      },
+      {
+        "title": "Transactions / Transactions / PHP Manual — PDO transactions",
+        "url": "https://www.php.net/manual/en/pdo.transactions.php",
+        "section": "Transaction boundaries and driver caveats; Transaction boundaries and driver caveats; Transaction begin, commit, rollback and driver behavior."
+      }
+    ],
+    "opcache-performance-and-deployment-concerns": [
+      {
+        "title": "OPcache / OPcache / PHP Manual — OPcache",
+        "url": "https://www.php.net/manual/en/book.opcache.php",
+        "section": "Bytecode caching and runtime controls; Bytecode caching and runtime controls; Opcode cache configuration and runtime behavior."
+      },
+      {
+        "title": "OPcache configuration / OPcache configuration / PHP Manual — OPcache configuration",
+        "url": "https://www.php.net/manual/en/opcache.configuration.php",
+        "section": "Memory, validation and cache settings; Memory, validation and cache settings; OPcache directives and deployment tuning."
+      },
+      {
+        "title": "PHP-FPM configuration",
+        "url": "https://www.php.net/manual/en/install.fpm.configuration.php",
+        "section": "Pool and process manager settings"
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_PHP_MANUAL_PAGES; PHP stable runtime patch and SAPI pin remain required.",
+  "runtimeVerification": "PHP 8.4.24 CLI: 12/12 syntax checks; 11/12 runtime smoke checks; PDO example runtime not run because pdo_sqlite is unavailable. PHP-FPM/web SAPI not checked.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

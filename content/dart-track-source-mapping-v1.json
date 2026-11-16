@@ -1,0 +1,238 @@
+{
+  "revision": "dart-track-source-mapping-v1",
+  "language": "Dart",
+  "sourceEdition": "Official Dart language guide snapshot accessed 2026-11-15; curriculum says Dart 3.x, but the exact stable SDK patch and target must be pinned before release.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "dart-sdk-project-structure-and-execution": [
+      {
+        "title": "Dart SDK overview",
+        "url": "https://dart.dev/tools/sdk",
+        "section": "SDK contents and command-line tools"
+      },
+      {
+        "title": "Get the Dart SDK / Get the Dart SDK / Dart — Get the Dart SDK",
+        "url": "https://dart.dev/get-dart",
+        "section": "Install and select the SDK; Install and select the SDK; Install and select the Dart SDK; record `dart --version`."
+      },
+      {
+        "title": "Dart — Libraries and imports",
+        "url": "https://dart.dev/language/libraries",
+        "section": "Library boundaries, imports and exports; Library boundaries, imports and exports; Libraries, imports, exports and library organization."
+      },
+      {
+        "title": "Dart CLI reference",
+        "url": "https://dart.dev/tools/dart-tool",
+        "section": "Command-line tool workflows"
+      }
+    ],
+    "variables-built-in-types-and-null-safety": [
+      {
+        "title": "Dart — Variables",
+        "url": "https://dart.dev/language/variables",
+        "section": "Variables, final/const and type inference."
+      },
+      {
+        "title": "Dart — Built-in types",
+        "url": "https://dart.dev/language/built-in-types",
+        "section": "Numbers, strings, booleans, records, collections and null."
+      },
+      {
+        "title": "Dart — Type system",
+        "url": "https://dart.dev/language/type-system",
+        "section": "Sound type system and sound null safety."
+      }
+    ],
+    "operators-control-flow-and-pattern-matching": [
+      {
+        "title": "Dart — Operators",
+        "url": "https://dart.dev/language/operators",
+        "section": "Operator behavior, precedence and null-aware operators; Operator behavior, precedence and null-aware operators; Operator semantics and precedence."
+      },
+      {
+        "title": "Dart — Branches",
+        "url": "https://dart.dev/language/branches",
+        "section": "if, switch and control-flow branches; if, switch and control-flow branches; if, switch and pattern-based control flow."
+      },
+      {
+        "title": "Dart — Patterns",
+        "url": "https://dart.dev/language/patterns",
+        "section": "Pattern matching, destructuring and guards; Pattern matching, destructuring and guards; Pattern syntax, matching and destructuring."
+      }
+    ],
+    "functions-lexical-scope-and-closures": [
+      {
+        "title": "Dart — Functions",
+        "url": "https://dart.dev/language/functions",
+        "section": "Declarations, parameters, anonymous functions, scope and closures; Declarations, parameters, anonymous functions, scope and closures; Function declarations, parameters, lexical scope and closures."
+      },
+      {
+        "title": "Dart API — Function / Dart API — Function / Dart API — Function class",
+        "url": "https://api.dart.dev/dart-core/Function-class.html",
+        "section": "Function objects and callable behavior; Function objects and callable behavior; Function objects and callable behavior in dart:core."
+      },
+      {
+        "title": "Effective Dart — Usage",
+        "url": "https://dart.dev/effective-dart/usage",
+        "section": "API and function design guidance"
+      }
+    ],
+    "collections-records-and-iterables": [
+      {
+        "title": "Dart — Collections",
+        "url": "https://dart.dev/language/collections",
+        "section": "List, Set, Map literals, spreads and collection control flow; List, Set, Map literals, spreads and collection control flow; Lists, sets, maps and collection behavior."
+      },
+      {
+        "title": "Dart — Records",
+        "url": "https://dart.dev/language/records",
+        "section": "Structural record types, named/positional fields and destructuring; Structural record types, named/positional fields and destructuring; Record types, positional/named fields and destructuring."
+      },
+      {
+        "title": "Dart API — Iterable",
+        "url": "https://api.dart.dev/dart-core/Iterable-class.html",
+        "section": "Lazy iterable transformations and iteration behavior"
+      }
+    ],
+    "classes-mixins-extensions-and-enums": [
+      {
+        "title": "Dart — Classes",
+        "url": "https://dart.dev/language/classes",
+        "section": "Class declarations, constructors, inheritance and interfaces; Class declarations, constructors, inheritance and interfaces; Classes, constructors, inheritance and interfaces."
+      },
+      {
+        "title": "Dart — Mixins",
+        "url": "https://dart.dev/language/mixins",
+        "section": "Reusable member implementations and mixin constraints; Reusable member implementations and mixin constraints; Mixin declarations and composition."
+      },
+      {
+        "title": "Dart — Extensions",
+        "url": "https://dart.dev/language/extension-methods",
+        "section": "Extension methods and static resolution"
+      },
+      {
+        "title": "Dart — Enums",
+        "url": "https://dart.dev/language/enums",
+        "section": "Fixed sets of values and enhanced enums; Fixed sets of values and enhanced enums; Enumerated types and enhanced enums."
+      }
+    ],
+    "generics-and-type-system": [
+      {
+        "title": "Dart — Generics",
+        "url": "https://dart.dev/language/generics",
+        "section": "Type parameters, bounds and generic collections; Type parameters, bounds and generic collections; Generic types, type parameters, bounds and covariance."
+      },
+      {
+        "title": "Dart — The type system / Dart — The type system / Dart — Type system",
+        "url": "https://dart.dev/language/type-system",
+        "section": "Sound typing, inference, static analysis and runtime checks; Sound typing, inference, static analysis and runtime checks; Static type system and runtime type checks."
+      },
+      {
+        "title": "Dart — Type promotion",
+        "url": "https://dart.dev/language/type-system#type-promotion",
+        "section": "Flow-based promotion of local values"
+      }
+    ],
+    "exceptions-and-asynchronous-errors": [
+      {
+        "title": "Dart — Error handling",
+        "url": "https://dart.dev/language/error-handling",
+        "section": "Throwing, catching, rethrowing and finally; Throwing, catching, rethrowing and finally; Exceptions, errors, throw and catch semantics."
+      },
+      {
+        "title": "Dart — Futures and error handling",
+        "url": "https://dart.dev/libraries/async/futures-error-handling",
+        "section": "Error propagation in Future APIs"
+      },
+      {
+        "title": "Dart API — Error / Dart API — Error / Dart API — Error class",
+        "url": "https://api.dart.dev/dart-core/Error-class.html",
+        "section": "Program failure objects and diagnostics; Program failure objects and diagnostics; Program-failure Error objects and their distinction from catchable Exception conditions."
+      }
+    ],
+    "futures-async-await-and-streams": [
+      {
+        "title": "Dart — Asynchronous programming",
+        "url": "https://dart.dev/language/async",
+        "section": "Future, async/await, Stream and asynchronous loops; Future, async/await, Stream and asynchronous loops; Future, async/await and Stream-based asynchronous control flow."
+      },
+      {
+        "title": "Dart — Async/await tutorial",
+        "url": "https://dart.dev/libraries/async/async-await",
+        "section": "Execution order and async error handling"
+      },
+      {
+        "title": "Dart — Streams",
+        "url": "https://dart.dev/libraries/async/using-streams",
+        "section": "Single-subscription and broadcast stream behavior"
+      },
+      {
+        "title": "Dart API — Future / Dart API — Future / Dart API — Future class",
+        "url": "https://api.dart.dev/dart-async/Future-class.html",
+        "section": "Future completion and composition; Future completion and composition; Asynchronous result representation and Future completion APIs."
+      }
+    ],
+    "isolates-and-concurrency": [
+      {
+        "title": "Dart — Concurrency",
+        "url": "https://dart.dev/language/concurrency",
+        "section": "Event loop, asynchronous APIs, isolates and web limitations"
+      },
+      {
+        "title": "Dart — Isolates",
+        "url": "https://dart.dev/language/isolates",
+        "section": "Spawning isolates and message passing; Spawning isolates and message passing; Isolate memory isolation and message passing."
+      },
+      {
+        "title": "Dart API — Isolate / Dart API — Isolate / Dart API — Isolate class",
+        "url": "https://api.dart.dev/dart-isolate/Isolate-class.html",
+        "section": "Isolate lifecycle and control API; Isolate lifecycle and control API; Isolate execution context, ports, lifecycle and control operations."
+      }
+    ],
+    "libraries-packages-and-pub-tooling": [
+      {
+        "title": "Dart — Libraries and imports",
+        "url": "https://dart.dev/language/libraries",
+        "section": "Imports, exports, prefixes, show/hide and library privacy; Imports, exports, prefixes, show/hide and library privacy; Libraries, imports, exports and part directives."
+      },
+      {
+        "title": "Dart — Pub packages",
+        "url": "https://dart.dev/tools/pub/packages",
+        "section": "Package layout, pubspec and dependency management; Package layout, pubspec and dependency management; Package dependencies, package layout and pub tooling."
+      },
+      {
+        "title": "Dart — Pub workspaces",
+        "url": "https://dart.dev/tools/pub/workspaces",
+        "section": "Multi-package repository organization"
+      }
+    ],
+    "interop-performance-and-testing": [
+      {
+        "title": "Dart — C interop",
+        "url": "https://dart.dev/interop/c-interop",
+        "section": "Foreign-function interface and native interop boundaries; Foreign-function interface and native interop boundaries; C interop boundary and FFI declarations; confirm platform support separately."
+      },
+      {
+        "title": "Dart — Testing",
+        "url": "https://dart.dev/tools/testing",
+        "section": "Unit and integration test workflows; Unit and integration test workflows; Unit and integration test workflow."
+      },
+      {
+        "title": "Dart — DevTools",
+        "url": "https://dart.dev/tools/dart-devtools",
+        "section": "Profiling, diagnostics and performance investigation; Profiling, diagnostics and performance investigation; Profiling and runtime diagnostics."
+      },
+      {
+        "title": "Dart — Performance",
+        "url": "https://dart.dev/tools/dart-devtools/performance",
+        "section": "Runtime performance profiling"
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_DART_DOCUMENTATION_PAGES.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

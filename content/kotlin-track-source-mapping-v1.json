@@ -1,0 +1,263 @@
+{
+  "revision": "kotlin-track-source-mapping-v1",
+  "language": "Kotlin",
+  "sourceEdition": "Kotlin official documentation snapshot accessed 2026-11-15. Kotlin 2.x is the curriculum family; pin compiler/plugin patch, JDK and backend target per lab before release.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "toolchain-syntax-and-kotlin-project-model": [
+      {
+        "title": "Kotlin — Getting started",
+        "url": "https://kotlinlang.org/docs/getting-started.html",
+        "section": "Installation and project entry points; Installation and project entry points; Installation and project entry points."
+      },
+      {
+        "title": "Kotlin — Basic syntax",
+        "url": "https://kotlinlang.org/docs/basic-syntax.html",
+        "section": "Program structure, packages, main function and basic declarations; Program structure, packages, main function and basic declarations; Program structure, packages, main function and basic declarations."
+      },
+      {
+        "title": "Kotlin Gradle configuration",
+        "url": "https://kotlinlang.org/docs/gradle-configure-project.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin compiler options",
+        "url": "https://kotlinlang.org/docs/compiler-reference.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Gradle wrapper",
+        "url": "https://docs.gradle.org/current/userguide/gradle_wrapper.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "variables-types-operators-and-control-flow": [
+      {
+        "title": "Kotlin — Types overview",
+        "url": "https://kotlinlang.org/docs/types-overview.html",
+        "section": "Basic types, numbers, booleans, characters, strings and arrays; Basic types, numbers, booleans, characters, strings and arrays; Basic types, numbers, booleans, characters, strings and arrays."
+      },
+      {
+        "title": "Kotlin basic types",
+        "url": "https://kotlinlang.org/docs/basic-types.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin control flow / Kotlin control flow / Kotlin — Control flow",
+        "url": "https://kotlinlang.org/docs/control-flow.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Conditions, loops and ranges."
+      },
+      {
+        "title": "Kotlin coding conventions",
+        "url": "https://kotlinlang.org/docs/coding-conventions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "functions-default-arguments-and-lambdas": [
+      {
+        "title": "Kotlin functions / Kotlin functions / Kotlin — Functions",
+        "url": "https://kotlinlang.org/docs/functions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Function declarations, parameters, default/named arguments and return types."
+      },
+      {
+        "title": "Kotlin lambdas and higher-order functions / Kotlin lambdas and higher-order functions / Kotlin — Lambdas",
+        "url": "https://kotlinlang.org/docs/lambdas.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Lambda expressions and higher-order functions."
+      },
+      {
+        "title": "Kotlin inline functions",
+        "url": "https://kotlinlang.org/docs/inline-functions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "null-safety-and-type-checks": [
+      {
+        "title": "Kotlin null safety / Kotlin null safety / Kotlin — Null safety",
+        "url": "https://kotlinlang.org/docs/null-safety.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Nullable types, safe calls, Elvis operator and smart casts."
+      },
+      {
+        "title": "Kotlin type checks and casts / Kotlin type checks and casts / Kotlin — Type checks and casts",
+        "url": "https://kotlinlang.org/docs/typecasts.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; is checks, smart casts and explicit casts."
+      },
+      {
+        "title": "Kotlin Java interoperability",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "classes-objects-data-classes-and-inheritance": [
+      {
+        "title": "Kotlin classes / Kotlin classes / Kotlin — Classes",
+        "url": "https://kotlinlang.org/docs/classes.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Classes, constructors, properties, inheritance and data classes."
+      },
+      {
+        "title": "Kotlin inheritance / Kotlin inheritance / Kotlin — Inheritance",
+        "url": "https://kotlinlang.org/docs/inheritance.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Base classes, overriding and inheritance constraints."
+      },
+      {
+        "title": "Kotlin data classes",
+        "url": "https://kotlinlang.org/docs/data-classes.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin interfaces",
+        "url": "https://kotlinlang.org/docs/interfaces.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "interfaces-delegation-and-sealed-hierarchies": [
+      {
+        "title": "Kotlin interfaces / Kotlin interfaces / Kotlin — Interfaces",
+        "url": "https://kotlinlang.org/docs/interfaces.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Interface contracts and implementations."
+      },
+      {
+        "title": "Kotlin sealed classes and interfaces / Kotlin sealed classes and interfaces / Kotlin — Sealed classes and interfaces",
+        "url": "https://kotlinlang.org/docs/sealed-classes.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Closed hierarchies and exhaustive when expressions."
+      },
+      {
+        "title": "Kotlin delegation / Kotlin delegation / Kotlin — Delegation",
+        "url": "https://kotlinlang.org/docs/delegation.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Delegation by interface and class delegation."
+      }
+    ],
+    "collections-sequences-and-higher-order-functions": [
+      {
+        "title": "Kotlin — Scope functions",
+        "url": "https://kotlinlang.org/docs/scope-functions.html",
+        "section": "let, run, with, apply and also; let, run, with, apply and also; let, run, with, apply and also."
+      },
+      {
+        "title": "Kotlin collections overview / Kotlin collections overview / Kotlin — Collections overview",
+        "url": "https://kotlinlang.org/docs/collections-overview.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Collection interfaces and read-only/mutable behavior."
+      },
+      {
+        "title": "Kotlin collection operations",
+        "url": "https://kotlinlang.org/docs/collection-operations.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin sequences / Kotlin sequences / Kotlin — Sequences",
+        "url": "https://kotlinlang.org/docs/sequences.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Lazy sequence operations and evaluation."
+      }
+    ],
+    "generics-variance-and-type-erasure": [
+      {
+        "title": "Kotlin — Java interoperability",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "section": "JVM interoperability context for generic declarations and runtime type behavior; JVM interoperability context for generic declarations and runtime type behavior; JVM interoperability context for generic declarations and runtime type behavior."
+      },
+      {
+        "title": "Kotlin generics / Kotlin generics / Kotlin — Generics",
+        "url": "https://kotlinlang.org/docs/generics.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Type parameters, variance, declaration-site/use-site projections and type erasure."
+      },
+      {
+        "title": "Kotlin type checks and casts",
+        "url": "https://kotlinlang.org/docs/typecasts.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin inline functions",
+        "url": "https://kotlinlang.org/docs/inline-functions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "exceptions-scope-functions-and-dsls": [
+      {
+        "title": "Kotlin exceptions / Kotlin exceptions / Kotlin — Exceptions",
+        "url": "https://kotlinlang.org/docs/exceptions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Exception hierarchy, throw and try expressions."
+      },
+      {
+        "title": "Kotlin scope functions",
+        "url": "https://kotlinlang.org/docs/scope-functions.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin type-safe builders / Kotlin type-safe builders / Kotlin — Type-safe builders",
+        "url": "https://kotlinlang.org/docs/type-safe-builders.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Receivers and DSL-style builders."
+      }
+    ],
+    "coroutines-cancellation-and-structured-concurrency": [
+      {
+        "title": "Kotlin coroutines basics / Kotlin coroutines basics / Kotlin — Coroutines basics",
+        "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Suspending functions, coroutine builders and structured concurrency."
+      },
+      {
+        "title": "Kotlin coroutine cancellation and timeouts / Kotlin coroutine cancellation and timeouts / Kotlin — Cancellation and timeouts",
+        "url": "https://kotlinlang.org/docs/cancellation-and-timeouts.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Cooperative cancellation and timeout behavior."
+      },
+      {
+        "title": "Kotlin coroutine exception handling",
+        "url": "https://kotlinlang.org/docs/exception-handling.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "kotlinx.coroutines guide",
+        "url": "https://kotlinlang.org/docs/coroutines-guide.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ],
+    "java-interoperability-and-jvm-behavior": [
+      {
+        "title": "Kotlin Java interoperability / Kotlin Java interoperability / Kotlin — Java interoperability",
+        "url": "https://kotlinlang.org/docs/java-interop.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Calling Java from Kotlin and JVM interop considerations."
+      },
+      {
+        "title": "Kotlin calling Java",
+        "url": "https://kotlinlang.org/docs/java-interop.html#calling-java-from-kotlin",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin calling Kotlin from Java / Kotlin calling Kotlin from Java / Kotlin — Calling Kotlin from Java",
+        "url": "https://kotlinlang.org/docs/java-to-kotlin-interop.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section; official documentation selected for this topic; verify each claim against the exact relevant section; Java source interoperability with Kotlin declarations."
+      }
+    ],
+    "multiplatform-source-sets-and-tooling": [
+      {
+        "title": "Kotlin — Multiplatform overview",
+        "url": "https://kotlinlang.org/docs/multiplatform.html",
+        "section": "Targets, source sets and multiplatform project structure; Targets, source sets and multiplatform project structure; Targets, source sets and multiplatform project structure."
+      },
+      {
+        "title": "Kotlin — Multiplatform project structure",
+        "url": "https://kotlinlang.org/docs/multiplatform-discover-project.html",
+        "section": "Kotlin Multiplatform project and source-set structure; Kotlin Multiplatform project and source-set structure; Kotlin Multiplatform project and source-set structure."
+      },
+      {
+        "title": "Kotlin Multiplatform project structure",
+        "url": "https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin Multiplatform DSL",
+        "url": "https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      },
+      {
+        "title": "Kotlin Multiplatform setup",
+        "url": "https://kotlinlang.org/docs/multiplatform/multiplatform-setup.html",
+        "section": "official documentation selected for this topic; verify each claim against the exact relevant section"
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_KOTLIN_DOCUMENTATION_PAGES; compiler and backend pinning remains required.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

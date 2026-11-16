@@ -1,0 +1,16 @@
+{
+  "revision": "go-tutorial-interview-session1-v55",
+  "language": "Go",
+  "sourceEdition": "Go 1.27 curriculum target; exact official sections from the V54 source catalogue; local examples Go 1.23.2",
+  "accessedOn": "2026-11-15",
+  "topicsRevised": 12,
+  "tutorialRecordsRevised": 12,
+  "interviewRecordsRevised": 12,
+  "contentRecordsRevised": 24,
+  "migration": "V43__author_go_tutorials_and_interviews.sql",
+  "migrationPolicy": "UPDATE_ONLY_DRAFT_GUARDED",
+  "publicationStatus": "DRAFT",
+  "sourceReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerStatus": "PENDING_FOR_ALL_24_RECORDS",
+  "localEvidence": "Existing 12 reference examples are Go 1.23.2 local-only; tutorial/interview authoring does not promote trusted-runner status."
+}

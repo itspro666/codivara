@@ -1,0 +1,74 @@
+package com.backendatlas.auth;
+
+import com.backendatlas.common.ApiDtos.AuthResponse;
+import com.backendatlas.common.ApiDtos.RegisterRequest;
+import com.backendatlas.security.JwtService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Locale;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+class AuthServiceTest {
+    private final AppUserRepository users = mock(AppUserRepository.class);
+    private final PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+    private final JwtService jwtService = mock(JwtService.class);
+    private final AuthService service = new AuthService(users, passwordEncoder, jwtService);
+
+    @Test
+    void registrationNormalizesEmailIndependentOfDefaultLocaleAndAcceptsExactBcryptByteLimit() {
+        Locale original = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+            String passwordAtByteLimit = "😀".repeat(18); // 72 UTF-8 bytes, despite 36 UTF-16 code units.
+            when(users.existsByEmailIgnoreCase("info@example.com")).thenReturn(false);
+            when(passwordEncoder.encode(passwordAtByteLimit)).thenReturn("encoded-password");
+
+            AppUser persisted = mock(AppUser.class);
+            when(persisted.getId()).thenReturn(17L);
+            when(persisted.getDisplayName()).thenReturn("Ada");
+            when(persisted.getEmail()).thenReturn("info@example.com");
+            when(persisted.getRole()).thenReturn("USER");
+            when(users.save(any(AppUser.class))).thenReturn(persisted);
+            when(jwtService.createToken(17L, "info@example.com", "USER")).thenReturn("test-token");
+            when(jwtService.getExpirationSeconds()).thenReturn(900L);
+
+            AuthResponse response = service.register(new RegisterRequest("Ada", "INFO@example.com", passwordAtByteLimit));
+
+            ArgumentCaptor<AppUser> saved = ArgumentCaptor.forClass(AppUser.class);
+            verify(users).save(saved.capture());
+            assertEquals("info@example.com", saved.getValue().getEmail());
+            assertEquals("encoded-password", saved.getValue().getPasswordHash());
+            assertEquals("test-token", response.accessToken());
+        } finally {
+            Locale.setDefault(original);
+        }
+    }
+
+    @Test
+    void duplicateEmailReturnsConflictBeforePasswordHashingOrPersistence() {
+        when(users.existsByEmailIgnoreCase("ada@example.com")).thenReturn(true);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class, () ->
+                service.register(new RegisterRequest("Ada", "ADA@example.com", "ValidPass123!")));
+
+        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
+        verify(users, never()).save(any(AppUser.class));
+        verifyNoInteractions(passwordEncoder);
+    }
+
+    @Test
+    void registrationRejectsPasswordWhoseUtf8EncodingWouldExceedBcryptLimit() {
+        String oversizedMultibytePassword = "😀".repeat(19); // 76 UTF-8 bytes, fewer than 72 Java chars.
+        assertThrows(IllegalArgumentException.class, () -> service.register(
+                new RegisterRequest("Ada", "ada@example.com", oversizedMultibytePassword)));
+        verifyNoInteractions(users);
+        verifyNoInteractions(passwordEncoder);
+    }
+}

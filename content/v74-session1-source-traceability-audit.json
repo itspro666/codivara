@@ -1,0 +1,21 @@
+{
+  "audit": "Codivara Session 1 V74 source-to-record traceability and targeted interview rubric audit",
+  "status": "PASS_STRUCTURAL_TRACEABILITY_ONLY",
+  "topics": 180,
+  "catalogue_reference_entries": 524,
+  "learning_records": 540,
+  "records_with_all_topic_source_links": 540,
+  "record_source_link_coverage": "1572/1572",
+  "records_missing_catalogue_source_links": [],
+  "ruby_documentation_version": "3.3",
+  "ruby_interview_guides": 12,
+  "ruby_question_specific_answer_criteria": 36,
+  "draft_records": 540,
+  "not_published_records": 540,
+  "issues": [],
+  "limitations": [
+    "URL reachability could not be tested in the offline build environment.",
+    "Mapped section labels are not independent claim verification.",
+    "This audit is not editorial approval, legal clearance or publication readiness."
+  ]
+}

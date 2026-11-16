@@ -1,0 +1,2 @@
+import java.util.*;
+public class KruskalMstDemo { static int[]p={0,1,2,3},r=new int[4];static int find(int x){if(p[x]!=x)p[x]=find(p[x]);return p[x];}static boolean join(int a,int b){a=find(a);b=find(b);if(a==b)return false;if(r[a]<r[b]){int t=a;a=b;b=t;}p[b]=a;if(r[a]==r[b])r[a]++;return true;}public static void main(String[]a){int[][]e={{0,1,1},{1,2,2},{0,2,4},{2,3,3},{1,3,6}};Arrays.sort(e,Comparator.comparingInt(x->x[2]));int total=0;for(int[]x:e)if(join(x[0],x[1]))total+=x[2];System.out.println(total);}}

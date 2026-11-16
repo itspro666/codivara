@@ -1,0 +1,2 @@
+import java.util.*;
+public class CountingSortNegativeDemo { public static void main(String[]a){int[]v={-5,2,-5,0,2,-1};int lo=Arrays.stream(v).min().orElse(0),hi=Arrays.stream(v).max().orElse(0);int[]c=new int[hi-lo+1];for(int x:v)c[x-lo]++;List<Integer>o=new ArrayList<>();for(int i=0;i<c.length;i++)for(int j=0;j<c[i];j++)o.add(i+lo);System.out.println(String.join(" ",o.stream().map(String::valueOf).toList()));}}

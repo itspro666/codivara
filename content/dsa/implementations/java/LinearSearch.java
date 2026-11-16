@@ -1,0 +1,1 @@
+public class LinearSearch { public static void main(String[] args) { int[] values = {4, 8, 2, 9, 5}; int target = 9, answer = -1; for (int i = 0; i < values.length; i++) if (values[i] == target) { answer = i; break; } System.out.println(answer); } }

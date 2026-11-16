@@ -1,0 +1,2 @@
+function countQueens(n) { const cols = new Set(), down = new Set(), up = new Set(); function place(row) { if (row === n) return 1; let total = 0; for (let col = 0; col < n; col++) { const a = row - col, b = row + col; if (cols.has(col) || down.has(a) || up.has(b)) continue; cols.add(col); down.add(a); up.add(b); total += place(row + 1); cols.delete(col); down.delete(a); up.delete(b); } return total; } return place(0); }
+console.log(countQueens(4));

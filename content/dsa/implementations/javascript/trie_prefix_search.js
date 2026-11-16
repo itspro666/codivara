@@ -1,0 +1,3 @@
+class Node { constructor(){this.children=new Map();this.end=false;} }
+class Trie { constructor(){this.root=new Node();} insert(word){let n=this.root;for(const ch of word){if(!n.children.has(ch))n.children.set(ch,new Node());n=n.children.get(ch);}n.end=true;} find(word){let n=this.root;for(const ch of word){n=n.children.get(ch);if(!n)return null;}return n;} search(word){return this.find(word)?.end===true;} startsWith(prefix){return this.find(prefix)!==null;} }
+const t=new Trie();for(const w of ['cat','car','dog'])t.insert(w);console.log(t.search('cat')?'YES':'NO');console.log(t.search('cap')?'YES':'NO');console.log(t.startsWith('ca')?'YES':'NO');

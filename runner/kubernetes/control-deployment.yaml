@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codivara-runner-control
+  namespace: codivara-runner-control
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: codivara-runner-control
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: codivara-runner-control
+    spec:
+      serviceAccountName: codivara-runner-control
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: runner-control
+          # Replace this placeholder with the published control image's sha256 digest before deployment.
+          image: ghcr.io/REPLACE_WITH_ORG/codivara-runner-control@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: CODIVARA_RUNNER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: codivara-runner-auth
+                  key: token
+            - name: RUNNER_KUBERNETES_ENABLED
+              value: "true"
+            - name: RUNNER_JOBS_NAMESPACE
+              value: codivara-runner-jobs
+            - name: RUNNER_MAX_CONCURRENT
+              value: "2"
+            - name: RUNNER_MAX_PARALLEL_TESTS
+              value: "4"
+            - name: RUNNER_AGENT_IMAGE
+              # Replace this placeholder with the published agent image's sha256 digest before deployment.
+              value: ghcr.io/REPLACE_WITH_ORG/codivara-runner-agent@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 768Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

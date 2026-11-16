@@ -1,0 +1,23 @@
+{
+  "revision": "cpp-track-revision-v1",
+  "language": "C++",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "PENDING",
+  "trustedRunnerExecution": "PENDING",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "status": "DRAFT_SUBSTANTIVE_AUTHORING_BATCH_V64; CLAIM_LEVEL_CPP20_RECONCILIATION_PENDING",
+  "contentRevision": "V64_CPP_TRACK_SUBSTANTIVE_AUTHORING_BATCH",
+  "updatedOn": "2026-11-15",
+  "editorialReview": "PENDING_INDEPENDENT_REVIEW_ALL_36_RECORDS",
+  "codeVerification": "PENDING_TOPIC_LEVEL_EXECUTION_AND_TRUSTED_RUNNER",
+  "cpp20ClauseResearchMap": "N4860 clause candidates mapped for all 12 topics; claim-level reconciliation against published ISO/IEC 14882:2020 pending."
+}

@@ -1,0 +1,173 @@
+{
+  "revision": "rust-track-source-mapping-v2-v68",
+  "language": "Rust",
+  "sourceEdition": "Rust 2024 edition curriculum. The official stable Rust Book page opened 2026-11-15 identifies Rust 1.98.0 or later; the Rust release team announced Rust 1.100.0 stable on 2026-11-12. Pin the actual compiler, Cargo, target and dependency state independently.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "toolchain-cargo-and-crate-structure": [
+      {
+        "title": "The Rust Programming Language — 1.3 Hello, Cargo!",
+        "url": "https://doc.rust-lang.org/stable/book/ch01-03-hello-cargo.html",
+        "section": "Cargo project layout, build/run/check commands, dependencies and edition field; Cargo project layout, build/run/check commands, dependencies and edition field; Cargo project layout, build/run/check commands, dependencies and edition field."
+      },
+      {
+        "title": "The Cargo Book",
+        "url": "https://doc.rust-lang.org/cargo/",
+        "section": "Cargo package manager and workspace reference; Cargo package manager and workspace reference; Cargo package manager and workspace reference."
+      }
+    ],
+    "variables-mutability-and-scalar-types": [
+      {
+        "title": "The Rust Programming Language — 3.1 Variables and Mutability",
+        "url": "https://doc.rust-lang.org/stable/book/ch03-01-variables-and-mutability.html",
+        "section": "Bindings, mutability, shadowing and compiler checks; Bindings, mutability, shadowing and compiler checks; Bindings, mutability, shadowing and compiler checks."
+      },
+      {
+        "title": "The Rust Programming Language — 3.2 Data Types",
+        "url": "https://doc.rust-lang.org/stable/book/ch03-02-data-types.html",
+        "section": "Scalar and compound data types; Scalar and compound data types; Scalar and compound data types."
+      }
+    ],
+    "ownership-moves-and-borrowing": [
+      {
+        "title": "The Rust Programming Language — 4.1 What Is Ownership?",
+        "url": "https://doc.rust-lang.org/stable/book/ch04-01-what-is-ownership.html",
+        "section": "Ownership, moves, copying and drop scope; Ownership, moves, copying and drop scope; Ownership, moves, copying and drop scope."
+      },
+      {
+        "title": "The Rust Programming Language — 4.2 References and Borrowing",
+        "url": "https://doc.rust-lang.org/stable/book/ch04-02-references-and-borrowing.html",
+        "section": "Borrow rules and mutable/immutable references; Borrow rules and mutable/immutable references; Borrow rules and mutable/immutable references."
+      }
+    ],
+    "references-slices-and-lifetimes": [
+      {
+        "title": "The Rust Programming Language — 4.2 References and Borrowing",
+        "url": "https://doc.rust-lang.org/stable/book/ch04-02-references-and-borrowing.html",
+        "section": "References and borrow checker constraints; References and borrow checker constraints; References and borrow checker constraints."
+      },
+      {
+        "title": "The Rust Programming Language — 4.3 The Slice Type",
+        "url": "https://doc.rust-lang.org/stable/book/ch04-03-slices.html",
+        "section": "String and collection slices; String and collection slices; String and collection slices."
+      },
+      {
+        "title": "The Rust Programming Language — 10.3 Validating References with Lifetimes",
+        "url": "https://doc.rust-lang.org/stable/book/ch10-03-lifetime-syntax.html",
+        "section": "Lifetime annotations and reference validity; Lifetime annotations and reference validity; Lifetime annotations and reference validity."
+      }
+    ],
+    "structs-enums-and-pattern-matching": [
+      {
+        "title": "The Rust Programming Language — 5.1 Defining and Instantiating Structs",
+        "url": "https://doc.rust-lang.org/stable/book/ch05-01-defining-structs.html",
+        "section": "Struct data types and fields; Struct data types and fields; Struct data types and fields."
+      },
+      {
+        "title": "The Rust Programming Language — 6.2 The match Control Flow Construct",
+        "url": "https://doc.rust-lang.org/stable/book/ch06-02-match.html",
+        "section": "Enum matching and exhaustive control flow; Enum matching and exhaustive control flow; Enum matching and exhaustive control flow."
+      }
+    ],
+    "traits-generics-and-trait-bounds": [
+      {
+        "title": "The Rust Programming Language — 10.1 Generic Data Types",
+        "url": "https://doc.rust-lang.org/stable/book/ch10-01-syntax.html",
+        "section": "Generic types, functions and methods; Generic types, functions and methods; Generic types, functions and methods."
+      },
+      {
+        "title": "The Rust Programming Language — 10.2 Traits",
+        "url": "https://doc.rust-lang.org/stable/book/ch10-02-traits.html",
+        "section": "Trait definitions, implementations and trait bounds; Trait definitions, implementations and trait bounds; Trait definitions, implementations and trait bounds."
+      }
+    ],
+    "error-handling-result-option-and": [
+      {
+        "title": "The Rust Programming Language — 9.2 Recoverable Errors with Result",
+        "url": "https://doc.rust-lang.org/stable/book/ch09-02-recoverable-errors-with-result.html",
+        "section": "Result, propagation and recovery; Result, propagation and recovery; Result, propagation and recovery."
+      },
+      {
+        "title": "The Rust Programming Language — 6.1 Defining an Enum",
+        "url": "https://doc.rust-lang.org/stable/book/ch06-01-defining-an-enum.html",
+        "section": "Option enum and enum-based modeling; Option enum and enum-based modeling; Option enum and enum-based modeling."
+      }
+    ],
+    "collections-iterators-and-closures": [
+      {
+        "title": "The Rust Programming Language — 8.1 Vectors",
+        "url": "https://doc.rust-lang.org/stable/book/ch08-01-vectors.html",
+        "section": "Vector collection and ownership behavior; Vector collection and ownership behavior; Vector collection and ownership behavior."
+      },
+      {
+        "title": "The Rust Programming Language — 13.2 Iterators",
+        "url": "https://doc.rust-lang.org/stable/book/ch13-02-iterators.html",
+        "section": "Iterator adapters and consumption; Iterator adapters and consumption; Iterator adapters and consumption."
+      },
+      {
+        "title": "The Rust Programming Language — 13.1 Closures",
+        "url": "https://doc.rust-lang.org/stable/book/ch13-01-closures.html",
+        "section": "Closures and capture behavior; Closures and capture behavior; Closures and capture behavior."
+      }
+    ],
+    "modules-crates-and-visibility": [
+      {
+        "title": "The Rust Programming Language — 7.1 Packages and Crates",
+        "url": "https://doc.rust-lang.org/stable/book/ch07-01-packages-and-crates.html",
+        "section": "Packages, crates and Cargo conventions; Packages, crates and Cargo conventions; Packages, crates and Cargo conventions."
+      },
+      {
+        "title": "The Rust Programming Language — 7.2 Modules",
+        "url": "https://doc.rust-lang.org/stable/book/ch07-02-defining-modules-to-control-scope-and-privacy.html",
+        "section": "Module tree, scope and privacy; Module tree, scope and privacy; Module tree, scope and privacy."
+      }
+    ],
+    "concurrency-send-and-sync": [
+      {
+        "title": "The Rust Programming Language — 16 Fearless Concurrency",
+        "url": "https://doc.rust-lang.org/stable/book/ch16-00-concurrency.html",
+        "section": "Threads, message passing and shared-state concurrency; Threads, message passing and shared-state concurrency; Threads, message passing and shared-state concurrency."
+      },
+      {
+        "title": "The Rust Programming Language — 16.4 Send and Sync",
+        "url": "https://doc.rust-lang.org/stable/book/ch16-04-extensible-concurrency-sync-and-send.html",
+        "section": "Send and Sync marker traits; exact subsection listed in the official Book TOC; Send and Sync marker traits; exact subsection listed in the official Book TOC; Send and Sync marker traits; exact subsection listed in the official Book TOC."
+      }
+    ],
+    "unsafe-rust-and-ffi-boundaries": [
+      {
+        "title": "The Rust Programming Language — 20.1 Unsafe Rust",
+        "url": "https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html",
+        "section": "Unsafe superpowers and unsafe blocks/functions; Unsafe superpowers and unsafe blocks/functions; Unsafe superpowers and unsafe blocks/functions."
+      },
+      {
+        "title": "The Rustonomicon — FFI",
+        "url": "https://doc.rust-lang.org/nomicon/ffi.html",
+        "section": "Foreign-function interface and safety boundary obligations; Foreign-function interface and safety boundary obligations; Foreign-function interface and safety boundary obligations."
+      }
+    ],
+    "macros-async-rust-and-performance": [
+      {
+        "title": "The Rust Programming Language — 20.5 Macros",
+        "url": "https://doc.rust-lang.org/stable/book/ch20-05-macros.html",
+        "section": "Declarative and procedural macro concepts as covered in the Book; Declarative and procedural macro concepts as covered in the Book; Declarative and procedural macro concepts as covered in the Book."
+      },
+      {
+        "title": "The Rust Programming Language — 17.1 Futures and Async Syntax",
+        "url": "https://doc.rust-lang.org/stable/book/ch17-01-futures-and-syntax.html",
+        "section": "Futures, async/await and executor distinction; exact subsection appears in the current Book TOC; Futures, async/await and executor distinction; exact subsection appears in the current Book TOC; Futures, async/await and executor distinction; exact subsection appears in the current Book TOC."
+      },
+      {
+        "title": "The Rust Programming Language — 14.1 Release Profiles",
+        "url": "https://doc.rust-lang.org/stable/book/ch14-01-release-profiles.html",
+        "section": "Cargo build profiles and optimization settings; Cargo build profiles and optimization settings; Cargo build profiles and optimization settings."
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "OFFICIAL_STABLE_RUST_BOOK_PAGES_OPENED_AND_CHECKED_ON_2026-11-15; the canonical Send/Sync and Futures/Async chapter paths and their topic headings/content were confirmed. This is page-level link/topic confirmation only, not independent claim-by-claim technical or editorial approval.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

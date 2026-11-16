@@ -1,0 +1,86 @@
+{
+  "language": "Python",
+  "topicCount": 12,
+  "contentRecordsUpdated": 36,
+  "sourceEdition": "Python 3.15.2 documentation snapshot",
+  "sourceAccessedOn": "2026-11-15",
+  "localExecutionToolchain": "CPython 3.13.5",
+  "contentStatus": "DRAFT",
+  "editorialReview": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerVerification": "PENDING",
+  "migration": "V37__deepen_python_learning_track.sql",
+  "topics": [
+    {
+      "slug": "getting-started-and-execution",
+      "title": "Getting started and execution",
+      "sourceReferences": 2,
+      "exampleSha256": "7987c69cfcdde20beeaf9e711c358389c00ba5192ab75f90fde663543c8f9000"
+    },
+    {
+      "slug": "names-objects-and-built-in-types",
+      "title": "Names, objects and built-in types",
+      "sourceReferences": 2,
+      "exampleSha256": "f0208c27ac4940f3125f459c3e5e46260c559e2720baf7eb2dd11c62925c5e10"
+    },
+    {
+      "slug": "expressions-operators-and-control-flow",
+      "title": "Expressions, operators and control flow",
+      "sourceReferences": 2,
+      "exampleSha256": "1616f28964d5d267e1752b3e7f8eeb2e55e7e9035e3eafb25c639b9cb7d61671"
+    },
+    {
+      "slug": "functions-scope-and-closures",
+      "title": "Functions, scope and closures",
+      "sourceReferences": 2,
+      "exampleSha256": "4760243418d704d19a7d4bf6276fea6fc7ce814ca2e416413bebbd8014d63917"
+    },
+    {
+      "slug": "collections-comprehensions-and-iterators",
+      "title": "Collections, comprehensions and iterators",
+      "sourceReferences": 3,
+      "exampleSha256": "9edb5263614166a33e44e671c162e6cdd80432d07e84c537cf25966eab72bc6a"
+    },
+    {
+      "slug": "modules-packages-and-import-system",
+      "title": "Modules, packages and import system",
+      "sourceReferences": 2,
+      "exampleSha256": "898f3d59f8c8a9025e12a4cf48d33750efafb667c7e883c0d2184a1da9c28a22"
+    },
+    {
+      "slug": "classes-data-model-and-object-protocols",
+      "title": "Classes, data model and object protocols",
+      "sourceReferences": 2,
+      "exampleSha256": "f266499acf2be518b1a264b60e78a97c5bfb57e97dfacb9d7cc338f5668c47a0"
+    },
+    {
+      "slug": "exceptions-context-managers-and-resource-handling",
+      "title": "Exceptions, context managers and resource handling",
+      "sourceReferences": 3,
+      "exampleSha256": "129be9250b2cb5561467d40c76d782e5193c0b8c634feda1c46ff248f0f5f0fe"
+    },
+    {
+      "slug": "generators-coroutines-and-asynchronous-i-o",
+      "title": "Generators, coroutines and asynchronous I/O",
+      "sourceReferences": 3,
+      "exampleSha256": "400e5e517bc0932f5b78fb0eb65de29bf86fabd1ecaf2bd6906a34560e536b49"
+    },
+    {
+      "slug": "typing-descriptors-and-metaprogramming",
+      "title": "Typing, descriptors and metaprogramming",
+      "sourceReferences": 2,
+      "exampleSha256": "22ffc8412fd3b35948062d26ae084ca2969771daee47215d56b8d7ad7f66b437"
+    },
+    {
+      "slug": "concurrency-threads-processes-and-asyncio",
+      "title": "Concurrency: threads, processes and asyncio",
+      "sourceReferences": 3,
+      "exampleSha256": "efaffec6db8c0cbf22d4186b8774658160e3bc1c551a959220361e16f47cb285"
+    },
+    {
+      "slug": "packaging-testing-profiling-and-performance",
+      "title": "Packaging, testing, profiling and performance",
+      "sourceReferences": 4,
+      "exampleSha256": "4d226d0a9f289d7bda70ea749ace1052fb98374621d5b350a433d61b3e44d996"
+    }
+  ]
+}

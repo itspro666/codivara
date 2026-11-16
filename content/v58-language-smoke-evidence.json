@@ -1,0 +1,45 @@
+{
+  "scope": "Generated starter snippets only; syntax smoke checks do not establish topic-level correctness, runtime behavior or trusted-runner evidence.",
+  "results": {
+    "cpp": {
+      "status": "PASS_LOCAL_SYNTAX_SMOKE_ONLY",
+      "tool": "g++",
+      "checked": 12,
+      "failed": []
+    },
+    "dart": {
+      "status": "NOT_RUN_TOOLCHAIN_UNAVAILABLE",
+      "tool": "dart",
+      "checked": 0
+    },
+    "kotlin": {
+      "status": "PASS_LOCAL_SYNTAX_SMOKE_ONLY",
+      "tool": "kotlinc",
+      "checked": 12,
+      "failed": []
+    },
+    "php": {
+      "status": "PASS_LOCAL_SYNTAX_SMOKE_ONLY",
+      "tool": "php",
+      "checked": 12,
+      "failed": []
+    },
+    "ruby": {
+      "status": "PASS_LOCAL_SYNTAX_SMOKE_ONLY",
+      "tool": "ruby",
+      "checked": 12,
+      "failed": []
+    },
+    "rust": {
+      "status": "NOT_RUN_TOOLCHAIN_UNAVAILABLE",
+      "tool": "rustc",
+      "checked": 0
+    },
+    "swift": {
+      "status": "PASS_LOCAL_SYNTAX_SMOKE_ONLY",
+      "tool": "swiftc",
+      "checked": 12,
+      "failed": []
+    }
+  }
+}

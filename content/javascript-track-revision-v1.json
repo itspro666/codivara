@@ -1,0 +1,39 @@
+{
+  "revision": "javascript-track-revision-v1",
+  "basedOn": "Codivara V50 Session 1 progress checkpoint",
+  "migration": "V40__author_javascript_learning_track.sql",
+  "language": "JavaScript",
+  "sourceEdition": "ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific",
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourceSectionsMapped": 30,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerStatus": "PENDING_FOR_ALL_CODE_BEARING_RECORDS",
+  "localExecutionEvidence": {
+    "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+    "toolchain": "Node.js v22.16.0 linux/amd64",
+    "passedNodeExamples": 11,
+    "passedMockedDomExample": 1,
+    "publicationEligible": false,
+    "evidenceFile": "content/javascript-track-execution-evidence-v1.json"
+  },
+  "browserIntegration": "PENDING_REAL_BROWSER_TESTS",
+  "databaseMigrationEvidence": {
+    "status": "STATIC_VALIDATION_ONLY",
+    "statementCount": 73,
+    "contentUpdates": 36,
+    "sourceUpdates": 36,
+    "updateOnly": true,
+    "mysql84FlywayExecution": "NOT_RUN",
+    "publicationEligible": false
+  },
+  "limitations": [
+    "Local Node.js execution does not constitute Codivara trusted-runner evidence.",
+    "The DOM sample ran against a Node EventTarget mock only; real browser integration is untested.",
+    "Independent editorial review remains pending.",
+    "V40 has not been rehearsed on clean or existing MySQL 8.4 databases.",
+    "All 36 records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

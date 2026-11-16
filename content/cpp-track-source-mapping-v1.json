@@ -1,0 +1,332 @@
+{
+  "revision": "cpp-track-source-mapping-v1",
+  "language": "C++",
+  "sourceEdition": "C++20 curriculum baseline. ISO/IEC 14882:2020 was published in 2020 but ISO now lists it as withdrawn (2024-10-19) and superseded by published ISO/IEC 14882:2024. The curriculum remains explicitly targeted at C++20; use the 2020 edition for C++20 claims. The live eel.is document is a continuously updated working draft, not either published ISO edition, so its clause labels remain navigational candidates until clause-by-clause reconciliation against the C++20 text.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "compilation-translation-units-and-build-model": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "GCC — Overall Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+        "section": "Preprocessing, compilation, assembly and linking options; implementation-specific tool behavior; Preprocessing, compilation, assembly and linking options; implementation-specific tool behavior; Preprocessing, compilation, assembly and linking options; implementation-specific tool behavior."
+      },
+      {
+        "title": "C++ working draft — [lex.separate] Separate translation",
+        "url": "https://eel.is/c++draft/lex.separate",
+        "section": "[lex.separate] Separate translation; translation units and separate translation."
+      }
+    ],
+    "types-initialization-and-expressions": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [basic.types] Types",
+        "url": "https://eel.is/c++draft/basic.types",
+        "section": "[basic.types] Fundamental and compound types."
+      },
+      {
+        "title": "C++ working draft — [dcl.init] Initializers",
+        "url": "https://eel.is/c++draft/dcl.init",
+        "section": "[dcl.init] General initialization and list-initialization."
+      },
+      {
+        "title": "C++ working draft — [expr] Expressions",
+        "url": "https://eel.is/c++draft/expr",
+        "section": "[expr] Expression rules; edition-specific reconciliation pending."
+      }
+    ],
+    "references-pointers-and-object-lifetime": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [dcl.ref] References",
+        "url": "https://eel.is/c++draft/dcl.ref",
+        "section": "[dcl.ref] Lvalue and rvalue reference declarations."
+      },
+      {
+        "title": "C++ working draft — [dcl.ptr] Pointers",
+        "url": "https://eel.is/c++draft/dcl.ptr",
+        "section": "[dcl.ptr] Pointer declarators and cv-qualification."
+      },
+      {
+        "title": "C++ working draft — [basic.life] Lifetime",
+        "url": "https://eel.is/c++draft/basic.life",
+        "section": "[basic.life] Object and reference lifetime."
+      }
+    ],
+    "classes-constructors-destructors-and-raii": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [class] Classes",
+        "url": "https://eel.is/c++draft/class",
+        "section": "[class] Class definitions and members."
+      },
+      {
+        "title": "C++ working draft — [class.ctor] Constructors",
+        "url": "https://eel.is/c++draft/class.ctor",
+        "section": "[class.ctor] Constructors, including default/copy/move constructors."
+      },
+      {
+        "title": "C++ working draft — [class.dtor] Destructors",
+        "url": "https://eel.is/c++draft/class.dtor",
+        "section": "[class.dtor] Destructor declarations and semantics."
+      }
+    ],
+    "inheritance-polymorphism-and-virtual-dispatch": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [class.derived] Derived classes",
+        "url": "https://eel.is/c++draft/class.derived",
+        "section": "[class.derived] Base classes, virtual functions and abstract classes."
+      },
+      {
+        "title": "C++ working draft — [class.virtual] Virtual functions",
+        "url": "https://eel.is/c++draft/class.virtual",
+        "section": "[class.virtual] Virtual functions, final overriders and virtual dispatch."
+      }
+    ],
+    "templates-concepts-and-generic-programming": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [temp] Templates",
+        "url": "https://eel.is/c++draft/temp",
+        "section": "[temp] Template parameters, arguments and specialization."
+      },
+      {
+        "title": "C++ working draft — [temp.constr] Template constraints",
+        "url": "https://eel.is/c++draft/temp.constr",
+        "section": "[temp.constr] Constraints and constrained declarations."
+      }
+    ],
+    "stl-containers-iterators-and-algorithms": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [vector] Class template vector",
+        "url": "https://eel.is/c++draft/vector",
+        "section": "[vector] Contiguous sequence container requirements and operations."
+      },
+      {
+        "title": "C++ working draft — [algorithms] Algorithms library",
+        "url": "https://eel.is/c++draft/algorithms",
+        "section": "[algorithms] Algorithm requirements, non-modifying and modifying sequence operations."
+      }
+    ],
+    "move-semantics-and-value-categories": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [class.copy.ctor] Copy/move constructors",
+        "url": "https://eel.is/c++draft/class.copy.ctor",
+        "section": "[class.copy.ctor] Copy and move constructor conditions and behavior."
+      },
+      {
+        "title": "C++ working draft — [basic.life] Lifetime",
+        "url": "https://eel.is/c++draft/basic.life",
+        "section": "[basic.life] Object lifetime and valid use after moves; do not equate moved-from with destroyed."
+      }
+    ],
+    "lambdas-ranges-and-modern-c-features": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [expr.prim.lambda] Lambda expressions",
+        "url": "https://eel.is/c++draft/expr.prim.lambda",
+        "section": "[expr.prim.lambda] Lambda expressions, closure types and captures."
+      },
+      {
+        "title": "C++ working draft — [ranges] Ranges library",
+        "url": "https://eel.is/c++draft/ranges",
+        "section": "[ranges] Range access, range requirements and views."
+      }
+    ],
+    "exceptions-error-handling-and-resource-safety": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [except] Exception handling",
+        "url": "https://eel.is/c++draft/except",
+        "section": "[except] Throwing, stack unwinding, handling and exception specifications."
+      },
+      {
+        "title": "C++ working draft — [class.dtor] Destructors",
+        "url": "https://eel.is/c++draft/class.dtor",
+        "section": "[class.dtor] Destructor-based resource cleanup; RAII is a design idiom, not a separate language clause."
+      }
+    ],
+    "concurrency-and-memory-model": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "C++ working draft — [intro.multithread] Multi-threaded executions and data races",
+        "url": "https://eel.is/c++draft/intro.multithread",
+        "section": "[intro.multithread] Data races and forward progress."
+      },
+      {
+        "title": "C++ working draft — [atomics] Atomic operations",
+        "url": "https://eel.is/c++draft/atomics",
+        "section": "[atomics] Atomic operations, memory order and lock-free properties."
+      },
+      {
+        "title": "C++ working draft — [thread] Thread support library",
+        "url": "https://eel.is/c++draft/thread",
+        "section": "[thread] Thread and synchronization library requirements."
+      }
+    ],
+    "undefined-behavior-optimization-and-tooling": [
+      {
+        "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+        "url": "https://isocpp.org/files/papers/N4860.pdf",
+        "section": "public 2020 C++ draft text for clause-level research; it is not a substitute for the published ISO edition"
+      },
+      {
+        "title": "GCC — Instrumentation Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+        "section": "GCC sanitizer instrumentation options; tool behavior, not a C++ language guarantee; GCC sanitizer instrumentation options; tool behavior, not a C++ language guarantee; GCC sanitizer instrumentation options; tool behavior, not a C++ language guarantee."
+      },
+      {
+        "title": "C++ working draft — Annex F [ub] Core undefined behavior",
+        "url": "https://eel.is/c++draft/ub",
+        "section": "Annex F [ub] is informative; it indexes core undefined behavior explicitly called out in normative clauses."
+      },
+      {
+        "title": "C++ working draft — [basic.life] Lifetime",
+        "url": "https://eel.is/c++draft/basic.life",
+        "section": "[basic.life] Lifetime rules; the actual normative rule is in the main clauses, not Annex F."
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "V64 records include a direct link to WG21 N4860 and the candidate C++20 clause list per topic. N4860 is a Draft International Standard from the 2020 enquiry stage, not the purchased published ISO edition. ISO/IEC 14882:2020 is withdrawn and superseded by ISO/IEC 14882:2024. The C++20 curriculum target remains unchanged. Claim-by-claim comparison to the published ISO/IEC 14882:2020 text, including post-DIS editorial differences, remains pending.",
+  "cpp20EditionReference": {
+    "title": "WG21 N4860 — Draft International Standard, Programming Languages — C++",
+    "url": "https://isocpp.org/files/papers/N4860.pdf",
+    "document": "ISO/IEC JTC1 SC22 WG21 N4860",
+    "documentStage": "Draft International Standard (Enquiry stage), dated 2020-03-31; public text for detailed C++20 clause research, not a substitute for the published ISO/IEC 14882:2020 text.",
+    "copyright": "ISO copyright notice applies; link to the document and do not reproduce its text.",
+    "accessedOn": "2026-11-15"
+  },
+  "cpp20ClauseResearchMap": {
+    "compilation-translation-units-and-build-model": [
+      "5.1 Separate translation",
+      "5.2 Phases of translation",
+      "6.3 One-definition rule",
+      "6.6 Program and linkage",
+      "10 Modules (C++20 modules overview)"
+    ],
+    "types-initialization-and-expressions": [
+      "6.8 Types",
+      "7 Expressions",
+      "7.3 Standard conversions",
+      "7.4 Usual arithmetic conversions",
+      "9.4 Initializers"
+    ],
+    "references-pointers-and-object-lifetime": [
+      "6.7 Memory and objects",
+      "6.7.3 Lifetime",
+      "6.7.5 Storage duration",
+      "9.3.3.2 References",
+      "9.3.3.1 Pointers",
+      "20.11 Smart pointers"
+    ],
+    "classes-constructors-destructors-and-raii": [
+      "11 Classes",
+      "11.4.4 Constructors",
+      "11.4.6 Destructors",
+      "11.10.2 Initializing bases and members",
+      "14.3 Constructors and destructors during exception handling"
+    ],
+    "inheritance-polymorphism-and-virtual-dispatch": [
+      "11.7 Derived classes",
+      "11.7.1 Multiple base classes",
+      "11.7.2 Virtual functions",
+      "11.4.6 Destructors"
+    ],
+    "templates-concepts-and-generic-programming": [
+      "13 Templates",
+      "13.5 Template constraints",
+      "13.9 Template instantiation and specialization",
+      "18 Concepts library"
+    ],
+    "stl-containers-iterators-and-algorithms": [
+      "22 Containers library",
+      "23 Iterators library",
+      "24 Ranges library",
+      "25 Algorithms library"
+    ],
+    "move-semantics-and-value-categories": [
+      "7.2.1 Value categories",
+      "11.4.4.2 Copy/move constructors",
+      "11.4.5 Copy/move assignment",
+      "11.10.5 Copy elision",
+      "20.11 Smart pointers"
+    ],
+    "lambdas-ranges-and-modern-c-features": [
+      "7.5.5 Lambda expressions",
+      "23 Iterators library",
+      "24 Ranges library"
+    ],
+    "exceptions-error-handling-and-resource-safety": [
+      "14 Exception handling",
+      "14.2 Throwing an exception",
+      "14.3 Constructors and destructors",
+      "14.4 Handling an exception",
+      "14.5 Exception specifications",
+      "11.4.6 Destructors"
+    ],
+    "concurrency-and-memory-model": [
+      "6.9.2 Multi-threaded executions and data races",
+      "31 Atomic operations library",
+      "32 Thread support library",
+      "32.3 Stop tokens (C++20)"
+    ],
+    "undefined-behavior-optimization-and-tooling": [
+      "6.7.3 Lifetime",
+      "6.9.2 Multi-threaded executions and data races",
+      "7 Expressions and conversion clauses (case-specific UB rules)",
+      "Annex C compatibility notes where relevant; Annexes are not a substitute for normative clauses"
+    ]
+  },
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

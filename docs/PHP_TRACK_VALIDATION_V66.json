@@ -1,0 +1,112 @@
+{
+  "validator": "validate_php_track_authoring_v66.py",
+  "result": "PASS",
+  "php_runtime": "PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)",
+  "topic_count": 12,
+  "record_count": 36,
+  "min_words": 604,
+  "median_words": 716.5,
+  "total_words": 25877,
+  "duplicate_reference_examples": 0,
+  "syntax_checks_passed": 12,
+  "runtime_passed": 11,
+  "runtime_not_run": [
+    {
+      "topic": "pdo-database-access-and-transactions",
+      "status": "NOT_RUN",
+      "reason": "pdo_sqlite extension is not installed; syntax check passed."
+    }
+  ],
+  "smoke_tests": [
+    {
+      "topic": "arrays-strings-and-common-library-functions",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "items=3 total=985\n",
+      "stderr": ""
+    },
+    {
+      "topic": "classes-objects-traits-and-interfaces",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "2250\n",
+      "stderr": ""
+    },
+    {
+      "topic": "control-structures-and-functions",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "B\n",
+      "stderr": ""
+    },
+    {
+      "topic": "exceptions-errors-and-error-handling",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "42\n",
+      "stderr": ""
+    },
+    {
+      "topic": "generators-iterators-and-attributes",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "0:1,2\n1:3,4\n2:5\n",
+      "stderr": ""
+    },
+    {
+      "topic": "http-input-sessions-and-security-boundaries",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "Authentication required",
+      "stderr": ""
+    },
+    {
+      "topic": "namespaces-autoloading-and-composer",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "INV-000042\n",
+      "stderr": ""
+    },
+    {
+      "topic": "opcache-performance-and-deployment-concerns",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "total=5000050000 elapsed_ms=0.549\n",
+      "stderr": ""
+    },
+    {
+      "topic": "pdo-database-access-and-transactions",
+      "status": "NOT_RUN",
+      "reason": "pdo_sqlite extension is not installed; syntax check passed."
+    },
+    {
+      "topic": "php-runtime-cli-and-web-execution-model",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "SAPI=cli PHP=8.4.24\ncwd=/mnt/data/codivara_v73_work\n",
+      "stderr": ""
+    },
+    {
+      "topic": "types-union-types-and-static-analysis",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "17\n",
+      "stderr": ""
+    },
+    {
+      "topic": "variables-types-operators-and-expressions",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "float(58.5)\n",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "PHP 8.4.24 CLI only; no PHP-FPM/web SAPI certification.",
+    "PDO example syntax passed but runtime was blocked because pdo_sqlite is unavailable.",
+    "No production database integration, Composer dependency resolution, or framework integration tests were run.",
+    "PHP 8.5-only behavior is not claimed as executed on the PHP 8.4.24 runtime.",
+    "Independent claim-to-source, licensing and editorial review remain pending.",
+    "All records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

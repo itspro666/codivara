@@ -1,0 +1,36 @@
+{
+  "revision": "non-python-track-revision-v1",
+  "languageTracksRevised": 14,
+  "topicsRevised": 168,
+  "contentRecordsRevised": 504,
+  "status": "DRAFT",
+  "sourceSectionReview": "TOPIC-LEVEL CANDIDATE MAPPINGS: 168/168 non-Python topics have topic-specific official page or section candidates (84 previously opened/checked and 84 newly mapped in V59). Independent source/claim review, edition reconciliation and source-row approval remain pending.",
+  "editorialReview": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerVerification": "PENDING_FOR_ALL_CODE_BEARING_RECORDS",
+  "migration": "V38__deepen_non_python_learning_tracks.sql + V43__author_go_tutorials_and_interviews.sql + V44__author_typescript_learning_track.sql + V45__author_c_learning_track.sql + V46__author_remaining_language_tracks.sql + V47__map_remaining_topic_source_sections.sql",
+  "expectedOutputs": "None recorded; must be captured from exact code on approved trusted runner",
+  "notes": [
+    "Stable language/topic/content slugs preserved.",
+    "V38 is UPDATE-only and guarded to rows that remain DRAFT with review_status DRAFT.",
+    "No record was promoted or published.",
+    "Exact source clauses were not claimed as checked.",
+    "Samples are candidate drafts; some still require editorial relevance review and exact trusted-runner execution.",
+    "SQL examples use MySQL 8.4 and require live MySQL/Flyway verification.",
+    "Go and TypeScript topic-level source-section mappings were added as a research increment; all records remain DRAFT and editorial review is pending.",
+    "TypeScript JavaScript interoperability/runtime-validation source map is explicitly partial; TypeScript static checking is not runtime input validation.",
+    "SQL source mapping increment: 12/12 SQL topics mapped to exact official MySQL 8.4 manual sections and opened; 36 SQL records remain DRAFT; independent editorial and MySQL execution reviews remain pending.",
+    "V55 authoring increment: all 12 Go practical tutorials and 12 Go interview guides replaced the generic scaffolds with topic-specific content; 48 guarded UPDATE statements update the existing DRAFT records/source rows only. Existing 12 Go reference examples were re-executed locally on Go 1.23.2 (12/12); trusted-runner Go 1.27 verification remains pending.",
+    "V57 authoring increment: all 12 C topics now have substantive reference, practical tutorial and interview DRAFT records; 12 exact C17 ballot-draft clause/tool source mappings added; V45 has 72 guarded UPDATE statements. Local GCC 14.2.0 compiled 12 examples and ran 11; the multi-translation-unit sample was compile-only. Trusted-runner execution and independent review remain pending.",
+    "V46 is an UPDATE-only migration with 252 guarded content UPDATEs; MySQL/Flyway execution remains NOT_RUN.",
+    "All seven V58 language tracks have not received topic-level trusted-runner verification; minimal snippets in the authoring drafts are not treated as execution evidence.",
+    "V59 added topic-specific official page/section candidate mappings for all 84 topics across C++, Dart, Kotlin, PHP, Ruby, Rust and Swift. 192 source-reference rows in total are preserved across the seven source maps; 84/84 newly mapped topics retain editorial and edition review pending. Source-row records are still PENDING; the V47 migration is static only and has not run on MySQL/Flyway.",
+    "The C++ mapped pages are from eel.is living working draft; align all clause content with published ISO/IEC 14882:2020 before approval. Dart/Kotlin/PHP/Ruby/Rust pages are official documentation references; two Rust deep-link page bodies could not be retrieved and require direct manual confirmation. Several Swift DocC pages require JavaScript and have URL mappings but still need body-level manual review."
+  ],
+  "sourceSectionCoverage": {
+    "checked": 84,
+    "partial": 0,
+    "pending": 0,
+    "topicSpecificMapped": 84
+  },
+  "latestContentIncrement": "V57_C_TRACK_AUTHORING_AND_SOURCE_MAPPING_12_TOPICS"
+}

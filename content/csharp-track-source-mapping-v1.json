@@ -1,0 +1,196 @@
+{
+  "revision": "csharp-track-source-mapping-v1",
+  "language": "C#",
+  "sourceEdition": "C# 14 / .NET 10; pin SDK, target framework and LangVersion independently",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "topics": {
+    "compilation-project-model-and-net-runtime": [
+      {
+        "title": "General structure of a C# program",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure",
+        "section": "General structure of a C# program; top-level statements and application entry point"
+      },
+      {
+        "title": "C# compiler options for language feature rules",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language",
+        "section": "LangVersion and language-feature compiler options"
+      }
+    ],
+    "types-variables-conversions-and-operators": [
+      {
+        "title": "The C# type system",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types",
+        "section": "Value types and reference types; type categories and assignment semantics"
+      },
+      {
+        "title": "Built-in types",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types",
+        "section": "Built-in value types and reference types"
+      },
+      {
+        "title": "C# operators and expressions",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators",
+        "section": "Arithmetic, comparison, Boolean, equality and conversion-related operators"
+      }
+    ],
+    "control-flow-methods-and-parameters": [
+      {
+        "title": "Methods (C# Programming Guide)",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods",
+        "section": "Method declarations, invocation, parameters and return values"
+      },
+      {
+        "title": "Selection statements",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/selection-statements",
+        "section": "if, if-else and switch statements"
+      },
+      {
+        "title": "Iteration statements",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements",
+        "section": "for, foreach, do and while statements"
+      }
+    ],
+    "classes-structs-records-and-interfaces": [
+      {
+        "title": "C# classes",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+        "section": "Class declarations, constructors, members and object initializers"
+      },
+      {
+        "title": "C# structs",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/structs",
+        "section": "Structs as value types; copying and readonly structs"
+      },
+      {
+        "title": "C# record types",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+        "section": "Record class, record struct, value equality and with expressions"
+      },
+      {
+        "title": "Interfaces",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces",
+        "section": "Interface contracts and implementation"
+      }
+    ],
+    "inheritance-polymorphism-and-pattern-matching": [
+      {
+        "title": "C# classes",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+        "section": "Base classes, derived classes and virtual members"
+      },
+      {
+        "title": "Interfaces",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces",
+        "section": "Interface implementation and polymorphic contracts"
+      },
+      {
+        "title": "Pattern matching",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns",
+        "section": "Type, declaration, property, relational, logical and list patterns"
+      }
+    ],
+    "generics-collections-and-linq": [
+      {
+        "title": "Generic types and methods",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics",
+        "section": "Generic type parameters, constraints, variance and generic methods"
+      },
+      {
+        "title": "Language Integrated Query (LINQ)",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/linq",
+        "section": "Query syntax, method syntax and query execution"
+      }
+    ],
+    "delegates-events-and-lambda-expressions": [
+      {
+        "title": "Delegates (C# Programming Guide)",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates",
+        "section": "Delegate types, compatible method signatures and invocation"
+      },
+      {
+        "title": "Introduction to events",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/events-overview",
+        "section": "Event publishers, subscribers and event invocation"
+      },
+      {
+        "title": "Lambda expressions and anonymous functions",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions",
+        "section": "Expression lambdas, statement lambdas and conversions"
+      }
+    ],
+    "exceptions-resource-disposal-and-using": [
+      {
+        "title": "Exception-handling statements",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/exception-handling-statements",
+        "section": "throw, try-catch, try-finally and exception filters"
+      },
+      {
+        "title": "using statement",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using",
+        "section": "using statement and deterministic IDisposable cleanup"
+      }
+    ],
+    "tasks-async-await-and-concurrency": [
+      {
+        "title": "Asynchronous programming with async and await",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming",
+        "section": "Task-based asynchronous pattern; asynchronous method flow and await"
+      },
+      {
+        "title": "Task asynchronous programming model",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model",
+        "section": "TAP model, responsiveness, task completion and cancellation concepts"
+      }
+    ],
+    "nullable-reference-types-and-type-system": [
+      {
+        "title": "Nullable reference types",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types",
+        "section": "Nullable annotations, null-state analysis and compiler diagnostics"
+      },
+      {
+        "title": "C# compiler options for language feature rules",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language",
+        "section": "Nullable compiler option and warning context"
+      }
+    ],
+    "garbage-collection-spans-and-memory": [
+      {
+        "title": "Fundamentals of garbage collection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals",
+        "section": "Managed heap, roots, generations, collection triggers and unmanaged resources"
+      },
+      {
+        "title": "Memory-related and span types",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans",
+        "section": "Span<T>, ReadOnlySpan<T>, Memory<T> and non-copying memory views"
+      }
+    ],
+    "reflection-attributes-and-performance": [
+      {
+        "title": "Attributes and reflection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/advanced-topics/reflection-and-attributes",
+        "section": "Custom attributes, metadata and reflection APIs"
+      },
+      {
+        "title": "C# compiler options for language feature rules",
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language",
+        "section": "Language version and compiler feature configuration"
+      },
+      {
+        "title": "Fundamentals of garbage collection",
+        "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals",
+        "section": "Allocation behavior and GC performance context"
+      }
+    ]
+  },
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "limitations": [
+    "Source page mapping does not constitute independent editorial review.",
+    "Code samples have not been executed with the .NET SDK or Codivara trusted runner in this environment.",
+    "No content is approved or published."
+  ],
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

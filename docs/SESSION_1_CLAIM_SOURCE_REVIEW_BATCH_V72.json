@@ -1,0 +1,759 @@
+{
+  "artifact": "Codivara Session 1 expanded preliminary claim-to-source review batch V72",
+  "generated_on": "2026-11-16",
+  "reviewer_role": "AI-assisted author-side preliminary review; NOT independent editorial review",
+  "scope": {
+    "tracks": 15,
+    "topics_reviewed": 30,
+    "topic_coverage": "30 of 180 (16.67%)",
+    "records_reviewed": 30,
+    "record_coverage": "30 of 540 (5.56%)",
+    "record_type": "reference.md only; tutorial.md and interview.md not reviewed",
+    "topic_selection": "first two curriculum topics in each track, using the first V71-reviewed topic and the next distinct topic directory"
+  },
+  "method": [
+    "Reopened the exact V71 archive and the 15 first-topic reference records.",
+    "Opened official/designated sources for the next distinct topic in each track; source evidence IDs are recorded per claim.",
+    "Compared only listed claims with the visible source body; inaccessible or draft-only sources are explicit.",
+    "Reconciled Ruby first-topic evidence and all 12 Ruby versioned source links to Ruby 3.3.",
+    "Did not infer whole-topic approval from partial support or promote any review state."
+  ],
+  "topics": [
+    {
+      "track": "python",
+      "topic_slug": "getting-started-and-execution",
+      "record": "content/library/python/getting-started-and-execution/reference.md",
+      "review_status": "PARTIAL_CORE_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "Python code blocks include modules, function bodies and class definitions; execution frames are used.",
+        "The __main__ name identifies the top-level program environment."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.python.org/3.15/reference/executionmodel.html",
+          "section": "§4.1 Structure of a program; code blocks and execution frames",
+          "web_evidence": "turn582170view12"
+        },
+        {
+          "url": "https://docs.python.org/3.15/library/__main__.html",
+          "section": "Top-level code environment; __name__ == __main__",
+          "web_evidence": "turn639846view0"
+        }
+      ],
+      "not_cleared": [
+        "The exact sys.path[0] contrast between direct file execution and -m still needs a dedicated source citation and reviewer check."
+      ],
+      "notes": "The central execution-model claims align with the official pages opened. The remaining invocation-path nuance is not approved by this sample."
+    },
+    {
+      "track": "javascript",
+      "topic_slug": "ecmascript-overview-and-execution-contexts",
+      "record": "content/library/javascript/ecmascript-overview-and-execution-contexts/reference.md",
+      "review_status": "PARTIAL_CORE_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "ECMAScript execution contexts are tracked using an execution-context stack.",
+        "Execution contexts carry lexical-environment state used for identifier resolution."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://tc39.es/ecma262/2026/#sec-execution-contexts",
+          "section": "§9.4 Execution Contexts; stack and LexicalEnvironment",
+          "web_evidence": "turn582170view0"
+        }
+      ],
+      "not_cleared": [
+        "The ECMAScript-versus-host API distinction should be checked against a dedicated host-environment clause and the MDN supplement."
+      ],
+      "notes": "Specification machinery is described as abstract semantics; avoid implying that applications can inspect the engine stack."
+    },
+    {
+      "track": "java",
+      "topic_slug": "jdk-source-files-and-program-execution",
+      "record": "content/library/java/jdk-source-files-and-program-execution/reference.md",
+      "review_status": "CORE_TOOLCHAIN_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "javac compiles Java source and --release constrains source/API/class-file target to a specified Java SE release.",
+        "java launches a class and supports source-file mode for a single source file."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
+          "section": "--release option; source and API compatibility",
+          "web_evidence": "turn639846view4"
+        },
+        {
+          "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+          "section": "java launcher and source-file mode",
+          "web_evidence": "turn639846view5"
+        }
+      ],
+      "not_cleared": [
+        "JDK/JVM boundary and packaging details require their own exact source sections."
+      ],
+      "notes": "Technical alignment for the cited command behavior is supported. Oracle documentation redistribution restrictions are recorded separately in the license register."
+    },
+    {
+      "track": "c",
+      "topic_slug": "compilation-model-and-translation-units",
+      "record": "content/library/c/compilation-model-and-translation-units/reference.md",
+      "review_status": "PARTIAL_DRAFT_STANDARD_CAVEAT",
+      "claims_checked": [
+        "The C17 ballot text describes translation phases and the translation/execution environments."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+          "section": "§5.1.1.1 Program structure; §5.1.2 hosted/freestanding environments",
+          "web_evidence": "turn582170view6"
+        }
+      ],
+      "not_cleared": [
+        "N2176 is identified on its cover as a C17 ballot working document; do not label it as the published ISO text or redistribute it without permission.",
+        "Linkage and multiple-definition claims need separate clause checks."
+      ],
+      "notes": "The cited draft supports the translation-model framing but is not a substitute for licensed access to the published ISO standard."
+    },
+    {
+      "track": "cpp",
+      "topic_slug": "compilation-translation-units-and-build-model",
+      "record": "content/library/cpp/compilation-translation-units-and-build-model/reference.md",
+      "review_status": "CORE_TRANSLATION_CLAIM_SUPPORTED_DRAFT_ONLY",
+      "claims_checked": [
+        "A source file and included headers form a preprocessing translation unit; translation units may be separately translated and linked."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://eel.is/c++draft/lex.separate",
+          "section": "[lex.separate] Separate translation",
+          "web_evidence": "turn198738view4"
+        }
+      ],
+      "not_cleared": [
+        "The source explicitly identifies itself as a working draft, not an ISO publication; edition-specific normative statements require reconciliation to the selected published edition."
+      ],
+      "notes": "Use this link as a living draft aid only; do not call it the published ISO C++ standard."
+    },
+    {
+      "track": "csharp",
+      "topic_slug": "compilation-project-model-and-net-runtime",
+      "record": "content/library/csharp/compilation-project-model-and-net-runtime/reference.md",
+      "review_status": "PARTIAL_PROJECT_MODEL_SUPPORTED",
+      "claims_checked": [
+        "SDK-style .NET projects use SDK targets/tasks for compiling, packing and publishing.",
+        "C# top-level statements can provide an entry point without an explicit Main wrapper."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/project-sdk/overview",
+          "section": ".NET project SDKs; SDK targets/tasks and project files",
+          "web_evidence": "turn639846view8"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure",
+          "section": "Top-level statements vs. Main method",
+          "web_evidence": "turn582170view7"
+        }
+      ],
+      "not_cleared": [
+        "Roslyn IL emission, runtime execution and the relationship among TFM/language/runtime need additional exact sections and version review."
+      ],
+      "notes": "Relevant Microsoft Learn pages were accessible, though the browser displayed an authorization notice. Review the source text directly before approval."
+    },
+    {
+      "track": "typescript",
+      "topic_slug": "typescript-setup-compiler-and-project-configuration",
+      "record": "content/library/typescript/typescript-setup-compiler-and-project-configuration/reference.md",
+      "review_status": "PARTIAL_CONFIG_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "TSConfig Reference exposes project and compiler options including strictness and source inclusion/exclusion."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.typescriptlang.org/tsconfig/",
+          "section": "Top-level files/include/exclude and compilerOptions/strict",
+          "web_evidence": "turn198738view6"
+        }
+      ],
+      "not_cleared": [
+        "The exact tsc file.ts versus tsc -p behavior should be cited to the specific handbook section before the invocation claim is approved."
+      ],
+      "notes": "Configuration model aligns at a high level; compiler invocation nuance remains open."
+    },
+    {
+      "track": "php",
+      "topic_slug": "php-runtime-cli-and-web-execution-model",
+      "record": "content/library/php/php-runtime-cli-and-web-execution-model/reference.md",
+      "review_status": "CORE_SAPI_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "PHP CLI and CGI are distinct SAPIs with different behaviors and deployment binaries."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.php.net/manual/en/features.commandline.php",
+          "section": "Using PHP from the command line; CLI and CGI SAPI distinctions",
+          "web_evidence": "turn582170view5"
+        }
+      ],
+      "not_cleared": [
+        "Other statements about frameworks, extensions and deployment boundaries need per-claim mapping."
+      ],
+      "notes": "The CLI/SAPI distinction is directly supported by the PHP manual."
+    },
+    {
+      "track": "go",
+      "topic_slug": "go-toolchain-workspace-and-package-structure",
+      "record": "content/library/go/go-toolchain-workspace-and-package-structure/reference.md",
+      "review_status": "CORE_PACKAGE_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "Each Go source file starts with a package clause, followed by imports and declarations.",
+        "A module tutorial documents module creation and go.mod workflow."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://go.dev/ref/spec",
+          "section": "Source file organization; Package clause",
+          "web_evidence": "turn582170view1"
+        },
+        {
+          "url": "https://go.dev/doc/tutorial/create-module",
+          "section": "Create a Go module tutorial",
+          "web_evidence": "turn168801view12"
+        }
+      ],
+      "not_cleared": [
+        "Workspace-specific edge cases and module version semantics need separate review."
+      ],
+      "notes": "Core package/source-file model is supported by the specification."
+    },
+    {
+      "track": "rust",
+      "topic_slug": "toolchain-cargo-and-crate-structure",
+      "record": "content/library/rust/toolchain-cargo-and-crate-structure/reference.md",
+      "review_status": "CORE_CARGO_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "Cargo is Rust build system and package manager and handles build/dependency workflows."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://doc.rust-lang.org/stable/book/ch01-03-hello-cargo.html",
+          "section": "Hello, Cargo!",
+          "web_evidence": "turn582170view3"
+        }
+      ],
+      "not_cleared": [
+        "Exact Cargo workspace, lockfile and edition semantics need their dedicated Cargo Book sections."
+      ],
+      "notes": "Core Cargo description aligns with the official Rust Book."
+    },
+    {
+      "track": "kotlin",
+      "topic_slug": "toolchain-syntax-and-kotlin-project-model",
+      "record": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/reference.md",
+      "review_status": "CORE_ENTRYPOINT_CLAIM_SUPPORTED",
+      "claims_checked": [
+        "A Kotlin application entry point can be a main function, including the no-argument and String-array forms."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://kotlinlang.org/docs/basic-syntax.html",
+          "section": "Program entry point",
+          "web_evidence": "turn582170view9"
+        }
+      ],
+      "not_cleared": [
+        "Gradle plugin and toolchain versions in the illustrative build sample need exact release/source review."
+      ],
+      "notes": "The language entry-point claim is directly supported."
+    },
+    {
+      "track": "swift",
+      "topic_slug": "toolchain-packages-and-program-structure",
+      "record": "content/library/swift/toolchain-packages-and-program-structure/reference.md",
+      "review_status": "SOURCE_LANDING_PAGE_ONLY_BODY_UNAVAILABLE",
+      "claims_checked": [
+        "Swift.org identifies The Swift Programming Language as the authoritative book/reference."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.swift.org/documentation/tspl/",
+          "section": "The Swift Programming Language Book description",
+          "web_evidence": "turn168801view8"
+        }
+      ],
+      "not_cleared": [
+        "The detailed Swift Book DocC body requires JavaScript and was not accessible to this reader; toolchain, manifest and SDK claims are not body-verified in this batch."
+      ],
+      "notes": "Keep this topic pending; the landing page confirms source authority but does not verify the detailed claims."
+    },
+    {
+      "track": "ruby",
+      "topic_slug": "ruby-installation-irb-and-script-execution",
+      "record": "content/library/ruby/ruby-installation-irb-and-script-execution/reference.md",
+      "review_status": "PARTIAL_CORE_CLAIMS_SUPPORTED_AFTER_VERSION_RECONCILIATION",
+      "claims_checked": [
+        "The official Ruby installation guide recommends checking the installed Ruby version with ruby -v and lists package-manager/version-manager options.",
+        "The Ruby 4.0 syntax guide links topic families including code layout, literals, assignment and control expressions."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.ruby-lang.org/en/3.3/",
+          "section": "Official Ruby 3.3 documentation index; versioned curriculum reference",
+          "web_evidence": "turn618153view15"
+        },
+        {
+          "url": "https://www.ruby-lang.org/en/downloads/releases/",
+          "section": "Ruby 3.3.13 release and current release catalogue",
+          "web_evidence": "turn519906search0"
+        },
+        {
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "section": "Ruby 3.3 security-maintenance branch status",
+          "web_evidence": "turn519906search10"
+        }
+      ],
+      "not_cleared": [
+        "Ruby 3.3.8 local test runtime remains older than latest Ruby 3.3 patch 3.3.13; patch-level test not run in V72.",
+        "Ruby 4.0.9 is current stable; Ruby 3.3 is retained as compatibility baseline, not current stable target."
+      ],
+      "notes": "V72 reconciles the source map to the already-declared Ruby 3.3-compatible curriculum and 3.3.8 historical local runtime evidence. The earlier mismatch was a mapping metadata defect, not a code migration to Ruby 4.0.",
+      "previous_review_status": "SOURCE_BASELINE_MISMATCH_REQUIRES_RECONCILIATION"
+    },
+    {
+      "track": "dart",
+      "topic_slug": "dart-sdk-project-structure-and-execution",
+      "record": "content/library/dart/dart-sdk-project-structure-and-execution/reference.md",
+      "review_status": "CORE_SDK_CLI_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "The Dart SDK contains libraries and command-line tools for web, command-line and server development.",
+        "The dart CLI supports create, analyze, test, run and pub commands; pubspec documents package metadata/dependencies."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://dart.dev/tools/sdk",
+          "section": "Dart SDK overview",
+          "web_evidence": "turn168801view3"
+        },
+        {
+          "url": "https://dart.dev/tools/dart-tool",
+          "section": "Usage example and available commands",
+          "web_evidence": "turn168801view4"
+        },
+        {
+          "url": "https://dart.dev/tools/pub/pubspec",
+          "section": "The pubspec file; dependencies and SDK constraints",
+          "web_evidence": "turn639846view2"
+        }
+      ],
+      "not_cleared": [
+        "Package directory conventions and lockfile behavior should be checked against the current package tooling docs and exact SDK baseline."
+      ],
+      "notes": "The core SDK/CLI/package manifest statements align with official docs."
+    },
+    {
+      "track": "sql",
+      "topic_slug": "relational-model-tables-and-sql-dialects",
+      "record": "content/library/sql/relational-model-tables-and-sql-dialects/reference.md",
+      "review_status": "PARTIAL_MYSQL_DIALECT_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "MySQL documentation explicitly describes its extensions to and differences from standard SQL.",
+        "MySQL 8.4 Reference Manual covers product-specific table, data-type and statement behavior."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html",
+          "section": "What is MySQL?",
+          "web_evidence": "turn168801view5"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/compatibility.html",
+          "section": "§1.7 MySQL Standards Compliance",
+          "web_evidence": "turn639846view6"
+        },
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/create-table.html",
+          "section": "§15.1.20 CREATE TABLE Statement",
+          "web_evidence": "turn168801view7"
+        }
+      ],
+      "not_cleared": [
+        "The general bag-semantics statement needs a standard SQL source; CHECK-constraint enforcement requires a precise MySQL 8.4 clause/version check."
+      ],
+      "notes": "Dialect distinction is supported; avoid treating MySQL documentation as a complete SQL standard source."
+    },
+    {
+      "track": "c",
+      "topic_slug": "arrays-strings-and-pointer-arithmetic",
+      "record": "content/library/c/arrays-strings-and-pointer-arithmetic/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_ARRAY_AND_POINTER_CLAIMS_SUPPORTED_DRAFT_STANDARD_CAVEAT",
+      "claims_checked": [
+        "C array subscripting designates the indexed element and is equivalent to pointer-based indexing.",
+        "Pointer addition/subtraction is defined relative to elements of the same array, with a one-past pointer allowed but not dereferenced."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+          "section": "§6.5.2.1 Array subscripting; §6.5.6 Additive operators",
+          "web_evidence": "turn597758view0"
+        }
+      ],
+      "not_cleared": [
+        "N2176 identifies itself as a C17 ballot working document intended to go into ballot, not the published ISO text.",
+        "String library and buffer-boundary claims need separate clause checks."
+      ],
+      "notes": "The visible ballot document supports the sampled array/pointer rules. Retain the draft caveat and do not redistribute the document as a licensed standard."
+    },
+    {
+      "track": "cpp",
+      "topic_slug": "classes-constructors-destructors-and-raii",
+      "record": "content/library/cpp/classes-constructors-destructors-and-raii/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_CONSTRUCTOR_CLAIMS_SUPPORTED_WORKING_DRAFT_ONLY",
+      "claims_checked": [
+        "C++ class constructors are declarations associated with class members and have dedicated default/copy/move constructor rules."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://eel.is/c++draft/class.ctor",
+          "section": "[class.ctor] constructor declarations; default/copy/move constructor subclauses",
+          "web_evidence": "turn870385view0"
+        }
+      ],
+      "not_cleared": [
+        "The N4860 PDF was not opened in this pass; the visible eel.is page is a living working draft, not the published ISO C++20 edition.",
+        "Destructor sequencing, RAII exception-safety and object lifetime claims require their own clause review."
+      ],
+      "notes": "Only the sampled constructor contract is supported by the visible working draft. No full RAII or normative-edition approval."
+    },
+    {
+      "track": "csharp",
+      "topic_slug": "classes-structs-records-and-interfaces",
+      "record": "content/library/csharp/classes-structs-records-and-interfaces/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_CLASS_MODEL_SUPPORTED",
+      "claims_checked": [
+        "The official C# page describes classes as types that encapsulate state and behavior, with constructors and class members."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes",
+          "section": "C# classes; class declarations, constructors and members",
+          "web_evidence": "turn870385view1"
+        }
+      ],
+      "not_cleared": [
+        "Structs, record equality, interfaces and exact version-specific semantics are not supported by the single page opened in this pass.",
+        "The page reader indicates an authorization notice, so body visibility is incomplete."
+      ],
+      "notes": "The visible portion supports only the basic class model. The full classes/structs/records/interfaces topic remains partial."
+    },
+    {
+      "track": "dart",
+      "topic_slug": "classes-mixins-extensions-and-enums",
+      "record": "content/library/dart/classes-mixins-extensions-and-enums/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_DART_CLASS_AND_MIXIN_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "Dart is object-oriented and uses classes with mixin-based inheritance.",
+        "Classes have one superclass; mixins allow member reuse across class hierarchies, and extension methods add functionality without subclassing."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://dart.dev/language/classes",
+          "section": "Classes; mixin-based inheritance and extension methods",
+          "web_evidence": "turn870385view2"
+        }
+      ],
+      "not_cleared": [
+        "The topic also covers enums and detailed mixin constraints; their dedicated source pages were not opened in this pass."
+      ],
+      "notes": "The basic class/inheritance model is supported by the official language guide; enums and advanced mixin rules remain open."
+    },
+    {
+      "track": "go",
+      "topic_slug": "arrays-slices-maps-and-strings",
+      "record": "content/library/go/arrays-slices-maps-and-strings/reference.md",
+      "record_type": "reference",
+      "review_status": "CORE_ARRAY_AND_SLICE_MODEL_SUPPORTED",
+      "claims_checked": [
+        "Go arrays are fixed-length sequences whose elements share one element type.",
+        "A slice describes a contiguous segment of an underlying array and shares storage with that array; length and capacity are distinct."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://go.dev/ref/spec",
+          "section": "Array types and slice types; length, capacity and underlying-array semantics",
+          "web_evidence": "turn597758view2"
+        },
+        {
+          "url": "https://go.dev/ref/spec",
+          "section": "Slice types; shared underlying array and len/cap",
+          "web_evidence": "turn597758view3"
+        }
+      ],
+      "not_cleared": [
+        "Map and string semantics are mapped in the record but not directly inspected in this pass."
+      ],
+      "notes": "The core array/slice statements align with the official Go language specification."
+    },
+    {
+      "track": "java",
+      "topic_slug": "classes-objects-constructors-and-records",
+      "record": "content/library/java/classes-objects-constructors-and-records/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_JAVA_CLASS_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "JLS Chapter 8 specifies class declarations, class members, fields, methods, constructors and record classes."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+          "section": "JLS 21 Chapter 8; class declarations, members and record classes",
+          "web_evidence": "turn870385view4"
+        }
+      ],
+      "not_cleared": [
+        "The Record API contract and all record-specific generated-member details need a dedicated API/JLS subsection check."
+      ],
+      "notes": "The JLS page directly exposes the class/member/constructor/record chapter structure; only the general class model is sampled here."
+    },
+    {
+      "track": "javascript",
+      "topic_slug": "arrays-maps-sets-and-built-in-collections",
+      "record": "content/library/javascript/arrays-maps-sets-and-built-in-collections/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_INDEXED_COLLECTION_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "JavaScript arrays are ordered indexed collections.",
+        "Array-like objects such as NodeList and arguments can expose indexed behavior without implementing all Array methods."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+          "section": "Indexed collections; arrays and array-like objects",
+          "web_evidence": "turn597758view4"
+        }
+      ],
+      "not_cleared": [
+        "Map/Set SameValueZero and insertion-order semantics are mapped in the record but were not checked against the separate Keyed Collections page in this pass. MDN is explanatory rather than normative ECMAScript text."
+      ],
+      "notes": "The indexed-array portion is supported. Map/Set and typed-array semantics remain partially unchecked."
+    },
+    {
+      "track": "kotlin",
+      "topic_slug": "classes-objects-data-classes-and-inheritance",
+      "record": "content/library/kotlin/classes-objects-data-classes-and-inheritance/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_KOTLIN_CLASS_MODEL_SUPPORTED",
+      "claims_checked": [
+        "Kotlin classes encapsulate properties and functions and are instantiated through constructors.",
+        "The class declaration supports primary/secondary constructors, initializer blocks, functions and properties."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://kotlinlang.org/docs/classes.html",
+          "section": "Classes; class declarations, constructors and members",
+          "web_evidence": "turn870385view6"
+        }
+      ],
+      "not_cleared": [
+        "Data-class generated methods, inheritance rules and interface semantics require their dedicated pages and are not cleared by this sample."
+      ],
+      "notes": "Basic class declaration and member claims align with the Kotlin language guide; the full topic remains partial."
+    },
+    {
+      "track": "php",
+      "topic_slug": "arrays-strings-and-common-library-functions",
+      "record": "content/library/php/arrays-strings-and-common-library-functions/reference.md",
+      "record_type": "reference",
+      "review_status": "CORE_PHP_ARRAY_MODEL_SUPPORTED",
+      "claims_checked": [
+        "A PHP array is an ordered map associating keys with values and can serve as a list, hash table, dictionary, stack or queue."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.php.net/manual/en/language.types.array.php",
+          "section": "Arrays; ordered-map definition and use cases",
+          "web_evidence": "turn597758view5"
+        }
+      ],
+      "not_cleared": [
+        "String byte semantics, array function contracts and multibyte string behavior require separate source checks."
+      ],
+      "notes": "The central PHP array model is directly stated in the manual; the string and library-function portions remain open."
+    },
+    {
+      "track": "python",
+      "topic_slug": "classes-data-model-and-object-protocols",
+      "record": "content/library/python/classes-data-model-and-object-protocols/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_PYTHON_OBJECT_MODEL_SUPPORTED",
+      "claims_checked": [
+        "Python objects have identity, type and value.",
+        "Objects may be mutable or immutable; an immutable container may still reference mutable contained objects."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.python.org/3.15/reference/datamodel.html",
+          "section": "§3.1 Objects, values and types; mutability definition",
+          "web_evidence": "turn870385view8"
+        }
+      ],
+      "not_cleared": [
+        "Class creation, special method protocols, attribute access and inheritance claims need their exact later subsections reviewed."
+      ],
+      "notes": "The object/data model foundation is supported by the Python Language Reference; object-protocol details remain pending."
+    },
+    {
+      "track": "ruby",
+      "topic_slug": "arrays-hashes-ranges-and-enumerables",
+      "record": "content/library/ruby/arrays-hashes-ranges-and-enumerables/reference.md",
+      "record_type": "reference",
+      "review_status": "CORE_RUBY_ARRAY_MODEL_SUPPORTED",
+      "claims_checked": [
+        "A Ruby Array is an ordered, integer-indexed collection and may contain objects of different types.",
+        "Array indices begin at zero and support negative offsets from the end."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.ruby-lang.org/en/3.3/Array.html",
+          "section": "Ruby 3.3 Array class; ordered collection and indexing",
+          "web_evidence": "turn870385view9"
+        }
+      ],
+      "not_cleared": [
+        "Hash, Range and Enumerable contracts are mapped but their separate pages were not opened in this sample."
+      ],
+      "notes": "The Array claims align with versioned Ruby 3.3 API documentation. This also confirms the corrected versioned source mapping."
+    },
+    {
+      "track": "rust",
+      "topic_slug": "collections-iterators-and-closures",
+      "record": "content/library/rust/collections-iterators-and-closures/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_RUST_VECTOR_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "Rust Vec<T> stores values of one element type and supports indexing or get returning Option.",
+        "Indexing a missing element panics; get provides a non-panicking Option path.",
+        "Borrowing rules prevent invalidating a live reference while vector mutation may reallocate."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://doc.rust-lang.org/stable/book/ch08-01-vectors.html",
+          "section": "Vectors; element type, indexing/get, panic behavior and borrow rules",
+          "web_evidence": "turn597758view8"
+        }
+      ],
+      "not_cleared": [
+        "Iterator adapters and closure capture claims are in other sections not inspected here.",
+        "No rustc/Cargo was available in the previous V68 authoring environment; no compile/run result is claimed."
+      ],
+      "notes": "The vector-specific claims are directly supported by the Rust Book; iterator/closure portions and execution remain pending."
+    },
+    {
+      "track": "sql",
+      "topic_slug": "aggregate-functions-group-by-and-having",
+      "record": "content/library/sql/aggregate-functions-group-by-and-having/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_MYSQL_AGGREGATE_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "MySQL aggregate functions operate on sets of values and are commonly used with GROUP BY to form subsets."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html",
+          "section": "14.19.1 Aggregate Function Descriptions",
+          "web_evidence": "turn597758view6"
+        }
+      ],
+      "not_cleared": [
+        "NULL handling, ONLY_FULL_GROUP_BY, HAVING evaluation and grouping modifiers require their dedicated source subsections; only the high-level aggregate statement was checked."
+      ],
+      "notes": "The broad aggregate/GROUP BY framing is supported by the MySQL 8.4 manual. Detailed dialect and NULL semantics remain pending."
+    },
+    {
+      "track": "swift",
+      "topic_slug": "concurrency-tasks-actors-and-isolation",
+      "record": "content/library/swift/concurrency-tasks-actors-and-isolation/reference.md",
+      "record_type": "reference",
+      "review_status": "SOURCE_BODY_UNAVAILABLE",
+      "claims_checked": [
+        "No semantic claim was promoted because the official Swift DocC concurrency page returned a JavaScript-required placeholder."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/concurrency/",
+          "section": "Swift Concurrency landing page; body inaccessible to text reader",
+          "web_evidence": "turn870385view12"
+        }
+      ],
+      "not_cleared": [
+        "Task, actor, isolation and cancellation claims need an accessible official source body or a source reader capable of DocC rendering."
+      ],
+      "notes": "Source location is mapped but body was not readable; this is not a claim-review pass."
+    },
+    {
+      "track": "typescript",
+      "topic_slug": "classes-access-modifiers-and-abstract-classes",
+      "record": "content/library/typescript/classes-access-modifiers-and-abstract-classes/reference.md",
+      "record_type": "reference",
+      "review_status": "PARTIAL_TYPESCRIPT_CLASS_CLAIMS_SUPPORTED",
+      "claims_checked": [
+        "TypeScript classes support inheritance and derived classes can override base class fields or properties.",
+        "The handbook distinguishes TypeScript type-system behavior from JavaScript runtime class behavior."
+      ],
+      "supporting_sources": [
+        {
+          "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+          "section": "Classes; inheritance and overriding methods",
+          "web_evidence": "turn597758view7"
+        }
+      ],
+      "not_cleared": [
+        "Access modifier visibility, abstract class instantiation rules, and ECMAScript private fields require separate targeted checks."
+      ],
+      "notes": "The inheritance/override portion is supported by the TypeScript Handbook. Full access-modifier and abstract-class claims remain open."
+    }
+  ],
+  "status_counts": {
+    "PARTIAL_CORE_CLAIMS_SUPPORTED": 2,
+    "CORE_TOOLCHAIN_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_DRAFT_STANDARD_CAVEAT": 1,
+    "CORE_TRANSLATION_CLAIM_SUPPORTED_DRAFT_ONLY": 1,
+    "PARTIAL_PROJECT_MODEL_SUPPORTED": 1,
+    "PARTIAL_CONFIG_CLAIMS_SUPPORTED": 1,
+    "CORE_SAPI_CLAIMS_SUPPORTED": 1,
+    "CORE_PACKAGE_CLAIMS_SUPPORTED": 1,
+    "CORE_CARGO_CLAIMS_SUPPORTED": 1,
+    "CORE_ENTRYPOINT_CLAIM_SUPPORTED": 1,
+    "SOURCE_LANDING_PAGE_ONLY_BODY_UNAVAILABLE": 1,
+    "PARTIAL_CORE_CLAIMS_SUPPORTED_AFTER_VERSION_RECONCILIATION": 1,
+    "CORE_SDK_CLI_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_MYSQL_DIALECT_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_ARRAY_AND_POINTER_CLAIMS_SUPPORTED_DRAFT_STANDARD_CAVEAT": 1,
+    "PARTIAL_CONSTRUCTOR_CLAIMS_SUPPORTED_WORKING_DRAFT_ONLY": 1,
+    "PARTIAL_CLASS_MODEL_SUPPORTED": 1,
+    "PARTIAL_DART_CLASS_AND_MIXIN_CLAIMS_SUPPORTED": 1,
+    "CORE_ARRAY_AND_SLICE_MODEL_SUPPORTED": 1,
+    "PARTIAL_JAVA_CLASS_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_INDEXED_COLLECTION_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_KOTLIN_CLASS_MODEL_SUPPORTED": 1,
+    "CORE_PHP_ARRAY_MODEL_SUPPORTED": 1,
+    "PARTIAL_PYTHON_OBJECT_MODEL_SUPPORTED": 1,
+    "CORE_RUBY_ARRAY_MODEL_SUPPORTED": 1,
+    "PARTIAL_RUST_VECTOR_CLAIMS_SUPPORTED": 1,
+    "PARTIAL_MYSQL_AGGREGATE_CLAIMS_SUPPORTED": 1,
+    "SOURCE_BODY_UNAVAILABLE": 1,
+    "PARTIAL_TYPESCRIPT_CLASS_CLAIMS_SUPPORTED": 1
+  },
+  "limitations": [
+    "Only reference.md records sampled; no tutorial/interview records reviewed.",
+    "Only 30 of 180 topics sampled; remaining 150 topics are not claim-reviewed in this batch.",
+    "No URL-liveness crawl or legal clearance.",
+    "C++ and C sources include working/ballot drafts, not substitutes for licensed published ISO editions.",
+    "Swift DocC body inaccessible to this reader.",
+    "C# page body visibility limited; some topic-specific claims remain unverified.",
+    "No independent human editorial review.",
+    "No source-review state promoted; all records remain DRAFT / NOT_PUBLISHED."
+  ]
+}

@@ -1,0 +1,2 @@
+import java.util.*;
+public class DisjointSetDemo {static int[]p={0,1,2,3,4},s={1,1,1,1,1};static int find(int x){if(p[x]!=x)p[x]=find(p[x]);return p[x];}static void join(int a,int b){a=find(a);b=find(b);if(a==b)return;if(s[a]<s[b]){int t=a;a=b;b=t;}p[b]=a;s[a]+=s[b];}public static void main(String[]a){join(0,1);join(1,2);join(3,4);System.out.println(find(0)==find(2)?"YES":"NO");Set<Integer>roots=new HashSet<>();for(int i=0;i<5;i++)roots.add(find(i));System.out.println(roots.size());}}

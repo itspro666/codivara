@@ -1,0 +1,294 @@
+{
+  "revision": "swift-track-source-mapping-v2-v69",
+  "language": "Swift",
+  "sourceEdition": "Swift 6 language mode curriculum baseline; authoring compiler Swift 6.2.1 on x86_64-unknown-linux-gnu. Swift 6.2.1 host validation does not prove Apple SDK/platform compatibility. The currently served Swift documentation is evolving; pin compiler, mode, SDK and tools version for each release.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "toolchain-packages-and-program-structure": [
+      {
+        "title": "Swift.org — The Swift Programming Language",
+        "url": "https://www.swift.org/documentation/tspl/",
+        "section": "Authoritative book overview: A Swift Tour, language guide and language reference; Authoritative book overview: A Swift Tour, language guide and language reference; Authoritative book overview: A Swift Tour, language guide and language reference."
+      },
+      {
+        "title": "Swift Package Manager — Getting started",
+        "url": "https://docs.swift.org/swiftpm/documentation/packagemanager/",
+        "section": "Package manifest, targets and dependency workflow; confirm the tool version in the project; Package manifest, targets and dependency workflow; confirm the tool version in the project; Package manifest, targets and dependency workflow; confirm the tool version in the project."
+      },
+      {
+        "title": "Swift Package Manager source repository",
+        "url": "https://github.com/swiftlang/swift-package-manager",
+        "section": "Package manifest, package graph, targets and products"
+      },
+      {
+        "title": "Swift Book source repository",
+        "url": "https://github.com/swiftlang/swift-book",
+        "section": "Official source repository for The Swift Programming Language book"
+      }
+    ],
+    "constants-variables-and-basic-types": [
+      {
+        "title": "The Swift Programming Language — The Basics",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/thebasics/",
+        "section": "Constants, variables, type inference, basic types and optionals; Constants, variables, type inference, basic types and optionals; Constants, variables, type inference, basic types and optionals."
+      },
+      {
+        "title": "The Swift Programming Language — Basic Operators",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/basicoperators/",
+        "section": "Arithmetic, comparison, logical and overflow operators; Arithmetic, comparison, logical and overflow operators; Arithmetic, comparison, logical and overflow operators."
+      },
+      {
+        "title": "The Basics — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+        "section": "Constants, variables, built-in types, type safety and inference"
+      }
+    ],
+    "control-flow-functions-and-closures": [
+      {
+        "title": "The Swift Programming Language — Control Flow",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/controlflow/",
+        "section": "Conditional and loop control flow; Conditional and loop control flow; Conditional and loop control flow."
+      },
+      {
+        "title": "The Swift Programming Language — Functions",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/functions/",
+        "section": "Function declarations, parameters and return types; Function declarations, parameters and return types; Function declarations, parameters and return types."
+      },
+      {
+        "title": "The Swift Programming Language — Closures",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/closures/",
+        "section": "Closure expressions, capture lists and escaping closures; Closure expressions, capture lists and escaping closures; Closure expressions, capture lists and escaping closures."
+      },
+      {
+        "title": "Control Flow — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ControlFlow.md",
+        "section": "Branches, loops, early exits and defer"
+      },
+      {
+        "title": "Functions — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Functions.md",
+        "section": "Function declarations, parameters, return values and throwing functions"
+      },
+      {
+        "title": "Closures — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Closures.md",
+        "section": "Closure expressions, capture lists and escaping closures"
+      }
+    ],
+    "optionals-and-safe-unwrapping": [
+      {
+        "title": "The Swift Programming Language — The Basics",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/thebasics/",
+        "section": "Optional types and optional binding; Optional types and optional binding; Optional types and optional binding."
+      },
+      {
+        "title": "The Swift Programming Language — Optional Chaining",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/optionalchaining/",
+        "section": "Safe member access through optional values and nil propagation; Safe member access through optional values and nil propagation; Safe member access through optional values and nil propagation."
+      },
+      {
+        "title": "The Basics — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/TheBasics.md",
+        "section": "Optional types and absence of values"
+      },
+      {
+        "title": "Optional Chaining — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/OptionalChaining.md",
+        "section": "Optional chaining and safe access through optional values"
+      }
+    ],
+    "structures-classes-and-enumerations": [
+      {
+        "title": "The Swift Programming Language — Structures and Classes",
+        "url": "https://docs.swift.org/swift-book/LanguageGuide/ClassesAndStructures.html",
+        "section": "Value types, reference types, properties, methods and initialization; Value types, reference types, properties, methods and initialization; Value types, reference types, properties, methods and initialization."
+      },
+      {
+        "title": "The Swift Programming Language — Enumerations",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/enumerations/",
+        "section": "Enumeration cases and associated values; Enumeration cases and associated values; Enumeration cases and associated values."
+      },
+      {
+        "title": "Classes and Structures — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ClassesAndStructures.md",
+        "section": "Value types, reference types, identity and inheritance"
+      },
+      {
+        "title": "Enumerations — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Enumerations.md",
+        "section": "Enumeration cases, associated values and pattern matching"
+      }
+    ],
+    "properties-methods-and-access-control": [
+      {
+        "title": "The Swift Programming Language — Properties",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/properties/",
+        "section": "Stored/computed properties, observers and property wrappers where applicable; Stored/computed properties, observers and property wrappers where applicable; Stored/computed properties, observers and property wrappers where applicable."
+      },
+      {
+        "title": "The Swift Programming Language — Methods",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/methods/",
+        "section": "Instance/type methods and mutating methods; Instance/type methods and mutating methods; Instance/type methods and mutating methods."
+      },
+      {
+        "title": "The Swift Programming Language — Access Control",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/accesscontrol/",
+        "section": "Access levels and module boundaries; Access levels and module boundaries; Access levels and module boundaries."
+      },
+      {
+        "title": "Properties — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Properties.md",
+        "section": "Stored and computed properties, observers and property wrappers"
+      },
+      {
+        "title": "Methods — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Methods.md",
+        "section": "Instance and type methods, mutating methods"
+      },
+      {
+        "title": "Access Control — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AccessControl.md",
+        "section": "Access levels and module boundaries"
+      }
+    ],
+    "protocols-extensions-and-protocol-oriented-design": [
+      {
+        "title": "The Swift Programming Language — Protocols",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/protocols/",
+        "section": "Protocol requirements, conformance and extensions; Protocol requirements, conformance and extensions; Protocol requirements, conformance and extensions."
+      },
+      {
+        "title": "The Swift Programming Language — Extensions",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/extensions/",
+        "section": "Extensions and protocol conformance extensions; Extensions and protocol conformance extensions; Extensions and protocol conformance extensions."
+      },
+      {
+        "title": "Protocols — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Protocols.md",
+        "section": "Protocol requirements, conformance and protocol extensions"
+      },
+      {
+        "title": "Extensions — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Extensions.md",
+        "section": "Extensions, computed properties, methods and conformance"
+      }
+    ],
+    "generics-associated-types-and-opaque-types": [
+      {
+        "title": "The Swift Programming Language — Generics",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/generics/",
+        "section": "Generic functions/types, constraints and associated types; Generic functions/types, constraints and associated types; Generic functions/types, constraints and associated types."
+      },
+      {
+        "title": "The Swift Programming Language — Opaque and Boxed Protocol Types",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/opaquetypes/",
+        "section": "Opaque result types and boxed protocol types; Opaque result types and boxed protocol types; Opaque result types and boxed protocol types."
+      },
+      {
+        "title": "Generics — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Generics.md",
+        "section": "Generic functions/types, constraints and associated types"
+      },
+      {
+        "title": "Opaque Types — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/OpaqueTypes.md",
+        "section": "Opaque result types and type identity"
+      }
+    ],
+    "error-handling-and-memory-management": [
+      {
+        "title": "The Swift Programming Language — Error Handling",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/errorhandling/",
+        "section": "Throwing, catching and propagating errors; Throwing, catching and propagating errors; Throwing, catching and propagating errors."
+      },
+      {
+        "title": "The Swift Programming Language — Automatic Reference Counting",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/automaticreferencecounting/",
+        "section": "Strong/weak/unowned references and reference cycles; Strong/weak/unowned references and reference cycles; Strong/weak/unowned references and reference cycles."
+      },
+      {
+        "title": "The Swift Programming Language — Memory Safety",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/memorysafety/",
+        "section": "Memory access exclusivity and overlapping accesses; Memory access exclusivity and overlapping accesses; Memory access exclusivity and overlapping accesses."
+      },
+      {
+        "title": "Error Handling — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/ErrorHandling.md",
+        "section": "Error values, throw/try/catch and propagation"
+      },
+      {
+        "title": "Automatic Reference Counting — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/AutomaticReferenceCounting.md",
+        "section": "Reference counting, strong/weak/unowned references and cycles"
+      }
+    ],
+    "concurrency-tasks-actors-and-isolation": [
+      {
+        "title": "The Swift Programming Language — Concurrency",
+        "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/concurrency/",
+        "section": "Tasks, async/await, actors and isolation concepts; Tasks, async/await, actors and isolation concepts; Tasks, async/await, actors and isolation concepts."
+      },
+      {
+        "title": "Apple Developer Documentation — Task",
+        "url": "https://developer.apple.com/documentation/swift/task",
+        "section": "Task lifecycle, asynchronous work and cooperative cancellation; Task lifecycle, asynchronous work and cooperative cancellation; Task lifecycle, asynchronous work and cooperative cancellation."
+      },
+      {
+        "title": "Concurrency — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/Concurrency.md",
+        "section": "Tasks, async/await, actors, isolation and structured concurrency"
+      }
+    ],
+    "ownership-features-and-performance": [
+      {
+        "title": "Swift Evolution SE-0377 — borrowing and consuming parameter ownership modifiers",
+        "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0377-parameter-ownership-modifiers.md",
+        "section": "Implemented proposal; parameter ownership modifiers and ABI/source compatibility; Parameter ownership modifiers; Implemented proposal; parameter ownership modifiers and ABI/source compatibility; Parameter ownership modifiers; Implemented proposal; parameter ownership modifiers and ABI/source compatibility."
+      },
+      {
+        "title": "Swift Evolution SE-0390 — Noncopyable structs and enums",
+        "url": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0390-noncopyable-structs-and-enums.md",
+        "section": "Noncopyable values, borrowing/consuming operations and destruction semantics; Noncopyable structs and enums; Noncopyable values, borrowing/consuming operations and destruction semantics; Noncopyable structs and enums; Noncopyable values, borrowing/consuming operations and destruction semantics."
+      },
+      {
+        "title": "Memory Safety — official Swift book source",
+        "url": "https://raw.githubusercontent.com/swiftlang/swift-book/main/TSPL.docc/LanguageGuide/MemorySafety.md",
+        "section": "Memory access exclusivity and memory safety"
+      }
+    ],
+    "modules-swift-package-manager-and-interoperability": [
+      {
+        "title": "Swift Package Manager — Package Manager Documentation",
+        "url": "https://docs.swift.org/swiftpm/documentation/packagemanager/",
+        "section": "Packages, targets and module structure; Packages, targets and module structure; Packages, targets and module structure."
+      },
+      {
+        "title": "Swift.org — C++ Interoperability",
+        "url": "https://www.swift.org/documentation/cxx-interop/",
+        "section": "C++ API import/export and interop constraints; C/Objective-C interop is supported by default; C++ API import/export and interop constraints; C/Objective-C interop is supported by default; C++ API import/export and interop constraints; C/Objective-C interop is supported by default."
+      },
+      {
+        "title": "Swift Package Manager — Module Maps",
+        "url": "https://docs.swift.org/main/documentation/packagemanagerdocs/modulemaps/",
+        "section": "Module maps for C and C++ headers; Module maps for C and C++ headers; Module maps for C and C++ headers."
+      },
+      {
+        "title": "Swift Package Manager source repository",
+        "url": "https://github.com/swiftlang/swift-package-manager",
+        "section": "Package manifest, package graph, targets and products"
+      },
+      {
+        "title": "Swift C++ interoperability guide",
+        "url": "https://www.swift.org/documentation/cxx-interop",
+        "section": "Supported Swift/C++ interoperability model"
+      }
+    ]
+  },
+  "notes": "Exact topic-specific official documentation URLs and section/page labels are mapped as research candidates. This is not independent editorial approval, does not certify that every proposition in the draft is supported, does not approve licensing, does not validate the chosen language edition/runtime, and does not change any content or source review state from DRAFT/PENDING. See bodyVerification for web-reader limitations.",
+  "bodyVerification": "Web reader can confirm some search snippets and the Swift 6.2 release note; several canonical Swift DocC chapter bodies require JavaScript and were not independently checked line by line. Manual canonical-source review remains mandatory.",
+  "authoringBatch": "V69: all 12 topics / 36 records rewritten with topic-specific technical content and official source locations.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

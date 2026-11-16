@@ -1,0 +1,38 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V89 production TLS reverse-proxy deployment guidance",
+  "baseline": "V88 production Compose network exposure hardening",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V89-PRODUCTION-TLS-PROXY-GUIDANCE.zip",
+  "source_file_count_excluding_manifest": 1556,
+  "file_count_including_manifest": 1557,
+  "source_tree_content_digest_before_manifest": "ffbe218a20f2f8a7163a5bfbb2a85e3a9b8af596544f9c049d2917528cdb9ed2",
+  "v88_baseline_path_count": 1550,
+  "v88_missing_paths": [],
+  "v88_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "frontend/nginx.conf"
+  ],
+  "new_paths_since_v88_excluding_manifest": [
+    "deploy/nginx/codivara.conf.example",
+    "docs/PRODUCTION_DEPLOYMENT_NETWORK.md",
+    "docs/SESSION_HANDOFF_2026-11-16_V89.md",
+    "docs/SESSION_PROGRESS_V89.md",
+    "scripts/build_codivara_v89_checkpoint.py",
+    "scripts/validate_production_tls_proxy_v89.py"
+  ],
+  "new_paths_since_v88_including_manifest": [
+    "deploy/nginx/codivara.conf.example",
+    "docs/PRODUCTION_DEPLOYMENT_NETWORK.md",
+    "docs/SESSION_HANDOFF_2026-11-16_V89.md",
+    "docs/SESSION_PROGRESS_V89.md",
+    "docs/V89_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v89_checkpoint.py",
+    "scripts/validate_production_tls_proxy_v89.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V89.md"
+}

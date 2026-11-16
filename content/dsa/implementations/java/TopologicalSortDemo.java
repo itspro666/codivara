@@ -1,0 +1,2 @@
+import java.util.*;
+public class TopologicalSortDemo {public static void main(String[]a){int n=5;int[][]e={{0,1},{0,2},{1,3},{2,3},{3,4}};List<List<Integer>>g=new ArrayList<>();for(int i=0;i<n;i++)g.add(new ArrayList<>());int[]d=new int[n];for(int[]x:e){g.get(x[0]).add(x[1]);d[x[1]]++;}PriorityQueue<Integer>q=new PriorityQueue<>();for(int i=0;i<n;i++)if(d[i]==0)q.add(i);List<Integer>o=new ArrayList<>();while(!q.isEmpty()){int u=q.remove();o.add(u);for(int v:g.get(u))if(--d[v]==0)q.add(v);}System.out.println(String.join(" ",o.stream().map(String::valueOf).toList()));}}

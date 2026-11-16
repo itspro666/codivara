@@ -1,0 +1,192 @@
+{
+  "revision": "javascript-track-source-mapping-v1",
+  "language": "JavaScript",
+  "sourceEdition": "ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "topics": {
+    "ecmascript-overview-and-execution-contexts": [
+      {
+        "title": "ECMAScript 2026 Language Specification — Execution Contexts",
+        "url": "https://tc39.es/ecma262/2026/#sec-execution-contexts",
+        "section": "Section 9.4 Execution Contexts; running execution context and execution-context stack"
+      },
+      {
+        "title": "JavaScript language overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Language_overview",
+        "section": "Language overview; execution model and JavaScript's first-class functions"
+      }
+    ],
+    "values-types-coercion-and-equality": [
+      {
+        "title": "Grammar and types",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "section": "Data structures and types; primitive values, objects and conversion behavior"
+      },
+      {
+        "title": "Equality comparisons and sameness",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
+        "section": "Strict equality, loose equality and Object.is comparison algorithms"
+      }
+    ],
+    "bindings-scope-and-control-flow": [
+      {
+        "title": "Grammar and types",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+        "section": "Declarations, variable scope and temporal dead zone"
+      },
+      {
+        "title": "Statements and declarations",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements",
+        "section": "Block control flow, `let`, `const`, `var`, loops and declaration placement"
+      }
+    ],
+    "functions-closures-and-lexical-this": [
+      {
+        "title": "Functions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "section": "Function declarations, parameters, return values and function scope"
+      },
+      {
+        "title": "Closures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+        "section": "Lexical environments, closure lifetime and loop capture"
+      },
+      {
+        "title": "this",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this",
+        "section": "Call-site binding and lexical behavior of arrow functions"
+      }
+    ],
+    "objects-prototypes-and-classes": [
+      {
+        "title": "Working with objects",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        "section": "Object properties, object creation and property access"
+      },
+      {
+        "title": "Using classes",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes",
+        "section": "Class declarations, constructors, fields, methods and inheritance"
+      },
+      {
+        "title": "Inheritance and the prototype chain",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
+        "section": "Prototype lookup and property inheritance"
+      }
+    ],
+    "arrays-maps-sets-and-built-in-collections": [
+      {
+        "title": "Indexed collections",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+        "section": "Arrays, array methods, sparse arrays and typed arrays overview"
+      },
+      {
+        "title": "Keyed collections",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections",
+        "section": "Map, Set, insertion order and SameValueZero key semantics"
+      },
+      {
+        "title": "JavaScript typed arrays",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays",
+        "section": "Typed-array views and ArrayBuffer-backed binary data"
+      }
+    ],
+    "modules-and-module-resolution": [
+      {
+        "title": "JavaScript modules",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+        "section": "Exporting, importing, module scope and module graph"
+      },
+      {
+        "title": "Modules: ECMAScript modules",
+        "url": "https://nodejs.org/docs/latest-v22.x/api/esm.html",
+        "section": "Node.js v22 ESM enabling, import specifiers, file URLs and resolution"
+      }
+    ],
+    "promises-async-functions-and-event-loop": [
+      {
+        "title": "Using promises",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+        "section": "Promise chaining, composition, error handling and timing"
+      },
+      {
+        "title": "JavaScript language overview",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Language_overview",
+        "section": "Asynchronous programming and event-loop overview"
+      }
+    ],
+    "iterators-generators-and-metaprogramming": [
+      {
+        "title": "Iterators and generators",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators",
+        "section": "Iterator protocol, iterables, generator functions and yield"
+      },
+      {
+        "title": "JavaScript typed arrays",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays",
+        "section": "Typed-array views and iteration support"
+      }
+    ],
+    "errors-debugging-and-memory-behavior": [
+      {
+        "title": "Control flow and error handling",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+        "section": "throw, try/catch/finally and Error objects"
+      },
+      {
+        "title": "Memory management",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
+        "section": "Reachability, garbage collection and memory leaks"
+      },
+      {
+        "title": "WeakMap",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
+        "section": "Weakly held object keys and non-enumerable keyed metadata"
+      }
+    ],
+    "browser-apis-and-dom-host-environment": [
+      {
+        "title": "Document.querySelector()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+        "section": "Selecting the first element matching a CSS selector"
+      },
+      {
+        "title": "EventTarget.addEventListener()",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+        "section": "Event listener registration, options and abortable listeners"
+      },
+      {
+        "title": "AbortController",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+        "section": "AbortController and AbortSignal lifecycle for cancellable operations"
+      }
+    ],
+    "node-js-apis-and-runtime-host-environment": [
+      {
+        "title": "File system",
+        "url": "https://nodejs.org/docs/latest-v22.x/api/fs.html",
+        "section": "Node.js v22 file-system APIs and promise-based operations"
+      },
+      {
+        "title": "Events",
+        "url": "https://nodejs.org/docs/latest-v22.x/api/events.html",
+        "section": "EventEmitter, event dispatch and once-based promise handling"
+      },
+      {
+        "title": "Process",
+        "url": "https://nodejs.org/docs/latest-v22.x/api/process.html",
+        "section": "Process runtime information and process lifecycle"
+      }
+    ]
+  },
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "limitations": [
+    "Source mapping does not constitute independent editorial approval.",
+    "Local Node.js execution does not constitute Codivara trusted-runner evidence.",
+    "The browser API topic was exercised only against a Node EventTarget mock; real browser testing is pending.",
+    "All content remains DRAFT and unpublished."
+  ],
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

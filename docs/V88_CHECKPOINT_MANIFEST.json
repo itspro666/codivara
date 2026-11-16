@@ -1,0 +1,35 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V88 production Compose network exposure hardening",
+  "baseline": "V87 fail-closed production Compose overlay",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V88-PRODUCTION-NETWORK-EXPOSURE.zip",
+  "source_file_count_excluding_manifest": 1549,
+  "file_count_including_manifest": 1550,
+  "source_tree_content_digest_before_manifest": "1c03e316203def31564d5a8aaefd607e880b76225fcadafaf0cacef8ec740180",
+  "v87_baseline_path_count": 1545,
+  "v87_missing_paths": [],
+  "v87_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "docker-compose.production.yml",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "scripts/validate_production_compose_overlay_v87.py"
+  ],
+  "new_paths_since_v87_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V88.md",
+    "docs/SESSION_PROGRESS_V88.md",
+    "scripts/build_codivara_v88_checkpoint.py",
+    "scripts/validate_production_compose_network_v88.py"
+  ],
+  "new_paths_since_v87_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V88.md",
+    "docs/SESSION_PROGRESS_V88.md",
+    "docs/V88_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v88_checkpoint.py",
+    "scripts/validate_production_compose_network_v88.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V88.md"
+}

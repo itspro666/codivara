@@ -1,0 +1,17 @@
+{
+  "validator": "Session 1 remaining tracks V74 structural validation",
+  "status": "PASS_STRUCTURAL_ONLY",
+  "checked_records": 252,
+  "records_by_track": {
+    "cpp": 36,
+    "dart": 36,
+    "kotlin": 36,
+    "php": 36,
+    "ruby": 36,
+    "rust": 36,
+    "swift": 36
+  },
+  "v46_guarded_updates": 252,
+  "errors": [],
+  "scope": "structural and migration guard validation only"
+}

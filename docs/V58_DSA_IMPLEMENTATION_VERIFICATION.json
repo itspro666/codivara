@@ -1,0 +1,8 @@
+{
+  "command": "python scripts/verify_dsa_implementations.py",
+  "exit_code": 0,
+  "passed": 144,
+  "pending": 0,
+  "failed": 0,
+  "scope": "Local DSA reference implementation execution; not production/trusted-runner evidence"
+}

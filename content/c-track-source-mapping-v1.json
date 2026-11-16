@@ -1,0 +1,137 @@
+{
+  "revision": "c-track-source-mapping-v1",
+  "language": "C",
+  "sourceEdition": "ISO/IEC 9899:2018 (C17) baseline; WG14 N2176 C17 ballot draft used for clause navigation; implementation-specific behavior is labelled; C23 differences called out separately.",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "compilation-model-and-translation-units": [
+      {
+        "title": "WG14 N2176 — 5.1.1.1 Program structure / WG14 N2176 — 6.2.2 Linkages of identifiers / WG14 N2176 — 6.9 External definitions",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Translation phases and source-file processing; External and internal linkage; External object and function definitions; Translation phases and source-file processing; External and internal linkage; External object and function definitions"
+      },
+      {
+        "title": "GCC — Options controlling the kind of output",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+        "section": "-E, -S, -c and link-stage behavior"
+      }
+    ],
+    "types-declarations-and-conversions": [
+      {
+        "title": "WG14 N2176 — 6.2.5 Types / WG14 N2176 — 6.3 Conversions / WG14 N2176 — 6.5 Expressions / WG14 N2176 — 7.20 Integer types",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Integer types, ranges and representations; Integer promotions and usual arithmetic conversions; Expression type and evaluation rules; stdint.h exact-width and limit macros; Integer types, ranges and representations; Integer promotions and usual arithmetic conversions; Expression type and evaluation rules; stdint.h exact-width and limit macros"
+      }
+    ],
+    "expressions-operators-and-control-flow": [
+      {
+        "title": "WG14 N2176 — 6.5 Expressions / WG14 N2176 — 6.8 Statements / WG14 N2176 — 6.5.13 Logical AND operator / WG14 N2176 — 6.5.14 Logical OR operator",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Operator precedence, sequencing and expression semantics; Compound, selection and iteration statements; Left-to-right evaluation and short-circuit; Operator precedence, sequencing and expression semantics; Compound, selection and iteration statements; Left-to-right evaluation and short-circuit"
+      }
+    ],
+    "functions-linkage-and-storage-duration": [
+      {
+        "title": "WG14 N2176 — 6.2.1 Scopes of identifiers / WG14 N2176 — 6.2.2 Linkages of identifiers / WG14 N2176 — 6.2.4 Storage durations of objects / WG14 N2176 — 6.7.6.3 Function declarators",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Block, file and function scope; External, internal and no linkage; Automatic, static, thread and allocated duration; Function parameter type lists and prototypes; Block, file and function scope; External, internal and no linkage; Automatic, static, thread and allocated duration; Function parameter type lists and prototypes"
+      }
+    ],
+    "arrays-strings-and-pointer-arithmetic": [
+      {
+        "title": "WG14 N2176 — 6.5.2.1 Array subscripting / WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators / WG14 N2176 — 6.5.6 Additive operators / WG14 N2176 — 7.24 String handling",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Array subscripting semantics; Array-to-pointer conversion and parameter adjustment; Pointer arithmetic and one-past rule; String library contracts; Array subscripting semantics; Array-to-pointer conversion and parameter adjustment; Pointer arithmetic and one-past rule; String library contracts"
+      }
+    ],
+    "structs-unions-enums-and-bit-fields": [
+      {
+        "title": "WG14 N2176 — 6.7.2.1 Structure and union specifiers / WG14 N2176 — 6.7.2.2 Enumeration specifiers / WG14 N2176 — 6.7.9 Initialization / WG14 N2176 — 6.5.3.4 sizeof and _Alignof",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Structure, union, padding and bit-field rules; Enumeration constants and compatible integer type; Aggregate and designated initialization; Object size and alignment operators; Structure, union, padding and bit-field rules; Enumeration constants and compatible integer type; Aggregate and designated initialization; Object size and alignment operators"
+      }
+    ],
+    "dynamic-allocation-and-object-lifetime": [
+      {
+        "title": "WG14 N2176 — 6.2.4 Storage durations of objects / WG14 N2176 — 7.22.3 Memory management functions / WG14 N2176 — 7.22.3.5 The realloc function",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Allocated storage duration and lifetime; malloc, calloc, realloc and free contracts; Reallocation success and failure behavior; Allocated storage duration and lifetime; malloc, calloc, realloc and free contracts; Reallocation success and failure behavior"
+      },
+      {
+        "title": "CERT C — MEM31-C",
+        "url": "https://wiki.sei.cmu.edu/confluence/display/c/MEM31-C.+Free+dynamically+allocated+memory+when+no+longer+needed",
+        "section": "Release dynamically allocated memory when no longer needed"
+      }
+    ],
+    "preprocessor-headers-and-macros": [
+      {
+        "title": "WG14 N2176 — 6.10 Preprocessing directives / WG14 N2176 — 6.10.3 Macro replacement / WG14 N2176 — 6.7.4 Function specifiers",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Macro replacement, conditional inclusion and include directives; Function-like macro argument substitution; inline function specifier; Macro replacement, conditional inclusion and include directives; Function-like macro argument substitution; inline function specifier"
+      },
+      {
+        "title": "GCC — Preprocessor Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html",
+        "section": "-E and include-path/preprocessor controls"
+      }
+    ],
+    "file-i-o-and-standard-library": [
+      {
+        "title": "WG14 N2176 — 7.21 Input/output / WG14 N2176 — 7.21.5.3 The fopen function / WG14 N2176 — 7.21.5.1 The fclose function / WG14 N2176 — 7.22.1 Numeric conversion functions",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Streams, buffering, formatted and file I/O; Opening streams and failure result; Flush/close behavior and EOF result; strtol conversion and range handling; Streams, buffering, formatted and file I/O; Opening streams and failure result; Flush/close behavior and EOF result; strtol conversion and range handling"
+      }
+    ],
+    "undefined-behavior-alignment-and-portability": [
+      {
+        "title": "WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions / WG14 N2176 — 6.2.8 Alignment of objects / WG14 N2176 — 6.5 Expressions / WG14 N2176 — Annex J.2 Undefined behavior",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Implementation-defined, undefined and unspecified behavior; Alignment requirements; Effective type, pointer and arithmetic constraints; Illustrative undefined-behavior cases; Implementation-defined, undefined and unspecified behavior; Alignment requirements; Effective type, pointer and arithmetic constraints; Illustrative undefined-behavior cases"
+      },
+      {
+        "title": "GCC — Instrumentation Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+        "section": "AddressSanitizer and UndefinedBehaviorSanitizer options"
+      }
+    ],
+    "function-pointers-and-callbacks": [
+      {
+        "title": "WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators / WG14 N2176 — 6.5.2.2 Function calls / WG14 N2176 — 6.7.6.3 Function declarators / WG14 N2176 — 6.2.4 Storage durations of objects",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Function designator conversion; Function call compatibility; Compatible function types and parameter lists; Lifetime of callback context objects; Function designator conversion; Function call compatibility; Compatible function types and parameter lists; Lifetime of callback context objects"
+      }
+    ],
+    "build-systems-debugging-and-sanitizers": [
+      {
+        "title": "WG14 N2176 — 5.1.1.1 Program structure",
+        "url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+        "section": "Translation phases"
+      },
+      {
+        "title": "GCC — Overall Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html",
+        "section": "Compiler driver stages and -c"
+      },
+      {
+        "title": "GCC — Warning Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
+        "section": "Diagnostic and warning policy"
+      },
+      {
+        "title": "GCC — Instrumentation Options",
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+        "section": "Sanitizer instrumentation"
+      },
+      {
+        "title": "GDB — Debugging with GDB",
+        "url": "https://sourceware.org/gdb/current/onlinedocs/gdb/",
+        "section": "Source-level debugger workflow"
+      }
+    ]
+  },
+  "notes": "WG14 N2176 is the C17 ballot draft intended to proceed to ballot; it is not represented as the published ISO text. Independent review and trusted-runner checks remain mandatory. Exact C17 editorial verification, independent review and trusted-runner checks remain mandatory.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

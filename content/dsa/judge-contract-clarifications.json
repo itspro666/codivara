@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT",
+  "description": "Explicit machine-contract clarifications for graph semantics, tie-breaking, interval rules, sorted inputs, and numeric constraints. They remain unapproved and require administrator review.",
+  "clarificationCount": 18,
+  "clarifications": [
+    {
+      "slug": "breadth-first-search-1",
+      "inputContract": "First line n m; next m lines contain undirected edges u v; final line contains the source vertex. Vertices are zero-based. Repeated input edges are allowed and do not change shortest edge-count distances.",
+      "outputContract": "Print distances for vertices 0 through n-1 in vertex order, using -1 for vertices unreachable from the source.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/breadth-first-search-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "breadth-first-search-2",
+      "inputContract": "One line: n sr sc tr tc. The board is n by n; sr, sc, tr, and tc are zero-based row/column coordinates and must each be in [0,n). A knight move changes one coordinate by 1 and the other by 2.",
+      "outputContract": "Print the minimum number of legal knight moves from the start cell to the target cell, or -1 if unreachable.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/breadth-first-search-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "depth-first-search-1",
+      "inputContract": "First line n m; next m lines contain undirected edges u v. Vertices are zero-based. Each isolated vertex is a connected component.",
+      "outputContract": "Print the number of connected components, including isolated vertices.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/depth-first-search-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "depth-first-search-2",
+      "inputContract": "First line n m; next m lines contain directed edges u v. Vertices are zero-based. Self-loops and repeated edges are permitted.",
+      "outputContract": "Print CYCLE if any directed cycle exists, including a self-loop; otherwise print ACYCLIC.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/depth-first-search-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "shortest-paths-1",
+      "inputContract": "First line n m; next m lines contain directed edges u v w; final line contains the zero-based source. Edge weights must be non-negative integers.",
+      "outputContract": "Print one shortest distance per vertex in vertex order; print INF for vertices unreachable from the source.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/shortest-paths-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "shortest-paths-2",
+      "inputContract": "First line n m; next m lines contain directed edges u v w; final line contains the zero-based source. Edge weights are signed integers. Only a negative-weight cycle reachable from the source makes the answer negative.",
+      "outputContract": "Print NEGATIVE CYCLE if a negative-weight cycle is reachable from the source; otherwise print NO REACHABLE NEGATIVE CYCLE.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/shortest-paths-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "prefix-sums-1",
+      "inputContract": "First line n q; second line contains n signed integers; next q lines contain l r. Query endpoints are zero-based and inclusive, with 0 <= l <= r < n. Signed 64-bit arithmetic is sufficient for every sum.",
+      "outputContract": "Print the inclusive sum a[l] + ... + a[r] for each query, one result per line, in input query order.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/prefix-sums-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "greedy-1",
+      "inputContract": "First line n; next n lines contain start finish with start < finish. Treat each interval as [start, finish): an interval starting exactly when the previous selected interval finishes is compatible.",
+      "outputContract": "Print the maximum number of pairwise non-overlapping intervals that can be selected.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/greedy-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "greedy-2",
+      "inputContract": "First line n; second line contains n arrival times; third line contains n departure times, each encoded as an HHMM integer. A departure at time t frees its platform before arrivals at the same time t are assigned.",
+      "outputContract": "Print the minimum number of platforms required to serve all trains without waiting.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/greedy-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "heaps-and-priority-queues-2",
+      "inputContract": "First line k; then for each of the k sequences, one line begins with its length followed by that many integers. Every input sequence is already sorted in non-decreasing order. The total number of integers is N.",
+      "outputContract": "Print all N values in globally non-decreasing order on one line, separated by single spaces.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/heaps-and-priority-queues-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "merge-sort-2",
+      "inputContract": "First line n m; next line contains n integers and the following line contains m integers. Both input arrays are already sorted in non-decreasing order; either length may be zero.",
+      "outputContract": "Print the merged non-decreasing sequence containing all n+m values, separated by single spaces on one line.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/merge-sort-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "topological-sort-2",
+      "inputContract": "First line n m; next m lines contain directed edges u v, with zero-based vertices. If multiple vertices are available at the same step, choose the smallest numbered vertex.",
+      "outputContract": "Print the lexicographically smallest topological ordering on one line, separated by spaces; print CYCLE if the graph is cyclic.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/topological-sort-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "graph-representations-1",
+      "inputContract": "First line n m; next m lines are directed edges u v. Vertices are zero-based. Preserve repeated input edges as repeated adjacency entries.",
+      "outputContract": "For each vertex u in increasing order, print u followed by its outgoing neighbors sorted in non-decreasing numeric order; print - when it has no outgoing neighbors.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/graph-representations-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "graph-representations-2",
+      "inputContract": "One line: n m, where n is the number of vertices and m is the number of logical undirected edges. The graph is simple, so 0 <= m <= n(n-1)/2. Use signed 64-bit arithmetic for n*n.",
+      "outputContract": "Print 2*m (the number of adjacency-list entries when each undirected edge appears at both endpoints), then n*n (the number of adjacency-matrix cells), each on its own line.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/graph-representations-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "minimum-spanning-trees-1",
+      "inputContract": "First line n m; next m lines contain undirected edges u v w. The graph is connected; weights are non-negative signed 64-bit integers and the total MST weight fits signed 64-bit arithmetic. Vertices are zero-based.",
+      "outputContract": "Print the total weight of a minimum spanning tree.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/minimum-spanning-trees-1.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "minimum-spanning-trees-2",
+      "inputContract": "First line n m; next m lines contain edges u v w of a connected undirected graph with zero-based vertices. Weights may repeat. This exercise checks the sufficient condition that every edge weight is pairwise distinct; it does not determine actual MST uniqueness when weights repeat.",
+      "outputContract": "Print DISTINCT_WEIGHTS if every edge weight is pairwise distinct; otherwise print REPEATED_WEIGHTS.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/minimum-spanning-trees-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "linked-lists-2",
+      "inputContract": "Read n cycleIndex followed by n integer node values. cycleIndex is a zero-based node index in [0,n), to which the tail points; -1 means the tail points to null. For n=0, cycleIndex must be -1.",
+      "outputContract": "Print YES if the list contains a cycle; otherwise print NO.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/linked-lists-2.md",
+      "reviewRequired": true
+    },
+    {
+      "slug": "union-find-2",
+      "inputContract": "First line n m; next m lines contain undirected edges u v in input insertion order. Vertices are zero-based. The first edge whose endpoints are already connected is the first redundant edge.",
+      "outputContract": "Print the first redundant edge as u v using the original input endpoint order; print NONE if no edge creates a cycle.",
+      "status": "DRAFT",
+      "sourceFile": "content/dsa/exercises/union-find-2.md",
+      "reviewRequired": true
+    }
+  ]
+}

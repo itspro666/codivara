@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "migration": "V24__deepen_dsa_intermediate_lessons.sql",
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 12,
+  "lessonCount": 12,
+  "lessons": [
+    {
+      "slug": "backtracking",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "40ff3fb104f2c65703dded913d3583190d1dd18d836487c94a495c1210557978",
+      "contentSha256": "0537754233d2db2c522eccb75981415e766d54a250bf95f0be4b96ae0f47a9f1",
+      "contentCharacters": 5315
+    },
+    {
+      "slug": "binary-search-trees",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "68841c5c9c2cd38b17cbbce9c678cc23d3e6169e3765229af5df3b6eed7444d5",
+      "contentSha256": "66a3a124482361d664ccaea630e83f778bf0e54830e94c77fff8ba2be0e3ce2b",
+      "contentCharacters": 4914
+    },
+    {
+      "slug": "binary-trees",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "b460301856c7fbab18e7f50666f68e5f61ed822ab7ec7762b8bb2b05c3887375",
+      "contentSha256": "6ff864b71e1f0c1d0af8b88375a02f2d827b37f20d675a299941ade150da70fd",
+      "contentCharacters": 4588
+    },
+    {
+      "slug": "bit-manipulation",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "10a9efeec541b8185d8b6e0c9f4f9051f0dda9f0f87befb2e53140dd3398e4df",
+      "contentSha256": "6fc710a2eaff2561d3567e591bb4cc2806b66c431b9389e021cf39b219834204",
+      "contentCharacters": 4747
+    },
+    {
+      "slug": "breadth-first-search",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "4b700be54e7c752178b3f80dd2019dba1f5a3303d8151dc083d66d8551323f16",
+      "contentSha256": "e01d728d13404031e71768dc4654eb4e999828d4a108676dd5aeff7deac59770",
+      "contentCharacters": 4499
+    },
+    {
+      "slug": "counting-radix-sort",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "0582e855785758106dcc35cff1d4a46362e137b5c3940a4fa082fa7e52ba9340",
+      "contentSha256": "97b6be4199b35f1a58a539e0a6059b65acd6000802c69799471371b249f328ea",
+      "contentCharacters": 4838
+    },
+    {
+      "slug": "depth-first-search",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "977f895e9b904358f8f2b4dcca85f7f2971d9b950a0866c1885491676030212d",
+      "contentSha256": "4fd81b0b6a856bf55a0017d01481a1b44311e19bc203d341d69fd122822fc673",
+      "contentCharacters": 4591
+    },
+    {
+      "slug": "dynamic-programming",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "95e4e810fd8ed6fee94c5c65c4c30cdd80c13dd074d0b69d20f3ab7e698778fb",
+      "contentSha256": "3670db27413cb61beef8c43f4b26516faac8229cf3fd42a9b0c333c65acb7bfb",
+      "contentCharacters": 4837
+    },
+    {
+      "slug": "frequency-counting",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "c9997e434f4723fc124a4df4fb5ff77da27563f52fbf73661bb4f021b2345075",
+      "contentSha256": "51405481e8585ad923be36cf3fd45cd3aa242fd404a630bd2d5d1196aab6992d",
+      "contentCharacters": 4430
+    },
+    {
+      "slug": "graph-representations",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "5d2a1363c5a4c30acffbc8c732ba188f9732b842efee8cce4331f68ffed3e1f2",
+      "contentSha256": "0b9bb305dcffeccc0ce0ca62107c3263bf5a7b78e02c46ae4d1b1888d38b11ae",
+      "contentCharacters": 4772
+    },
+    {
+      "slug": "greedy",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "2b77bdd908dbdfc3255edde90e1f17be82185140bd20bdb12442f8b4df7d169e",
+      "contentSha256": "02e50e5c5007c18edf11a1461dc5cb65f8b50708e238ec8480870b070c07dc2c",
+      "contentCharacters": 4950
+    },
+    {
+      "slug": "heaps-and-priority-queues",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "49c76aef8c5b9a1f009176643a46828654fb5fd6c247343efa1d02af95e2bfb7",
+      "contentSha256": "d9315dc4238b72dde3aa13fa84c492ad71693933a3c42b924a4fada38eb21174",
+      "contentCharacters": 4451
+    }
+  ],
+  "note": "Second-batch DSA lesson reasoning expansions; source and editorial review remain pending."
+}

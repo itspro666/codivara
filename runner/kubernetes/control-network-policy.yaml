@@ -1,0 +1,22 @@
+# Apply when control-ingress-template.yaml is used with ingress-nginx.
+# If a service mesh or private in-cluster caller is used instead, replace this
+# policy with an allow-list for that caller's namespace/pods and port 8080.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-controller-only
+  namespace: codivara-runner-control
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: codivara-runner-control
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8080

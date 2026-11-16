@@ -1,0 +1,36 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V83 production CORS origin strictness",
+  "baseline": "V82 production startup security",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V83-PRODUCTION-CORS-STRICTNESS.zip",
+  "source_file_count_excluding_manifest": 1523,
+  "file_count_including_manifest": 1524,
+  "source_tree_content_digest_before_manifest": "42c251727107c0452c76f7b29ab0da29ebb1b4a7f6d40d72f5d6fe0069b35c4c",
+  "v82_baseline_path_count": 1519,
+  "v82_missing_paths": [],
+  "v82_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "backend/src/main/java/com/backendatlas/config/ProductionSecurityGuard.java",
+    "backend/src/test/java/com/backendatlas/config/ProductionSecurityGuardTest.java",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "scripts/validate_production_security_guard_v82.py"
+  ],
+  "new_paths_since_v82_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V83.md",
+    "docs/SESSION_PROGRESS_V83.md",
+    "scripts/build_codivara_v83_checkpoint.py",
+    "scripts/validate_production_cors_origin_contracts_v83.py"
+  ],
+  "new_paths_since_v82_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V83.md",
+    "docs/SESSION_PROGRESS_V83.md",
+    "docs/V83_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v83_checkpoint.py",
+    "scripts/validate_production_cors_origin_contracts_v83.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V83.md"
+}

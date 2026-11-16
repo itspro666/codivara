@@ -1,0 +1,16 @@
+{
+  "revision": "typescript-track-revision-v1",
+  "language": "TypeScript",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourceSectionsMapped": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerExecution": "PENDING",
+  "migration": "V44__author_typescript_learning_track.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 72,
+  "mysqlFlywayExecution": "NOT_RUN"
+}

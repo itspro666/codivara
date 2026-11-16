@@ -1,0 +1,269 @@
+{
+  "revision": "swift-track-execution-evidence-v69",
+  "language": "Swift",
+  "scope": "12 topic-specific Swift reference specimens authored in V69",
+  "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+  "publicationEligible": false,
+  "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+  "swiftPackageManager": "Swift Package Manager - Swift 6.2.1",
+  "languageMode": "Swift 6",
+  "platform": "x86_64-unknown-linux-gnu",
+  "passedCompileExamples": 12,
+  "passedRuntimeExamples": 12,
+  "totalExamples": 12,
+  "swiftpmCleanPackageTest": {
+    "command": [
+      "swift",
+      "test"
+    ],
+    "exitCode": 0,
+    "stdout": "Test Suite 'All tests' started at 2026-11-15 18:26:13.080\nTest Suite 'debug.xctest' started at 2026-11-15 18:26:13.082\nTest Suite 'debug.xctest' passed at 2026-11-15 18:26:13.082\n\t Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds\nTest Suite 'All tests' passed at 2026-11-15 18:26:13.082\n\t Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds\n◇ Test run started.\n↳ Testing Library Version: 6.2.1 (c9d57c83568b06d)\n↳ Target Platform: x86_64-unknown-linux-gnu\n◇ Test greetingUsesSuppliedName() started.\n✔ Test greetingUsesSuppliedName() passed after 0.001 seconds.\n✔ Test run with 1 test in 0 suites passed after 0.001 seconds.",
+    "stderr": "Building for debugging...\n[0/13] Write sources\n[2/13] Write swift-version--1BA0962812E73E12.txt\n[4/15] Emitting module CodivaraSwiftV69Smoke\n[5/15] Compiling CodivaraSwiftV69Smoke Greeting.swift\n[6/16] Wrapping AST for CodivaraSwiftV69Smoke for debugging\n[8/18] Emitting module CodivaraSwiftV69SmokeTests\n[9/18] Compiling CodivaraSwiftV69SmokeTests GreetingTests.swift\n[10/19] /tmp/codivara-swiftpm-v69-h8snfqtr/CodivaraSwiftV69Smoke/.build/x86_64-unknown-linux-gnu/debug/CodivaraSwiftV69SmokePackageDiscoveredTests.derived/all-discovered-tests.swift\n[11/19] Write sources\n[12/19] Wrapping AST for CodivaraSwiftV69SmokeTests for debugging\n[14/22] Compiling CodivaraSwiftV69SmokePackageDiscoveredTests all-discovered-tests.swift\n[15/22] Compiling CodivaraSwiftV69SmokePackageDiscoveredTests CodivaraSwiftV69SmokeTests.swift\n[16/22] Emitting module CodivaraSwiftV69SmokePackageDiscoveredTests\n[17/23] /tmp/codivara-swiftpm-v69-h8snfqtr/CodivaraSwiftV69Smoke/.build/x86_64-unknown-linux-gnu/debug/CodivaraSwiftV69SmokePackageTests.derived/runner.swift\n[18/23] Write sources\n[19/23] Wrapping AST for CodivaraSwiftV69SmokePackageDiscoveredTests for debugging\n[21/25] Emitting module CodivaraSwiftV69SmokePackageTests\n[22/25] Compiling CodivaraSwiftV69SmokePackageTests runner.swift\n[23/26] Wrapping AST for CodivaraSwiftV69SmokePackageTests for debugging\n[24/26] Write Objects.LinkFileList\n[25/26] Linking CodivaraSwiftV69SmokePackageTests.xctest\nBuild complete! (8.78s)",
+    "result": "ONE_SWIFT_TESTING_ASSERTION_PASSED"
+  },
+  "trustedRunnerExecution": "PENDING",
+  "reason": "Local Swift compiler and SwiftPM smoke checks are not isolated trusted-runner evidence and do not prove Apple SDK/platform compatibility.",
+  "results": {
+    "concurrency-tasks-actors-and-isolation": {
+      "source_sha256": "caf9ab3e1363d19de8de3150fb60b975f7ce8746242248db294a86ffe233cb2c",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "/tmp/codivara-swift-v69-c9yke5dc/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-c9yke5dc/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "successful reservations: 1\nremaining: 0",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "constants-variables-and-basic-types": {
+      "source_sha256": "83a231b090ccb518c9622fbbc287b56cc40c4001585c4a1aebf7dee89802bd49",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-75xl9_8e/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-75xl9_8e/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "open seats: 3",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "control-flow-functions-and-closures": {
+      "source_sha256": "e8e53125a91219604a549ec19bb35b99afc1f6d35f0c187feb39ac1ba4cf3a9e",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-s7kuul3c/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-s7kuul3c/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "billable minutes: 55",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "error-handling-and-memory-management": {
+      "source_sha256": "638996e8f188c7a52441ef00657a0c41b379370b854fdc7a240e6298a94c8565",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-rwgqbjdl/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-rwgqbjdl/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "[14, 27, 35]",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "generics-associated-types-and-opaque-types": {
+      "source_sha256": "22a6bfbc5300fe8a2f814a79b9c89436667cf85dabb1d3205c3a6451f3552cb3",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-aplkl6hd/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-aplkl6hd/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "[\"alpha\", \"beta\"]",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "modules-swift-package-manager-and-interoperability": {
+      "source_sha256": "f12ea2b63afd9907736fd21fc48880477d0ac02f8293686cc35e05868936df68",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-yq2fwf6n/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-yq2fwf6n/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "1175",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "optionals-and-safe-unwrapping": {
+      "source_sha256": "93a5ddd24464e1dbdbc90a92cbdea00a02b765b7ca11cd14e23fb2eed26c24b5",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-6ufziie0/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-6ufziie0/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "Hello, Guest. Contact: reader@example.test",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "ownership-features-and-performance": {
+      "source_sha256": "912e4ae33745406484d154999859e4a8fc6f0fa0790f945236e83c5c648e6220",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-tylenyx3/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-tylenyx3/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "inspecting: archive-stream\nfinished: archive-stream\nreleased: archive-stream",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "properties-methods-and-access-control": {
+      "source_sha256": "d46f2d5091f96c9b00b74ea0c58e5b4738ab2ec3db1e5593e47151b2e9f3199a",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-jmz6xw3j/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-jmz6xw3j/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "target C: 25.0",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "protocols-extensions-and-protocol-oriented-design": {
+      "source_sha256": "7f446a30f0349aef8d88490bd02479c8b6ac945b6f37b9711ad6d68c8947ab80",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-yd_4l9pu/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-yd_4l9pu/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "12 dollars and 75 cents",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "structures-classes-and-enumerations": {
+      "source_sha256": "5ec2f56a40c0e486056094e5256692478b9e03937ece98f5a6acdbabb2e2c649",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-b_ojrif6/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-b_ojrif6/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "With NorthLine",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    },
+    "toolchain-packages-and-program-structure": {
+      "source_sha256": "e3665eee53200f3ffe1e4ee7c5578a4bd44cd5b06776206190d0ad95a2feafac",
+      "toolchain": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+      "language_mode": "Swift 6",
+      "target": "x86_64-unknown-linux-gnu",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-699xf4il/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-699xf4il/specimen"
+      ],
+      "compile_exit_code": 0,
+      "run_exit_code": 0,
+      "stdout": "Swift 6 or newer on Linux",
+      "stderr": "",
+      "execution_status": "PASSED_LOCAL_SWIFT_6_2_1_ONLY",
+      "evidence_origin": "LOCAL_SUBPROCESS_NOT_TRUSTED_RUNNER"
+    }
+  }
+}

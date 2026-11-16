@@ -1,0 +1,3 @@
+#include <iostream>
+#include <vector>
+struct N{int v;N*l=nullptr,*r=nullptr;N(int x):v(x){}};void pre(N*n,std::vector<int>&o){if(n){o.push_back(n->v);pre(n->l,o);pre(n->r,o);}}void in(N*n,std::vector<int>&o){if(n){in(n->l,o);o.push_back(n->v);in(n->r,o);}}void post(N*n,std::vector<int>&o){if(n){post(n->l,o);post(n->r,o);o.push_back(n->v);}}void show(const std::vector<int>&o){for(std::size_t i=0;i<o.size();i++)std::cout<<(i?" ":"")<<o[i];std::cout<<'\n';}int main(){N a(1),b(2),c(3),d(4),e(5);a.l=&b;a.r=&c;b.l=&d;b.r=&e;std::vector<int>o;pre(&a,o);show(o);o.clear();in(&a,o);show(o);o.clear();post(&a,o);show(o);}

@@ -1,0 +1,157 @@
+{
+  "artifact": "Codivara Session 1 preliminary source license register V71",
+  "generated_on": "2026-11-16",
+  "reviewer_role": "AI-assisted source-family rights triage; NOT legal advice or legal clearance",
+  "scope": "Primary source family for each of the 15 tracks. It does not adjudicate every one of the 439 candidate URLs, embedded examples, third-party assets, standards texts or repository files.",
+  "rows": [
+    {
+      "track": "python",
+      "source_family": "Python documentation",
+      "documentation_terms": "Python Software Foundation License Version 2",
+      "code_sample_terms": "Python documentation examples/recipes dual PSF License Version 2 and Zero-Clause BSD from Python 3.8.6 onward",
+      "status": "TERMS_IDENTIFIED; CONTENT_REUSE_NOT_CLEARED",
+      "evidence_url": "https://docs.python.org/3/license.html",
+      "note": "Retain required copyright/license notices if reproducing covered material; Codivara uses original prose and links in this review batch."
+    },
+    {
+      "track": "javascript",
+      "source_family": "ECMAScript specification and MDN supplement",
+      "documentation_terms": "Ecma default text copyright policy permits copying and certain derivative works with copyright notice, license and disclaimer; MDN supplemental terms need separate review",
+      "code_sample_terms": "Not assessed for all referenced MDN examples",
+      "status": "PARTIAL_TERMS_IDENTIFIED; SUPPLEMENTAL_REVIEW_PENDING",
+      "evidence_url": "https://ecma-international.org/policies/by-ipr/ecma-text-copyright-policy/",
+      "note": "Do not assume the Ecma policy covers MDN. Record the applicable notice with any future quotation/adaptation."
+    },
+    {
+      "track": "java",
+      "source_family": "Oracle Java SE documentation",
+      "documentation_terms": "Oracle documentation redistribution policy states Java SE API Specification is not redistributable; linking to Oracle pages is allowed",
+      "code_sample_terms": "Sample/code rights require checking the exact page and bundle terms",
+      "status": "LINK_ONLY_UNLESS_PERMISSION_APPLIES",
+      "evidence_url": "https://www.oracle.com/java/technologies/redistribution-policy.html",
+      "note": "Do not copy Oracle documentation text or screenshots into Codivara without an applicable permission."
+    },
+    {
+      "track": "c",
+      "source_family": "WG14 N2176 / ISO C17 ballot draft",
+      "documentation_terms": "N2176 cover identifies an ISO/IEC C17 ballot working document and © ISO/IEC; reproduction permission not established",
+      "code_sample_terms": "Not assessed",
+      "status": "LINK_ONLY; PERMISSION_REVIEW_REQUIRED",
+      "evidence_url": "https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf",
+      "note": "Do not redistribute the draft PDF or treat it as the published ISO standard."
+    },
+    {
+      "track": "cpp",
+      "source_family": "eel.is C++ working draft",
+      "documentation_terms": "Working-draft page says it is not an ISO publication; no redistribution license was confirmed in this review",
+      "code_sample_terms": "Not assessed",
+      "status": "LINK_ONLY; LICENSE_UNCONFIRMED",
+      "evidence_url": "https://eel.is/c++draft/",
+      "note": "Edition-specific normative claims require the published edition; do not mirror the working draft."
+    },
+    {
+      "track": "csharp",
+      "source_family": "Microsoft Learn documentation",
+      "documentation_terms": "MicrosoftDocs Learn repository notice licenses documentation content under CC BY 4.0",
+      "code_sample_terms": "Code in the repository is licensed under MIT, subject to source/repository applicability",
+      "status": "TERMS_IDENTIFIED; PAGE_SCOPE_CONFIRMATION_REQUIRED",
+      "evidence_url": "https://github.com/MicrosoftDocs/learn/blob/main/ThirdPartyNotices",
+      "note": "Preserve attribution and verify that the specific page/repository revision is covered before reuse."
+    },
+    {
+      "track": "typescript",
+      "source_family": "TypeScript Handbook / TSConfig Reference",
+      "documentation_terms": "A TypeScript New Handbook repository license is MIT, but this does not by itself establish rights for every current TSConfig page",
+      "code_sample_terms": "Specific TSConfig page/sample provenance not assessed",
+      "status": "PARTIAL_TERMS_IDENTIFIED; CURRENT_PAGE_SCOPE_UNCONFIRMED",
+      "evidence_url": "https://github.com/microsoft/TypeScript-New-Handbook/blob/master/LICENSE",
+      "note": "Do not assume the archived handbook license automatically applies to the current docs site."
+    },
+    {
+      "track": "php",
+      "source_family": "PHP Manual",
+      "documentation_terms": "PHP manual text and comments are under Creative Commons Attribution 3.0",
+      "code_sample_terms": "Check individual code examples and third-party notices before reproducing",
+      "status": "TERMS_IDENTIFIED; ATTRIBUTION_REQUIRED",
+      "evidence_url": "https://www.php.net/license/",
+      "note": "Use attribution and identify modifications for adapted manual text; Codivara content remains original in this batch."
+    },
+    {
+      "track": "go",
+      "source_family": "Go documentation website",
+      "documentation_terms": "Go website content is CC BY 4.0 except as noted",
+      "code_sample_terms": "Code is under a BSD license",
+      "status": "TERMS_IDENTIFIED; EXCEPTIONS_STILL_APPLY",
+      "evidence_url": "https://go.dev/copyright",
+      "note": "Check exceptions and exact source-file headers for code copied from repositories."
+    },
+    {
+      "track": "rust",
+      "source_family": "The Rust Programming Language book",
+      "documentation_terms": "The Rust Book repository is dual-licensed Apache-2.0 OR MIT",
+      "code_sample_terms": "Book repository license applies subject to its notices",
+      "status": "TERMS_IDENTIFIED; ATTRIBUTION_AND_FILE_SCOPE_REVIEW_PENDING",
+      "evidence_url": "https://github.com/rust-lang/book/blob/main/COPYRIGHT",
+      "note": "Verify that the cited material is from the covered repository/revision and retain notices if reproducing."
+    },
+    {
+      "track": "kotlin",
+      "source_family": "Kotlin documentation",
+      "documentation_terms": "Kotlin software Apache-2.0 status does not establish the license for all documentation text; docs-specific terms not confirmed",
+      "code_sample_terms": "Not assessed",
+      "status": "LICENSE_UNCONFIRMED; LINK_ONLY",
+      "evidence_url": "https://kotlinlang.org/docs/faq.html",
+      "note": "Do not infer documentation rights from the Kotlin compiler/project software license."
+    },
+    {
+      "track": "swift",
+      "source_family": "Swift language book and Swift.org",
+      "documentation_terms": "Swift compiler/project license is Apache-2.0 with Runtime Library Exception; this does not establish license for the Swift book text",
+      "code_sample_terms": "Book sample code scope not confirmed",
+      "status": "LICENSE_UNCONFIRMED_FOR_BOOK; LINK_ONLY",
+      "evidence_url": "https://www.swift.org/legal/license.html",
+      "note": "Do not treat the Swift compiler license as permission to republish Apple/Swift book content."
+    },
+    {
+      "track": "ruby",
+      "source_family": "Ruby language documentation",
+      "documentation_terms": "Ruby software license does not automatically establish terms for docs.ruby-lang.org documentation; docs-specific terms not confirmed",
+      "code_sample_terms": "Not assessed",
+      "status": "LICENSE_UNCONFIRMED; LINK_ONLY",
+      "evidence_url": "https://www.ruby-lang.org/en/documentation/",
+      "note": "Review documentation copyright/terms separately from the Ruby interpreter license."
+    },
+    {
+      "track": "dart",
+      "source_family": "Dart documentation website",
+      "documentation_terms": "dart.dev website content is licensed under CC BY 4.0, except Dart marks/trademarks and stated exceptions",
+      "code_sample_terms": "Website terms do not establish every third-party code sample license",
+      "status": "TERMS_IDENTIFIED; EXCEPTIONS_AND_ATTRIBUTION_REQUIRED",
+      "evidence_url": "https://dart.dev/terms",
+      "note": "Do not use Dart marks outside the limited trademark permission; preserve attribution where content is reused."
+    },
+    {
+      "track": "sql",
+      "source_family": "Oracle MySQL 8.4 Reference Manual",
+      "documentation_terms": "Oracle legal notices restrict copying/reproduction/distribution absent express permission or applicable legal allowance; link to Oracle pages is permitted under Oracle redistribution policy",
+      "code_sample_terms": "Specific examples and third-party notices require separate review",
+      "status": "LINK_ONLY_UNLESS_PERMISSION_APPLIES",
+      "evidence_url": "https://dev.mysql.com/doc/refman/8.4/en/preface.html",
+      "note": "Do not reproduce manual text or screenshots in Codivara without written permission or a clearly applicable exception."
+    }
+  ],
+  "summary": {
+    "tracks": 15,
+    "terms_identified_or_partial": 8,
+    "link_only_or_permission_required": 7,
+    "unconfirmed_documentation_license": 5,
+    "legal_clearances": 0
+  },
+  "global_controls": [
+    "Link to restrictive documentation rather than copying it.",
+    "Keep Codivara prose and code examples original unless the exact source license and attribution obligations are recorded.",
+    "Do not assume software, compiler or repository license automatically covers generated documentation or standard text.",
+    "Track source-specific exceptions, third-party examples, trademarks and attribution notices.",
+    "Obtain qualified legal review before public redistribution of any adapted or quoted material."
+  ]
+}

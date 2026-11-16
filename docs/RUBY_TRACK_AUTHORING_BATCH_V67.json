@@ -1,0 +1,185 @@
+{
+  "batch": "V67_RUBY_TRACK_SUBSTANTIVE_AUTHORING",
+  "language": "Ruby",
+  "topics": [
+    {
+      "slug": "ruby-installation-irb-and-script-execution",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Interpreter selection, executable path, load path, gem environment, process arguments and working directory determine how Ruby code runs. IRB is an interactive process; a script starts with a fresh process state.",
+      "sources": [
+        "https://www.ruby-lang.org/en/downloads/",
+        "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html",
+        "https://docs.ruby-lang.org/en/3.3/IRB.html"
+      ]
+    },
+    {
+      "slug": "objects-literals-variables-and-expressions",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Ruby values are objects and variables hold references to them. Assignment binds another name to the same object rather than cloning it. Local, instance, class, global and constant names have distinct scope. Only false and nil are falsey; zero, empty strings and empty arrays are truthy.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/syntax.html",
+        "https://docs.ruby-lang.org/en/3.3/Object.html",
+        "https://docs.ruby-lang.org/en/3.3/String.html"
+      ]
+    },
+    {
+      "slug": "control-flow-methods-and-blocks",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Control flow includes conditional expressions, case, loops and iterator methods. Methods define reusable behavior with positional, keyword and optional arguments; blocks let callers supply behavior. Ruby methods normally return their final evaluated expression, so each branch must return the intended value.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/syntax/control_expressions_rdoc.html",
+        "https://docs.ruby-lang.org/en/3.3/syntax/methods_rdoc.html",
+        "https://docs.ruby-lang.org/en/3.3/Kernel.html"
+      ]
+    },
+    {
+      "slug": "arrays-hashes-ranges-and-enumerables",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Array and Hash are mutable collection types; Range represents inclusive or exclusive intervals. Enumerable supplies traversal and transformations when each is implemented. Collection pipelines are expressive, but key lookup, ordering, mutation and eager intermediate arrays still matter.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Array.html",
+        "https://docs.ruby-lang.org/en/3.3/Hash.html",
+        "https://docs.ruby-lang.org/en/3.3/Range.html",
+        "https://docs.ruby-lang.org/en/3.3/Enumerable.html"
+      ]
+    },
+    {
+      "slug": "blocks-procs-lambdas-and-closures",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "A block is code passed to a method; the method can yield to it or capture it with &. Proc and lambda are callable objects with different argument checking and return behavior. Closures retain access to their lexical environment, including mutable captured variables.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Proc.html",
+        "https://docs.ruby-lang.org/en/3.3/Method.html",
+        "https://docs.ruby-lang.org/en/3.3/syntax/calling_methods_rdoc.html"
+      ]
+    },
+    {
+      "slug": "classes-modules-and-mixins",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Classes create instances and define instance behavior. Modules group methods and constants and can be mixed into classes. include, extend and prepend affect lookup differently. Mixins are behavior reuse, not multiple inheritance or automatic dependency injection.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/syntax/modules_and_classes_rdoc.html",
+        "https://docs.ruby-lang.org/en/3.3/Module.html",
+        "https://docs.ruby-lang.org/en/3.3/Class.html"
+      ]
+    },
+    {
+      "slug": "inheritance-method-lookup-and-visibility",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Ruby supports single class inheritance and module mixins. Method lookup searches a chain of prepended modules, class, included modules, superclasses and ancestors. super continues lookup. Public, protected and private affect call syntax and encapsulation, but are not security boundaries.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/syntax/calling_methods_rdoc.html",
+        "https://docs.ruby-lang.org/en/3.3/Module.html#method-i-ancestors",
+        "https://docs.ruby-lang.org/en/3.3/syntax/modules_and_classes_rdoc.html"
+      ]
+    },
+    {
+      "slug": "exceptions-files-and-resource-handling",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Ruby exceptions support begin, rescue, else, ensure and raise. Block forms of resource APIs provide cleanup when a block exits. File and IO code should specify encoding and define behavior for missing, malformed, oversized or partially read input.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Exception.html",
+        "https://docs.ruby-lang.org/en/3.3/Kernel.html",
+        "https://docs.ruby-lang.org/en/3.3/File.html",
+        "https://docs.ruby-lang.org/en/3.3/IO.html"
+      ]
+    },
+    {
+      "slug": "gems-bundler-and-project-structure",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "A gem packages a Ruby library or application. Bundler resolves declared dependencies and uses Gemfile.lock to reproduce the selected graph. require loads features through the load path. Version constraints, native extensions, executable bins and deployment groups must be handled deliberately.",
+      "sources": [
+        "https://bundler.io/guides/using_bundler_in_applications.html",
+        "https://bundler.io/man/gemfile.5.html",
+        "https://guides.rubygems.org/",
+        "https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require"
+      ]
+    },
+    {
+      "slug": "fibers-threads-and-concurrency-model",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Ruby threads support concurrent execution and Fibers provide cooperative execution. CRuby\u2019s Global VM Lock constrains simultaneous Ruby bytecode execution in one process, while threads can overlap blocking IO. Ractors provide isolated parallel execution with sharing constraints. Synchronization remains necessary for shared state.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Thread.html",
+        "https://docs.ruby-lang.org/en/3.3/Fiber.html",
+        "https://docs.ruby-lang.org/en/3.3/Thread/Queue.html",
+        "https://docs.ruby-lang.org/en/3.3/Ractor.html"
+      ]
+    },
+    {
+      "slug": "symbols-reflection-and-metaprogramming",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Symbols are immutable identifiers commonly used for method names and Hash keys. Reflection inspects classes, methods and constants. define_method creates behavior dynamically. Dynamic dispatch increases the need for input validation, allowlists and understandable contracts.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Symbol.html",
+        "https://docs.ruby-lang.org/en/3.3/Module.html",
+        "https://docs.ruby-lang.org/en/3.3/Object.html",
+        "https://docs.ruby-lang.org/en/3.3/Kernel.html"
+      ]
+    },
+    {
+      "slug": "testing-profiling-and-performance",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Tests verify observable behavior at a boundary. Unit tests isolate logic; integration tests exercise real dependencies; system tests cover user workflows. Performance work starts with representative measurements and profiles. Record runtime, warm-up, workload mix and tail latency rather than relying on one timing.",
+      "sources": [
+        "https://docs.ruby-lang.org/en/3.3/Minitest.html",
+        "https://docs.ruby-lang.org/en/3.3/Benchmark.html",
+        "https://docs.ruby-lang.org/en/3.3/Profiler.html"
+      ]
+    }
+  ],
+  "compatibility_target": "Ruby 3.3-compatible syntax and standard-library APIs",
+  "local_runtime": "ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]",
+  "authoring_status": "DRAFT",
+  "publication_status": "NOT_PUBLISHED",
+  "claim_review": "PENDING",
+  "editorial_review": "PENDING"
+}

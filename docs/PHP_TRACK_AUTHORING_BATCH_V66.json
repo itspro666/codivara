@@ -1,0 +1,291 @@
+{
+  "batch": "V66_PHP_TRACK_SUBSTANTIVE_AUTHORING",
+  "language": "PHP",
+  "topics": [
+    {
+      "slug": "php-runtime-cli-and-web-execution-model",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP source is parsed and executed by a runtime whose behavior is shaped by the selected SAPI, configuration, extensions, working directory and request lifecycle. A CLI process and a PHP-FPM request are not interchangeable environments.",
+      "official_sources": [
+        {
+          "title": "PHP CLI usage",
+          "url": "https://www.php.net/manual/en/features.commandline.php"
+        },
+        {
+          "title": "PHP-FPM",
+          "url": "https://www.php.net/manual/en/install.fpm.php"
+        },
+        {
+          "title": "Configuration file",
+          "url": "https://www.php.net/manual/en/configuration.file.php"
+        }
+      ]
+    },
+    {
+      "slug": "variables-types-operators-and-expressions",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP variables are dynamically typed values; type declarations and strict_types influence selected call boundaries, but PHP's coercion rules still need to be understood. Expressions have precedence, evaluation and comparison semantics that can affect correctness.",
+      "official_sources": [
+        {
+          "title": "PHP types",
+          "url": "https://www.php.net/manual/en/language.types.php"
+        },
+        {
+          "title": "Type declarations",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "Operators",
+          "url": "https://www.php.net/manual/en/language.operators.php"
+        }
+      ]
+    },
+    {
+      "slug": "control-structures-and-functions",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Control flow determines which statements execute; functions establish explicit inputs, outputs and local scope. Correct functions state their contracts, validate assumptions and avoid hidden side effects.",
+      "official_sources": [
+        {
+          "title": "Control structures",
+          "url": "https://www.php.net/manual/en/language.control-structures.php"
+        },
+        {
+          "title": "Functions",
+          "url": "https://www.php.net/manual/en/language.functions.php"
+        },
+        {
+          "title": "Match expression",
+          "url": "https://www.php.net/manual/en/control-structures.match.php"
+        }
+      ]
+    },
+    {
+      "slug": "arrays-strings-and-common-library-functions",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP arrays are ordered maps that can act as lists, dictionaries and mixed-key collections. String operations are byte-oriented unless a multibyte-aware API is selected, so encoding assumptions must be explicit.",
+      "official_sources": [
+        {
+          "title": "Arrays",
+          "url": "https://www.php.net/manual/en/language.types.array.php"
+        },
+        {
+          "title": "Array functions",
+          "url": "https://www.php.net/manual/en/ref.array.php"
+        },
+        {
+          "title": "Strings",
+          "url": "https://www.php.net/manual/en/language.types.string.php"
+        },
+        {
+          "title": "Multibyte strings",
+          "url": "https://www.php.net/manual/en/book.mbstring.php"
+        }
+      ]
+    },
+    {
+      "slug": "classes-objects-traits-and-interfaces",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Object-oriented PHP separates public contracts from implementation details. Interfaces define capabilities, traits reuse implementation, inheritance models an is-a relationship, and composition often provides a more controlled reuse boundary.",
+      "official_sources": [
+        {
+          "title": "Classes and objects",
+          "url": "https://www.php.net/manual/en/language.oop5.php"
+        },
+        {
+          "title": "Interfaces",
+          "url": "https://www.php.net/manual/en/language.oop5.interfaces.php"
+        },
+        {
+          "title": "Traits",
+          "url": "https://www.php.net/manual/en/language.oop5.traits.php"
+        }
+      ]
+    },
+    {
+      "slug": "exceptions-errors-and-error-handling",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP has throwable exceptions and engine errors that implement Throwable. Applications should catch failures at boundaries where they can add context, recover, translate or safely report them; broad catches should not silently hide defects.",
+      "official_sources": [
+        {
+          "title": "Exceptions",
+          "url": "https://www.php.net/manual/en/language.exceptions.php"
+        },
+        {
+          "title": "Errors",
+          "url": "https://www.php.net/manual/en/class.error.php"
+        },
+        {
+          "title": "Error handling",
+          "url": "https://www.php.net/manual/en/book.errorfunc.php"
+        }
+      ]
+    },
+    {
+      "slug": "namespaces-autoloading-and-composer",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Namespaces organize symbols and prevent accidental name collisions. Composer resolves declared package dependencies and generates autoload metadata; dependency constraints, lockfiles and scripts are part of reproducible application builds.",
+      "official_sources": [
+        {
+          "title": "Namespaces",
+          "url": "https://www.php.net/manual/en/language.namespaces.php"
+        },
+        {
+          "title": "Composer basics",
+          "url": "https://getcomposer.org/doc/01-basic-usage.md"
+        },
+        {
+          "title": "Autoloading",
+          "url": "https://getcomposer.org/doc/04-schema.md#autoload"
+        }
+      ]
+    },
+    {
+      "slug": "types-union-types-and-static-analysis",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP supports parameter, return, property and class-constant type declarations, including unions and intersections. Runtime declarations catch certain invalid values, while static analyzers reason about paths and contracts beyond what runtime checks can prove.",
+      "official_sources": [
+        {
+          "title": "Type declarations",
+          "url": "https://www.php.net/manual/en/language.types.declarations.php"
+        },
+        {
+          "title": "Union types",
+          "url": "https://www.php.net/manual/en/language.types.type-system.php"
+        },
+        {
+          "title": "PHPStan PHPDoc types",
+          "url": "https://phpstan.org/writing-php-code/phpdoc-types"
+        }
+      ]
+    },
+    {
+      "slug": "generators-iterators-and-attributes",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "Generators provide lazy iteration using yield, allowing a producer to suspend and resume without materializing an entire result set. Iterator interfaces define traversal contracts, while attributes attach structured metadata that reflection can inspect.",
+      "official_sources": [
+        {
+          "title": "Generators",
+          "url": "https://www.php.net/manual/en/language.generators.php"
+        },
+        {
+          "title": "Iterators",
+          "url": "https://www.php.net/manual/en/spl.iterators.php"
+        },
+        {
+          "title": "Attributes",
+          "url": "https://www.php.net/manual/en/language.attributes.php"
+        }
+      ]
+    },
+    {
+      "slug": "pdo-database-access-and-transactions",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PDO provides a consistent database access interface, but SQL dialects, isolation levels, locking and driver behavior remain database-specific. Prepared statements separate parameter values from SQL structure; transactions group related operations into a commit-or-rollback unit.",
+      "official_sources": [
+        {
+          "title": "PDO",
+          "url": "https://www.php.net/manual/en/book.pdo.php"
+        },
+        {
+          "title": "Prepared statements",
+          "url": "https://www.php.net/manual/en/pdo.prepared-statements.php"
+        },
+        {
+          "title": "Transactions",
+          "url": "https://www.php.net/manual/en/pdo.transactions.php"
+        }
+      ]
+    },
+    {
+      "slug": "http-input-sessions-and-security-boundaries",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "HTTP input is untrusted even when it arrives through a typed framework request object. Session identifiers are bearer credentials; cookie flags, rotation, expiry, CSRF defenses, output encoding and authorization checks must be designed together.",
+      "official_sources": [
+        {
+          "title": "Filtering input",
+          "url": "https://www.php.net/manual/en/book.filter.php"
+        },
+        {
+          "title": "Sessions",
+          "url": "https://www.php.net/manual/en/book.session.php"
+        },
+        {
+          "title": "Password hashing",
+          "url": "https://www.php.net/manual/en/book.password.php"
+        }
+      ]
+    },
+    {
+      "slug": "opcache-performance-and-deployment-concerns",
+      "records": [
+        "reference",
+        "tutorial",
+        "interview"
+      ],
+      "focus": "PHP performance depends on workload, I/O, database behavior, allocation, SAPI configuration and deployment topology. OPcache stores compiled bytecode to reduce repeated parsing; production configuration and safe release behavior matter as much as micro-optimizations.",
+      "official_sources": [
+        {
+          "title": "OPcache",
+          "url": "https://www.php.net/manual/en/book.opcache.php"
+        },
+        {
+          "title": "OPcache configuration",
+          "url": "https://www.php.net/manual/en/opcache.configuration.php"
+        },
+        {
+          "title": "PHP-FPM configuration",
+          "url": "https://www.php.net/manual/en/install.fpm.configuration.php"
+        }
+      ]
+    }
+  ],
+  "runtime_baseline": "PHP 8.4 compatibility baseline; PHP 8.5 features labelled separately",
+  "authoring_status": "DRAFT",
+  "publication_status": "NOT_PUBLISHED",
+  "independent_claim_review": "PENDING",
+  "independent_editorial_review": "PENDING"
+}

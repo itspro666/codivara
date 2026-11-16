@@ -1,0 +1,337 @@
+===== scripts/validate_learning_library.py =====
+FAIL: missing source block: content/library/go/arrays-slices-maps-and-strings/tutorial.md
+EXIT=1
+===== scripts/audit_session1_learning_content.py =====
+Codivara Session 1 — Learning Content static audit
+Languages: 15; topics: 180; content records: 540
+Content types: 180 Reference + 180 Tutorial + 180 Interview
+Publication state: 540/540 DRAFT; 0 published
+Exact source-section mapping: Python 12/12; Go 12/12; TypeScript 11/12 + 1 partial; SQL 12/12; C# 12/12; JavaScript 12/12; Java 12/12; 96 topics pending
+Python: 36 topic-specific draft records; 12 local sample executions passed; trusted-runner 0/12
+Go: 12 reference examples re-executed locally on Go 1.23.2; 12/12 passed; 12 tutorials + 12 interview guides now topic-specific DRAFTs; trusted-runner and editorial gates remain pending
+Other tracks: legacy generic interview template marker=0/168
+Other tracks: legacy generic tutorial step marker=0/168
+Non-Python topic-specific authoring scaffolds still present: reference=108/168; tutorial=108/168; interview=108/168
+Repeated reference-example assignments across tracks: 0/168 non-Python topics
+C#: 36 topic-specific DRAFT records; 31 exact official source sections; not compiled/executed (no .NET SDK).
+JavaScript: 36 topic-specific DRAFT records; 30 exact source sections; 11/12 Node 22.16.0 local runs + 1/12 mocked-DOM contract run; trusted browser/runner gates pending.
+Java: 36 topic-specific DRAFT records; 30 exact Java SE 21 source sections; 12/12 local OpenJDK 21 compile/run passes; trusted-runner gate pending.
+SQL: 12/12 substantive MySQL 8.4 topic draft sets; 36 DRAFT records; V42 72 UPDATE statements statically checked; MySQL execution and trusted-runner verification pending.
+MySQL/Flyway execution: NOT TESTED by this static audit
+Independent editorial review: PENDING for all 540 records
+NOTE: static audit only; it does not certify lesson correctness or publication readiness.
+EXIT=0
+===== scripts/validate_session1_non_python_revision_v1.py =====
+PASS non-Python content inventory: 14 tracks / 168 topics / 504 DRAFT records
+PASS record-specific draft gates: independent review and exact source review remain pending
+OPEN content-authoring gate: 108 reference + 108 tutorial + 108 interview records still contain authoring scaffolds; Go, SQL, C#, JavaScript and Java increments still require trusted-runner/editorial gates
+PASS code-bearing record placeholders: 336; trusted-runner verification remains pending
+PASS current source catalogue: 71 non-Python topic mappings checked; 1 partial; 96 pending; all editorial approvals remain pending
+PASS V38 static SQL shape: 1009 statements; 504 content updates + 504 source updates; UPDATE-only
+NOTE: no MySQL/Flyway execution, code execution, source/editorial approval, or deployment test is performed here.
+EXIT=0
+===== scripts/validate_go_tutorial_interview_session1_v55.py =====
+PASS Go tutorial/interview content: 12 topics / 24 substantive DRAFT records
+PASS V43 static migration: 48 UPDATE statements + SET NAMES; content DRAFT guards and source PENDING guards
+NOTE: static validation only; no MySQL/Flyway, trusted runner or independent editorial review was performed.
+EXIT=0
+===== scripts/validate_go_track_examples_v1.py =====
+PASS Go reference/source consistency: 12/12 topics
+PASS exact source hashes and local run records: 12/12
+PASS all records remain DRAFT; Go 1.27 trusted-runner gate remains open
+NOTE: this is evidence consistency only; it does not rerun code or prove sandbox isolation.
+EXIT=0
+===== scripts/validate_go_typescript_source_mappings_v1.py =====
+FAIL: source evidence block missing: content/library/go/go-toolchain-workspace-and-package-structure/tutorial.md
+EXIT=1
+===== scripts/validate_sql_track_source_mapping_v1.py =====
+PASS: 12/12 SQL topics mapped; 35 official section references; 36/36 records remain DRAFT; no publication promotion.
+PASS: SQL source mapping 12/12; run validate_sql_track_authored_v2.py for all 12 substantive draft sets and V42 static checks; independent review/MySQL execution pending.
+EXIT=0
+===== scripts/validate_sql_track_authored_v2.py =====
+PASS: SQL content 12/12 topics × 3 records; source map 12/12; all records DRAFT; 72 update-only V42 statements; previous migration columns statically present.
+OPEN: independent editorial/source review, trusted-runner execution, MySQL 8.4 SQL tests and live Flyway clean/upgrade rehearsals.
+EXIT=0
+===== scripts/validate_csharp_track_source_mapping_v1.py =====
+PASS C# source mapping: 12/12 topics; 31 exact source sections recorded
+PASS C# content: 36 topic-specific DRAFT records; 12 unique examples; hashes and citations consistent
+PASS C# release state: 36/36 remain unpublished, trusted-runner pending and independent-review pending
+PASS V39 static migration: 73 statements; 36 content updates + 36 source updates; UPDATE-only and draft-guarded
+NOTE: C# code is not compiled or executed; V39 is not run in MySQL/Flyway; no editorial approval is asserted.
+EXIT=0
+===== scripts/validate_javascript_track_source_mapping_v1.py =====
+PASS JavaScript source mapping: 12/12 topics; 30 official sections recorded
+PASS JavaScript content: 36 topic-specific DRAFT records; code hashes and citations consistent
+PASS local evidence: 11 Node v22.16.0 executions + 1 Node EventTarget DOM mock; all 12 exit zero
+PASS V40 static migration: 73 statements; 36 content + 36 source updates; UPDATE-only and draft-guarded
+OPEN: trusted runner, real browser integration, independent editorial approval and live MySQL/Flyway
+EXIT=0
+===== scripts/validate_java_track_source_mapping_v1.py =====
+PASS Java source map: 12/12 topics; 30 official Java SE 21 sections checked
+PASS content: 36 topic-specific DRAFT records; matching examples, citations and hashes
+PASS local execution: 12/12 examples compile and run on OpenJDK 21; local-only evidence, not trusted-runner approval
+PASS V41 static migration: 73 statements; 36 content + 36 source updates; UPDATE-only and guarded
+OPEN: trusted runner, independent editorial review and live MySQL/Flyway; local JDK tests are not runner approval
+EXIT=0
+===== scripts/verify_python_learning_track_v1.py =====
+usage: verify_python_learning_track_v1.py [-h] [--capture] [--verify]
+verify_python_learning_track_v1.py: error: choose --capture and/or --verify
+EXIT=2
+===== scripts/validate_platform_stabilization.py =====
+Platform stabilization contracts: 83 passed, 0 failed
+Static contract verification only; Docker runtime tests are a separate CI job.
+EXIT=0
+===== scripts/validate_study_plan.py =====
+PASS V34 migration exists
+PASS Study plan service exists
+PASS Study plan controller exists
+PASS Study plan frontend exists
+PASS Streak unit tests exist
+PASS Activity data is account-owned and cascades on account deletion
+PASS Daily activity has one row per user and date
+PASS Practice duration is stored in bounded seconds
+PASS Question goal has a database constraint
+PASS Minute goal has a database constraint
+PASS Concurrent same-day activity uses atomic upsert
+PASS Streak supports an activity-free current day
+PASS Longest streak calculation sorts unique activity dates
+PASS Study-plan reads are scoped to the authenticated account
+PASS Question goal is validated at the API boundary
+PASS Quiz completion updates daily activity
+PASS Summary and goal update endpoints are exposed
+PASS Frontend loads and saves study plan
+PASS Frontend renders activity heatmap and streak
+PASS Study plan route is registered
+PASS Study plan is in primary navigation
+PASS Streak logic has four deterministic unit cases
+PASS Study plan contract validation runs in CI
+
+23/23 study-plan checks passed
+EXIT=0
+===== scripts/validate_recommendations.py =====
+PASS Adaptive recommendation service exists
+PASS Deterministic recommendation policy exists
+PASS Authenticated recommendation API exists
+PASS Recommendation response DTO exists
+PASS Recommendation policy tests exist
+PASS Recommendation page exists
+PASS Recommendations are scoped to the authenticated account
+PASS Recommendation result limit is clamped
+PASS Only active technologies and topics are included
+PASS Progress aggregation is bounded to published questions and the authenticated account
+PASS Per-topic quiz performance is included
+PASS Recommendation ordering is deterministic
+PASS Overdue revision has first priority
+PASS Low accuracy requires a minimum quiz sample
+PASS Unexplored topics receive an explicit starting recommendation
+PASS The decision includes an explanation and action
+PASS Recommendation endpoint exposes a bounded limit parameter
+PASS Progress aggregation is account-scoped and filters unpublished questions
+PASS Progress aggregation returns grouped due-review counts
+PASS Quiz performance aggregation is grouped by topic and account
+PASS Question counts include published content only
+PASS Policy has seven deterministic test cases
+PASS Tests cover due-review and weak-area prioritisation
+PASS Recommendation page loads the authenticated API
+PASS Recommendation page explains its prioritisation
+PASS Recommendation page supports targeted practice and review
+PASS Dashboard previews personalised next steps
+PASS Practice page accepts a recommended topic from the URL
+PASS Revision queue can be filtered to the recommended topic
+PASS Frontend recommendation response type is declared
+PASS Authenticated recommendation page route is registered
+PASS Recommendations are in primary navigation
+PASS Recommendation cards have responsive and dark-mode styles
+PASS Recommendation contract validation runs in CI
+
+34/34 recommendation checks passed
+EXIT=0
+===== scripts/validate_project_workspace.py =====
+PASS - V35 migration creates project table
+PASS - V35 migration creates milestone table
+PASS - Projects are account-owned with cascade cleanup
+PASS - Milestones cascade with parent project
+PASS - Project status is constrained in database
+PASS - Project creation persists the requested initial status
+PASS - Project title and technology are bounded
+PASS - Repository URL only permits HTTP(S)
+PASS - Project count is bounded per account
+PASS - Milestone count is bounded per project
+PASS - Project reads are account-scoped
+PASS - Project writes verify account ownership
+PASS - Milestone writes verify parent and account
+PASS - Summary aggregates project and milestone counts
+PASS - Progress percentage avoids divide by zero
+PASS - Milestone completion records and clears timestamp
+PASS - Project CRUD endpoints exist
+PASS - Milestone endpoints exist
+PASS - Request DTOs use validation
+PASS - Frontend has create and update flows
+PASS - Frontend has delete confirmation
+PASS - Frontend can add, complete and remove milestones
+PASS - Frontend exposes repository links safely
+PASS - Frontend enforces project cap in create UI
+PASS - Authenticated route is registered
+PASS - Navigation links to project workspace
+PASS - CI runs project workspace validator
+Project workspace validation: 27/27 passed
+EXIT=0
+===== scripts/validate_interview_journal.py =====
+PASS V36 migration exists
+PASS account foreign key cascades
+PASS user-scoped schedule index
+PASS database type constraint
+PASS database status constraint
+PASS database confidence constraint
+PASS authenticated identity used
+PASS list query account-scoped
+PASS update query account-scoped
+PASS delete query account-scoped
+PASS 100-entry account limit
+PASS concurrent creates serialize account limit
+PASS bounded role and company fields
+PASS round type validation
+PASS status validation
+PASS confidence validation
+PASS preparation and reflection bounded
+PASS CRUD and summary endpoints
+PASS summary computes confidence and next session
+PASS frontend page calls API
+PASS frontend captures pre- and post-interview data
+PASS frontend offers session types and statuses
+PASS authenticated route registered
+PASS navigation entry registered
+PASS dashboard shortcut added
+PASS feature documentation exists
+PASS CI runs validator
+Interview Journal validation: 27/27 passed
+EXIT=0
+===== scripts/validate_interview_readiness.py =====
+PASS: readiness page exists
+PASS: authenticated route registered
+PASS: route imports readiness page
+PASS: navigation item exists
+PASS: navigation title exists
+PASS: dashboard shortcut exists
+PASS: dashboard endpoint used
+PASS: progress summary endpoint used
+PASS: recommendations endpoint used
+PASS: interview summary endpoint used
+PASS: DSA progress endpoint used
+PASS: quiz history endpoint used
+PASS: dashboard endpoint exists in backend
+PASS: progress summary endpoint exists in backend
+PASS: quiz history endpoint exists in backend
+PASS: interview summary endpoint exists in backend
+PASS: DSA progress endpoint exists in backend
+PASS: partial failures handled
+PASS: no-data dimensions excluded from average
+PASS: mastery denominator uses tracked statuses
+PASS: quiz baseline guarded by attempt count
+PASS: DSA follow-through explicitly labelled
+PASS: confidence scaled from 1–5
+PASS: readiness disclaimer present
+PASS: recommendation next actions linked
+PASS: interview journal linked
+PASS: responsive readiness styling exists
+PASS: CI invokes readiness validator
+Interview readiness checks: 28/28 passed
+EXIT=0
+===== scripts/validate_code_playground.py =====
+PASS: quota migration creates one account-scoped usage row
+PASS: quota table does not persist source, stdin or program output
+PASS: minute and daily quotas reserve atomically under a row lock
+PASS: account deletion removes its standalone quota row
+PASS: playground executions require a current authenticated account and account quota
+PASS: custom input uses the trusted runner as a single isolated execution
+PASS: service fails closed without the isolated runner and maps execution limits
+PASS: playground status requires live runner deployment readiness rather than URL/token configuration alone
+PASS: Python source is syntax-compiled without evaluating learner statements
+PASS: Python learner programs run without loading system site packages
+PASS: JavaScript source is syntax-checked before execution
+PASS: interpreter syntax failures return a compile verdict rather than a runtime verdict
+PASS: runner readiness probe uses HTTPS client, a bounded response and the private service token
+PASS: playground enables execution only for an explicit ready response
+PASS: source and stdin are byte-bounded and NUL-checked
+PASS: runner status and standalone run endpoints are present
+PASS: playground endpoint is covered by authenticated-by-default API security
+PASS: runner client requires HTTPS and does not execute learner code in the API
+PASS: authenticated frontend route and navigation entry are present
+PASS: frontend supports run, stdin and source download
+PASS: source download is generated locally in the browser
+PASS: both the Run button and keyboard shortcut enforce runner readiness and input limits
+PASS: editor supports keyboard run and indentation shortcuts
+Code Playground static validation passed (23 checks).
+EXIT=0
+===== scripts/validate_dsa_platform.py =====
+Codivara DSA static contracts: 147 passed, 0 failed
+This validates source structure and policy only; Maven/MySQL/Docker runtime tests remain separate.
+EXIT=0
+===== scripts/validate_dsa_code_judge.py =====
+Codivara DSA code-judge static contracts: 126 passed, 0 failed
+This is static contract validation only; trusted-runner and runtime sandbox verification remain pending.
+EXIT=0
+===== scripts/validate_dsa_practice_feedback.py =====
+PASS: DSA topic page is enhanced in place
+PASS: progressive hint state is per exercise
+PASS: one hint revealed per action
+PASS: hint disclosure is capped at available hints
+PASS: revealed hints are sliced progressively
+PASS: hint count is visible
+PASS: all hints state disables further reveal
+PASS: attempt count is displayed
+PASS: attempt record uses existing endpoint
+PASS: attempt history uses existing endpoint
+PASS: attempt history is scoped to signed-in user in backend
+PASS: attempt writes are scoped to signed-in user
+PASS: solution still requires recorded attempt
+PASS: solution button remains disabled before attempt
+PASS: self-reported IDE practice is explicitly labelled
+PASS: IDE practice is not represented as judge verdict
+PASS: judge panel remains integrated
+PASS: judge panel remains a separate capability
+PASS: feedback notice has accessible status role
+PASS: progressive hints have theme-aware styles
+PASS: attempt feedback has styles
+PASS: no new DSA API endpoint added
+PASS: no DSA-table migration added after the existing DSA schema series
+PASS: existing DSA topic route preserved
+PASS: validator runs in CI
+PASS: judge feedback is included in existing exercise history API
+PASS: judge history query is account-scoped
+PASS: topic aggregate counts accepted exercises separately
+PASS: infrastructure runner failures are excluded from learning counts
+PASS: latest completed judge verdict timestamp is available
+PASS: self-reported attempts remain independent of judge submissions
+PASS: accepted feedback recommends complexity review
+PASS: non-accepted feedback suggests boundary-case revision
+PASS: topic summary explains judge-only counting semantics
+PASS: mastery summary and per-exercise feedback are accessible
+PASS: topic mastery summary has responsive styles
+PASS: judge learning feedback has distinct accepted and revision styles
+DSA practice feedback checks: 37/37 passed
+EXIT=0
+===== scripts/validate_runner_infrastructure.py =====
+Codivara runner infrastructure validation: 108 checks passed, 0 failed
+Static checks do not prove live cluster enforcement, image provenance or hostile-workload isolation.
+EXIT=0
+===== scripts/validate_dsa_implementation_coverage.py =====
+DSA implementation coverage: 561 checks passed, 0 failed
+36/36 topics have Python, Java 21, C++20 and Node.js 22 source variants; 144 fixtures remain DRAFT pending human review. Historical Python 3.13 labels are preserved where seeded in V11.
+EXIT=0
+===== scripts/validate_dsa_judge_candidate_coverage.py =====
+Codivara DSA judge candidate coverage: 595 checks passed, 0 failed
+70 executable candidates have draft-only judge scaffolds; the 2 explanation-only algorithm-analysis exercises are excluded.
+Every imported or seeded testcase still requires independent administrator review; no config is READY.
+EXIT=0
+===== scripts/validate_dsa_judge_migration.py =====
+Codivara DSA judge migration validation: 1820 checks passed, 0 failed
+V16: 70 hidden DRAFT boundary cases; V17/V18: 48 DRAFT/PENDING four-language implementations; V19: five clarified DRAFT tree contracts; V20: 70 hidden DRAFT stress cases; V21: 70 hidden DRAFT edge cases plus 18 DRAFT contract clarifications; V22: 72 additional DRAFT/PENDING four-language implementations; V32: 70 additional hidden DRAFT regression cases; no approval or publication actions.
+EXIT=0
+===== scripts/audit_dsa_content_quality.py =====
+DSA content quality structure: 1445 checks passed, 0 failed
+Coverage: 36 lessons (all 36 now have V23/V24/V25 reasoning expansions), 72 exercises (70 machine-I/O candidates; 2 explanation-only), 36 expanded interview guides.
+This is a structural/editorial completeness audit only; sources and every technical claim still require human review. All records remain DRAFT.
+EXIT=0
+
+TOTAL_SCRIPTS=27 FAIL_OR_TIMEOUT=3

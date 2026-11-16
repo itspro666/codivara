@@ -1,0 +1,99 @@
+{
+  "validator": "validate_kotlin_track_authoring_v65.py",
+  "result": "PASS",
+  "topic_count": 12,
+  "record_count": 36,
+  "min_words": 627,
+  "median_words": 785,
+  "duplicate_reference_examples": 0,
+  "compiler": "kotlinc-jvm 1.9.0",
+  "runtime": "OpenJDK 21.0.12",
+  "smoke_tests": [
+    {
+      "topic": "coroutines-cancellation-and-structured-concurrency",
+      "status": "NOT_RUN",
+      "reason": "Requires kotlinx-coroutines dependency; no standalone dependency resolution assumed."
+    },
+    {
+      "topic": "multiplatform-source-sets-and-tooling",
+      "status": "NOT_RUN",
+      "reason": "Expect/actual source-set compilation requires a configured multiplatform Gradle build."
+    },
+    {
+      "topic": "toolchain-syntax-and-kotlin-project-model",
+      "status": "NOT_RUN",
+      "reason": "This is a Gradle Kotlin DSL build file, not a Kotlin source file."
+    },
+    {
+      "topic": "classes-objects-data-classes-and-inheritance",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "500\nemail:ops@example.test\n",
+      "stderr": ""
+    },
+    {
+      "topic": "collections-sequences-and-higher-order-functions",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "{A=125, B=80}\n",
+      "stderr": ""
+    },
+    {
+      "topic": "exceptions-scope-functions-and-dsls",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "configured 127.0.0.1:9090\n",
+      "stderr": ""
+    },
+    {
+      "topic": "functions-default-arguments-and-lambdas",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "Welcome, Kotlin\n7\n",
+      "stderr": ""
+    },
+    {
+      "topic": "generics-variance-and-type-erasure",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "[Ada, Lin]\n9\nx\n",
+      "stderr": ""
+    },
+    {
+      "topic": "interfaces-delegation-and-sealed-hierarchies",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "250 cents\n",
+      "stderr": ""
+    },
+    {
+      "topic": "java-interoperability-and-jvm-behavior",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "Ada\n",
+      "stderr": ""
+    },
+    {
+      "topic": "null-safety-and-type-checks",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "Ada\nAnonymous\nAnonymous\n",
+      "stderr": ""
+    },
+    {
+      "topic": "variables-types-operators-and-control-flow",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "95: excellent\n72: pass\n41: retry\n120: invalid\n",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "Kotlin 1.9.0 smoke tests do not certify Kotlin 2.x baseline.",
+    "Coroutines sample not executed because kotlinx-coroutines dependency was not resolved.",
+    "Gradle DSL sample not executed as a standalone Kotlin program.",
+    "Multiplatform expect/actual sample not built through KMP Gradle plugin.",
+    "No independent source-claim or editorial review.",
+    "All records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

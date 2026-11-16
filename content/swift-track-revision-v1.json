@@ -1,0 +1,20 @@
+{
+  "revision": "swift-track-revision-v2-v69",
+  "language": "Swift",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_CLAIM_TO_SOURCE_REVIEW",
+  "exactSourceSectionReview": "PENDING_MANUAL_CANONICAL_PAGE_CHECK",
+  "trustedRunnerExecution": "PENDING",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "localToolchain": "Swift 6.2.1 / swiftc 6.2.1 / x86_64-unknown-linux-gnu",
+  "compileRuntimeChecks": "PASS_LOCAL_SWIFT_6_2_1_COMPILE_AND_RUNTIME_12_OF_12_NOT_TRUSTED_RUNNER",
+  "notes": "V69 replaces reusable Swift starter scaffolds with topic-specific first-draft records. Twelve unique reference specimens compiled and ran with Swift 6.2.1 on x86_64 Linux; a clean SwiftPM test passed one assertion. Local evidence is not trusted-runner approval or Apple platform validation."
+}

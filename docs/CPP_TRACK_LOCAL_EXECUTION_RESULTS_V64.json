@@ -1,0 +1,122 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "standard_mode": "-std=c++20",
+  "flags": [
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "results": [
+    {
+      "topic": "classes-constructors-destructors-and-raii",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "source_sha256": "28bf7fcdbc715bc5e52d9827476e807df74af0a44a713efd2a21107e9f1b8691"
+    },
+    {
+      "topic": "compilation-translation-units-and-build-model",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "Hello, Ada\n",
+      "stderr": "",
+      "source_sha256": "7917cce35e874b6c6bc6d0b366ea734432e5e9c8843e706419fef812bbd75275"
+    },
+    {
+      "topic": "concurrency-and-memory-model",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "2000\n",
+      "stderr": "",
+      "source_sha256": "ce971c6d6b6936458dfe41878f3272ab30c41b976e649ed2bbb5d4dc0807e46c"
+    },
+    {
+      "topic": "exceptions-error-handling-and-resource-safety",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "source_sha256": "2de051b6210010d9984e3838a9ff79d8317013929c9211187a4944ca2635779b"
+    },
+    {
+      "topic": "inheritance-polymorphism-and-virtual-dispatch",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "12\n",
+      "stderr": "",
+      "source_sha256": "0f9d8e7b0845447ca9dbb3292867058eb102aa4b9e4f3ab385f9903747a2bf5d"
+    },
+    {
+      "topic": "lambdas-ranges-and-modern-c-features",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "4 16 36 \n",
+      "stderr": "",
+      "source_sha256": "21c71f9b4ad12aed68bb69f969dce03256ee225be83491ff05995f03488d46cb"
+    },
+    {
+      "topic": "move-semantics-and-value-categories",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "codivara\n",
+      "stderr": "",
+      "source_sha256": "4e6ac02be529beddc4e0135c6fd8ae914f657bde221505c6ef0c6c624cbbe374"
+    },
+    {
+      "topic": "references-pointers-and-object-lifetime",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "source_sha256": "0cbadd6a25070e37c5c4dc4f19992ff56d291973475a7d79ae9e1aabcbfa1ead"
+    },
+    {
+      "topic": "stl-containers-iterators-and-algorithms",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "2 5 7 9 \n",
+      "stderr": "",
+      "source_sha256": "67aefbaed0dc5d778be20336a6b244a463e08ee2afe3bd76f6a2f3ea1d6055e0"
+    },
+    {
+      "topic": "templates-concepts-and-generic-programming",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "10\n",
+      "stderr": "",
+      "source_sha256": "d894ee326cb87843a0de11884937f8d6c02be537232bae5e2da2968e0e044def"
+    },
+    {
+      "topic": "types-initialization-and-expressions",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "1.5 1\n",
+      "stderr": "",
+      "source_sha256": "c1c0959eda52e7ed80e27942aeecf2f8d353303194977f2b4f7d77766b5469ad"
+    },
+    {
+      "topic": "undefined-behavior-optimization-and-tooling",
+      "status": "PASS",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "limit reached; refusing increment\n",
+      "stderr": "",
+      "source_sha256": "8d1cd2d560b1faa0f68f059aa05333cb4869b3319ed06ccaa9e4c2a79e8980ae"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "scope": "Local compile-and-run smoke checks for one authored reference specimen per topic. Multi-translation-unit example was built from separate source/header files. These checks do not prove complete topic correctness, portability, sanitizer cleanliness, published-standard clause alignment, independent review or trusted-runner approval."
+}

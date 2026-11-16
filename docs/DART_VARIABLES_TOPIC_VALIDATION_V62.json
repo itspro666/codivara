@@ -1,0 +1,34 @@
+{
+  "validator": "validate_dart_variables_topic_v62.py",
+  "result": "PASS",
+  "records": {
+    "reference.md": {
+      "bytes": 10926,
+      "words": 1548,
+      "code_blocks": 6,
+      "sha256": "511536c78acf7d4d9f8b80e7a118fac5e1a3369057ca6d876c444d0b4208d524",
+      "missing_headings": [],
+      "scaffold_matches": [],
+      "draft_and_unpublished": true
+    },
+    "tutorial.md": {
+      "bytes": 7273,
+      "words": 993,
+      "code_blocks": 5,
+      "sha256": "c0978236d7bc47762da69538907da1de4b51ded5b77528c4eacf9e604bc43f42",
+      "missing_headings": [],
+      "scaffold_matches": [],
+      "draft_and_unpublished": true
+    },
+    "interview.md": {
+      "bytes": 8404,
+      "words": 1175,
+      "code_blocks": 1,
+      "sha256": "b09ad7cfda16d72a6a98619cf1c5ae1d6962a6e875757d91930a8b7292d9424a",
+      "missing_headings": [],
+      "scaffold_matches": [],
+      "draft_and_unpublished": true
+    }
+  },
+  "scope": "3 Dart records; content/static structure only; no Dart compilation or runtime assertion"
+}

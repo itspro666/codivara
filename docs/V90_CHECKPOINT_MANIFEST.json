@@ -1,0 +1,33 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V90 canonical Host-header hardening at production TLS edge",
+  "baseline": "V89 production TLS reverse-proxy deployment guidance",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V90-CANONICAL-HOST-HEADER-HARDENING.zip",
+  "source_file_count_excluding_manifest": 1560,
+  "file_count_including_manifest": 1561,
+  "source_tree_content_digest_before_manifest": "187a7edbd8562d95a44027a9974399662df1f1e47fb994cb6bfb5ba37798632b",
+  "v89_baseline_path_count": 1557,
+  "v89_missing_paths": [],
+  "v89_changed_existing_paths": [
+    "deploy/nginx/codivara.conf.example",
+    "docs/PRODUCTION_DEPLOYMENT_NETWORK.md",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "scripts/validate_production_tls_proxy_v89.py"
+  ],
+  "new_paths_since_v89_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V90.md",
+    "docs/SESSION_PROGRESS_V90.md",
+    "scripts/build_codivara_v90_checkpoint.py"
+  ],
+  "new_paths_since_v89_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V90.md",
+    "docs/SESSION_PROGRESS_V90.md",
+    "docs/V90_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v90_checkpoint.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V90.md"
+}

@@ -1,0 +1,298 @@
+{
+  "revision": "ruby-track-source-mapping-v3-v72",
+  "language": "Ruby",
+  "sourceEdition": "Official Ruby 3.3 versioned documentation is used for all Ruby track topic-level language/API references. The curriculum remains a conservative Ruby 3.3-compatible syntax and standard-library target, matching the existing Ruby 3.3.8 local smoke-test runtime. This is not a claim that Ruby 3.3 is the newest stable release: official release information checked 2026-11-16 lists Ruby 4.0.9 as current stable and Ruby 3.3.13 in security maintenance. Ruby 4.0/4.1 features are outside this track baseline unless separately labelled and tested.",
+  "accessedOn": "2026-11-16",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "ruby-installation-irb-and-script-execution": [
+      {
+        "title": "Ruby 3.3 — Ruby Syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax_rdoc.html",
+        "section": "Ruby syntax guide and language-reference navigation; Ruby syntax guide and language-reference navigation; Ruby syntax guide and language-reference navigation."
+      },
+      {
+        "title": "Ruby releases",
+        "url": "https://www.ruby-lang.org/en/downloads/",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Ruby options",
+        "url": "https://docs.ruby-lang.org/en/3.3/ruby/options_md.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "IRB",
+        "url": "https://docs.ruby-lang.org/en/3.3/IRB.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Ruby 3.3 — Documentation and getting started index",
+        "url": "https://docs.ruby-lang.org/en/3.3/",
+        "section": "Official documentation entry point; Getting Started, language syntax and implementation/toolchain links."
+      }
+    ],
+    "objects-literals-variables-and-expressions": [
+      {
+        "title": "Ruby 3.3 — Literals",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/literals_rdoc.html",
+        "section": "Numeric, string, array, hash and other literal forms; Numeric, string, array, hash and other literal forms; Numeric, string, array, hash and other literal forms."
+      },
+      {
+        "title": "Ruby syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Object / Object / Ruby 3.3 — Object",
+        "url": "https://docs.ruby-lang.org/en/3.3/Object.html",
+        "section": "Official documentation; Official documentation; Object model and common object behavior."
+      },
+      {
+        "title": "String",
+        "url": "https://docs.ruby-lang.org/en/3.3/String.html",
+        "section": "Official documentation"
+      }
+    ],
+    "control-flow-methods-and-blocks": [
+      {
+        "title": "Ruby 3.3 — Ruby Syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax_rdoc.html",
+        "section": "Methods and calling methods syntax; Methods and calling methods syntax; Methods and calling methods syntax."
+      },
+      {
+        "title": "Control expressions / Control expressions / Ruby 3.3 — Control expressions",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/control_expressions_rdoc.html",
+        "section": "Official documentation; Official documentation; if/unless, loops, break/next and control expressions."
+      },
+      {
+        "title": "Method definitions",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/methods_rdoc.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Kernel",
+        "url": "https://docs.ruby-lang.org/en/3.3/Kernel.html",
+        "section": "Official documentation"
+      }
+    ],
+    "arrays-hashes-ranges-and-enumerables": [
+      {
+        "title": "Array / Array / Ruby 3.3 — Array",
+        "url": "https://docs.ruby-lang.org/en/3.3/Array.html",
+        "section": "Official documentation; Official documentation; Array operations and indexing."
+      },
+      {
+        "title": "Hash / Hash / Ruby 3.3 — Hash",
+        "url": "https://docs.ruby-lang.org/en/3.3/Hash.html",
+        "section": "Official documentation; Official documentation; Key/value collection semantics."
+      },
+      {
+        "title": "Range",
+        "url": "https://docs.ruby-lang.org/en/3.3/Range.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Enumerable / Enumerable / Ruby 3.3 — Enumerable",
+        "url": "https://docs.ruby-lang.org/en/3.3/Enumerable.html",
+        "section": "Official documentation; Official documentation; Enumerable traversal and transformation methods."
+      }
+    ],
+    "classes-modules-and-mixins": [
+      {
+        "title": "Class and module syntax / Class and module syntax / Ruby 3.3 — Modules and classes syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/modules_and_classes_rdoc.html",
+        "section": "Official documentation; Official documentation; Class/module definitions and inheritance syntax."
+      },
+      {
+        "title": "Module / Module / Ruby 3.3 — Module",
+        "url": "https://docs.ruby-lang.org/en/3.3/Module.html",
+        "section": "Official documentation; Official documentation; Module composition and inclusion/prepending."
+      },
+      {
+        "title": "Class",
+        "url": "https://docs.ruby-lang.org/en/3.3/Class.html",
+        "section": "Official documentation"
+      }
+    ],
+    "inheritance-method-lookup-and-visibility": [
+      {
+        "title": "Ruby 3.3 — Class",
+        "url": "https://docs.ruby-lang.org/en/3.3/Class.html",
+        "section": "Class objects and inheritance; Class objects and inheritance; Class objects and inheritance."
+      },
+      {
+        "title": "Method calls and super",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/calling_methods_rdoc.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Module ancestors",
+        "url": "https://docs.ruby-lang.org/en/3.3/Module.html#method-i-ancestors",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Modules and classes / Modules and classes / Ruby 3.3 — Modules and classes syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/modules_and_classes_rdoc.html",
+        "section": "Official documentation; Official documentation; Inheritance and visibility in class/module definitions."
+      }
+    ],
+    "blocks-procs-lambdas-and-closures": [
+      {
+        "title": "Ruby 3.3 — Ruby Syntax",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax_rdoc.html",
+        "section": "Block argument and method-call syntax; Block argument and method-call syntax; Block argument and method-call syntax."
+      },
+      {
+        "title": "Proc / Proc / Ruby 3.3 — Proc",
+        "url": "https://docs.ruby-lang.org/en/3.3/Proc.html",
+        "section": "Official documentation; Official documentation; Proc objects, lambdas and closure behavior."
+      },
+      {
+        "title": "Method",
+        "url": "https://docs.ruby-lang.org/en/3.3/Method.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Calling methods",
+        "url": "https://docs.ruby-lang.org/en/3.3/syntax/calling_methods_rdoc.html",
+        "section": "Official documentation"
+      }
+    ],
+    "exceptions-files-and-resource-handling": [
+      {
+        "title": "Exception / Exception / Ruby 3.3 — Exception",
+        "url": "https://docs.ruby-lang.org/en/3.3/Exception.html",
+        "section": "Official documentation; Official documentation; Exception hierarchy and rescue/raise semantics."
+      },
+      {
+        "title": "Kernel",
+        "url": "https://docs.ruby-lang.org/en/3.3/Kernel.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "File / File / Ruby 3.3 — File",
+        "url": "https://docs.ruby-lang.org/en/3.3/File.html",
+        "section": "Official documentation; Official documentation; File operations and resource handling."
+      },
+      {
+        "title": "IO",
+        "url": "https://docs.ruby-lang.org/en/3.3/IO.html",
+        "section": "Official documentation"
+      }
+    ],
+    "symbols-reflection-and-metaprogramming": [
+      {
+        "title": "Ruby 3.3 — Method",
+        "url": "https://docs.ruby-lang.org/en/3.3/Method.html",
+        "section": "Bound/unbound method reflection and invocation; Bound/unbound method reflection and invocation; Bound/unbound method reflection and invocation."
+      },
+      {
+        "title": "Symbol / Symbol / Ruby 3.3 — Symbol",
+        "url": "https://docs.ruby-lang.org/en/3.3/Symbol.html",
+        "section": "Official documentation; Official documentation; Symbol objects and identifier values."
+      },
+      {
+        "title": "Module reflection",
+        "url": "https://docs.ruby-lang.org/en/3.3/Module.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Object dispatch / Object dispatch / Ruby 3.3 — Object",
+        "url": "https://docs.ruby-lang.org/en/3.3/Object.html",
+        "section": "Official documentation; Official documentation; Object introspection and reflective methods."
+      },
+      {
+        "title": "Kernel eval",
+        "url": "https://docs.ruby-lang.org/en/3.3/Kernel.html",
+        "section": "Official documentation"
+      }
+    ],
+    "fibers-threads-and-concurrency-model": [
+      {
+        "title": "Thread / Thread / Ruby 3.3 — Thread",
+        "url": "https://docs.ruby-lang.org/en/3.3/Thread.html",
+        "section": "Official documentation; Official documentation; Thread execution and synchronization primitives."
+      },
+      {
+        "title": "Fiber / Fiber / Ruby 3.3 — Fiber",
+        "url": "https://docs.ruby-lang.org/en/3.3/Fiber.html",
+        "section": "Official documentation; Official documentation; Fiber scheduling and cooperative execution."
+      },
+      {
+        "title": "Queue",
+        "url": "https://docs.ruby-lang.org/en/3.3/Thread/Queue.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Ractor",
+        "url": "https://docs.ruby-lang.org/en/3.3/Ractor.html",
+        "section": "Official documentation"
+      }
+    ],
+    "gems-bundler-and-project-structure": [
+      {
+        "title": "RubyGems — Command Reference",
+        "url": "https://guides.rubygems.org/command-reference/",
+        "section": "gem command-line workflow and gem management; gem command-line workflow and gem management; gem command-line workflow and gem management."
+      },
+      {
+        "title": "Bundler — Getting Started",
+        "url": "https://guides.rubygems.org/getting_started/",
+        "section": "Gemfile, dependency resolution and bundle execution; Gemfile, dependency resolution and bundle execution; Gemfile, dependency resolution and bundle execution."
+      },
+      {
+        "title": "Bundler guide",
+        "url": "https://guides.rubygems.org/using_bundler_in_applications/",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Gemfile reference",
+        "url": "https://guides.rubygems.org/gemfile/",
+        "section": "Official documentation"
+      },
+      {
+        "title": "RubyGems guides",
+        "url": "https://guides.rubygems.org/",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Kernel require",
+        "url": "https://docs.ruby-lang.org/en/3.3/Kernel.html#method-i-require",
+        "section": "Official documentation"
+      }
+    ],
+    "testing-profiling-and-performance": [
+      {
+        "title": "Ruby 3.3 — GC",
+        "url": "https://docs.ruby-lang.org/en/3.3/GC.html",
+        "section": "Garbage collector diagnostics and tuning interfaces; Garbage collector diagnostics and tuning interfaces; Garbage collector diagnostics and tuning interfaces."
+      },
+      {
+        "title": "Minitest",
+        "url": "https://docs.ruby-lang.org/en/3.3/standard_library_rdoc.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Benchmark",
+        "url": "https://docs.ruby-lang.org/en/3.3/Benchmark.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Ruby profiler",
+        "url": "https://docs.ruby-lang.org/en/3.3/GC/Profiler.html",
+        "section": "Official documentation"
+      },
+      {
+        "title": "Ruby 3.3 — Documentation index",
+        "url": "https://docs.ruby-lang.org/en/3.3/",
+        "section": "Official Ruby documentation index links Testing Ruby and standard-library documentation."
+      }
+    ]
+  },
+  "notes": "All 12 Ruby topics now use versioned Ruby 3.3 documentation URLs where a Ruby API/language page is used; Bundler and RubyGems references remain their official unversioned guides. Ruby 3.3 is intentionally retained as a compatibility baseline, not presented as latest stable. Exact claim-level review remains pending beyond the sampled Ruby topics. This is not independent editorial approval and does not certify runtime/platform compatibility or licensing.",
+  "bodyVerification": "Ruby 3.3.8 CLI syntax and runtime smoke tests previously passed for 12/12 reference specimens. The current Ruby stable release is 4.0.9; Ruby 3.3.13 is the current 3.3 security-maintenance patch as of 2026-11-16. Ruby 3.3.13, Ruby 3.4, Ruby 4.0, Ruby 4.1 preview, other implementations and platforms were not run in this V72 environment. This mapping aligns curriculum compatibility target, mapped docs and historical local test runtime; it does not claim current stable-version targeting.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

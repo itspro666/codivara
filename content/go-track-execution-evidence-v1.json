@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "scope": "12 Go learning-track example packages",
+  "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+  "publicationEligible": false,
+  "toolchain": "go1.23.2 linux/amd64",
+  "reason": "The installed local compiler is Go 1.23.2, while the curriculum references the Go 1.27 specification. These local checks are not trusted-runner execution and do not prove Go 1.27 behavior.",
+  "results": {
+    "go-toolchain-workspace-and-package-structure": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "1c8ca56b6496456f603ad3a7d89b63490ecc47b74c01e1d965626fb88803f0cb",
+        "main.go": "aea35d953e0d73eb1742fa2138f261ee5b26a62e3dc03dbb51a8df7c4fbf2652"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "toolchain=go1.23.2\ntarget=linux/amd64\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "This is a complete module entry point. The module path identifies the module to the Go toolchain; the `main` package and `main` function define an executable. `runtime.Version` reports the compiler toolchain used to build the program, while GOOS/GOARCH describe the target. The `go` directive declares the minimum language/module compatibility line; it is not a command to install that toolchain."
+    },
+    "declarations-types-and-zero-values": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "5692494904f6d7dc148e572c6dc013fcc5ff760ea916c223d02a5cb20c14ce2f",
+        "main.go": "94361ebe5e06627f4849327e7216f5c50c00c25067ffae89cc4254cd7ab6ce30"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "zero=0,\"\",false,[],map[],{ID:0 Name: Active:false}\ninferred=int:42\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "The `var` declarations show each type’s zero value: numeric zero, empty string, false, nil slice, nil map and a struct whose fields are zero-valued. A nil map can be read but must be initialized before assignment. Short declaration (`:=`) infers a type from the right-hand expression and is valid inside functions."
+    },
+    "control-flow-functions-and-multiple-returns": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "956d80b280dddb44f450d4ed980e3155bdeae8ab0258b502d698dff02bcdd95b",
+        "main.go": "a2522a8105c4f5208108f25acb9942c6a17e08f33412bbea7d8e966247b5b54a"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "large total: 24\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "The function returns two values: a result and an error. Callers must inspect the error before relying on the result. The `for range` loop iterates over the slice; the expressionless `switch` selects the first matching case. The nil-slice and negative-value checks are explicit domain policies, not automatic Go runtime validation."
+    },
+    "arrays-slices-maps-and-strings": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "4c2eeb511d756821c5bd3187b7344be4a5fde5a6c0cb745005a5b736f3299128",
+        "main.go": "48a103d823c0dc5099588dc63b9b1553f7f276e6ddff9bb564af66c7a8360a52"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "array=[12 7 5] copied=[99 7 5]\nslice=[99 7 5] view=[99 7]\nmap=0 present=false\nstring_bytes=5 runes=4 valid=true\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "Arrays have a fixed length and assignment copies the array. A slice is a descriptor over an underlying array, so changing an element through a subslice can change the original slice. Map lookup’s second result distinguishes a missing key from a stored zero value. String length counts bytes; rune count counts UTF-8 code points, not user-perceived grapheme clusters."
+    },
+    "structs-methods-and-embedding": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "5e64744a7b88b1ebdb3c355b8194cefbb668881b31e7316263191b4d5207ade6",
+        "main.go": "f51fec848bc39a9ff24e908ae7508d0bc8ea3025d57fd8d1d06cd994444c101c"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "owner:system total=40\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "Embedding `Audit` promotes its exported method into the selector set of `Order`, so `order.OwnerLabel()` is available. It is composition, not class inheritance. `ApplyDiscount` has a pointer receiver because it mutates the order; the method guards the domain boundary rather than allowing a negative total."
+    },
+    "interfaces-and-type-assertions": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "15493427b4af388d275973522c71cae7773e1879550d2996313ddef4d5c41ff5",
+        "main.go": "190a3d4a95223ac304b05e4d536bfcb1987b6c6f1cc38dcf02687d00d4287532"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "email:ops@example.test\nasserted=true address=ops@example.test\nemail destination: ops@example.test\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "A type implements an interface implicitly by providing its method set. The comma-ok assertion avoids a panic when the dynamic value is not the requested concrete type. A type switch branches on the dynamic type; a nil interface and an interface containing a typed nil pointer are distinct states and should be tested explicitly in production APIs."
+    },
+    "errors-panic-and-recover": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "65fd0b4ee2f5082066ed141197f64997a7b7c47c3e3c475147abefc60f207ee0",
+        "main.go": "cbd14eedf755d1f7ed014c6e93d0f40df20617f99d23f027d360f79aaaf0c8de"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "quantity=12 err=<nil>\ninvalid=true\nboundary: recovered panic at process boundary: unexpected state\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "Expected failures are returned as `error` values and wrapped with `%w` so callers can inspect causes using `errors.Is` or `errors.As`. `panic`/`recover` are shown only at an explicit boundary; ordinary validation and operational failures should remain returned errors. `recover` works only from a deferred function in the panicking goroutine."
+    },
+    "packages-modules-and-dependency-management": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "a4f04d29bea9f684705c21055d14eef00ac7004160eda7d3751ba11b07a1ac4d",
+        "main.go": "66e932fa23727761127add54ae3ee8912b716431ac25ce94c610819df55e9ed8",
+        "money/money.go": "3f8e86baa945c349057171c0001fd86930554ba40e7a377b156cf0671ee20d13"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "$12.50\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "A module is the dependency/versioning unit declared by `go.mod`; packages are directories of Go source files with one package name. The `money` package is imported by its module-qualified path. Exported identifiers begin with an uppercase letter. The example uses a local package so the module layout is reproducible without fetching third-party dependencies."
+    },
+    "goroutines-channels-and-select": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "385c26ee37634cc79c155aaf24940fb8178d7ccdecfae8744e66d9800cad1062",
+        "main.go": "104d69626fea96eeb96a01d3739e169c5fc8cc9bd8cc61ed342f9748417aa5e2"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "sum: 10\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "The goroutine computes independently and communicates its result through a channel. The buffered channel allows the worker to send even if the receiver has not yet been scheduled. `select` waits for one ready communication or the timeout. The timeout is a defensive bound; it is not a guarantee of scheduling fairness or a substitute for cancellation in a long-lived service."
+    },
+    "synchronization-and-memory-model": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "-race",
+        "."
+      ],
+      "files": {
+        "go.mod": "73a764bc4278b74b17540bd959a88c93f043d425c874fc6c0fbf06343ad4c023",
+        "main.go": "13a8b93e8b42f703571233c410245676c902d0a092b0ef307fde8bb52a3ce9f7"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "total: 3\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run -race .",
+      "lesson": "The mutex serializes concurrent writes to `total`; WaitGroup coordinates completion before the final read. Without the lock, concurrent increments would race. The Go memory model requires synchronization for shared mutable state; use channels or synchronization primitives and verify race-sensitive code with the race detector."
+    },
+    "context-networking-and-standard-library": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "run",
+        "."
+      ],
+      "files": {
+        "go.mod": "940dcedf03dc1b322103d269d9f23f484efa6974a56d763426af3c2a94d624d0",
+        "main.go": "8a57eb4ce95705ebeb7721ea6b03a5edd1571dfc634b23c7cfdd142395ae6ca2"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "payload=request endpoint=127.0.0.1:8080\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go run .",
+      "lesson": "`context` carries cancellation/deadline signals across API boundaries; callers should pass it explicitly rather than storing it in long-lived structs. `net.Pipe` creates a synchronous in-memory full-duplex connection, so this example demonstrates connection I/O without external network access. `SplitHostPort` parses a host:port endpoint; it does not establish a network connection."
+    },
+    "testing-profiling-and-tooling": {
+      "toolchain": "Go",
+      "toolchainVersion": "go1.23.2",
+      "platform": "linux/amd64",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-cover",
+        "./..."
+      ],
+      "files": {
+        "go.mod": "2423fb2537981d201627486b8273878b76f44850fce53fa0ac7a3842dd9546dc",
+        "billing.go": "667f1fd63dce4b8cb0c66d3d3a43d6ed7fba3964d52c000dd533a90e0f63c71f",
+        "billing_test.go": "3f48b581d534411139e277c9ed728f63f88a522b79bb68854c65669eab98731d"
+      },
+      "executionScope": "local development environment; not a trusted runner or security sandbox",
+      "networkRestricted": false,
+      "stdout": "ok  \texample.com/codivara/testing\t1.011s\tcoverage: 100.0% of statements\n",
+      "stderr": "",
+      "exitCode": 0,
+      "executionStatus": "PASSED_LOCAL_ONLY",
+      "evidenceOrigin": "LOCAL_EXECUTION_NOT_TRUSTED_RUNNER",
+      "runInstruction": "go test -race -cover ./...",
+      "lesson": "The `_test.go` file uses Go’s built-in testing package and table-driven subtests. `go test -race -cover ./...` executes tests with race detection and reports statement coverage. `go test -bench . -benchmem` runs the benchmark and reports allocation metrics; benchmark numbers are machine- and toolchain-specific and must not be generalized without controlled measurements."
+    }
+  }
+}

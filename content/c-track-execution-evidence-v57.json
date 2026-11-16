@@ -1,0 +1,167 @@
+{
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "standard": "C17",
+  "flags": [
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "scope": "One extracted reference example per C topic. The multi-translation-unit topic was built with its separate add.c lab fixture, executed, and tested for missing/duplicate external definitions. Additional ASan/UBSan checks cover five representative topics. These are local checks, not trusted-runner or production evidence.",
+  "results": [
+    {
+      "topic": "arrays-strings-and-pointer-arithmetic",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "4 8 15 16 \nlen=5",
+      "stderr": "",
+      "source_sha256": "4e78336c121212f744d63ee69a89aab848cba25a3af07c358b811520d05a5e0c"
+    },
+    {
+      "topic": "build-systems-debugging-and-sanitizers",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "build probe: C17",
+      "stderr": "",
+      "source_sha256": "60209b156c75a64faaecdb194cb610818e4e02b514067f8a79118538fedc4dc2"
+    },
+    {
+      "topic": "compilation-model-and-translation-units",
+      "compile": "PASS",
+      "run": "PASS",
+      "multi_translation_unit": {
+        "linked_fixture": "PASS",
+        "run": "PASS",
+        "stdout": "5",
+        "missing_definition_rejected": true,
+        "duplicate_definition_rejected": true
+      },
+      "source_sha256": "fd985dcb8f99e2fcecfa6740ce1becc492c8f1ed5c2eb79ad59bd0970a55867f"
+    },
+    {
+      "topic": "dynamic-allocation-and-object-lifetime",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "0 10 20 30",
+      "stderr": "",
+      "source_sha256": "8d0cf5cb98a7a32ea5d16c02db18c454dc777a833b035351776d6c08cb57793f"
+    },
+    {
+      "topic": "expressions-operators-and-control-flow",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "short-circuited safely\n0 1 2",
+      "stderr": "",
+      "source_sha256": "3f91786fa51b06c9a67257db367b3a96f1082b256deaac748c8610ee3755f65d"
+    },
+    {
+      "topic": "file-i-o-and-standard-library",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "source_sha256": "e704ec5b004d67ca6597f6225a08131a48e7988336a5bd201995549219304620"
+    },
+    {
+      "topic": "function-pointers-and-callbacks",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "12",
+      "stderr": "",
+      "source_sha256": "f7aa11eeb4935523d5c8a44bbdc0653369f0a4bc0c1b6bf0f68dc61a309471f4"
+    },
+    {
+      "topic": "functions-linkage-and-storage-duration",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "9",
+      "stderr": "",
+      "source_sha256": "2dbc39bbda4418ca4474453813a4a094343aa01ff0394f26a9d866dda15dff2a"
+    },
+    {
+      "topic": "preprocessor-headers-and-macros",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "macro=16 function=16",
+      "stderr": "",
+      "source_sha256": "1432c956f2a8a40f071f5a753c016afb1c520fec50858191641c36b785b80bf6"
+    },
+    {
+      "topic": "structs-unions-enums-and-bit-fields",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "7 1 19.50 first-byte=52",
+      "stderr": "",
+      "source_sha256": "cceaa8d8d4ff67dad2d560793ed29bad2e8f23a08e4181bf2a0b1eedc1199821"
+    },
+    {
+      "topic": "types-declarations-and-conversions",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "wrapped=4 comparison=1",
+      "stderr": "",
+      "source_sha256": "0d529a083c699d8fd8c6762b0876b0eb2fb6c4f91b9c1db3f853ed281513c801"
+    },
+    {
+      "topic": "undefined-behavior-alignment-and-portability",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stdout": "bits=32 top=2147483648\nCHAR_BIT=8 sizeof(unsigned int)=4",
+      "stderr": "",
+      "source_sha256": "e34f2e7726b60f61c339e4c45f04b232d0d6aa405d48d411bd3ea75ffcc641cb"
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "sanitizer_checks": [
+    {
+      "topic": "arrays-strings-and-pointer-arithmetic",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "topic": "dynamic-allocation-and-object-lifetime",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "topic": "undefined-behavior-alignment-and-portability",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "topic": "structs-unions-enums-and-bit-fields",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "topic": "function-pointers-and-callbacks",
+      "compile": "PASS",
+      "run": "PASS",
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "sanitizer_passed": 5,
+  "sanitizer_failed": 0
+}

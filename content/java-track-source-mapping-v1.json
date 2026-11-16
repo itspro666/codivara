@@ -1,0 +1,186 @@
+{
+  "revision": "java-track-source-mapping-v1",
+  "language": "Java",
+  "sourceEdition": "Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "jdk-source-files-and-program-execution": [
+      {
+        "title": "The javac Command — Configuring a Compilation",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html",
+        "section": "Configuring a Compilation; source files; output directory; class path and module path"
+      },
+      {
+        "title": "The java Command — Source-File Mode",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+        "section": "Using Source-File Mode to Launch Single-File Source-Code Programs; launcher options and source-version selection"
+      }
+    ],
+    "primitive-types-references-and-operators": [
+      {
+        "title": "JLS Chapter 4 — Types, Values, and Variables",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html",
+        "section": "§4.1 kinds of types; §4.2 primitive types; §4.3 reference types; §4.12 variables"
+      },
+      {
+        "title": "JLS Chapter 5 — Conversions and Contexts",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
+        "section": "§5.1 primitive/reference conversions; §5.2 assignment context; §5.6 numeric contexts"
+      }
+    ],
+    "control-flow-arrays-and-strings": [
+      {
+        "title": "JLS Chapter 14 — Blocks and Statements",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html",
+        "section": "§14.2 blocks; §14.9 if; §14.12 while; §14.14 for; §14.17 return"
+      },
+      {
+        "title": "JLS Chapter 10 — Arrays",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html",
+        "section": "§10.1 array component types; §10.2 array variables; §10.4 array access"
+      },
+      {
+        "title": "String (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+        "section": "String immutability; equality, substring and character sequence methods"
+      }
+    ],
+    "classes-objects-constructors-and-records": [
+      {
+        "title": "JLS Chapter 8 — Class Declarations and Constructors",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+        "section": "§8.1 class declarations; §8.3 fields; §8.4 methods; §8.8 constructors; §8.10 record classes"
+      },
+      {
+        "title": "Record (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html",
+        "section": "Record superclass contract and generated record members"
+      }
+    ],
+    "inheritance-interfaces-and-polymorphism": [
+      {
+        "title": "JLS Chapter 8 — Inheritance and Overriding",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+        "section": "§8.1.4 superclasses; §8.4.8 inheritance, overriding and hiding"
+      },
+      {
+        "title": "JLS Chapter 9 — Interfaces",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html",
+        "section": "§9.1 interface declarations; §9.4 method declarations; §9.4.1 inheritance and overriding"
+      }
+    ],
+    "exceptions-packages-and-access-control": [
+      {
+        "title": "JLS Chapter 11 — Exceptions",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html",
+        "section": "§11.1 exception types; §11.2 compile-time checking; §11.3 run-time handling"
+      },
+      {
+        "title": "JLS Chapter 7 — Packages and Modules",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html",
+        "section": "§7.1 compilation units; §7.4 package declarations; §7.7 module declarations"
+      },
+      {
+        "title": "JLS Chapter 6 — Names and Accessibility",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html",
+        "section": "§6.6 access control; accessible members and types"
+      }
+    ],
+    "generics-and-collections-framework": [
+      {
+        "title": "JLS §4.5 — Parameterized Types and Type Erasure",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html",
+        "section": "§4.4 type variables; §4.5 parameterized types; §4.6 type erasure; §4.8 raw types"
+      },
+      {
+        "title": "The Collections Framework Overview",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/doc-files/coll-overview.html",
+        "section": "Framework interfaces, implementations, algorithms and design goals"
+      },
+      {
+        "title": "Map (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+        "section": "Key uniqueness, value mapping, default methods and null behavior by implementation"
+      }
+    ],
+    "lambdas-functional-interfaces-and-stream-api": [
+      {
+        "title": "JLS Chapter 9 — Functional Interfaces",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html",
+        "section": "§9.8 functional interfaces; function descriptors and inherited abstract methods"
+      },
+      {
+        "title": "JLS Chapter 15 — Lambda Expressions and Method References",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html",
+        "section": "§15.13 method references; §15.27 lambda expressions; target typing"
+      },
+      {
+        "title": "Stream (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html",
+        "section": "Stream pipelines; intermediate/terminal operations; behavioral parameters and side-effect constraints"
+      }
+    ],
+    "concurrency-threads-and-virtual-threads": [
+      {
+        "title": "Java Concurrency Tutorial",
+        "url": "https://docs.oracle.com/en/java/javase/21/core/concurrency.html",
+        "section": "Concurrency utilities: executors, synchronization, locks, atomics and task execution"
+      },
+      {
+        "title": "Virtual Threads (Java SE 21)",
+        "url": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+        "section": "What is a virtual thread; creation; adoption guidance; pinning; throughput versus latency"
+      },
+      {
+        "title": "Thread (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
+        "section": "Platform and virtual thread lifecycle; builders and thread state"
+      }
+    ],
+    "jvm-class-loading-and-memory-areas": [
+      {
+        "title": "JVM Specification Chapter 2 — Runtime Data Areas",
+        "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html",
+        "section": "§2.5 runtime data areas: pc register, JVM stacks, heap, method area and runtime constant pool"
+      },
+      {
+        "title": "JVM Specification Chapter 5 — Loading, Linking and Initializing",
+        "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+        "section": "§5.3 loading; §5.4 linking/verification; §5.5 initialization"
+      }
+    ],
+    "garbage-collection-and-performance-tuning": [
+      {
+        "title": "Introduction to Garbage Collection Tuning (Java SE 21)",
+        "url": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+        "section": "What a garbage collector does; collector goals and selection"
+      },
+      {
+        "title": "The java Command — Garbage Collection Options",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html",
+        "section": "Advanced Garbage Collection Options; unified logging and diagnostic options"
+      }
+    ],
+    "reflection-annotations-modules-and-i-o": [
+      {
+        "title": "JLS Chapter 7 — Packages and Modules",
+        "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html",
+        "section": "§7.7 module declarations; §7.7.2 exports; §7.7.3 opens; module readability and accessibility"
+      },
+      {
+        "title": "AnnotatedElement (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/AnnotatedElement.html",
+        "section": "Runtime-visible annotations and annotation lookup methods"
+      },
+      {
+        "title": "Files (Java SE 21 API)",
+        "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
+        "section": "File read/write APIs; resource and path handling"
+      }
+    ]
+  },
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

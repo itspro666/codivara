@@ -1,0 +1,267 @@
+{
+  "validator": "validate_dart_track_authoring_v63.py",
+  "result": "PASS",
+  "topic_count": 12,
+  "record_count": 36,
+  "records": [
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/reference.md",
+      "kind": "reference",
+      "words": 698,
+      "code_blocks": 1,
+      "sha256": "9c77fc1d16b8a4a428af596244b98c5a047e7f07869e5a078b2dae6a741aa0f2"
+    },
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/tutorial.md",
+      "kind": "tutorial",
+      "words": 671,
+      "code_blocks": 1,
+      "sha256": "04138356efaa3431ab2bc4cff7f1d8095231e634d9502ea65ffec9f01343f44e"
+    },
+    {
+      "path": "content/library/dart/classes-mixins-extensions-and-enums/interview.md",
+      "kind": "interview",
+      "words": 722,
+      "code_blocks": 1,
+      "sha256": "387f8019359312d5a512cca297af21e8a2f66d4abc0527c08af7f9a4aae55af5"
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/reference.md",
+      "kind": "reference",
+      "words": 716,
+      "code_blocks": 1,
+      "sha256": "a51ae5766d94658bffc17152cd8231acc5602fee7f97a7c17a085e6d947279d7"
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/tutorial.md",
+      "kind": "tutorial",
+      "words": 650,
+      "code_blocks": 1,
+      "sha256": "b04aca58575739df4f00d41bd3ed3ab84c78a81f9c099a2f84d07435e3032a75"
+    },
+    {
+      "path": "content/library/dart/collections-records-and-iterables/interview.md",
+      "kind": "interview",
+      "words": 692,
+      "code_blocks": 1,
+      "sha256": "98a7a2cb1754749adc671505237bd0697d802948b6eb03d6cfbfe214af29e6bf"
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/reference.md",
+      "kind": "reference",
+      "words": 756,
+      "code_blocks": 1,
+      "sha256": "f46323c1ad118eb37585484e99afd2409318ed9820faf9623f86a70505f95880"
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/tutorial.md",
+      "kind": "tutorial",
+      "words": 671,
+      "code_blocks": 1,
+      "sha256": "b0f88adbbcda19b2531df6e5c6997988881571b16877e049e7ded048090e2ffd"
+    },
+    {
+      "path": "content/library/dart/dart-sdk-project-structure-and-execution/interview.md",
+      "kind": "interview",
+      "words": 720,
+      "code_blocks": 1,
+      "sha256": "de25b11cce932ee5568a650dee7cdc76baabd58b5bbfbfcd0aa6b683df7e4e31"
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/reference.md",
+      "kind": "reference",
+      "words": 781,
+      "code_blocks": 1,
+      "sha256": "283efafea1298e0e590b8ea5e99ae52bf29bd2e584d4588b86ad9657f1191d97"
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/tutorial.md",
+      "kind": "tutorial",
+      "words": 672,
+      "code_blocks": 1,
+      "sha256": "3a4c28e3c5aeae361ab257aa7c680ad228f34c204ff1ca85e4f3685169f5d85d"
+    },
+    {
+      "path": "content/library/dart/exceptions-and-asynchronous-errors/interview.md",
+      "kind": "interview",
+      "words": 763,
+      "code_blocks": 1,
+      "sha256": "5c6d83d46b8a010f7aa4d3cc7ef98c5ba7bd85db60057617726713067d9a10a1"
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/reference.md",
+      "kind": "reference",
+      "words": 743,
+      "code_blocks": 1,
+      "sha256": "777e76db9427a4eb752861b27f378bdc6ccfd65497b949b4cecf286372702108"
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/tutorial.md",
+      "kind": "tutorial",
+      "words": 648,
+      "code_blocks": 1,
+      "sha256": "8ba33a27a66792c5459127096864e567c88c7e93675886bb402898a8d1e3d3cf"
+    },
+    {
+      "path": "content/library/dart/functions-lexical-scope-and-closures/interview.md",
+      "kind": "interview",
+      "words": 722,
+      "code_blocks": 1,
+      "sha256": "52744b8fb172d8aaba493847f69197b9374d6c038d6e32ac7d07c69ae5c4d7c8"
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/reference.md",
+      "kind": "reference",
+      "words": 786,
+      "code_blocks": 1,
+      "sha256": "cb298fcc705554c3999359b11c38299db00dc5c92a44263fa31b0403ce816e2c"
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/tutorial.md",
+      "kind": "tutorial",
+      "words": 718,
+      "code_blocks": 1,
+      "sha256": "a725842d7f3c25ddfb78cbf7f26dde8fcb6058cf64a674802cfb441d42fcf128"
+    },
+    {
+      "path": "content/library/dart/futures-async-await-and-streams/interview.md",
+      "kind": "interview",
+      "words": 771,
+      "code_blocks": 1,
+      "sha256": "c441f7c573afbaa65488b6925b9fd71024e705e5c260ea9a5d3f28c9269a1a39"
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/reference.md",
+      "kind": "reference",
+      "words": 788,
+      "code_blocks": 1,
+      "sha256": "0a5b830806035044e9f5522324c838ffce659970690aa148ff906eecae0f907a"
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/tutorial.md",
+      "kind": "tutorial",
+      "words": 664,
+      "code_blocks": 1,
+      "sha256": "0004e4c88f17f5c67c534706955a9a6f7e05f3491fa6cb0c57bd442c15746e34"
+    },
+    {
+      "path": "content/library/dart/generics-and-type-system/interview.md",
+      "kind": "interview",
+      "words": 755,
+      "code_blocks": 1,
+      "sha256": "a418e7e7f706224339d5809e5aa3a0afb1092d4b09a09bca5952fcc2d8c1b848"
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/reference.md",
+      "kind": "reference",
+      "words": 769,
+      "code_blocks": 1,
+      "sha256": "0a1ded589d58b50d69cffa46d738268ff4713bc602f0df4a8fefa5dbb82f9afa"
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/tutorial.md",
+      "kind": "tutorial",
+      "words": 704,
+      "code_blocks": 1,
+      "sha256": "4044f4792e346d958b6a4d33070614e80dd78fb49a84a6eec456eb90d5686949"
+    },
+    {
+      "path": "content/library/dart/interop-performance-and-testing/interview.md",
+      "kind": "interview",
+      "words": 748,
+      "code_blocks": 1,
+      "sha256": "20bffac0319ecf565ec66e4812c1704d7e9a3ce6962d758c3587ce600d6128f5"
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/reference.md",
+      "kind": "reference",
+      "words": 756,
+      "code_blocks": 1,
+      "sha256": "8591c47a23a6dc8ee32b39569ac0ea7649422313fcfda7f1bc56a6b988a73119"
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/tutorial.md",
+      "kind": "tutorial",
+      "words": 635,
+      "code_blocks": 1,
+      "sha256": "438d0ef5433808ab1c4fb5f9ec640ecac87fdff98a5a38ac85673818608f26d1"
+    },
+    {
+      "path": "content/library/dart/isolates-and-concurrency/interview.md",
+      "kind": "interview",
+      "words": 715,
+      "code_blocks": 1,
+      "sha256": "7b2d6764f6d5499fe39339ff4b0c8c5041e6963ca80e93925dc6ca67046101f2"
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/reference.md",
+      "kind": "reference",
+      "words": 743,
+      "code_blocks": 1,
+      "sha256": "32771b9ffc01e6781233e95bbe4805c7a7f016c0acf2961147cffc17ef69cb4d"
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/tutorial.md",
+      "kind": "tutorial",
+      "words": 650,
+      "code_blocks": 1,
+      "sha256": "fba2a227ff5d1f7b75426ef174db301bc86a38660ec152135e1d4df8b2813ce1"
+    },
+    {
+      "path": "content/library/dart/libraries-packages-and-pub-tooling/interview.md",
+      "kind": "interview",
+      "words": 724,
+      "code_blocks": 1,
+      "sha256": "19acc56d8e9e2879d54bc8b3da4b4323b84def1babd3ca4483041a8a2dae31e4"
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/reference.md",
+      "kind": "reference",
+      "words": 708,
+      "code_blocks": 1,
+      "sha256": "69617a09995c48cbe5fc68b538321ad00b79ec61f71dde10fa0da319b5cc1cc0"
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/tutorial.md",
+      "kind": "tutorial",
+      "words": 624,
+      "code_blocks": 1,
+      "sha256": "5321ee215d91eb3d02c618ebb12ee2af8a91e3399f1b5a4cabd5c34152b8bc92"
+    },
+    {
+      "path": "content/library/dart/operators-control-flow-and-pattern-matching/interview.md",
+      "kind": "interview",
+      "words": 692,
+      "code_blocks": 1,
+      "sha256": "3ec6e1144db05734779567c9e4a188f91a9d9d2c9b2701fff5e9ffb4375a0aaf"
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/reference.md",
+      "kind": "reference",
+      "words": 1548,
+      "code_blocks": 6,
+      "sha256": "511536c78acf7d4d9f8b80e7a118fac5e1a3369057ca6d876c444d0b4208d524"
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/tutorial.md",
+      "kind": "tutorial",
+      "words": 993,
+      "code_blocks": 4,
+      "sha256": "c0978236d7bc47762da69538907da1de4b51ded5b77528c4eacf9e604bc43f42"
+    },
+    {
+      "path": "content/library/dart/variables-built-in-types-and-null-safety/interview.md",
+      "kind": "interview",
+      "words": 1175,
+      "code_blocks": 1,
+      "sha256": "b09ad7cfda16d72a6a98619cf1c5ae1d6962a6e875757d91930a8b7292d9424a"
+    }
+  ],
+  "duplicate_reference_examples": 0,
+  "limitations": [
+    "Static Markdown/content checks only.",
+    "No Dart SDK compilation, analyzer, test or runtime execution was available.",
+    "Source claim review and independent editorial approval remain pending.",
+    "All records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

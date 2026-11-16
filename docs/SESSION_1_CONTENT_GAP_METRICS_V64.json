@@ -1,0 +1,835 @@
+{
+  "audit": "Codivara Session 1 Learning Content Gap Audit V63",
+  "baseline": "V63 Dart track completion",
+  "scope": "Read-only audit of content/library Markdown and explicit content manifests/evidence files; no learning content or application files modified.",
+  "inventory": {
+    "language_tracks": 15,
+    "topic_directories": 180,
+    "markdown_records": 540,
+    "record_counts_by_kind": {
+      "reference": 180,
+      "tutorial": 180,
+      "interview": 180
+    },
+    "code_bearing_records": 516,
+    "records_missing_draft_marker": 0,
+    "records_without_explicit_not_published_annotation": 150,
+    "records_missing_source_section_marker": 0,
+    "missing_expected_files": [],
+    "manifest": {
+      "language_count": 15,
+      "topic_count": 180,
+      "content_records": 540,
+      "source_records": 630,
+      "content_relationships": 360,
+      "all_records_status": "DRAFT",
+      "content_revision": "V63_DART_TRACK_SUBSTANTIVE_AUTHORING_BATCH"
+    }
+  },
+  "source_mapping": {
+    "topic_count": 180,
+    "candidate_reference_count": 439,
+    "source_review_state_counts": {
+      "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 84,
+      "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 84,
+      "EXACT_OFFICIAL_SECTIONS_IDENTIFIED_AND_OPENED_EDITORIAL_REVIEW_PENDING": 12
+    },
+    "tracks": {
+      "python": {
+        "topics": 12,
+        "candidate_references": 30,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "javascript": {
+        "topics": 12,
+        "candidate_references": 30,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "java": {
+        "topics": 12,
+        "candidate_references": 30,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "c": {
+        "topics": 12,
+        "candidate_references": 50,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "cpp": {
+        "topics": 12,
+        "candidate_references": 29,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "csharp": {
+        "topics": 12,
+        "candidate_references": 31,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "typescript": {
+        "topics": 12,
+        "candidate_references": 18,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "php": {
+        "topics": 12,
+        "candidate_references": 28,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "go": {
+        "topics": 12,
+        "candidate_references": 23,
+        "source_review_states": {
+          "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "rust": {
+        "topics": 12,
+        "candidate_references": 27,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "kotlin": {
+        "topics": 12,
+        "candidate_references": 26,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "swift": {
+        "topics": 12,
+        "candidate_references": 28,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "ruby": {
+        "topics": 12,
+        "candidate_references": 26,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "dart": {
+        "topics": 12,
+        "candidate_references": 28,
+        "source_review_states": {
+          "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      },
+      "sql": {
+        "topics": 12,
+        "candidate_references": 35,
+        "source_review_states": {
+          "EXACT_OFFICIAL_SECTIONS_IDENTIFIED_AND_OPENED_EDITORIAL_REVIEW_PENDING": 12
+        }
+      }
+    }
+  },
+  "detected_reusable_authoring_patterns": {
+    "counts": {
+      "reference_smoke_only": 60,
+      "tutorial_generic_investigation": 60,
+      "tutorial_generic_boundary_prompt": 60,
+      "interview_generic_question": 60,
+      "interview_generic_snippet_prompt": 60
+    },
+    "interpretation": "These text patterns indicate generic V58 authoring scaffolds. They supplement, rather than replace, human content review.",
+    "flagged_tracks": [
+      "kotlin",
+      "php",
+      "ruby",
+      "rust",
+      "swift"
+    ],
+    "records_needing_substantive_reauthoring": 180
+  },
+  "duplicate_reference_examples_across_topics": {
+    "duplicate_groups": [
+      {
+        "language": "kotlin",
+        "code_sha256": "e35f1721b0f388e246ec698b6a9d3bc9c36a808bdadca9256504890c7d469126",
+        "topic_slugs": [
+          "collections-sequences-and-higher-order-functions",
+          "exceptions-scope-functions-and-dsls",
+          "functions-default-arguments-and-lambdas"
+        ],
+        "duplicate_reuse_count": 2
+      },
+      {
+        "language": "php",
+        "code_sha256": "056a3a04ad382abb910e9071b34800148ebdf9aa9ebb3392031602d2070ac72d",
+        "topic_slugs": [
+          "control-structures-and-functions",
+          "opcache-performance-and-deployment-concerns",
+          "php-runtime-cli-and-web-execution-model"
+        ],
+        "duplicate_reuse_count": 2
+      },
+      {
+        "language": "php",
+        "code_sha256": "4a9d5325feab115dbff4039080cdc83b9f65f34ea6a77c019c70d4f4b593e1aa",
+        "topic_slugs": [
+          "types-union-types-and-static-analysis",
+          "variables-types-operators-and-expressions"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "ruby",
+        "code_sha256": "5d44727fa55f22c64036d39de9f200352cb18a96af06e6264e37ef7163438203",
+        "topic_slugs": [
+          "blocks-procs-lambdas-and-closures",
+          "control-flow-methods-and-blocks"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "ruby",
+        "code_sha256": "74b02a43e04a4b8aff5317ff06db9ef497a362fb9ecace4a8a3399f989cb2e5f",
+        "topic_slugs": [
+          "classes-modules-and-mixins",
+          "inheritance-method-lookup-and-visibility"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "ruby",
+        "code_sha256": "1bdc8435020630bfeef22f605db98953862070419e773769715bc70a490ad1d6",
+        "topic_slugs": [
+          "objects-literals-variables-and-expressions",
+          "ruby-installation-irb-and-script-execution"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "rust",
+        "code_sha256": "fa99f3e929e0ad8c0635664c52d05eadda9e38c546a12fd721adbd43a2245222",
+        "topic_slugs": [
+          "concurrency-send-and-sync",
+          "macros-async-rust-and-performance"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "rust",
+        "code_sha256": "a930090d4ab894740c0aed781f962a7e26e643821afb137e64b90ad5ac5e7202",
+        "topic_slugs": [
+          "ownership-moves-and-borrowing",
+          "references-slices-and-lifetimes"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "rust",
+        "code_sha256": "45763f2cacefce5be7da59c527738bb72b17dd7a278a7f43ce551d8144c0572f",
+        "topic_slugs": [
+          "structs-enums-and-pattern-matching",
+          "toolchain-cargo-and-crate-structure"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "rust",
+        "code_sha256": "e2cdf3f7f63d96fa48509a10ad7f873af7c7f8320997ff9d4f5f18ed4b92e1b7",
+        "topic_slugs": [
+          "traits-generics-and-trait-bounds",
+          "unsafe-rust-and-ffi-boundaries"
+        ],
+        "duplicate_reuse_count": 1
+      },
+      {
+        "language": "swift",
+        "code_sha256": "37c4eee346bc6ce2f627c625f905113ded5d262547dcd3fdfe5cc8ee04482060",
+        "topic_slugs": [
+          "structures-classes-and-enumerations",
+          "toolchain-packages-and-program-structure"
+        ],
+        "duplicate_reuse_count": 1
+      }
+    ],
+    "duplicate_reuse_count": 13
+  },
+  "execution_evidence_hash_linkage": {
+    "C": {
+      "evidence_file": "c-track-execution-evidence-v57.json",
+      "matched": 12,
+      "total": 12,
+      "mismatched_or_missing_topics": [],
+      "state": "EXACT_REFERENCE_HASH_MATCH",
+      "evidence_is_trusted_runner": false
+    },
+    "Python": {
+      "evidence_file": "python-track-execution-evidence-v1.json",
+      "matched": 12,
+      "total": 12,
+      "mismatched_or_missing_topics": [],
+      "state": "EXACT_REFERENCE_HASH_MATCH",
+      "evidence_is_trusted_runner": false
+    },
+    "Java": {
+      "evidence_file": "java-track-execution-evidence-v1.json",
+      "matched": 12,
+      "total": 12,
+      "mismatched_or_missing_topics": [],
+      "state": "EXACT_REFERENCE_HASH_MATCH",
+      "evidence_is_trusted_runner": false
+    },
+    "JavaScript": {
+      "evidence_file": "javascript-track-execution-evidence-v1.json",
+      "matched": 12,
+      "total": 12,
+      "mismatched_or_missing_topics": [],
+      "state": "EXACT_REFERENCE_HASH_MATCH",
+      "evidence_is_trusted_runner": false
+    },
+    "Go": {
+      "evidence_file": "go-track-execution-evidence-v1.json",
+      "matched_inline_reference_hashes_to_package_files": 0,
+      "total": 12,
+      "mismatched_or_missing_topics": [
+        "go-toolchain-workspace-and-package-structure",
+        "declarations-types-and-zero-values",
+        "control-flow-functions-and-multiple-returns",
+        "arrays-slices-maps-and-strings",
+        "structs-methods-and-embedding",
+        "interfaces-and-type-assertions",
+        "errors-panic-and-recover",
+        "packages-modules-and-dependency-management",
+        "goroutines-channels-and-select",
+        "synchronization-and-memory-model",
+        "context-networking-and-standard-library",
+        "testing-profiling-and-tooling"
+      ],
+      "state": "INLINE_SNIPPET_TO_PACKAGE_HASH_LINKAGE_INCOMPLETE",
+      "note": "Evidence hashes full module/package files; this comparison does not invalidate the separate local package runs.",
+      "evidence_is_trusted_runner": false
+    }
+  },
+  "per_track": {
+    "c": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 514,
+          "median": 561.0,
+          "maximum": 591
+        },
+        "tutorial": {
+          "minimum": 501,
+          "median": 528.5,
+          "maximum": 557
+        },
+        "interview": {
+          "minimum": 468,
+          "median": 521.5,
+          "maximum": 538
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "cpp": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 608,
+          "median": 652.5,
+          "maximum": 706
+        },
+        "tutorial": {
+          "minimum": 792,
+          "median": 824.5,
+          "maximum": 850
+        },
+        "interview": {
+          "minimum": 854,
+          "median": 909.0,
+          "maximum": 942
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "csharp": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 373,
+          "median": 407.5,
+          "maximum": 454
+        },
+        "tutorial": {
+          "minimum": 284,
+          "median": 313.0,
+          "maximum": 353
+        },
+        "interview": {
+          "minimum": 279,
+          "median": 311.5,
+          "maximum": 355
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "dart": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 698,
+          "median": 756.0,
+          "maximum": 1548
+        },
+        "tutorial": {
+          "minimum": 624,
+          "median": 667.5,
+          "maximum": 993
+        },
+        "interview": {
+          "minimum": 692,
+          "median": 723.0,
+          "maximum": 1175
+        }
+      },
+      "same_code_across_available_record_types": 7,
+      "different_code_across_record_types": [
+        "dart-sdk-project-structure-and-execution",
+        "exceptions-and-asynchronous-errors",
+        "futures-async-await-and-streams",
+        "interop-performance-and-testing",
+        "variables-built-in-types-and-null-safety"
+      ]
+    },
+    "go": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 470,
+          "median": 516.0,
+          "maximum": 587
+        },
+        "tutorial": {
+          "minimum": 403,
+          "median": 454.5,
+          "maximum": 528
+        },
+        "interview": {
+          "minimum": 354,
+          "median": 387.5,
+          "maximum": 450
+        }
+      },
+      "same_code_across_available_record_types": 0,
+      "different_code_across_record_types": [
+        "arrays-slices-maps-and-strings",
+        "context-networking-and-standard-library",
+        "control-flow-functions-and-multiple-returns",
+        "declarations-types-and-zero-values",
+        "errors-panic-and-recover",
+        "go-toolchain-workspace-and-package-structure",
+        "goroutines-channels-and-select",
+        "interfaces-and-type-assertions",
+        "packages-modules-and-dependency-management",
+        "structs-methods-and-embedding",
+        "synchronization-and-memory-model",
+        "testing-profiling-and-tooling"
+      ]
+    },
+    "java": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 341,
+          "median": 374.0,
+          "maximum": 396
+        },
+        "tutorial": {
+          "minimum": 350,
+          "median": 367.5,
+          "maximum": 396
+        },
+        "interview": {
+          "minimum": 350,
+          "median": 394.5,
+          "maximum": 409
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "javascript": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 394,
+          "median": 431.0,
+          "maximum": 476
+        },
+        "tutorial": {
+          "minimum": 306,
+          "median": 339.5,
+          "maximum": 390
+        },
+        "interview": {
+          "minimum": 305,
+          "median": 346.0,
+          "maximum": 387
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "kotlin": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {
+        "reference_smoke_only": 12,
+        "tutorial_generic_investigation": 12,
+        "tutorial_generic_boundary_prompt": 12,
+        "interview_generic_question": 12,
+        "interview_generic_snippet_prompt": 12
+      },
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 473,
+          "median": 491.0,
+          "maximum": 517
+        },
+        "tutorial": {
+          "minimum": 545,
+          "median": 553.0,
+          "maximum": 575
+        },
+        "interview": {
+          "minimum": 502,
+          "median": 525.5,
+          "maximum": 547
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "php": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {
+        "reference_smoke_only": 12,
+        "tutorial_generic_investigation": 12,
+        "tutorial_generic_boundary_prompt": 12,
+        "interview_generic_question": 12,
+        "interview_generic_snippet_prompt": 12
+      },
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 483,
+          "median": 506.0,
+          "maximum": 516
+        },
+        "tutorial": {
+          "minimum": 550,
+          "median": 572.5,
+          "maximum": 582
+        },
+        "interview": {
+          "minimum": 513,
+          "median": 541.0,
+          "maximum": 547
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "python": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 552,
+          "median": 597.5,
+          "maximum": 723
+        },
+        "tutorial": {
+          "minimum": 424,
+          "median": 439.5,
+          "maximum": 543
+        },
+        "interview": {
+          "minimum": 380,
+          "median": 401.5,
+          "maximum": 454
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "ruby": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {
+        "reference_smoke_only": 12,
+        "tutorial_generic_investigation": 12,
+        "tutorial_generic_boundary_prompt": 12,
+        "interview_generic_question": 12,
+        "interview_generic_snippet_prompt": 12
+      },
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 475,
+          "median": 491.5,
+          "maximum": 512
+        },
+        "tutorial": {
+          "minimum": 546,
+          "median": 559.0,
+          "maximum": 576
+        },
+        "interview": {
+          "minimum": 501,
+          "median": 523.5,
+          "maximum": 546
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "rust": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {
+        "reference_smoke_only": 12,
+        "tutorial_generic_investigation": 12,
+        "tutorial_generic_boundary_prompt": 12,
+        "interview_generic_question": 12,
+        "interview_generic_snippet_prompt": 12
+      },
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 514,
+          "median": 525.5,
+          "maximum": 578
+        },
+        "tutorial": {
+          "minimum": 575,
+          "median": 594.5,
+          "maximum": 644
+        },
+        "interview": {
+          "minimum": 536,
+          "median": 557.5,
+          "maximum": 609
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "sql": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 479,
+          "median": 556.5,
+          "maximum": 1069
+        },
+        "tutorial": {
+          "minimum": 464,
+          "median": 541.0,
+          "maximum": 922
+        },
+        "interview": {
+          "minimum": 490,
+          "median": 571.0,
+          "maximum": 831
+        }
+      },
+      "same_code_across_available_record_types": 10,
+      "different_code_across_record_types": [
+        "null-semantics-and-three-valued-logic",
+        "select-projection-filtering-and-ordering"
+      ]
+    },
+    "swift": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {
+        "reference_smoke_only": 12,
+        "tutorial_generic_investigation": 12,
+        "tutorial_generic_boundary_prompt": 12,
+        "interview_generic_question": 12,
+        "interview_generic_snippet_prompt": 12
+      },
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 505,
+          "median": 517.5,
+          "maximum": 543
+        },
+        "tutorial": {
+          "minimum": 565,
+          "median": 584.0,
+          "maximum": 607
+        },
+        "interview": {
+          "minimum": 536,
+          "median": 547.5,
+          "maximum": 573
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    },
+    "typescript": {
+      "topic_count": 12,
+      "record_count": 36,
+      "code_bearing_records_by_kind": {
+        "reference": 12,
+        "tutorial": 12,
+        "interview": 12
+      },
+      "template_flags_by_kind": {},
+      "word_count_by_kind": {
+        "reference": {
+          "minimum": 338,
+          "median": 373.5,
+          "maximum": 465
+        },
+        "tutorial": {
+          "minimum": 473,
+          "median": 505.0,
+          "maximum": 604
+        },
+        "interview": {
+          "minimum": 320,
+          "median": 353.5,
+          "maximum": 446
+        }
+      },
+      "same_code_across_available_record_types": 12,
+      "different_code_across_record_types": []
+    }
+  },
+  "overall_word_count_by_kind": {
+    "reference": {
+      "minimum": 338,
+      "median": 510.0,
+      "maximum": 1548
+    },
+    "tutorial": {
+      "minimum": 284,
+      "median": 547.5,
+      "maximum": 993
+    },
+    "interview": {
+      "minimum": 279,
+      "median": 519.5,
+      "maximum": 1175
+    }
+  },
+  "limitations": [
+    "Text-pattern detection is a reproducible triage signal, not a substitute for expert assessment.",
+    "This audit does not verify every technical claim against every cited source.",
+    "This audit does not execute code, use a trusted runner, run MySQL/Flyway, or perform independent editorial approval.",
+    "A passing structural validator does not establish content completeness or correctness."
+  ]
+}

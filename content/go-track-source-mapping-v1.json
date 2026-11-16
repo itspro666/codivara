@@ -1,0 +1,167 @@
+{
+  "revision": "go-track-source-mapping-v1",
+  "language": "Go",
+  "sourceEdition": "Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing",
+  "accessedOn": "2026-11-15",
+  "topicCount": 12,
+  "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_TRACK_TOPICS; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "topics": {
+    "go-toolchain-workspace-and-package-structure": [
+      {
+        "title": "Download and install Go",
+        "url": "https://go.dev/doc/install",
+        "section": "Go installation; verify the selected toolchain with go version"
+      },
+      {
+        "title": "Tutorial: Create a Go module",
+        "url": "https://go.dev/doc/tutorial/create-module",
+        "section": "Create a module; module path; go.mod and dependency version tracking"
+      },
+      {
+        "title": "Tutorial: Getting started with multi-module workspaces",
+        "url": "https://go.dev/doc/tutorial/workspaces",
+        "section": "Create a module for your code; multi-module workspace and go.work"
+      },
+      {
+        "title": "Go 1.27 release notes",
+        "url": "https://go.dev/blog/go1.27",
+        "section": "Version-specific language, toolchain and standard-library changes for Go 1.27"
+      },
+      {
+        "title": "Go release history",
+        "url": "https://go.dev/doc/devel/release",
+        "section": "Official stable-release and patch history; the V75 reader cache returned older Go 1.26.5 content, so verify the live page before publication; Official stable-release and patch history; the V75 reader cache returned older Go 1.26.5 content, so verify the live page before publication; Official stable-release and patch history; V75 reader cache returned older 1.26.5 content, so use search evidence and verify live page before publication"
+      }
+    ],
+    "declarations-types-and-zero-values": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Declarations and scope; Types; Properties of types and values; zero values"
+      }
+    ],
+    "control-flow-functions-and-multiple-returns": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Statements; Function declarations; Method declarations; Calls; Function literals; return statements"
+      }
+    ],
+    "arrays-slices-maps-and-strings": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "String types; Array types; Slice types; Map types; indexing and slice expressions"
+      }
+    ],
+    "structs-methods-and-embedding": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Struct types; embedded fields; Method declarations; method sets"
+      }
+    ],
+    "interfaces-and-type-assertions": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Interface types; type sets; implementations; Type assertions; type switch statements"
+      }
+    ],
+    "errors-panic-and-recover": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Errors; Run-time panics"
+      },
+      {
+        "title": "Defer, Panic, and Recover — The Go Blog",
+        "url": "https://go.dev/blog/defer-panic-and-recover",
+        "section": "Defer statement execution; panic propagation; recover in deferred functions; public APIs conventionally return errors"
+      }
+    ],
+    "packages-modules-and-dependency-management": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Packages; source file organization; package initialization and program execution"
+      },
+      {
+        "title": "Go Modules Reference",
+        "url": "https://go.dev/ref/mod",
+        "section": "go.mod files; module paths; versions; module graph and module requirements"
+      },
+      {
+        "title": "Tutorial: Create a Go module",
+        "url": "https://go.dev/doc/tutorial/create-module",
+        "section": "Create a module; importing and calling code from another module"
+      }
+    ],
+    "goroutines-channels-and-select": [
+      {
+        "title": "The Go Programming Language Specification",
+        "url": "https://go.dev/ref/spec",
+        "section": "Channel types; Go statements; Select statements; send and receive operations"
+      }
+    ],
+    "synchronization-and-memory-model": [
+      {
+        "title": "The Go Memory Model",
+        "url": "https://go.dev/ref/mem",
+        "section": "Informal Overview; Data Race Free programs; Synchronization; channel, mutex and atomic synchronization"
+      },
+      {
+        "title": "Go standard library: sync / Go sync.Mutex source",
+        "url": "https://go.dev/src/sync/mutex.go",
+        "section": "Package sync types and synchronization primitives; Mutex semantics, zero value, copying restrictions and synchronization-before relation; Package sync types and synchronization primitives; Mutex semantics, zero value, copying restrictions and synchronization-before relation"
+      },
+      {
+        "title": "Go standard library: sync/atomic",
+        "url": "https://go.dev/src/sync/mutex.go/atomic",
+        "section": "Package sync/atomic atomic operations"
+      },
+      {
+        "title": "Go sync/atomic package source / Go sync/atomic package source / Go standard library: sync/atomic",
+        "url": "https://go.dev/src/sync/atomic/doc.go",
+        "section": "Atomic memory primitives and sequential consistency; Atomic memory primitives and sequential consistency; Package sync/atomic atomic operations"
+      }
+    ],
+    "context-networking-and-standard-library": [
+      {
+        "title": "Go standard library: context / Go context package source",
+        "url": "https://go.dev/src/context/context.go",
+        "section": "Context type; cancellation; deadlines; request-scoped values; Context propagation, cancellation, deadlines and request-scoped values; Context type; cancellation; deadlines; request-scoped values; Context propagation, cancellation, deadlines and request-scoped values"
+      },
+      {
+        "title": "Go standard library: net / Go net package source",
+        "url": "https://go.dev/src/net/net.go",
+        "section": "Dial, Listen, Conn, Listener, IP and host/network operations; Network I/O, TCP/UDP, DNS and listener APIs; Dial, Listen, Conn, Listener, IP and host/network operations; Network I/O, TCP/UDP, DNS and listener APIs"
+      }
+    ],
+    "testing-profiling-and-tooling": [
+      {
+        "title": "Add a test — Go tutorial",
+        "url": "https://go.dev/doc/tutorial/add-a-test",
+        "section": "Testing package; _test.go naming; go test; valid and invalid test cases"
+      },
+      {
+        "title": "Diagnostics — Go documentation",
+        "url": "https://go.dev/doc/diagnostics",
+        "section": "Profiling; tracing; debugging; runtime statistics and events"
+      },
+      {
+        "title": "Go Fuzzing — Go documentation",
+        "url": "https://go.dev/doc/security/fuzz/",
+        "section": "Fuzz tests and generated inputs"
+      },
+      {
+        "title": "Coverage profiling support for integration tests",
+        "url": "https://go.dev/doc/build-cover",
+        "section": "Coverage instrumentation and integration-test coverage"
+      }
+    ]
+  },
+  "notes": "Exact official source locations are research evidence only. Independent technical/editorial review, toolchain verification and trusted-runner approval remain pending.",
+  "claim_to_source_review_status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75_ALL_180_REFERENCE_TOPICS; EXACT_PAGE_BODY_EVIDENCE_TRACKED_PER_URL; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
+  "claim_to_source_review_artifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json"
+}

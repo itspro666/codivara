@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "migration": "V23__deepen_dsa_foundation_lessons.sql",
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 12,
+  "lessonCount": 12,
+  "lessons": [
+    {
+      "slug": "algorithm-analysis",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "45c92f5b21b4555043de5929f68ae696909252f84f215c683efe71e7e748b29b",
+      "contentSha256": "43b33aac1f2f3d923733f672ebecbc1130f662f3ae212b2731ca140646a577af",
+      "contentCharacters": 4252
+    },
+    {
+      "slug": "arrays",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "a1bea85dc4405072b753a727227ddb776fd2bb436afc97fe6edb0edaeba2d8a5",
+      "contentSha256": "7d1460615856a62cc54e642d4191db6b7dfccbb7aa549bab5286946f85876ff7",
+      "contentCharacters": 3199
+    },
+    {
+      "slug": "binary-search",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "80f4c662172fadf13fcc8bca8044bbe6464f3a957710d6725d6341386ac673c1",
+      "contentSha256": "cf64b5c515692afa4b56740204ad7a61b179bab2855c6b48efee00eea77fb72e",
+      "contentCharacters": 3177
+    },
+    {
+      "slug": "hash-tables",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "9b55ad1e5a4f4f15a92f91f866761ed0ea626b4fd69d6e2a2fe737307274e09b",
+      "contentSha256": "b7e215b401be2eec68b9fe47172f19b809a77302c645c91befcbe161ce8e21a0",
+      "contentCharacters": 2958
+    },
+    {
+      "slug": "linked-lists",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "cfeb976151ab51123e313fcfe1e77ce6e6dd59e82c4ba6ef99d193e8083250f9",
+      "contentSha256": "14b0d4a3d1b1dbea3e496299742b4a7d0a6a5a56211501ef12492cee4fa9fd50",
+      "contentCharacters": 2972
+    },
+    {
+      "slug": "queues-and-deques",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "55c1b61947f2b2e9c1330b026786e35450d05339aecbecff0bced4ba5ebfc9c1",
+      "contentSha256": "228d0dc6a39810bf417ad52c37cb104c48eecc6caef6343733e50687a818d504",
+      "contentCharacters": 2782
+    },
+    {
+      "slug": "recursion",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "75224dde55315750341717d7f96a8164ac085ce7e6f5739869845f315c87a374",
+      "contentSha256": "b6ebe797fa00d970f4cfc0af2ae0ede55846a2b544da17d3c09a91e5855979ab",
+      "contentCharacters": 3096
+    },
+    {
+      "slug": "sliding-window",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "95fdc7a7867ff5c8d1cca8a837d608618de785b04bf7202a5ff031e35fd761f8",
+      "contentSha256": "220321ff96fb6cd8e032bd964efe06e715351dba74c282f3cd35916b318befdd",
+      "contentCharacters": 3034
+    },
+    {
+      "slug": "sorting-fundamentals",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "1561cfce963e2a4640106f58d687dc1fbeafbb3017a1164d39f2a8c2de7c1cce",
+      "contentSha256": "9db45ee4132afd2db25c7518d7fdc7a93e5f6ef8e424a92afe025724261d8ab1",
+      "contentCharacters": 3359
+    },
+    {
+      "slug": "stacks",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "7e91251b28c08b09bf54c9d47d1ab3e70f559370e81166793775194165b92df6",
+      "contentSha256": "87992463a63370d757476efc78bc464cb07fe8c70c91dddf395c507b88f2c681",
+      "contentCharacters": 2656
+    },
+    {
+      "slug": "strings",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "be8be923a00d778c0fae080c8d1ad5bb21b4b2fb089a97bd9d10f5ce32115771",
+      "contentSha256": "7909491ff7efdd5ef2892ea755806e0672151f4a866362e3c8594ba0785b617f",
+      "contentCharacters": 3144
+    },
+    {
+      "slug": "two-pointers",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "5b9fce78da481e769480c0921eeafa2310a49c99a34242df0c2e1eb60d0e128b",
+      "contentSha256": "b289f1c56e09bafca6fc15be110c2a6462dbb6dcbb018185c2ecdaefade63407",
+      "contentCharacters": 3077
+    }
+  ],
+  "note": "Original first-batch DSA lesson expansions; source and editorial review remain pending."
+}

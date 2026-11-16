@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: codivara-api
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/backend_atlas?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:atlas}
+    password: ${DB_PASSWORD:atlas_local_password}
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    placeholder-replacement: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: backend-atlas-analytics
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+    info:
+      env:
+        enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:BackendAtlas-Local-Development-Secret-Change-Before-Production-2026}
+    expiration-minutes: 720
+
+  admin:
+    email: ${ADMIN_EMAIL:admin@backendatlas.local}
+    password: ${ADMIN_PASSWORD:ChangeMe#2026}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
+
+  kafka:
+    enabled: ${APP_KAFKA_ENABLED:true}
+
+  dsa-judge:
+    # The API never executes learner code itself. Configure a separately hosted sandbox runner.
+    enabled: ${JUDGE_ENABLED:false}
+    runner-url: ${JUDGE_RUNNER_URL:}
+    runner-token: ${JUDGE_RUNNER_TOKEN:}
+    connect-timeout-millis: 1500
+    request-timeout-seconds: 60
+    max-submissions-per-minute: 3
+    max-submissions-per-day: 30
+    max-concurrent-submissions: 4
+    # Standalone playground limits are independent of DSA submission quotas.
+    playground-max-runs-per-minute: 2
+    playground-max-runs-per-day: 20
+    playground-time-limit-ms: 3000
+    playground-memory-limit-mb: 128
+    playground-output-limit-bytes: 16384
+    playground-compile-timeout-ms: 10000
+
+logging:
+  level:
+    root: INFO
+    com.backendatlas: INFO

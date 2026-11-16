@@ -1,0 +1,412 @@
+{
+  "validator": "Codivara Rust Track Authoring Validator V68",
+  "topic_count": 12,
+  "record_count": 36,
+  "word_count_total": 23679,
+  "minimum_words": 527,
+  "maximum_words": 743,
+  "all_records_draft": true,
+  "all_records_not_published": true,
+  "all_topics_have_official_source_locations": true,
+  "unique_reference_examples": true,
+  "toolchain_execution": "NOT_RUN_RUSTC_AND_CARGO_UNAVAILABLE",
+  "issues": [],
+  "records": [
+    {
+      "topic": "collections-iterators-and-closures",
+      "kind": "reference",
+      "words": 586,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e79a7ec746bc892c0d936d1dbac93ee1ccd561d27c04b1f64bafc16b94cc67e1"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "collections-iterators-and-closures",
+      "kind": "tutorial",
+      "words": 704,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e79a7ec746bc892c0d936d1dbac93ee1ccd561d27c04b1f64bafc16b94cc67e1"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "collections-iterators-and-closures",
+      "kind": "interview",
+      "words": 704,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e79a7ec746bc892c0d936d1dbac93ee1ccd561d27c04b1f64bafc16b94cc67e1"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "concurrency-send-and-sync",
+      "kind": "reference",
+      "words": 588,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "29c48209d40a78d9d31b1d76ca5f7c2d4cf9e39cb57247414a2b3f55e7e29773"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "concurrency-send-and-sync",
+      "kind": "tutorial",
+      "words": 716,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "29c48209d40a78d9d31b1d76ca5f7c2d4cf9e39cb57247414a2b3f55e7e29773"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "concurrency-send-and-sync",
+      "kind": "interview",
+      "words": 720,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "29c48209d40a78d9d31b1d76ca5f7c2d4cf9e39cb57247414a2b3f55e7e29773"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "error-handling-result-option-and",
+      "kind": "reference",
+      "words": 567,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "341d50a911d21c707c4475185a871f4b6ba91d09ffe8e2513fe0133535766352"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "error-handling-result-option-and",
+      "kind": "tutorial",
+      "words": 691,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "341d50a911d21c707c4475185a871f4b6ba91d09ffe8e2513fe0133535766352"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "error-handling-result-option-and",
+      "kind": "interview",
+      "words": 691,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "341d50a911d21c707c4475185a871f4b6ba91d09ffe8e2513fe0133535766352"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "macros-async-rust-and-performance",
+      "kind": "reference",
+      "words": 619,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e3d419b6d5260e1560b086cd6b9e9388049c263a544c578a595251ab9c49d185"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "macros-async-rust-and-performance",
+      "kind": "tutorial",
+      "words": 732,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e3d419b6d5260e1560b086cd6b9e9388049c263a544c578a595251ab9c49d185"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "macros-async-rust-and-performance",
+      "kind": "interview",
+      "words": 741,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "e3d419b6d5260e1560b086cd6b9e9388049c263a544c578a595251ab9c49d185"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "modules-crates-and-visibility",
+      "kind": "reference",
+      "words": 542,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "a7cce93fbd01f544dc752b3ad3ef837397ac56694c1271488f9805351397af76"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "modules-crates-and-visibility",
+      "kind": "tutorial",
+      "words": 667,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "a7cce93fbd01f544dc752b3ad3ef837397ac56694c1271488f9805351397af76"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "modules-crates-and-visibility",
+      "kind": "interview",
+      "words": 662,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "a7cce93fbd01f544dc752b3ad3ef837397ac56694c1271488f9805351397af76"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "reference",
+      "words": 563,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "44d71b583ad595d580c46bb66223ac12a1adb9fa6328482cc6294ce5645d46dd"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "tutorial",
+      "words": 685,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "44d71b583ad595d580c46bb66223ac12a1adb9fa6328482cc6294ce5645d46dd"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "ownership-moves-and-borrowing",
+      "kind": "interview",
+      "words": 696,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "44d71b583ad595d580c46bb66223ac12a1adb9fa6328482cc6294ce5645d46dd"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "references-slices-and-lifetimes",
+      "kind": "reference",
+      "words": 608,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "7bf39ce7a073711e42dac4db0ef116393e95782464cee58be202487e5dfe434f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "references-slices-and-lifetimes",
+      "kind": "tutorial",
+      "words": 726,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "7bf39ce7a073711e42dac4db0ef116393e95782464cee58be202487e5dfe434f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "references-slices-and-lifetimes",
+      "kind": "interview",
+      "words": 731,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "7bf39ce7a073711e42dac4db0ef116393e95782464cee58be202487e5dfe434f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "reference",
+      "words": 562,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "0e796e84699e0757dde72622c8adc5a100a1e452eb589464883ddebdbd60641f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "tutorial",
+      "words": 690,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "0e796e84699e0757dde72622c8adc5a100a1e452eb589464883ddebdbd60641f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "structs-enums-and-pattern-matching",
+      "kind": "interview",
+      "words": 690,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "0e796e84699e0757dde72622c8adc5a100a1e452eb589464883ddebdbd60641f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "reference",
+      "words": 527,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "ed5a4bb3f06f7e3b99a9dff29198a5fb9af2470b3c909e5ce6af16e0266cbf6f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "tutorial",
+      "words": 668,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "ed5a4bb3f06f7e3b99a9dff29198a5fb9af2470b3c909e5ce6af16e0266cbf6f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "toolchain-cargo-and-crate-structure",
+      "kind": "interview",
+      "words": 659,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "ed5a4bb3f06f7e3b99a9dff29198a5fb9af2470b3c909e5ce6af16e0266cbf6f"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "reference",
+      "words": 571,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "130999e52c63272dcf6a00b0cc119a8d98ccf5f863da11c6d4ef1de6875b0f9b"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "tutorial",
+      "words": 697,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "130999e52c63272dcf6a00b0cc119a8d98ccf5f863da11c6d4ef1de6875b0f9b"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "traits-generics-and-trait-bounds",
+      "kind": "interview",
+      "words": 696,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "130999e52c63272dcf6a00b0cc119a8d98ccf5f863da11c6d4ef1de6875b0f9b"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "reference",
+      "words": 599,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "3fde27dd317300ad99e0a55e23b899978ea09317a2f4a5087dd8356ebd995fec"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "tutorial",
+      "words": 725,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "3fde27dd317300ad99e0a55e23b899978ea09317a2f4a5087dd8356ebd995fec"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "unsafe-rust-and-ffi-boundaries",
+      "kind": "interview",
+      "words": 743,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "3fde27dd317300ad99e0a55e23b899978ea09317a2f4a5087dd8356ebd995fec"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "reference",
+      "words": 554,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "dc3851094d893351f27bb5ae8f195886817d1d16af7f7ee590db3d0f310c0912"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "tutorial",
+      "words": 675,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "dc3851094d893351f27bb5ae8f195886817d1d16af7f7ee590db3d0f310c0912"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    },
+    {
+      "topic": "variables-mutability-and-scalar-types",
+      "kind": "interview",
+      "words": 684,
+      "rust_code_blocks": 1,
+      "code_sha256": [
+        "dc3851094d893351f27bb5ae8f195886817d1d16af7f7ee590db3d0f310c0912"
+      ],
+      "status": "DRAFT",
+      "publication": "NOT_PUBLISHED"
+    }
+  ]
+}

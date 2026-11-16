@@ -1,0 +1,42 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V79 authentication registration hardening continuation",
+  "baseline": "V78 cumulative CI and release verification checkpoint",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V79-AUTH-REGISTRATION-HARDENING.zip",
+  "source_file_count_excluding_manifest": 1501,
+  "file_count_including_manifest": 1502,
+  "source_tree_content_digest_before_manifest": "d46ed8c21086b6208e58a7a152bee53366fa0668289fba5c67c6a8d19c7a7640",
+  "v78_baseline_path_count": 1494,
+  "v78_missing_paths": [],
+  "v78_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "backend/src/main/java/com/backendatlas/auth/AuthService.java",
+    "backend/src/main/java/com/backendatlas/common/ApiDtos.java",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "frontend/src/pages/RegisterPage.tsx"
+  ],
+  "new_paths_since_v78_excluding_manifest": [
+    "backend/src/test/java/com/backendatlas/auth/AuthServiceTest.java",
+    "docs/SESSION_HANDOFF_2026-11-16_V79.md",
+    "docs/SESSION_PROGRESS_V79.md",
+    "frontend/src/lib/passwordPolicy.ts",
+    "frontend/tests/passwordPolicy.test.mjs",
+    "scripts/build_codivara_v79_checkpoint.py",
+    "scripts/validate_auth_registration_contracts_v79.py"
+  ],
+  "new_paths_since_v78_including_manifest": [
+    "backend/src/test/java/com/backendatlas/auth/AuthServiceTest.java",
+    "docs/SESSION_HANDOFF_2026-11-16_V79.md",
+    "docs/SESSION_PROGRESS_V79.md",
+    "docs/V79_CHECKPOINT_MANIFEST.json",
+    "frontend/src/lib/passwordPolicy.ts",
+    "frontend/tests/passwordPolicy.test.mjs",
+    "scripts/build_codivara_v79_checkpoint.py",
+    "scripts/validate_auth_registration_contracts_v79.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V79.md"
+}

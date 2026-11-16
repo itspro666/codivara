@@ -1,0 +1,18 @@
+{
+  "language_count": 15,
+  "topic_count": 180,
+  "reference_drafts": 180,
+  "tutorial_drafts": 180,
+  "interview_drafts": 180,
+  "content_records": 540,
+  "source_records": 630,
+  "content_relationships": 360,
+  "all_records_status": "DRAFT",
+  "source_review_status": "TOPIC-SOURCE LOCATIONS MAPPED: 180/180 topics have topic-level official chapter/page candidates (96 previously mapped and 84 newly mapped in V59). Independent source/claim review remains pending. For the new 84: six tracks have relevant official page bodies opened (C++, Dart, Kotlin, PHP, Ruby, Rust) with the noted Rust deep-link fetch limitations; Swift has official section URLs mapped but several DocC bodies were not readable because the pages require JavaScript. C++20 edition reconciliation also remains pending.",
+  "editorial_review_status": "PENDING_INDEPENDENT_EDITORIAL_REVIEW_ALL_TRACKS",
+  "code_examples_status": "PENDING_TRUSTED_RUNNER: local-only Python (12), Go (12), C (12 compiled; 11 run; 5 representative ASan/UBSan), TypeScript (9 standalone compiler checks), JavaScript (11 Node + 1 mocked DOM), and Java (12) evidence is not trusted-runner approval; V59 starter syntax smoke only: C++ 12, Kotlin 12, PHP 12, Ruby 12, Swift 12 parsed; Dart/Rust unavailable. C#/.NET and SQL/MySQL examples remain without qualifying local execution; live runner security gates remain open.",
+  "expected_outputs": "Local-only outputs recorded for 12 Python, 12 Go, 12 C compile checks (11 runtime examples; one multi-translation-unit exercise compile/link only; 5 representative ASan/UBSan), 9 standalone TypeScript compiler snippets, 11 Node.js + 1 mocked DOM, and 12 Java examples; V59 syntax-only/parse starter checks for C++/Kotlin/PHP/Ruby/Swift (12 each); Dart and Rust toolchains unavailable; newly authored track snippets do not have topic-level trusted runtime evidence; publication requires trusted-runner and independent review.",
+  "source_policy": "All 180 topics now have candidate topic-specific official source locations. Existing 96 mappings were retained; 84 additional mappings are documented in V59. Candidate mapping is not independent source verification or approval. Source review remains PENDING in the database and catalogue.",
+  "generated_on": "2026-11-15",
+  "content_revision": "V59_ALL_180_TOPICS_HAVE_TOPIC_LEVEL_SOURCE_CANDIDATES; INDEPENDENT_REVIEW_PENDING"
+}

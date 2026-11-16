@@ -1,0 +1,1 @@
+public class KadaneDemo {public static void main(String[]a){int[]v={-2,1,-3,4,-1,2,1,-5,4};int cur=v[0],best=v[0];for(int i=1;i<v.length;i++){cur=Math.max(v[i],cur+v[i]);best=Math.max(best,cur);}System.out.println(best);}}

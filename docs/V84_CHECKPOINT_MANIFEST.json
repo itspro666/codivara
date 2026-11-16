@@ -1,0 +1,34 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V84 actuator access control",
+  "baseline": "V83 production CORS origin strictness",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V84-ACTUATOR-ACCESS-CONTROL.zip",
+  "source_file_count_excluding_manifest": 1528,
+  "file_count_including_manifest": 1529,
+  "source_tree_content_digest_before_manifest": "5f97140a0435934feca2d0a248e5ad0260295003f2f71e0d8d7b44bf8ad2b9e3",
+  "v83_baseline_path_count": 1524,
+  "v83_missing_paths": [],
+  "v83_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "backend/src/main/java/com/backendatlas/config/SecurityConfig.java",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v83_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V84.md",
+    "docs/SESSION_PROGRESS_V84.md",
+    "scripts/build_codivara_v84_checkpoint.py",
+    "scripts/validate_actuator_access_contracts_v84.py"
+  ],
+  "new_paths_since_v83_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V84.md",
+    "docs/SESSION_PROGRESS_V84.md",
+    "docs/V84_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v84_checkpoint.py",
+    "scripts/validate_actuator_access_contracts_v84.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V84.md"
+}

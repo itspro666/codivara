@@ -1,0 +1,17 @@
+{
+  "revision": "dart-track-revision-v1",
+  "language": "Dart",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "PENDING",
+  "trustedRunnerExecution": "PENDING",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN"
+}

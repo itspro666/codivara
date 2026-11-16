@@ -1,0 +1,32 @@
+# Replace <KUBE_API_SERVER_CIDR> with the cluster's API-server endpoint CIDR(s).
+# Verify the actual API endpoint and port for the target Kubernetes provider before applying.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: codivara-runner-control-egress
+  namespace: codivara-runner-control
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: codivara-runner-control
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: "<KUBE_API_SERVER_CIDR>"
+      ports:
+        - protocol: TCP
+          port: 443

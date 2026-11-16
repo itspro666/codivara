@@ -1,0 +1,26 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V91 Session 1 implementation closure and consolidated verification",
+  "baseline": "V90 canonical Host-header hardening",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V91-SESSION1-IMPLEMENTATION-CLOSURE.zip",
+  "source_file_count_excluding_manifest": 1564,
+  "v90_baseline_path_count": 1561,
+  "v90_missing_paths": [],
+  "v90_changed_existing_paths": [
+    "README.md",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v90_excluding_manifest": [
+    "docs/SESSION_1_FINAL_STATUS_V91.md",
+    "docs/SESSION_HANDOFF_2026-11-16_V91.md",
+    "scripts/build_codivara_v91_checkpoint.py"
+  ],
+  "source_tree_content_digest_before_manifest": "ce7c34b436511d163ddb9156bdef0841bcdc0b07d4ff8da1627323d3f7358353",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "zip_crc_test": "PASS",
+  "verification": "See docs/SESSION_1_FINAL_STATUS_V91.md",
+  "file_count_including_manifest": 1565,
+  "archive_size_bytes_before_manifest_rewrite": 4505525
+}

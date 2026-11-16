@@ -1,0 +1,21 @@
+{
+  "revision": "php-track-revision-v2-v66",
+  "language": "PHP",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "PENDING_CLAIM_LEVEL_REVIEW",
+  "trustedRunnerExecution": "PARTIAL_LOCAL_PHP_CLI_ONLY",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "runtime": "PHP 8.4.24 CLI",
+  "runtimeSmokePassed": 11,
+  "runtimeSmokeNotRun": 1,
+  "runtimeBlockedReason": "pdo_sqlite extension unavailable for PDO example"
+}

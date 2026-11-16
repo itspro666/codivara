@@ -1,0 +1,18 @@
+Codivara cumulative source checkpoint V73
+Created: 2026-11-16
+Starting baseline: Codivara-Session1-Checkpoint-2026-11-16-V72-SOURCE-REVIEW-AND-RUBY-VERSION-RECONCILIATION.zip
+Current increment: Session 1 whole-library structural/traceability QA, PHP/Kotlin interview-rubric improvements, Swift duplicate wording cleanup, and source-map audit reconciliation.
+
+V73: Preserves the complete V72 project and all 1,461 baseline archive paths. Adds whole-library structural/traceability audit coverage for 540/540 learning records and 180/180 topics, validating 439 candidate references and 14 dedicated non-Python source maps covering 168 topics. Reconciles the inherited source-map validator's stale hard-coded status count with the actual V72 catalogue. Rewrites 36 PHP and 48 Kotlin interview answer criteria across 24 guides to be topic/question-specific (84 criteria total), and removes one accidental duplicated Swift interoperability explanation.
+
+V73 verification: Whole-library content audit PASS_STRUCTURAL_VALIDATION_ONLY; metadata validator PASS_STRUCTURAL_ONLY; inherited Session 1 learning audit passes; DSA structural audit 1,445/1,445; C 12/12 compile/run and 5/5 sanitizer checks; C# source/content mapping passes (not compiled: .NET SDK unavailable); Go content/source mapping passes; Java 12/12 local compile/run; JavaScript 11 Node runs + 1 mocked DOM contract; Kotlin 9 local smoke checks with 3 not run; PHP 12/12 syntax, 11/12 runtime (PDO example not run: pdo_sqlite unavailable); Ruby 12/12 syntax and runtime; Rust content validator passes but rustc/Cargo unavailable; Swift 12/12 compile and runtime plus SwiftPM smoke; TypeScript 9/9 standalone compiler checks; SQL source/content/migration static validation passes; V72 source review validator passes 30/30 sampled topics. These are local/static checks, not trusted-runner certification.
+
+Cumulative learning inventory: 15 languages, 180 topics, 540 Markdown records (180 Reference + 180 Tutorial + 180 Interview), all DRAFT and NOT_PUBLISHED. Source candidate inventory: 439 references. Claim-level source review remains sampled at 30/180 topics; tutorials/interviews and the remaining 150 topics still need claim-level review. No independent editorial approval, legal clearance, or publication promotion is claimed.
+
+Included project areas: Spring Boot backend/tests/migrations, React TypeScript frontend, 15-language learning content, DSA curriculum and judge workflows, standalone Code Playground, isolated runner/control agent/Kubernetes templates, CI, scripts and documentation. Session 1 remains OPEN; Sessions 2–6 have not started.
+
+Excluded by filename/path without opening or reading: every .env-prefixed file (.env, .env.*, templates/examples), generated dependency/build/cache directories, bytecode/compiled artifacts, logs, local databases/runtime data, backups and private key/certificate files. No .env files were read or included.
+
+Unverified release gates: live MySQL 8.4/Flyway clean-install, upgrade and rollback rehearsals; trusted-runner execution on pinned toolchains; independent technical/editorial review; legal/source permissions review; Maven/JUnit and live backend integration; frontend dependency-aware build, browser E2E and accessibility; live Kubernetes/gVisor enforcement and hostile-workload security testing. Local checks do not satisfy these gates.
+
+This ZIP is a cumulative chat-session development checkpoint, not the final production release. The user will manually review before production and deployment. No release/security requirement is waived to meet the six-session target.

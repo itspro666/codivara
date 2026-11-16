@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "tracks": 15,
+  "topics_reviewed": 180,
+  "claims_mapped": 867,
+  "topic_source_entries": 524,
+  "topic_source_bundle_fallback_claims": 114,
+  "source_body_evidence_counts": {
+    "PRIOR_BATCH_BODY_OPENED": 59,
+    "MAPPED_NOT_BODY_VERIFIED": 417,
+    "PARTIAL_BODY_READ_ACCESS_WARNING": 3,
+    "EXACT_URL_BODY_OPENED": 39,
+    "SEARCH_RESULT_CONTENT_VERIFIED": 1,
+    "PAGE_BODY_CACHED_VERSION_MISMATCH": 1,
+    "OFFICIAL_SWIFT_SOURCE_REPOSITORY_BODY_OPENED": 4
+  },
+  "reference_records": 180,
+  "all_learning_records": 540,
+  "draft_records": 540,
+  "not_published_records": 540,
+  "errors": []
+}

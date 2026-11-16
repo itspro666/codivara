@@ -1,0 +1,32 @@
+{
+  "revision": "java-track-revision-v1",
+  "basedOn": "Codivara V50 Session 1 progress checkpoint",
+  "migration": "V41__author_java_learning_track.sql",
+  "language": "Java",
+  "sourceEdition": "Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21",
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourceSectionsMapped": 30,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerStatus": "PENDING_FOR_ALL_CODE_BEARING_RECORDS",
+  "localExecutionEvidence": {
+    "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+    "toolchain": "javac 21.0.12.1",
+    "runtime": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "passedExamples": 12,
+    "totalExamples": 12,
+    "publicationEligible": false,
+    "evidenceFile": "content/java-track-execution-evidence-v1.json"
+  },
+  "databaseMigrationEvidence": {
+    "status": "STATIC_SQL_ONLY",
+    "statementCount": 77,
+    "contentUpdates": 36,
+    "sourceUpdates": 36,
+    "updateOnly": true,
+    "mysql84FlywayExecution": "NOT_RUN",
+    "publicationEligible": false
+  }
+}

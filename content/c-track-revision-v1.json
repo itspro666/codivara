@@ -1,0 +1,22 @@
+{
+  "revision": "c-track-revision-v1",
+  "language": "C",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourceSectionsMapped": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerExecution": "PENDING",
+  "migration": "V45__author_c_learning_track.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 72,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "localCompiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "localExamplesCompiled": 12,
+  "localExamplesExecuted": 12,
+  "localVerification": "PASS",
+  "localSanitizerChecks": 5,
+  "localSanitizerPasses": 5
+}

@@ -1,0 +1,12 @@
+{
+  "topics": 12,
+  "records": 36,
+  "records_all_draft": true,
+  "records_all_unpublished": true,
+  "unique_topic_examples": 12,
+  "cross_topic_duplicate_examples": {},
+  "minimum_words": 594,
+  "maximum_words": 925,
+  "failures": [],
+  "status": "PASS"
+}

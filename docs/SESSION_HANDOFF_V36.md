@@ -1,0 +1,7 @@
+# Codivara next-chat handoff — V36
+
+Use `Codivara-Session-Checkpoint-2026-11-15-V36.zip` as the complete cumulative starting project. V35 addressed additive NetworkPolicy behavior: exactly one default-deny NetworkPolicy is allowed in the dedicated execution namespace. V36 verifies the actual admitted Pod before trusting its logs/results, rejecting unexpected runtime, identity, privileges, containers, env sources, volumes, mounts, Secret references and resource bounds. See `docs/SESSION_CHECKPOINT_V36.md`.
+
+Latest delta verification: runner tests 51/51; runner infrastructure validator 105 checks; Code Playground static validation 19 checks; frontend dependency-free Node tests 11/11. DSA structural, judge and testcase-oracle validators were rerun and passed. The full 144-program fixture execution exceeded the five-minute command limit on this rerun; the earlier 144/144 result remains from the prior baseline, not a fresh V36 run. Maven/JUnit, MySQL/Flyway, Docker, Vite production build, browser E2E, live Kubernetes/CNI/gVisor, admission webhooks, tenant isolation and hostile workload/load testing remain outstanding.
+
+Continue all six Codivara workstreams cumulatively. Do not ask the user to test individual features. Deliver one complete cumulative ZIP at the end of the chat session. Never open, read, print, inspect, modify or package `.env` or `.env.*` files. Do not run `docker compose down -v`.

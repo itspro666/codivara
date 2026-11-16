@@ -1,0 +1,27 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V92 CI enforcement of Session 1 source traceability and draft-only publication state",
+  "baseline": "V91 Session 1 implementation closure",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V92-CI-SOURCE-TRACEABILITY-GATE.zip",
+  "source_file_count_excluding_manifest": 1568,
+  "v91_baseline_path_count": 1565,
+  "v91_missing_paths": [],
+  "v91_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "scripts/validate_ci_workflow_contracts_v78.py"
+  ],
+  "new_paths_since_v91_excluding_manifest": [
+    "docs/SESSION_1_CI_SOURCE_REVIEW_GATE_V92.md",
+    "docs/SESSION_HANDOFF_2026-11-16_V92.md",
+    "scripts/build_codivara_v92_checkpoint.py"
+  ],
+  "source_tree_content_digest_before_manifest": "2db62e10a9a114b5dc53cc36f2fa2e458d6522fd4f7f4c5a8f8ff162f6c1674a",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "zip_crc_test": "PASS",
+  "verification": "See docs/SESSION_1_CI_SOURCE_REVIEW_GATE_V92.md",
+  "file_count_including_manifest": 1569,
+  "archive_size_bytes_before_manifest_rewrite": 4511089
+}

@@ -1,0 +1,19 @@
+{
+  "revision": "kotlin-track-revision-v1",
+  "language": "Kotlin",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "PENDING_INDEPENDENT_CLAIM_TO_SOURCE_REVIEW",
+  "trustedRunnerExecution": "NOT_RUN_KOTLIN_2_X_TRUSTED_RUNNER",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "authoringBatch": "V65_KOTLIN_TRACK_SUBSTANTIVE_AUTHORING_BATCH",
+  "localSmokeEvidence": "9/12 standalone JVM reference specimens compiled and ran using kotlinc-jvm 1.9.0 / OpenJDK 21.0.12; 3/12 not run due dependency/build/KMP setup; this does not certify Kotlin 2.x baseline"
+}

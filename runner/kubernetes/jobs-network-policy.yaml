@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-sandbox-network
+  namespace: codivara-runner-jobs
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: codivara-runner-execution
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []
+  egress: []

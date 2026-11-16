@@ -1,0 +1,18 @@
+{
+  "revision": "rust-track-revision-v2-v68",
+  "language": "Rust",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "PENDING_CLAIM_LEVEL_RECONCILIATION",
+  "trustedRunnerExecution": "NOT_RUN_RUST_TOOLCHAIN_UNAVAILABLE",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "sourceEdition": "Rust 2024 edition curriculum. Official Rust Book stable snapshot accessed 2026-11-15 assumes Rust 1.98.0+; Rust 1.100.0 stable announced 2026-11-12. Compiler/toolchain used for execution must be pinned separately; no local Rust toolchain was available for V68."
+}

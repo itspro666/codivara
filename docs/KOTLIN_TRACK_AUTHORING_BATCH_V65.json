@@ -1,0 +1,272 @@
+{
+  "revision": "V65_KOTLIN_TRACK_SUBSTANTIVE_AUTHORING_BATCH",
+  "result": "AUTHORED_DRAFT_PENDING_VALIDATION",
+  "topics": 12,
+  "records": 36,
+  "records_detail": [
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/reference.md",
+      "kind": "reference",
+      "title": "Variables, types, operators and control flow",
+      "words": 632,
+      "sha256": "7bb2f7f6a67400d1050c633b9b967f036493d9199e012aaad9e5353ce5ee50e6"
+    },
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/tutorial.md",
+      "kind": "tutorial",
+      "title": "Variables, types, operators and control flow",
+      "words": 664,
+      "sha256": "c45311c0cce89c9ef94f1fd9b549ff0a5625035a90aa76ee9b3be74dae020325"
+    },
+    {
+      "path": "content/library/kotlin/variables-types-operators-and-control-flow/interview.md",
+      "kind": "interview",
+      "title": "Variables, types, operators and control flow",
+      "words": 695,
+      "sha256": "c930e0bdd8efd927560001e8eb91715b3792d51bf1c8b002693fb67e5c59d739"
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/reference.md",
+      "kind": "reference",
+      "title": "Null safety and type checks",
+      "words": 627,
+      "sha256": "ce6792e3a84cc6cf9ac55ef1ef8079e031906dea3362f8110c90dd59174c4833"
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/tutorial.md",
+      "kind": "tutorial",
+      "title": "Null safety and type checks",
+      "words": 659,
+      "sha256": "82c7f7ca9823b8b8f5ec2d8e39841d0072aa09bdfabe72733f420cfd104224fc"
+    },
+    {
+      "path": "content/library/kotlin/null-safety-and-type-checks/interview.md",
+      "kind": "interview",
+      "title": "Null safety and type checks",
+      "words": 700,
+      "sha256": "169528fcdea1326317ebd77e53a48d00d6d0e102b04ba7c905804d00060169e0"
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/reference.md",
+      "kind": "reference",
+      "title": "Functions, default arguments and lambdas",
+      "words": 645,
+      "sha256": "99e51b9a59b28672e32d74cf38d7fa6950daa11cabe2577759ffdcc004652255"
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/tutorial.md",
+      "kind": "tutorial",
+      "title": "Functions, default arguments and lambdas",
+      "words": 677,
+      "sha256": "82551aa41cd308aa4850a356a753a15bbbcedb624ac2b7b76d5713c11cc0afb7"
+    },
+    {
+      "path": "content/library/kotlin/functions-default-arguments-and-lambdas/interview.md",
+      "kind": "interview",
+      "title": "Functions, default arguments and lambdas",
+      "words": 700,
+      "sha256": "504d50dad1834cc46b817596acdcb6de9b92dcfc6ca32c8f307538100d51e59d"
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/reference.md",
+      "kind": "reference",
+      "title": "Classes, objects, data classes and inheritance",
+      "words": 674,
+      "sha256": "178db0998f3f87f003ca37a4e9ccf3ba431cc19363c32cc0334764e4489eb05f"
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/tutorial.md",
+      "kind": "tutorial",
+      "title": "Classes, objects, data classes and inheritance",
+      "words": 692,
+      "sha256": "12b4c7dd14187928913bc7be2d9e40e0527d9408fa80fd65463a7d5d9611385e"
+    },
+    {
+      "path": "content/library/kotlin/classes-objects-data-classes-and-inheritance/interview.md",
+      "kind": "interview",
+      "title": "Classes, objects, data classes and inheritance",
+      "words": 698,
+      "sha256": "b997e355f450d7bbf271d5f020093c80a21423d0ca8c0407a29a2c07351caea1"
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/reference.md",
+      "kind": "reference",
+      "title": "Interfaces, delegation and sealed hierarchies",
+      "words": 669,
+      "sha256": "98f39a9bbe7d0c947a2377ccb7c6a2728f4a687cef1c8222de432c1ab3955c13"
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/tutorial.md",
+      "kind": "tutorial",
+      "title": "Interfaces, delegation and sealed hierarchies",
+      "words": 701,
+      "sha256": "8f9841ab3f3ab675b617349b4a268d7ba3b22e446562e618d0fd22adf26a4db6"
+    },
+    {
+      "path": "content/library/kotlin/interfaces-delegation-and-sealed-hierarchies/interview.md",
+      "kind": "interview",
+      "title": "Interfaces, delegation and sealed hierarchies",
+      "words": 712,
+      "sha256": "f9d15e26ea314275d0aac2dc929a3f76bd31b080a955a4aef6746e1a96199524"
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/reference.md",
+      "kind": "reference",
+      "title": "Collections, sequences and higher-order functions",
+      "words": 641,
+      "sha256": "23fa35cc527bb49d3c8e743c4b214d8ecc77ba92df75215495befa87b766e2aa"
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/tutorial.md",
+      "kind": "tutorial",
+      "title": "Collections, sequences and higher-order functions",
+      "words": 673,
+      "sha256": "f6a9b2d987b0b887f9097298422cae788c1d61b246bfc15ff8853c20e5a47b43"
+    },
+    {
+      "path": "content/library/kotlin/collections-sequences-and-higher-order-functions/interview.md",
+      "kind": "interview",
+      "title": "Collections, sequences and higher-order functions",
+      "words": 701,
+      "sha256": "6842734a96d1e21fb6d4e4c485e0aaa2ec4575e1acb35e386fc98a670a0e24ae"
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/reference.md",
+      "kind": "reference",
+      "title": "Generics, variance and type erasure",
+      "words": 676,
+      "sha256": "c862aecb1ae5cdc4529179d20ae84d264cd841b63d99fdb47987ed7c75178d6f"
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/tutorial.md",
+      "kind": "tutorial",
+      "title": "Generics, variance and type erasure",
+      "words": 708,
+      "sha256": "04cfaac6a3f7cde53940a2370b9328b87dd436d0d6d61968d0de1e833c68d48b"
+    },
+    {
+      "path": "content/library/kotlin/generics-variance-and-type-erasure/interview.md",
+      "kind": "interview",
+      "title": "Generics, variance and type erasure",
+      "words": 730,
+      "sha256": "43774aa90d88681a44cb18aaae4853c496361385325485f930a749088ad92c2c"
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/reference.md",
+      "kind": "reference",
+      "title": "Exceptions, scope functions and DSLs",
+      "words": 644,
+      "sha256": "a42c815242b3866c5fe96e9e24da4d50d95e55113535c59d61850cdcd6f90450"
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/tutorial.md",
+      "kind": "tutorial",
+      "title": "Exceptions, scope functions and DSLs",
+      "words": 676,
+      "sha256": "565dd563351eac18f30b3d7561e5ac00696970395b596268b91325329e9ce6ab"
+    },
+    {
+      "path": "content/library/kotlin/exceptions-scope-functions-and-dsls/interview.md",
+      "kind": "interview",
+      "title": "Exceptions, scope functions and DSLs",
+      "words": 698,
+      "sha256": "b8b1526d5ae4a4e92df2737ecc5e35701dd8b939df52a483fc64bf16490bf7b2"
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/reference.md",
+      "kind": "reference",
+      "title": "Coroutines, cancellation and structured concurrency",
+      "words": 649,
+      "sha256": "e25ef0efd4015a4a36b63cd2bdce5e217486ff2a48b275e7f8173859e7a8a168"
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/tutorial.md",
+      "kind": "tutorial",
+      "title": "Coroutines, cancellation and structured concurrency",
+      "words": 667,
+      "sha256": "8db8beae537db1bf9de1837e7e9aeb2d941f73829946954d84b1f5fc9956d283"
+    },
+    {
+      "path": "content/library/kotlin/coroutines-cancellation-and-structured-concurrency/interview.md",
+      "kind": "interview",
+      "title": "Coroutines, cancellation and structured concurrency",
+      "words": 682,
+      "sha256": "bd36af2056abe656ab4f58c5f556420cd8a403e0a4f0706e4a6c9549d181f032"
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/reference.md",
+      "kind": "reference",
+      "title": "Java interoperability and JVM behavior",
+      "words": 674,
+      "sha256": "7dfff51a3f17e12ec3a7248d08d2f32a5ccb8dc90c0887312edc4f064437b9a7"
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/tutorial.md",
+      "kind": "tutorial",
+      "title": "Java interoperability and JVM behavior",
+      "words": 706,
+      "sha256": "14a36de69eaade1328dec42dcd07f03f1f982c0f696f914ca04baa19148b3382"
+    },
+    {
+      "path": "content/library/kotlin/java-interoperability-and-jvm-behavior/interview.md",
+      "kind": "interview",
+      "title": "Java interoperability and JVM behavior",
+      "words": 700,
+      "sha256": "56caa63327a8e8e24e00a56cf170a3d18953d1252540e4f13a8575dc9363ea31"
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/reference.md",
+      "kind": "reference",
+      "title": "Toolchain, syntax and Kotlin project model",
+      "words": 636,
+      "sha256": "a4ab3212a24dc5a9eea1e283a60bb1b7144a79823ffcba539d4eb1d0bc0360e7"
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/tutorial.md",
+      "kind": "tutorial",
+      "title": "Toolchain, syntax and Kotlin project model",
+      "words": 668,
+      "sha256": "1ac475de030242294bd9cac876ec4cd8e38729ba42efc1f111287a9835406d51"
+    },
+    {
+      "path": "content/library/kotlin/toolchain-syntax-and-kotlin-project-model/interview.md",
+      "kind": "interview",
+      "title": "Toolchain, syntax and Kotlin project model",
+      "words": 731,
+      "sha256": "7e2c61515cd9ec3648b0ff15e89903029f89a79025412ac6824c3fcdcff6cc8c"
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/reference.md",
+      "kind": "reference",
+      "title": "Multiplatform source sets and tooling",
+      "words": 633,
+      "sha256": "67986b9c19ca41b36db1a1c7e8a470923ded4bf2ac39bb2a5f2bd5058a8b7fcb"
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/tutorial.md",
+      "kind": "tutorial",
+      "title": "Multiplatform source sets and tooling",
+      "words": 665,
+      "sha256": "ca5b1b6b1c33723288f7e24ad7981eb43dc742c624b1a1f2a5418416f0d6caa3"
+    },
+    {
+      "path": "content/library/kotlin/multiplatform-source-sets-and-tooling/interview.md",
+      "kind": "interview",
+      "title": "Multiplatform source sets and tooling",
+      "words": 702,
+      "sha256": "40ac223149d8eafe1a5dc31a6713cf5b07a010019e140dea136b53bf7c3881f2"
+    }
+  ],
+  "toolchain_available": {
+    "kotlinc": "1.9.0",
+    "java": "21.0.12"
+  },
+  "baseline_note": "The content baseline is Kotlin 2.x. Local compiler is Kotlin 1.9.0 and therefore cannot certify Kotlin 2.x compatibility. Only explicitly recorded compatibility smoke tests may be attributed to this compiler.",
+  "limitations": [
+    "No independent claim-to-source review has been completed.",
+    "No independent editorial approval has been completed.",
+    "Kotlin 2.x compiler is not installed; local compiler is 1.9.0.",
+    "Multiplatform targets other than JVM are not available in this environment.",
+    "All content remains DRAFT and NOT_PUBLISHED."
+  ]
+}

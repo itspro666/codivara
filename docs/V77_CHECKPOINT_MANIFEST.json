@@ -1,0 +1,39 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V77 backend security and CI progress",
+  "baseline": "User-provided V75 cumulative checkpoint continued through V76",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V77-BACKEND-SECURITY-PROGRESS.zip",
+  "source_file_count_excluding_manifest": 1488,
+  "file_count_including_manifest": 1489,
+  "source_tree_content_digest_before_manifest": "ca2655c0a425ded7f6718a1bfe36202c7f3c0f64bd8833e41a8c50c2e36cf191",
+  "v75_baseline_path_count": 1479,
+  "v75_missing_paths": [],
+  "v75_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "backend/src/main/java/com/backendatlas/playground/CodePlaygroundService.java",
+    "backend/src/test/java/com/backendatlas/dsa/DsaSubmissionReservationServiceTest.java",
+    "backend/src/test/java/com/backendatlas/playground/CodePlaygroundServiceTest.java",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v76_excluding_manifest": [
+    "backend/src/test/java/com/backendatlas/dsa/DsaServiceAccountIsolationTest.java",
+    "docs/SESSION_HANDOFF_2026-11-16_V77.md",
+    "docs/SESSION_PROGRESS_V77.md",
+    "scripts/build_codivara_v77_checkpoint.py",
+    "scripts/validate_backend_security_contracts_v77.py"
+  ],
+  "new_paths_since_v76_including_manifest": [
+    "backend/src/test/java/com/backendatlas/dsa/DsaServiceAccountIsolationTest.java",
+    "docs/SESSION_HANDOFF_2026-11-16_V77.md",
+    "docs/SESSION_PROGRESS_V77.md",
+    "docs/V77_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v77_checkpoint.py",
+    "scripts/validate_backend_security_contracts_v77.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V77.md"
+}

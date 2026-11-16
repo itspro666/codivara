@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "migration": "V25__deepen_dsa_advanced_lessons.sql",
+  "status": "DRAFT",
+  "reviewRequired": true,
+  "topicCount": 12,
+  "lessonCount": 12,
+  "lessons": [
+    {
+      "slug": "linear-search",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "788aa19860071665f9896cf16f54391f9d1c0783e579167f94282e4a333413f0",
+      "contentSha256": "8b89ec924e8ec90c47df35e75b218bf1581ab85cf6cf1ce9157a9cbb5c062a34",
+      "contentCharacters": 4283
+    },
+    {
+      "slug": "merge-sort",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "2e6530359df93a1d2b5ab1c0fa4f1cd9cc54f5633be3a45d1fbad8cc6ae3b66c",
+      "contentSha256": "f08ae3183f391d1942a0e0240286a917e3c5a6df711eb0293887a384f927a44c",
+      "contentCharacters": 4332
+    },
+    {
+      "slug": "minimum-spanning-trees",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "d63636194a15d3f80cfee2340bdb1e59c11884fb85a3b5c35e1a159d2a0725b7",
+      "contentSha256": "c62a1867d04d40f927dc70b10a678f21dd526495a0718f3e37c0f3e00a8ec18d",
+      "contentCharacters": 4559
+    },
+    {
+      "slug": "monotonic-stack",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "02df197a55ce4d0f91aa906fe31b8e398f202d30912f98c0bc2575824c462a93",
+      "contentSha256": "8fb271e1d8b100491debe7931eee6d1e92b8fbb6ca1acd26d1293bf7287a92bd",
+      "contentCharacters": 4535
+    },
+    {
+      "slug": "prefix-sums",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "adf913d78cacb5ccefbede756933e0e75949c995425081d40967969100fe765e",
+      "contentSha256": "c961dbe35c34db89f8a579bc59fe963f8989a5e073662de7a7788587fde200d9",
+      "contentCharacters": 4388
+    },
+    {
+      "slug": "problem-solving-patterns",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "37b5b4d4a32165425f1253823c7f2c12608e1477856a73936f48ca21abb0c218",
+      "contentSha256": "8fbd76e7049b62c28a59883f181f10115175aa9b811d87de07bdf28ee68e0628",
+      "contentCharacters": 5013
+    },
+    {
+      "slug": "quicksort",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "adb8ef3852d2f2fa7c63894175bdf1418041b0eed441dcc575c6809735df6b0b",
+      "contentSha256": "acdc60ef3cb60665f622d5774f2cf8c4c16658f07de326d5f7fdf7778b550a46",
+      "contentCharacters": 4720
+    },
+    {
+      "slug": "shortest-paths",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "ad7fc764e3c1371eb9d71879393cc384863b21576a1fb26270829b08af69a7ea",
+      "contentSha256": "27360f680fe8a3359f8aa1ed79d3ba3ac417b2c44cb87ec233a0def07375a8c6",
+      "contentCharacters": 4927
+    },
+    {
+      "slug": "topological-sort",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "17d89f4c91d7a1fe7958ced6105f91563d74a209fdd584b73f1084390d479fb9",
+      "contentSha256": "3e0c2725b6d78dcb29ac131b7003b55cab4507f9b023a54afa90bc54d1bad6fa",
+      "contentCharacters": 4297
+    },
+    {
+      "slug": "tree-traversals",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "41c55f7f4bcbcf34a14e4464eac447ea9ed91cc94d59bc26b5f3fb425e8b2b52",
+      "contentSha256": "cb5ee7bf25cff2ec6d1c587b9794c30a42d358d0a20a840923bf1f315c9d4023",
+      "contentCharacters": 4440
+    },
+    {
+      "slug": "tries",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "b7f65d8c4cb238121f33a9160e0ef991fe349321633f09d31c8b6d5c68906150",
+      "contentSha256": "767a2f4aaddd4d635dddbd26ce9c99575046670414812644ef6fece9d95ac0a9",
+      "contentCharacters": 4822
+    },
+    {
+      "slug": "union-find",
+      "status": "DRAFT",
+      "editorialStatus": "DRAFT",
+      "sourceReviewStatus": "PENDING",
+      "sectionSha256": "95f686723c3d1f9354b53c3f0df061d982ad00ab68a7d03f32587f6b315938e0",
+      "contentSha256": "d2026ece9e7990ca30b256b728fa462087c2f653f7733ab4d217b92f2e01e276",
+      "contentCharacters": 4628
+    }
+  ],
+  "note": "Final-batch DSA lesson reasoning expansions; source and editorial review remain pending."
+}

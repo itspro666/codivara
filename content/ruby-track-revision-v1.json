@@ -1,0 +1,20 @@
+{
+  "revision": "ruby-track-revision-v2-v67",
+  "language": "Ruby",
+  "topicsAuthored": 12,
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourcePortalEntries": 12,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "exactSourceSectionReview": "TOPIC_SPECIFIC_OFFICIAL_SOURCE_LOCATIONS_MAPPED_CLAIM_LEVEL_REVIEW_PENDING",
+  "trustedRunnerExecution": "LOCAL_RUBY_CLI_SMOKE_ONLY",
+  "migration": "V46__author_remaining_language_tracks.sql",
+  "migrationStatus": "STATIC_SQL_ONLY",
+  "updateStatements": 252,
+  "mysqlFlywayExecution": "NOT_RUN",
+  "runtime": "Ruby 3.3.8 CLI",
+  "syntaxChecksPassed": 12,
+  "runtimeSmokePassed": 12
+}

@@ -1,0 +1,139 @@
+{
+  "revision": "javascript-track-execution-evidence-v1",
+  "status": "LOCAL_EXECUTION_EVIDENCE_ONLY",
+  "toolchain": "Node.js v22.16.0 linux/amd64",
+  "totalExamples": 12,
+  "passedLocalNode": 11,
+  "passedLocalMockedDomOnly": 1,
+  "trustedRunnerExecution": "PENDING_FOR_ALL_CODE_BEARING_RECORDS",
+  "browserIntegration": "PENDING_REAL_BROWSER_TESTS",
+  "publicationEligible": false,
+  "results": {
+    "arrays-maps-sets-and-built-in-collections": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "7bd07bc7c1b7b15cc1ce6ead5037e2b7742f20901e47d2ea37c1d019f095abe3",
+      "command": "node content/examples/javascript/arrays-maps-sets-and-built-in-collections/index.mjs",
+      "exitCode": 0,
+      "stdout": "orders=3; qualifying=2; unique-total=12",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "bindings-scope-and-control-flow": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "6b50cd004e1ca9a59628dd3313acbd6819af47db74fa1516f65418281268366c",
+      "command": "node content/examples/javascript/bindings-scope-and-control-flow/index.mjs",
+      "exitCode": 0,
+      "stdout": "loop-bindings=0,1,2; const-object=mutable",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "browser-apis-and-dom-host-environment": {
+      "executionStatus": "PASSED_LOCAL_MOCKED_DOM_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "3b27737a8924b2ac964a462f187b4ce186c6e91529d72195ed4862d5fbbc4fad",
+      "command": "node content/examples/javascript/browser-apis-and-dom-host-environment/index.mjs",
+      "exitCode": 0,
+      "stdout": "mock-dom-listener=once; abort-cleanup=passed",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "ecmascript-overview-and-execution-contexts": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "12c1647be57478e49d0c0bd32747957aed3d85235c7b267dee77a4bbd7144fca",
+      "command": "node content/examples/javascript/ecmascript-overview-and-execution-contexts/index.mjs",
+      "exitCode": 0,
+      "stdout": "codivara:SCOPE",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "errors-debugging-and-memory-behavior": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "36bad493bb4a159e06d80438daa0d994bba1fca91721d43939039d9b44636b35",
+      "command": "node content/examples/javascript/errors-debugging-and-memory-behavior/index.mjs",
+      "exitCode": 0,
+      "stdout": "cause=SyntaxError; weak-metadata=attached",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "functions-closures-and-lexical-this": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "d81c546b84033386da0bdb1f3fe85ea32286877780028af18cc3dcced603fc34",
+      "command": "node content/examples/javascript/functions-closures-and-lexical-this/index.mjs",
+      "exitCode": 0,
+      "stdout": "closure=8; lexical-this=3",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "iterators-generators-and-metaprogramming": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "8b78ab3f1f32f1327e7505fe9a441897bd90f048a020d1889220555e665b258c",
+      "command": "node content/examples/javascript/iterators-generators-and-metaprogramming/index.mjs",
+      "exitCode": 0,
+      "stdout": "first=1,2; remaining=3,4|5; invalid-size=RangeError",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "modules-and-module-resolution": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "e23d835423ae6795773d988050f489611906ca12c5f4aebcbd29db8d525864e2",
+      "command": "node content/examples/javascript/modules-and-module-resolution/index.mjs",
+      "exitCode": 0,
+      "stdout": "module-resolution=file-url; total-cents=11000",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "node-js-apis-and-runtime-host-environment": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "2f1363c42628d89eec7598fd02139c822d7e5e15bc85a7f9a3b8bdccae4e728e",
+      "command": "node content/examples/javascript/node-js-apis-and-runtime-host-environment/index.mjs",
+      "exitCode": 0,
+      "stdout": "node=22.16.0; fs=ready; event=7",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "objects-prototypes-and-classes": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "659cea34b18eedf3e9495a444cfea9b4271bb04b9c0d40f3a3d484607ae4032d",
+      "command": "node content/examples/javascript/objects-prototypes-and-classes/index.mjs",
+      "exitCode": 0,
+      "stdout": "balance=105; prototype=savings-account",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "promises-async-functions-and-event-loop": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "a40948a045fa5bc187315ab80c01dfdd6acbdd1458cfd6bfa5a584b290942c14",
+      "command": "node content/examples/javascript/promises-async-functions-and-event-loop/index.mjs",
+      "exitCode": 0,
+      "stdout": "order=synchronous,after-scheduling,promise-job; all=5",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    },
+    "values-types-coercion-and-equality": {
+      "executionStatus": "PASSED_LOCAL_NODE_ONLY",
+      "evidenceOrigin": "LOCAL_NODE_22_16_0_NOT_CODIVARA_TRUSTED_RUNNER",
+      "sha256": "79ee5e3bd657bea6165641e92c994cd6ce8c1b0d3fff9c7b2508382e60b52706",
+      "command": "node content/examples/javascript/values-types-coercion-and-equality/index.mjs",
+      "exitCode": 0,
+      "stdout": "coercion=51/4; NaN-same=true; signed-zero-distinct=true",
+      "stderr": "",
+      "syntaxCheck": "PASSED"
+    }
+  },
+  "limitations": [
+    "Local execution is not Codivara trusted-runner evidence.",
+    "The DOM example ran only against a Node EventTarget mock; no real browser DOM or browser automation was exercised.",
+    "These samples do not prove the rest of the JavaScript track or other language tracks are executable.",
+    "Independent editorial review remains pending and no content is published."
+  ]
+}

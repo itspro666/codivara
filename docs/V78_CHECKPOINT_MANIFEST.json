@@ -1,0 +1,34 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V78 CI and release verification continuation",
+  "baseline": "V77 cumulative backend security and CI progress checkpoint",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V78-CI-AND-RELEASE-VERIFICATION.zip",
+  "source_file_count_excluding_manifest": 1493,
+  "file_count_including_manifest": 1494,
+  "source_tree_content_digest_before_manifest": "d8c0962d387d1ec3ba1c15aab721768b7880e363ce871495fdb8e21991b0c98c",
+  "v77_baseline_path_count": 1489,
+  "v77_missing_paths": [],
+  "v77_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "docs/RELEASE_GATE_MATRIX.md",
+    "scripts/validate_learning_library.py"
+  ],
+  "new_paths_since_v77_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V78.md",
+    "docs/SESSION_PROGRESS_V78.md",
+    "scripts/build_codivara_v78_checkpoint.py",
+    "scripts/validate_ci_workflow_contracts_v78.py"
+  ],
+  "new_paths_since_v77_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V78.md",
+    "docs/SESSION_PROGRESS_V78.md",
+    "docs/V78_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v78_checkpoint.py",
+    "scripts/validate_ci_workflow_contracts_v78.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V78.md"
+}

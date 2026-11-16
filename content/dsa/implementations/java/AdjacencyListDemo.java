@@ -1,0 +1,2 @@
+import java.util.*;
+public class AdjacencyListDemo { public static void main(String[]a){int n=4;List<List<Integer>>g=new ArrayList<>();for(int i=0;i<n;i++)g.add(new ArrayList<>());for(int[]e:new int[][]{{0,2},{0,1},{2,3}})g.get(e[0]).add(e[1]);for(int i=0;i<n;i++){Collections.sort(g.get(i));System.out.println(i+": "+(g.get(i).isEmpty()?"-":String.join(" ",g.get(i).stream().map(String::valueOf).toList())));}}}

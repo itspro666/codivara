@@ -1,0 +1,460 @@
+{
+  "validator": "Codivara Swift Track Authoring V69",
+  "result": "PASS",
+  "compiler": "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+  "swift_package_manager": "Swift Package Manager - Swift 6.2.1",
+  "host_target": "x86_64-unknown-linux-gnu",
+  "language_mode": "Swift 6",
+  "topics": 12,
+  "records": 36,
+  "total_words": 33018,
+  "minimum_words_per_record": 770,
+  "median_words_per_record": 941.0,
+  "unique_reference_specimens": 12,
+  "duplicate_reference_specimens": 0,
+  "reference_compile_passed": 12,
+  "reference_runtime_passed": 12,
+  "reference_smoke_tests": [
+    {
+      "topic": "concurrency-tasks-actors-and-isolation",
+      "source_sha256": "caf9ab3e1363d19de8de3150fb60b975f7ce8746242248db294a86ffe233cb2c",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "/tmp/codivara-swift-v69-rq6p3p36/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-rq6p3p36/specimen"
+      ],
+      "stdout": "successful reservations: 1\nremaining: 0",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "constants-variables-and-basic-types",
+      "source_sha256": "83a231b090ccb518c9622fbbc287b56cc40c4001585c4a1aebf7dee89802bd49",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-apwo2y44/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-apwo2y44/specimen"
+      ],
+      "stdout": "open seats: 3",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "control-flow-functions-and-closures",
+      "source_sha256": "e8e53125a91219604a549ec19bb35b99afc1f6d35f0c187feb39ac1ba4cf3a9e",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-0d9mz_b_/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-0d9mz_b_/specimen"
+      ],
+      "stdout": "billable minutes: 55",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "error-handling-and-memory-management",
+      "source_sha256": "638996e8f188c7a52441ef00657a0c41b379370b854fdc7a240e6298a94c8565",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-ydug06lw/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-ydug06lw/specimen"
+      ],
+      "stdout": "[14, 27, 35]",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "generics-associated-types-and-opaque-types",
+      "source_sha256": "22a6bfbc5300fe8a2f814a79b9c89436667cf85dabb1d3205c3a6451f3552cb3",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-ofblnj43/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-ofblnj43/specimen"
+      ],
+      "stdout": "[\"alpha\", \"beta\"]",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "modules-swift-package-manager-and-interoperability",
+      "source_sha256": "f12ea2b63afd9907736fd21fc48880477d0ac02f8293686cc35e05868936df68",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-cnltp09h/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-cnltp09h/specimen"
+      ],
+      "stdout": "1175",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "optionals-and-safe-unwrapping",
+      "source_sha256": "93a5ddd24464e1dbdbc90a92cbdea00a02b765b7ca11cd14e23fb2eed26c24b5",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-lxl79a5z/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-lxl79a5z/specimen"
+      ],
+      "stdout": "Hello, Guest. Contact: reader@example.test",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "ownership-features-and-performance",
+      "source_sha256": "912e4ae33745406484d154999859e4a8fc6f0fa0790f945236e83c5c648e6220",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-y52obgqt/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-y52obgqt/specimen"
+      ],
+      "stdout": "inspecting: archive-stream\nfinished: archive-stream\nreleased: archive-stream",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "properties-methods-and-access-control",
+      "source_sha256": "d46f2d5091f96c9b00b74ea0c58e5b4738ab2ec3db1e5593e47151b2e9f3199a",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-bpdwx03a/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-bpdwx03a/specimen"
+      ],
+      "stdout": "target C: 25.0",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "protocols-extensions-and-protocol-oriented-design",
+      "source_sha256": "7f446a30f0349aef8d88490bd02479c8b6ac945b6f37b9711ad6d68c8947ab80",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-pq3sqmpl/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-pq3sqmpl/specimen"
+      ],
+      "stdout": "12 dollars and 75 cents",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "structures-classes-and-enumerations",
+      "source_sha256": "5ec2f56a40c0e486056094e5256692478b9e03937ece98f5a6acdbabb2e2c649",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-w9ume0ht/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-w9ume0ht/specimen"
+      ],
+      "stdout": "With NorthLine",
+      "compile_stderr": "",
+      "run_stderr": ""
+    },
+    {
+      "topic": "toolchain-packages-and-program-structure",
+      "source_sha256": "e3665eee53200f3ffe1e4ee7c5578a4bd44cd5b06776206190d0ad95a2feafac",
+      "compile": "PASS",
+      "run": "PASS",
+      "compile_command": [
+        "swiftc",
+        "-swift-version",
+        "6",
+        "/tmp/codivara-swift-v69-g_dd7g4i/main.swift",
+        "-o",
+        "/tmp/codivara-swift-v69-g_dd7g4i/specimen"
+      ],
+      "stdout": "Swift 6 or newer on Linux",
+      "compile_stderr": "",
+      "run_stderr": ""
+    }
+  ],
+  "swiftpm_clean_package_test": {
+    "command": [
+      "swift",
+      "test"
+    ],
+    "return_code": 0,
+    "stdout": "Test Suite 'All tests' started at 2026-11-15 19:29:43.551\nTest Suite 'debug.xctest' started at 2026-11-15 19:29:43.553\nTest Suite 'debug.xctest' passed at 2026-11-15 19:29:43.553\n\t Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds\nTest Suite 'All tests' passed at 2026-11-15 19:29:43.553\n\t Executed 0 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds\n◇ Test run started.\n↳ Testing Library Version: 6.2.1 (c9d57c83568b06d)\n↳ Target Platform: x86_64-unknown-linux-gnu\n◇ Test greetingUsesSuppliedName() started.\n✔ Test greetingUsesSuppliedName() passed after 0.001 seconds.\n✔ Test run with 1 test in 0 suites passed after 0.001 seconds.",
+    "stderr": "Building for debugging...\n[0/13] Write sources\n[2/13] Write swift-version--1BA0962812E73E12.txt\n[4/15] Compiling CodivaraSwiftV69Smoke Greeting.swift\n[5/15] Emitting module CodivaraSwiftV69Smoke\n[6/16] Wrapping AST for CodivaraSwiftV69Smoke for debugging\n[8/18] Emitting module CodivaraSwiftV69SmokeTests\n[9/18] Compiling CodivaraSwiftV69SmokeTests GreetingTests.swift\n[10/19] /tmp/codivara-swiftpm-v69-hfodk595/CodivaraSwiftV69Smoke/.build/x86_64-unknown-linux-gnu/debug/CodivaraSwiftV69SmokePackageDiscoveredTests.derived/all-discovered-tests.swift\n[11/19] Write sources\n[12/19] Wrapping AST for CodivaraSwiftV69SmokeTests for debugging\n[14/22] Emitting module CodivaraSwiftV69SmokePackageDiscoveredTests\n[15/22] Compiling CodivaraSwiftV69SmokePackageDiscoveredTests CodivaraSwiftV69SmokeTests.swift\n[16/22] Compiling CodivaraSwiftV69SmokePackageDiscoveredTests all-discovered-tests.swift\n[17/23] /tmp/codivara-swiftpm-v69-hfodk595/CodivaraSwiftV69Smoke/.build/x86_64-unknown-linux-gnu/debug/CodivaraSwiftV69SmokePackageTests.derived/runner.swift\n[18/23] Write sources\n[19/23] Wrapping AST for CodivaraSwiftV69SmokePackageDiscoveredTests for debugging\n[21/25] Emitting module CodivaraSwiftV69SmokePackageTests\n[22/25] Compiling CodivaraSwiftV69SmokePackageTests runner.swift\n[23/26] Wrapping AST for CodivaraSwiftV69SmokePackageTests for debugging\n[24/26] Write Objects.LinkFileList\n[25/26] Linking CodivaraSwiftV69SmokePackageTests.xctest\nBuild complete! (7.61s)",
+    "duration_seconds": 8.216
+  },
+  "record_inventory": [
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/reference.md",
+      "word_count": 1019,
+      "code_blocks": 1,
+      "sha256": "17789294a17a739afea49273ff53eefe6beeb4bdcf7010665425966b74f40149"
+    },
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/tutorial.md",
+      "word_count": 1026,
+      "code_blocks": 1,
+      "sha256": "3e1d39c6edcee99b4b0dc06e39b8bd87aaa6855f267c8da21dbfc9727e086816"
+    },
+    {
+      "path": "content/library/swift/concurrency-tasks-actors-and-isolation/interview.md",
+      "word_count": 846,
+      "code_blocks": 1,
+      "sha256": "41c082fb3d8f3587c798425efb34f46b3be074662a1b78c9c25267d19e435ffc"
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/reference.md",
+      "word_count": 933,
+      "code_blocks": 1,
+      "sha256": "91f1abfedc06a3e3e7db521acddadb2592785357209b80090935a7e980d796c0"
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/tutorial.md",
+      "word_count": 951,
+      "code_blocks": 1,
+      "sha256": "6dbc8053bf1ec8653fe7e2c94c04a7d04c34b72f875310f15e7a54ae14fcec36"
+    },
+    {
+      "path": "content/library/swift/constants-variables-and-basic-types/interview.md",
+      "word_count": 781,
+      "code_blocks": 1,
+      "sha256": "7de7021fb1ec2eca7ecc71f08554473ed396bed70fc90700a7fdd55a05c69acf"
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/reference.md",
+      "word_count": 947,
+      "code_blocks": 1,
+      "sha256": "63cec05d2db722aa641c7d5b30daae44e64f547ec5877d5d736490dc58b4935b"
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/tutorial.md",
+      "word_count": 983,
+      "code_blocks": 1,
+      "sha256": "4d5bbe4c24ec734c030a0dbe21f404f5f2875926ae281f4ba44b4953db645bf0"
+    },
+    {
+      "path": "content/library/swift/control-flow-functions-and-closures/interview.md",
+      "word_count": 822,
+      "code_blocks": 1,
+      "sha256": "f71c0136557cbc027918650181d8480e2559a1bb97e79ca0e4219251ce8ca17a"
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/reference.md",
+      "word_count": 983,
+      "code_blocks": 1,
+      "sha256": "4d0f8d9e363c97195128ecb5c4385a859c401ff465eaae1e61e23f7104e93b16"
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/tutorial.md",
+      "word_count": 1008,
+      "code_blocks": 1,
+      "sha256": "07d95aac9170f18e0740d7fa6cc7b40b561937d45c8ee174ee54dc8468cfb248"
+    },
+    {
+      "path": "content/library/swift/error-handling-and-memory-management/interview.md",
+      "word_count": 829,
+      "code_blocks": 1,
+      "sha256": "f99cc09f02812f70976200ad9baf18f60f4979ed678043b060557ec4ea413c8f"
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/reference.md",
+      "word_count": 946,
+      "code_blocks": 1,
+      "sha256": "78712a212ee7b9219f393b157fb13b93212734b36c548d6996ec38d3b03ae7c8"
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/tutorial.md",
+      "word_count": 979,
+      "code_blocks": 1,
+      "sha256": "7090ef62d52175bebb893a315e1e1d3fe7a8780a10da7e3ca7ddef59e5d3dd1b"
+    },
+    {
+      "path": "content/library/swift/generics-associated-types-and-opaque-types/interview.md",
+      "word_count": 824,
+      "code_blocks": 1,
+      "sha256": "66bd02ba97a54b2b37f4a650a51456824cac8958906c3b9098067e02ee560258"
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/reference.md",
+      "word_count": 1049,
+      "code_blocks": 1,
+      "sha256": "7e846f2c301990e41581614df64786c75082b2e31eccee0cbf25747de554d94b"
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/tutorial.md",
+      "word_count": 1064,
+      "code_blocks": 1,
+      "sha256": "59f65647178fe4d68bd048c296c7f7e40b43e9c5f759fdae2039ac29425fade6"
+    },
+    {
+      "path": "content/library/swift/modules-swift-package-manager-and-interoperability/interview.md",
+      "word_count": 880,
+      "code_blocks": 1,
+      "sha256": "f663dc9ad52816d255eb4a64040b6762cba116f70035de04f6b363d43b12c887"
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/reference.md",
+      "word_count": 939,
+      "code_blocks": 1,
+      "sha256": "bea18d4626998bbe3cdf6f6ed4c058d0711e91d1c0758dcdbc27a74b42c3ab03"
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/tutorial.md",
+      "word_count": 964,
+      "code_blocks": 1,
+      "sha256": "aaf0cdab2f174b83c84d71fbc42e5092d4a061132bab08877337924dc5b3b432"
+    },
+    {
+      "path": "content/library/swift/optionals-and-safe-unwrapping/interview.md",
+      "word_count": 788,
+      "code_blocks": 1,
+      "sha256": "6120e542b8ce77f1fa5de8c78c7d88a07279fa90db57dada633112a8f1ad978a"
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/reference.md",
+      "word_count": 935,
+      "code_blocks": 1,
+      "sha256": "79883e9765d025640b1f4ec26104f30a2f832b66d1d974c2ed811a78d9950761"
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/tutorial.md",
+      "word_count": 971,
+      "code_blocks": 1,
+      "sha256": "70eeedca624a0ca4ba00968899bd865fa07fdf50979f46d61328b4245ce1d3a3"
+    },
+    {
+      "path": "content/library/swift/ownership-features-and-performance/interview.md",
+      "word_count": 803,
+      "code_blocks": 1,
+      "sha256": "0c141a27354ec2602158a725d722b27c7a3c8ee278b92306b623b2a65cfe819b"
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/reference.md",
+      "word_count": 949,
+      "code_blocks": 1,
+      "sha256": "ae0161b727b2a7e5891edb25a3db04f7b3981200bd43f8013831dbe713dba762"
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/tutorial.md",
+      "word_count": 984,
+      "code_blocks": 1,
+      "sha256": "99f7d67f9a7c171dec93eea5d2d1a6b77ef9301e902313c8bc8b5ab398fa8eed"
+    },
+    {
+      "path": "content/library/swift/properties-methods-and-access-control/interview.md",
+      "word_count": 799,
+      "code_blocks": 1,
+      "sha256": "986616cb553aa30725f53a60ca45377b93ff7cf1321c8890946019be23acd9de"
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/reference.md",
+      "word_count": 896,
+      "code_blocks": 1,
+      "sha256": "24ca562d998c15a8035c144810c61c4a77dda1d6ea4ff48b26ea1eaffda68784"
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/tutorial.md",
+      "word_count": 943,
+      "code_blocks": 1,
+      "sha256": "e86f9c1b726eafadad008c0a743f79d026b89edfcd988cc94ed6c6988b19680a"
+    },
+    {
+      "path": "content/library/swift/protocols-extensions-and-protocol-oriented-design/interview.md",
+      "word_count": 770,
+      "code_blocks": 1,
+      "sha256": "e5d44e42ea713ad2c8f7052fdd8273c96344cdba6132b953b7df4175e49bd5b9"
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/reference.md",
+      "word_count": 934,
+      "code_blocks": 1,
+      "sha256": "b679f0d3dd301206544e0c603aac5fa51f35e5ac48299342ab7c0df7cfa456ca"
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/tutorial.md",
+      "word_count": 990,
+      "code_blocks": 1,
+      "sha256": "fa48f930f2d811e652424a6e75a89990d174b5b48b4385ee7547b404cbe89fd8"
+    },
+    {
+      "path": "content/library/swift/structures-classes-and-enumerations/interview.md",
+      "word_count": 811,
+      "code_blocks": 1,
+      "sha256": "cbb778b8ea51cba70708e91f38dd200e23aa7e99057e5d2125b08b1c4c560941"
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/reference.md",
+      "word_count": 918,
+      "code_blocks": 1,
+      "sha256": "74b1d13a35dabc0c6993af50029dfbeb18f35a8eff3f325b6593697d018c69f4"
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/tutorial.md",
+      "word_count": 965,
+      "code_blocks": 1,
+      "sha256": "7d8b9dabc2bd077a9cf8dc143ccb2257ac8e5feb93235ca0e213a095f87761cf"
+    },
+    {
+      "path": "content/library/swift/toolchain-packages-and-program-structure/interview.md",
+      "word_count": 789,
+      "code_blocks": 1,
+      "sha256": "6e6a4305103836140824bbee61e6676d715b3e12af5c6d8c7330e483426ea69f"
+    }
+  ],
+  "limitations": [
+    "Local compiler and SwiftPM checks only; not a trusted isolated runner.",
+    "Host is x86_64-unknown-linux-gnu. Apple SDKs, Xcode, iOS, macOS, watchOS and tvOS targets were not tested.",
+    "No external packages or network dependency resolution were included in the SwiftPM smoke package.",
+    "Concurrency validation is a deterministic actor reservation example, not a stress proof or exhaustive scheduler test.",
+    "Exact claim-to-source verification, canonical rendered DocC review, version/platform review, licensing and independent editorial approval remain pending.",
+    "Static and local toolchain passes do not authorize publication; all records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

@@ -1,0 +1,18 @@
+FROM python:3.12-slim-bookworm
+ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl gnupg g++ procps \
+    && mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" > /etc/apt/sources.list.d/nodesource.list \
+    && curl -fsSL https://packages.adoptium.net/artifactory/api/gpg/key/public | gpg --dearmor -o /etc/apt/keyrings/adoptium.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb bookworm main" > /etc/apt/sources.list.d/adoptium.list \
+    && apt-get update && apt-get install -y --no-install-recommends nodejs temurin-21-jdk \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN useradd --system --uid 10001 --create-home runner && mkdir -p /opt/runner /tmp/work \
+    && chown -R 10001:10001 /opt/runner /tmp/work
+COPY runner/agent /opt/runner/runner_agent
+ENV PYTHONPATH=/opt/runner
+WORKDIR /opt/runner
+USER 10001:10001
+ENTRYPOINT ["python3", "-m", "runner_agent.agent"]

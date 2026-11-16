@@ -1,0 +1,25 @@
+# Local configuration and secrets: never send these into a Docker build context.
+.env
+.env.*
+**/.env
+**/.env.*
+**/secrets
+**/secrets/**
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Generated or machine-specific files.
+node_modules
+dist
+build
+coverage
+*.log
+.idea
+.vscode
+.git
+.DS_Store
+Thumbs.db
+backups
+**/backups

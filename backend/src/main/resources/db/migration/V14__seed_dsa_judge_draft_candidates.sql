@@ -1,0 +1,985 @@
+-- V14 creates draft-only judge authoring scaffolds for all machine-I/O DSA exercises.
+-- Contracts and sample cases are copied from DRAFT content files and are NOT reviewed.
+-- No exercise, testcase, or judge config is published/approved by this migration.
+-- Admins must independently verify contracts and add hidden + edge-case tests before activation.
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e207369676e65642033322d62697420696e7465676572732e USING utf8mb4),CONVERT(0x5072696e7420746865206d6178696d756d2076616c75652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6172726179732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206172726179732d31 USING utf8mb4),CONVERT(0x350a3820332031312035202d320a USING utf8mb4),CONVERT(0x31310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6172726179732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206172726179732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e206e6f6e2d64656372656173696e6720696e7465676572732e USING utf8mb4),CONVERT(0x5072696e7420746865206e6577206c6f676963616c206c656e677468206f6e20746865206669727374206c696e6520616e642074686520756e6971756520707265666978206f6e20746865207365636f6e64206c696e652e205072696e7420616e20656d707479207365636f6e64206c696e65207768656e20746865206c656e677468206973207a65726f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6172726179732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206172726179732d32 USING utf8mb4),CONVERT(0x370a312031203220322032203320340a USING utf8mb4),CONVERT(0x340a312032203320340a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6172726179732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206172726179732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4f6e65206c696e6520636f6e7461696e696e67206e20666f6c6c6f776564206279206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206561636820756e6971756520737562736574206f6e20697473206f776e206c696e652c20776974682076616c75657320696e206e6f6e2d64656372656173696e67206f726465723b207072696e742074686520656d7074792073756273657420617320616e20656d707479206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6261636b747261636b696e672d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206261636b747261636b696e672d31 USING utf8mb4),CONVERT(0x340a312032203220330a USING utf8mb4),CONVERT(0x310a3120320a31203220320a312032203220330a31203220330a320a3220320a32203220330a3220330a330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6261636b747261636b696e672d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206261636b747261636b696e672d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x412073696e676c6520696e7465676572206e2e USING utf8mb4),CONVERT(0x5072696e7420746865206e756d626572206f662076616c696420626f617264732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6261636b747261636b696e672d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206261636b747261636b696e672d32 USING utf8mb4),CONVERT(0x340a USING utf8mb4),CONVERT(0x320a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6261636b747261636b696e672d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206261636b747261636b696e672d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e2074617267657420666f6c6c6f776564206279206e206e6f6e2d64656372656173696e6720696e7465676572732e20496e646963657320617265207a65726f2d62617365642e USING utf8mb4),CONVERT(0x5072696e742074686520666972737420696e64657820636f6e7461696e696e67207461726765742c206f72202d312e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d31 USING utf8mb4),CONVERT(0x3720320a312032203220322034203520380a USING utf8mb4),CONVERT(0x310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e2074617267657420666f6c6c6f776564206279206e2064697374696e637420696e74656765727320726570726573656e74696e6720616e20617363656e64696e6720617272617920726f7461746564207a65726f206f72206d6f726520706f736974696f6e732e USING utf8mb4),CONVERT(0x5072696e7420746865207a65726f2d626173656420696e646578206f66207461726765742c206f72202d312e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d32 USING utf8mb4),CONVERT(0x3720300a342035203620372030203120320a USING utf8mb4),CONVERT(0x340a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e20746f6b656e732c207768657265202320726570726573656e7473206e756c6c2e204e6f64657320617265207265616420696e206c6576656c206f726465722e USING utf8mb4),CONVERT(0x5072696e742056414c4944206f7220494e56414c49442e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d74726565732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d74726565732d31 USING utf8mb4),CONVERT(0x370a3820332031302031203620232031340a USING utf8mb4),CONVERT(0x56414c49440a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d74726565732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d74726565732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e20616e64206b3b207365636f6e64206c696e65206769766573206e2064697374696e6374206b65797320746f20696e7365727420696e746f20616e20696e697469616c6c7920656d707479204253542e USING utf8mb4),CONVERT(0x5072696e7420746865206b746820736d616c6c657374206b65792c206f7220494e56414c4944207768656e206b206973206f75747369646520312e2e6e2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d74726565732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d74726565732d32 USING utf8mb4),CONVERT(0x3520330a382033203130203120360a USING utf8mb4),CONVERT(0x360a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d7365617263682d74726565732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d7365617263682d74726565732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x557365207468652073616d65206c6576656c2d6f72646572206e6f646520666f726d617420617320746865206c6573736f6e206578616d706c65733b202320726570726573656e74732061206d697373696e67206368696c642e USING utf8mb4),CONVERT(0x5072696e7420746865206d6178696d756d2064657074683b20616e20656d70747920747265652068617320646570746820302e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d74726565732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d74726565732d31 USING utf8mb4),CONVERT(0x350a3420322036203120330a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d74726565732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d74726565732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x546865207472656520697320737570706c69656420696e206c6576656c2d6f7264657220666f726d3b20232064656e6f7465732061206d697373696e67206e6f64652e USING utf8mb4),CONVERT(0x5072696e742042414c414e434544206f7220554e42414c414e4345442e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d74726565732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942062696e6172792d74726565732d32 USING utf8mb4),CONVERT(0x370a312032203320342035202320230a USING utf8mb4),CONVERT(0x42414c414e4345440a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x62696e6172792d74726565732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942062696e6172792d74726565732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206f6e65207365742d62697420636f756e742070657220696e7075742076616c75652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6269742d6d616e6970756c6174696f6e2d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206269742d6d616e6970756c6174696f6e2d31 USING utf8mb4),CONVERT(0x340a30203720382031350a USING utf8mb4),CONVERT(0x300a330a310a340a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6269742d6d616e6970756c6174696f6e2d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206269742d6d616e6970756c6174696f6e2d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74207468652076616c756520746861742061707065617273206f6e63652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6269742d6d616e6970756c6174696f6e2d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206269742d6d616e6970756c6174696f6e2d32 USING utf8mb4),CONVERT(0x350a3420312032203120320a USING utf8mb4),CONVERT(0x340a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6269742d6d616e6970756c6174696f6e2d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206269742d6d616e6970756c6174696f6e2d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e207520763b206c617374206c696e6520636f6e7461696e7320736f757263652e2056657274696365732061726520302d696e64657865642e USING utf8mb4),CONVERT(0x5072696e742064697374616e63657320666f7220766572746963657320302e2e6e2d312c207573696e67202d31207768656e20756e726561636861626c652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x627265616474682d66697273742d7365617263682d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420627265616474682d66697273742d7365617263682d31 USING utf8mb4),CONVERT(0x3520340a3020310a3020320a3120330a3220340a300a USING utf8mb4),CONVERT(0x3020312031203220320a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x627265616474682d66697273742d7365617263682d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420627265616474682d66697273742d7365617263682d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4f6e65206c696e653a206e2073722073632074722074632c2077697468207a65726f2d626173656420726f7720616e6420636f6c756d6e20636f6f7264696e617465732e USING utf8mb4),CONVERT(0x5072696e7420746865206d696e696d756d206e756d626572206f66206d6f7665732c206f72202d3120696620756e726561636861626c652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x627265616474682d66697273742d7365617263682d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420627265616474682d66697273742d7365617263682d32 USING utf8mb4),CONVERT(0x3820302030203720370a USING utf8mb4),CONVERT(0x360a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x627265616474682d66697273742d7365617263682d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420627265616474682d66697273742d7365617263682d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206b3b207365636f6e64206c696e6520636f6e7461696e73206e2076616c75657320696e205b302c6b5d2e USING utf8mb4),CONVERT(0x5072696e742074686520736f727465642076616c756573206f6e206f6e65206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x636f756e74696e672d72616469782d736f72742d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420636f756e74696e672d72616469782d736f72742d31 USING utf8mb4),CONVERT(0x3620350a34203220322030203520310a USING utf8mb4),CONVERT(0x30203120322032203420350a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x636f756e74696e672d72616469782d736f72742d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420636f756e74696e672d72616469782d736f72742d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e206e6f6e2d6e6567617469766520696e7465676572732e USING utf8mb4),CONVERT(0x5072696e7420736f727465642076616c756573206f6e206f6e65206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x636f756e74696e672d72616469782d736f72742d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420636f756e74696e672d72616469782d736f72742d32 USING utf8mb4),CONVERT(0x360a313730203435203735203930203830322032340a USING utf8mb4),CONVERT(0x323420343520373520393020313730203830320a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x636f756e74696e672d72616469782d736f72742d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420636f756e74696e672d72616469782d736f72742d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e20756e6469726563746564206564676573207520762e2056657274696365732061726520302d696e64657865642e USING utf8mb4),CONVERT(0x5072696e7420746865206e756d626572206f6620636f6e6e656374656420636f6d706f6e656e74732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64657074682d66697273742d7365617263682d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942064657074682d66697273742d7365617263682d31 USING utf8mb4),CONVERT(0x3620330a3020310a3120320a3420350a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64657074682d66697273742d7365617263682d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942064657074682d66697273742d7365617263682d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e206469726563746564206564676573207520762e USING utf8mb4),CONVERT(0x5072696e74204359434c45206f7220414359434c49432e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64657074682d66697273742d7365617263682d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942064657074682d66697273742d7365617263682d32 USING utf8mb4),CONVERT(0x3420340a3020310a3120320a3220300a3220330a USING utf8mb4),CONVERT(0x4359434c450a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64657074682d66697273742d7365617263682d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942064657074682d66697273742d7365617263682d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e20616d6f756e743b207365636f6e64206c696e6520636f6e7461696e73206e20706f73697469766520636f696e2064656e6f6d696e6174696f6e732e USING utf8mb4),CONVERT(0x5072696e7420746865206d696e696d756d20636f696e20636f756e74206f72202d312e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64796e616d69632d70726f6772616d6d696e672d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942064796e616d69632d70726f6772616d6d696e672d31 USING utf8mb4),CONVERT(0x332031310a31203520370a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64796e616d69632d70726f6772616d6d696e672d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942064796e616d69632d70726f6772616d6d696e672d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x54776f206c696e657320636f6e7461696e696e6720737472696e6773204120616e6420422e USING utf8mb4),CONVERT(0x5072696e7420746865204c4353206c656e6774682e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64796e616d69632d70726f6772616d6d696e672d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942064796e616d69632d70726f6772616d6d696e672d32 USING utf8mb4),CONVERT(0x61626364650a6163650a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x64796e616d69632d70726f6772616d6d696e672d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942064796e616d69632d70726f6772616d6d696e672d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4f6e65206c696e6520636f6e7461696e696e672074686520737472696e672e USING utf8mb4),CONVERT(0x5072696e7420746865207a65726f2d626173656420696e646578206f72202d312e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6672657175656e63792d636f756e74696e672d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206672657175656e63792d636f756e74696e672d31 USING utf8mb4),CONVERT(0x73776973730a USING utf8mb4),CONVERT(0x310a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6672657175656e63792d636f756e74696e672d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206672657175656e63792d636f756e74696e672d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206b3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206b2076616c75657320696e2072616e6b696e67206f726465722c206d6f7374206672657175656e7420666972737420616e64207468656e20617363656e64696e672076616c756520666f7220746965732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6672657175656e63792d636f756e74696e672d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206672657175656e63792d636f756e74696e672d32 USING utf8mb4),CONVERT(0x3820330a3420342031203220322032203120340a USING utf8mb4),CONVERT(0x32203420310a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6672657175656e63792d636f756e74696e672d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206672657175656e63792d636f756e74696e672d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320617265206469726563746564206564676573207520762e2056657274696365732061726520302d696e64657865642e USING utf8mb4),CONVERT(0x5072696e74206f6e65206c696e6520706572207665727465783a207520666f6c6c6f7765642062792069747320736f72746564206e65696768626f727320286f7220272d27207768656e206e6f6e65292e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x67726170682d726570726573656e746174696f6e732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942067726170682d726570726573656e746174696f6e732d31 USING utf8mb4),CONVERT(0x3420340a3020320a3020310a3220330a3120330a USING utf8mb4),CONVERT(0x303a203120320a313a20330a323a20330a333a202d0a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x67726170682d726570726573656e746174696f6e732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942067726170682d726570726573656e746174696f6e732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4f6e65206c696e653a206e206d2e USING utf8mb4),CONVERT(0x5072696e742061646a6163656e63792d6c69737420656e747269657320616e64206d61747269782063656c6c73206f6e207365706172617465206c696e65732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x67726170682d726570726573656e746174696f6e732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942067726170682d726570726573656e746174696f6e732d32 USING utf8mb4),CONVERT(0x3520340a USING utf8mb4),CONVERT(0x380a32350a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x67726170682d726570726573656e746174696f6e732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942067726170682d726570726573656e746174696f6e732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b206e657874206e206c696e657320636f6e7461696e2073746172742066696e6973682e USING utf8mb4),CONVERT(0x5072696e7420746865206d6178696d756d206e756d62657220746861742063616e2062652073656c65637465642e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6772656564792d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206772656564792d31 USING utf8mb4),CONVERT(0x340a3120340a3320350a3520370a3620390a USING utf8mb4),CONVERT(0x320a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6772656564792d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206772656564792d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e65206e206172726976616c2074696d65733b207468697264206c696e65206e206465706172747572652074696d65732c20616c6c2048484d4d20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e742074686520726571756972656420706c6174666f726d20636f756e742e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6772656564792d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206772656564792d32 USING utf8mb4),CONVERT(0x360a39303020393430203935302031313030203135303020313830300a393130203132303020313132302031313330203139303020323030300a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6772656564792d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206772656564792d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e2074617267657420666f6c6c6f776564206279206e20696e7465676572732e2045786163746c79206f6e652070616972206f662064697374696e637420696e64696365732069732067756172616e746565642e20496e646963657320617265207a65726f2d62617365642e USING utf8mb4),CONVERT(0x5072696e74207468652074776f20696e646963657320696e20617363656e64696e67206f726465722e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x686173682d7461626c65732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420686173682d7461626c65732d31 USING utf8mb4),CONVERT(0x3420390a3220372031312031350a USING utf8mb4),CONVERT(0x3020310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x686173682d7461626c65732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420686173682d7461626c65732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e206c6f7765726361736520776f7264732c206f6e6520776f726420706572206c696e652e USING utf8mb4),CONVERT(0x5072696e7420616e616772616d2067726f75707320696e206f72646572206f6620666972737420617070656172616e63652e2057697468696e20656163682067726f75702c207072696e7420776f72647320696e20696e707574206f726465722e205072696e74206f6e652067726f757020706572206c696e65207769746820776f72647320736570617261746564206279206f6e652073706163652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x686173682d7461626c65732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420686173682d7461626c65732d32 USING utf8mb4),CONVERT(0x360a6561740a7465610a74616e0a6174650a6e61740a6261740a USING utf8mb4),CONVERT(0x65617420746561206174650a74616e206e61740a6261740a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x686173682d7461626c65732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420686173682d7461626c65732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206b3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206b2076616c75657320696e2064657363656e64696e67206f726465722e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x68656170732d616e642d7072696f726974792d7175657565732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942068656170732d616e642d7072696f726974792d7175657565732d31 USING utf8mb4),CONVERT(0x3720330a342031203920322038203520330a USING utf8mb4),CONVERT(0x39203820350a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x68656170732d616e642d7072696f726974792d7175657565732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942068656170732d616e642d7072696f726974792d7175657565732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206b3b207468656e20666f7220656163682073657175656e63652c2061206c696e6520626567696e73207769746820697473206c656e67746820666f6c6c6f7765642062792069747320656c656d656e74732e USING utf8mb4),CONVERT(0x5072696e7420616c6c2076616c75657320696e20736f72746564206f726465722e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x68656170732d616e642d7072696f726974792d7175657565732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942068656170732d616e642d7072696f726974792d7175657565732d32 USING utf8mb4),CONVERT(0x330a332031203420370a32203220380a332030203520390a USING utf8mb4),CONVERT(0x3020312032203420352037203820390a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x68656170732d616e642d7072696f726974792d7175657565732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942068656170732d616e642d7072696f726974792d7175657565732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e207461726765743b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206669727374496e646578206c617374496e6465782e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6561722d7365617263682d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206c696e6561722d7365617263682d31 USING utf8mb4),CONVERT(0x3720320a342032203720322032203920310a USING utf8mb4),CONVERT(0x3120340a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6561722d7365617263682d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206c696e6561722d7365617263682d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e20696e746567657273207768656e206e3e302e USING utf8mb4),CONVERT(0x5072696e74206d696e206d61782c206f7220454d50545920666f72206e3d302e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6561722d7365617263682d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206c696e6561722d7365617263682d32 USING utf8mb4),CONVERT(0x350a34202d322039203120370a USING utf8mb4),CONVERT(0x2d3220390a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6561722d7365617263682d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206c696e6561722d7365617263682d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e20696e7465676572206e6f64652076616c7565732e USING utf8mb4),CONVERT(0x5072696e7420746865206e6f64652076616c75657320616674657220726576657273696e6720746865206c6973742c20736570617261746564206279207370616365732e205072696e7420616e20656d707479206c696e6520666f7220616e20656d707479206c6973742e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6b65642d6c697374732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206c696e6b65642d6c697374732d31 USING utf8mb4),CONVERT(0x350a3120322033203420350a USING utf8mb4),CONVERT(0x3520342033203220310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6b65642d6c697374732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206c696e6b65642d6c697374732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e206379636c65496e64657820666f6c6c6f776564206279206e20696e7465676572206e6f64652076616c7565732e206379636c65496e64657820697320746865207a65726f2d626173656420696e646578207468617420746865207461696c206c696e6b7320746f2c206f72202d31207768656e20746865206c69737420686173206e6f206379636c652e USING utf8mb4),CONVERT(0x5072696e7420594553207768656e2061206379636c65206578697374733b206f7468657277697365207072696e74204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6b65642d6c697374732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206c696e6b65642d6c697374732d32 USING utf8mb4),CONVERT(0x3420310a3320322030202d340a USING utf8mb4),CONVERT(0x5945530a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6c696e6b65642d6c697374732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206c696e6b65642d6c697374732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e742074686520696e76657273696f6e20636f756e742e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d657267652d736f72742d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d657267652d736f72742d31 USING utf8mb4),CONVERT(0x350a3220342031203320350a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d657267652d736f72742d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d657267652d736f72742d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206c696e65206e2076616c7565733b206e657874206c696e65206d2076616c7565732e USING utf8mb4),CONVERT(0x5072696e7420746865206d65726765642076616c756573206f6e206f6e65206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d657267652d736f72742d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d657267652d736f72742d32 USING utf8mb4),CONVERT(0x3320340a31203420370a322033203620380a USING utf8mb4),CONVERT(0x312032203320342036203720380a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d657267652d736f72742d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d657267652d736f72742d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e2075207620772e USING utf8mb4),CONVERT(0x5072696e7420746865206d696e696d756d20746f74616c207765696768742e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d696e696d756d2d7370616e6e696e672d74726565732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d696e696d756d2d7370616e6e696e672d74726565732d31 USING utf8mb4),CONVERT(0x3420350a30203120310a31203220320a30203220340a32203320330a31203320360a USING utf8mb4),CONVERT(0x360a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d696e696d756d2d7370616e6e696e672d74726565732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d696e696d756d2d7370616e6e696e672d74726565732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e2075207620772e USING utf8mb4),CONVERT(0x5072696e742044495354494e43545f57454947485453206f722052455045415445445f574549474854532e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d696e696d756d2d7370616e6e696e672d74726565732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d696e696d756d2d7370616e6e696e672d74726565732d32 USING utf8mb4),CONVERT(0x3320330a30203120310a31203220320a30203220330a USING utf8mb4),CONVERT(0x44495354494e43545f574549474854530a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d696e696d756d2d7370616e6e696e672d74726565732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d696e696d756d2d7370616e6e696e672d74726565732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e6520636f6e7461696e73206e2074656d7065726174757265732e USING utf8mb4),CONVERT(0x5072696e74206e207761697420636f756e74732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d6f6e6f746f6e69632d737461636b2d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d6f6e6f746f6e69632d737461636b2d31 USING utf8mb4),CONVERT(0x380a37332037342037352037312036392037322037362037330a USING utf8mb4),CONVERT(0x3120312034203220312031203020300a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d6f6e6f746f6e69632d737461636b2d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d6f6e6f746f6e69632d737461636b2d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206b3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74206e2d6b2b31206d6178696d612e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d6f6e6f746f6e69632d737461636b2d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094206d6f6e6f746f6e69632d737461636b2d32 USING utf8mb4),CONVERT(0x3820330a312033202d31202d3320352033203620370a USING utf8mb4),CONVERT(0x33203320352035203620370a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x6d6f6e6f746f6e69632d737461636b2d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094206d6f6e6f746f6e69632d737461636b2d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e20713b207365636f6e64206c696e65206e20696e7465676572733b206e6578742071206c696e657320636f6e7461696e206c20722e USING utf8mb4),CONVERT(0x5072696e74207468652073756d20666f7220656163682071756572792e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7072656669782d73756d732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094207072656669782d73756d732d31 USING utf8mb4),CONVERT(0x3520330a33202d312034203220350a3020320a3120330a3220340a USING utf8mb4),CONVERT(0x360a350a31310a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7072656669782d73756d732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094207072656669782d73756d732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e204b3b207365636f6e64206c696e6520636f6e7461696e73206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e7420746865206e756d626572206f66206d61746368696e67207375626172726179732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7072656669782d73756d732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094207072656669782d73756d732d32 USING utf8mb4),CONVERT(0x3520330a312032202d312032202d310a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7072656669782d73756d732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094207072656669782d73756d732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4f6e65206c696e6520636f6e7461696e696e672074686520696e70757420737472696e672e USING utf8mb4),CONVERT(0x5072696e7420746865206d6178696d756d206c656e6774682e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x70726f626c656d2d736f6c76696e672d7061747465726e732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942070726f626c656d2d736f6c76696e672d7061747465726e732d31 USING utf8mb4),CONVERT(0x61626361626362620a USING utf8mb4),CONVERT(0x330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x70726f626c656d2d736f6c76696e672d7061747465726e732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942070726f626c656d2d736f6c76696e672d7061747465726e732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e207461726765743b207365636f6e64206c696e6520636f6e7461696e73206e20736f7274656420696e7465676572732e USING utf8mb4),CONVERT(0x5072696e7420594553206f72204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x70726f626c656d2d736f6c76696e672d7061747465726e732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942070726f626c656d2d736f6c76696e672d7061747465726e732d32 USING utf8mb4),CONVERT(0x3520390a3120322034203520370a USING utf8mb4),CONVERT(0x5945530a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x70726f626c656d2d736f6c76696e672d7061747465726e732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942070726f626c656d2d736f6c76696e672d7061747465726e732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x5265616420636170616369747920712c207468656e207120636f6d6d616e64732e20436f6d6d616e64732061726520454e5120782c204445512c2046524f4e5420616e6420454d5054592e205468652071756575652073746172747320656d7074792e USING utf8mb4),CONVERT(0x466f7220454e51207072696e74204f4b206f722046554c4c2e20466f722044455120616e642046524f4e54207072696e74207468652076616c7565206f7220454d5054592e20466f7220454d505459207072696e742054525545206f722046414c53452e205072696e74206f6e6520726573706f6e73652070657220636f6d6d616e642e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7175657565732d616e642d6465717565732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094207175657565732d616e642d6465717565732d31 USING utf8mb4),CONVERT(0x3320370a454e512031300a454e512032300a46524f4e540a4445510a454d5054590a4445510a4445510a USING utf8mb4),CONVERT(0x4f4b0a4f4b0a31300a31300a46414c53450a32300a454d5054590a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7175657565732d616e642d6465717565732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094207175657565732d616e642d6465717565732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206f6e65206e6f6e2d656d707479206c696e6520636f6e7461696e696e67206c6f7765726361736520456e676c697368206c6574746572732e USING utf8mb4),CONVERT(0x4166746572206561636820696e636f6d696e67206368617261637465722c207072696e7420746865206561726c69657374206368617261637465722077686f7365206672657175656e637920696e20746865207072656669782069732065786163746c79206f6e652c206f722023206966206e6f6e65206578697374732e20536570617261746520616e73776572732077697468206f6e652073706163652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7175657565732d616e642d6465717565732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e28094207175657565732d616e642d6465717565732d32 USING utf8mb4),CONVERT(0x616162630a USING utf8mb4),CONVERT(0x612023206220620a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x7175657565732d616e642d6465717565732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e28094207175657565732d616e642d6465717565732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e65206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74207468652066696e616c20706172746974696f6e656420617272617920616e6420746865207069766f7420696e6465782e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x717569636b736f72742d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420717569636b736f72742d31 USING utf8mb4),CONVERT(0x350a3720322039203420330a USING utf8mb4),CONVERT(0x3220332039203420370a310a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x717569636b736f72742d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420717569636b736f72742d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e65206e20696e7465676572732e USING utf8mb4),CONVERT(0x5072696e742074686520736f727465642076616c7565732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x717569636b736f72742d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420717569636b736f72742d32 USING utf8mb4),CONVERT(0x370a342032203420312039203220350a USING utf8mb4),CONVERT(0x312032203220342034203520390a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x717569636b736f72742d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420717569636b736f72742d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e207369676e65642033322d62697420696e7465676572732e206e206d6179206265207a65726f2e USING utf8mb4),CONVERT(0x5072696e7420746865207265637572736976652073756d2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x726563757273696f6e2d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420726563757273696f6e2d31 USING utf8mb4),CONVERT(0x350a31202d322033203420350a USING utf8mb4),CONVERT(0x31310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x726563757273696f6e2d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420726563757273696f6e2d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e2064697374696e637420696e74656765727320696e20696e707574206f726465722e206e20697320736d616c6c20656e6f75676820666f7220325e6e206f7574707574206c696e65732e USING utf8mb4),CONVERT(0x5072696e7420616c6c207375627365747320696e20696e6372656173696e67206269746d61736b206f726465722c207573696e6720696e707574206f726465722077697468696e2065616368207375627365742e205072696e74202d20666f722074686520656d707479207375627365743b206f7468657277697365207072696e74206d656d6265727320736570617261746564206279207370616365732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x726563757273696f6e2d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420726563757273696f6e2d32 USING utf8mb4),CONVERT(0x320a3120320a USING utf8mb4),CONVERT(0x2d0a310a320a3120320a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x726563757273696f6e2d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420726563757273696f6e2d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e2075207620773b2066696e616c206c696e6520636f6e7461696e7320736f757263652e USING utf8mb4),CONVERT(0x5072696e74206f6e652064697374616e636520706572207665727465782c207573696e6720494e46207768656e20756e726561636861626c652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x73686f72746573742d70617468732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942073686f72746573742d70617468732d31 USING utf8mb4),CONVERT(0x3420350a30203120320a30203220350a31203220310a31203320360a32203320320a300a USING utf8mb4),CONVERT(0x302032203320350a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x73686f72746573742d70617468732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942073686f72746573742d70617468732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e2075207620773b2066696e616c206c696e6520736f757263652e USING utf8mb4),CONVERT(0x5072696e74204e45474154495645204359434c45206f72204e4f20524541434841424c45204e45474154495645204359434c452e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x73686f72746573742d70617468732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942073686f72746573742d70617468732d32 USING utf8mb4),CONVERT(0x3320330a30203120310a312032202d330a32203120310a300a USING utf8mb4),CONVERT(0x4e45474154495645204359434c450a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x73686f72746573742d70617468732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942073686f72746573742d70617468732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e206b20666f6c6c6f776564206279206e207369676e65642033322d62697420696e7465676572732c2077686572652031203c3d206b203c3d206e2e USING utf8mb4),CONVERT(0x5072696e7420746865206d6178696d756d2073756d206f6620616e7920636f6e746967756f75732077696e646f77206f662065786163746c79206b20656c656d656e74732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736c6964696e672d77696e646f772d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420736c6964696e672d77696e646f772d31 USING utf8mb4),CONVERT(0x3620330a32202d3120342035202d3320320a USING utf8mb4),CONVERT(0x380a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736c6964696e672d77696e646f772d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420736c6964696e672d77696e646f772d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206f6e65206c696e65206f66205554462d3820746578742e205472656174206561636820556e69636f646520636f646520706f696e74206173206f6e65206368617261637465722e USING utf8mb4),CONVERT(0x5072696e7420746865206c656e6774682c20696e20556e69636f646520636f646520706f696e74732c206f6620746865206c6f6e6765737420737562737472696e6720776974686f757420726570656174656420636f646520706f696e74732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736c6964696e672d77696e646f772d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420736c6964696e672d77696e646f772d32 USING utf8mb4),CONVERT(0x61626361626362620a USING utf8mb4),CONVERT(0x330a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736c6964696e672d77696e646f772d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420736c6964696e672d77696e646f772d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e207369676e65642033322d62697420696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74207468652076616c75657320736f7274656420696e206e6f6e2d64656372656173696e67206f726465722c20736570617261746564206279207370616365732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736f7274696e672d66756e64616d656e74616c732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420736f7274696e672d66756e64616d656e74616c732d31 USING utf8mb4),CONVERT(0x360a35203220342036203120330a USING utf8mb4),CONVERT(0x31203220332034203520360a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736f7274696e672d66756e64616d656e74616c732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420736f7274696e672d66756e64616d656e74616c732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e207265636f7264732c206561636820636f6e7461696e696e672061207369676e65642073636f726520616e642061206f6e652d746f6b656e206c6162656c2e204f726967696e616c20696e707574206f7264657220697320746865206172726976616c206f726465722e USING utf8mb4),CONVERT(0x5072696e74206c6162656c73206f72646572656420627920617363656e64696e672073636f7265207768696c652070726573657276696e67206172726976616c206f7264657220616d6f6e6720657175616c2073636f7265732c206f6e652073706163652d736570617261746564206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736f7274696e672d66756e64616d656e74616c732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420736f7274696e672d66756e64616d656e74616c732d32 USING utf8mb4),CONVERT(0x340a393020410a383020420a393020430a383020440a USING utf8mb4),CONVERT(0x422044204120430a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x736f7274696e672d66756e64616d656e74616c732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420736f7274696e672d66756e64616d656e74616c732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206f6e65206c696e6520636f6e7461696e696e672064656c696d69746572732028292c205b5d20616e64207b7d20706c7573206f7074696f6e616c206f7468657220636861726163746572732e2049676e6f726520616c6c206e6f6e2d64656c696d6974657220636861726163746572732e USING utf8mb4),CONVERT(0x5072696e74205945532069662064656c696d69746572732061726520636f72726563746c79206e657374656420616e64206d6174636865643b206f7468657277697365207072696e74204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737461636b732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420737461636b732d31 USING utf8mb4),CONVERT(0x69662028615b305d203d3d206229207b2072657475726e20747275653b207d0a USING utf8mb4),CONVERT(0x5945530a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737461636b732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420737461636b732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e20666f6c6c6f776564206279206e20696e7465676572732e USING utf8mb4),CONVERT(0x466f7220656163682076616c75652c207072696e7420746865206669727374207374726963746c7920677265617465722076616c756520746f206974732072696768742c206f72202d31206966206e6f6e65206578697374732e20536570617261746520726573756c74732077697468207370616365732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737461636b732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420737461636b732d32 USING utf8mb4),CONVERT(0x340a322031203220340a USING utf8mb4),CONVERT(0x3420322034202d310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737461636b732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420737461636b732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206f6e65206c696e65206f66207072696e7461626c6520415343494920746578742e USING utf8mb4),CONVERT(0x49676e6f72652073706163657320616e642070756e6374756174696f6e2c20636f6d70617265206c65747465727320776974686f757420636173652c20616e64207072696e7420594553206966207468652072656d61696e696e672073657175656e636520697320612070616c696e64726f6d653b206f7468657277697365207072696e74204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737472696e67732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420737472696e67732d31 USING utf8mb4),CONVERT(0x41206d616e2c206120706c616e2c20612063616e616c3a2050616e616d610a USING utf8mb4),CONVERT(0x5945530a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737472696e67732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420737472696e67732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206f6e65206c696e6520636f6e7461696e696e67206c6f7765726361736520456e676c697368206c65747465727320612d7a2e USING utf8mb4),CONVERT(0x5072696e7420746865207a65726f2d626173656420696e646578206f6620746865206669727374206368617261637465722074686174206f63637572732065786163746c79206f6e63652c206f72202d31206966206e6f207375636820636861726163746572206578697374732e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737472696e67732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420737472696e67732d32 USING utf8mb4),CONVERT(0x73776973730a USING utf8mb4),CONVERT(0x310a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x737472696e67732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420737472696e67732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e207520762e USING utf8mb4),CONVERT(0x5072696e7420504f535349424c452069662074686520646570656e64656e637920677261706820697320616379636c69632c206f746865727769736520494d504f535349424c452e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x746f706f6c6f676963616c2d736f72742d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420746f706f6c6f676963616c2d736f72742d31 USING utf8mb4),CONVERT(0x3420340a3020310a3120320a3220330a3320310a USING utf8mb4),CONVERT(0x494d504f535349424c450a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x746f706f6c6f676963616c2d736f72742d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420746f706f6c6f676963616c2d736f72742d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e206469726563746564206564676573207520762e USING utf8mb4),CONVERT(0x5072696e7420746865206f72646572696e67206f6e206f6e65206c696e652c206f72204359434c452e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x746f706f6c6f676963616c2d736f72742d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420746f706f6c6f676963616c2d736f72742d32 USING utf8mb4),CONVERT(0x3420330a3020320a3120320a3220330a USING utf8mb4),CONVERT(0x302031203220330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x746f706f6c6f676963616c2d736f72742d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420746f706f6c6f676963616c2d736f72742d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e3b207365636f6e64206c696e65206769766573206e206c6576656c2d6f7264657220746f6b656e7320776865726520232069732061206d697373696e67206e6f64652e USING utf8mb4),CONVERT(0x5072696e7420616c6c206e6f6e2d6e756c6c206b65797320696e206c6576656c2d6f726465722e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x747265652d74726176657273616c732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420747265652d74726176657273616c732d31 USING utf8mb4),CONVERT(0x370a342032203620312033202320370a USING utf8mb4),CONVERT(0x34203220362031203320370a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x747265652d74726176657273616c732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420747265652d74726176657273616c732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x496e70757420697320612062696e617279207472656520696e206c6576656c2d6f7264657220666f726d3b20232064656e6f7465732061206d697373696e67206368696c642e USING utf8mb4),CONVERT(0x5072696e74206f6e65206c696e6520706572206c6576656c20776974682076616c75657320696e207a69677a6167206f726465722e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x747265652d74726176657273616c732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420747265652d74726176657273616c732d32 USING utf8mb4),CONVERT(0x370a342032203620312033203520370a USING utf8mb4),CONVERT(0x340a3620320a312033203520370a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x747265652d74726176657273616c732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420747265652d74726176657273616c732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e20713b206e657874206e206c696e6573206172652064696374696f6e61727920776f7264733b206e6578742071206c696e6573206172652071756572792070726566697865732e USING utf8mb4),CONVERT(0x5072696e7420594553206f72204e4f20666f722065766572792071756572792e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74726965732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942074726965732d31 USING utf8mb4),CONVERT(0x3420330a6361720a6361740a646f670a646f76650a63610a646f760a646f0a USING utf8mb4),CONVERT(0x5945530a5945530a5945530a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74726965732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942074726965732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e6520713b206561636820666f6c6c6f77696e67206c696e6520697320494e5345525420776f72642c2053454152434820776f7264206f722050524546495820776f72642e USING utf8mb4),CONVERT(0x466f722053454152434820616e64205052454649582c207072696e7420594553206f72204e4f3b20494e53455254207072696e7473206e6f7468696e672e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74726965732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942074726965732d32 USING utf8mb4),CONVERT(0x350a494e5345525420636f64650a494e5345525420636f6465720a53454152434820636f64650a53454152434820636f640a50524546495820636f640a USING utf8mb4),CONVERT(0x5945530a4e4f0a5945530a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74726965732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942074726965732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e2074617267657420666f6c6c6f776564206279206e206e6f6e2d64656372656173696e6720696e7465676572732e USING utf8mb4),CONVERT(0x5072696e74205945532069662074776f2064697374696e637420706f736974696f6e732073756d20746f207461726765743b206f7468657277697365207072696e74204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74776f2d706f696e746572732d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942074776f2d706f696e746572732d31 USING utf8mb4),CONVERT(0x3520390a3120322034203620380a USING utf8mb4),CONVERT(0x5945530a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74776f2d706f696e746572732d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942074776f2d706f696e746572732d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x52656164206e2074617267657420666f6c6c6f776564206279206e20696e7465676572732e USING utf8mb4),CONVERT(0x4d6f76652076616c756573206e6f7420657175616c20746f2074617267657420746f207468652066726f6e74207768696c652070726573657276696e672074686569722072656c6174697665206f726465722e205072696e74207468652072657461696e6564206c656e677468206f6e20746865206669727374206c696e6520616e64207468652072657461696e656420707265666978206f6e20746865207365636f6e64206c696e652e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74776f2d706f696e746572732d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e280942074776f2d706f696e746572732d32 USING utf8mb4),CONVERT(0x3720330a332032203220332034203320350a USING utf8mb4),CONVERT(0x340a322032203420350a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x74776f2d706f696e746572732d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e280942074776f2d706f696e746572732d32 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e20713b206e6578742071206c696e65732061726520554e494f4e20752076206f722053414d45207520762e USING utf8mb4),CONVERT(0x466f7220656163682053414d452071756572792c207072696e7420594553206f72204e4f2e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x756e696f6e2d66696e642d31 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420756e696f6e2d66696e642d31 USING utf8mb4),CONVERT(0x3520350a53414d45203020310a554e494f4e203020310a53414d45203020310a554e494f4e203120320a53414d45203020320a USING utf8mb4),CONVERT(0x4e4f0a5945530a5945530a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x756e696f6e2d66696e642d31 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420756e696f6e2d66696e642d31 USING utf8mb4));
+
+INSERT INTO dsa_exercise_judge_configs
+  (exercise_id,input_contract,output_contract,supported_languages,time_limit_ms,memory_limit_mb,status)
+SELECT e.id,CONVERT(0x4669727374206c696e65206e206d3b206e657874206d206c696e657320636f6e7461696e2075207620696e20696e73657274696f6e206f726465722e USING utf8mb4),CONVERT(0x5072696e742074686520666972737420726564756e64616e7420656467652c206f72204e4f4e45206966206e6f206379636c6520697320637265617465642e USING utf8mb4),JSON_ARRAY('python','java','cpp','javascript'),2000,128,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x756e696f6e2d66696e642d32 USING utf8mb4)
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_judge_configs c WHERE c.exercise_id=e.id);
+INSERT INTO dsa_exercise_test_cases
+  (exercise_id,title,stdin_data,expected_stdout,is_hidden,sort_order,status)
+SELECT e.id,CONVERT(0x44726166742073616d706c6520e2809420756e696f6e2d66696e642d32 USING utf8mb4),CONVERT(0x3420340a3020310a3120320a3220330a3020330a USING utf8mb4),CONVERT(0x3020330a0a USING utf8mb4),FALSE,0,'DRAFT'
+FROM dsa_exercises e
+WHERE e.slug=CONVERT(0x756e696f6e2d66696e642d32 USING utf8mb4)
+  AND (SELECT COUNT(*) FROM dsa_exercise_test_cases existing WHERE existing.exercise_id=e.id) < 50
+  AND NOT EXISTS (SELECT 1 FROM dsa_exercise_test_cases t WHERE t.exercise_id=e.id AND t.title=CONVERT(0x44726166742073616d706c6520e2809420756e696f6e2d66696e642d32 USING utf8mb4));
+

@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Static contract checks for the Codivara platform-stabilization baseline.
+
+These checks inspect project source and workflow definitions only. The separate
+Docker integration workflow exercises runtime behavior against MySQL and Compose.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+checks = 0
+
+
+def require(path: str, fragment: str, explanation: str) -> None:
+    global checks
+    content = (ROOT / path).read_text(encoding="utf-8")
+    if fragment not in content:
+        raise SystemExit(f"FAIL: {explanation} ({path}: missing {fragment!r})")
+    checks += 1
+
+
+def forbid(path: str, fragment: str, explanation: str) -> None:
+    global checks
+    content = (ROOT / path).read_text(encoding="utf-8")
+    if fragment in content:
+        raise SystemExit(f"FAIL: {explanation} ({path}: found {fragment!r})")
+    checks += 1
+
+
+# JWT signature, claim shape, issue/expiry time and hard lifetime cap.
+for fragment, label in [
+    ("HmacSHA256", "JWT signature uses HMAC-SHA256"),
+    ("MessageDigest.isEqual", "JWT signature comparison is constant-time"),
+    ("MAX_ACCESS_TOKEN_SECONDS = 24 * 60 * 60", "24-hour maximum token age is defined"),
+    ("Math.min(expirationMinutes, MAX_ACCESS_TOKEN_SECONDS / 60)", "configured token lifetime is capped"),
+    ("issuedAt > now", "future-issued tokens are rejected"),
+    ("expiresAt <= now", "expired tokens are rejected"),
+    ("lifetime > MAX_ACCESS_TOKEN_SECONDS", "overlong token lifetimes are rejected"),
+    ("claims.containsKey(\"nbf\")", "not-before is validated when present"),
+    ("claims.get(\"uid\")", "account ID claim is required"),
+    ("claims.get(\"sub\")", "subject claim is required"),
+]:
+    require("backend/src/main/java/com/backendatlas/security/JwtService.java", fragment, label)
+
+# Per-request database account state and authority resolution.
+for fragment, label in [
+    ("private final AppUserRepository users", "JWT filter depends on account repository"),
+    ("users.findById(accountId)", "account is looked up by token account ID"),
+    ("AppUser::isEnabled", "disabled accounts are rejected"),
+    ("account.getId().equals(accountId)", "database account ID must match token ID"),
+    ("account.getEmail().equalsIgnoreCase(tokenEmail)", "token subject must match database email"),
+    ("account.getRole()", "authority is derived from database role"),
+    ("ROLE_\" + role", "Spring authority uses database role"),
+]:
+    require("backend/src/main/java/com/backendatlas/security/JwtAuthenticationFilter.java", fragment, label)
+for fragment, label in [
+    ("roleDowngradeTakesEffectOnTheVeryNextRequest", "role downgrade regression test exists"),
+    ("disabledAccountCannotUseAnAlreadyIssuedToken", "disabled-account regression test exists"),
+    ("mismatchedTokenEmailCannotAuthenticateAnotherAccountId", "subject mismatch regression test exists"),
+    ("accountIdReturnedByRepositoryMustMatchTokenIdentity", "account-ID mismatch regression test exists"),
+]:
+    require("backend/src/test/java/com/backendatlas/security/JwtAuthenticationFilterTest.java", fragment, label)
+
+# Manual attestation provenance and publication enforcement.
+for fragment, label in [
+    ("ADD COLUMN evidence_origin VARCHAR(24) NOT NULL DEFAULT 'MANUAL_ATTESTED'", "evidence origin is persisted"),
+    ("ADD COLUMN runner_id VARCHAR(120) NULL", "trusted runner identity has a schema field"),
+    ("ADD COLUMN observed_result VARCHAR(20) NULL", "human-observed outcome is preserved separately from attestation type"),
+    ("SET observed_result = CASE", "pre-existing reported execution outcomes are preserved during migration"),
+    ("'MANUAL_ATTESTED', 'TRUSTED_RUNNER'", "evidence origins are constrained"),
+    ("execution_status = 'MANUAL_ATTESTED'", "legacy evidence is conservatively downgraded to manual"),
+    ("code_verification_status = 'PENDING'", "orphaned legacy VERIFIED flags are reset to pending"),
+    ("NOT EXISTS (", "only evidence-free legacy flags are reset to pending"),
+]:
+    require("backend/src/main/resources/db/migration/V10__classify_manual_code_attestations.sql", fragment, label)
+for fragment, label in [
+    ('"MANUAL_ATTESTED".equals(submittedStatus)', "manual endpoint only accepts manual attestations"),
+    ("evidence_origin", "manual evidence provenance is stored"),
+    ("code_verification_status='MANUAL_ATTESTED'", "manual observations do not mark code verified"),
+    ("observed_result", "manual reported result is stored separately from evidence provenance"),
+    ("evidence_origin='TRUSTED_RUNNER'", "publication requires trusted runner provenance"),
+    ("runner_id IS NOT NULL", "publication requires runner identity"),
+    ("execution_status='PASSED' AND exit_code=0", "publication requires a passing zero-exit execution"),
+]:
+    require("backend/src/main/java/com/backendatlas/content/LearningContentAdminController.java", fragment, label)
+
+# Browser security headers.
+for fragment, label in [
+    ("Content-Security-Policy", "CSP header is configured"),
+    ("frame-ancestors 'none'", "CSP blocks framing"),
+    ("script-src 'self'", "scripts are same-origin"),
+    ("X-Content-Type-Options", "MIME sniffing protection is enabled"),
+    ("X-Frame-Options", "legacy clickjacking protection is enabled"),
+    ("Referrer-Policy", "referrer policy is configured"),
+    ("Permissions-Policy", "browser permissions are restricted"),
+    ("Cross-Origin-Resource-Policy", "same-origin resource policy is configured"),
+]:
+    require("frontend/nginx.conf", fragment, label)
+
+# Docker build-context exclusions in both application images.
+for filename in ("backend/.dockerignore", "frontend/.dockerignore"):
+    for fragment in (".env", ".env.*", "**/.env", "**/.env.*", "**/secrets", "**/*.pem", "**/*.key"):
+        require(filename, fragment, f"{filename} excludes sensitive build-context pattern {fragment}")
+
+# Four independent CI jobs and high-value integration assertions.
+workflow = ".github/workflows/ci.yml"
+for fragment, label in [
+    ("content-validation:", "content validation CI job exists"),
+    ("backend:", "backend Maven CI job exists"),
+    ("frontend:", "frontend build CI job exists"),
+    ("docker-integration:", "Docker integration CI job exists"),
+    ("mvn --batch-mode --no-transfer-progress verify", "CI runs Maven verification"),
+    ("npm run typecheck", "CI runs frontend type-check"),
+    ("npm run build", "CI builds frontend for production"),
+    ("docker compose up --build -d", "CI starts the Compose stack"),
+    ("docker compose down --remove-orphans", "CI shuts down without deleting named volumes"),
+]:
+    require(workflow, fragment, label)
+
+integration = "scripts/ci_docker_integration.py"
+for fragment, label in [
+    ("/api/auth/register", "registration integration coverage exists"),
+    ("forged ADMIN role claim is ignored", "JWT role-claim forgery integration coverage exists"),
+    ("database role downgrade removes ADMIN access on next request", "role downgrade integration coverage exists"),
+    ("disabled account cannot use an existing token", "disabled-token integration coverage exists"),
+    ("/api/admin/learning-content/reference", "admin content creation integration coverage exists"),
+    ("/api/admin/learning-content/source-review", "source-review integration coverage exists"),
+    ("/api/admin/learning-content/review", "editorial review integration coverage exists"),
+    ("falsely_automated", "manual API direct automated-status rejection coverage exists"),
+    ("manual evidence endpoint rejects caller-asserted automated PASSED status", "manual API rejects caller-asserted automated status"),
+    ("MANUAL_ATTESTED evidence cannot publish code-bearing content", "publication restriction integration coverage exists"),
+    ("/api/search", "universal search integration coverage exists"),
+    ("DRAFT content is excluded", "draft exclusion from search is tested"),
+]:
+    require(integration, fragment, label)
+
+# Preserve the existing project and Docker data identities.
+for fragment, label in [
+    ("name: backend-atlas", "Compose project name is preserved"),
+    ("atlas-mysql-data:", "MySQL data volume is preserved"),
+    ("atlas-redis-data:", "Redis data volume is preserved"),
+    ("atlas-kafka-data-v2:", "Kafka data volume is preserved"),
+]:
+    require("docker-compose.yml", fragment, label)
+
+print(f"Platform stabilization contracts: {checks} passed, 0 failed")
+print("Static contract verification only; Docker runtime tests are a separate CI job.")

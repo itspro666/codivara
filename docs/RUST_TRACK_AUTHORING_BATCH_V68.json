@@ -1,0 +1,27 @@
+{
+  "batch": "Codivara Rust Track Authoring Batch V68",
+  "baseline": "V67 Ruby cumulative checkpoint",
+  "language": "Rust",
+  "edition": "2024",
+  "topic_count": 12,
+  "record_count": 36,
+  "records_by_kind": {
+    "reference": 12,
+    "tutorial": 12,
+    "interview": 12
+  },
+  "word_count_total": 23679,
+  "minimum_words": 527,
+  "maximum_words": 743,
+  "status": "DRAFT",
+  "publication": "NOT_PUBLISHED",
+  "reference_examples_unique_within_track": true,
+  "static_validation": "PASS",
+  "rustc": "NOT_AVAILABLE",
+  "cargo": "NOT_AVAILABLE",
+  "compile_checks": "NOT_RUN",
+  "runtime_checks": "NOT_RUN",
+  "trusted_runner": "NOT_RUN",
+  "source_review": "OFFICIAL_LOCATIONS_MAPPED_CLAIM_LEVEL_REVIEW_PENDING",
+  "editorial_review": "PENDING_INDEPENDENT_REVIEW"
+}

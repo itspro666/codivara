@@ -1,0 +1,90 @@
+{
+  "artifact": "Codivara Session 1 consolidated validation evidence V74",
+  "scope": "Session 1 only",
+  "learning_library": {
+    "tracks": 15,
+    "topics": 180,
+    "records": 540,
+    "reference": 180,
+    "tutorial": 180,
+    "interview": 180,
+    "draft": 540,
+    "not_published": 540,
+    "missing_markdown": 0
+  },
+  "source_traceability": {
+    "catalogue_reference_entries": 439,
+    "record_reference_occurrences_expected": 1317,
+    "record_reference_occurrences_present": 1317,
+    "records_with_all_topic_source_links": 540,
+    "claim_review_sample_topics": 30,
+    "total_topics": 180,
+    "live_url_checks": "NOT_RUN_OFFLINE"
+  },
+  "content_improvements": {
+    "source_links_added": 67,
+    "records_with_source_links_added": 50,
+    "ruby_interview_guides": 12,
+    "ruby_question_specific_rubrics": 36,
+    "php_question_specific_rubrics": 36,
+    "kotlin_question_specific_rubrics": 48,
+    "python_builder_exact_match_records": 36
+  },
+  "structural_checks": {
+    "v73_content_quality": "PASS_STRUCTURAL_VALIDATION_ONLY",
+    "v73_metadata": "PASS_STRUCTURAL_ONLY",
+    "v74_source_traceability": "PASS_STRUCTURAL_TRACEABILITY_ONLY",
+    "v74_remaining_tracks_records": 252,
+    "v46_guarded_updates": 252,
+    "dsa_content_quality_checks": 1445,
+    "dsa_platform_contracts": 147,
+    "dsa_code_judge_contracts": 126,
+    "dsa_candidate_coverage_checks": 595,
+    "dsa_implementation_coverage_checks": 561,
+    "interview_readiness_checks": 28,
+    "runner_infrastructure_checks": 108
+  },
+  "test_suites": {
+    "runner_pytest": {
+      "passed": 55,
+      "subtests_passed": 6
+    },
+    "frontend_node_tests": {
+      "passed": 11,
+      "failed": 0
+    }
+  },
+  "language_evidence": {
+    "python": "12/12 prior local samples; 36 generated records exact-match; V37 lexical 127 statements",
+    "c": "12/12 compile-run; 5/5 sanitizer",
+    "cpp": "12/12 compile-run in V74, GCC 14.2.0 C++20",
+    "java": "12/12 compile-run, OpenJDK 21",
+    "javascript": "11 Node runs + 1 mocked-DOM run, all 12 exit zero",
+    "go": "12/12 local reference examples; local Go 1.23.2 vs Go 1.27 documentation baseline",
+    "typescript": "9/9 standalone snippets compile; full frontend build not run",
+    "dart": "structural authoring validation only; SDK unavailable",
+    "kotlin": "9 smoke checks passed; 3 not run",
+    "php": "12 syntax passed; 11 runtime passed; 1 not run (pdo_sqlite unavailable)",
+    "ruby": "12 syntax and 12 runtime passed on CRuby 3.3.8",
+    "rust": "structural authoring validation only; rustc/Cargo unavailable",
+    "swift": "12 compile-run passed; SwiftPM smoke passed on Swift 6.2.1 Linux",
+    "csharp": "structural/source validation only; .NET SDK unavailable",
+    "sql": "12/12 topic drafts/source maps; 72 guarded UPDATEs statically checked; MySQL unavailable"
+  },
+  "blocked_or_pending": {
+    "backend_maven_tests": "NOT RUN; Maven unavailable",
+    "mysql_flyway_integration": "NOT RUN; MySQL unavailable",
+    "frontend_typecheck": "BLOCKED; project dependencies not installed",
+    "docker_kubernetes_runner": "NOT RUN; Docker/kubectl unavailable",
+    "editorial_review": "PENDING_ALL_540",
+    "legal_clearance": "NOT_CLAIMED",
+    "trusted_runner": "PENDING",
+    "publication": "BLOCKED_BY_MANUAL_REVIEW_AND_RELEASE_GATES",
+    "sessions_2_to_6": "NOT_STARTED"
+  },
+  "secret_handling": {
+    "env_contents_read": false,
+    "env_files_modified": false,
+    "archive_filter": "exclude .env and .env.*"
+  }
+}

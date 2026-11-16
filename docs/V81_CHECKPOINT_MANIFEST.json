@@ -1,0 +1,37 @@
+{
+  "project": "Codivara",
+  "checkpoint": "V81 registration conflict correctness",
+  "baseline": "V80 API security response-header hardening",
+  "created_on": "2026-11-16",
+  "archive": "Codivara-Session1-Checkpoint-2026-11-16-V81-REGISTRATION-CONFLICTS.zip",
+  "source_file_count_excluding_manifest": 1511,
+  "file_count_including_manifest": 1512,
+  "source_tree_content_digest_before_manifest": "39dedae293501e9e414218ee6b9b159fe04c5ca26f7ab4368ea53f281054f290",
+  "v80_baseline_path_count": 1507,
+  "v80_missing_paths": [],
+  "v80_changed_existing_paths": [
+    ".github/workflows/ci.yml",
+    "backend/src/main/java/com/backendatlas/auth/AuthService.java",
+    "backend/src/main/java/com/backendatlas/common/ApiExceptionHandler.java",
+    "backend/src/test/java/com/backendatlas/auth/AuthServiceTest.java",
+    "backend/src/test/java/com/backendatlas/common/ApiExceptionHandlerStatusTest.java",
+    "docs/RELEASE_GATE_MATRIX.md"
+  ],
+  "new_paths_since_v80_excluding_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V81.md",
+    "docs/SESSION_PROGRESS_V81.md",
+    "scripts/build_codivara_v81_checkpoint.py",
+    "scripts/validate_auth_conflict_contracts_v81.py"
+  ],
+  "new_paths_since_v80_including_manifest": [
+    "docs/SESSION_HANDOFF_2026-11-16_V81.md",
+    "docs/SESSION_PROGRESS_V81.md",
+    "docs/V81_CHECKPOINT_MANIFEST.json",
+    "scripts/build_codivara_v81_checkpoint.py",
+    "scripts/validate_auth_conflict_contracts_v81.py"
+  ],
+  "zip_crc_test": "PASS",
+  "forbidden_env_entries": 0,
+  "environment_file_handling": "Excluded by filename/path only; never opened, read, printed, inspected or modified.",
+  "verification": "See docs/SESSION_PROGRESS_V81.md"
+}

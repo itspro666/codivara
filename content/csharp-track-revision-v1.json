@@ -1,0 +1,35 @@
+{
+  "revision": "csharp-track-revision-v1",
+  "basedOn": "Codivara V50 Session 1 progress checkpoint",
+  "migration": "V39__author_csharp_learning_track.sql",
+  "language": "C#",
+  "languageVersion": "C# 14",
+  "targetFramework": "net10.0",
+  "topicCount": 12,
+  "contentRecordsAuthored": 36,
+  "sourceSectionsMapped": 31,
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "editorialReviewStatus": "PENDING_INDEPENDENT_REVIEW",
+  "trustedRunnerStatus": "PENDING_CSHARP_TRUSTED_RUNNER_EXECUTION",
+  "localExecutionEvidence": {
+    "status": "NOT_EXECUTED",
+    "reason": "No .NET SDK/compiler/runtime was available in the authoring environment.",
+    "publicationEligible": false
+  },
+  "databaseMigrationEvidence": {
+    "status": "STATIC_VALIDATION_ONLY",
+    "statementCount": 73,
+    "contentUpdates": 36,
+    "sourceUpdates": 36,
+    "updateOnly": true,
+    "mysql84FlywayExecution": "NOT_RUN",
+    "publicationEligible": false
+  },
+  "limitations": [
+    "Opened official source sections are mapped but independent editorial review has not been completed.",
+    "No C# sample was compiled or executed in the authoring environment.",
+    "V39 has not been rehearsed on clean or existing MySQL 8.4 databases.",
+    "All records remain DRAFT and NOT_PUBLISHED."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "revision": "session1-source-mapping-evidence-v59",
+  "accessedOn": "2026-11-15",
+  "topicsMappedThisRevision": 84,
+  "sourceReferencesAcrossNewMappings": 192,
+  "markdownRecordsWithTopicMappings": 252,
+  "sourceRowsExpectedToRemainPending": 288,
+  "tracks": {
+    "cpp": {
+      "topicCount": 12,
+      "sourceReferenceCount": 29,
+      "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_DOCUMENTATION_PAGES; C++20 edition reconciliation still required because eel.is is a living working draft.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "dart": {
+      "topicCount": 12,
+      "sourceReferenceCount": 28,
+      "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_DART_DOCUMENTATION_PAGES.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "kotlin": {
+      "topicCount": 12,
+      "sourceReferenceCount": 26,
+      "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_KOTLIN_DOCUMENTATION_PAGES; compiler and backend pinning remains required.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "php": {
+      "topicCount": 12,
+      "sourceReferenceCount": 28,
+      "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_PHP_MANUAL_PAGES; PHP stable runtime patch and SAPI pin remain required.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "ruby": {
+      "topicCount": 12,
+      "sourceReferenceCount": 26,
+      "bodyVerification": "OPENED_AND_CHECKED_ON_OFFICIAL_RUBY_4_0_DOCUMENTATION_PAGES; exact pages for tooling/testing need independent source review.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "rust": {
+      "topicCount": 12,
+      "sourceReferenceCount": 27,
+      "bodyVerification": "TOPIC_SECTIONS_IDENTIFIED_FROM_OFFICIAL_RUST_BOOK_AND_REFERENCE; two deep links (Send/Sync and async) were listed in official TOC but not fetchable by the web reader; direct manual confirmation remains required.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    },
+    "swift": {
+      "topicCount": 12,
+      "sourceReferenceCount": 28,
+      "bodyVerification": "TOPIC_SECTION_URLS_IDENTIFIED_FROM_OFFICIAL_SWIFT_BOOK_AND_SWIFT_EVOLUTION; several DocC pages require JavaScript and their rendered body was not available to the browser reader; manual source check required.",
+      "status": "TOPIC_SPECIFIC_SECTION_URLS_MAPPED_EDITORIAL_REVIEW_PENDING"
+    }
+  },
+  "allContentRecordsRemainDraft": true,
+  "independentSourceAndEditorialReview": "PENDING",
+  "migration": "V47__map_remaining_topic_source_sections.sql",
+  "migrationUpdates": {
+    "contentUrlUpdates": 252,
+    "officialDocumentationSourceUpdates": 252,
+    "authoritativeReferenceSourceUpdates": 36,
+    "totalUpdateStatements": 540,
+    "statementsIncludingSetNames": 541
+  },
+  "limitations": [
+    "Candidate mapping does not prove each draft claim is supported by the linked page; all 540 content records require independent editorial review.",
+    "C++ eel.is is a living working draft; C++20 normative edition reconciliation is pending.",
+    "Two Rust deep links were listed in the official book table of contents but their page bodies were not fetched during source research.",
+    "Several Swift DocC pages require JavaScript; topic-specific URLs are present, but manual rendered-body inspection is pending.",
+    "All source provenance remains PENDING; V47 is static only and has not been executed on MySQL/Flyway."
+  ]
+}
