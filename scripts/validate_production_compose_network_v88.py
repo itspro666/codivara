@@ -55,6 +55,11 @@ def main() -> None:
             failed.append(label)
     print(f"\nProduction Compose network contracts: {len(checks)-len(failed)}/{len(checks)} passed; {len(failed)} failed.")
     if failed:
+        # Emit only the non-secret frontend port mapping so CI failures show
+        # the exact Compose-normalized shape without dumping service settings.
+        if args.rendered_config and any(label.startswith("rendered frontend") for label, passed in checks if not passed):
+            data = json.loads(args.rendered_config.read_text(encoding="utf-8"))
+            print("Rendered frontend port mapping:", json.dumps(data.get("services", {}).get("frontend", {}).get("ports", []) or [], sort_keys=True))
         sys.exit(1)
     print("Rendered-config checks validate the merged Compose model; deployment and live TLS proxy behavior remain separate.")
 
