@@ -83,7 +83,7 @@ class DsaJudgeServicePrivacyTest {
 
         assertEquals(404, exception.getStatusCode().value());
         assertEquals("Submission not found.", exception.getReason());
-        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), any(), any());
+        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), (Object) any(), any());
     }
 
     @Test
