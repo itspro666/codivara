@@ -86,21 +86,25 @@ def wait_for_services() -> None:
 
 
 def mysql(sql: str) -> None:
+    env = os.environ.copy()
+    env["MYSQL_PWD"] = os.environ["DB_PASSWORD"]
     command = [
         "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
-    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, env=env, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration fixture update failed: {result.stderr.strip()}")
 
 
 def mysql_scalar(sql: str) -> str:
+    env = os.environ.copy()
+    env["MYSQL_PWD"] = os.environ["DB_PASSWORD"]
     command = [
         "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
-    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, env=env, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration query failed: {result.stderr.strip()}")
     return result.stdout.strip()
