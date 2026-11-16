@@ -119,7 +119,7 @@ def main() -> None:
     oversized = [(index + 1, len(value)) for index, value in enumerate(version_labels) if len(value) > version_label_width]
     if oversized:
         fail(f'V6 curriculum version_label values exceed V5 VARCHAR({version_label_width}): {oversized}')
-    print(f'V6 curriculum labels: {len(version_labels)} values fit V5 VARCHAR({version_label_width)}')
+    print(f'V6 curriculum labels: {len(version_labels)} values fit V5 VARCHAR({version_label_width})')
 
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')
