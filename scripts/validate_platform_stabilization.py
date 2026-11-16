@@ -113,7 +113,7 @@ for fragment, label in [
     ("mvn --batch-mode --no-transfer-progress verify", "CI runs Maven verification"),
     ("npm run typecheck", "CI runs frontend type-check"),
     ("npm run build", "CI builds frontend for production"),
-    ("docker compose up --build -d", "CI starts the Compose stack"),
+    ("codivara-no-restart.yml", "CI starts the Compose stack with a one-shot backend failure diagnostic"),
     ("docker compose down --remove-orphans", "CI shuts down without deleting named volumes"),
 ]:
     require(workflow, fragment, label)
