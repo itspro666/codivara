@@ -103,6 +103,24 @@ def main() -> None:
     if any(manifest.get(k) != 180 for k in ('reference_drafts','tutorial_drafts','interview_drafts')):
         fail('manifest content-record counts are wrong')
 
+    # V6 curriculum version labels must fit the column contract created by V5.
+    v5 = (MIG/'V5__separate_learning_content_domains.sql').read_text(encoding='utf-8')
+    width_match = re.search(r'\\bversion_label\\s+VARCHAR\\((\\d+)\\)', v5, re.I)
+    if not width_match:
+        fail('V5 curriculum version_label width could not be determined')
+    version_label_width = int(width_match.group(1))
+    v6 = (MIG/'V6__seed_codivara_language_curricula.sql').read_text(encoding='utf-8')
+    version_labels = [value.replace("''", "'") for value in re.findall(
+        r"INSERT\\s+INTO\\s+language_curricula\\s*\\([\\s\\S]*?\\bSELECT\\s+id\\s*,\\s*'((?:''|[^'])*)'",
+        v6, re.I
+    )]
+    if len(version_labels) != 15:
+        fail(f'V6 curriculum label count: expected 15, got {len(version_labels)}')
+    oversized = [(index + 1, len(value)) for index, value in enumerate(version_labels) if len(value) > version_label_width]
+    if oversized:
+        fail(f'V6 curriculum version_label values exceed V5 VARCHAR({version_label_width}): {oversized}')
+    print(f'V6 curriculum labels: {len(version_labels)} values fit V5 VARCHAR({version_label_width)}')
+
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')
     for table, expected in {
