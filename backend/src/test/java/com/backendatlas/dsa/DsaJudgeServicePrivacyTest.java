@@ -75,7 +75,7 @@ class DsaJudgeServicePrivacyTest {
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
         when(currentUser.requireUser()).thenReturn(account);
-        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), any(), eq(29L)))
+        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), (Object) any(), eq(29L)))
             .thenReturn(List.of());
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
