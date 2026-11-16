@@ -105,13 +105,13 @@ def main() -> None:
 
     # V6 curriculum version labels must fit the column contract created by V5.
     v5 = (MIG/'V5__separate_learning_content_domains.sql').read_text(encoding='utf-8')
-    width_match = re.search(r'\\bversion_label\\s+VARCHAR\\((\\d+)\\)', v5, re.I)
+    width_match = re.search(r'\bversion_label\s+VARCHAR\((\d+)\)', v5, re.I)
     if not width_match:
         fail('V5 curriculum version_label width could not be determined')
     version_label_width = int(width_match.group(1))
     v6 = (MIG/'V6__seed_codivara_language_curricula.sql').read_text(encoding='utf-8')
     version_labels = [value.replace("''", "'") for value in re.findall(
-        r"INSERT\\s+INTO\\s+language_curricula\\s*\\([\\s\\S]*?\\bSELECT\\s+id\\s*,\\s*'((?:''|[^'])*)'",
+        r"INSERT\s+INTO\s+language_curricula\s*\([\s\S]*?\bSELECT\s+id\s*,\s*'((?:''|[^'])*)'",
         v6, re.I
     )]
     if len(version_labels) != 15:
