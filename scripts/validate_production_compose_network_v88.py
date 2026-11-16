@@ -13,9 +13,9 @@ CHECKS = [
     ("Redis host-published development port is reset", "redis:\n    ports: !reset []" in OVERLAY),
     ("Kafka host-published development port is reset", "kafka:\n    ports: !reset []" in OVERLAY),
     ("Backend API host-published development port is reset", "backend:\n    ports: !reset []" in OVERLAY),
-    ("Frontend is bound only to loopback for a host TLS reverse proxy", 'ports: !reset ["127.0.0.1:3000:80"]' in OVERLAY),
+    ("Frontend loopback port replaces the development binding for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:80"]' in OVERLAY),
     ("Production overlay documents TLS reverse-proxy responsibility", "Terminate TLS in a host reverse proxy" in OVERLAY),
-    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24+" in OVERLAY),
+    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24.4+" in OVERLAY),
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
     ("CI provides explicit non-production test values for required production interpolation", all(f"{key}:" in WORKFLOW for key in ("DB_PASSWORD", "MYSQL_ROOT_PASSWORD", "CORS_ALLOWED_ORIGINS"))),
     ("Base development Compose config validation remains in CI", "docker compose config --quiet" in WORKFLOW),
@@ -55,11 +55,6 @@ def main() -> None:
             failed.append(label)
     print(f"\nProduction Compose network contracts: {len(checks)-len(failed)}/{len(checks)} passed; {len(failed)} failed.")
     if failed:
-        # Emit only the non-secret frontend port mapping so CI failures show
-        # the exact Compose-normalized shape without dumping service settings.
-        if args.rendered_config and any(label.startswith("rendered frontend") for label, passed in checks if not passed):
-            data = json.loads(args.rendered_config.read_text(encoding="utf-8"))
-            print("Rendered frontend port mapping:", json.dumps(data.get("services", {}).get("frontend", {}).get("ports", []) or [], sort_keys=True))
         sys.exit(1)
     print("Rendered-config checks validate the merged Compose model; deployment and live TLS proxy behavior remain separate.")
 

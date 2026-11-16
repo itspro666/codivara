@@ -1,6 +1,6 @@
 # Production overlay. Use with:
 # docker compose -f docker-compose.yml -f docker-compose.production.yml up --build
-# Requires Docker Compose v2.24+ for !reset merge tags.
+# Requires Docker Compose v2.24.4+ for !reset and !override merge tags.
 # Required values are supplied by the deployment environment/secret manager; no local defaults are allowed.
 services:
   # Internal infrastructure must never inherit development host-published ports.
@@ -29,4 +29,4 @@ services:
 
   frontend:
     # Terminate TLS in a host reverse proxy and forward to this loopback-only port.
-    ports: !reset ["127.0.0.1:3000:80"]
+    ports: !override ["127.0.0.1:3000:80"]
