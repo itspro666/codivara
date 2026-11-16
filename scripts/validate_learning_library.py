@@ -121,6 +121,23 @@ def main() -> None:
         fail(f'V6 curriculum version_label values exceed V5 VARCHAR({version_label_width}): {oversized}')
     print(f'V6 curriculum labels: {len(version_labels)} values fit V5 VARCHAR({version_label_width})')
 
+    # Generated language_version columns are VARCHAR(80); keep rich source
+    # version metadata separate in learning_content_sources (VARCHAR(160)).
+    builder = (ROOT/'scripts/build_learning_library.py').read_text(encoding='utf-8')
+    version_block = re.search(r'^DB_LANGUAGE_VERSIONS\\s*=\\s*\\{([\\s\\S]*?)^\\}', builder, re.MULTILINE)
+    if not version_block:
+        fail('learning-library builder is missing DB_LANGUAGE_VERSIONS')
+    db_versions = dict(re.findall(r"^\\s*'([^']+)'\\s*:\\s*'([^']*)',\\s*$", version_block.group(1), re.MULTILINE))
+    if set(db_versions) != EXPECTED_LANGS:
+        fail(f'DB language-version map does not cover all 15 languages: {sorted(set(db_versions))}')
+    oversized_db_versions = {name: len(value) for name, value in db_versions.items() if len(value) > 80}
+    if oversized_db_versions:
+        fail(f'generated language_version values exceed VARCHAR(80): {oversized_db_versions}')
+    source_versions = re.findall(r"'source_version'\\s*:\\s*'([^']*)'", builder)
+    if len(source_versions) != 15 or any(len(value) > 160 for value in source_versions):
+        fail('source_version metadata must define 15 values, each fitting VARCHAR(160)')
+    print('Generated language_version labels: 15/15 fit VARCHAR(80); source version metadata fits VARCHAR(160)')
+
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')
     for table, expected in {
