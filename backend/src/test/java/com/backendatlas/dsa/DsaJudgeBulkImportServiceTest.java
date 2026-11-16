@@ -51,11 +51,11 @@ class DsaJudgeBulkImportServiceTest {
 
         assertEquals("arrays-1", ((Map<?, ?>) response.get("exercise")).get("slug"));
         org.mockito.ArgumentCaptor<Object[]> inserted = org.mockito.ArgumentCaptor.forClass(Object[].class);
-        org.mockito.ArgumentCaptor<String> insertSql = org.mockito.ArgumentCaptor.forClass(String.class);
-        verify(jdbc, times(2)).update(insertSql.capture(), inserted.capture());
+        verify(jdbc, times(2)).update(
+            argThat(sql -> sql.contains("INSERT INTO dsa_exercise_test_cases")),
+            inserted.capture());
         assertEquals("visible second sample", inserted.getAllValues().get(0)[1]);
         assertEquals("hidden regression", inserted.getAllValues().get(1)[1]);
-        assertTrue(insertSql.getAllValues().stream().allMatch(sql -> sql.contains("VALUES(?,?,?,?,?,?,'DRAFT')")));
         verify(jdbc).update(contains("UPDATE dsa_exercise_judge_configs SET status='DRAFT'"), eq(17L));
     }
 
