@@ -68,7 +68,7 @@ LANG = {
  ]},
 'c': {
  'name':'C','source':'https://www.open-std.org/jtc1/sc22/wg14/','source_title':'ISO/IEC JTC 1/SC 22/WG 14 — C language standardization group',
- 'source_version':'C17 baseline; label C23 features and compiler flags.',
+ 'source_version':'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
  'tool':'GCC or Clang in an explicitly selected C language mode','notes':[
   'A C program is translated through preprocessing, compilation, assembly and linking; a translation unit is the result after preprocessing one source file.',
   'Declarations specify types and identifiers; integer conversions, integer promotions and effective type rules affect expression behavior.',
@@ -85,7 +85,7 @@ LANG = {
  ]},
 'cpp': {
  'name':'C++','source':'https://eel.is/c++draft/','source_title':'ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Committee',
- 'source_version':'C++20 baseline; label C++23 additions and compiler support.',
+ 'source_version':'C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
  'tool':'G++ or Clang++ in an explicitly selected C++ language mode','notes':[
   'C++ builds translation units and links program entities; the One Definition Rule and header inclusion model affect program structure.',
   'Initialization syntax, value categories and type deduction affect which constructors and conversions are selected.',
@@ -102,7 +102,7 @@ LANG = {
  ]},
 'csharp': {
  'name':'C#','source':'https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/','source_title':'Microsoft C# Language Reference',
- 'source_version':'C# 14 / .NET 10; pin language, target framework and SDK.',
+ 'source_version':'C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
  'tool':'.NET SDK / Roslyn compiler','notes':[
   'C# source is compiled by Roslyn into assemblies containing intermediate language and metadata; the .NET runtime executes managed code.',
   'C# has value types and reference types; assignment and parameter passing copy values, with reference-type values being object references.',
@@ -119,7 +119,7 @@ LANG = {
  ]},
 'typescript': {
  'name':'TypeScript','source':'https://www.typescriptlang.org/docs/handbook/intro.html','source_title':'TypeScript Handbook',
- 'source_version':'Pin TypeScript compiler, ECMAScript target and module mode.',
+ 'source_version':'Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
  'tool':'TypeScript compiler plus JavaScript runtime','notes':[
   'The TypeScript compiler checks source types and emits JavaScript; type annotations and most type-only constructs are erased and are not runtime validation.',
   'Type inference derives types from values and contexts; strict compiler options affect how much uncertainty is surfaced.',
@@ -153,7 +153,7 @@ LANG = {
  ]},
 'go': {
  'name':'Go','source':'https://go.dev/ref/spec','source_title':'The Go Programming Language Specification',
- 'source_version':'Go 1.27 snapshot; pin compiler/toolchain and go directive.',
+ 'source_version':'Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
  'tool':'Go toolchain','notes':[
   'Go organizes source into packages and modules; go.mod records module identity and dependency requirements.',
   'Go is statically typed; declarations, inferred types and zero values determine the initial state of variables.',
@@ -187,7 +187,7 @@ LANG = {
  ]},
 'kotlin': {
  'name':'Kotlin','source':'https://kotlinlang.org/docs/home.html','source_title':'Kotlin Official Documentation',
- 'source_version':'Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform).',
+ 'source_version':'Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
  'tool':'Kotlin compiler and selected target runtime','notes':[
   'Kotlin source is compiled for a selected target; JVM, JavaScript and Native behavior must not be treated as one identical runtime.',
   'val creates a read-only binding and var a mutable binding; the type system is statically checked with inference.',
@@ -204,7 +204,7 @@ LANG = {
  ]},
 'swift': {
  'name':'Swift','source':'https://www.swift.org/documentation/tspl/','source_title':'The Swift Programming Language',
- 'source_version':'Pin Swift compiler and language mode; separate Apple frameworks.',
+ 'source_version':'Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
  'tool':'Swift compiler / Swift Package Manager','notes':[
   'Swift packages and targets define module structure; build behavior depends on the selected Swift toolchain and platform.',
   'let creates a constant binding and var a variable binding; type inference is strong but declarations still have static types.',
@@ -221,7 +221,7 @@ LANG = {
  ]},
 'ruby': {
  'name':'Ruby','source':'https://docs.ruby-lang.org/en/4.0/','source_title':'Ruby 4.0 Documentation',
- 'source_version':'Ruby 4.0 docs baseline; specify MRI or other implementation.',
+ 'source_version':'Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
  'tool':'Ruby interpreter (implementation specified per example)','notes':[
   'Ruby programs can be run as scripts or in IRB; runtime version and implementation affect available features and performance.',
   'Everything is an object in Ruby’s object model; local variables, constants and instance variables have different lookup and lifetime rules.',
@@ -255,7 +255,7 @@ LANG = {
  ]},
 'sql': {
  'name':'SQL','source':'https://dev.mysql.com/doc/refman/8.4/en/','source_title':'MySQL 8.4 Reference Manual (SQL examples use MySQL dialect)',
- 'source_version':'MySQL 8.4 dialect; label standard SQL and vendor-specific behavior.',
+ 'source_version':'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
  'tool':'MySQL 8.4 server/client','notes':[
   'SQL is declarative: a query describes the desired result and the database optimizer chooses an execution plan. Relational theory and SQL’s bag semantics are not identical.',
   'SELECT projects expressions from table expressions; WHERE filters rows before grouping and ORDER BY controls presentation order.',
@@ -316,6 +316,24 @@ SUPPLEMENTAL_SOURCES = {
         'kind': 'AUTHORITATIVE_REFERENCE',
         'notes': 'Public working draft mirror for research only. Confirm the relevant published ISO/IEC 14882 edition and applicable defect reports before publication.',
     }
+}
+
+DB_LANGUAGE_VERSIONS = {
+    'python': 'Python 3',
+    'javascript': 'ECMAScript 2026',
+    'java': 'Java SE 21',
+    'c': 'C17; label C23 features separately',
+    'cpp': 'C++20; label C++23 additions separately',
+    'csharp': 'C# 14 / .NET 10',
+    'typescript': 'TypeScript; pin compiler and target',
+    'php': 'PHP 8.x; pin runtime and extensions',
+    'go': 'Go 1.27; pin toolchain and go directive',
+    'rust': 'Rust 2024 edition; pin rustc and Cargo',
+    'kotlin': 'Kotlin; pin compiler and target platform',
+    'swift': 'Swift; pin compiler and language mode',
+    'ruby': 'Ruby 4.0; specify implementation',
+    'dart': 'Dart 3.x; pin SDK and target',
+    'sql': 'MySQL 8.4 dialect; label dialect-specific behavior',
 }
 
 EXAMPLES = {
@@ -610,17 +628,17 @@ ALTER TABLE interview_questions ADD COLUMN code_sha256 CHAR(64) NULL;\nALTER TAB
         lang=r['lang']; topic=r['topic']; typ=r['type']
         if typ=='REFERENCE':
             lines += [f"INSERT INTO language_reference_articles(language_id,topic_id,title,slug,summary,content_markdown,code_language,language_version,code_example,expected_output,explanation,common_mistakes,best_practices,official_source_url,review_status,code_verification_status,status,code_sha256)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['markdown'])},{q(r['code_language'])},{q(r['version'])},{q(r['code'])},NULL,{q(r['explanation'])},{q(r['common'])},{q(r['best'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['markdown'])},{q(r['code_language'])},{q(DB_LANGUAGE_VERSIONS[lang])},{q(r['code'])},NULL,{q(r['explanation'])},{q(r['common'])},{q(r['best'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM language_reference_articles x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='REFERENCE'; source_id=f"(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         elif typ=='TUTORIAL':
             lines += [f"INSERT INTO tutorials(language_id,topic_id,title,slug,summary,difficulty,estimated_minutes,prerequisites,content_markdown,code_language,language_version,code_example,expected_output,walkthrough,project_exercise,official_source_url,review_status,code_verification_status,status,code_sha256)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['difficulty'])},30,{q('Read the companion Programming Language Reference for this topic.')},{q(r['markdown'])},{q(r['code_language'])},{q(r['version'])},{q(r['code'])},NULL,{q(r['walkthrough'])},{q(r['exercise'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['difficulty'])},30,{q('Read the companion Programming Language Reference for this topic.')},{q(r['markdown'])},{q(r['code_language'])},{q(DB_LANGUAGE_VERSIONS[lang])},{q(r['code'])},NULL,{q(r['walkthrough'])},{q(r['exercise'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM tutorials x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='TUTORIAL'; source_id=f"(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         else:
             lines += [f"INSERT INTO interview_questions(language_id,topic_id,title,slug,question_text,short_answer,detailed_answer,difficulty,experience_level,code_language,language_version,code_example,expected_output,follow_up_questions,interviewer_intent,official_source_url,review_status,code_verification_status,status)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['question'])},{q(r['short'])},{q(r['detailed'])},{q(r['difficulty'])},{q(r['experience'])},{q(LANG[lang]['name'])},{q(r['source_version'])},NULL,NULL,{q(r['follow'])},{q(r['intent'])},{q(r['source'])},'DRAFT','NOT_APPLICABLE','DRAFT'",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['question'])},{q(r['short'])},{q(r['detailed'])},{q(r['difficulty'])},{q(r['experience'])},{q(LANG[lang]['name'])},{q(DB_LANGUAGE_VERSIONS[lang])},NULL,NULL,{q(r['follow'])},{q(r['intent'])},{q(r['source'])},'DRAFT','NOT_APPLICABLE','DRAFT'",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM interview_questions x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='INTERVIEW'; source_id=f"(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         # Add exact source traceability metadata after the content row exists.
