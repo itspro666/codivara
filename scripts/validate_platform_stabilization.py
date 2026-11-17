@@ -121,7 +121,8 @@ for fragment, label in [
 integration = "scripts/ci_docker_integration.py"
 for fragment, label in [
     ("/api/auth/register", "registration integration coverage exists"),
-    ("forged ADMIN role claim is ignored", "JWT role-claim forgery integration coverage exists"),
+    ("JWT with modified role claim and unchanged signature is rejected", "JWT signature-tampering integration coverage exists"),
+    ("valid USER token cannot invoke administrator endpoint", "valid USER authorization integration coverage exists"),
     ("database role downgrade removes ADMIN access on next request", "role downgrade integration coverage exists"),
     ("disabled account cannot use an existing token", "disabled-token integration coverage exists"),
     ("/api/admin/learning-content/reference", "admin content creation integration coverage exists"),
