@@ -284,3 +284,53 @@ jobs:
       - name: Stop containers without deleting persistent volumes
         if: always()
         run: docker compose down --remove-orphans
+      - name: Create source-only session checkpoint archive
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          root = Path.cwd()
+          tracked = subprocess.run(
+              ["git", "ls-files", "-z"], check=True, capture_output=True
+          ).stdout.split(b"\\0")
+          excluded_dirs = {".git", "node_modules", "target", "dist", ".venv", "venv",
+                           "__pycache__", "mysql-data", "redis-data", "kafka-data"}
+          excluded_suffixes = {".pem", ".key", ".p12", ".pfx", ".jks", ".crt", ".cer"}
+          excluded_names = {"id_rsa", "id_ed25519", "credentials.json"}
+          archive = root / "codivara-source-checkpoint.zip"
+          file_count = 0
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED,
+                               compresslevel=6) as output:
+              for raw in tracked:
+                  if not raw:
+                      continue
+                  rel = Path(os.fsdecode(raw))
+                  name = rel.name.lower()
+                  parts = {part.lower() for part in rel.parts}
+                  # Exclude sensitive/runtime paths by filename before opening any file.
+                  if name == ".env" or name.startswith(".env."):
+                      continue
+                  if name in excluded_names or Path(name).suffix in excluded_suffixes:
+                      continue
+                  if parts & excluded_dirs:
+                      continue
+                  source = root / rel
+                  if not source.is_file():
+                      continue
+                  output.write(source, rel.as_posix())
+                  file_count += 1
+          print(f"Created source checkpoint with {file_count} tracked files; excluded environment, key/certificate, and runtime paths.")
+          PY
+      - name: Upload source-only session checkpoint artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codivara-session-checkpoint-${{ github.sha }}
+          path: codivara-source-checkpoint.zip
+          if-no-files-found: error
+          retention-days: 14
