@@ -52,7 +52,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `447ecddf85571983f573af78303993f13c7e6f54d4a4d1f02a67d00b3f30a9ff`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jdk-source-files-and-program-execution' AND x.slug='jdk-source-files-and-program-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -108,7 +108,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jdk-source-files-and-program-execution' AND x.slug='jdk-source-files-and-program-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -163,7 +163,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jdk-source-files-and-program-execution' AND x.slug='jdk-source-files-and-program-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -229,7 +229,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `bb04dd449fe11e99793ed0a6849068146f2bf71489c14a9f62bf152e8dc9f705`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='primitive-types-references-and-operators' AND x.slug='primitive-types-references-and-operators-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -297,7 +297,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='primitive-types-references-and-operators' AND x.slug='primitive-types-references-and-operators-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -364,7 +364,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='primitive-types-references-and-operators' AND x.slug='primitive-types-references-and-operators-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -428,7 +428,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `533430932eb3804854f4e5203207d9d5c5ba7b1885570fa774e90d896f76d86c`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='control-flow-arrays-and-strings' AND x.slug='control-flow-arrays-and-strings-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -494,7 +494,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='control-flow-arrays-and-strings' AND x.slug='control-flow-arrays-and-strings-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -559,7 +559,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='control-flow-arrays-and-strings' AND x.slug='control-flow-arrays-and-strings-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -625,7 +625,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `ca8f558e6a6b2b568ecd1bb053f19c18068b0b162112008c947785de536c90a1`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='classes-objects-constructors-and-records' AND x.slug='classes-objects-constructors-and-records-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -693,7 +693,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='classes-objects-constructors-and-records' AND x.slug='classes-objects-constructors-and-records-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -760,7 +760,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='classes-objects-constructors-and-records' AND x.slug='classes-objects-constructors-and-records-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -831,7 +831,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `4b158d49754f8e0f0822a2cf2a85efafb8655a1ac351fa0f4850573bcb2ba4d2`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='inheritance-interfaces-and-polymorphism' AND x.slug='inheritance-interfaces-and-polymorphism-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -904,7 +904,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='inheritance-interfaces-and-polymorphism' AND x.slug='inheritance-interfaces-and-polymorphism-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -976,7 +976,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='inheritance-interfaces-and-polymorphism' AND x.slug='inheritance-interfaces-and-polymorphism-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1046,7 +1046,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `292a5aea48ab59c87e5a42d29ad4ec3a6ffd80193a655ded9bcbac11edbcaaad`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='exceptions-packages-and-access-control' AND x.slug='exceptions-packages-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1118,7 +1118,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='exceptions-packages-and-access-control' AND x.slug='exceptions-packages-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1189,7 +1189,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='exceptions-packages-and-access-control' AND x.slug='exceptions-packages-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1251,7 +1251,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `aeb3180dd6d49cb45e255b475d7f940f1280f579b1490ae7245f4fe84fb144ad`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='generics-and-collections-framework' AND x.slug='generics-and-collections-framework-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1315,7 +1315,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='generics-and-collections-framework' AND x.slug='generics-and-collections-framework-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1378,7 +1378,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='generics-and-collections-framework' AND x.slug='generics-and-collections-framework-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1439,7 +1439,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `b0a8ed1d56b98a1fff7ff61ef55c513fba6bf0a2a34e53875f81e17cc3f86478`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='lambdas-functional-interfaces-and-stream-api' AND x.slug='lambdas-functional-interfaces-and-stream-api-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1502,7 +1502,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='lambdas-functional-interfaces-and-stream-api' AND x.slug='lambdas-functional-interfaces-and-stream-api-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1564,7 +1564,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='lambdas-functional-interfaces-and-stream-api' AND x.slug='lambdas-functional-interfaces-and-stream-api-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1626,7 +1626,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `6d71932c9744ba238ff8ff6be73d110f3762a6dae62ea2034cf3896ea868424b`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='concurrency-threads-and-virtual-threads' AND x.slug='concurrency-threads-and-virtual-threads-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1689,7 +1689,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='concurrency-threads-and-virtual-threads' AND x.slug='concurrency-threads-and-virtual-threads-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1751,7 +1751,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='concurrency-threads-and-virtual-threads' AND x.slug='concurrency-threads-and-virtual-threads-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1807,7 +1807,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `f3668fc4f958f0758e8e3600ee52ec6894682e999271f69e0786bf8bc9e0cb7a`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jvm-class-loading-and-memory-areas' AND x.slug='jvm-class-loading-and-memory-areas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1865,7 +1865,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jvm-class-loading-and-memory-areas' AND x.slug='jvm-class-loading-and-memory-areas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1922,7 +1922,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jvm-class-loading-and-memory-areas' AND x.slug='jvm-class-loading-and-memory-areas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1984,7 +1984,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `313528b2e36e06ae9337fee849803e7be73cb6132bcf50fc892c7dea2493c42f`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='garbage-collection-and-performance-tuning' AND x.slug='garbage-collection-and-performance-tuning-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2047,7 +2047,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='garbage-collection-and-performance-tuning' AND x.slug='garbage-collection-and-performance-tuning-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2109,7 +2109,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='garbage-collection-and-performance-tuning' AND x.slug='garbage-collection-and-performance-tuning-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2178,7 +2178,7 @@ Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual 
 
 Code SHA-256: `b515178a0068f365ac24db9b94c1cfb16d86a9194093aba42c9a18ed779d1afe`
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='reflection-annotations-modules-and-i-o' AND x.slug='reflection-annotations-modules-and-i-o-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2248,7 +2248,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='reflection-annotations-modules-and-i-o' AND x.slug='reflection-annotations-modules-and-i-o-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2317,7 +2317,7 @@ Status: DRAFT
 
 Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='reflection-annotations-modules-and-i-o' AND x.slug='reflection-annotations-modules-and-i-o-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s

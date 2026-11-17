@@ -195,6 +195,21 @@ def main() -> None:
         if oversized:
             fail(f'{migration_path.name} language_version value exceeds VARCHAR({language_width}): {oversized[:10]}')
     print(f'V38 deterministic generation: {len(v38_records)} draft records; {len(v38_language_values)} compact language labels fit VARCHAR({language_width}); {len(v38_source_values)} full source baselines fit VARCHAR({source_width})')
+    # V41 must only target columns present in the original draft-content schema.
+    v41_builder_text = (ROOT/'scripts/build_java_track_session1_v53.py').read_text(encoding='utf-8')
+    v41_sql = (MIG/'V41__author_java_learning_track.sql').read_text(encoding='utf-8')
+    if 'published_at' in v41_builder_text or 'published_at' in v41_sql:
+        fail('V41 must not reference published_at: the three V5 learning-content tables have no such column')
+    for table in ('language_reference_articles', 'tutorials', 'interview_questions'):
+        count = len(re.findall(r'UPDATE\s+'+re.escape(table)+r'\s+x\b', v41_sql, re.I))
+        if count != 12:
+            fail(f'V41 {table} update count: expected 12 draft-only topic updates, got {count}')
+    v41_draft_set = len(re.findall(r"(?m)^\s*x\.status='DRAFT',\s*x\.review_status='DRAFT'\s*$", v41_sql))
+    v41_draft_where = len(re.findall(r"x\.status='DRAFT'\s+AND\s+x\.review_status='DRAFT'", v41_sql))
+    v41_source_updates = len(re.findall(r'UPDATE\s+learning_content_sources\s+s\b', v41_sql, re.I))
+    if v41_draft_set != 36 or v41_draft_where != 36 or v41_source_updates != 36:
+        fail(f'V41 draft/source guards mismatch: SET={v41_draft_set}, WHERE={v41_draft_where}, source={v41_source_updates}')
+    print('V41 schema guard: 36 content updates and 36 source updates remain DRAFT; no nonexistent published_at column')
 
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')

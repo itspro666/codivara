@@ -300,7 +300,7 @@ for slug,item in T.items():
         sql.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='{esc_sql(title)} — Java {kind}',
     x.content_markdown='{esc_sql(text)}',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='{slug}' AND x.slug='{slug_for(kind,slug)}' AND x.status='DRAFT' AND x.review_status='DRAFT';""")
         ctype = kind.upper()
         sql.append(f"""UPDATE learning_content_sources s
