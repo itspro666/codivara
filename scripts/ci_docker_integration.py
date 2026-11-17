@@ -422,7 +422,14 @@ def dsa_learning_and_progress() -> None:
     status, _, _ = request("GET", judge_path, token=normal_user["accessToken"])
     expect(status, 403, "non-admin cannot read administrator judge inventory")
 
-    judge_cases.append({"title": "CONFIDENTIAL hidden edge case", "stdin": "5\n1 2 3 4 5\n", "expectedStdout": "5\n", "hidden": True, "sortOrder": 3})
+    hidden_case = {
+        "title": f"CI_SECRET_HIDDEN_{SUFFIX}",
+        "stdin": "5\n-987654321 0 987654321 1234567890 -1234567890\n",
+        "expectedStdout": "1234567890\n",
+        "hidden": True,
+        "sortOrder": 3,
+    }
+    judge_cases.append(hidden_case)
     created_cases = imported_cases
     status, created_case, _ = request("POST", f"{judge_path}/test-cases", token=admin_token, body=judge_cases[-1])
     expect(status, 201, "admin creates hidden DSA testcase draft")
@@ -442,8 +449,22 @@ def dsa_learning_and_progress() -> None:
     expect(status, 200, "admin activates DSA judge after required testcase review")
     status, public_judge, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/judge-config")
     expect(status, 200, "learner can view reviewed public judge contract")
-    if len(public_judge.get("sampleCases", [])) != 2 or "CONFIDENTIAL" in json.dumps(public_judge) or "1 2 3 4 5" in json.dumps(public_judge):
-        raise AssertionError("Hidden DSA testcase details leaked through the public judge configuration")
+    expected_public_samples = {
+        (row.get("title"), row.get("stdin"), row.get("expectedStdout"))
+        for row in created_cases if not row.get("hidden")
+    }
+    actual_public_samples = {
+        (row.get("title"), row.get("stdin"), row.get("expectedStdout"))
+        for row in public_judge.get("sampleCases", [])
+    }
+    serialized_public_judge = json.dumps(public_judge)
+    if expected_public_samples != actual_public_samples:
+        raise AssertionError(
+            "Public judge configuration must contain exactly the approved non-hidden testcase inventory "
+            f"(expected {len(expected_public_samples)} visible cases; received {len(actual_public_samples)})."
+        )
+    if hidden_case["title"] in serialized_public_judge or hidden_case["stdin"] in serialized_public_judge:
+        raise AssertionError("Hidden DSA testcase title or input leaked through the public judge configuration")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/submissions", token=admin_token, body={
         "language": "python", "sourceCode": "print(max([8, 3, 11, 5]))\n",
     })
