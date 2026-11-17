@@ -252,6 +252,23 @@ def main() -> None:
     for migration_name, builder_name, expected_per_table, expected_source_updates in draft_track_migrations:
         migration_sql = (MIG/migration_name).read_text(encoding='utf-8')
         builder_text = (ROOT/builder_name).read_text(encoding='utf-8')
+        migration_lines = migration_sql.splitlines()
+        set_names_index = next(
+            (index for index, line in enumerate(migration_lines)
+             if line.strip().upper() == 'SET NAMES UTF8MB4;'),
+            None
+        )
+        if set_names_index is None:
+            fail(f'{migration_name} is missing its SET NAMES utf8mb4 preamble')
+        invalid_preamble = [
+            (index + 1, line) for index, line in enumerate(migration_lines[:set_names_index])
+            if line.strip() and not line.lstrip().startswith('--')
+        ]
+        if invalid_preamble:
+            fail(f'{migration_name} has non-comment text before SET NAMES: {invalid_preamble[:5]}')
+        sql_statement_count, _ = lex_mysql(migration_sql)
+        if sql_statement_count < 2:
+            fail(f'{migration_name} does not contain expected content update statements')
         if 'published_at' in migration_sql or 'published_at' in builder_text:
             fail(f'{migration_name} or {builder_name} references published_at, which is absent from the V5 content schema')
         content_updates = 0

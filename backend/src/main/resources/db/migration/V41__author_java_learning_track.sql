@@ -1,15 +1,6 @@
 -- Codivara V41: topic-specific Java 21 reference, tutorial and interview drafts.
-
--- UPDATE-only: existing IDs and relationships are preserved;
-
-no inserts/deletes/schema changes.
-
--- All 36 records remain DRAFT;
-
-editorial and trusted-runner gates remain pending.
-
--- Rehearse against a backup and clean/existing schema before any application.
-
+-- UPDATE-only: existing IDs and relationships are preserved; no inserts/deletes/schema changes.
+-- All 36 records remain DRAFT; editorial and trusted-runner gates remain pending.
 SET NAMES utf8mb4;
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id

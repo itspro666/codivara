@@ -1,6 +1,4 @@
--- Codivara V45: substantive C17 learning-track drafts;
-
-UPDATE-only.
+-- Codivara V45: substantive C17 learning-track drafts; UPDATE-only.
 -- Existing DRAFT content and PENDING source rows only. No inserts, deletes, schema changes or publication promotion.
 SET NAMES utf8mb4;
 

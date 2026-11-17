@@ -1,9 +1,5 @@
 -- Codivara V46: seven remaining language-track substantive draft records.
--- UPDATE-only;
-
-preserve DRAFT status;
-
-do not publish or approve.
+-- UPDATE-only; preserve DRAFT status; do not publish or approve.
 SET NAMES utf8mb4;
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ reference', x.content_markdown='# Compilation, translation units and build model — C++ reference
