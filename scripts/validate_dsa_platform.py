@@ -230,7 +230,7 @@ require("scripts/ci_docker_integration.py", "DSA public catalog hides unpublishe
 require("scripts/ci_docker_integration.py", "DSA source review and editorial publication gates", "Docker integration checks DSA review gates")
 require("scripts/ci_docker_integration.py", "DSA progress and self-reported attempts are account-scoped", "Docker integration checks DSA learner state")
 require("scripts/ci_docker_integration.py", "progress reset left a contradictory completion flag", "Docker integration checks progress state transitions")
-require("scripts/ci_docker_integration.py", "exercise attempts leaked across user accounts", "Docker integration checks attempt privacy")
+require("scripts/ci_docker_integration.py", "exercise attempts or submission aggregates leaked across user accounts", "Docker integration checks attempt and judge-submission privacy")
 
 print(f"Codivara DSA static contracts: {checks} passed, 0 failed")
 print("This validates source structure and policy only; Maven/MySQL/Docker runtime tests remain separate.")
