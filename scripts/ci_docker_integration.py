@@ -86,25 +86,23 @@ def wait_for_services() -> None:
 
 
 def mysql(sql: str) -> None:
-    env = os.environ.copy()
-    env["MYSQL_PWD"] = os.environ["DB_PASSWORD"]
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" backend_atlas -Nse "$1"',
+        "codivara-mysql-fixture", sql,
     ]
-    result = subprocess.run(command, env=env, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration fixture update failed: {result.stderr.strip()}")
 
 
 def mysql_scalar(sql: str) -> str:
-    env = os.environ.copy()
-    env["MYSQL_PWD"] = os.environ["DB_PASSWORD"]
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" backend_atlas -Nse "$1"',
+        "codivara-mysql-fixture", sql,
     ]
-    result = subprocess.run(command, env=env, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration query failed: {result.stderr.strip()}")
     return result.stdout.strip()
