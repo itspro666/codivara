@@ -240,7 +240,8 @@ public class LearningContentAdminController {
                 SELECT code_example AS codeExample, code_sha256 AS codeSha256,
                        official_source_url AS sourceUrl, language_version AS languageVersion,
                        review_status AS reviewStatus, code_verification_status AS codeVerificationStatus
-                FROM """ + table + " WHERE id=? FOR UPDATE", r.contentId());
+                FROM
+                """ + table + " WHERE id=? FOR UPDATE", r.contentId());
         } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Learning content record was not found.");
         }
