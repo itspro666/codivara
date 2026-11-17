@@ -1,6 +1,8 @@
 package com.backendatlas.common;
 
 import org.springframework.http.HttpStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -13,6 +15,7 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    private static final Logger LOG = LoggerFactory.getLogger(ApiExceptionHandler.class);
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<Map<String,Object>> validation(MethodArgumentNotValidException ex){
         String message=ex.getBindingResult().getFieldErrors().stream().findFirst().map(e->e.getField()+": "+e.getDefaultMessage()).orElse("Request validation failed.");
@@ -34,7 +37,11 @@ public class ApiExceptionHandler {
             ex.getReason() == null || ex.getReason().isBlank() ? "The request could not be completed." : ex.getReason());
     }
     @ExceptionHandler(Exception.class)
-    ResponseEntity<Map<String,Object>> unexpected(Exception ex){return response(HttpStatus.INTERNAL_SERVER_ERROR,"An unexpected server error occurred.");}
+    ResponseEntity<Map<String,Object>> unexpected(Exception ex){
+        // Keep diagnostics in server logs while returning no exception or SQL details to clients.
+        LOG.error("Unhandled API exception type={}", ex.getClass().getName(), ex);
+        return response(HttpStatus.INTERNAL_SERVER_ERROR,"An unexpected server error occurred.");
+    }
     private ResponseEntity<Map<String,Object>> response(HttpStatus status,String message){
         Map<String,Object> body=new LinkedHashMap<>();body.put("status",status.value());body.put("error",status.getReasonPhrase());body.put("message",message);
         return ResponseEntity.status(status).body(body);
