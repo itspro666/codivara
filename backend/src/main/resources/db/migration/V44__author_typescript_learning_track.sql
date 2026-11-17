@@ -52,7 +52,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='The primitives; arrays; any; type annotations; inference; unknown; type assertions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -117,7 +117,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='The primitives; arrays; any; type annotations; inference; unknown; type assertions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -169,7 +169,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='The primitives; arrays; any; type annotations; inference; unknown; type assertions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -226,7 +226,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/functions.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='More on Functions', s.source_url='https://www.typescriptlang.org/docs/handbook/2/functions.html', s.source_section_hint='Function type expressions; optional parameters; rest parameters; parameter destructuring; void; callbacks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -292,7 +292,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/functions.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='More on Functions', s.source_url='https://www.typescriptlang.org/docs/handbook/2/functions.html', s.source_section_hint='Function type expressions; optional parameters; rest parameters; parameter destructuring; void; callbacks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -345,7 +345,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/functions.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='More on Functions', s.source_url='https://www.typescriptlang.org/docs/handbook/2/functions.html', s.source_section_hint='Function type expressions; optional parameters; rest parameters; parameter destructuring; void; callbacks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -403,7 +403,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Narrowing', s.source_url='https://www.typescriptlang.org/docs/handbook/2/narrowing.html', s.source_section_hint='typeof guards; truthiness; equality; in operator; discriminated unions; never and exhaustiveness', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -470,7 +470,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Narrowing', s.source_url='https://www.typescriptlang.org/docs/handbook/2/narrowing.html', s.source_section_hint='typeof guards; truthiness; equality; in operator; discriminated unions; never and exhaustiveness', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -524,7 +524,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Narrowing', s.source_url='https://www.typescriptlang.org/docs/handbook/2/narrowing.html', s.source_section_hint='typeof guards; truthiness; equality; in operator; discriminated unions; never and exhaustiveness', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -580,7 +580,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/objects.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Object Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/objects.html', s.source_section_hint='Type aliases; interfaces; extending; intersection types; excess property checks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -645,7 +645,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/objects.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Object Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/objects.html', s.source_section_hint='Type aliases; interfaces; extending; intersection types; excess property checks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -697,7 +697,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/objects.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Object Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/objects.html', s.source_section_hint='Type aliases; interfaces; extending; intersection types; excess property checks', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -755,7 +755,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/generics.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Generics', s.source_url='https://www.typescriptlang.org/docs/handbook/2/generics.html', s.source_section_hint='Generic functions; inference; constraints; keyof; generic parameter defaults', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -822,7 +822,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/generics.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Generics', s.source_url='https://www.typescriptlang.org/docs/handbook/2/generics.html', s.source_section_hint='Generic functions; inference; constraints; keyof; generic parameter defaults', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -876,7 +876,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/generics.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Generics', s.source_url='https://www.typescriptlang.org/docs/handbook/2/generics.html', s.source_section_hint='Generic functions; inference; constraints; keyof; generic parameter defaults', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -936,7 +936,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/classes.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Classes', s.source_url='https://www.typescriptlang.org/docs/handbook/2/classes.html', s.source_section_hint='Class members; readonly; constructors; visibility; static members; abstract classes; implements; ECMAScript private fields', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1005,7 +1005,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/classes.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Classes', s.source_url='https://www.typescriptlang.org/docs/handbook/2/classes.html', s.source_section_hint='Class members; readonly; constructors; visibility; static members; abstract classes; implements; ECMAScript private fields', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1061,7 +1061,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/classes.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Classes', s.source_url='https://www.typescriptlang.org/docs/handbook/2/classes.html', s.source_section_hint='Class members; readonly; constructors; visibility; static members; abstract classes; implements; ECMAScript private fields', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1120,7 +1120,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/modules.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Modules', s.source_url='https://www.typescriptlang.org/docs/handbook/2/modules.html', s.source_section_hint='Module detection; imports and exports; module resolution; package exports and conditions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1188,7 +1188,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/modules.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Modules', s.source_url='https://www.typescriptlang.org/docs/handbook/2/modules.html', s.source_section_hint='Module detection; imports and exports; module resolution; package exports and conditions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1243,7 +1243,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/modules.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Modules', s.source_url='https://www.typescriptlang.org/docs/handbook/2/modules.html', s.source_section_hint='Module detection; imports and exports; module resolution; package exports and conditions', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1301,7 +1301,7 @@ Primary source: https://www.typescriptlang.org/tsconfig/
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='TSConfig Reference', s.source_url='https://www.typescriptlang.org/tsconfig/', s.source_section_hint='Compiler options; strict; target; module; moduleResolution; lib; include; exclude; project invocation', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1368,7 +1368,7 @@ Primary source: https://www.typescriptlang.org/tsconfig/
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='TSConfig Reference', s.source_url='https://www.typescriptlang.org/tsconfig/', s.source_section_hint='Compiler options; strict; target; module; moduleResolution; lib; include; exclude; project invocation', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1422,7 +1422,7 @@ Primary source: https://www.typescriptlang.org/tsconfig/
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='TSConfig Reference', s.source_url='https://www.typescriptlang.org/tsconfig/', s.source_section_hint='Compiler options; strict; target; module; moduleResolution; lib; include; exclude; project invocation', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1478,7 +1478,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/project-references.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Project References', s.source_url='https://www.typescriptlang.org/docs/handbook/project-references.html', s.source_section_hint='References; composite; declaration outputs; build mode; incremental build; clean builds', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1543,7 +1543,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/project-references.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Project References', s.source_url='https://www.typescriptlang.org/docs/handbook/project-references.html', s.source_section_hint='References; composite; declaration outputs; build mode; incremental build; clean builds', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1595,7 +1595,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/project-references.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Project References', s.source_url='https://www.typescriptlang.org/docs/handbook/project-references.html', s.source_section_hint='References; composite; declaration outputs; build mode; incremental build; clean builds', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1652,7 +1652,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/types-from-types.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Creating Types from Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/types-from-types.html', s.source_section_hint='Conditional types; infer; distributive conditional types; mapped types; template literal types; key remapping', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1718,7 +1718,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/types-from-types.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Creating Types from Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/types-from-types.html', s.source_section_hint='Conditional types; infer; distributive conditional types; mapped types; template literal types; key remapping', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1771,7 +1771,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/types-from-types.
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Creating Types from Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/types-from-types.html', s.source_section_hint='Conditional types; infer; distributive conditional types; mapped types; template literal types; key remapping', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1826,7 +1826,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/utility-types.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Utility Types', s.source_url='https://www.typescriptlang.org/docs/handbook/utility-types.html', s.source_section_hint='Partial; Required; Pick; Omit; Record; ReturnType; Parameters; utility type contracts', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1890,7 +1890,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/utility-types.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Utility Types', s.source_url='https://www.typescriptlang.org/docs/handbook/utility-types.html', s.source_section_hint='Partial; Required; Pick; Omit; Record; ReturnType; Parameters; utility type contracts', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -1941,7 +1941,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/utility-types.html
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Utility Types', s.source_url='https://www.typescriptlang.org/docs/handbook/utility-types.html', s.source_section_hint='Partial; Required; Pick; Omit; Record; ReturnType; Parameters; utility type contracts', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -2001,7 +2001,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='unknown; any; type assertions; type guards and static-only type semantics', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -2070,7 +2070,7 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-tutorial' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='unknown; any; type assertions; type guards and static-only type semantics', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-tutorial') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -2126,6 +2126,6 @@ Primary source: https://www.typescriptlang.org/docs/handbook/2/everyday-types.ht
 Source sections: mapped; editorial review pending.
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='Everyday Types', s.source_url='https://www.typescriptlang.org/docs/handbook/2/everyday-types.html', s.source_section_hint='unknown; any; type assertions; type guards and static-only type semantics', s.source_version='TypeScript 5.9.x / official handbook and MDN JSON reference', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';

@@ -65,7 +65,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -137,7 +137,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -208,7 +208,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -272,7 +272,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -341,7 +341,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -409,7 +409,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -475,7 +475,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -546,7 +546,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -616,7 +616,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -680,7 +680,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -749,7 +749,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -817,7 +817,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -882,7 +882,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -952,7 +952,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1021,7 +1021,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1098,7 +1098,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1180,7 +1180,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1261,7 +1261,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1332,7 +1332,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1408,7 +1408,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1483,7 +1483,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1555,7 +1555,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1632,7 +1632,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1708,7 +1708,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1784,7 +1784,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1866,7 +1866,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1946,7 +1946,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2025,7 +2025,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2109,7 +2109,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2192,7 +2192,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s

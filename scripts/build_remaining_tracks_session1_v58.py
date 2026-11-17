@@ -171,7 +171,7 @@ for lang in TRACKS:
             path=lib/slug/(kind+'.md'); path.parent.mkdir(parents=True,exist_ok=True); path.write_text(body,encoding='utf-8')
             table={'reference':'language_reference_articles','tutorial':'tutorials','interview':'interview_questions'}[kind]
             cslug={'reference':slug+'-reference','tutorial':slug+'-practical-lab','interview':slug+'-interview'}[kind]
-            all_sql.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc_sql(title+' — '+name+' '+kind)}', x.content_markdown='{esc_sql(body)}', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='{lang}' AND t.slug='{slug}' AND x.slug='{cslug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
+            all_sql.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc_sql(title+' — '+name+' '+kind)}', x.content_markdown='{esc_sql(body)}', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='{lang}' AND t.slug='{slug}' AND x.slug='{cslug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
     maps[lang]=lang_map
     counts[lang]={'topicCount':len(topics),'contentRecords':len(topics)*3,'sourcePortalRecords':len(topics),'status':'DRAFT; exact source subsection review pending','records':{s:{'reference_sha256':hashlib.sha256((lib/s/'reference.md').read_bytes()).hexdigest(),'tutorial_sha256':hashlib.sha256((lib/s/'tutorial.md').read_bytes()).hexdigest(),'interview_sha256':hashlib.sha256((lib/s/'interview.md').read_bytes()).hexdigest()} for s in [t['slug'] for t in topics]}}
     for t in row['topics']:

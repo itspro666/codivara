@@ -56,7 +56,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -121,7 +121,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -174,7 +174,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -239,7 +239,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -311,7 +311,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -371,7 +371,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -436,7 +436,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -508,7 +508,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -568,7 +568,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -633,7 +633,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -705,7 +705,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -765,7 +765,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -830,7 +830,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -902,7 +902,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -962,7 +962,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1027,7 +1027,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1099,7 +1099,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1159,7 +1159,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1225,7 +1225,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1298,7 +1298,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1359,7 +1359,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1420,7 +1420,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1488,7 +1488,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1544,7 +1544,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1609,7 +1609,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1681,7 +1681,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1741,7 +1741,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1808,7 +1808,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1882,7 +1882,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1944,7 +1944,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2013,7 +2013,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2089,7 +2089,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2153,7 +2153,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2217,7 +2217,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2289,7 +2289,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2348,6 +2348,6 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';

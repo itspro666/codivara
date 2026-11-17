@@ -184,7 +184,7 @@ for slug,item in T.items():
         statements.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='{esc(title)} — MySQL 8.4 {kind}',
     x.content_markdown='{esc(text)}',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='{slug}' AND x.slug='{slugid(kind,slug)}' AND x.status='DRAFT' AND x.review_status='DRAFT';""")
         statements.append(f"""UPDATE learning_content_sources s
 SET s.source_title='{esc(primary['title'])}', s.source_url='{esc(primary['url'])}', s.source_section_hint='{esc(primary['section'])}',

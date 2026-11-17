@@ -54,7 +54,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ tutorial', x.content_markdown='# Practical lab — Compilation, translation units and build model (C++)
 
@@ -118,7 +118,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ interview', x.content_markdown='# Compilation, translation units and build model — C++ interview guide
 
@@ -166,7 +166,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ reference', x.content_markdown='# Types, initialization and expressions — C++ reference
 
@@ -219,7 +219,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ tutorial', x.content_markdown='# Practical lab — Types, initialization and expressions (C++)
 
@@ -282,7 +282,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ interview', x.content_markdown='# Types, initialization and expressions — C++ interview guide
 
@@ -329,7 +329,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ reference', x.content_markdown='# References, pointers and object lifetime — C++ reference
 
@@ -384,7 +384,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ tutorial', x.content_markdown='# Practical lab — References, pointers and object lifetime (C++)
 
@@ -449,7 +449,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ interview', x.content_markdown='# References, pointers and object lifetime — C++ interview guide
 
@@ -498,7 +498,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ reference', x.content_markdown='# Classes, constructors, destructors and RAII — C++ reference
 
@@ -551,7 +551,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ tutorial', x.content_markdown='# Practical lab — Classes, constructors, destructors and RAII (C++)
 
@@ -614,7 +614,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ interview', x.content_markdown='# Classes, constructors, destructors and RAII — C++ interview guide
 
@@ -661,7 +661,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ reference', x.content_markdown='# Inheritance, polymorphism and virtual dispatch — C++ reference
 
@@ -716,7 +716,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ tutorial', x.content_markdown='# Practical lab — Inheritance, polymorphism and virtual dispatch (C++)
 
@@ -781,7 +781,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ interview', x.content_markdown='# Inheritance, polymorphism and virtual dispatch — C++ interview guide
 
@@ -830,7 +830,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ reference', x.content_markdown='# Templates, concepts and generic programming — C++ reference
 
@@ -884,7 +884,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ tutorial', x.content_markdown='# Practical lab — Templates, concepts and generic programming (C++)
 
@@ -948,7 +948,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ interview', x.content_markdown='# Templates, concepts and generic programming — C++ interview guide
 
@@ -996,7 +996,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ reference', x.content_markdown='# STL containers, iterators and algorithms — C++ reference
 
@@ -1050,7 +1050,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ tutorial', x.content_markdown='# Practical lab — STL containers, iterators and algorithms (C++)
 
@@ -1114,7 +1114,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ interview', x.content_markdown='# STL containers, iterators and algorithms — C++ interview guide
 
@@ -1162,7 +1162,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ reference', x.content_markdown='# Move semantics and value categories — C++ reference
 
@@ -1216,7 +1216,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ tutorial', x.content_markdown='# Practical lab — Move semantics and value categories (C++)
 
@@ -1280,7 +1280,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ interview', x.content_markdown='# Move semantics and value categories — C++ interview guide
 
@@ -1328,7 +1328,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ reference', x.content_markdown='# Lambdas, ranges and modern C++ features — C++ reference
 
@@ -1382,7 +1382,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ tutorial', x.content_markdown='# Practical lab — Lambdas, ranges and modern C++ features (C++)
 
@@ -1446,7 +1446,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ interview', x.content_markdown='# Lambdas, ranges and modern C++ features — C++ interview guide
 
@@ -1494,7 +1494,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ reference', x.content_markdown='# Exceptions, error handling and resource safety — C++ reference
 
@@ -1548,7 +1548,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ tutorial', x.content_markdown='# Practical lab — Exceptions, error handling and resource safety (C++)
 
@@ -1612,7 +1612,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ interview', x.content_markdown='# Exceptions, error handling and resource safety — C++ interview guide
 
@@ -1660,7 +1660,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ reference', x.content_markdown='# Concurrency and memory model — C++ reference
 
@@ -1714,7 +1714,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ tutorial', x.content_markdown='# Practical lab — Concurrency and memory model (C++)
 
@@ -1778,7 +1778,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ interview', x.content_markdown='# Concurrency and memory model — C++ interview guide
 
@@ -1826,7 +1826,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ reference', x.content_markdown='# Undefined behavior, optimization and tooling — C++ reference
 
@@ -1879,7 +1879,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ tutorial', x.content_markdown='# Practical lab — Undefined behavior, optimization and tooling (C++)
 
@@ -1942,7 +1942,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ interview', x.content_markdown='# Undefined behavior, optimization and tooling — C++ interview guide
 
@@ -1989,7 +1989,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart reference', x.content_markdown='# Dart SDK, project structure and execution — Dart reference
 
@@ -2041,7 +2041,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart tutorial', x.content_markdown='# Practical lab — Dart SDK, project structure and execution (Dart)
 
@@ -2103,7 +2103,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart interview', x.content_markdown='# Dart SDK, project structure and execution — Dart interview guide
 
@@ -2149,7 +2149,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart reference', x.content_markdown='# Variables, built-in types and null safety — Dart reference
 
@@ -2201,7 +2201,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart tutorial', x.content_markdown='# Practical lab — Variables, built-in types and null safety (Dart)
 
@@ -2263,7 +2263,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart interview', x.content_markdown='# Variables, built-in types and null safety — Dart interview guide
 
@@ -2309,7 +2309,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart reference', x.content_markdown='# Operators, control flow and pattern matching — Dart reference
 
@@ -2362,7 +2362,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart tutorial', x.content_markdown='# Practical lab — Operators, control flow and pattern matching (Dart)
 
@@ -2425,7 +2425,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart interview', x.content_markdown='# Operators, control flow and pattern matching — Dart interview guide
 
@@ -2472,7 +2472,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart reference', x.content_markdown='# Functions, lexical scope and closures — Dart reference
 
@@ -2525,7 +2525,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart tutorial', x.content_markdown='# Practical lab — Functions, lexical scope and closures (Dart)
 
@@ -2588,7 +2588,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart interview', x.content_markdown='# Functions, lexical scope and closures — Dart interview guide
 
@@ -2635,7 +2635,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart reference', x.content_markdown='# Collections, records and iterables — Dart reference
 
@@ -2687,7 +2687,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart tutorial', x.content_markdown='# Practical lab — Collections, records and iterables (Dart)
 
@@ -2749,7 +2749,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart interview', x.content_markdown='# Collections, records and iterables — Dart interview guide
 
@@ -2795,7 +2795,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart reference', x.content_markdown='# Classes, mixins, extensions and enums — Dart reference
 
@@ -2849,7 +2849,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart tutorial', x.content_markdown='# Practical lab — Classes, mixins, extensions and enums (Dart)
 
@@ -2913,7 +2913,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart interview', x.content_markdown='# Classes, mixins, extensions and enums — Dart interview guide
 
@@ -2961,7 +2961,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart reference', x.content_markdown='# Generics and type system — Dart reference
 
@@ -3014,7 +3014,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart tutorial', x.content_markdown='# Practical lab — Generics and type system (Dart)
 
@@ -3077,7 +3077,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart interview', x.content_markdown='# Generics and type system — Dart interview guide
 
@@ -3124,7 +3124,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart reference', x.content_markdown='# Exceptions and asynchronous errors — Dart reference
 
@@ -3177,7 +3177,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart tutorial', x.content_markdown='# Practical lab — Exceptions and asynchronous errors (Dart)
 
@@ -3240,7 +3240,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart interview', x.content_markdown='# Exceptions and asynchronous errors — Dart interview guide
 
@@ -3287,7 +3287,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart reference', x.content_markdown='# Futures, async/await and streams — Dart reference
 
@@ -3340,7 +3340,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart tutorial', x.content_markdown='# Practical lab — Futures, async/await and streams (Dart)
 
@@ -3403,7 +3403,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart interview', x.content_markdown='# Futures, async/await and streams — Dart interview guide
 
@@ -3450,7 +3450,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart reference', x.content_markdown='# Isolates and concurrency — Dart reference
 
@@ -3504,7 +3504,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart tutorial', x.content_markdown='# Practical lab — Isolates and concurrency (Dart)
 
@@ -3568,7 +3568,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart interview', x.content_markdown='# Isolates and concurrency — Dart interview guide
 
@@ -3616,7 +3616,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart reference', x.content_markdown='# Libraries, packages and pub tooling — Dart reference
 
@@ -3669,7 +3669,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart tutorial', x.content_markdown='# Practical lab — Libraries, packages and pub tooling (Dart)
 
@@ -3732,7 +3732,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart interview', x.content_markdown='# Libraries, packages and pub tooling — Dart interview guide
 
@@ -3779,7 +3779,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart reference', x.content_markdown='# Interop, performance and testing — Dart reference
 
@@ -3831,7 +3831,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart tutorial', x.content_markdown='# Practical lab — Interop, performance and testing (Dart)
 
@@ -3893,7 +3893,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart interview', x.content_markdown='# Interop, performance and testing — Dart interview guide
 
@@ -3939,7 +3939,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin reference', x.content_markdown='# Toolchain, syntax and Kotlin project model — Kotlin reference
 
@@ -3991,7 +3991,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin tutorial', x.content_markdown='# Practical lab — Toolchain, syntax and Kotlin project model (Kotlin)
 
@@ -4053,7 +4053,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin interview', x.content_markdown='# Toolchain, syntax and Kotlin project model — Kotlin interview guide
 
@@ -4099,7 +4099,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin reference', x.content_markdown='# Variables, types, operators and control flow — Kotlin reference
 
@@ -4151,7 +4151,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin tutorial', x.content_markdown='# Practical lab — Variables, types, operators and control flow (Kotlin)
 
@@ -4213,7 +4213,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin interview', x.content_markdown='# Variables, types, operators and control flow — Kotlin interview guide
 
@@ -4259,7 +4259,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin reference', x.content_markdown='# Functions, default arguments and lambdas — Kotlin reference
 
@@ -4312,7 +4312,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin tutorial', x.content_markdown='# Practical lab — Functions, default arguments and lambdas (Kotlin)
 
@@ -4375,7 +4375,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin interview', x.content_markdown='# Functions, default arguments and lambdas — Kotlin interview guide
 
@@ -4422,7 +4422,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin reference', x.content_markdown='# Null safety and type checks — Kotlin reference
 
@@ -4475,7 +4475,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin tutorial', x.content_markdown='# Practical lab — Null safety and type checks (Kotlin)
 
@@ -4538,7 +4538,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin interview', x.content_markdown='# Null safety and type checks — Kotlin interview guide
 
@@ -4585,7 +4585,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin reference', x.content_markdown='# Classes, objects, data classes and inheritance — Kotlin reference
 
@@ -4638,7 +4638,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin tutorial', x.content_markdown='# Practical lab — Classes, objects, data classes and inheritance (Kotlin)
 
@@ -4701,7 +4701,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin interview', x.content_markdown='# Classes, objects, data classes and inheritance — Kotlin interview guide
 
@@ -4748,7 +4748,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin reference', x.content_markdown='# Interfaces, delegation and sealed hierarchies — Kotlin reference
 
@@ -4803,7 +4803,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin tutorial', x.content_markdown='# Practical lab — Interfaces, delegation and sealed hierarchies (Kotlin)
 
@@ -4868,7 +4868,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin interview', x.content_markdown='# Interfaces, delegation and sealed hierarchies — Kotlin interview guide
 
@@ -4917,7 +4917,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin reference', x.content_markdown='# Collections, sequences and higher-order functions — Kotlin reference
 
@@ -4970,7 +4970,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin tutorial', x.content_markdown='# Practical lab — Collections, sequences and higher-order functions (Kotlin)
 
@@ -5033,7 +5033,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin interview', x.content_markdown='# Collections, sequences and higher-order functions — Kotlin interview guide
 
@@ -5080,7 +5080,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin reference', x.content_markdown='# Generics, variance and type erasure — Kotlin reference
 
@@ -5133,7 +5133,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin tutorial', x.content_markdown='# Practical lab — Generics, variance and type erasure (Kotlin)
 
@@ -5196,7 +5196,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin interview', x.content_markdown='# Generics, variance and type erasure — Kotlin interview guide
 
@@ -5243,7 +5243,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin reference', x.content_markdown='# Exceptions, scope functions and DSLs — Kotlin reference
 
@@ -5296,7 +5296,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin tutorial', x.content_markdown='# Practical lab — Exceptions, scope functions and DSLs (Kotlin)
 
@@ -5359,7 +5359,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin interview', x.content_markdown='# Exceptions, scope functions and DSLs — Kotlin interview guide
 
@@ -5406,7 +5406,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin reference', x.content_markdown='# Coroutines, cancellation and structured concurrency — Kotlin reference
 
@@ -5460,7 +5460,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin tutorial', x.content_markdown='# Practical lab — Coroutines, cancellation and structured concurrency (Kotlin)
 
@@ -5524,7 +5524,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin interview', x.content_markdown='# Coroutines, cancellation and structured concurrency — Kotlin interview guide
 
@@ -5572,7 +5572,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin reference', x.content_markdown='# Java interoperability and JVM behavior — Kotlin reference
 
@@ -5624,7 +5624,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin tutorial', x.content_markdown='# Practical lab — Java interoperability and JVM behavior (Kotlin)
 
@@ -5686,7 +5686,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin interview', x.content_markdown='# Java interoperability and JVM behavior — Kotlin interview guide
 
@@ -5732,7 +5732,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin reference', x.content_markdown='# Multiplatform source sets and tooling — Kotlin reference
 
@@ -5786,7 +5786,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin tutorial', x.content_markdown='# Practical lab — Multiplatform source sets and tooling (Kotlin)
 
@@ -5850,7 +5850,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin interview', x.content_markdown='# Multiplatform source sets and tooling — Kotlin interview guide
 
@@ -5898,7 +5898,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP reference', x.content_markdown='# PHP runtime, CLI and web execution model — PHP reference
 
@@ -5952,7 +5952,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP tutorial', x.content_markdown='# Practical lab — PHP runtime, CLI and web execution model (PHP)
 
@@ -6016,7 +6016,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP interview', x.content_markdown='# PHP runtime, CLI and web execution model — PHP interview guide
 
@@ -6064,7 +6064,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP reference', x.content_markdown='# Variables, types, operators and expressions — PHP reference
 
@@ -6118,7 +6118,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP tutorial', x.content_markdown='# Practical lab — Variables, types, operators and expressions (PHP)
 
@@ -6182,7 +6182,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP interview', x.content_markdown='# Variables, types, operators and expressions — PHP interview guide
 
@@ -6230,7 +6230,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP reference', x.content_markdown='# Control structures and functions — PHP reference
 
@@ -6284,7 +6284,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP tutorial', x.content_markdown='# Practical lab — Control structures and functions (PHP)
 
@@ -6348,7 +6348,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP interview', x.content_markdown='# Control structures and functions — PHP interview guide
 
@@ -6396,7 +6396,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP reference', x.content_markdown='# Arrays, strings and common library functions — PHP reference
 
@@ -6451,7 +6451,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP tutorial', x.content_markdown='# Practical lab — Arrays, strings and common library functions (PHP)
 
@@ -6516,7 +6516,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP interview', x.content_markdown='# Arrays, strings and common library functions — PHP interview guide
 
@@ -6565,7 +6565,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP reference', x.content_markdown='# Classes, objects, traits and interfaces — PHP reference
 
@@ -6619,7 +6619,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP tutorial', x.content_markdown='# Practical lab — Classes, objects, traits and interfaces (PHP)
 
@@ -6683,7 +6683,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP interview', x.content_markdown='# Classes, objects, traits and interfaces — PHP interview guide
 
@@ -6731,7 +6731,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP reference', x.content_markdown='# Namespaces, autoloading and Composer — PHP reference
 
@@ -6785,7 +6785,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP tutorial', x.content_markdown='# Practical lab — Namespaces, autoloading and Composer (PHP)
 
@@ -6849,7 +6849,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP interview', x.content_markdown='# Namespaces, autoloading and Composer — PHP interview guide
 
@@ -6897,7 +6897,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP reference', x.content_markdown='# Exceptions, errors and error handling — PHP reference
 
@@ -6950,7 +6950,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP tutorial', x.content_markdown='# Practical lab — Exceptions, errors and error handling (PHP)
 
@@ -7013,7 +7013,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP interview', x.content_markdown='# Exceptions, errors and error handling — PHP interview guide
 
@@ -7060,7 +7060,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP reference', x.content_markdown='# Generators, iterators and attributes — PHP reference
 
@@ -7114,7 +7114,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP tutorial', x.content_markdown='# Practical lab — Generators, iterators and attributes (PHP)
 
@@ -7178,7 +7178,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP interview', x.content_markdown='# Generators, iterators and attributes — PHP interview guide
 
@@ -7226,7 +7226,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP reference', x.content_markdown='# Types, union types and static analysis — PHP reference
 
@@ -7280,7 +7280,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP tutorial', x.content_markdown='# Practical lab — Types, union types and static analysis (PHP)
 
@@ -7344,7 +7344,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP interview', x.content_markdown='# Types, union types and static analysis — PHP interview guide
 
@@ -7392,7 +7392,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP reference', x.content_markdown='# HTTP input, sessions and security boundaries — PHP reference
 
@@ -7447,7 +7447,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP tutorial', x.content_markdown='# Practical lab — HTTP input, sessions and security boundaries (PHP)
 
@@ -7512,7 +7512,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP interview', x.content_markdown='# HTTP input, sessions and security boundaries — PHP interview guide
 
@@ -7561,7 +7561,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP reference', x.content_markdown='# PDO, database access and transactions — PHP reference
 
@@ -7617,7 +7617,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP tutorial', x.content_markdown='# Practical lab — PDO, database access and transactions (PHP)
 
@@ -7683,7 +7683,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP interview', x.content_markdown='# PDO, database access and transactions — PHP interview guide
 
@@ -7733,7 +7733,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP reference', x.content_markdown='# OPcache, performance and deployment concerns — PHP reference
 
@@ -7787,7 +7787,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP tutorial', x.content_markdown='# Practical lab — OPcache, performance and deployment concerns (PHP)
 
@@ -7851,7 +7851,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP interview', x.content_markdown='# OPcache, performance and deployment concerns — PHP interview guide
 
@@ -7899,7 +7899,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby reference', x.content_markdown='# Ruby installation, IRB and script execution — Ruby reference
 
@@ -7952,7 +7952,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby tutorial', x.content_markdown='# Practical lab — Ruby installation, IRB and script execution (Ruby)
 
@@ -8015,7 +8015,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby interview', x.content_markdown='# Ruby installation, IRB and script execution — Ruby interview guide
 
@@ -8062,7 +8062,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby reference', x.content_markdown='# Objects, literals, variables and expressions — Ruby reference
 
@@ -8115,7 +8115,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby tutorial', x.content_markdown='# Practical lab — Objects, literals, variables and expressions (Ruby)
 
@@ -8178,7 +8178,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby interview', x.content_markdown='# Objects, literals, variables and expressions — Ruby interview guide
 
@@ -8225,7 +8225,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby reference', x.content_markdown='# Control flow, methods and blocks — Ruby reference
 
@@ -8279,7 +8279,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby tutorial', x.content_markdown='# Practical lab — Control flow, methods and blocks (Ruby)
 
@@ -8343,7 +8343,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby interview', x.content_markdown='# Control flow, methods and blocks — Ruby interview guide
 
@@ -8391,7 +8391,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby reference', x.content_markdown='# Arrays, hashes, ranges and enumerables — Ruby reference
 
@@ -8445,7 +8445,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby tutorial', x.content_markdown='# Practical lab — Arrays, hashes, ranges and enumerables (Ruby)
 
@@ -8509,7 +8509,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby interview', x.content_markdown='# Arrays, hashes, ranges and enumerables — Ruby interview guide
 
@@ -8557,7 +8557,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby reference', x.content_markdown='# Classes, modules and mixins — Ruby reference
 
@@ -8615,7 +8615,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby tutorial', x.content_markdown='# Practical lab — Classes, modules and mixins (Ruby)
 
@@ -8683,7 +8683,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby interview', x.content_markdown='# Classes, modules and mixins — Ruby interview guide
 
@@ -8735,7 +8735,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby reference', x.content_markdown='# Inheritance, method lookup and visibility — Ruby reference
 
@@ -8793,7 +8793,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby tutorial', x.content_markdown='# Practical lab — Inheritance, method lookup and visibility (Ruby)
 
@@ -8861,7 +8861,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby interview', x.content_markdown='# Inheritance, method lookup and visibility — Ruby interview guide
 
@@ -8913,7 +8913,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby reference', x.content_markdown='# Blocks, Procs, lambdas and closures — Ruby reference
 
@@ -8967,7 +8967,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby tutorial', x.content_markdown='# Practical lab — Blocks, Procs, lambdas and closures (Ruby)
 
@@ -9031,7 +9031,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby interview', x.content_markdown='# Blocks, Procs, lambdas and closures — Ruby interview guide
 
@@ -9079,7 +9079,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby reference', x.content_markdown='# Exceptions, files and resource handling — Ruby reference
 
@@ -9135,7 +9135,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby tutorial', x.content_markdown='# Practical lab — Exceptions, files and resource handling (Ruby)
 
@@ -9201,7 +9201,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby interview', x.content_markdown='# Exceptions, files and resource handling — Ruby interview guide
 
@@ -9251,7 +9251,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby reference', x.content_markdown='# Symbols, reflection and metaprogramming — Ruby reference
 
@@ -9307,7 +9307,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby tutorial', x.content_markdown='# Practical lab — Symbols, reflection and metaprogramming (Ruby)
 
@@ -9373,7 +9373,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby interview', x.content_markdown='# Symbols, reflection and metaprogramming — Ruby interview guide
 
@@ -9423,7 +9423,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby reference', x.content_markdown='# Fibers, threads and concurrency model — Ruby reference
 
@@ -9476,7 +9476,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby tutorial', x.content_markdown='# Practical lab — Fibers, threads and concurrency model (Ruby)
 
@@ -9539,7 +9539,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby interview', x.content_markdown='# Fibers, threads and concurrency model — Ruby interview guide
 
@@ -9586,7 +9586,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby reference', x.content_markdown='# Gems, Bundler and project structure — Ruby reference
 
@@ -9639,7 +9639,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby tutorial', x.content_markdown='# Practical lab — Gems, Bundler and project structure (Ruby)
 
@@ -9702,7 +9702,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby interview', x.content_markdown='# Gems, Bundler and project structure — Ruby interview guide
 
@@ -9749,7 +9749,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby reference', x.content_markdown='# Testing, profiling and performance — Ruby reference
 
@@ -9806,7 +9806,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby tutorial', x.content_markdown='# Practical lab — Testing, profiling and performance (Ruby)
 
@@ -9873,7 +9873,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby interview', x.content_markdown='# Testing, profiling and performance — Ruby interview guide
 
@@ -9924,7 +9924,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust reference', x.content_markdown='# Toolchain, Cargo and crate structure — Rust reference
 
@@ -9977,7 +9977,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust tutorial', x.content_markdown='# Practical lab — Toolchain, Cargo and crate structure (Rust)
 
@@ -10040,7 +10040,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust interview', x.content_markdown='# Toolchain, Cargo and crate structure — Rust interview guide
 
@@ -10087,7 +10087,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust reference', x.content_markdown='# Variables, mutability and scalar types — Rust reference
 
@@ -10139,7 +10139,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust tutorial', x.content_markdown='# Practical lab — Variables, mutability and scalar types (Rust)
 
@@ -10201,7 +10201,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust interview', x.content_markdown='# Variables, mutability and scalar types — Rust interview guide
 
@@ -10247,7 +10247,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust reference', x.content_markdown='# Ownership, moves and borrowing — Rust reference
 
@@ -10300,7 +10300,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust tutorial', x.content_markdown='# Practical lab — Ownership, moves and borrowing (Rust)
 
@@ -10363,7 +10363,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust interview', x.content_markdown='# Ownership, moves and borrowing — Rust interview guide
 
@@ -10410,7 +10410,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust reference', x.content_markdown='# References, slices and lifetimes — Rust reference
 
@@ -10463,7 +10463,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust tutorial', x.content_markdown='# Practical lab — References, slices and lifetimes (Rust)
 
@@ -10526,7 +10526,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust interview', x.content_markdown='# References, slices and lifetimes — Rust interview guide
 
@@ -10573,7 +10573,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust reference', x.content_markdown='# Structs, enums and pattern matching — Rust reference
 
@@ -10626,7 +10626,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust tutorial', x.content_markdown='# Practical lab — Structs, enums and pattern matching (Rust)
 
@@ -10689,7 +10689,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust interview', x.content_markdown='# Structs, enums and pattern matching — Rust interview guide
 
@@ -10736,7 +10736,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust reference', x.content_markdown='# Traits, generics and trait bounds — Rust reference
 
@@ -10791,7 +10791,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust tutorial', x.content_markdown='# Practical lab — Traits, generics and trait bounds (Rust)
 
@@ -10856,7 +10856,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust interview', x.content_markdown='# Traits, generics and trait bounds — Rust interview guide
 
@@ -10905,7 +10905,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust reference', x.content_markdown='# Error handling: Result, Option and ? — Rust reference
 
@@ -10958,7 +10958,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust tutorial', x.content_markdown='# Practical lab — Error handling: Result, Option and ? (Rust)
 
@@ -11021,7 +11021,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust interview', x.content_markdown='# Error handling: Result, Option and ? — Rust interview guide
 
@@ -11068,7 +11068,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust reference', x.content_markdown='# Collections, iterators and closures — Rust reference
 
@@ -11120,7 +11120,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust tutorial', x.content_markdown='# Practical lab — Collections, iterators and closures (Rust)
 
@@ -11182,7 +11182,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust interview', x.content_markdown='# Collections, iterators and closures — Rust interview guide
 
@@ -11228,7 +11228,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust reference', x.content_markdown='# Modules, crates and visibility — Rust reference
 
@@ -11281,7 +11281,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust tutorial', x.content_markdown='# Practical lab — Modules, crates and visibility (Rust)
 
@@ -11344,7 +11344,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust interview', x.content_markdown='# Modules, crates and visibility — Rust interview guide
 
@@ -11391,7 +11391,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust reference', x.content_markdown='# Concurrency, Send and Sync — Rust reference
 
@@ -11445,7 +11445,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust tutorial', x.content_markdown='# Practical lab — Concurrency, Send and Sync (Rust)
 
@@ -11509,7 +11509,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust interview', x.content_markdown='# Concurrency, Send and Sync — Rust interview guide
 
@@ -11557,7 +11557,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust reference', x.content_markdown='# Unsafe Rust and FFI boundaries — Rust reference
 
@@ -11612,7 +11612,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust tutorial', x.content_markdown='# Practical lab — Unsafe Rust and FFI boundaries (Rust)
 
@@ -11677,7 +11677,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust interview', x.content_markdown='# Unsafe Rust and FFI boundaries — Rust interview guide
 
@@ -11726,7 +11726,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust reference', x.content_markdown='# Macros, async Rust and performance — Rust reference
 
@@ -11780,7 +11780,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust tutorial', x.content_markdown='# Practical lab — Macros, async Rust and performance (Rust)
 
@@ -11844,7 +11844,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust interview', x.content_markdown='# Macros, async Rust and performance — Rust interview guide
 
@@ -11892,7 +11892,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift reference', x.content_markdown='# Toolchain, packages and program structure — Swift reference
 
@@ -11946,7 +11946,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift tutorial', x.content_markdown='# Practical lab — Toolchain, packages and program structure (Swift)
 
@@ -12010,7 +12010,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift interview', x.content_markdown='# Toolchain, packages and program structure — Swift interview guide
 
@@ -12058,7 +12058,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift reference', x.content_markdown='# Constants, variables and basic types — Swift reference
 
@@ -12111,7 +12111,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift tutorial', x.content_markdown='# Practical lab — Constants, variables and basic types (Swift)
 
@@ -12174,7 +12174,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift interview', x.content_markdown='# Constants, variables and basic types — Swift interview guide
 
@@ -12221,7 +12221,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift reference', x.content_markdown='# Control flow, functions and closures — Swift reference
 
@@ -12275,7 +12275,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift tutorial', x.content_markdown='# Practical lab — Control flow, functions and closures (Swift)
 
@@ -12339,7 +12339,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift interview', x.content_markdown='# Control flow, functions and closures — Swift interview guide
 
@@ -12387,7 +12387,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift reference', x.content_markdown='# Optionals and safe unwrapping — Swift reference
 
@@ -12440,7 +12440,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift tutorial', x.content_markdown='# Practical lab — Optionals and safe unwrapping (Swift)
 
@@ -12503,7 +12503,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift interview', x.content_markdown='# Optionals and safe unwrapping — Swift interview guide
 
@@ -12550,7 +12550,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift reference', x.content_markdown='# Structures, classes and enumerations — Swift reference
 
@@ -12604,7 +12604,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift tutorial', x.content_markdown='# Practical lab — Structures, classes and enumerations (Swift)
 
@@ -12668,7 +12668,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift interview', x.content_markdown='# Structures, classes and enumerations — Swift interview guide
 
@@ -12716,7 +12716,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift reference', x.content_markdown='# Properties, methods and access control — Swift reference
 
@@ -12769,7 +12769,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift tutorial', x.content_markdown='# Practical lab — Properties, methods and access control (Swift)
 
@@ -12832,7 +12832,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift interview', x.content_markdown='# Properties, methods and access control — Swift interview guide
 
@@ -12879,7 +12879,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift reference', x.content_markdown='# Protocols, extensions and protocol-oriented design — Swift reference
 
@@ -12933,7 +12933,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift tutorial', x.content_markdown='# Practical lab — Protocols, extensions and protocol-oriented design (Swift)
 
@@ -12997,7 +12997,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift interview', x.content_markdown='# Protocols, extensions and protocol-oriented design — Swift interview guide
 
@@ -13045,7 +13045,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift reference', x.content_markdown='# Generics, associated types and opaque types — Swift reference
 
@@ -13098,7 +13098,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift tutorial', x.content_markdown='# Practical lab — Generics, associated types and opaque types (Swift)
 
@@ -13161,7 +13161,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift interview', x.content_markdown='# Generics, associated types and opaque types — Swift interview guide
 
@@ -13208,7 +13208,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift reference', x.content_markdown='# Error handling and memory management — Swift reference
 
@@ -13262,7 +13262,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift tutorial', x.content_markdown='# Practical lab — Error handling and memory management (Swift)
 
@@ -13326,7 +13326,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift interview', x.content_markdown='# Error handling and memory management — Swift interview guide
 
@@ -13374,7 +13374,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift reference', x.content_markdown='# Concurrency: tasks, actors and isolation — Swift reference
 
@@ -13428,7 +13428,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift tutorial', x.content_markdown='# Practical lab — Concurrency: tasks, actors and isolation (Swift)
 
@@ -13492,7 +13492,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift interview', x.content_markdown='# Concurrency: tasks, actors and isolation — Swift interview guide
 
@@ -13540,7 +13540,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift reference', x.content_markdown='# Ownership features and performance — Swift reference
 
@@ -13594,7 +13594,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift tutorial', x.content_markdown='# Practical lab — Ownership features and performance (Swift)
 
@@ -13658,7 +13658,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift interview', x.content_markdown='# Ownership features and performance — Swift interview guide
 
@@ -13706,7 +13706,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift reference', x.content_markdown='# Modules, Swift Package Manager and interoperability — Swift reference
 
@@ -13760,7 +13760,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift tutorial', x.content_markdown='# Practical lab — Modules, Swift Package Manager and interoperability (Swift)
 
@@ -13824,7 +13824,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift interview', x.content_markdown='# Modules, Swift Package Manager and interoperability — Swift interview guide
 
@@ -13872,4 +13872,4 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';

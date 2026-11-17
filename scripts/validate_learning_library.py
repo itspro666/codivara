@@ -195,21 +195,32 @@ def main() -> None:
         if oversized:
             fail(f'{migration_path.name} language_version value exceeds VARCHAR({language_width}): {oversized[:10]}')
     print(f'V38 deterministic generation: {len(v38_records)} draft records; {len(v38_language_values)} compact language labels fit VARCHAR({language_width}); {len(v38_source_values)} full source baselines fit VARCHAR({source_width})')
-    # V41 must only target columns present in the original draft-content schema.
-    v41_builder_text = (ROOT/'scripts/build_java_track_session1_v53.py').read_text(encoding='utf-8')
-    v41_sql = (MIG/'V41__author_java_learning_track.sql').read_text(encoding='utf-8')
-    if 'published_at' in v41_builder_text or 'published_at' in v41_sql:
-        fail('V41 must not reference published_at: the three V5 learning-content tables have no such column')
-    for table in ('language_reference_articles', 'tutorials', 'interview_questions'):
-        count = len(re.findall(r'UPDATE\s+'+re.escape(table)+r'\s+x\b', v41_sql, re.I))
-        if count != 12:
-            fail(f'V41 {table} update count: expected 12 draft-only topic updates, got {count}')
-    v41_draft_set = len(re.findall(r"(?m)^\s*x\.status='DRAFT',\s*x\.review_status='DRAFT'\s*$", v41_sql))
-    v41_draft_where = len(re.findall(r"x\.status='DRAFT'\s+AND\s+x\.review_status='DRAFT'", v41_sql))
-    v41_source_updates = len(re.findall(r'UPDATE\s+learning_content_sources\s+s\b', v41_sql, re.I))
-    if v41_draft_set != 36 or v41_draft_where != 36 or v41_source_updates != 36:
-        fail(f'V41 draft/source guards mismatch: SET={v41_draft_set}, WHERE={v41_draft_where}, source={v41_source_updates}')
-    print('V41 schema guard: 36 content updates and 36 source updates remain DRAFT; no nonexistent published_at column')
+    # These authored-track migrations must only use columns present in the
+    # existing V5 content schema. Draft status and review guards remain intact.
+    draft_track_migrations = (
+        ('V41__author_java_learning_track.sql', 'scripts/build_java_track_session1_v53.py', 12, 36),
+        ('V42__author_remaining_mysql_sql_learning_topics.sql', 'scripts/build_sql_track_session1_v54.py', 12, 36),
+        ('V44__author_typescript_learning_track.sql', 'scripts/build_typescript_track_session1_v56.py', 12, 36),
+        ('V45__author_c_learning_track.sql', 'scripts/build_c_track_session1_v57.py', 12, 36),
+        ('V46__author_remaining_language_tracks.sql', 'scripts/build_remaining_tracks_session1_v58.py', 84, 0),
+    )
+    for migration_name, builder_name, expected_per_table, expected_source_updates in draft_track_migrations:
+        migration_sql = (MIG/migration_name).read_text(encoding='utf-8')
+        builder_text = (ROOT/builder_name).read_text(encoding='utf-8')
+        if 'published_at' in migration_sql or 'published_at' in builder_text:
+            fail(f'{migration_name} or {builder_name} references published_at, which is absent from the V5 content schema')
+        content_updates = 0
+        for table in ('language_reference_articles', 'tutorials', 'interview_questions'):
+            updates = len(re.findall(r'UPDATE\s+'+re.escape(table)+r'\s+x\b', migration_sql, re.I))
+            if updates != expected_per_table:
+                fail(f'{migration_name} {table} updates: expected {expected_per_table}, got {updates}')
+            content_updates += updates
+        draft_set = len(re.findall(r"x\.status='DRAFT'\s*,\s*x\.review_status='DRAFT'", migration_sql))
+        draft_where = len(re.findall(r"x\.status='DRAFT'\s+AND\s+x\.review_status='DRAFT'", migration_sql))
+        source_updates = len(re.findall(r'UPDATE\s+learning_content_sources\s+s\b', migration_sql, re.I))
+        if draft_set != content_updates or draft_where != content_updates or source_updates != expected_source_updates:
+            fail(f'{migration_name} draft/source guards mismatch: SET={draft_set}, WHERE={draft_where}, source={source_updates}, content={content_updates}')
+    print('V41/V42/V44/V45/V46 schema guards: all authored content updates use existing columns and remain DRAFT-only')
 
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')
