@@ -297,7 +297,7 @@ jobs:
           root = Path.cwd()
           tracked = subprocess.run(
               ["git", "ls-files", "-z"], check=True, capture_output=True
-          ).stdout.split(b"\\0")
+          ).stdout.split(b"\0")
           excluded_dirs = {".git", "node_modules", "target", "dist", ".venv", "venv",
                            "__pycache__", "mysql-data", "redis-data", "kafka-data"}
           excluded_suffixes = {".pem", ".key", ".p12", ".pfx", ".jks", ".crt", ".cer"}
