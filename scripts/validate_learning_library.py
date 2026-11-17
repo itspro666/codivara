@@ -7,6 +7,7 @@ lesson prose or execute any embedded sample programs.
 from __future__ import annotations
 import json
 import re
+import importlib.util
 from collections import Counter
 from pathlib import Path
 
@@ -137,6 +138,63 @@ def main() -> None:
     if len(source_versions) != 15 or any(len(value) > 160 for value in source_versions):
         fail('source_version metadata must define 15 values, each fitting VARCHAR(160)')
     print('Generated language_version labels: 15/15 fit VARCHAR(80); source version metadata fits VARCHAR(160)')
+    # V38 stores compact database labels while retaining the full source baseline separately.
+    builder_path = ROOT / 'scripts/build_non_python_learning_tracks_v1.py'
+    spec = importlib.util.spec_from_file_location('codivara_non_python_track_builder', builder_path)
+    if spec is None or spec.loader is None:
+        fail('V38 generator could not be loaded for deterministic validation')
+    v38_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v38_builder)
+    v38_records = v38_builder.make_records()
+    expected_v38 = v38_builder.build_sql(v38_records)
+    v38_path = MIG/'V38__deepen_non_python_learning_tracks.sql'
+    if not v38_path.is_file():
+        fail('V38 migration is missing')
+    v38_sql = v38_path.read_text(encoding='utf-8')
+    if v38_sql != expected_v38:
+        fail('V38 migration is not synchronized with its deterministic content generator')
+    v5_sql = (MIG/'V5__separate_learning_content_domains.sql').read_text(encoding='utf-8')
+    language_widths = {int(value) for value in re.findall(r'\blanguage_version\s+VARCHAR\((\d+)\)', v5_sql, re.I)}
+    if len(language_widths) != 1:
+        fail('V5 language_version column width is missing or inconsistent')
+    language_width = next(iter(language_widths))
+    v7_sql = (MIG/'V7__learning_source_traceability_and_code_verification.sql').read_text(encoding='utf-8')
+    source_width_match = re.search(r'\bsource_version\s+VARCHAR\((\d+)\)', v7_sql, re.I)
+    if not source_width_match:
+        fail('V7 source_version column width could not be determined')
+    source_width = int(source_width_match.group(1))
+    v38_language_values = [value.replace("''", "'") for value in re.findall(
+        r"\bx\.language_version\s*=\s*'((?:''|[^'])*)'", v38_sql, re.I
+    )]
+    expected_language_updates = sum(record['kind'] in ('REFERENCE', 'TUTORIAL') for record in v38_records)
+    if len(v38_language_values) != expected_language_updates:
+        fail(f'V38 language_version update count: expected {expected_language_updates}, got {len(v38_language_values)}')
+    oversized_v38 = [len(value) for value in v38_language_values if len(value) > language_width]
+    if oversized_v38:
+        fail(f'V38 language_version values exceed VARCHAR({language_width}): {oversized_v38[:10]}')
+    v38_source_values = [value.replace("''", "'") for value in re.findall(
+        r"\bs\.source_version\s*=\s*'((?:''|[^'])*)'", v38_sql, re.I
+    )]
+    if len(v38_source_values) != len(v38_records):
+        fail(f'V38 source_version update count: expected {len(v38_records)}, got {len(v38_source_values)}')
+    oversized_source = [len(value) for value in v38_source_values if len(value) > source_width]
+    if oversized_source:
+        fail(f'V38 source_version values exceed VARCHAR({source_width}): {oversized_source[:10]}')
+    # Guard later authoring migrations too: literal language_version updates must
+    # always fit the existing VARCHAR width, without narrowing rich source metadata.
+    for migration_path in sorted(MIG.glob('V*.sql')):
+        match = re.match(r'V(\d+)_', migration_path.name)
+        if not match or int(match.group(1)) < 38:
+            continue
+        migration_sql = migration_path.read_text(encoding='utf-8')
+        values = [value.replace("''", "'") for value in re.findall(
+            r"(?:\b[A-Za-z_][A-Za-z0-9_]*\.)?language_version\s*=\s*'((?:''|[^'])*)'",
+            migration_sql, re.I
+        )]
+        oversized = [len(value) for value in values if len(value) > language_width]
+        if oversized:
+            fail(f'{migration_path.name} language_version value exceeds VARCHAR({language_width}): {oversized[:10]}')
+    print(f'V38 deterministic generation: {len(v38_records)} draft records; {len(v38_language_values)} compact language labels fit VARCHAR({language_width}); {len(v38_source_values)} full source baselines fit VARCHAR({source_width})')
 
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')

@@ -49,7 +49,7 @@ Topic section to verify: ECMAScript overview and execution contexts — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const path = new URL("./notes.txt", import.meta.url);
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const path = new URL("./notes.txt", import.meta.url);
 console.log(path.pathname);', x.expected_output=NULL,
     x.explanation='JavaScript source is parsed and evaluated by an ECMAScript implementation; browser and Node.js APIs are host-environment facilities, not all part of ECMAScript. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned ECMAScript runtime (Node.js or browser, specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -120,7 +120,7 @@ Topic section to verify: ECMAScript overview and execution contexts — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const path = new URL("./notes.txt", import.meta.url);
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const path = new URL("./notes.txt", import.meta.url);
 console.log(path.pathname);', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -204,7 +204,7 @@ Topic section to verify: Values, types, coercion and equality — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='console.log(Number("5") === 5);
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='console.log(Number("5") === 5);
 console.log(Number.isNaN(Number("five")));
 console.log(null == undefined);
 console.log(null === undefined);', x.expected_output=NULL,
@@ -279,7 +279,7 @@ Topic section to verify: Values, types, coercion and equality — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='console.log(Number("5") === 5);
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='console.log(Number("5") === 5);
 console.log(Number.isNaN(Number("five")));
 console.log(null == undefined);
 console.log(null === undefined);', x.expected_output=NULL,
@@ -366,7 +366,7 @@ Topic section to verify: Bindings, scope and control flow — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const quantity = 3;
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const quantity = 3;
 const unitPrice = 19.5;
 if (quantity > 0) {
   console.log(`Total: ${quantity * unitPrice}`);
@@ -443,7 +443,7 @@ Topic section to verify: Bindings, scope and control flow — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const quantity = 3;
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const quantity = 3;
 const unitPrice = 19.5;
 if (quantity > 0) {
   console.log(`Total: ${quantity * unitPrice}`);
@@ -532,7 +532,7 @@ Topic section to verify: Functions, closures and lexical this — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='function makeCounter() {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='function makeCounter() {
   let count = 0;
   return () => ++count;
 }
@@ -611,7 +611,7 @@ Topic section to verify: Functions, closures and lexical this — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='function makeCounter() {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='function makeCounter() {
   let count = 0;
   return () => ++count;
 }
@@ -700,7 +700,7 @@ Topic section to verify: Objects, prototypes and classes — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='class Order {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='class Order {
   constructor(total) { this.total = total; }
 }
 const order = new Order(25);
@@ -777,7 +777,7 @@ Topic section to verify: Objects, prototypes and classes — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='class Order {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='class Order {
   constructor(total) { this.total = total; }
 }
 const order = new Order(25);
@@ -863,7 +863,7 @@ Topic section to verify: Arrays, maps, sets and built-in collections — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const prices = [12.5, 7.5, 5];
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const prices = [12.5, 7.5, 5];
 const positive = prices.filter((price) => price > 0);
 console.log(positive.length);', x.expected_output=NULL,
     x.explanation='Arrays are ordered indexed objects; Map and Set provide explicit key/value and uniqueness semantics. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned ECMAScript runtime (Node.js or browser, specified per example) version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
@@ -936,7 +936,7 @@ Topic section to verify: Arrays, maps, sets and built-in collections — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const prices = [12.5, 7.5, 5];
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const prices = [12.5, 7.5, 5];
 const positive = prices.filter((price) => price > 0);
 console.log(positive.length);', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
@@ -1020,7 +1020,7 @@ Topic section to verify: Modules and module resolution — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='export function normalizeSku(value) {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='export function normalizeSku(value) {
   return value.trim().toUpperCase();
 }', x.expected_output=NULL,
     x.explanation='ES modules have static import/export declarations; CommonJS is a Node.js module system and should not be confused with ECMAScript modules. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned ECMAScript runtime (Node.js or browser, specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -1093,7 +1093,7 @@ Topic section to verify: Modules and module resolution — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='export function normalizeSku(value) {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='export function normalizeSku(value) {
   return value.trim().toUpperCase();
 }', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -1179,7 +1179,7 @@ Topic section to verify: Promises, async functions and event loop — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='async function getValue() {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='async function getValue() {
   await Promise.resolve();
   return 42;
 }
@@ -1256,7 +1256,7 @@ Topic section to verify: Promises, async functions and event loop — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='async function getValue() {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='async function getValue() {
   await Promise.resolve();
   return 42;
 }
@@ -1343,7 +1343,7 @@ Topic section to verify: Iterators, generators and metaprogramming — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='function subtotal(prices) {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='function subtotal(prices) {
   return prices.reduce((sum, price) => sum + price, 0);
 }
 console.log(subtotal([12.5, 7.5]));', x.expected_output=NULL,
@@ -1418,7 +1418,7 @@ Topic section to verify: Iterators, generators and metaprogramming — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='function subtotal(prices) {
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='function subtotal(prices) {
   return prices.reduce((sum, price) => sum + price, 0);
 }
 console.log(subtotal([12.5, 7.5]));', x.expected_output=NULL,
@@ -1503,7 +1503,7 @@ Topic section to verify: Errors, debugging and memory behavior — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const cache = new Map();
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const cache = new Map();
 cache.set("order-1", { total: 25 });
 console.log(cache.get("order-1").total);', x.expected_output=NULL,
     x.explanation='Exceptions and rejected promises are different control-flow paths; memory reclamation is implementation-managed and timing is not deterministic. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned ECMAScript runtime (Node.js or browser, specified per example) version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
@@ -1576,7 +1576,7 @@ Topic section to verify: Errors, debugging and memory behavior — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const cache = new Map();
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const cache = new Map();
 cache.set("order-1", { total: 25 });
 console.log(cache.get("order-1").total);', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
@@ -1663,7 +1663,7 @@ Topic section to verify: Browser APIs and DOM (host environment) — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const button = document.querySelector("button[data-save]");
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const button = document.querySelector("button[data-save]");
 if (button) {
   button.addEventListener("click", () => {
     document.body.dataset.lastAction = "saved";
@@ -1742,7 +1742,7 @@ Topic section to verify: Browser APIs and DOM (host environment) — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='const button = document.querySelector("button[data-save]");
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='const button = document.querySelector("button[data-save]");
 if (button) {
   button.addEventListener("click", () => {
     document.body.dataset.lastAction = "saved";
@@ -1830,7 +1830,7 @@ Topic section to verify: Node.js APIs and runtime (host environment) — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='import { readFile } from "node:fs/promises";
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='import { readFile } from "node:fs/promises";
 
 const text = await readFile("notes.txt", "utf8");
 console.log(text.length);', x.expected_output=NULL,
@@ -1905,7 +1905,7 @@ Topic section to verify: Node.js APIs and runtime (host environment) — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='JavaScript', x.language_version='ECMAScript 2026; host APIs must be labelled Browser or Node.js separately', x.code_example='import { readFile } from "node:fs/promises";
+    x.code_language='JavaScript', x.language_version='ECMAScript 2026', x.code_example='import { readFile } from "node:fs/promises";
 
 const text = await readFile("notes.txt", "utf8");
 console.log(text.length);', x.expected_output=NULL,
@@ -1992,7 +1992,7 @@ Topic section to verify: JDK, source files and program execution — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='public class Main {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='public class Main {
     public static void main(String[] args) {
         System.out.println(Main.class.getName());
     }
@@ -2069,7 +2069,7 @@ Topic section to verify: JDK, source files and program execution — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='public class Main {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='public class Main {
     public static void main(String[] args) {
         System.out.println(Main.class.getName());
     }
@@ -2157,7 +2157,7 @@ Topic section to verify: Primitive types, references and operators — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='int quantity = 3;
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='int quantity = 3;
 BigDecimal unitPrice = new BigDecimal("19.50");
 if (quantity > 0) {
     System.out.println(unitPrice.multiply(BigDecimal.valueOf(quantity)));
@@ -2234,7 +2234,7 @@ Topic section to verify: Primitive types, references and operators — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='int quantity = 3;
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='int quantity = 3;
 BigDecimal unitPrice = new BigDecimal("19.50");
 if (quantity > 0) {
     System.out.println(unitPrice.multiply(BigDecimal.valueOf(quantity)));
@@ -2320,7 +2320,7 @@ Topic section to verify: Control flow, arrays and strings — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<Integer> prices = List.of(12, 7, 5);
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<Integer> prices = List.of(12, 7, 5);
 int total = prices.stream().mapToInt(Integer::intValue).sum();
 System.out.println(total);', x.expected_output=NULL,
     x.explanation='Control flow includes branching and loops; arrays have fixed length, while String is immutable. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned OpenJDK 21 version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
@@ -2393,7 +2393,7 @@ Topic section to verify: Control flow, arrays and strings — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<Integer> prices = List.of(12, 7, 5);
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<Integer> prices = List.of(12, 7, 5);
 int total = prices.stream().mapToInt(Integer::intValue).sum();
 System.out.println(total);', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
@@ -2477,7 +2477,7 @@ Topic section to verify: Classes, objects, constructors and records — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='record Order(BigDecimal total) { }
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='record Order(BigDecimal total) { }
 Order order = new Order(new BigDecimal("25.00"));
 System.out.println(order.total());', x.expected_output=NULL,
     x.explanation='Classes define state and behavior; constructors initialize instances, while records model transparent data aggregates with generated members. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned OpenJDK 21 version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -2550,7 +2550,7 @@ Topic section to verify: Classes, objects, constructors and records — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='record Order(BigDecimal total) { }
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='record Order(BigDecimal total) { }
 Order order = new Order(new BigDecimal("25.00"));
 System.out.println(order.total());', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -2637,7 +2637,7 @@ Topic section to verify: Inheritance, interfaces and polymorphism — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='interface Priced {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='interface Priced {
     BigDecimal price();
 }
 record Book(BigDecimal price) implements Priced {}
@@ -2716,7 +2716,7 @@ Topic section to verify: Inheritance, interfaces and polymorphism — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='interface Priced {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='interface Priced {
     BigDecimal price();
 }
 record Book(BigDecimal price) implements Priced {}
@@ -2805,7 +2805,7 @@ Topic section to verify: Exceptions, packages and access control — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='try {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='try {
     int amount = Integer.parseInt("12");
 } catch (NumberFormatException ex) {
     System.err.println(ex.getMessage());
@@ -2882,7 +2882,7 @@ Topic section to verify: Exceptions, packages and access control — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='try {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='try {
     int amount = Integer.parseInt("12");
 } catch (NumberFormatException ex) {
     System.err.println(ex.getMessage());
@@ -2969,7 +2969,7 @@ Topic section to verify: Generics and Collections Framework — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='static <T> T first(List<T> values) {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='static <T> T first(List<T> values) {
     if (values.isEmpty()) throw new IllegalArgumentException("empty");
     return values.get(0);
 }', x.expected_output=NULL,
@@ -3044,7 +3044,7 @@ Topic section to verify: Generics and Collections Framework — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='static <T> T first(List<T> values) {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='static <T> T first(List<T> values) {
     if (values.isEmpty()) throw new IllegalArgumentException("empty");
     return values.get(0);
 }', x.expected_output=NULL,
@@ -3129,7 +3129,7 @@ Topic section to verify: Lambdas, functional interfaces and Stream API — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<String> names = List.of("Mina", "Ari", "Mina");
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<String> names = List.of("Mina", "Ari", "Mina");
 long distinct = names.stream().distinct().count();
 System.out.println(distinct);', x.expected_output=NULL,
     x.explanation='Lambdas target functional interfaces; streams describe aggregate operations and are not themselves general-purpose mutable collections. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned OpenJDK 21 version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -3202,7 +3202,7 @@ Topic section to verify: Lambdas, functional interfaces and Stream API — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<String> names = List.of("Mina", "Ari", "Mina");
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<String> names = List.of("Mina", "Ari", "Mina");
 long distinct = names.stream().distinct().count();
 System.out.println(distinct);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -3288,7 +3288,7 @@ Topic section to verify: Concurrency, threads and virtual threads — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     var first = executor.submit(() -> "one");
     var second = executor.submit(() -> "two");
     System.out.println(first.get() + second.get());
@@ -3365,7 +3365,7 @@ Topic section to verify: Concurrency, threads and virtual threads — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
     var first = executor.submit(() -> "one");
     var second = executor.submit(() -> "two");
     System.out.println(first.get() + second.get());
@@ -3450,7 +3450,7 @@ Topic section to verify: JVM, class loading and memory areas — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='Class<?> type = Class.forName("java.util.ArrayList");
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='Class<?> type = Class.forName("java.util.ArrayList");
 System.out.println(type.isAssignableFrom(ArrayList.class));', x.expected_output=NULL,
     x.explanation='The JVM specification describes class files, loading, verification, runtime data areas and execution; implementation details vary by JVM. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned OpenJDK 21 version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
 - Assuming garbage collection or RAII makes every resource lifecycle automatic.
@@ -3521,7 +3521,7 @@ Topic section to verify: JVM, class loading and memory areas — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='Class<?> type = Class.forName("java.util.ArrayList");
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='Class<?> type = Class.forName("java.util.ArrayList");
 System.out.println(type.isAssignableFrom(ArrayList.class));', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
 Implement the smallest safe acquisition/use/release path for the topic.
@@ -3607,7 +3607,7 @@ Topic section to verify: Garbage collection and performance tuning — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<String> labels = new ArrayList<>();
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<String> labels = new ArrayList<>();
 labels.add("active");
 long start = System.nanoTime();
 for (int i = 0; i < 1_000; i++) labels.size();
@@ -3686,7 +3686,7 @@ Topic section to verify: Garbage collection and performance tuning — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='List<String> labels = new ArrayList<>();
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='List<String> labels = new ArrayList<>();
 labels.add("active");
 long start = System.nanoTime();
 for (int i = 0; i < 1_000; i++) labels.size();
@@ -3775,7 +3775,7 @@ Topic section to verify: Reflection, annotations, modules and I/O — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='import java.util.List;
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='import java.util.List;
 
 class Main {
     List<String> names = List.of("Ada", "Grace");
@@ -3852,7 +3852,7 @@ Topic section to verify: Reflection, annotations, modules and I/O — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Java', x.language_version='Java SE 21 baseline; newer language features must state their minimum release', x.code_example='import java.util.List;
+    x.code_language='Java', x.language_version='Java SE 21', x.code_example='import java.util.List;
 
 class Main {
     List<String> names = List.of("Ada", "Grace");
@@ -3940,7 +3940,7 @@ Topic section to verify: Compilation model and translation units — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -4017,7 +4017,7 @@ Topic section to verify: Compilation model and translation units — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -4106,7 +4106,7 @@ Topic section to verify: Types, declarations and conversions — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4185,7 +4185,7 @@ Topic section to verify: Types, declarations and conversions — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4273,7 +4273,7 @@ Topic section to verify: Expressions, operators and control flow — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4348,7 +4348,7 @@ Topic section to verify: Expressions, operators and control flow — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4435,7 +4435,7 @@ Topic section to verify: Functions, linkage and storage duration — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4512,7 +4512,7 @@ Topic section to verify: Functions, linkage and storage duration — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4607,7 +4607,7 @@ Topic section to verify: Arrays, strings and pointer arithmetic — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4698,7 +4698,7 @@ Topic section to verify: Arrays, strings and pointer arithmetic — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4791,7 +4791,7 @@ Topic section to verify: Structs, unions, enums and bit-fields — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.explanation='Structures, unions and enumerations model aggregate, overlapping and named integer-constant data; padding and bit-field layout can be implementation-defined. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -4864,7 +4864,7 @@ Topic section to verify: Structs, unions, enums and bit-fields — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -4958,7 +4958,7 @@ Topic section to verify: Dynamic allocation and object lifetime — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -5051,7 +5051,7 @@ Topic section to verify: Dynamic allocation and object lifetime — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -5147,7 +5147,7 @@ Topic section to verify: Preprocessor, headers and macros — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5224,7 +5224,7 @@ Topic section to verify: Preprocessor, headers and macros — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5310,7 +5310,7 @@ Topic section to verify: File I/O and standard library — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.explanation='Standard I/O uses streams and library functions; check return values and distinguish text from binary data where portability matters. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -5383,7 +5383,7 @@ Topic section to verify: File I/O and standard library — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -5473,7 +5473,7 @@ Topic section to verify: Undefined behavior, alignment and portability — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5558,7 +5558,7 @@ Topic section to verify: Undefined behavior, alignment and portability — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5652,7 +5652,7 @@ Topic section to verify: Function pointers and callbacks — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5733,7 +5733,7 @@ Topic section to verify: Function pointers and callbacks — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5823,7 +5823,7 @@ Topic section to verify: Build systems, debugging and sanitizers — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5900,7 +5900,7 @@ Topic section to verify: Build systems, debugging and sanitizers — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17; label C23 features separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5987,7 +5987,7 @@ Topic section to verify: Compilation, translation units and build model — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 int main() {
     std::cout << "Codivara\\n";
 }', x.expected_output=NULL,
@@ -6062,7 +6062,7 @@ Topic section to verify: Compilation, translation units and build model — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 int main() {
     std::cout << "Codivara\\n";
 }', x.expected_output=NULL,
@@ -6148,7 +6148,7 @@ Topic section to verify: Types, initialization and expressions — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='const int quantity = 3;
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='const int quantity = 3;
 if (quantity > 0) {
     std::cout << quantity << "\\n";
 }', x.expected_output=NULL,
@@ -6223,7 +6223,7 @@ Topic section to verify: Types, initialization and expressions — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='const int quantity = 3;
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='const int quantity = 3;
 if (quantity > 0) {
     std::cout << quantity << "\\n";
 }', x.expected_output=NULL,
@@ -6307,7 +6307,7 @@ Topic section to verify: References, pointers and object lifetime — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='auto order = std::make_unique<Order>(25.0);
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='auto order = std::make_unique<Order>(25.0);
 std::cout << order->total << "\\n";', x.expected_output=NULL,
     x.explanation='Pointers and references have distinct semantics; object lifetime and ownership must be reasoned about independently of a variable’s scope. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
 - Assuming garbage collection or RAII makes every resource lifecycle automatic.
@@ -6378,7 +6378,7 @@ Topic section to verify: References, pointers and object lifetime — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='auto order = std::make_unique<Order>(25.0);
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='auto order = std::make_unique<Order>(25.0);
 std::cout << order->total << "\\n";', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
 Implement the smallest safe acquisition/use/release path for the topic.
@@ -6466,7 +6466,7 @@ Topic section to verify: Classes, constructors, destructors and RAII — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <memory>
 struct Session {
     ~Session() { std::cout << "closed\\n"; }
@@ -6549,7 +6549,7 @@ Topic section to verify: Classes, constructors, destructors and RAII — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <memory>
 struct Session {
     ~Session() { std::cout << "closed\\n"; }
@@ -6640,7 +6640,7 @@ Topic section to verify: Inheritance, polymorphism and virtual dispatch — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='struct Order {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='struct Order {
     explicit Order(double value) : total(value) {}
     double total;
 };
@@ -6717,7 +6717,7 @@ Topic section to verify: Inheritance, polymorphism and virtual dispatch — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='struct Order {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='struct Order {
     explicit Order(double value) : total(value) {}
     double total;
 };
@@ -6802,7 +6802,7 @@ Topic section to verify: Templates, concepts and generic programming — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='template <typename T>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='template <typename T>
 T twice(const T& value) { return value + value; }', x.expected_output=NULL,
     x.explanation='Templates are instantiated with types and values; concepts constrain template arguments and improve diagnostics for generic interfaces. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
@@ -6873,7 +6873,7 @@ Topic section to verify: Templates, concepts and generic programming — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='template <typename T>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='template <typename T>
 T twice(const T& value) { return value + value; }', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
@@ -6961,7 +6961,7 @@ Topic section to verify: STL containers, iterators and algorithms — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <algorithm>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <algorithm>
 #include <iostream>
 #include <vector>
 int main() {
@@ -7044,7 +7044,7 @@ Topic section to verify: STL containers, iterators and algorithms — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <algorithm>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <algorithm>
 #include <iostream>
 #include <vector>
 int main() {
@@ -7138,7 +7138,7 @@ Topic section to verify: Move semantics and value categories — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <string>
 #include <utility>
 int main() {
@@ -7221,7 +7221,7 @@ Topic section to verify: Move semantics and value categories — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <string>
 #include <utility>
 int main() {
@@ -7310,7 +7310,7 @@ Topic section to verify: Lambdas, ranges and modern C++ features — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='int subtotal(const std::vector<int>& values) {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='int subtotal(const std::vector<int>& values) {
     return std::accumulate(values.begin(), values.end(), 0);
 }', x.expected_output=NULL,
     x.explanation='Lambdas are closure objects; ranges compose views and algorithms while lifetime and borrowing rules remain important. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -7383,7 +7383,7 @@ Topic section to verify: Lambdas, ranges and modern C++ features — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='int subtotal(const std::vector<int>& values) {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='int subtotal(const std::vector<int>& values) {
     return std::accumulate(values.begin(), values.end(), 0);
 }', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -7470,7 +7470,7 @@ Topic section to verify: Exceptions, error handling and resource safety — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <stdexcept>
 int main() {
     try { throw std::runtime_error("invalid order"); }
@@ -7549,7 +7549,7 @@ Topic section to verify: Exceptions, error handling and resource safety — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='#include <iostream>
 #include <stdexcept>
 int main() {
     try { throw std::runtime_error("invalid order"); }
@@ -7636,7 +7636,7 @@ Topic section to verify: Concurrency and memory model — exact clause/API entry
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::jthread worker([] {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='std::jthread worker([] {
     std::cout << "worker\\n";
 });', x.expected_output=NULL,
     x.explanation='The C++ memory model defines data races and atomic ordering; unsynchronized conflicting accesses can produce undefined behavior. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Equating asynchronous execution with parallel execution.
@@ -7709,7 +7709,7 @@ Topic section to verify: Concurrency and memory model — exact clause/API entry
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::jthread worker([] {
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='std::jthread worker([] {
     std::cout << "worker\\n";
 });', x.expected_output=NULL,
     x.walkthrough='Identify the scheduler, unit of concurrency, shared state and cancellation/termination owner.
@@ -7792,7 +7792,7 @@ Topic section to verify: Undefined behavior, optimization and tooling — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::string message = "Codivara";
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='std::string message = "Codivara";
 std::cout << message << "\\n";', x.expected_output=NULL,
     x.explanation='Compiler optimization assumes the program has no undefined behavior; sanitizers and static analysis complement tests but do not prove correctness. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
@@ -7863,7 +7863,7 @@ Topic section to verify: Undefined behavior, optimization and tooling — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::string message = "Codivara";
+    x.code_language='C++', x.language_version='C++20; label C++23 additions separately', x.code_example='std::string message = "Codivara";
 std::cout << message << "\\n";', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
@@ -7949,7 +7949,7 @@ Topic section to verify: Compilation, project model and .NET runtime — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -8028,7 +8028,7 @@ Topic section to verify: Compilation, project model and .NET runtime — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -8117,7 +8117,7 @@ Topic section to verify: Types, variables, conversions and operators — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='int quantity = 3;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='int quantity = 3;
 if (quantity > 0)
 {
     Console.WriteLine(quantity);
@@ -8194,7 +8194,7 @@ Topic section to verify: Types, variables, conversions and operators — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='int quantity = 3;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='int quantity = 3;
 if (quantity > 0)
 {
     Console.WriteLine(quantity);
@@ -8283,7 +8283,7 @@ Topic section to verify: Control flow, methods and parameters — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
 {
     if (total < 0m || rate is < 0m or > 1m)
         throw new ArgumentOutOfRangeException();
@@ -8362,7 +8362,7 @@ Topic section to verify: Control flow, methods and parameters — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
 {
     if (total < 0m || rate is < 0m or > 1m)
         throw new ArgumentOutOfRangeException();
@@ -8451,7 +8451,7 @@ Topic section to verify: Classes, structs, records and interfaces — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public interface ITotal { decimal Total { get; } }
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='public interface ITotal { decimal Total { get; } }
 public sealed class Invoice : ITotal {
     public decimal Total { get; }
     public Invoice(decimal total) => Total = total;
@@ -8528,7 +8528,7 @@ Topic section to verify: Classes, structs, records and interfaces — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public interface ITotal { decimal Total { get; } }
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='public interface ITotal { decimal Total { get; } }
 public sealed class Invoice : ITotal {
     public decimal Total { get; }
     public Invoice(decimal total) => Total = total;
@@ -8614,7 +8614,7 @@ Topic section to verify: Inheritance, polymorphism and pattern matching — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public sealed record Order(decimal Total);
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='public sealed record Order(decimal Total);
 var order = new Order(25m);
 Console.WriteLine(order.Total);', x.expected_output=NULL,
     x.explanation='Virtual dispatch and pattern matching support polymorphism and expressive control flow; exhaustiveness depends on the construct and type shape. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -8687,7 +8687,7 @@ Topic section to verify: Inheritance, polymorphism and pattern matching — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public sealed record Order(decimal Total);
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='public sealed record Order(decimal Total);
 var order = new Order(25m);
 Console.WriteLine(order.Total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -8774,7 +8774,7 @@ Topic section to verify: Generics, collections and LINQ — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
 {
     foreach (var value in values)
         if (match(value)) return value;
@@ -8853,7 +8853,7 @@ Topic section to verify: Generics, collections and LINQ — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
 {
     foreach (var value in values)
         if (match(value)) return value;
@@ -8939,7 +8939,7 @@ Topic section to verify: Delegates, events and lambda expressions — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Func<int, int> square = value => value * value;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Func<int, int> square = value => value * value;
 Console.WriteLine(square(6));', x.expected_output=NULL,
     x.explanation='Delegates represent callable references, events provide publisher/subscriber patterns, and lambdas create function objects. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
 - Ignoring lifetime and mutation of captured/shared values.
@@ -9010,7 +9010,7 @@ Topic section to verify: Delegates, events and lambda expressions — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Func<int, int> square = value => value * value;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Func<int, int> square = value => value * value;
 Console.WriteLine(square(6));', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
 Implement the smallest function that demonstrates the topic and annotate captured state, parameter passing or callback type where relevant.
@@ -9099,7 +9099,7 @@ Topic section to verify: Exceptions, resource disposal and using — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='try
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='try
 {
     using var reader = File.OpenText("notes.txt");
     Console.WriteLine(reader.ReadLine());
@@ -9184,7 +9184,7 @@ Topic section to verify: Exceptions, resource disposal and using — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='try
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='try
 {
     using var reader = File.OpenText("notes.txt");
     Console.WriteLine(reader.ReadLine());
@@ -9279,7 +9279,7 @@ Topic section to verify: Tasks, async/await and concurrency — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
 {
     await Task.Delay(10, token);
     return 3;
@@ -9362,7 +9362,7 @@ Topic section to verify: Tasks, async/await and concurrency — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
 {
     await Task.Delay(10, token);
     return 3;
@@ -9450,7 +9450,7 @@ Topic section to verify: Nullable reference types and type system — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
     values.Count == 0 ? throw new ArgumentException("empty") : values[0];', x.expected_output=NULL,
     x.explanation='Nullable reference types are compile-time analysis annotations; runtime null checks and API validation are still needed at boundaries. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
@@ -9521,7 +9521,7 @@ Topic section to verify: Nullable reference types and type system — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
     values.Count == 0 ? throw new ArgumentException("empty") : values[0];', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
@@ -9606,7 +9606,7 @@ Topic section to verify: Garbage collection, spans and memory — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Span<int> window = stackalloc int[3];
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Span<int> window = stackalloc int[3];
 window[0] = 4;
 window[1] = 5;
 window[2] = 6;
@@ -9683,7 +9683,7 @@ Topic section to verify: Garbage collection, spans and memory — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Span<int> window = stackalloc int[3];
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Span<int> window = stackalloc int[3];
 window[0] = 4;
 window[1] = 5;
 window[2] = 6;
@@ -9767,7 +9767,7 @@ Topic section to verify: Reflection, attributes and performance — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
     x.explanation='Reflection and attributes expose metadata; performance work should measure allocations, JIT behavior and hot paths. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
 - Treating a tool-specific option as a language guarantee.', x.best_practices='- Pin .NET SDK / Roslyn compiler and record the complete version/build mode before comparing behavior.
@@ -9836,7 +9836,7 @@ Topic section to verify: Reflection, attributes and performance — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
+    x.code_language='C#', x.language_version='C# 14 / .NET 10', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
 Repeat from a second working directory to expose hidden path assumptions, undeclared dependencies or environment coupling.
@@ -9917,7 +9917,7 @@ Topic section to verify: TypeScript setup, compiler and project configuration �
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const projectName: string = "Codivara";
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const projectName: string = "Codivara";
 console.log(projectName);', x.expected_output=NULL,
     x.explanation='The TypeScript compiler checks source types and emits JavaScript; type annotations and most type-only constructs are erased and are not runtime validation. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -9988,7 +9988,7 @@ Topic section to verify: TypeScript setup, compiler and project configuration �
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const projectName: string = "Codivara";
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const projectName: string = "Codivara";
 console.log(projectName);', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -10072,7 +10072,7 @@ Topic section to verify: Everyday types and type inference — exact clause/API 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const retryLimit = 3;
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const retryLimit = 3;
 const label = "ready";
 const isReady = label === "ready";
 console.log(retryLimit, isReady);', x.expected_output=NULL,
@@ -10147,7 +10147,7 @@ Topic section to verify: Everyday types and type inference — exact clause/API 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const retryLimit = 3;
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const retryLimit = 3;
 const label = "ready";
 const isReady = label === "ready";
 console.log(retryLimit, isReady);', x.expected_output=NULL,
@@ -10233,7 +10233,7 @@ Topic section to verify: Functions, object types and arrays — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Line = { sku: string; quantity: number };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type Line = { sku: string; quantity: number };
 function total(lines: readonly Line[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }', x.expected_output=NULL,
@@ -10308,7 +10308,7 @@ Topic section to verify: Functions, object types and arrays — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Line = { sku: string; quantity: number };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type Line = { sku: string; quantity: number };
 function total(lines: readonly Line[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }', x.expected_output=NULL,
@@ -10392,7 +10392,7 @@ Topic section to verify: Unions, intersections and narrowing — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const message = "Codivara";
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const message = "Codivara";
 console.log(message.toUpperCase());', x.expected_output=NULL,
     x.explanation='Union types model alternatives; narrowing uses control-flow analysis and runtime checks to refine what the compiler can safely assume. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
@@ -10463,7 +10463,7 @@ Topic section to verify: Unions, intersections and narrowing — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const message = "Codivara";
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='const message = "Codivara";
 console.log(message.toUpperCase());', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
@@ -10546,7 +10546,7 @@ Topic section to verify: Interfaces, type aliases and structural typing — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='interface HasId { id: string }
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='interface HasId { id: string }
 type HasName = { name: string };
 const user: HasId & HasName = { id: "u-1", name: "Ada" };', x.expected_output=NULL,
     x.explanation='TypeScript is structurally typed for most object compatibility; interfaces and type aliases are compile-time descriptions with different extension capabilities. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -10619,7 +10619,7 @@ Topic section to verify: Interfaces, type aliases and structural typing — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='interface HasId { id: string }
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='interface HasId { id: string }
 type HasName = { name: string };
 const user: HasId & HasName = { id: "u-1", name: "Ada" };', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -10704,7 +10704,7 @@ Topic section to verify: Generics and reusable type-safe APIs — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 const item = pair("order", 7);', x.expected_output=NULL,
@@ -10779,7 +10779,7 @@ Topic section to verify: Generics and reusable type-safe APIs — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 const item = pair("order", 7);', x.expected_output=NULL,
@@ -10864,7 +10864,7 @@ Topic section to verify: Classes, access modifiers and abstract classes — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Order = { readonly total: number };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type Order = { readonly total: number };
 const order: Order = { total: 25 };
 console.log(order.total);', x.expected_output=NULL,
     x.explanation='Classes emit JavaScript class behavior while access modifiers mostly affect static checking; private fields with # have runtime privacy semantics. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -10937,7 +10937,7 @@ Topic section to verify: Classes, access modifiers and abstract classes — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Order = { readonly total: number };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type Order = { readonly total: number };
 const order: Order = { total: 25 };
 console.log(order.total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -11022,7 +11022,7 @@ Topic section to verify: Modules, declaration files and module resolution — ex
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
 export function invoiceId(value: string): InvoiceId {
   return value as InvoiceId;
 }', x.expected_output=NULL,
@@ -11097,7 +11097,7 @@ Topic section to verify: Modules, declaration files and module resolution — ex
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
 export function invoiceId(value: string): InvoiceId {
   return value as InvoiceId;
 }', x.expected_output=NULL,
@@ -11182,7 +11182,7 @@ Topic section to verify: Conditional, mapped and template literal types — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
 type UserResult = ApiResult<{ id: string }>;
 type ErrorResult = ApiResult<Error>;', x.expected_output=NULL,
     x.explanation='Conditional and mapped types transform types at compile time; recursive and distributive behavior can increase checker complexity. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -11255,7 +11255,7 @@ Topic section to verify: Conditional, mapped and template literal types — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
 type UserResult = ApiResult<{ id: string }>;
 type ErrorResult = ApiResult<Error>;', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -11339,7 +11339,7 @@ Topic section to verify: Utility types and type-level programming — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type User = { id: string; email: string; displayName?: string };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type User = { id: string; email: string; displayName?: string };
 type UserPatch = Partial<Pick<User, "email" | "displayName">>;
 const patch: UserPatch = { email: "ada@example.test" };', x.expected_output=NULL,
     x.explanation='Utility types compose existing type transformations; type-level programming should remain readable and avoid excessive compile-time complexity. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -11412,7 +11412,7 @@ Topic section to verify: Utility types and type-level programming — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type User = { id: string; email: string; displayName?: string };
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='type User = { id: string; email: string; displayName?: string };
 type UserPatch = Partial<Pick<User, "email" | "displayName">>;
 const patch: UserPatch = { email: "ada@example.test" };', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -11499,7 +11499,7 @@ Topic section to verify: JavaScript interoperability and runtime validation — 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parsePayload(value: unknown): { id: string } {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function parsePayload(value: unknown): { id: string } {
   if (typeof value !== "object" || value === null || !("id" in value) || typeof value.id !== "string") {
     throw new TypeError("Invalid payload");
   }
@@ -11578,7 +11578,7 @@ Topic section to verify: JavaScript interoperability and runtime validation — 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parsePayload(value: unknown): { id: string } {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function parsePayload(value: unknown): { id: string } {
   if (typeof value !== "object" || value === null || !("id" in value) || typeof value.id !== "string") {
     throw new TypeError("Invalid payload");
   }
@@ -11668,7 +11668,7 @@ Topic section to verify: Compiler options, build and project references — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parseAmount(value: unknown): number {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function parseAmount(value: unknown): number {
   if (typeof value !== "string") throw new TypeError("expected string");
   const amount = Number(value);
   if (!Number.isFinite(amount)) throw new Error("invalid amount");
@@ -11747,7 +11747,7 @@ Topic section to verify: Compiler options, build and project references — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parseAmount(value: unknown): number {
+    x.code_language='TypeScript', x.language_version='TypeScript; pin compiler and target', x.code_example='function parseAmount(value: unknown): number {
   if (typeof value !== "string") throw new TypeError("expected string");
   const amount = Number(value);
   if (!Number.isFinite(amount)) throw new Error("invalid amount");
@@ -11833,7 +11833,7 @@ Topic section to verify: PHP runtime, CLI and web execution model — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 echo "Codivara", PHP_EOL;', x.expected_output=NULL,
     x.explanation='PHP code may run in CLI or a web server SAPI; request lifecycle and available globals differ by execution environment. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned PHP CLI / PHP-FPM as specified version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -11904,7 +11904,7 @@ Topic section to verify: PHP runtime, CLI and web execution model — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 echo "Codivara", PHP_EOL;', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -11989,7 +11989,7 @@ Topic section to verify: Variables, types, operators and expressions — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $quantity = 3;
 if ($quantity > 0) {
     echo $quantity, PHP_EOL;
@@ -12066,7 +12066,7 @@ Topic section to verify: Variables, types, operators and expressions — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $quantity = 3;
 if ($quantity > 0) {
     echo $quantity, PHP_EOL;
@@ -12155,7 +12155,7 @@ Topic section to verify: Control structures and functions — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 final class Order {
     public function __construct(public float $total) {}
 }
@@ -12234,7 +12234,7 @@ Topic section to verify: Control structures and functions — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 final class Order {
     public function __construct(public float $total) {}
 }
@@ -12322,7 +12322,7 @@ Topic section to verify: Arrays, strings and common library functions — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $values = [3, 1, 3];
 $unique = array_values(array_unique($values));
 echo implode(",", $unique), PHP_EOL;', x.expected_output=NULL,
@@ -12397,7 +12397,7 @@ Topic section to verify: Arrays, strings and common library functions — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $values = [3, 1, 3];
 $unique = array_values(array_unique($values));
 echo implode(",", $unique), PHP_EOL;', x.expected_output=NULL,
@@ -12484,7 +12484,7 @@ Topic section to verify: Classes, objects, traits and interfaces — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 function first(array $items): mixed {
     if ($items === []) throw new InvalidArgumentException("empty");
     return $items[0];
@@ -12561,7 +12561,7 @@ Topic section to verify: Classes, objects, traits and interfaces — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 function first(array $items): mixed {
     if ($items === []) throw new InvalidArgumentException("empty");
     return $items[0];
@@ -12648,7 +12648,7 @@ Topic section to verify: Namespaces, autoloading and Composer — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 namespace App\\Billing;
 
 final class Invoice {}', x.expected_output=NULL,
@@ -12723,7 +12723,7 @@ Topic section to verify: Namespaces, autoloading and Composer — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 namespace App\\Billing;
 
 final class Invoice {}', x.expected_output=NULL,
@@ -12812,7 +12812,7 @@ Topic section to verify: Exceptions, errors and error handling — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 try {
     $amount = filter_var("12.50", FILTER_VALIDATE_FLOAT);
     if ($amount === false) throw new InvalidArgumentException("invalid amount");
@@ -12893,7 +12893,7 @@ Topic section to verify: Exceptions, errors and error handling — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 try {
     $amount = filter_var("12.50", FILTER_VALIDATE_FLOAT);
     if ($amount === false) throw new InvalidArgumentException("invalid amount");
@@ -12983,7 +12983,7 @@ Topic section to verify: Generators, iterators and attributes — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 function subtotal(array $prices): float {
     return array_sum($prices);
 }
@@ -13060,7 +13060,7 @@ Topic section to verify: Generators, iterators and attributes — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 function subtotal(array $prices): float {
     return array_sum($prices);
 }
@@ -13150,7 +13150,7 @@ Topic section to verify: Types, union types and static analysis — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 declare(strict_types=1);
 function formatId(int|string $id): string {
     return (string) $id;
@@ -13231,7 +13231,7 @@ Topic section to verify: Types, union types and static analysis — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 declare(strict_types=1);
 function formatId(int|string $id): string {
     return (string) $id;
@@ -13319,7 +13319,7 @@ Topic section to verify: HTTP input, sessions and security boundaries — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $message = "Codivara";
 echo strtoupper($message), PHP_EOL;', x.expected_output=NULL,
     x.explanation='HTTP input, cookies and sessions are untrusted boundaries; validate, authorize and encode data according to its destination. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned PHP CLI / PHP-FPM as specified version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
@@ -13392,7 +13392,7 @@ Topic section to verify: HTTP input, sessions and security boundaries — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $message = "Codivara";
 echo strtoupper($message), PHP_EOL;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
@@ -13476,7 +13476,7 @@ Topic section to verify: PDO, database access and transactions — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $stmt = $pdo->prepare("SELECT total FROM orders WHERE id = :id");
 $stmt->execute(["id" => $orderId]);', x.expected_output=NULL,
     x.explanation='PDO parameter binding separates values from SQL syntax; transaction behavior depends on the driver and storage engine. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned PHP CLI / PHP-FPM as specified version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -13549,7 +13549,7 @@ Topic section to verify: PDO, database access and transactions — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $stmt = $pdo->prepare("SELECT total FROM orders WHERE id = :id");
 $stmt->execute(["id" => $orderId]);', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -13634,7 +13634,7 @@ Topic section to verify: OPcache, performance and deployment concerns — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $enabled = function_exists("opcache_get_status") ? opcache_get_status(false) : false;
 var_export(is_array($enabled));
 ', x.expected_output=NULL,
@@ -13709,7 +13709,7 @@ Topic section to verify: OPcache, performance and deployment concerns — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='PHP', x.language_version='PHP 8.x; pin exact PHP runtime and enabled extensions during verification', x.code_example='<?php
+    x.code_language='PHP', x.language_version='PHP 8.x; pin runtime and extensions', x.code_example='<?php
 $enabled = function_exists("opcache_get_status") ? opcache_get_status(false) : false;
 var_export(is_array($enabled));
 ', x.expected_output=NULL,
@@ -13796,7 +13796,7 @@ Topic section to verify: Go toolchain, workspace and package structure — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     fmt.Println("module entry point")
@@ -13873,7 +13873,7 @@ Topic section to verify: Go toolchain, workspace and package structure — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     fmt.Println("module entry point")
@@ -13960,7 +13960,7 @@ Topic section to verify: Declarations, types and zero values — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='quantity := 3
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='quantity := 3
 if quantity > 0 {
     fmt.Println(quantity)
 }', x.expected_output=NULL,
@@ -14035,7 +14035,7 @@ Topic section to verify: Declarations, types and zero values — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='quantity := 3
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='quantity := 3
 if quantity > 0 {
     fmt.Println(quantity)
 }', x.expected_output=NULL,
@@ -14122,7 +14122,7 @@ Topic section to verify: Control flow, functions and multiple returns — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='func subtotal(prices []int) int {
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='func subtotal(prices []int) int {
     total := 0
     for _, price := range prices { total += price }
     return total
@@ -14199,7 +14199,7 @@ Topic section to verify: Control flow, functions and multiple returns — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='func subtotal(prices []int) int {
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='func subtotal(prices []int) int {
     total := 0
     for _, price := range prices { total += price }
     return total
@@ -14285,7 +14285,7 @@ Topic section to verify: Arrays, slices, maps and strings — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='prices := []int{12, 7, 5}
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='prices := []int{12, 7, 5}
 total := 0
 for _, price := range prices { total += price }', x.expected_output=NULL,
     x.explanation='Arrays have fixed length and are values; slices describe a segment of an underlying array and may share backing storage. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
@@ -14358,7 +14358,7 @@ Topic section to verify: Arrays, slices, maps and strings — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='prices := []int{12, 7, 5}
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='prices := []int{12, 7, 5}
 total := 0
 for _, price := range prices { total += price }', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
@@ -14441,7 +14441,7 @@ Topic section to verify: Structs, methods and embedding — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='type Order struct { Total int }
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='type Order struct { Total int }
 func (o Order) IsFree() bool { return o.Total == 0 }', x.expected_output=NULL,
     x.explanation='Structs compose fields and methods; embedding promotes selectors but is not inheritance in the class-based sense. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
 - Assuming inheritance is always preferable to composition.
@@ -14512,7 +14512,7 @@ Topic section to verify: Structs, methods and embedding — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='type Order struct { Total int }
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='type Order struct { Total int }
 func (o Order) IsFree() bool { return o.Total == 0 }', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
 Create a minimal implementation with one normal instance and one alternate implementation or state.
@@ -14598,7 +14598,7 @@ Topic section to verify: Interfaces and type assertions — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 type Stringer interface { String() string }
 type Invoice struct{ ID int }
@@ -14677,7 +14677,7 @@ Topic section to verify: Interfaces and type assertions — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 type Stringer interface { String() string }
 type Invoice struct{ ID int }
@@ -14766,7 +14766,7 @@ Topic section to verify: Errors, panic and recover — exact clause/API entry no
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='value, err := strconv.Atoi("12")
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='value, err := strconv.Atoi("12")
 if err != nil {
     return err
 }
@@ -14843,7 +14843,7 @@ Topic section to verify: Errors, panic and recover — exact clause/API entry no
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='value, err := strconv.Atoi("12")
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='value, err := strconv.Atoi("12")
 if err != nil {
     return err
 }
@@ -14931,7 +14931,7 @@ Topic section to verify: Packages, modules and dependency management — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara/billing
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='module example.com/codivara/billing
 
 go 1.27
 
@@ -15008,7 +15008,7 @@ Topic section to verify: Packages, modules and dependency management — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara/billing
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='module example.com/codivara/billing
 
 go 1.27
 
@@ -15098,7 +15098,7 @@ Topic section to verify: Goroutines, channels and select — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     result := make(chan int, 1)
@@ -15179,7 +15179,7 @@ Topic section to verify: Goroutines, channels and select — exact clause/API en
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     result := make(chan int, 1)
@@ -15277,7 +15277,7 @@ Topic section to verify: Synchronization and memory model — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import ("fmt"; "sync")
 func main() {
     var wg sync.WaitGroup
@@ -15370,7 +15370,7 @@ Topic section to verify: Synchronization and memory model — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package main
 import ("fmt"; "sync")
 func main() {
     var wg sync.WaitGroup
@@ -15464,7 +15464,7 @@ Topic section to verify: Context, networking and standard library — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='module example.com/codivara
 
 go 1.23', x.expected_output=NULL,
     x.explanation='Context carries cancellation, deadlines and request-scoped values; networking APIs should propagate cancellation through work. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -15537,7 +15537,7 @@ Topic section to verify: Context, networking and standard library — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='module example.com/codivara
 
 go 1.23', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -15624,7 +15624,7 @@ Topic section to verify: Testing, profiling and tooling — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package billing
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package billing
 
 func Add(a, b int) int { return a + b }
 
@@ -15703,7 +15703,7 @@ Topic section to verify: Testing, profiling and tooling — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package billing
+    x.code_language='Go', x.language_version='Go 1.27; pin toolchain and go directive', x.code_example='package billing
 
 func Add(a, b int) int { return a + b }
 
@@ -15794,7 +15794,7 @@ Topic section to verify: Toolchain, Cargo and crate structure — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='[package]
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='[package]
 name = "codivara-lab"
 version = "0.1.0"
 edition = "2024"
@@ -15875,7 +15875,7 @@ Topic section to verify: Toolchain, Cargo and crate structure — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='[package]
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='[package]
 name = "codivara-lab"
 version = "0.1.0"
 edition = "2024"
@@ -15964,7 +15964,7 @@ Topic section to verify: Variables, mutability and scalar types — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='let quantity = 3;
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='let quantity = 3;
 if quantity > 0 {
     println!("{quantity}");
 }', x.expected_output=NULL,
@@ -16039,7 +16039,7 @@ Topic section to verify: Variables, mutability and scalar types — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='let quantity = 3;
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='let quantity = 3;
 if quantity > 0 {
     println!("{quantity}");
 }', x.expected_output=NULL,
@@ -16127,7 +16127,7 @@ Topic section to verify: Ownership, moves and borrowing — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn byte_length(text: &String) -> usize { text.len() }
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn byte_length(text: &String) -> usize { text.len() }
 fn main() {
     let title = String::from("Codivara");
     println!("{}", byte_length(&title));
@@ -16206,7 +16206,7 @@ Topic section to verify: Ownership, moves and borrowing — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn byte_length(text: &String) -> usize { text.len() }
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn byte_length(text: &String) -> usize { text.len() }
 fn main() {
     let title = String::from("Codivara");
     println!("{}", byte_length(&title));
@@ -16293,7 +16293,7 @@ Topic section to verify: References, slices and lifetimes — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='let name = String::from("Codivara");
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='let name = String::from("Codivara");
 let view: &str = &name;
 println!("{view}");', x.expected_output=NULL,
     x.explanation='References and slices are borrows whose validity must not outlive the data they refer to; lifetimes describe these relationships. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
@@ -16366,7 +16366,7 @@ Topic section to verify: References, slices and lifetimes — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='let name = String::from("Codivara");
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='let name = String::from("Codivara");
 let view: &str = &name;
 println!("{view}");', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
@@ -16449,7 +16449,7 @@ Topic section to verify: Structs, enums and pattern matching — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='struct Order { total: i32 }
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='struct Order { total: i32 }
 impl Order { fn is_free(&self) -> bool { self.total == 0 } }', x.expected_output=NULL,
     x.explanation='Enums model alternatives and pattern matching forces explicit handling of variants where the compiler can determine exhaustiveness. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
 - Assuming inheritance is always preferable to composition.
@@ -16520,7 +16520,7 @@ Topic section to verify: Structs, enums and pattern matching — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='struct Order { total: i32 }
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='struct Order { total: i32 }
 impl Order { fn is_free(&self) -> bool { self.total == 0 } }', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
 Create a minimal implementation with one normal instance and one alternate implementation or state.
@@ -16603,7 +16603,7 @@ Topic section to verify: Traits, generics and trait bounds — exact clause/API 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn first<T>(items: &[T]) -> Option<&T> {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn first<T>(items: &[T]) -> Option<&T> {
     items.first()
 }', x.expected_output=NULL,
     x.explanation='Traits define shared behavior; generic bounds constrain type parameters and monomorphization is common for statically dispatched generics. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -16676,7 +16676,7 @@ Topic section to verify: Traits, generics and trait bounds — exact clause/API 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn first<T>(items: &[T]) -> Option<&T> {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn first<T>(items: &[T]) -> Option<&T> {
     items.first()
 }', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -16760,7 +16760,7 @@ Topic section to verify: Error handling: Result, Option and ? — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn parse_amount(input: &str) -> Result<i32, std::num::ParseIntError> {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn parse_amount(input: &str) -> Result<i32, std::num::ParseIntError> {
     input.parse::<i32>()
 }', x.expected_output=NULL,
     x.explanation='Option and Result encode absence and recoverable failure; the ? operator propagates compatible errors from the enclosing function. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -16833,7 +16833,7 @@ Topic section to verify: Error handling: Result, Option and ? — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn parse_amount(input: &str) -> Result<i32, std::num::ParseIntError> {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn parse_amount(input: &str) -> Result<i32, std::num::ParseIntError> {
     input.parse::<i32>()
 }', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -16917,7 +16917,7 @@ Topic section to verify: Collections, iterators and closures — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn subtotal(prices: &[i32]) -> i32 {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn subtotal(prices: &[i32]) -> i32 {
     prices.iter().sum()
 }', x.expected_output=NULL,
     x.explanation='Iterators and closures compose lazy transformations; collect chooses the target collection type from context or annotation. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -16990,7 +16990,7 @@ Topic section to verify: Collections, iterators and closures — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn subtotal(prices: &[i32]) -> i32 {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn subtotal(prices: &[i32]) -> i32 {
     prices.iter().sum()
 }', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -17075,7 +17075,7 @@ Topic section to verify: Modules, crates and visibility — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='mod billing {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='mod billing {
     pub struct Invoice;
 }
 let _invoice = billing::Invoice;', x.expected_output=NULL,
@@ -17150,7 +17150,7 @@ Topic section to verify: Modules, crates and visibility — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='mod billing {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='mod billing {
     pub struct Invoice;
 }
 let _invoice = billing::Invoice;', x.expected_output=NULL,
@@ -17235,7 +17235,7 @@ Topic section to verify: Concurrency, Send and Sync — exact clause/API entry n
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='use std::thread;
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='use std::thread;
 let handle = thread::spawn(|| 42);
 let value = handle.join().expect("worker panicked");', x.expected_output=NULL,
     x.explanation='Send and Sync are marker traits governing safe transfer and shared references across threads; they are not substitutes for synchronization design. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Equating asynchronous execution with parallel execution.
@@ -17308,7 +17308,7 @@ Topic section to verify: Concurrency, Send and Sync — exact clause/API entry n
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='use std::thread;
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='use std::thread;
 let handle = thread::spawn(|| 42);
 let value = handle.join().expect("worker panicked");', x.expected_output=NULL,
     x.walkthrough='Identify the scheduler, unit of concurrency, shared state and cancellation/termination owner.
@@ -17396,7 +17396,7 @@ Topic section to verify: Unsafe Rust and FFI boundaries — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn main() {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn main() {
     let mut value = 7;
     let pointer: *mut i32 = &mut value;
     // SAFETY: pointer comes from a live, uniquely borrowed local and is dereferenced once here.
@@ -17477,7 +17477,7 @@ Topic section to verify: Unsafe Rust and FFI boundaries — exact clause/API ent
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn main() {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn main() {
     let mut value = 7;
     let pointer: *mut i32 = &mut value;
     // SAFETY: pointer comes from a live, uniquely borrowed local and is dereferenced once here.
@@ -17565,7 +17565,7 @@ Topic section to verify: Macros, async Rust and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn main() {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn main() {
     println!("Codivara");
 }', x.expected_output=NULL,
     x.explanation='Macros generate syntax and async futures represent suspended computations; runtime executors are separate from the language syntax. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned rustc / Cargo version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -17638,7 +17638,7 @@ Topic section to verify: Macros, async Rust and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Rust', x.language_version='Rust 2024 edition; pin exact rustc and Cargo toolchain for verification', x.code_example='fn main() {
+    x.code_language='Rust', x.language_version='Rust 2024 edition; pin rustc and Cargo', x.code_example='fn main() {
     println!("Codivara");
 }', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -17722,7 +17722,7 @@ Topic section to verify: Toolchain, syntax and Kotlin project model — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun main() {
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun main() {
     println("Codivara")
 }', x.expected_output=NULL,
     x.explanation='Kotlin source is compiled for a selected target; JVM, JavaScript and Native behavior must not be treated as one identical runtime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -17795,7 +17795,7 @@ Topic section to verify: Toolchain, syntax and Kotlin project model — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun main() {
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun main() {
     println("Codivara")
 }', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -17880,7 +17880,7 @@ Topic section to verify: Variables, types, operators and control flow — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val quantity = 3
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val quantity = 3
 if (quantity > 0) {
     println(quantity)
 }', x.expected_output=NULL,
@@ -17955,7 +17955,7 @@ Topic section to verify: Variables, types, operators and control flow — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val quantity = 3
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val quantity = 3
 if (quantity > 0) {
     println(quantity)
 }', x.expected_output=NULL,
@@ -18038,7 +18038,7 @@ Topic section to verify: Functions, default arguments and lambdas — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
     x.explanation='Functions support default arguments, named calls and lambdas; trailing-lambda syntax is a call-site convenience. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
 - Ignoring lifetime and mutation of captured/shared values.
 - Treating an exception or callback failure as impossible because the happy path works.', x.best_practices='- Pin Kotlin compiler and selected target runtime and record the complete version/build mode before comparing behavior.
@@ -18107,7 +18107,7 @@ Topic section to verify: Functions, default arguments and lambdas — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
 Implement the smallest function that demonstrates the topic and annotate captured state, parameter passing or callback type where relevant.
 Call it with a normal input and record the return value and state changes.
@@ -18188,7 +18188,7 @@ Topic section to verify: Null safety and type checks — exact clause/API entry 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val raw = "12"
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val raw = "12"
 val amount = raw.toIntOrNull() ?: error("invalid integer")', x.expected_output=NULL,
     x.explanation='Nullable and non-nullable types are distinct in the type system; Java interop and platform types create boundary cases. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
 - Catching or suppressing errors without preserving context.
@@ -18259,7 +18259,7 @@ Topic section to verify: Null safety and type checks — exact clause/API entry 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val raw = "12"
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val raw = "12"
 val amount = raw.toIntOrNull() ?: error("invalid integer")', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
 Implement the success path and check the failure discriminator before using the result.
@@ -18342,7 +18342,7 @@ Topic section to verify: Classes, objects, data classes and inheritance — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='open class Account(val id: String)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='open class Account(val id: String)
 class SavingsAccount(id: String, val rate: Double) : Account(id)
 val account: Account = SavingsAccount("A-1", 0.02)', x.expected_output=NULL,
     x.explanation='Classes, data classes, objects and inheritance are explicit language constructs; data classes generate component and copy operations. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -18415,7 +18415,7 @@ Topic section to verify: Classes, objects, data classes and inheritance — exac
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='open class Account(val id: String)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='open class Account(val id: String)
 class SavingsAccount(id: String, val rate: Double) : Account(id)
 val account: Account = SavingsAccount("A-1", 0.02)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -18499,7 +18499,7 @@ Topic section to verify: Interfaces, delegation and sealed hierarchies — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='data class Order(val total: Int)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='data class Order(val total: Int)
 val order = Order(25)
 println(order.total)', x.expected_output=NULL,
     x.explanation='Interfaces and delegation support composition; sealed hierarchies constrain known subclasses within language rules. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -18572,7 +18572,7 @@ Topic section to verify: Interfaces, delegation and sealed hierarchies — exact
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='data class Order(val total: Int)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='data class Order(val total: Int)
 val order = Order(25)
 println(order.total)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -18658,7 +18658,7 @@ Topic section to verify: Collections, sequences and higher-order functions — e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val result = sequenceOf(1, 2, 3, 4)
     .filter { it % 2 == 0 }
     .map { it * it }
     .toList()
@@ -18735,7 +18735,7 @@ Topic section to verify: Collections, sequences and higher-order functions — e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val result = sequenceOf(1, 2, 3, 4)
     .filter { it % 2 == 0 }
     .map { it * it }
     .toList()
@@ -18819,7 +18819,7 @@ Topic section to verify: Generics, variance and type erasure — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
     x.explanation='Variance and type erasure affect generic APIs; use-site and declaration-site variance solve different problems. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
 - Treating compiler acceptance as proof of business-invariant correctness.', x.best_practices='- Pin Kotlin compiler and selected target runtime and record the complete version/build mode before comparing behavior.
@@ -18888,7 +18888,7 @@ Topic section to verify: Generics, variance and type erasure — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
 Add a valid value and a value that should be rejected at compile time or at a runtime validation boundary.
@@ -18970,7 +18970,7 @@ Topic section to verify: Exceptions, scope functions and DSLs — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
     ?.takeIf { it in 1..65535 }
     ?: throw IllegalArgumentException("invalid port")', x.expected_output=NULL,
     x.explanation='Scope functions are ordinary inline library functions with different receiver/argument conventions; they do not change object lifetime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -19043,7 +19043,7 @@ Topic section to verify: Exceptions, scope functions and DSLs — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
     ?.takeIf { it in 1..65535 }
     ?: throw IllegalArgumentException("invalid port")', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -19136,7 +19136,7 @@ Topic section to verify: Coroutines, cancellation and structured concurrency —
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='import kotlinx.coroutines.delay
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
@@ -19227,7 +19227,7 @@ Topic section to verify: Coroutines, cancellation and structured concurrency —
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='import kotlinx.coroutines.delay
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
@@ -19320,7 +19320,7 @@ Topic section to verify: Java interoperability and JVM behavior — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='package com.codivara.billing
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='package com.codivara.billing
 
 class Invoice(val total: Int)', x.expected_output=NULL,
     x.explanation='Java interoperability introduces platform types, nullability and JVM signature constraints that must be considered at API boundaries. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -19393,7 +19393,7 @@ Topic section to verify: Java interoperability and JVM behavior — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='package com.codivara.billing
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='package com.codivara.billing
 
 class Invoice(val total: Int)', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -19476,7 +19476,7 @@ Topic section to verify: Multiplatform source sets and tooling — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val prices = listOf(12, 7, 5)
 val total = prices.filter { it > 0 }.sum()', x.expected_output=NULL,
     x.explanation='Multiplatform source sets separate common code from platform-specific implementations; build tooling determines which code is compiled. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
 - Confusing a view/iterator with a snapshot or copy.
@@ -19547,7 +19547,7 @@ Topic section to verify: Multiplatform source sets and tooling — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
+    x.code_language='Kotlin', x.language_version='Kotlin; pin compiler and target platform', x.code_example='val prices = listOf(12, 7, 5)
 val total = prices.filter { it > 0 }.sum()', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
 Insert a normal set of values and exercise the exact lookup, traversal or transformation from the topic.
@@ -19629,7 +19629,7 @@ Topic section to verify: Toolchain, packages and program structure — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='import Foundation
 print("Codivara")', x.expected_output=NULL,
     x.explanation='Swift packages and targets define module structure; build behavior depends on the selected Swift toolchain and platform. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -19700,7 +19700,7 @@ Topic section to verify: Toolchain, packages and program structure — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='import Foundation
 print("Codivara")', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -19784,7 +19784,7 @@ Topic section to verify: Constants, variables and basic types — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='let quantity = 3
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='let quantity = 3
 if quantity > 0 {
     print(quantity)
 }', x.expected_output=NULL,
@@ -19859,7 +19859,7 @@ Topic section to verify: Constants, variables and basic types — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='let quantity = 3
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='let quantity = 3
 if quantity > 0 {
     print(quantity)
 }', x.expected_output=NULL,
@@ -19946,7 +19946,7 @@ Topic section to verify: Control flow, functions and closures — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
     return { value in value * factor }
 }
 let triple = makeMultiplier(3)
@@ -20023,7 +20023,7 @@ Topic section to verify: Control flow, functions and closures — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
     return { value in value * factor }
 }
 let triple = makeMultiplier(3)
@@ -20111,7 +20111,7 @@ Topic section to verify: Optionals and safe unwrapping — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='enum AmountError: Error { case invalid }
 func parse(_ text: String) throws -> Int {
     guard let value = Int(text) else { throw AmountError.invalid }
     return value
@@ -20188,7 +20188,7 @@ Topic section to verify: Optionals and safe unwrapping — exact clause/API entr
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='enum AmountError: Error { case invalid }
 func parse(_ text: String) throws -> Int {
     guard let value = Int(text) else { throw AmountError.invalid }
     return value
@@ -20274,7 +20274,7 @@ Topic section to verify: Structures, classes and enumerations — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Order { let total: Int }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='struct Order { let total: Int }
 let order = Order(total: 25)
 print(order.total)', x.expected_output=NULL,
     x.explanation='Structures and enumerations are value types while classes are reference types; copying and identity therefore differ. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -20347,7 +20347,7 @@ Topic section to verify: Structures, classes and enumerations — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Order { let total: Int }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='struct Order { let total: Int }
 let order = Order(total: 25)
 print(order.total)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -20431,7 +20431,7 @@ Topic section to verify: Properties, methods and access control — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func subtotal(_ prices: [Int]) -> Int {
     prices.reduce(0, +)
 }', x.expected_output=NULL,
     x.explanation='Properties and methods can have observers and access control; property wrappers are library/compiler features with specific expansion rules. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -20504,7 +20504,7 @@ Topic section to verify: Properties, methods and access control — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func subtotal(_ prices: [Int]) -> Int {
     prices.reduce(0, +)
 }', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -20591,7 +20591,7 @@ Topic section to verify: Protocols, extensions and protocol-oriented design — 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='protocol IdentifiableOrder { var id: String { get } }
 extension IdentifiableOrder {
     func label() -> String { "order:\\(id)" }
 }
@@ -20670,7 +20670,7 @@ Topic section to verify: Protocols, extensions and protocol-oriented design — 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='protocol IdentifiableOrder { var id: String { get } }
 extension IdentifiableOrder {
     func label() -> String { "order:\\(id)" }
 }
@@ -20755,7 +20755,7 @@ Topic section to verify: Generics, associated types and opaque types — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
     x.explanation='Generics preserve type relationships; associated types and opaque types express different forms of abstraction. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
 - Treating compiler acceptance as proof of business-invariant correctness.', x.best_practices='- Pin Swift compiler / Swift Package Manager and record the complete version/build mode before comparing behavior.
@@ -20824,7 +20824,7 @@ Topic section to verify: Generics, associated types and opaque types — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
 Add a valid value and a value that should be rejected at compile time or at a runtime validation boundary.
@@ -20905,7 +20905,7 @@ Topic section to verify: Error handling and memory management — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='final class OrderStore { var total = 25 }
 let store = OrderStore()', x.expected_output=NULL,
     x.explanation='Swift uses ARC for class instances; value types and copy-on-write standard-library collections require separate memory explanations. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
 - Assuming garbage collection or RAII makes every resource lifecycle automatic.
@@ -20976,7 +20976,7 @@ Topic section to verify: Error handling and memory management — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='final class OrderStore { var total = 25 }
 let store = OrderStore()', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
 Implement the smallest safe acquisition/use/release path for the topic.
@@ -21060,7 +21060,7 @@ Topic section to verify: Concurrency: tasks, actors and isolation — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='actor Counter {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='actor Counter {
     private var value = 0
     func increment() { value += 1 }
 }', x.expected_output=NULL,
@@ -21135,7 +21135,7 @@ Topic section to verify: Concurrency: tasks, actors and isolation — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='actor Counter {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='actor Counter {
     private var value = 0
     func increment() { value += 1 }
 }', x.expected_output=NULL,
@@ -21224,7 +21224,7 @@ Topic section to verify: Ownership features and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Buffer {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='struct Buffer {
     var bytes: [UInt8]
 }
 
@@ -21305,7 +21305,7 @@ Topic section to verify: Ownership features and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Buffer {
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='struct Buffer {
     var bytes: [UInt8]
 }
 
@@ -21392,7 +21392,7 @@ Topic section to verify: Modules, Swift Package Manager and interoperability —
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='import Foundation
 let url = URL(fileURLWithPath: "/tmp/codivara.txt")', x.expected_output=NULL,
     x.explanation='Swift Package Manager handles packages and dependencies; interoperability has distinct rules for C, Objective-C and platform APIs. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
 - Relying on the current working directory or undeclared global dependencies.
@@ -21463,7 +21463,7 @@ Topic section to verify: Modules, Swift Package Manager and interoperability —
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Swift; pin compiler and language mode', x.code_example='import Foundation
 let url = URL(fileURLWithPath: "/tmp/codivara.txt")', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
 Create a small producer module/package and import it using the documented project configuration.
@@ -21546,7 +21546,7 @@ Topic section to verify: Ruby installation, IRB and script execution — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='#!/usr/bin/env ruby
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='#!/usr/bin/env ruby
 puts RUBY_VERSION
 ', x.expected_output=NULL,
     x.explanation='Ruby programs can be run as scripts or in IRB; runtime version and implementation affect available features and performance. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -21619,7 +21619,7 @@ Topic section to verify: Ruby installation, IRB and script execution — exact c
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='#!/usr/bin/env ruby
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='#!/usr/bin/env ruby
 puts RUBY_VERSION
 ', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -21704,7 +21704,7 @@ Topic section to verify: Objects, literals, variables and expressions — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='state = :queued
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='state = :queued
 label = "queued"
 puts state == label
 puts state.to_s == label', x.expected_output=NULL,
@@ -21779,7 +21779,7 @@ Topic section to verify: Objects, literals, variables and expressions — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='state = :queued
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='state = :queued
 label = "queued"
 puts state == label
 puts state.to_s == label', x.expected_output=NULL,
@@ -21865,7 +21865,7 @@ Topic section to verify: Control flow, methods and blocks — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def subtotal(prices)
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='def subtotal(prices)
   prices.sum
 end
 puts subtotal([12, 7, 5])', x.expected_output=NULL,
@@ -21940,7 +21940,7 @@ Topic section to verify: Control flow, methods and blocks — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def subtotal(prices)
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='def subtotal(prices)
   prices.sum
 end
 puts subtotal([12, 7, 5])', x.expected_output=NULL,
@@ -22025,7 +22025,7 @@ Topic section to verify: Arrays, hashes, ranges and enumerables — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='prices = {"book" => 12, "pen" => 3}
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='prices = {"book" => 12, "pen" => 3}
 selected = prices.select { |_name, price| price >= 5 }
 puts selected.keys.join(",")', x.expected_output=NULL,
     x.explanation='Arrays and hashes are core collection types; Enumerable methods build on each and commonly use blocks for transformation. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -22098,7 +22098,7 @@ Topic section to verify: Arrays, hashes, ranges and enumerables — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='prices = {"book" => 12, "pen" => 3}
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='prices = {"book" => 12, "pen" => 3}
 selected = prices.select { |_name, price| price >= 5 }
 puts selected.keys.join(",")', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -22186,7 +22186,7 @@ Topic section to verify: Classes, modules and mixins — exact clause/API entry 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='module Auditable
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='module Auditable
   def audit_label = "recorded"
 end
 class Invoice
@@ -22267,7 +22267,7 @@ Topic section to verify: Classes, modules and mixins — exact clause/API entry 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='module Auditable
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='module Auditable
   def audit_label = "recorded"
 end
 class Invoice
@@ -22359,7 +22359,7 @@ Topic section to verify: Inheritance, method lookup and visibility — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class BasePrice
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='class BasePrice
   def total = 10
 end
 class DiscountedPrice < BasePrice
@@ -22440,7 +22440,7 @@ Topic section to verify: Inheritance, method lookup and visibility — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class BasePrice
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='class BasePrice
   def total = 10
 end
 class DiscountedPrice < BasePrice
@@ -22529,7 +22529,7 @@ Topic section to verify: Blocks, Procs, lambdas and closures — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def apply_twice(value)
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='def apply_twice(value)
   yield(value) + yield(value)
 end
 puts apply_twice(3) { |number| number * 2 }', x.expected_output=NULL,
@@ -22604,7 +22604,7 @@ Topic section to verify: Blocks, Procs, lambdas and closures — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def apply_twice(value)
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='def apply_twice(value)
   yield(value) + yield(value)
 end
 puts apply_twice(3) { |number| number * 2 }', x.expected_output=NULL,
@@ -22690,7 +22690,7 @@ Topic section to verify: Exceptions, files and resource handling — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='order = { total: 25 }
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='order = { total: 25 }
 view = order
 view[:total] = 30
 puts order[:total]', x.expected_output=NULL,
@@ -22765,7 +22765,7 @@ Topic section to verify: Exceptions, files and resource handling — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='order = { total: 25 }
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='order = { total: 25 }
 view = order
 view[:total] = 30
 puts order[:total]', x.expected_output=NULL,
@@ -22852,7 +22852,7 @@ Topic section to verify: Symbols, reflection and metaprogramming — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class Metric
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='class Metric
   define_method(:double) { |value| value * 2 }
 end
 
@@ -22929,7 +22929,7 @@ Topic section to verify: Symbols, reflection and metaprogramming — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class Metric
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='class Metric
   define_method(:double) { |value| value * 2 }
 end
 
@@ -23015,7 +23015,7 @@ Topic section to verify: Fibers, threads and concurrency model — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
 puts fiber.resume
 puts fiber.resume', x.expected_output=NULL,
     x.explanation='Threads and fibers serve different scheduling models; MRI implementation details and the Global VM Lock must not be generalized to every Ruby runtime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Equating asynchronous execution with parallel execution.
@@ -23088,7 +23088,7 @@ Topic section to verify: Fibers, threads and concurrency model — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
 puts fiber.resume
 puts fiber.resume', x.expected_output=NULL,
     x.walkthrough='Identify the scheduler, unit of concurrency, shared state and cancellation/termination owner.
@@ -23174,7 +23174,7 @@ Topic section to verify: Gems, Bundler and project structure — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='# Gemfile:
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='# Gemfile:
 # source "https://rubygems.org"
 # gem "rake", "~> 13.2"
 
@@ -23251,7 +23251,7 @@ Topic section to verify: Gems, Bundler and project structure — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='# Gemfile:
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='# Gemfile:
 # source "https://rubygems.org"
 # gem "rake", "~> 13.2"
 
@@ -23335,7 +23335,7 @@ Topic section to verify: Testing, profiling and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='puts "Codivara"', x.expected_output=NULL,
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='puts "Codivara"', x.expected_output=NULL,
     x.explanation='Tests, benchmarks and profilers answer different questions; optimize measured bottlenecks instead of relying on microbenchmark guesses. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
 - Treating a tool-specific option as a language guarantee.', x.best_practices='- Pin Ruby interpreter (implementation specified per example) and record the complete version/build mode before comparing behavior.
@@ -23404,7 +23404,7 @@ Topic section to verify: Testing, profiling and performance — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='puts "Codivara"', x.expected_output=NULL,
+    x.code_language='Ruby', x.language_version='Ruby 4.0; specify implementation', x.code_example='puts "Codivara"', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
 Repeat from a second working directory to expose hidden path assumptions, undeclared dependencies or environment coupling.
@@ -23488,7 +23488,7 @@ Topic section to verify: Dart SDK, project structure and execution — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:io";
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:io";
 
 void main() {
   print(Platform.operatingSystem);
@@ -23565,7 +23565,7 @@ Topic section to verify: Dart SDK, project structure and execution — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:io";
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:io";
 
 void main() {
   print(Platform.operatingSystem);
@@ -23653,7 +23653,7 @@ Topic section to verify: Variables, built-in types and null safety — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='int parseAmount(String text) {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='int parseAmount(String text) {
   final value = int.tryParse(text);
   if (value == null) throw FormatException("invalid integer");
   return value;
@@ -23730,7 +23730,7 @@ Topic section to verify: Variables, built-in types and null safety — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='int parseAmount(String text) {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='int parseAmount(String text) {
   final value = int.tryParse(text);
   if (value == null) throw FormatException("invalid integer");
   return value;
@@ -23817,7 +23817,7 @@ Topic section to verify: Operators, control flow and pattern matching — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='final quantity = 3;
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='final quantity = 3;
 if (quantity > 0) {
   print(quantity);
 }', x.expected_output=NULL,
@@ -23892,7 +23892,7 @@ Topic section to verify: Operators, control flow and pattern matching — exact 
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='final quantity = 3;
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='final quantity = 3;
 if (quantity > 0) {
   print(quantity);
 }', x.expected_output=NULL,
@@ -23975,7 +23975,7 @@ Topic section to verify: Functions, lexical scope and closures — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='int subtotal(List<int> prices) => prices.fold(0, (sum, price) => sum + price);', x.expected_output=NULL,
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='int subtotal(List<int> prices) => prices.fold(0, (sum, price) => sum + price);', x.expected_output=NULL,
     x.explanation='Functions are first-class objects and lexical scope determines how closures capture variables. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Dart SDK version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
 - Ignoring lifetime and mutation of captured/shared values.
 - Treating an exception or callback failure as impossible because the happy path works.', x.best_practices='- Pin Dart SDK and record the complete version/build mode before comparing behavior.
@@ -24044,7 +24044,7 @@ Topic section to verify: Functions, lexical scope and closures — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='int subtotal(List<int> prices) => prices.fold(0, (sum, price) => sum + price);', x.expected_output=NULL,
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='int subtotal(List<int> prices) => prices.fold(0, (sum, price) => sum + price);', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
 Implement the smallest function that demonstrates the topic and annotate captured state, parameter passing or callback type where relevant.
 Call it with a normal input and record the return value and state changes.
@@ -24127,7 +24127,7 @@ Topic section to verify: Collections, records and iterables — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='void main() {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='void main() {
   final (String name, int score) result = ("Ada", 9);
   print("${result.$1}: ${result.$2}");
 }', x.expected_output=NULL,
@@ -24202,7 +24202,7 @@ Topic section to verify: Collections, records and iterables — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='void main() {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='void main() {
   final (String name, int score) result = ("Ada", 9);
   print("${result.$1}: ${result.$2}");
 }', x.expected_output=NULL,
@@ -24289,7 +24289,7 @@ Topic section to verify: Classes, mixins, extensions and enums — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='class Order {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='class Order {
   Order(this.total);
   final int total;
 }
@@ -24366,7 +24366,7 @@ Topic section to verify: Classes, mixins, extensions and enums — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='class Order {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='class Order {
   Order(this.total);
   final int total;
 }
@@ -24450,7 +24450,7 @@ Topic section to verify: Generics and type system — exact clause/API entry not
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='T first<T>(List<T> values) => values.first;', x.expected_output=NULL,
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='T first<T>(List<T> values) => values.first;', x.expected_output=NULL,
     x.explanation='Generic type parameters and bounds preserve type relationships; runtime reification differs from erased generic systems. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Dart SDK version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
 - Treating compiler acceptance as proof of business-invariant correctness.', x.best_practices='- Pin Dart SDK and record the complete version/build mode before comparing behavior.
@@ -24519,7 +24519,7 @@ Topic section to verify: Generics and type system — exact clause/API entry not
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='T first<T>(List<T> values) => values.first;', x.expected_output=NULL,
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='T first<T>(List<T> values) => values.first;', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
 Add a valid value and a value that should be rejected at compile time or at a runtime validation boundary.
@@ -24605,7 +24605,7 @@ Topic section to verify: Exceptions and asynchronous errors — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='Future<int> loadCount() async {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='Future<int> loadCount() async {
   try {
     return int.parse("not-a-number");
   } on FormatException {
@@ -24686,7 +24686,7 @@ Topic section to verify: Exceptions and asynchronous errors — exact clause/API
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='Future<int> loadCount() async {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='Future<int> loadCount() async {
   try {
     return int.parse("not-a-number");
   } on FormatException {
@@ -24775,7 +24775,7 @@ Topic section to verify: Futures, async/await and streams — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='Future<int> getValue() async {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='Future<int> getValue() async {
   await Future<void>.delayed(Duration.zero);
   return 42;
 }', x.expected_output=NULL,
@@ -24850,7 +24850,7 @@ Topic section to verify: Futures, async/await and streams — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='Future<int> getValue() async {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='Future<int> getValue() async {
   await Future<void>.delayed(Duration.zero);
   return 42;
 }', x.expected_output=NULL,
@@ -24938,7 +24938,7 @@ Topic section to verify: Isolates and concurrency — exact clause/API entry not
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:isolate";
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:isolate";
 
 Future<void> main() async {
   final result = await Isolate.run(() => 42);
@@ -25017,7 +25017,7 @@ Topic section to verify: Isolates and concurrency — exact clause/API entry not
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:isolate";
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:isolate";
 
 Future<void> main() async {
   final result = await Isolate.run(() => 42);
@@ -25103,7 +25103,7 @@ Topic section to verify: Libraries, packages and pub tooling — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:math" as math;
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:math" as math;
 void main() => print(math.sqrt(9));', x.expected_output=NULL,
     x.explanation='Libraries and packages define reusable code; pubspec.yaml records dependencies and SDK constraints. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Dart SDK version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
 - Relying on the current working directory or undeclared global dependencies.
@@ -25174,7 +25174,7 @@ Topic section to verify: Libraries, packages and pub tooling — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='import "dart:math" as math;
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='import "dart:math" as math;
 void main() => print(math.sqrt(9));', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
 Create a small producer module/package and import it using the documented project configuration.
@@ -25257,7 +25257,7 @@ Topic section to verify: Interop, performance and testing — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='void main() {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='void main() {
   print("Codivara");
 }', x.expected_output=NULL,
     x.explanation='Interop and performance depend on compilation target; test and profile the actual target rather than extrapolating from VM behavior. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Dart SDK version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -25330,7 +25330,7 @@ Topic section to verify: Interop, performance and testing — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Dart', x.language_version='Dart 3.x; pin exact Dart SDK and compilation target during verification', x.code_example='void main() {
+    x.code_language='Dart', x.language_version='Dart 3.x; pin SDK and target', x.code_example='void main() {
   print("Codivara");
 }', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -25414,7 +25414,7 @@ Topic section to verify: Relational model, tables and SQL dialects — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.explanation='SQL is declarative: a query describes the desired result and the database optimizer chooses an execution plan. Relational theory and SQL’s bag semantics are not identical. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25487,7 +25487,7 @@ Topic section to verify: Relational model, tables and SQL dialects — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25571,7 +25571,7 @@ Topic section to verify: SELECT, projection, filtering and ordering — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.explanation='SELECT projects expressions from table expressions; WHERE filters rows before grouping and ORDER BY controls presentation order. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25644,7 +25644,7 @@ Topic section to verify: SELECT, projection, filtering and ordering — exact cl
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25728,7 +25728,7 @@ Topic section to verify: NULL semantics and three-valued logic — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.explanation='NULL represents an unknown or missing value and ordinary comparisons with NULL yield UNKNOWN; use IS NULL and explicit three-valued logic. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -25801,7 +25801,7 @@ Topic section to verify: NULL semantics and three-valued logic — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -25887,7 +25887,7 @@ Topic section to verify: Joins, set operations and relationships — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -25964,7 +25964,7 @@ Topic section to verify: Joins, set operations and relationships — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -26050,7 +26050,7 @@ Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.explanation='Aggregate functions operate on groups; COUNT(*) counts rows while COUNT(expr) excludes NULL values, and HAVING filters groups. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -26123,7 +26123,7 @@ Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clau
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -26205,7 +26205,7 @@ Topic section to verify: Subqueries, CTEs and recursive queries — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.explanation='Subqueries can be scalar, row-valued or table-valued; CTEs name query expressions and recursive CTE behavior varies by dialect. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
 - Inferring expected output without executing the exact example.', x.best_practices='- Pin MySQL 8.4 server/client and record the complete version/build mode before comparing behavior.
@@ -26274,7 +26274,7 @@ Topic section to verify: Subqueries, CTEs and recursive queries — exact clause
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
 Trace one ordinary input from start to finish.
@@ -26357,7 +26357,7 @@ Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26432,7 +26432,7 @@ Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API e
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26517,7 +26517,7 @@ Topic section to verify: Constraints, keys and data integrity — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.explanation='Constraints enforce data integrity at the database boundary; primary, unique, foreign-key and check constraints have different purposes. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
@@ -26590,7 +26590,7 @@ Topic section to verify: Constraints, keys and data integrity — exact clause/A
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
@@ -26678,7 +26678,7 @@ Topic section to verify: Transactions, isolation and locking — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26759,7 +26759,7 @@ Topic section to verify: Transactions, isolation and locking — exact clause/AP
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26847,7 +26847,7 @@ Topic section to verify: Indexes, query plans and optimization — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.explanation='Indexes trade write/storage cost for access paths; EXPLAIN output and optimizer choices are database-specific. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -26920,7 +26920,7 @@ Topic section to verify: Indexes, query plans and optimization — exact clause/
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -27010,7 +27010,7 @@ Topic section to verify: Views, procedures, triggers and functions — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27095,7 +27095,7 @@ Topic section to verify: Views, procedures, triggers and functions — exact cla
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27185,7 +27185,7 @@ Topic section to verify: Window functions and analytical queries — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.explanation='Window functions calculate across related rows without collapsing them into one row per group; frames and ordering semantics must be explicit. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -27258,7 +27258,7 @@ Topic section to verify: Window functions and analytical queries — exact claus
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label dialect-specific behavior', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.

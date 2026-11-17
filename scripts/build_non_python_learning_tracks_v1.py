@@ -483,7 +483,7 @@ def build_sql(records):
             lines.extend([
                 'UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id',
                 f"SET x.title={sql_quote(r['title'])}, x.summary={sql_quote(r['summary'])}, x.content_markdown={sql_quote(r['markdown'])},",
-                f"    x.code_language={sql_quote(r['code_language'])}, x.language_version={sql_quote(r['version'])}, x.code_example={sql_quote(r['code'])}, x.expected_output=NULL,",
+                f"    x.code_language={sql_quote(r['code_language'])}, x.language_version={sql_quote(base.DB_LANGUAGE_VERSIONS[r['language']])}, x.code_example={sql_quote(r['code'])}, x.expected_output=NULL,",
                 f"    x.explanation={sql_quote(r['explanation'])}, x.common_mistakes={sql_quote(r['common'])}, x.best_practices={sql_quote(r['best'])},",
                 f"    x.official_source_url={sql_quote(r['source'])}, x.code_sha256={sql_quote(r['code_hash'])}, x.review_status='DRAFT', x.code_verification_status='PENDING', x.status='DRAFT'",
                 f"WHERE l.slug={lang} AND t.slug={topic} AND x.slug={slug} AND x.status='DRAFT' AND x.review_status='DRAFT';",
@@ -495,7 +495,7 @@ def build_sql(records):
                 'UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id',
                 f"SET x.title={sql_quote(r['title'])}, x.summary={sql_quote(r['summary'])}, x.difficulty={sql_quote(r['difficulty'])},",
                 f"    x.estimated_minutes=40, x.prerequisites={sql_quote('Read the companion reference; use the pinned toolchain and a clean local fixture.')}, x.content_markdown={sql_quote(r['markdown'])},",
-                f"    x.code_language={sql_quote(r['code_language'])}, x.language_version={sql_quote(r['version'])}, x.code_example={sql_quote(r['code'])}, x.expected_output=NULL,",
+                f"    x.code_language={sql_quote(r['code_language'])}, x.language_version={sql_quote(base.DB_LANGUAGE_VERSIONS[r['language']])}, x.code_example={sql_quote(r['code'])}, x.expected_output=NULL,",
                 f"    x.walkthrough={sql_quote(r['walkthrough'])}, x.project_exercise={sql_quote(r['exercise'])}, x.official_source_url={sql_quote(r['source'])},",
                 f"    x.code_sha256={sql_quote(r['code_hash'])}, x.review_status='DRAFT', x.code_verification_status='PENDING', x.status='DRAFT'",
                 f"WHERE l.slug={lang} AND t.slug={topic} AND x.slug={slug} AND x.status='DRAFT' AND x.review_status='DRAFT';",
