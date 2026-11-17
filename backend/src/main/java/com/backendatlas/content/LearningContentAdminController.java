@@ -265,12 +265,14 @@ public class LearningContentAdminController {
             String storedHash=(String) content.get("codeSha256");
             if (storedHash==null || !storedHash.equalsIgnoreCase(currentHash))
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Code changed after verification; verify the current code again.");
+            if (!"VERIFIED".equalsIgnoreCase((String) content.get("codeVerificationStatus")))
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "A passing result from the trusted code runner for the current code is required before publication. MANUAL_ATTESTED observations are not sufficient.");
             Integer passing = jdbc.queryForObject("""
                 SELECT COUNT(*) FROM learning_code_verifications
                 WHERE content_type=? AND content_id=? AND code_sha256=? AND execution_status='PASSED' AND exit_code=0
                   AND evidence_origin='TRUSTED_RUNNER' AND runner_id IS NOT NULL AND runner_id<>''
                 """, Integer.class, type, r.contentId(), currentHash);
-            if (passing==null || passing==0 || !"VERIFIED".equalsIgnoreCase((String) content.get("codeVerificationStatus")))
+            if (passing==null || passing==0)
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "A passing result from the trusted code runner for the current code is required before publication. MANUAL_ATTESTED observations are not sufficient.");
             if (content.get("languageVersion")==null || ((String)content.get("languageVersion")).isBlank())
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Specify the compiler, runtime or SQL dialect version before publishing code.");
