@@ -363,6 +363,49 @@ topic_rows={x['slug']:x for x in c_lang['topics']}
 if set(T)!=set(topic_rows): raise SystemExit('C topic set does not match source catalogue')
 
 def esc(s): return s.replace('\\','\\\\').replace("'","''")
+
+def interview_fields(body):
+    """Extract structured fields from the DRAFT interview guide Markdown."""
+    def take(headings, stops, label):
+        candidates = [(body.find(heading), heading) for heading in headings if body.find(heading) >= 0]
+        if not candidates:
+            raise ValueError(f'interview Markdown is missing {label}')
+        position, heading = min(candidates, key=lambda item: item[0])
+        start = position + len(heading)
+        endings = [body.find(stop, start) for stop in stops]
+        endings = [end for end in endings if end >= 0]
+        end = min(endings) if endings else len(body)
+        value = body[start:end].strip()
+        if not value:
+            raise ValueError(f'interview Markdown has an empty {label}')
+        return value
+
+    question = take(('## Interview question\n', '## Core question\n'),
+                    ('## Short answer\n',), 'question')
+    short = take(('## Short answer\n',), ('## Detailed answer\n',), 'short answer')
+    detailed = take(('## Detailed answer\n',),
+                    ('## Example to discuss\n', '## SQL to reason about\n', '## Code to reason about\n'),
+                    'detailed answer')
+    follow = take(('## Follow-up questions\n',),
+                  ('## Evaluation rubric\n', '## Practical scenario\n'), 'follow-up questions')
+    intent = take(('## Evaluation rubric\n',),
+                  ('## Verification and safety gates\n', '## Dialect and safety boundary\n',
+                   '## Source sections checked\n', '## Source sections pending\n',
+                   '## Source research\n', '\n---\nStatus: DRAFT'),
+                  'interviewer intent')
+    fence = chr(96) * 3
+    opening = body.find(fence)
+    if opening < 0:
+        raise ValueError('interview Markdown is missing its code example')
+    language_end = body.find('\n', opening + len(fence))
+    closing = body.find('\n' + fence, language_end + 1)
+    if language_end < 0 or closing < 0:
+        raise ValueError('interview Markdown contains an unterminated code example')
+    code_language = body[opening + len(fence):language_end].strip()
+    code_example = body[language_end + 1:closing].strip()
+    if not code_language or not code_example:
+        raise ValueError('interview Markdown code example is empty')
+    return question, short, detailed, follow, intent, code_language, code_example
 statements=[]; mapping={}; evidence={}
 for slug,item in T.items():
     topic_row=topic_rows[slug]
@@ -379,7 +422,11 @@ for slug,item in T.items():
         (LIB/slug/(kind+'.md')).write_text(body,encoding='utf-8')
         table={'reference':'language_reference_articles','tutorial':'tutorials','interview':'interview_questions'}[kind]
         content_slug={'reference':slug+'-reference','tutorial':slug+'-practical-lab','interview':slug+'-interview'}[kind]
-        statements.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc(item['title'])} — C {kind}', x.content_markdown='{esc(body)}', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='{slug}' AND x.slug='{content_slug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
+        if kind == 'interview':
+            question_text, short_text, detailed_text, follow_text, intent_text, code_language, code_example = interview_fields(body)
+            statements.append(f"UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc(item['title'])} — C interview', x.question_text='{esc(question_text)}', x.short_answer='{esc(short_text)}', x.detailed_answer='{esc(detailed_text)}', x.follow_up_questions='{esc(follow_text)}', x.interviewer_intent='{esc(intent_text)}', x.code_language='{esc(code_language)}', x.code_example='{esc(code_example)}', x.status='DRAFT', x.review_status='DRAFT', x.code_verification_status='PENDING' WHERE l.slug='c' AND t.slug='{slug}' AND x.slug='{content_slug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
+        else:
+            statements.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc(item['title'])} — C {kind}', x.content_markdown='{esc(body)}', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='{slug}' AND x.slug='{content_slug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
         primary=item['refs'][0]
         statements.append(f"UPDATE learning_content_sources s SET s.source_title='{esc(primary[0])}', s.source_url='{esc(primary[1])}', s.source_section_hint='{esc(primary[2])}', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='{kind.upper()}' AND s.content_id=(SELECT id FROM {table} WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='{content_slug}') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';")
     evidence[slug]={'title':item['title'],'code_sha256':hashlib.sha256(code.encode()).hexdigest(),'source_count':len(item['refs']),'verification':'PENDING_LOCAL_COMPILE_AND_TRUSTED_RUNNER'}

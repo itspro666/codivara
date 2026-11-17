@@ -247,6 +247,49 @@ assert len(T) == 12
 def esc_sql(s: str) -> str:
     return s.replace('\\', '\\\\').replace("'", "''")
 
+def interview_fields(body):
+    """Extract structured fields from the DRAFT interview guide Markdown."""
+    def take(headings, stops, label):
+        candidates = [(body.find(heading), heading) for heading in headings if body.find(heading) >= 0]
+        if not candidates:
+            raise ValueError(f'interview Markdown is missing {label}')
+        position, heading = min(candidates, key=lambda item: item[0])
+        start = position + len(heading)
+        endings = [body.find(stop, start) for stop in stops]
+        endings = [end for end in endings if end >= 0]
+        end = min(endings) if endings else len(body)
+        value = body[start:end].strip()
+        if not value:
+            raise ValueError(f'interview Markdown has an empty {label}')
+        return value
+
+    question = take(('## Interview question\n', '## Core question\n'),
+                    ('## Short answer\n',), 'question')
+    short = take(('## Short answer\n',), ('## Detailed answer\n',), 'short answer')
+    detailed = take(('## Detailed answer\n',),
+                    ('## Example to discuss\n', '## SQL to reason about\n', '## Code to reason about\n'),
+                    'detailed answer')
+    follow = take(('## Follow-up questions\n',),
+                  ('## Evaluation rubric\n', '## Practical scenario\n'), 'follow-up questions')
+    intent = take(('## Evaluation rubric\n',),
+                  ('## Verification and safety gates\n', '## Dialect and safety boundary\n',
+                   '## Source sections checked\n', '## Source sections pending\n',
+                   '## Source research\n', '\n---\nStatus: DRAFT'),
+                  'interviewer intent')
+    fence = chr(96) * 3
+    opening = body.find(fence)
+    if opening < 0:
+        raise ValueError('interview Markdown is missing its code example')
+    language_end = body.find('\n', opening + len(fence))
+    closing = body.find('\n' + fence, language_end + 1)
+    if language_end < 0 or closing < 0:
+        raise ValueError('interview Markdown contains an unterminated code example')
+    code_language = body[opening + len(fence):language_end].strip()
+    code_example = body[language_end + 1:closing].strip()
+    if not code_language or not code_example:
+        raise ValueError('interview Markdown code example is empty')
+    return question, short, detailed, follow, intent, code_language, code_example
+
 def slug_for(kind: str, slug: str) -> str:
     return {'reference': f'{slug}-reference', 'tutorial': f'{slug}-practical-lab', 'interview': f'{slug}-interview'}[kind]
 
@@ -297,7 +340,21 @@ for slug,item in T.items():
         path.write_text(text,encoding='utf-8')
         table = {'reference':'language_reference_articles','tutorial':'tutorials','interview':'interview_questions'}[kind]
         source_title,url,section = item['refs'][0]
-        sql.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
+        if kind == 'interview':
+            question, short, detailed, follow, intent, code_language, code_example = interview_fields(text)
+            sql.append(f"""UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
+SET x.title='{esc_sql(title)} — Java interview',
+    x.question_text='{esc_sql(question)}',
+    x.short_answer='{esc_sql(short)}',
+    x.detailed_answer='{esc_sql(detailed)}',
+    x.follow_up_questions='{esc_sql(follow)}',
+    x.interviewer_intent='{esc_sql(intent)}',
+    x.code_language='{esc_sql(code_language)}',
+    x.code_example='{esc_sql(code_example)}',
+    x.status='DRAFT', x.review_status='DRAFT', x.code_verification_status='PENDING'
+WHERE l.slug='java' AND t.slug='{slug}' AND x.slug='{slug_for(kind,slug)}' AND x.status='DRAFT' AND x.review_status='DRAFT';""")
+        else:
+            sql.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='{esc_sql(title)} — Java {kind}',
     x.content_markdown='{esc_sql(text)}',
     x.status='DRAFT', x.review_status='DRAFT'

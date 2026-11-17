@@ -32,6 +32,49 @@ META={
 }
 
 def esc_sql(s): return s.replace('\\','\\\\').replace("'","''")
+
+def interview_fields(body):
+    """Extract structured fields from the DRAFT interview guide Markdown."""
+    def take(headings, stops, label):
+        candidates = [(body.find(heading), heading) for heading in headings if body.find(heading) >= 0]
+        if not candidates:
+            raise ValueError(f'interview Markdown is missing {label}')
+        position, heading = min(candidates, key=lambda item: item[0])
+        start = position + len(heading)
+        endings = [body.find(stop, start) for stop in stops]
+        endings = [end for end in endings if end >= 0]
+        end = min(endings) if endings else len(body)
+        value = body[start:end].strip()
+        if not value:
+            raise ValueError(f'interview Markdown has an empty {label}')
+        return value
+
+    question = take(('## Interview question\n', '## Core question\n'),
+                    ('## Short answer\n',), 'question')
+    short = take(('## Short answer\n',), ('## Detailed answer\n',), 'short answer')
+    detailed = take(('## Detailed answer\n',),
+                    ('## Example to discuss\n', '## SQL to reason about\n', '## Code to reason about\n'),
+                    'detailed answer')
+    follow = take(('## Follow-up questions\n',),
+                  ('## Evaluation rubric\n', '## Practical scenario\n'), 'follow-up questions')
+    intent = take(('## Evaluation rubric\n',),
+                  ('## Verification and safety gates\n', '## Dialect and safety boundary\n',
+                   '## Source sections checked\n', '## Source sections pending\n',
+                   '## Source research\n', '\n---\nStatus: DRAFT'),
+                  'interviewer intent')
+    fence = chr(96) * 3
+    opening = body.find(fence)
+    if opening < 0:
+        raise ValueError('interview Markdown is missing its code example')
+    language_end = body.find('\n', opening + len(fence))
+    closing = body.find('\n' + fence, language_end + 1)
+    if language_end < 0 or closing < 0:
+        raise ValueError('interview Markdown contains an unterminated code example')
+    code_language = body[opening + len(fence):language_end].strip()
+    code_example = body[language_end + 1:closing].strip()
+    if not code_language or not code_example:
+        raise ValueError('interview Markdown code example is empty')
+    return question, short, detailed, follow, intent, code_language, code_example
 def human(slug): return slug.replace('-',' ')
 def focus(title, slug):
     words=title.lower()
@@ -171,7 +214,11 @@ for lang in TRACKS:
             path=lib/slug/(kind+'.md'); path.parent.mkdir(parents=True,exist_ok=True); path.write_text(body,encoding='utf-8')
             table={'reference':'language_reference_articles','tutorial':'tutorials','interview':'interview_questions'}[kind]
             cslug={'reference':slug+'-reference','tutorial':slug+'-practical-lab','interview':slug+'-interview'}[kind]
-            all_sql.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc_sql(title+' — '+name+' '+kind)}', x.content_markdown='{esc_sql(body)}', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='{lang}' AND t.slug='{slug}' AND x.slug='{cslug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
+            if kind == 'interview':
+                question_text, short_text, detailed_text, follow_text, intent_text, code_language, code_example = interview_fields(body)
+                all_sql.append(f"UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc_sql(title+' — '+name+' interview')}', x.question_text='{esc_sql(question_text)}', x.short_answer='{esc_sql(short_text)}', x.detailed_answer='{esc_sql(detailed_text)}', x.follow_up_questions='{esc_sql(follow_text)}', x.interviewer_intent='{esc_sql(intent_text)}', x.code_language='{esc_sql(code_language)}', x.code_example='{esc_sql(code_example)}', x.status='DRAFT', x.review_status='DRAFT', x.code_verification_status='PENDING' WHERE l.slug='{lang}' AND t.slug='{slug}' AND x.slug='{cslug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
+            else:
+                all_sql.append(f"UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='{esc_sql(title+' — '+name+' '+kind)}', x.content_markdown='{esc_sql(body)}', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='{lang}' AND t.slug='{slug}' AND x.slug='{cslug}' AND x.status='DRAFT' AND x.review_status='DRAFT';")
     maps[lang]=lang_map
     counts[lang]={'topicCount':len(topics),'contentRecords':len(topics)*3,'sourcePortalRecords':len(topics),'status':'DRAFT; exact source subsection review pending','records':{s:{'reference_sha256':hashlib.sha256((lib/s/'reference.md').read_bytes()).hexdigest(),'tutorial_sha256':hashlib.sha256((lib/s/'tutorial.md').read_bytes()).hexdigest(),'interview_sha256':hashlib.sha256((lib/s/'interview.md').read_bytes()).hexdigest()} for s in [t['slug'] for t in topics]}}
     for t in row['topics']:

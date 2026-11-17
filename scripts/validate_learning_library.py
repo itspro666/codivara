@@ -67,6 +67,51 @@ def lex_mysql(sql: str) -> tuple[int, int]:
     if statements == 0: fail('no SQL statements found')
     return statements, parens
 
+def split_mysql_statements(sql: str) -> list[str]:
+    """Return SQL statements while respecting strings, identifiers and comments."""
+    statements = []
+    start = 0
+    quote = None
+    i = 0
+    while i < len(sql):
+        ch = sql[i]
+        nxt = sql[i+1] if i+1 < len(sql) else ''
+        if quote:
+            if quote in ("'", '"') and ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                if nxt == quote:
+                    i += 2
+                    continue
+                quote = None
+        else:
+            if ch == '-' and nxt == '-':
+                end = sql.find('\n', i)
+                i = len(sql) if end < 0 else end + 1
+                continue
+            if ch == '/' and nxt == '*':
+                end = sql.find('*/', i+2)
+                if end < 0:
+                    fail('unterminated SQL block comment')
+                i = end + 2
+                continue
+            if ch in ("'", '"', chr(96)):
+                quote = ch
+            elif ch == ';':
+                statement = sql[start:i+1].strip()
+                if statement:
+                    statements.append(statement)
+                start = i + 1
+        i += 1
+    tail = sql[start:].strip()
+    if tail:
+        statements.append(tail)
+    if quote:
+        fail('unterminated SQL quote while splitting migration')
+    return statements
+
+
 def main() -> None:
     manifest = json.loads((ROOT/'content/library-manifest.json').read_text(encoding='utf-8'))
     summary = json.loads((ROOT/'content/generation-summary.json').read_text(encoding='utf-8'))
@@ -218,9 +263,35 @@ def main() -> None:
         draft_set = len(re.findall(r"x\.status='DRAFT'\s*,\s*x\.review_status='DRAFT'", migration_sql))
         draft_where = len(re.findall(r"x\.status='DRAFT'\s+AND\s+x\.review_status='DRAFT'", migration_sql))
         source_updates = len(re.findall(r'UPDATE\s+learning_content_sources\s+s\b', migration_sql, re.I))
+        interview_statements = [
+            statement for statement in split_mysql_statements(migration_sql)
+            if re.search(r'\bUPDATE\s+interview_questions\s+x\b', statement, re.I)
+        ]
+        if len(interview_statements) != expected_per_table:
+            fail(f'{migration_name} interview updates: expected {expected_per_table}, got {len(interview_statements)}')
+        if 'interview_fields(' not in builder_text or 'x.question_text=' not in builder_text:
+            fail(f'{builder_name} must generate structured interview-question fields')
+        required_interview_fields = (
+            'question_text', 'short_answer', 'detailed_answer',
+            'follow_up_questions', 'interviewer_intent', 'code_language',
+            'code_example', 'status', 'review_status', 'code_verification_status',
+        )
+        for index, statement in enumerate(interview_statements, 1):
+            if re.search(r'\bx\.content_markdown\b', statement, re.I):
+                fail(f'{migration_name} interview update {index} writes nonexistent interview_questions.content_markdown')
+            missing_fields = [
+                field for field in required_interview_fields
+                if not re.search(r'\bx\.'+re.escape(field)+r'\s*=', statement, re.I)
+            ]
+            if missing_fields:
+                fail(f'{migration_name} interview update {index} omits structured fields: {missing_fields}')
+            if "x.status='DRAFT'" not in statement or "x.review_status='DRAFT'" not in statement:
+                fail(f'{migration_name} interview update {index} must stay DRAFT-only')
+            if "x.code_verification_status='PENDING'" not in statement:
+                fail(f'{migration_name} interview update {index} must keep embedded code unverified')
         if draft_set != content_updates or draft_where != content_updates or source_updates != expected_source_updates:
             fail(f'{migration_name} draft/source guards mismatch: SET={draft_set}, WHERE={draft_where}, source={source_updates}, content={content_updates}')
-    print('V41/V42/V44/V45/V46 schema guards: all authored content updates use existing columns and remain DRAFT-only')
+    print('V41/V42/V44/V45/V46 schema guards: authored content is DRAFT-only; interview questions use structured schema columns and remain unverified')
 
     v8_path = MIG/'V8__seed_codivara_all_language_content_drafts.sql'
     v8 = v8_path.read_text(encoding='utf-8')
