@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import hmac
 import json
 import os
 import subprocess
@@ -16,7 +15,6 @@ from datetime import datetime, timezone
 
 API = os.environ.get("CODIVARA_API", "http://127.0.0.1:8085")
 WEB = os.environ.get("CODIVARA_WEB", "http://127.0.0.1:3000")
-JWT_SECRET = os.environ["JWT_SECRET"].encode("utf-8")
 ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 RUN_ID = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
@@ -112,17 +110,15 @@ def sql_string(value: str) -> str:
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
-def forge_role(token: str, role: str) -> str:
+def tamper_role_claim(token: str, role: str) -> str:
+    """Change a JWT claim without its signing key; the API must reject the signature."""
     parts = token.split(".")
     if len(parts) != 3:
         raise AssertionError("Application returned a malformed JWT")
     payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
     payload["role"] = role
     encoded = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).rstrip(b"=").decode()
-    unsigned = f"{parts[0]}.{encoded}"
-    signature = hmac.new(JWT_SECRET, unsigned.encode("ascii"), hashlib.sha256).digest()
-    signature_text = base64.urlsafe_b64encode(signature).rstrip(b"=").decode()
-    return f"{unsigned}.{signature_text}"
+    return f"{parts[0]}.{encoded}.{parts[2]}"
 
 
 def assert_security_headers() -> None:
@@ -163,9 +159,15 @@ def auth_and_database_authorization() -> None:
         "slug": f"ci-authorization-{SUFFIX}",
         "description": "Ephemeral Docker integration fixture.",
     }
-    forged = forge_role(token, "ADMIN")
-    status, payload, _ = request("POST", "/api/admin/languages", token=forged, body=unique_lang)
-    expect(status, 403, "forged ADMIN role claim is ignored")
+    tampered = tamper_role_claim(token, "ADMIN")
+    status, _, _ = request("GET", "/api/auth/me", token=tampered)
+    expect(status, 401, "JWT with modified role claim and unchanged signature is rejected")
+
+    # A valid USER token must be authenticated but cannot access ADMIN-only endpoints.
+    # The backend unit test separately verifies a correctly signed ADMIN claim is ignored
+    # when the account's current database role is USER.
+    status, payload, _ = request("POST", "/api/admin/languages", token=token, body=unique_lang)
+    expect(status, 403, "valid USER token cannot invoke administrator endpoint")
 
     # The same already-issued token must pick up a database promotion immediately.
     mysql(f"UPDATE app_users SET role='ADMIN' WHERE id={int(user_id)}")
