@@ -33,7 +33,7 @@ def check(ok: bool, message: str) -> None:
 
 
 def hex_text(value: str) -> str:
-    return "0x" + value.encode("utf-8").hex()
+    return "''" if value == "" else "0x" + value.encode("utf-8").hex()
 
 
 def forbid_release_mutations(sql: str, label: str) -> None:
@@ -58,6 +58,7 @@ for slug in sorted(candidates):
     check(hex_text(slug) in v16, f"V16 contains candidate slug {slug}")
 for title in ("every distinct subset exactly once", "Pairwise-distinct edge weights are sufficient"):
     check(title.lower() in v16.lower() or title.encode("utf-8").hex() in v16, f"V16 documents the {title} draft corrections")
+check("CONVERT(0x USING utf8mb4)" not in v16, "V16 encodes empty strings as valid SQL literals")
 forbid_release_mutations(v16, "V16")
 check("AND e.status='DRAFT'" in v16, "V16 only mutates DRAFT exercise rows")
 check("AND c.status='DRAFT'" in v16, "V16 only mutates DRAFT judge configurations")
