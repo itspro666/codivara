@@ -162,6 +162,6 @@ for row in rows:
     sql += ['UPDATE dsa_exercises e JOIN dsa_topics t ON t.id=e.topic_id',
             f'SET e.solution_markdown={hx(row["solutionMarkdown"])}',
             f'WHERE e.slug={hx(row["slug"])} AND t.slug={hx(row["topic"])}',
-            "  AND e.status='DRAFT' AND e.editorial_status='DRAFT' AND e.source_review_status='PENDING';"]
+            "  AND e.status='DRAFT' AND e.editorial_status='DRAFT' AND EXISTS (SELECT 1 FROM dsa_sources s WHERE s.topic_id=e.topic_id AND s.source_review_status='PENDING');"]
 (ROOT/'backend/src/main/resources/db/migration/V31__deepen_dsa_remaining_exercise_solutions.sql').write_text('\n'.join(sql)+'\n',encoding='utf-8')
 print(f'V31 exercise-quality expansion generated: {len(rows)} topic-specific DRAFT solution workshops')
