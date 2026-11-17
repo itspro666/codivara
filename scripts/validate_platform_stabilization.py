@@ -43,6 +43,14 @@ for fragment, label in [
 ]:
     require("backend/src/main/java/com/backendatlas/security/JwtService.java", fragment, label)
 
+# Stateless API authentication and authorization status semantics.
+for fragment, label in [
+    (".authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))", "unauthenticated requests return 401"),
+    (".accessDeniedHandler((request, response, accessDeniedException)", "authenticated authorization failures use a dedicated 403 handler"),
+    ("response.setStatus(HttpStatus.FORBIDDEN.value())", "authenticated authorization failures return 403"),
+]:
+    require("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", fragment, label)
+
 # Per-request database account state and authority resolution.
 for fragment, label in [
     ("private final AppUserRepository users", "JWT filter depends on account repository"),
