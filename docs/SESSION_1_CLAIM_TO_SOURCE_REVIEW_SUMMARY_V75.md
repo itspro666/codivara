@@ -60,3 +60,42 @@ A focused follow-up pass opened and inspected the current Python 3.15.2 document
 Additional observation: the requested `/library/stdtypes.html` page currently redirects to the canonical `/builtins/stdtypes.html`. The original URL remains reachable, but future source metadata should prefer and record the canonical destination.
 
 **Important:** This pass does not complete the 417-entry gate. Continue with actual page bodies and claim-by-claim support checks. Correct the Data Structures section-label drift and add an authoritative style source for the parentheses/readability recommendation before considering those specific mappings resolved. No learning content was published.
+
+
+### Additional source-body verification batch 2 — 2026-11-19
+
+Inspected the following 10 mapped source entries (Python track), all of which previously carried MAPPED_NOT_BODY_VERIFIED:
+
+| Source entry | URL | Body-level observations |
+|---|---|---|
+| python-classes-data-model-and-object-protocols-S2 | https://docs.python.org/3.15/tutorial/classes.html | Python 3.15.2 Classes tutorial body opened. Covers class objects, instances, inheritance and examples; combine with Data Model source for detailed object protocol claims. |
+| python-exceptions-context-managers-and-resource-handling-S1 | https://docs.python.org/3.15/reference/compound_stmts.html | Compound-statements body opened; confirms try and with syntax/semantics and the referenced compound statement sections. |
+| python-exceptions-context-managers-and-resource-handling-S2 | https://docs.python.org/3.15/library/exceptions.html | Body opened; current canonical destination is /3.15/library/exceptions.html resolving to the built-in exceptions section. Relevant hierarchy and exception behavior sections are present. |
+| python-exceptions-context-managers-and-resource-handling-S3 | https://docs.python.org/3.15/library/contextlib.html | Body opened; documents context-manager utilities including AbstractContextManager, contextmanager and cleanup patterns. |
+| python-generators-coroutines-and-asynchronous-i-o-S1 | https://docs.python.org/3.15/reference/expressions.html | Previously opened in Batch 1; exact generator/yield expressions sections were located. This entry's page-body state is now verified, but detailed claims still require anchor-to-claim reconciliation. |
+| python-generators-coroutines-and-asynchronous-i-o-S2 | https://docs.python.org/3.15/reference/compound_stmts.html | Previously opened in Batch 1/2; async function/compound statement sections are present. |
+| python-generators-coroutines-and-asynchronous-i-o-S3 | https://docs.python.org/3.15/library/asyncio.html | Body opened; current asyncio library reference provides coroutine/task/event-loop APIs and examples. |
+| python-typing-descriptors-and-metaprogramming-S2 | https://docs.python.org/3.15/library/typing.html | Body opened; states annotations/type hints are not enforced by the Python runtime. |
+| python-concurrency-threads-processes-and-asyncio-S1 | https://docs.python.org/3.15/library/threading.html | Body opened; documents threads, Thread objects, synchronization and the current implementation/version caveats. |
+| python-concurrency-threads-processes-and-asyncio-S2 | https://docs.python.org/3.15/library/multiprocessing.html | Body opened; documents subprocess-style process parallelism and start-method behavior. Keep Python-version/platform differences explicit; Python 3.15 documentation describes platform-specific defaults and GIL caveats. |
+
+### Additional source-body verification batch 3 — 2026-11-19
+
+Inspected 10 more mapped source entries (Python/JavaScript), all previously marked MAPPED_NOT_BODY_VERIFIED:
+
+| Source entry | URL | Body-level observations |
+|---|---|---|
+| python-concurrency-threads-processes-and-asyncio-S3 | https://docs.python.org/3.15/library/asyncio.html | Same asyncio page body opened in Batch 2; this is a distinct mapped source entry but not a distinct page fetch. |
+| python-packaging-testing-profiling-and-performance-S1 | https://packaging.python.org/en/latest/ | Python Packaging User Guide body opened; covers packaging workflow, projects, distribution/build and installation guidance. Versioned page content may evolve; retain page/version date when reviewing exact claims. |
+| python-packaging-testing-profiling-and-performance-S2 | https://docs.python.org/3.15/library/unittest.html | Python 3.15.2 unittest reference body opened; documents fixtures, test cases, suites, runners and assertions. |
+| python-packaging-testing-profiling-and-performance-S3 | https://docs.python.org/3.15/library/profiling.tracing.html | Body opened; Python 3.15 tracing profiler reference is present. Verify availability/version scope before using it as a general older-Python claim. |
+| python-packaging-testing-profiling-and-performance-S4 | https://docs.python.org/3.15/library/profiling.sampling.html | Body opened; Python 3.15 sampling profiler reference is present. This feature is version-specific; keep version scope explicit. |
+| javascript-ecmascript-overview-and-execution-contexts-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Language_overview | MDN body was already opened in the preceding audit pass; confirms JavaScript language overview and execution/runtime context. |
+| javascript-values-types-coercion-and-equality-S1 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types | MDN grammar/types page was opened in the preceding pass; supports variable declarations, value types, scopes and coercion concepts. |
+| javascript-values-types-coercion-and-equality-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness | MDN equality page opened; documents equality comparisons and sameness (===, ==, Object.is) distinctions. |
+| javascript-bindings-scope-and-control-flow-S1 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types | Same grammar/types page already opened in the preceding pass; relevant to declarations, scope and binding. |
+| javascript-bindings-scope-and-control-flow-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements | MDN statements/declarations page opened and its content updated 2026-11-17; distinguishes statements/declarations and describes block-scoped bindings. |
+
+**Node.js ESM mapping note (next batch):** the next entry javascript-modules-and-module-resolution-S2 points to https://nodejs.org/docs/latest-v22.x/api/esm.html, which the page reader could not access. An official, version-pinned Node.js v22.23.0 ESM documentation page was found at https://nodejs.org/download/release/v22.23.0/docs/api/esm.html. Verify that permalink and update the source mapping to the pinned release if it accurately matches the intended Node.js version; do not silently treat the inaccessible alias as verified.
+
+**Cumulative incremental status:** 30 of 417 source entries previously marked MAPPED_NOT_BODY_VERIFIED now have a page-body inspection recorded (including distinct source entries that share a URL); **387 entries remain**. This is page-body retrieval/section inspection, not completed independent claim-level fact-checking. Exact claim support, mismatched anchors, version scope and legal/editorial approvals remain separate gates. All educational records remain DRAFT / NOT_PUBLISHED.
