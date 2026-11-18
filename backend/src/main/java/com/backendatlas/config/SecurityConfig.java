@@ -42,7 +42,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/register", "/api/auth/login", "/api/catalog/**", "/api/questions/**", "/api/learning-content/**", "/actuator/health", "/actuator/health/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/dsa/categories", "/api/dsa/topics", "/api/dsa/topics/*", "/api/dsa/exercises/*/judge-config").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/dsa/categories", "/api/dsa/topics").permitAll()
+                        // Detailed DSA lessons, exercises and judge configuration are learner practice resources.
+                        // Require a valid account session before exposing problem statements or runner metadata.
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // Operational details and metrics are not needed by ordinary learner accounts.
                         .requestMatchers("/actuator/info", "/actuator/metrics", "/actuator/metrics/**").hasRole("ADMIN")
