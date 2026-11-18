@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, Clock3, Code2, ExternalLink, FileQuestion, Flag, LockKeyhole, PlayCircle, ShieldCheck, Target } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { get, post, put } from '../lib/api'
 import { ErrorBanner, LoadingState } from '../components/Ui'
@@ -43,6 +43,7 @@ function parseHints(value: Exercise['hints']): string[] {
 
 export default function DsaTopicPage() {
   const { slug = '' } = useParams()
+  const location = useLocation()
   const { user } = useAuth()
   const isAdmin = user?.role === 'ADMIN'
   const [topic, setTopic] = useState<Topic | null>(null)
@@ -89,6 +90,12 @@ export default function DsaTopicPage() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [slug, isAdmin, refreshKey])
+
+  useEffect(() => {
+    if (!topic || !location.hash) return
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [topic, location.hash])
 
   const attemptedIds = useMemo(() => new Set(attempts.filter(item => item.attemptCount > 0 || item.attemptStatus).map(item => item.exerciseId)), [attempts])
   const judgeSummary = useMemo(() => ({ submitted: attempts.filter(item => (item.judgeSubmissionCount || 0) > 0).length, accepted: attempts.filter(item => (item.acceptedSubmissionCount || 0) > 0).length }), [attempts])
