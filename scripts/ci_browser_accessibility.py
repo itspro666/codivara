@@ -27,7 +27,7 @@ EMAIL = os.environ.get(
 PASSWORD = os.environ.get("CODIVARA_E2E_PASSWORD", "CI-E2E-Password#2026")
 DISPLAY_NAME = f"Codivara E2E {RUN_ID}"
 ARTIFACT_DIR = Path(os.environ.get("CODIVARA_ARTIFACT_DIR", "browser-acceptance-artifacts"))
-AXE_SCRIPT = Path(__file__).resolve().parents[1] / "frontend" / "node_modules" / "axe-core" / "axe.min.js"
+AXE_SCRIPT_URL = f"{WEB}/__ci_axe.min.js"
 ACCESSIBILITY_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
@@ -39,9 +39,9 @@ def check(condition: bool, message: str) -> None:
 
 def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]]) -> None:
     """Run axe-core WCAG A/AA rules and fail on serious or critical violations."""
-    if not AXE_SCRIPT.is_file():
-        raise FileNotFoundError(f"axe-core browser bundle not found: {AXE_SCRIPT}")
-    page.add_script_tag(path=str(AXE_SCRIPT))
+    # Load axe as a same-origin static asset. The application CSP intentionally
+    # blocks inline scripts, so do not weaken CSP or inject an inline bundle.
+    page.add_script_tag(url=AXE_SCRIPT_URL)
     result = page.evaluate(
         """async (tags) => {
           const result = await window.axe.run(document, {
