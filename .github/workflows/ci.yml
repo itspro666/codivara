@@ -268,16 +268,6 @@ jobs:
           set -euo pipefail
           docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json > "$RUNNER_TEMP/codivara-production-compose.json"
           python scripts/validate_production_compose_network_v88.py --rendered-config "$RUNNER_TEMP/codivara-production-compose.json"
-      - name: Build and start full Docker Compose stack
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Disable the backend restart loop in CI so the original Flyway error
-          # remains visible in the container log if initial schema migration fails.
-          printf 'services:\n  backend:\n    restart: "no"\n' > "$RUNNER_TEMP/codivara-no-restart.yml"
-          docker compose -f docker-compose.yml -f "$RUNNER_TEMP/codivara-no-restart.yml" up --build -d
-      - name: Run integration assertions
-        run: python3 scripts/ci_docker_integration.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -290,7 +280,20 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Install pinned axe-core scanner without changing project manifests
         working-directory: frontend
-        run: npm install --no-save --no-package-lock --ignore-scripts axe-core@4.14.1
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts axe-core@4.14.1
+          mkdir -p public
+          cp node_modules/axe-core/axe.min.js public/__ci_axe.min.js
+      - name: Build and start full Docker Compose stack
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Disable the backend restart loop in CI so the original Flyway error
+          # remains visible in the container log if initial schema migration fails.
+          printf 'services:\n  backend:\n    restart: "no"\n' > "$RUNNER_TEMP/codivara-no-restart.yml"
+          docker compose -f docker-compose.yml -f "$RUNNER_TEMP/codivara-no-restart.yml" up --build -d
+      - name: Run integration assertions
+        run: python3 scripts/ci_docker_integration.py
       - name: Run real-browser learner journeys and WCAG accessibility checks
         env:
           CODIVARA_WEB: http://127.0.0.1:3000
