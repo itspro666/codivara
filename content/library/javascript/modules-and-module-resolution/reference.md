@@ -43,9 +43,9 @@ Node's ESM resolution requires explicit relative file extensions and follows Nod
 
 ## Source sections checked
 - [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) — Exporting, importing, module scope and module graph.
-- [Modules: ECMAScript modules](https://nodejs.org/docs/latest-v22.x/api/esm.html) — Node.js v22 ESM enabling, import specifiers, file URLs and resolution.
+- [Modules: ECMAScript modules](https://nodejs.org/download/release/v22.23.0/docs/api/esm.html) — Node.js v22.23.0 ESM enabling, import specifiers, mandatory file extensions, file URLs and resolution algorithm.
 
-Source edition: ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific. Sources accessed: 2026-11-15. Source mapping is complete for this topic; independent editorial approval and trusted execution remain pending.
+Source edition: ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific. Sources re-opened and checked: 2026-11-19. The Node.js source uses a version-pinned v22.23.0 release URL. Source mapping is complete for this topic; independent editorial approval and trusted execution remain pending.
 
 
 ---
