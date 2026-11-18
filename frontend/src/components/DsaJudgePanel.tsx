@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import { AlertCircle, CheckCircle2, Clock3, Code2, Cpu, LoaderCircle, Play, RotateCcw, ShieldCheck, XCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { get, post } from '../lib/api'
@@ -95,7 +95,7 @@ export default function DsaJudgePanel({ exerciseId }: { exerciseId: number }) {
     setError('')
   }
 
-  const handleEditorKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleEditorKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Tab') {
       event.preventDefault()
       const target = event.currentTarget
