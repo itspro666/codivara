@@ -7,8 +7,8 @@
 **Last reviewed:** 2026-11-19  
 **Repository:** `itspro666/codivara`  
 **Working branch:** `feature/futuristic-learning-workspace`  
-**Last known branch commit:** `799b1b1d442f0523a1e22a3e745a71c0933a9e4d`  
-**Latest known hosted workflow:** run #111, ID `44390784993`, on the commit above. Four of five jobs were successful; Docker integration/browser acceptance was still in progress at the last check. Re-check the live run before relying on this status: https://github.com/itspro666/codivara/actions/runs/44390784993
+**Latest observed branch head:** `0e26683137a86f0215fb8ae23320ed3192e8e3af`  
+**Latest observed hosted workflow:** run #117, ID `44394210323`, on the head above. Four of five jobs passed; Docker integration/security/browser acceptance remained in progress at the last check. Re-check before relying on this status: https://github.com/itspro666/codivara/actions/runs/44394210323
 
 ## 1. Release decision and scope
 
@@ -85,7 +85,7 @@ The following areas already exist in the repository. Future agents should inspec
 
 | Status | Requirement / acceptance criteria | Evidence / notes |
 |---|---|---|
-| [ ] | Re-check latest hosted workflow on the current branch head. Confirm all five required jobs completed successfully. | Latest known run #111 / ID 44390784993: four jobs passed; Docker/browser job was still running at last check. Re-check live. |
+| [ ] | Re-check latest hosted workflow on the current branch head. Confirm all five required jobs completed successfully. | 2026-11-19: run #117 / ID 44394210323 on head 0e26683137a86f0215fb8ae23320ed3192e8e3af. Backend, content, frontend and isolated-runner jobs passed; Docker integration/browser job was still in progress. No full-green claim. |
 | [ ] | Review Docker integration/security smoke-test logs and confirm authentication, authorization, account isolation, publication gates, DSA API boundaries, hidden-test privacy and runner fail-closed assertions all pass. | Do not infer this from other jobs. |
 | [ ] | Review Playwright browser journey, screenshots, trace and axe report. Confirm registration/login deep-link return, protected routes, DSA navigation, USER/admin separation, logout/login, mobile navigation and persisted theme behavior. | Browser acceptance must use the actual running Docker application, not mocked API responses. |
 | [ ] | Confirm zero uncaught browser-console errors and no CSP errors on all tested routes. | V97 specifically moved theme bootstrap to a same-origin external asset and made console errors fail acceptance. |
@@ -159,8 +159,8 @@ Detailed technical contract and deployment instructions: `runner/README.md`, `do
 
 | Status | Requirement / acceptance criteria | Evidence / notes |
 |---|---|---|
-| [ ] | Verify the actual page body for each of the 417 mapped-but-not-body-verified language-reference source entries. Confirm the cited section supports the specific claim. | V75 source mapping records 524 entries total; 417 need body verification. |
-| [ ] | Resolve the three partial-access warnings and one cached-version mismatch. | Record replacement/current authoritative source and version. |
+| [ ] | Verify the actual page body for each of the 417 mapped-but-not-body-verified language-reference source entries. Confirm the cited section supports the specific claim. | V75 baseline: 417 pending. Incremental pass 2026-11-19 opened 10 entries across 7 unique Python 3.15.2 URLs; 407 remain. One stale section map found (Python Data Structures: catalogue §5.5/§5.6 vs current page §5.4/§5.5); the readability recommendation also needs a style-guide source. Details: docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_SUMMARY_V75.md. |
+| [ ] | Resolve the three partial-access warnings and one cached-version mismatch. | Also reconcile the Python Data Structures section-label drift and use canonical redirected source URLs where appropriate; see the incremental V75 summary. |
 | [ ] | Re-check redirects, availability, edition/version/platform scope and source section for all reference citations. | A URL/section mapping alone is not proof of claim support. |
 | [ ] | Complete independent claim-level technical review for all 180 language-reference records. | V75 maps 867 claims but is author-side mapping, not independent approval. |
 | [ ] | Complete separate claim-level review for all 180 tutorial records. | No equivalent completed review is claimed. |
