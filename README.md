@@ -3,6 +3,10 @@
 **The Universe of Programming Knowledge.**  
 *Learn. Practice. Build. Master.*
 
+## Production readiness — read before contributing
+
+**All future developers and AI agents must read [`docs/PRODUCTION_READINESS_MASTER_CHECKLIST.md`](docs/PRODUCTION_READINESS_MASTER_CHECKLIST.md) before starting work.** It is the single source of truth for remaining release requirements, completion status, evidence and next tasks. Update its checkboxes with verifiable evidence whenever a requirement is completed. Do not repeat completed work, add unrelated features, publish draft content or enable the code runner before its release gates pass.
+
 Codivara is an expandable developer-learning platform. Its existing interview-preparation workspace remains available, while the learning architecture adds a source-led catalogue for 15 programming languages and keeps three educational content domains independent: Programming Language Reference, Practical Tutorials, and Interview Preparation.
 
 ## Current Session 1 learning-content and release status (V75/V97 browser acceptance)
