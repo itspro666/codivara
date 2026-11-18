@@ -79,7 +79,7 @@ export default function DsaJudgePanel({ exerciseId }: { exerciseId: number }) {
 
   const languageNames = useMemo(() => ({ python: 'Python', java: 'Java', cpp: 'C++', javascript: 'JavaScript' } as Record<string, string>), [])
   const sourceBytes = useMemo(() => utf8ByteLength(source), [source])
-  const lineCount = useMemo(() => source.split('\\n').length, [source])
+  const lineCount = useMemo(() => source.split('\n').length, [source])
 
   const changeLanguage = (value: string) => {
     const nextSource = sourceByLanguage[value] ?? STARTERS[value] ?? ''
