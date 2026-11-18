@@ -231,7 +231,9 @@ for path, fragments in {
 
 require(".github/workflows/ci.yml", "python scripts/verify_dsa_implementations.py", "CI executes all language-specific DSA samples")
 require(".github/workflows/ci.yml", "python scripts/validate_dsa_platform.py", "CI validates DSA publication and schema contracts")
-require("scripts/ci_docker_integration.py", "DSA public catalog hides unpublished lessons and exercises", "Docker integration checks DSA draft privacy")
+require("scripts/ci_docker_integration.py", "authenticated DSA catalog hides unpublished lessons and exercises", "Docker integration checks DSA draft privacy")
+require("scripts/ci_docker_integration.py", "DSA practice and learner data reject unauthenticated requests", "Docker integration checks account-required DSA practice endpoints")
+require("scripts/ci_docker_integration.py", "unauthenticated user cannot view reviewed judge contract", "Docker integration checks judge configuration authentication")
 require("scripts/ci_docker_integration.py", "DSA source review and editorial publication gates", "Docker integration checks DSA review gates")
 require("scripts/ci_docker_integration.py", "DSA progress and self-reported attempts are account-scoped", "Docker integration checks DSA learner state")
 require("scripts/ci_docker_integration.py", "progress reset left a contradictory completion flag", "Docker integration checks progress state transitions")
