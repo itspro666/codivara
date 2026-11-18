@@ -92,8 +92,7 @@ def verify_auth_fields(page: Page) -> None:
     expect(page.get_by_label("Password")).to_be_visible()
 
 
-def run_browser_acceptance(browser: Browser) -> tuple[list[dict[str, Any]], list[str]]:
-    reports: list[dict[str, Any]] = []
+def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> list[str]:
     page_errors: list[str] = []
     context = browser.new_context(
         viewport={"width": 1440, "height": 1000},
@@ -199,7 +198,7 @@ def main() -> int:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             try:
-                reports, _ = run_browser_acceptance(browser)
+                run_browser_acceptance(browser, reports)
             finally:
                 browser.close()
     except Exception:
