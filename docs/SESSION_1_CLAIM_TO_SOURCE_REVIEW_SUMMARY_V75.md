@@ -38,3 +38,25 @@
 - `TOPIC_SOURCE_BUNDLE_FALLBACK` claims are linked to the complete curated source set for their topic; a single-source clause match was not asserted.
 - This is not independent editorial or legal approval.
 - All 540 learning records remain `DRAFT` and `NOT_PUBLISHED` pending the user’s manual review.
+
+
+## Incremental source-body verification — 2026-11-19
+
+A focused follow-up pass opened and inspected the current Python 3.15.2 documentation bodies for **10 of the 417** entries previously marked `MAPPED_NOT_BODY_VERIFIED` (10 source entries across 7 unique URLs). This is page-body access evidence, not independent editorial approval or a claim that every mapped factual statement is fully supported. Remaining entries: **407**.
+
+| Source entry | Section inspected | Result / scope note |
+|---|---|---|
+| `python-getting-started-and-execution-S2` | Tutorial §2.1, Invoking the Interpreter | Body opened. Supports interpreter invocation, interactive/script execution and command options; execution-frame semantics remain primarily supported by the already-opened Execution Model source. |
+| `python-names-objects-and-built-in-types-S2` | Built-in Types: truth testing, comparisons, sequences | Body opened. Supports built-in behavior, comparison/identity, truth testing and mutability; it is not the primary source for names being bound to objects. |
+| `python-expressions-operators-and-control-flow-S1` | Expressions: comparisons and Boolean operations | Body opened. Confirms chained comparisons and short-circuit/value-returning `and`/`or`. The readability recommendation about adding parentheses is editorial guidance and needs an appropriate style-guide source, not just the language reference. |
+| `python-expressions-operators-and-control-flow-S2` | Compound statements: `if`, `while`, `for` | Body opened; control-flow section present. |
+| `python-functions-scope-and-closures-S1` | Compound statements §8.7, Function definitions | Body opened. Confirms defining a function binds a function object and does not execute its body until called. Scope/closure claims also rely on the separate Execution Model source. |
+| `python-collections-comprehensions-and-iterators-S1` | Tutorial: Data Structures | Body opened. **Section-label drift found:** catalogue lists §5.5 Sets / §5.6 Dictionaries, while the currently served Python 3.15.2 tutorial uses §5.4 Sets / §5.5 Dictionaries. The mapping needs its section labels corrected. |
+| `python-collections-comprehensions-and-iterators-S2` | Expressions: displays/comprehensions | Body opened; confirm exact list-comprehension and generator-expression anchors during the detailed claim pass. |
+| `python-collections-comprehensions-and-iterators-S3` | Built-in Types: sequence types | Body opened; supports sequence behavior. |
+| `python-modules-packages-and-import-system-S1` | The import system | Body opened. Confirms import search, module creation/loading and name binding behavior. |
+| `python-modules-packages-and-import-system-S2` | Tutorial: Modules | Body opened. Confirms modules as files containing definitions/statements and their use through imports. |
+
+Additional observation: the requested `/library/stdtypes.html` page currently redirects to the canonical `/builtins/stdtypes.html`. The original URL remains reachable, but future source metadata should prefer and record the canonical destination.
+
+**Important:** This pass does not complete the 417-entry gate. Continue with actual page bodies and claim-by-claim support checks. Correct the Data Structures section-label drift and add an authoritative style source for the parentheses/readability recommendation before considering those specific mappings resolved. No learning content was published.
