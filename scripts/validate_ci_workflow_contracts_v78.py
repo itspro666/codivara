@@ -51,6 +51,12 @@ def main() -> None:
           'CI does not delete Docker volumes')
     check('needs: [content-validation, backend, frontend, runner-validation]' in text,
           'Docker integration waits for all prerequisite jobs')
+    check('python3 scripts/ci_browser_accessibility.py' in text
+          and 'playwright==1.65.2' in text
+          and 'axe-core@4.14.1' in text,
+          'pinned real-browser and WCAG accessibility acceptance runs in Docker CI')
+    check('scripts/ci_browser_accessibility.py' in script_refs,
+          'browser acceptance script is tracked by the workflow reference audit')
 
     print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
     print('Static workflow inspection only; GitHub-hosted job execution is separate.')
