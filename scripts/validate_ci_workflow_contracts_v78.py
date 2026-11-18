@@ -66,6 +66,23 @@ def main() -> None:
           and 'page.add_script_tag(url=AXE_SCRIPT_URL)' in test_script,
           'axe-core is served same-origin before Docker build without weakening the CSP')
 
+    layout = (ROOT / 'frontend/src/components/AppLayout.tsx').read_text(encoding='utf-8')
+    styles = (ROOT / 'frontend/src/styles.css').read_text(encoding='utf-8')
+    check('role="combobox"' in layout
+          and 'aria-autocomplete="list"' in layout
+          and 'aria-haspopup="listbox"' in layout
+          and 'aria-controls="global-search-suggestions"' in layout
+          and 'role="listbox"' in layout
+          and 'aria-label="Search suggestions"' in layout
+          and 'hidden={!(searchFocused && searchSuggestions.length > 0)}' in layout,
+          'global search exposes a valid combobox and persistently controlled listbox')
+    check('--muted:#5f6b80' in styles
+          and ':root:not([data-theme="dark"]) .main-shell .section-eyebrow' in styles
+          and ':root:not([data-theme="dark"]) .question-card p' in styles
+          and ':root:not([data-theme="dark"]) .dsa-topic-card > p' in styles
+          and ':root:not([data-theme="dark"]) .dsa-integrity-note p' in styles,
+          'light-theme dashboard and DSA text use corrected high-contrast colors')
+
     print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
     print('Static workflow inspection only; GitHub-hosted job execution is separate.')
 
