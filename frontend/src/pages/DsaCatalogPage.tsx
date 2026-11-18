@@ -76,7 +76,7 @@ export default function DsaCatalogPage() {
       eyebrow="DATA STRUCTURES & ALGORITHMS"
       title="Build problem-solving depth."
       description="A structured path from complexity analysis to core data structures and algorithmic patterns—with interactive traces, exercises, interview reasoning, and language-aware examples."
-      actions={<span className="dsa-release-pill"><Workflow size={14} /> Learning path · First release</span>}
+      actions={<div className="dsa-heading-actions"><span className="dsa-release-pill"><Workflow size={14} /> Learning path · First release</span><Link className="button button-primary" to="/dsa/problems">Explore problems <ArrowRight size={14}/></Link></div>}
     />
     {error && <ErrorBanner message={error} />}
 
