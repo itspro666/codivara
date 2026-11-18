@@ -695,3 +695,52 @@
 .dsa-judge-editor{scrollbar-width:thin;scrollbar-color:#53617b #111c31}
 .dsa-exercise-card[id^="exercise-"]{scroll-margin-top:105px}
 @media(max-width:560px){.dsa-judge-actions{align-items:stretch;flex-direction:column}.dsa-judge-actions>span{max-width:none}.dsa-judge-editor-buttons{width:100%}.dsa-judge-editor-buttons .button{flex:1}}
+
+/* Focused DSA problem statement hierarchy */
+.dsa-problem-statement {
+  margin: 1.1rem 0 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border, rgba(148, 163, 184, .2));
+  border-left: 3px solid var(--accent, #7c8cff);
+  border-radius: 12px;
+  background: var(--surface-soft, rgba(148, 163, 184, .045));
+}
+.dsa-problem-statement h5,
+.dsa-problem-detail b {
+  display: block;
+  margin: 0 0 .55rem;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.dsa-problem-statement p {
+  margin: 0;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dsa-problem-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: .8rem 0 1rem;
+}
+.dsa-problem-detail {
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--border, rgba(148, 163, 184, .2));
+  border-radius: 10px;
+  background: var(--surface-soft, rgba(148, 163, 184, .035));
+}
+.dsa-problem-detail span {
+  display: block;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .dsa-problem-details { grid-template-columns: minmax(0, 1fr); }
+  .dsa-problem-statement { padding: .9rem; }
+}
+
