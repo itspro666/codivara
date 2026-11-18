@@ -140,7 +140,7 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         expect(page.get_by_label("Search DSA topics")).to_be_visible()
         scan_accessibility(page, "dsa-catalog", reports)
         page.keyboard.press("/")
-        search = page.get_by_role("textbox", name="Search all Codivara content")
+        search = page.get_by_role("combobox", name="Search all Codivara content")
         expect(search).to_be_focused()
         page.keyboard.press("Escape")
         check(True, "DSA navigation and slash-key global-search shortcut work")

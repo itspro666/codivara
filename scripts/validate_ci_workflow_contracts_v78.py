@@ -76,6 +76,8 @@ def main() -> None:
           and 'aria-label="Search suggestions"' in layout
           and 'hidden={!(searchFocused && searchSuggestions.length > 0)}' in layout,
           'global search exposes a valid combobox and persistently controlled listbox')
+    check('get_by_role("combobox", name="Search all Codivara content")' in test_script,
+          'browser keyboard-shortcut acceptance locates the accessible search combobox role')
     check('--muted:#5f6b80' in styles
           and ':root:not([data-theme="dark"]) .main-shell .section-eyebrow' in styles
           and ':root:not([data-theme="dark"]) .question-card p' in styles
