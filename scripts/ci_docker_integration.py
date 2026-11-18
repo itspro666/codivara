@@ -315,11 +315,29 @@ def dsa_learning_and_progress() -> None:
     if len(categories) != 8 or sum(len(category.get("topics", [])) for category in categories) != 36:
         raise AssertionError("DSA category/topic inventory differs from the release manifest")
 
-    status, topic, _ = request("GET", "/api/dsa/topics/arrays")
-    expect(status, 200, "public DSA topic outline")
-    if topic.get("lesson") or topic.get("exercises") or topic.get("interviewQuestions") or topic.get("implementations") or topic.get("sources"):
-        raise AssertionError("Unreviewed DSA draft content leaked through the learner API")
-    print("PASS DSA public catalog hides unpublished lessons and exercises")
+    # Only the category/topic index is public. Detailed lessons, problem statements,
+    # judge metadata and learner activity are account-protected resources.
+    status, _, _ = request("GET", "/api/dsa/topics/arrays")
+    expect(status, 401, "detailed DSA topic requires authentication")
+    status, _, _ = request("GET", "/api/dsa/exercises")
+    expect(status, 401, "DSA problem catalogue requires authentication")
+    status, _, _ = request("GET", "/api/dsa/progress")
+    expect(status, 401, "DSA learner progress requires authentication")
+    status, _, _ = request("GET", "/api/dsa/topics/arrays/exercise-attempts")
+    expect(status, 401, "DSA exercise attempts require authentication")
+    status, _, _ = request("GET", "/api/dsa/exercises/1/judge-config")
+    expect(status, 401, "DSA judge configuration requires authentication")
+    status, _, _ = request("POST", "/api/dsa/exercises/1/submissions", body={
+        "language": "python", "sourceCode": "print(1)\\n",
+    })
+    expect(status, 401, "DSA code submission requires authentication")
+    status, _, _ = request("POST", "/api/dsa/exercises/1/attempt", body={"notes": "guest"})
+    expect(status, 401, "DSA exercise attempt requires authentication")
+    status, _, _ = request("PUT", "/api/dsa/topics/arrays/progress", body={"status": "COMPLETED"})
+    expect(status, 401, "DSA progress mutation requires authentication")
+    status, _, _ = request("GET", "/api/dsa/exercises/1/solution")
+    expect(status, 401, "DSA guided solution requires authentication")
+    print("PASS DSA practice and learner data reject unauthenticated requests")
 
     status, result, _ = request("POST", "/api/auth/login", body={
         "email": ADMIN_EMAIL,
@@ -327,6 +345,12 @@ def dsa_learning_and_progress() -> None:
     })
     expect(status, 200, "administrator login for DSA publication review")
     admin_token = result["accessToken"]
+
+    status, topic, _ = request("GET", "/api/dsa/topics/arrays", token=admin_token)
+    expect(status, 200, "authenticated DSA topic outline")
+    if topic.get("lesson") or topic.get("exercises") or topic.get("interviewQuestions") or topic.get("implementations") or topic.get("sources"):
+        raise AssertionError("Unreviewed DSA draft content leaked through the learner API")
+    print("PASS authenticated DSA catalog hides unpublished lessons and exercises")
 
     status, review, _ = request("GET", "/api/admin/dsa/topics/arrays/review", token=admin_token)
     expect(status, 200, "administrator DSA draft review preview")
@@ -371,8 +395,8 @@ def dsa_learning_and_progress() -> None:
             or published.get("interviewQuestionsPublished") != 1 or published.get("codeImplementationsPublished") != 0):
         raise AssertionError(f"Unexpected DSA publication counts: {published!r}")
 
-    status, learner_topic, _ = request("GET", "/api/dsa/topics/arrays")
-    expect(status, 200, "published DSA content becomes visible")
+    status, learner_topic, _ = request("GET", "/api/dsa/topics/arrays", token=admin_token)
+    expect(status, 200, "published DSA content becomes visible to authenticated learner")
     if not learner_topic.get("lesson") or len(learner_topic.get("exercises", [])) != 2 or len(learner_topic.get("interviewQuestions", [])) != 1:
         raise AssertionError("Reviewed DSA teaching resources did not become visible")
     if learner_topic.get("implementations"):
@@ -449,8 +473,10 @@ def dsa_learning_and_progress() -> None:
         "reviewNotes": "CI fixture verifies the judge contract, approved public examples and hidden test gate.",
     })
     expect(status, 200, "admin activates DSA judge after required testcase review")
-    status, public_judge, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/judge-config")
-    expect(status, 200, "learner can view reviewed public judge contract")
+    status, _, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/judge-config")
+    expect(status, 401, "unauthenticated user cannot view reviewed judge contract")
+    status, public_judge, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/judge-config", token=admin_token)
+    expect(status, 200, "authenticated learner can view reviewed public judge contract")
     expected_public_samples = {
         (row.get("title"), row.get("stdin"), row.get("expectedStdout"))
         for row in created_cases if not row.get("hidden")
@@ -467,10 +493,14 @@ def dsa_learning_and_progress() -> None:
         )
     if hidden_case["title"] in serialized_public_judge or hidden_case["stdin"] in serialized_public_judge:
         raise AssertionError("Hidden DSA testcase title or input leaked through the public judge configuration")
-    status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/submissions", token=admin_token, body={
-        "language": "python", "sourceCode": "print(max([8, 3, 11, 5]))\n",
+    status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/submissions", body={
+        "language": "python", "sourceCode": "print(max([8, 3, 11, 5]))\\n",
     })
-    expect(status, 503, "DSA judge fails closed when trusted runner is not configured")
+    expect(status, 401, "unauthenticated code submission is rejected before runner access")
+    status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/submissions", token=admin_token, body={
+        "language": "python", "sourceCode": "print(max([8, 3, 11, 5]))\\n",
+    })
+    expect(status, 503, "authenticated DSA judge fails closed when trusted runner is not configured")
     status, _, _ = request("GET", "/api/dsa/submissions/nonexistent", token=None)
     expect(status, 401, "DSA submission history requires authentication")
 
@@ -514,8 +544,6 @@ def dsa_learning_and_progress() -> None:
     print("PASS DSA submission history is account-scoped and excludes hidden testcase details")
     print("PASS DSA online-judge review gates and hidden-test privacy")
 
-    status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", body={"notes": "Unauthenticated request must be denied."})
-    expect(status, 401, "DSA exercise attempt requires authentication")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", token=admin_token, body={"notes": "Integration fixture attempt."})
     expect(status, 204, "DSA user-scoped self-reported exercise attempt")
     status, solution, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/solution", token=admin_token)
