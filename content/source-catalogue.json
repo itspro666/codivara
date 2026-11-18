@@ -834,7 +834,7 @@
           "sourceReview": {
             "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
             "sourceEdition": "ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific",
-            "accessedOn": "2026-11-15",
+            "accessedOn": "2026-11-19",
             "references": [
               {
                 "title": "JavaScript modules",
@@ -844,24 +844,24 @@
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
               },
               {
-                "title": "Modules: ECMAScript modules",
-                "url": "https://nodejs.org/docs/latest-v22.x/api/esm.html",
-                "section": "Node.js v22 ESM enabling, import specifiers, file URLs and resolution",
+                "title": "Modules: ECMAScript modules — Node.js v22.23.0 documentation",
+                "url": "https://nodejs.org/download/release/v22.23.0/docs/api/esm.html",
+                "section": "Node.js v22.23.0 ESM enabling; import specifiers; mandatory file extensions; file URLs; resolution algorithm",
                 "role": "topic-specific source",
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
               }
             ],
-            "notes": "The listed official MDN, TC39 or Node.js v22 documentation pages and exact sections were opened and checked against this topic during the Session 1 research pass. Independent editorial review of each claim remains pending.",
+            "notes": "Follow-up source-body verification on 2026-11-19 opened the MDN JavaScript modules page and a version-pinned official Node.js v22.23.0 ESM page. The Node.js floating latest-v22.x URL was replaced with the v22.23.0 release permalink so the Node example baseline is auditable. This remains author-side evidence, not independent editorial approval.",
             "previous_status": "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING",
             "claimReview": {
               "status": "CLAIM_TO_SOURCE_REVIEWED_AUTHOR_SIDE",
               "reviewedClaims": 5,
               "topicSpecificSources": 2,
               "sourceBodyEvidence": {
-                "MAPPED_NOT_BODY_VERIFIED": 2
+                "BODY_OPENED_2026_11_19": 2
               },
               "reviewArtifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json",
-              "reviewDate": "2026-11-16",
+              "reviewDate": "2026-11-19",
               "reviewScope": "reference.md factual claims only; tutorial.md and interview.md not included in this claim-level pass"
             }
           }
