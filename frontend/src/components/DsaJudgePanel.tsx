@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AlertCircle, CheckCircle2, Clock3, Code2, Cpu, LoaderCircle, Play, ShieldCheck, XCircle } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Clock3, Code2, Cpu, LoaderCircle, Play, RotateCcw, ShieldCheck, XCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { get, post } from '../lib/api'
 import { fitUtf8Source, utf8ByteLength } from '../lib/utf8Source'
@@ -79,12 +79,36 @@ export default function DsaJudgePanel({ exerciseId }: { exerciseId: number }) {
 
   const languageNames = useMemo(() => ({ python: 'Python', java: 'Java', cpp: 'C++', javascript: 'JavaScript' } as Record<string, string>), [])
   const sourceBytes = useMemo(() => utf8ByteLength(source), [source])
+  const lineCount = useMemo(() => source.split('\\n').length, [source])
 
   const changeLanguage = (value: string) => {
     const nextSource = sourceByLanguage[value] ?? STARTERS[value] ?? ''
     setLanguage(value)
     setSource(nextSource)
     setSourceByLanguage(current => current[value] === undefined ? { ...current, [value]: nextSource } : current)
+  }
+
+  const resetEditor = () => {
+    const starter = STARTERS[language] || ''
+    setSource(starter)
+    setSourceByLanguage(current => ({ ...current, [language]: starter }))
+    setError('')
+  }
+
+  const handleEditorKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Tab') {
+      event.preventDefault()
+      const target = event.currentTarget
+      const start = target.selectionStart
+      const end = target.selectionEnd
+      const next = fitUtf8Source(`${source.slice(0, start)}    ${source.slice(end)}`, 32768)
+      setSource(next)
+      setSourceByLanguage(current => ({ ...current, [language]: next }))
+      requestAnimationFrame(() => { target.selectionStart = target.selectionEnd = start + 4 })
+    } else if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault()
+      if (!running) void run()
+    }
   }
 
   const run = async () => {
@@ -111,10 +135,10 @@ export default function DsaJudgePanel({ exerciseId }: { exerciseId: number }) {
     <div className="dsa-judge-contract"><div><b>Input format</b><p>{config.inputContract}</p></div><div><b>Output format</b><p>{config.outputContract}</p></div></div>
     <p className="dsa-judge-comparison-note">Output matching normalizes line endings and trailing whitespace. Leading whitespace and internal spacing remain significant.</p>
     {config.sampleCases.length > 0 && <details className="dsa-judge-samples"><summary>View sample tests ({config.sampleCases.length})</summary>{config.sampleCases.map((item, index) => <div className="dsa-judge-sample" key={`${item.title}-${index}`}><b>{item.title}</b><div><small>Input</small><pre>{item.stdin}</pre></div><div><small>Expected output</small><pre>{item.expectedStdout}</pre></div></div>)}</details>}
-    <div className="dsa-judge-toolbar"><label>Language<select value={language} onChange={event => changeLanguage(event.target.value)}>{config.supportedLanguages.map(item => <option value={item} key={item}>{languageNames[item] || item}</option>)}</select></label><span><Clock3 size={13}/> {config.timeLimitMs} ms</span><span><Cpu size={13}/> {config.memoryLimitMb} MB</span><span id={`dsa-code-size-${exerciseId}`} role="status" aria-live="polite">{sourceBytes.toLocaleString()} / 32,768 bytes</span></div>
+    <div className="dsa-judge-toolbar"><label>Language<select value={language} onChange={event => changeLanguage(event.target.value)}>{config.supportedLanguages.map(item => <option value={item} key={item}>{languageNames[item] || item}</option>)}</select></label><span><Clock3 size={13}/> {config.timeLimitMs} ms</span><span><Cpu size={13}/> {config.memoryLimitMb} MB</span><span id={`dsa-code-size-${exerciseId}`} role="status" aria-live="polite">{lineCount} lines · {sourceBytes.toLocaleString()} / 32,768 bytes</span></div>
     <label className="dsa-judge-editor-label" htmlFor={`dsa-code-${exerciseId}`}>Solution source</label>
-    <textarea id={`dsa-code-${exerciseId}`} className="dsa-judge-editor" value={source} onChange={event => { const next = fitUtf8Source(event.target.value, 32768); setSource(next); setSourceByLanguage(current => ({ ...current, [language]: next })) }} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label="Source code editor" aria-describedby={`dsa-code-size-${exerciseId}`} />
-    <div className="dsa-judge-actions"><span>Submissions are isolated by a separately hosted runner. Source is not retained in submission history.</span><button className="button button-primary" type="button" onClick={run} disabled={running || !user || source.trim().length === 0 || sourceBytes > 32768}><Play size={15}/>{running ? 'Running tests…' : 'Run & submit'}</button></div>
+    <textarea id={`dsa-code-${exerciseId}`} className="dsa-judge-editor" value={source} onChange={event => { const next = fitUtf8Source(event.target.value, 32768); setSource(next); setSourceByLanguage(current => ({ ...current, [language]: next })) }} spellCheck={false} autoCapitalize="off" autoCorrect="off" onKeyDown={handleEditorKeyDown} aria-label="Source code editor" aria-describedby={`dsa-code-size-${exerciseId}`} />
+    <div className="dsa-judge-actions"><span>Tab inserts 4 spaces · Ctrl/⌘ + Enter submits · source is not retained in submission history.</span><div className="dsa-judge-editor-buttons"><button className="button button-secondary" type="button" onClick={resetEditor} disabled={running}><RotateCcw size={13}/> Reset starter</button><button className="button button-primary" type="button" onClick={run} disabled={running || !user || source.trim().length === 0 || sourceBytes > 32768}><Play size={15}/>{running ? 'Running tests…' : 'Run & submit'}</button></div></div>
     {!user && <p className="dsa-judge-muted">Sign in to use the judge. Submission history is private to your account.</p>}
     {error && <div className="dsa-judge-error" role="alert">{error}</div>}
     {result && <div className={`dsa-judge-result ${result.verdict.toLowerCase()}`}><div className="dsa-judge-result-head"><strong><VerdictIcon verdict={result.verdict}/> {verdictLabel(result.verdict)}</strong><span>{result.visiblePassedTestCases}/{result.visibleTestCases} public samples passed</span></div><div className="dsa-judge-result-metrics"><span><Clock3 size={13}/> {result.executionTimeMs ?? 0} ms</span><span><Cpu size={13}/> {result.peakMemoryMb ?? 0} MB</span><span>{result.language.toUpperCase()}</span></div>{result.compilerMessage && <pre className="dsa-judge-message">{result.compilerMessage}</pre>}{result.visibleResults?.map((item, index) => <div className="dsa-judge-test-result" key={`${item.title}-${index}`}><span><VerdictIcon verdict={item.verdict}/> {item.title}</span><small>{verdictLabel(item.verdict)} · {item.executionTimeMs ?? 0} ms</small>{item.failureMessage && <p>{item.failureMessage}</p>}{item.actualStdout !== undefined && <pre>{item.actualStdout || '(no output)'}</pre>}</div>)}{result.hasHiddenTests && <p className="dsa-judge-hidden-note">Hidden tests are included in the final verdict; their count, inputs, expected outputs and individual outcomes are not exposed.</p>}</div>}
