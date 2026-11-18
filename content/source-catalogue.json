@@ -190,12 +190,12 @@
           "sourceReview": {
             "status": "AUTHOR_SIDE_CLAIM_TO_SOURCE_MAPPING_COMPLETE_V75; INDEPENDENT_EDITORIAL_REVIEW_PENDING",
             "sourceEdition": "Python 3.15.2 documentation snapshot",
-            "accessedOn": "2026-11-15",
+            "accessedOn": "2026-11-19",
             "references": [
               {
                 "title": "Python Tutorial — Data Structures",
                 "url": "https://docs.python.org/3.15/tutorial/datastructures.html",
-                "section": "§5.1 More on Lists; §5.5 Sets; §5.6 Dictionaries; looping techniques",
+                "section": "§5.1 More on Lists; §5.4 Sets; §5.5 Dictionaries; §5.6 Looping Techniques",
                 "role": "topic-specific source",
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
               },
@@ -208,23 +208,23 @@
               },
               {
                 "title": "Python Library Reference — Built-in Types",
-                "url": "https://docs.python.org/3.15/library/stdtypes.html",
+                "url": "https://docs.python.org/3.15/builtins/stdtypes.html",
                 "section": "Sequence Types; Set Types; Mapping Types",
                 "role": "topic-specific source",
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
               }
             ],
-            "notes": "The exact cited sections were opened and checked for relevance. This is not independent editorial approval and does not change the content status from DRAFT.",
+            "notes": "Follow-up source-body verification on 2026-11-19 opened all three topic-specific page bodies. The tutorial section labels were corrected to the current Python 3.15.2 edition (§5.4 Sets, §5.5 Dictionaries, §5.6 Looping Techniques), and the Built-in Types URL was normalized to its canonical /builtins/ destination. This remains author-side evidence, not independent editorial approval; publication state remains DRAFT.",
             "previous_status": "SOURCE_SECTIONS_CHECKED_EDITORIAL_REVIEW_PENDING",
             "claimReview": {
               "status": "CLAIM_TO_SOURCE_REVIEWED_AUTHOR_SIDE",
               "reviewedClaims": 5,
               "topicSpecificSources": 3,
               "sourceBodyEvidence": {
-                "MAPPED_NOT_BODY_VERIFIED": 3
+                "BODY_OPENED_2026_11_19": 3
               },
               "reviewArtifact": "docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.json",
-              "reviewDate": "2026-11-16",
+              "reviewDate": "2026-11-19",
               "reviewScope": "reference.md factual claims only; tutorial.md and interview.md not included in this claim-level pass"
             }
           }
