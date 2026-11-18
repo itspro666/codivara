@@ -212,7 +212,12 @@ for fragment, reason in [
 ]:
     require(admin_controller, fragment, reason)
 require("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", '.requestMatchers("/api/admin/**").hasRole("ADMIN")', "admin DSA endpoints use existing admin authorization")
-require("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", '"/api/dsa/topics/*"', "DSA curriculum outlines are public")
+require("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", '.requestMatchers(HttpMethod.GET, "/api/dsa/categories", "/api/dsa/topics").permitAll()', "DSA category and topic outlines remain public")
+for fragment, reason in [
+    ('"/api/dsa/topics/*"', "detailed DSA topic lessons require authentication"),
+    ('"/api/dsa/exercises/*/judge-config"', "DSA judge configuration requires authentication"),
+]:
+    forbid("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", fragment, reason)
 
 for path, fragments in {
     "frontend/src/App.tsx": ['path="dsa"', 'path="dsa/:slug"'],
