@@ -252,6 +252,40 @@ public class DsaService {
         return total != null && total > 0 && total.equals(verified);
     }
 
+    public List<Map<String, Object>> exerciseCatalog(String categorySlug, String difficulty, String query) {
+        AppUser user = currentUser.requireUser();
+        String category = categorySlug == null ? "" : categorySlug.trim();
+        String level = difficulty == null ? "" : difficulty.trim().toUpperCase(Locale.ROOT);
+        if (!level.isBlank() && !List.of("EASY", "MEDIUM", "HARD").contains(level)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported exercise difficulty.");
+        }
+        String term = query == null ? "" : query.trim();
+        if (term.length() > 100) term = term.substring(0, 100);
+        String normalizedTerm = term.toLowerCase(Locale.ROOT);
+        return jdbc.queryForList("""
+            SELECT e.id, e.slug, e.title, e.difficulty,
+                   LEFT(e.problem_statement, 280) AS summary,
+                   t.slug AS topicSlug, t.title AS topicTitle,
+                   c.slug AS categorySlug, c.title AS categoryTitle,
+                   COALESCE(a.attempt_count, 0) AS attemptCount,
+                   EXISTS(SELECT 1 FROM dsa_code_submissions s
+                          WHERE s.user_id=? AND s.exercise_id=e.id AND s.verdict='ACCEPTED') AS solved
+            FROM dsa_exercises e
+            JOIN dsa_topics t ON t.id=e.topic_id
+            JOIN dsa_categories c ON c.id=t.category_id
+            LEFT JOIN dsa_user_exercise_attempts a ON a.exercise_id=e.id AND a.user_id=?
+            WHERE e.status='PUBLISHED' AND t.status='PUBLISHED' AND c.status='PUBLISHED'
+              AND (?='' OR c.slug=?)
+              AND (?='' OR e.difficulty=?)
+              AND (?='' OR LOWER(e.title) LIKE CONCAT('%',?,'%')
+                   OR LOWER(e.slug) LIKE CONCAT('%',?,'%')
+                   OR LOWER(t.title) LIKE CONCAT('%',?,'%')
+                   OR LOWER(COALESCE(e.problem_statement,'')) LIKE CONCAT('%',?,'%'))
+            ORDER BY c.sort_order, t.sort_order, e.sort_order, e.title
+            """, user.getId(), user.getId(), category, category, level, level,
+            normalizedTerm, normalizedTerm, normalizedTerm, normalizedTerm, normalizedTerm);
+    }
+
     public List<Map<String, Object>> progress() {
         AppUser user = currentUser.requireUser();
         return jdbc.queryForList("""
