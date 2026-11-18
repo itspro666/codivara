@@ -85,6 +85,21 @@ def main() -> None:
           and ':root:not([data-theme="dark"]) .dsa-integrity-note p' in styles,
           'light-theme dashboard and DSA text use corrected high-contrast colors')
 
+    index_html = (ROOT / 'frontend/index.html').read_text(encoding='utf-8')
+    theme_bootstrap = ROOT / 'frontend/public/theme-init.js'
+    check('src="/theme-init.js"' in index_html
+          and '<script>' not in index_html.lower()
+          and theme_bootstrap.is_file(),
+          'persisted-theme bootstrap is an external same-origin asset with no inline script')
+    bootstrap = theme_bootstrap.read_text(encoding='utf-8') if theme_bootstrap.is_file() else ''
+    check("backendatlas.theme" in bootstrap and "document.documentElement.dataset.theme" in bootstrap,
+          'external theme bootstrap restores the saved theme before the app bundle')
+    check('page.add_init_script(' in test_script
+          and 'data-theme", "dark"' in test_script
+          and 'message.type == "error"' in test_script
+          and 'browser completed without browser console errors' in test_script,
+          'browser acceptance verifies persisted theme and fails on console/CSP errors')
+
     print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
     print('Static workflow inspection only; GitHub-hosted job execution is separate.')
 

@@ -92,8 +92,34 @@ def verify_auth_fields(page: Page) -> None:
     expect(page.get_by_label("Password", exact=True)).to_be_visible()
 
 
+def verify_theme_bootstrap(browser: Browser) -> None:
+    """Verify persisted theme is applied before the app bundle under strict CSP."""
+    context = browser.new_context(viewport={"width": 390, "height": 844})
+    page = context.new_page()
+    console_errors: list[str] = []
+    page.on(
+        "console",
+        lambda message: console_errors.append(message.text) if message.type == "error" else None,
+    )
+    origin = json.dumps(WEB)
+    page.add_init_script(
+        f"if (window.location.origin === {origin}) "
+        "{ window.localStorage.setItem('backendatlas.theme', 'dark'); }"
+    )
+    try:
+        page.goto(f"{WEB}/login", wait_until="domcontentloaded")
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        check(
+            not console_errors,
+            f"same-origin theme bootstrap is CSP-compatible with no console errors ({len(console_errors)} errors)",
+        )
+    finally:
+        context.close()
+
+
 def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
     page_errors: list[str] = []
+    console_errors: list[str] = []
     context = browser.new_context(
         viewport={"width": 1440, "height": 1000},
         device_scale_factor=1,
@@ -102,6 +128,7 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
     context.tracing.start(screenshots=True, snapshots=True, sources=True)
     page = context.new_page()
     page.on("pageerror", lambda error: page_errors.append(str(error)))
+    page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
 
     try:
         # 1. Anonymous access to a protected route must return to the login screen.
@@ -168,6 +195,7 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         # 6. Responsive navigation must expose an operable mobile menu.
         mobile = context.new_page()
         mobile.on("pageerror", lambda error: page_errors.append(str(error)))
+        mobile.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
         mobile.set_viewport_size({"width": 390, "height": 844})
         mobile.goto(f"{WEB}/dsa", wait_until="domcontentloaded")
         expect(mobile.get_by_role("heading", name="Build problem-solving depth.")).to_be_visible(timeout=30_000)
@@ -177,8 +205,9 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         mobile.get_by_role("button", name="Close menu").click()
         check(True, "mobile navigation opens and closes using labelled controls")
 
+        check(not console_errors, f"browser completed without browser console errors ({len(console_errors)} errors)")
         check(not page_errors, f"browser completed without uncaught JavaScript errors ({len(page_errors)} errors)")
-        return reports, page_errors
+        return reports, [*console_errors, *page_errors]
     finally:
         try:
             context.tracing.stop(path=str(ARTIFACT_DIR / "playwright-trace.zip"))
@@ -198,6 +227,7 @@ def main() -> int:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             try:
+                verify_theme_bootstrap(browser)
                 run_browser_acceptance(browser, reports)
             finally:
                 browser.close()
