@@ -48,11 +48,11 @@ The output above was captured from the exact sample in this file using CPython 3
 - Measure memory and runtime on representative data rather than assuming laziness is always faster.
 
 ## Sources reviewed
-- [Python Tutorial — Data Structures](https://docs.python.org/3.15/tutorial/datastructures.html) — §5.1 More on Lists; §5.5 Sets; §5.6 Dictionaries; looping techniques.
+- [Python Tutorial — Data Structures](https://docs.python.org/3.15/tutorial/datastructures.html) — §5.1 More on Lists; §5.4 Sets; §5.5 Dictionaries; §5.6 Looping Techniques.
 - [Python Language Reference — Expressions](https://docs.python.org/3.15/reference/expressions.html) — List displays; comprehensions; generator expressions.
-- [Python Library Reference — Built-in Types](https://docs.python.org/3.15/library/stdtypes.html) — Sequence Types; Set Types; Mapping Types.
+- [Python Library Reference — Built-in Types](https://docs.python.org/3.15/builtins/stdtypes.html) — Sequence Types; Set Types; Mapping Types.
 
-The cited Python 3.15.2 documentation sections were opened and checked on 2026-11-15. This records source mapping review, not independent editorial approval. The explanation is original Codivara material; verify the exact supported runtime and reviewer policy before publication.
+The cited Python 3.15.2 documentation page bodies and the exact topic sections were re-opened and checked on 2026-11-19. The Data Structures headings were corrected to the current edition: §5.4 Sets, §5.5 Dictionaries and §5.6 Looping Techniques. The Built-in Types URL now uses its canonical /builtins/ destination. This records author-side source-body verification, not independent editorial approval. The explanation is original Codivara material; verify the exact supported runtime and reviewer policy before publication.
 
 ---
 Status: DRAFT
