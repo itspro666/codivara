@@ -2,7 +2,7 @@
   "revision": "javascript-track-source-mapping-v1",
   "language": "JavaScript",
   "sourceEdition": "ECMAScript 2026; Node.js 22 host examples; browser APIs are host-specific",
-  "accessedOn": "2026-11-15",
+  "accessedOn": "2026-11-19",
   "topicCount": 12,
   "topics": {
     "ecmascript-overview-and-execution-contexts": [
@@ -99,9 +99,9 @@
         "section": "Exporting, importing, module scope and module graph"
       },
       {
-        "title": "Modules: ECMAScript modules",
-        "url": "https://nodejs.org/docs/latest-v22.x/api/esm.html",
-        "section": "Node.js v22 ESM enabling, import specifiers, file URLs and resolution"
+        "title": "Modules: ECMAScript modules — Node.js v22.23.0 documentation",
+        "url": "https://nodejs.org/download/release/v22.23.0/docs/api/esm.html",
+        "section": "Node.js v22.23.0 ESM enabling; import specifiers; mandatory file extensions; file URLs; resolution algorithm"
       }
     ],
     "promises-async-functions-and-event-loop": [
