@@ -33,6 +33,15 @@ public class DsaController {
         return service.topics(category, level, q);
     }
 
+    @GetMapping("/exercises")
+    public List<Map<String, Object>> exercises(
+        @RequestParam(required = false) String category,
+        @RequestParam(required = false) String difficulty,
+        @RequestParam(required = false) String q
+    ) {
+        return service.exerciseCatalog(category, difficulty, q);
+    }
+
     @GetMapping("/topics/{slug}")
     public Map<String, Object> topic(@PathVariable String slug) {
         return service.topic(slug);
