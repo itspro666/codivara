@@ -1,4 +1,4 @@
-# Codivara — Release acceptance plan (V93)
+# Codivara — Release acceptance plan (V93/V94)
 
 **Working baseline:** `ci/fix-first-run-failures` at `24e0bf0445823d9b100177ae2dd94bb8df7ed84c`  
 **Hosted baseline:** GitHub Actions run #56, completed successfully on 2026-11-17  
@@ -22,7 +22,9 @@ The 144 seeded DSA implementation programs passed their CI execution verifier. T
 
 ## 2. Browser and accessibility acceptance
 
-V93 adds a real Chromium-based CI check against the running Docker Compose application. It uses Playwright Python 1.65.2 and axe-core 4.14.1, pinned to explicit versions. Browser traffic goes through the user-facing frontend origin; API calls are not mocked.
+**V93/V94 CI harness findings:** the first hosted attempts caught two test-harness defects, not application authentication failures. The browser locator for `Password` initially also matched `Confirm password`; it was changed to an exact accessible-name match. The next attempt ran the existing Docker integration assertions successfully but axe loading was blocked by the product's intentional `script-src 'self'` policy because Playwright injected the bundle inline. V94 now copies the pinned axe bundle into a temporary same-origin static asset before the frontend Docker image is built and loads it by same-origin URL. The application CSP is not weakened. The hosted result for the V94 fix is still pending and must be inspected before this gate can be marked passed.
+
+V93/V94 adds a real Chromium-based CI check against the running Docker Compose application. It uses Playwright Python 1.65.2 and axe-core 4.14.1, pinned to explicit versions. Browser traffic goes through the user-facing frontend origin; API calls are not mocked.
 
 Automated browser journeys cover:
 
