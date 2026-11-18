@@ -153,12 +153,15 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         page.get_by_label("Confirm password").fill(PASSWORD)
         page.get_by_role("button", name=re.compile(r"^Create account")).click()
 
-        welcome = page.get_by_role("heading", name=re.compile(r"Welcome back, Codivara"))
-        expect(welcome).to_be_visible(timeout=45_000)
+        # The protected destination must survive the login -> registration hand-off.
+        # This flow began at /study-plan, so successful registration should return there,
+        # not discard the learner's intended destination and force the dashboard.
+        expect(page).to_have_url(re.compile(r"/study-plan$"), timeout=45_000)
+        expect(page.get_by_role("heading", name="Your study plan")).to_be_visible(timeout=30_000)
         expect(page.get_by_role("button", name="Sign out")).to_be_visible()
-        check(page.url.rstrip("/") == WEB, "registration creates a session and opens the authenticated dashboard")
-        scan_accessibility(page, "dashboard-authenticated", reports)
-        page.screenshot(path=str(ARTIFACT_DIR / "dashboard.png"), full_page=True)
+        check(page.url.rstrip("/") == f"{WEB}/study-plan", "registration creates a session and returns to the originally requested protected page")
+        scan_accessibility(page, "study-plan-authenticated", reports)
+        page.screenshot(path=str(ARTIFACT_DIR / "study-plan.png"), full_page=True)
 
         # 3. Core learner navigation and the keyboard-accessible global search affordance.
         page.get_by_role("link", name="DSA roadmap").click()
