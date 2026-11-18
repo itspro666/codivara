@@ -57,6 +57,12 @@ def main() -> None:
           'pinned real-browser and WCAG accessibility acceptance runs in Docker CI')
     check('scripts/ci_browser_accessibility.py' in script_refs,
           'browser acceptance script is tracked by the workflow reference audit')
+    axe_asset_copy = 'cp node_modules/axe-core/axe.min.js public/__ci_axe.min.js'
+    test_script = (ROOT / 'scripts/ci_browser_accessibility.py').read_text(encoding='utf-8')
+    check(axe_asset_copy in text
+          and text.index(axe_asset_copy) < text.index('Build and start full Docker Compose stack')
+          and 'page.add_script_tag(url=AXE_SCRIPT_URL)' in test_script,
+          'axe-core is served same-origin before Docker build without weakening the CSP')
 
     print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
     print('Static workflow inspection only; GitHub-hosted job execution is separate.')
