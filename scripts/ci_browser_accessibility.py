@@ -89,7 +89,7 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
 
 def verify_auth_fields(page: Page) -> None:
     expect(page.get_by_label("Email address")).to_be_visible()
-    expect(page.get_by_label("Password")).to_be_visible()
+    expect(page.get_by_label("Password", exact=True)).to_be_visible()
 
 
 def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
@@ -122,7 +122,7 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
 
         page.get_by_label("Your name").fill(DISPLAY_NAME)
         page.get_by_label("Email address").fill(EMAIL)
-        page.get_by_label("Password").fill(PASSWORD)
+        page.get_by_label("Password", exact=True).fill(PASSWORD)
         page.get_by_label("Confirm password").fill(PASSWORD)
         page.get_by_role("button", name=re.compile(r"^Create account")).click()
 
@@ -159,7 +159,7 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         expect(page).to_have_url(re.compile(r"/login$"))
         verify_auth_fields(page)
         page.get_by_label("Email address").fill(EMAIL)
-        page.get_by_label("Password").fill(PASSWORD)
+        page.get_by_label("Password", exact=True).fill(PASSWORD)
         page.get_by_role("button", name=re.compile(r"^Sign in")).click()
         expect(page).to_have_url(re.compile(r"/study-plan$"), timeout=30_000)
         expect(page.get_by_role("heading", name=re.compile(r"Study plan"))).to_be_visible(timeout=30_000)
