@@ -57,6 +57,8 @@ def main() -> None:
           'pinned real-browser and WCAG accessibility acceptance runs in Docker CI')
     check('scripts/ci_browser_accessibility.py' in script_refs,
           'browser acceptance script is tracked by the workflow reference audit')
+    check('CORS_ALLOWED_ORIGINS: http://127.0.0.1:3000' in text,
+          'Docker browser suite frontend origin is explicitly allowed by the CI-only CORS configuration')
     axe_asset_copy = 'cp node_modules/axe-core/axe.min.js public/__ci_axe.min.js'
     test_script = (ROOT / 'scripts/ci_browser_accessibility.py').read_text(encoding='utf-8')
     check(axe_asset_copy in text
