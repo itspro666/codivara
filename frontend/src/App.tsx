@@ -21,6 +21,7 @@ import ContentDetailPage from './pages/ContentDetailPage'
 import ContentAdminPage from './pages/ContentAdminPage'
 import SearchPage from './pages/SearchPage'
 import DsaCatalogPage from './pages/DsaCatalogPage'
+import DsaProblemsPage from './pages/DsaProblemsPage'
 import DsaTopicPage from './pages/DsaTopicPage'
 import CodePlaygroundPage from './pages/CodePlaygroundPage'
 import StudyPlanPage from './pages/StudyPlanPage'
@@ -48,6 +49,7 @@ export default function App() {
       <Route path="library" element={<LibraryPage />} />
       <Route path="search" element={<SearchPage />} />
       <Route path="dsa" element={<DsaCatalogPage />} />
+      <Route path="dsa/problems" element={<DsaProblemsPage />} />
       <Route path="dsa/:slug" element={<DsaTopicPage />} />
       <Route path="languages" element={<LanguagesPage />} />
       <Route path="languages/:slug" element={<LanguagePage />} />
