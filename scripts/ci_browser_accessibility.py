@@ -15,7 +15,7 @@ import traceback
 from pathlib import Path
 from typing import Any
 
-from playwright.sync_api import Browser, Page, TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
+from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 WEB = os.environ.get("CODIVARA_WEB", "http://127.0.0.1:3000").rstrip("/")
 RUN_ID = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
@@ -92,7 +92,7 @@ def verify_auth_fields(page: Page) -> None:
     expect(page.get_by_label("Password")).to_be_visible()
 
 
-def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> list[str]:
+def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
     page_errors: list[str] = []
     context = browser.new_context(
         viewport={"width": 1440, "height": 1000},
