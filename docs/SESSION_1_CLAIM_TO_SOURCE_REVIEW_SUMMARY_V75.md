@@ -99,3 +99,28 @@ Inspected 10 more mapped source entries (Python/JavaScript), all previously mark
 **Node.js ESM mapping note (next batch):** the next entry javascript-modules-and-module-resolution-S2 points to https://nodejs.org/docs/latest-v22.x/api/esm.html, which the page reader could not access. An official, version-pinned Node.js v22.23.0 ESM documentation page was found at https://nodejs.org/download/release/v22.23.0/docs/api/esm.html. Verify that permalink and update the source mapping to the pinned release if it accurately matches the intended Node.js version; do not silently treat the inaccessible alias as verified.
 
 **Cumulative incremental status:** 30 of 417 source entries previously marked MAPPED_NOT_BODY_VERIFIED now have a page-body inspection recorded (including distinct source entries that share a URL); **387 entries remain**. This is page-body retrieval/section inspection, not completed independent claim-level fact-checking. Exact claim support, mismatched anchors, version scope and legal/editorial approvals remain separate gates. All educational records remain DRAFT / NOT_PUBLISHED.
+
+
+### Additional source-body verification batch 4 — 2026-11-19
+
+Inspected 10 additional mapped JavaScript source entries that previously had MAPPED_NOT_BODY_VERIFIED evidence:
+
+| Source entry | URL | Body-level observations |
+|---|---|---|
+| javascript-functions-closures-and-lexical-this-S1 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions | MDN functions body opened; verifies function declaration/call behavior, parameter syntax and function scopes. |
+| javascript-functions-closures-and-lexical-this-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures | MDN closures body opened; explicitly describes closures associating a lexical environment with a function and shared lexical environments. |
+| javascript-functions-closures-and-lexical-this-S3 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this | MDN this reference opened; confirms regular-function this depends on invocation/call-site binding, while arrow functions have lexical behavior. |
+| javascript-objects-prototypes-and-classes-S1 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects | MDN object guide body opened; relevant object property creation/access and prototype examples were located. |
+| javascript-objects-prototypes-and-classes-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_classes | MDN class guide body opened; class declarations, constructors, instance fields/methods and inheritance examples are present. |
+| javascript-objects-prototypes-and-classes-S3 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain | MDN prototype guide body opened; explicitly explains property lookup through an object and its prototype chain, shadowing and inheritance. |
+| javascript-arrays-maps-sets-and-built-in-collections-S2 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections | MDN keyed collections body opened; documents Map insertion-order iteration, arbitrary key types and Map/Object distinctions. |
+| javascript-arrays-maps-sets-and-built-in-collections-S3 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays | MDN typed arrays body opened; ArrayBuffer-backed typed-array views and byte-oriented data examples are present. |
+| javascript-modules-and-module-resolution-S1 | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules | MDN modules body opened; covers static import/export, dynamic import, module scope and module graph. |
+| javascript-modules-and-module-resolution-S2 | https://nodejs.org/download/release/v22.23.0/docs/api/esm.html | Original floating URL https://nodejs.org/docs/latest-v22.x/api/esm.html was inaccessible to the page reader. An official version-pinned Node.js v22.23.0 page was opened instead; its body confirms ESM enabling markers, import specifiers, mandatory file extensions and the ESM_RESOLVE algorithm. The source mapping, source catalogue and topic reference were updated to the pinned release permalink. |
+
+**Source-map corrections made in this session:**
+- Python collection tutorial section headings corrected to current Python 3.15.2: §5.4 Sets, §5.5 Dictionaries and §5.6 Looping Techniques. The canonical Built-in Types destination was normalized to /builtins/stdtypes.html. Updated the topic reference and source catalogue.
+- JavaScript Node ESM source changed from the floating latest-v22.x URL to the auditable Node.js v22.23.0 release permalink. Updated JavaScript track source mapping, source catalogue and topic reference.
+- A separate readability recommendation on Python parentheses still needs a style-guide source; the Python language reference alone is not evidence for that editorial recommendation.
+
+**Cumulative incremental status:** 40 of 417 mapped-but-not-body-verified source entries now have body inspection evidence recorded; **377 remain**. This is source-entry page-body/section inspection, not final claim-by-claim independent factual review, and not independent editorial or legal approval. All educational records remain DRAFT / NOT_PUBLISHED.
