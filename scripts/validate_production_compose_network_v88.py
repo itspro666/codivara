@@ -52,8 +52,8 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         and frontend_ports[0].get("protocol", "tcp") == "tcp",
     ))
 
-    frontend_net = next((key for key in networks if key.endswith("_frontend-backend")), None)
-    data_net = next((key for key in networks if key.endswith("_backend-data")), None)
+    frontend_net = next((key for key in networks if key.endswith("frontend-backend")), None)
+    data_net = next((key for key in networks if key.endswith("backend-data")), None)
     frontend_members = network_names(services.get("frontend", {}))
     backend_members = network_names(services.get("backend", {}))
     data_members = {
