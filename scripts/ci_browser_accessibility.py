@@ -189,6 +189,49 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
         page.keyboard.press("Escape")
         check(True, "DSA navigation and slash-key global-search shortcut work")
 
+        # 3a. Keyboard-only focus must remain visible on the first navigation control.
+        page.keyboard.press("Tab")
+        focus_state = page.evaluate("""() => {
+          const element = document.activeElement;
+          const style = element ? getComputedStyle(element) : null;
+          return {
+            tag: element?.tagName ?? null,
+            outlineStyle: style?.outlineStyle ?? null,
+            outlineWidth: style?.outlineWidth ?? null,
+            outlineColor: style?.outlineColor ?? null
+          };
+        }""")
+        check(
+            focus_state["tag"] in {"A", "BUTTON"} and
+            focus_state["outlineStyle"] != "none" and
+            float((focus_state["outlineWidth"] or "0px").replace("px", "")) >= 2,
+            f"keyboard Tab exposes a visible focus indicator ({focus_state})",
+        )
+
+        # 3b. A 720 CSS-pixel viewport approximates 200% zoom on a 1440px desktop.
+        page.set_viewport_size({"width": 720, "height": 1000})
+        page.wait_for_timeout(150)
+        zoom_overflow = page.evaluate(
+            "() => ({viewport: innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth})"
+        )
+        check(
+            zoom_overflow["document"] <= zoom_overflow["viewport"] and
+            zoom_overflow["body"] <= zoom_overflow["viewport"],
+            f"DSA catalogue reflows without horizontal page overflow at 200% desktop zoom ({zoom_overflow})",
+        )
+
+        # Narrow mobile reflow check catches clipping below the common 390px device width.
+        page.set_viewport_size({"width": 320, "height": 800})
+        page.wait_for_timeout(150)
+        mobile_overflow = page.evaluate(
+            "() => ({viewport: innerWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth})"
+        )
+        check(
+            mobile_overflow["document"] <= mobile_overflow["viewport"] and
+            mobile_overflow["body"] <= mobile_overflow["viewport"],
+            f"DSA catalogue reflows without horizontal page overflow at 320px ({mobile_overflow})",
+        )
+
         # 4. Ordinary USER accounts must not enter the administrator workspace.
         page.goto(f"{WEB}/admin", wait_until="domcontentloaded")
         expect(page).to_have_url(re.compile(r"/$"))
