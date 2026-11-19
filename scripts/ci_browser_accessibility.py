@@ -90,6 +90,7 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
         "url": page.url,
         "viewport": page.evaluate("({width: innerWidth, height: innerHeight})"),
         "violations": result["violations"],
+        "incomplete": result["incomplete"],
         "incomplete_count": len(result["incomplete"]),
     }
     reports.append(report)
