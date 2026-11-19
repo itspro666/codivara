@@ -23,7 +23,7 @@ CHECKS = [
     ("Frontend and backend share a dedicated application network", "frontend-backend:" in BASE and BASE.count("      - frontend-backend") == 2),
     ("MySQL, Redis, Kafka and backend share the isolated data network", "backend-data:" in BASE and BASE.count("      - backend-data") == 4),
     ("Data network is marked internal to prevent direct external routing", "backend-data:\n    driver: bridge\n    internal: true" in BASE),
-    ("Frontend is not attached to the backend data network", "frontend:\n    build:" in BASE and "networks:\n      - frontend-backend" in BASE.split("frontend:\n", 1)[1]),
+    ("Frontend is not attached to the backend data network", "      - backend-data" not in BASE.split("  frontend:\n", 1)[1].split("\nnetworks:", 1)[0]),
 ]
 
 
