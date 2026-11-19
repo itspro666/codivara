@@ -60,7 +60,27 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
                 html: node.html.slice(0, 500)
               }))
             })),
-            incompleteCount: result.incomplete.length
+            incomplete: result.incomplete.map((item) => ({
+              id: item.id,
+              impact: item.impact,
+              help: item.help,
+              helpUrl: item.helpUrl,
+              nodes: item.nodes.map((node) => ({
+                target: node.target,
+                html: node.html.slice(0, 500),
+                summary: node.failureSummary,
+                checks: [...node.any, ...node.all, ...node.none].map((check) => ({
+                  id: check.id,
+                  impact: check.impact,
+                  message: check.message,
+                  data: check.data
+                })),
+                relatedNodes: node.relatedNodes.map((related) => ({
+                  target: related.target,
+                  html: related.html.slice(0, 300)
+                }))
+              }))
+            }))
           };
         }""",
         ACCESSIBILITY_TAGS,
@@ -84,6 +104,9 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
     for item in severe:
         targets = [node["target"] for node in item.get("nodes", [])[:5]]
         print(f"  {item['impact']} {item['id']}: {item['help']} targets={targets}")
+    for item in result["incomplete"]:
+        targets = [node["target"] for node in item.get("nodes", [])[:5]]
+        print(f"  MANUAL REVIEW {item['id']}: {item['help']} targets={targets}")
     check(not severe, f"{route_name} has no serious or critical WCAG A/AA axe violations")
 
 
