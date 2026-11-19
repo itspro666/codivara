@@ -42,7 +42,8 @@ The macro is safe for this simple argument because n has no side effects and the
 - [WG14 N2176 — 6.10 Preprocessing directives](https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf) — Macro replacement, conditional inclusion and include directives.
 - [WG14 N2176 — 6.10.3 Macro replacement](https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf) — Function-like macro argument substitution.
 - [WG14 N2176 — 6.7.4 Function specifiers](https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf) — inline function specifier.
-- [GCC — Preprocessor Options](https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html) — -E and include-path/preprocessor controls.
+- [GCC — Preprocessor Options](https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html) — -E, -include and -imacros preprocessor controls.
+- [GCC — Directory Options](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html) — -I, -iquote, -isystem and -idirafter header search paths and lookup order.
 
 Source edition: ISO/IEC 9899:2018 (C17) baseline; WG14 N2176 C17 ballot draft used for clause navigation; implementation-specific behavior is labelled; C23 differences called out separately.
 Source-location research date: 2026-11-15. The cited WG14 N2176 is the C17 ballot draft intended to proceed to ballot; it is not represented as a substitute for the published ISO text. C17 editorial verification and independent review remain mandatory. GCC documentation is authoritative only for GCC-specific tool behavior.
