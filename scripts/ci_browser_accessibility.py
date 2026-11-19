@@ -232,6 +232,10 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
             f"DSA catalogue reflows without horizontal page overflow at 320px ({mobile_overflow})",
         )
 
+        # Restore the desktop viewport before asserting desktop-only account controls.
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        page.wait_for_timeout(150)
+
         # 4. Ordinary USER accounts must not enter the administrator workspace.
         page.goto(f"{WEB}/admin", wait_until="domcontentloaded")
         expect(page).to_have_url(re.compile(r"/$"))
