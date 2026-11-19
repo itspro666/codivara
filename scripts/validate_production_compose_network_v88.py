@@ -15,7 +15,7 @@ CHECKS = [
     ("Kafka host-published development port is reset", "kafka:\n    ports: !reset []" in OVERLAY),
     ("MySQL host-published development port is reset", "mysql:\n    ports: !reset []" in OVERLAY),
     ("Backend API host-published development port is reset", "backend:\n    ports: !reset []" in OVERLAY),
-    ("Frontend loopback port replaces the development binding for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:80"]' in OVERLAY),
+    ("Frontend loopback port replaces the development binding for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:8080"]' in OVERLAY),
     ("Production overlay documents TLS reverse-proxy responsibility", "Terminate TLS in a host reverse proxy" in OVERLAY),
     ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24.4+" in OVERLAY),
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
@@ -45,11 +45,11 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
     checks.append((
-        "rendered frontend has exactly one loopback-only HTTP port 3000 to container 80",
+        "rendered frontend has exactly one loopback-only HTTP port 3000 to container 8080",
         len(frontend_ports) == 1
         and str(frontend_ports[0].get("host_ip", "")) == "127.0.0.1"
         and str(frontend_ports[0].get("published", "")) == "3000"
-        and int(frontend_ports[0].get("target", 0)) == 80
+        and int(frontend_ports[0].get("target", 0)) == 8080
         and frontend_ports[0].get("protocol", "tcp") == "tcp",
     ))
 
