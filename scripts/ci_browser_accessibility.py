@@ -99,7 +99,7 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
     ]
     print(
         f"ACCESSIBILITY {route_name}: {len(result['violations'])} total violations; "
-        f"{len(severe)} serious/critical; {result['incompleteCount']} needs manual review"
+        f"{len(severe)} serious/critical; {len(result["incomplete"])} needs manual review"
     )
     for item in severe:
         targets = [node["target"] for node in item.get("nodes", [])[:5]]
