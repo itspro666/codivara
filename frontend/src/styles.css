@@ -746,3 +746,28 @@
   .dsa-problem-statement { padding: .9rem; }
 }
 
+
+
+/* WCAG 2.2 AA contrast corrections for gradient-backed text and controls.
+   Axe cannot infer these gradient backgrounds; keep the foreground/background
+   pairs above the applicable contrast thresholds rather than relying on the scan. */
+.auth-story .auth-brand b span { color: #e0dcff; }
+.auth-story .welcome-kicker { color: #e5e1ff; }
+.auth-story-copy h1 span { color: #f1efff; }
+.auth-story-copy > p { color: #f1efff; }
+.auth-benefits > div { color: #e0dcff; }
+.auth-benefits small,
+.auth-story-foot { color: #e0e5f5; }
+.auth-form-side .section-eyebrow,
+.auth-form-heading p,
+.auth-form .field > span,
+.auth-switch,
+.auth-secure-note { color: #59657a; }
+.auth-secure-note svg { color: #3f8068; }
+.password-toggle { color: #59657a; }
+.button-primary { background: linear-gradient(135deg, #6255d6, #5141c4); }
+.dsa-kicker,
+.dsa-hero h2 em,
+.dsa-hero p,
+.dsa-hero-points span { color: #fff; }
+.dsa-art-node { background: rgba(12, 18, 43, .52); }
