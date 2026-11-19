@@ -13,6 +13,7 @@ WORKFLOW = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 CHECKS = [
     ("Redis host-published development port is reset", "redis:\n    ports: !reset []" in OVERLAY),
     ("Kafka host-published development port is reset", "kafka:\n    ports: !reset []" in OVERLAY),
+    ("MySQL host-published development port is reset", "mysql:\n    ports: !reset []" in OVERLAY),
     ("Backend API host-published development port is reset", "backend:\n    ports: !reset []" in OVERLAY),
     ("Frontend loopback port replaces the development binding for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:80"]' in OVERLAY),
     ("Production overlay documents TLS reverse-proxy responsibility", "Terminate TLS in a host reverse proxy" in OVERLAY),
@@ -39,7 +40,7 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
     services = data.get("services", {})
     networks = data.get("networks", {})
     checks: list[tuple[str, bool]] = []
-    for name in ("redis", "kafka", "backend"):
+    for name in ("mysql", "redis", "kafka", "backend"):
         ports = services.get(name, {}).get("ports", []) or []
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
