@@ -1961,9 +1961,16 @@
               {
                 "title": "GCC — Preprocessor Options",
                 "url": "https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html",
-                "section": "-E and include-path/preprocessor controls",
+                "section": "-E, -include and -imacros preprocessor controls",
                 "role": "topic-specific source",
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
+              },
+              {
+                "title": "GCC — Directory Options",
+                "url": "https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html",
+                "section": "-I, -iquote, -isystem and -idirafter include search paths and lookup order",
+                "role": "supplementary GCC toolchain source",
+                "source_status": "BODY_OPENED_2026_11_20"
               }
             ],
             "notes": "Exact clause/tool section locations identified and opened; independent C17 source/editorial review and trusted-runner verification remain pending. WG14 N2176 is the C17 ballot draft used for clause navigation, not the published ISO text.",
