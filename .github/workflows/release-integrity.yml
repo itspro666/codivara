@@ -30,7 +30,6 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
           fetch-depth: 0
-          persist-credentials: false
 
       - name: Require an approved signed tag that is already on main
         shell: bash
@@ -145,9 +144,11 @@ jobs:
           FRONTEND_DIGEST: ${{ steps.frontend.outputs.digest }}
         run: |
           set -euo pipefail
-          for item in "backend:$BACKEND_IMAGE:$BACKEND_DIGEST" "frontend:$FRONTEND_IMAGE:$FRONTEND_DIGEST"; do
-            IFS=: read -r label image digest <<<"$item"
-            test -n "$image" && [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          verify_image() {
+            local label="$1"
+            local image="$2"
+            local digest="$3"
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
             cosign sign --yes "$image@$digest"
             cosign verify \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
@@ -161,4 +162,6 @@ jobs:
               echo "- Cosign signature: verified"
               echo "- GitHub build provenance: verified"
             } >> "$GITHUB_STEP_SUMMARY"
-          done
+          }
+          verify_image backend "$BACKEND_IMAGE" "$BACKEND_DIGEST"
+          verify_image frontend "$FRONTEND_IMAGE" "$FRONTEND_DIGEST"
