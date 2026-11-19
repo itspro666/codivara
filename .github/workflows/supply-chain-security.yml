@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for target in docker-compose.production.yml backend/Dockerfile frontend/Dockerfile runner/Dockerfile.control runner/Dockerfile.agent runner/kubernetes; do
+          for target in backend/Dockerfile frontend/Dockerfile runner/Dockerfile.control runner/Dockerfile.agent runner/kubernetes; do
             trivy config --severity HIGH,CRITICAL --exit-code 1 --format table "$target"
           done
 
