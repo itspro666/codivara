@@ -39,6 +39,12 @@ def main() -> None:
 
     check("npm audit --audit-level=high" in ci,
           "resolved frontend dependency graph is audited at HIGH severity or above")
+    backend_pom = (ROOT / "backend/pom.xml").read_text(encoding="utf-8")
+    check("<artifactId>lz4-java</artifactId>" in backend_pom
+          and "<version>1.11.4</version>" in backend_pom
+          and "<artifactId>snappy-java</artifactId>" in backend_pom
+          and "<version>1.1.10.12</version>" in backend_pom,
+          "transitive LZ4 and Snappy dependencies are pinned to patched releases")
     check("python scripts/validate_release_integrity_contracts.py" in ci,
           "release-integrity policy validator is part of the main CI contract job")
     check("for file in .dockerignore backend/.dockerignore frontend/.dockerignore; do" in ci,
