@@ -39,6 +39,13 @@ def main() -> None:
 
     check("npm audit --audit-level=high" in ci,
           "resolved frontend dependency graph is audited at HIGH severity or above")
+    frontend_docker = (ROOT / "frontend/Dockerfile").read_text(encoding="utf-8")
+    frontend_nginx = (ROOT / "frontend/nginx.conf").read_text(encoding="utf-8")
+    check("nginxinc/nginx-unprivileged:" in frontend_docker
+          and "USER 101:101" in frontend_docker
+          and "EXPOSE 8080" in frontend_docker
+          and "listen 8080;" in frontend_nginx,
+          "frontend Nginx image and listener run as non-root on port 8080")
     backend_pom = (ROOT / "backend/pom.xml").read_text(encoding="utf-8")
     check("<artifactId>lz4-java</artifactId>" in backend_pom
           and "<version>1.11.4</version>" in backend_pom
