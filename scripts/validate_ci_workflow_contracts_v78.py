@@ -100,6 +100,13 @@ def main() -> None:
           and 'browser completed without browser console errors' in test_script,
           'browser acceptance verifies persisted theme and fails on console/CSP errors')
 
+    check('"incomplete_checks": result["incomplete"]' in test_script
+          and 'result.incomplete.map((item)' in test_script
+          and 'failureSummary' in test_script
+          and 'check.message' in test_script
+          and '"incomplete_count": result["incompleteCount"]' in test_script,
+          'browser report preserves actionable axe incomplete rule and node details for human review')
+
     print(f'Codivara CI workflow contract validation: {checks}/{checks} passed')
     print('Static workflow inspection only; GitHub-hosted job execution is separate.')
 

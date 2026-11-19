@@ -60,7 +60,23 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
                 html: node.html.slice(0, 500)
               }))
             })),
-            incompleteCount: result.incomplete.length
+            incompleteCount: result.incomplete.length,
+            incomplete: result.incomplete.map((item) => ({
+              id: item.id,
+              impact: item.impact,
+              help: item.help,
+              helpUrl: item.helpUrl,
+              nodes: item.nodes.map((node) => ({
+                target: node.target,
+                summary: node.failureSummary,
+                checks: [...(node.any || []), ...(node.all || []), ...(node.none || [])].map((check) => ({
+                  id: check.id,
+                  impact: check.impact,
+                  message: check.message,
+                  data: check.data
+                }))
+              }))
+            }))
           };
         }""",
         ACCESSIBILITY_TAGS,
@@ -71,6 +87,7 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
         "viewport": page.evaluate("({width: innerWidth, height: innerHeight})"),
         "violations": result["violations"],
         "incomplete_count": result["incompleteCount"],
+        "incomplete_checks": result["incomplete"],
     }
     reports.append(report)
     severe = [
