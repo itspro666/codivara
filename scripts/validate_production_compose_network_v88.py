@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Validate production Compose source policy and, in CI, rendered port mappings."""
+"""Validate production Compose source policy and, in CI, rendered network/port mappings."""
 from pathlib import Path
 import argparse
 import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+BASE = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
 OVERLAY = (ROOT / "docker-compose.production.yml").read_text(encoding="utf-8")
 WORKFLOW = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 
@@ -19,12 +20,24 @@ CHECKS = [
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
     ("CI provides explicit non-production test values for required production interpolation", all(f"{key}:" in WORKFLOW for key in ("DB_PASSWORD", "MYSQL_ROOT_PASSWORD", "CORS_ALLOWED_ORIGINS"))),
     ("Base development Compose config validation remains in CI", "docker compose config --quiet" in WORKFLOW),
+    ("Frontend and backend share a dedicated application network", "frontend-backend:" in BASE and BASE.count("      - frontend-backend") == 2),
+    ("MySQL, Redis, Kafka and backend share the isolated data network", "backend-data:" in BASE and BASE.count("      - backend-data") == 4),
+    ("Data network is marked internal to prevent direct external routing", "backend-data:\n    driver: bridge\n    internal: true" in BASE),
+    ("Frontend is not attached to the backend data network", "frontend:\n    build:" in BASE and "networks:\n      - frontend-backend" in BASE.split("frontend:\n", 1)[1]),
 ]
+
+
+def network_names(service: dict) -> set[str]:
+    networks = service.get("networks", {}) or {}
+    if isinstance(networks, dict):
+        return set(networks)
+    return set(networks)
 
 
 def rendered_checks(path: Path) -> list[tuple[str, bool]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     services = data.get("services", {})
+    networks = data.get("networks", {})
     checks: list[tuple[str, bool]] = []
     for name in ("redis", "kafka", "backend"):
         ports = services.get(name, {}).get("ports", []) or []
@@ -38,6 +51,19 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         and int(frontend_ports[0].get("target", 0)) == 80
         and frontend_ports[0].get("protocol", "tcp") == "tcp",
     ))
+
+    frontend_net = next((key for key in networks if key.endswith("_frontend-backend")), None)
+    data_net = next((key for key in networks if key.endswith("_backend-data")), None)
+    frontend_members = network_names(services.get("frontend", {}))
+    backend_members = network_names(services.get("backend", {}))
+    data_members = {
+        name: network_names(services.get(name, {}))
+        for name in ("mysql", "redis", "kafka")
+    }
+    checks.append(("rendered frontend/backend share the application network", bool(frontend_net) and frontend_net in frontend_members and frontend_net in backend_members))
+    checks.append(("rendered frontend is absent from the data network", bool(data_net) and data_net not in frontend_members))
+    checks.append(("rendered backend and all data services share the data network", bool(data_net) and data_net in backend_members and all(data_net in members for members in data_members.values())))
+    checks.append(("rendered data network is internal", bool(data_net) and networks.get(data_net, {}).get("internal") is True))
     return checks
 
 
