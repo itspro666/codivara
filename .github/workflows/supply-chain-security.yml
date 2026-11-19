@@ -31,18 +31,6 @@ jobs:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Scan repository dependencies and deployment configuration
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          scanners: misconfig
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          format: table
-          version: v0.76.2
-
       - name: Build backend image for local security scanning
         run: docker build --pull --file backend/Dockerfile --tag codivara/backend:security backend
 
@@ -58,6 +46,14 @@ jobs:
           exit-code: '1'
           format: table
           version: v0.76.2
+
+      - name: Scan Docker, Compose and Kubernetes security configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in docker-compose.production.yml backend/Dockerfile frontend/Dockerfile runner/Dockerfile.control runner/Dockerfile.agent runner/kubernetes; do
+            trivy config --severity HIGH,CRITICAL --exit-code 1 --format table "$target"
+          done
 
       - name: Build frontend image for local security scanning
         run: docker build --pull --file frontend/Dockerfile --tag codivara/frontend:security frontend
