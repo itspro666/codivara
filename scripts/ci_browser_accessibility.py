@@ -172,7 +172,12 @@ def run_browser_acceptance(browser: Browser, reports: list[dict[str, Any]]) -> t
 
         welcome = page.get_by_role("heading", name=re.compile(r"Welcome back, Codivara"))
         expect(welcome).to_be_visible(timeout=45_000)
-        expect(page.get_by_role("button", name="Sign out")).to_be_visible()
+        sign_out = page.get_by_role("button", name="Sign out")
+        if not sign_out.count() or not sign_out.is_visible():
+            menu_toggle = page.get_by_role("button", name="Open menu")
+            if menu_toggle.count() and menu_toggle.is_visible():
+                menu_toggle.click()
+        expect(sign_out).to_be_visible()
         check(page.url.rstrip("/") == WEB, "registration creates a session and opens the authenticated dashboard")
         scan_accessibility(page, "dashboard-authenticated", reports)
         page.screenshot(path=str(ARTIFACT_DIR / "dashboard.png"), full_page=True)
