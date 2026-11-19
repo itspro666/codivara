@@ -56,6 +56,9 @@ def main() -> None:
     check("version: v0.76.2" in supply and "severity: HIGH,CRITICAL" in supply
           and "exit-code: '1'" in supply,
           "Trivy scanner version and blocking severity policy are pinned")
+    check("trivy config --severity HIGH,CRITICAL --exit-code 1" in supply
+          and "scan-type: image" in supply,
+          "Trivy scans deployment configuration and built container images independently")
     for image in ("backend", "frontend", "runner-control", "runner-agent"):
         check(f"codivara/{image}:security" in supply,
               f"{image} image is built and vulnerability-scanned in CI")
