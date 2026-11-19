@@ -69,13 +69,13 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
                 target: node.target,
                 html: node.html.slice(0, 500),
                 summary: node.failureSummary,
-                checks: [...node.any, ...node.all, ...node.none].map((check) => ({
+                checks: [...(node.any ?? []), ...(node.all ?? []), ...(node.none ?? [])].map((check) => ({
                   id: check.id,
                   impact: check.impact,
                   message: check.message,
                   data: check.data
                 })),
-                relatedNodes: node.relatedNodes.map((related) => ({
+                relatedNodes: (node.relatedNodes ?? []).map((related) => ({
                   target: related.target,
                   html: related.html.slice(0, 300)
                 }))
