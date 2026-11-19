@@ -1,6 +1,6 @@
 # Production deployment: network boundary and TLS proxy
 
-This guide complements `docker-compose.production.yml`. The production overlay intentionally publishes only the frontend on `127.0.0.1:3000`; Redis, Kafka and the backend API have no host-published ports. The frontend container serves HTTP internally, so a host-managed reverse proxy must terminate public TLS.
+This guide complements `docker-compose.production.yml`. The production overlay intentionally publishes only the frontend on `127.0.0.1:3000`; MySQL, Redis, Kafka and the backend API have no host-published ports. The frontend container serves HTTP internally, so a host-managed reverse proxy must terminate public TLS.
 
 ## Required topology
 
