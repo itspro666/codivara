@@ -12,9 +12,15 @@ Host Nginx / managed TLS proxy
    | HTTP to 127.0.0.1:3000 only
    v
 Codivara frontend container
-   | Docker network
-   +--> backend:8080
-   +--> Redis / Kafka / MySQL (internal service network)
+   | frontend-backend network
+   v
+Codivara backend API
+   | backend-data network (internal: true)
+   +--> MySQL
+   +--> Redis
+   +--> Kafka
+
+The frontend is not attached to backend-data and cannot directly address data services.
 ```
 
 Do not publish port 3000 on a public interface. Do not add host port mappings for Redis, Kafka, MySQL or the backend to the production overlay. The base Compose file is for local development and intentionally retains its development mappings.
