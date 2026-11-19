@@ -1919,7 +1919,7 @@
               },
               {
                 "title": "CERT C — MEM31-C",
-                "url": "https://wiki.sei.cmu.edu/confluence/display/c/MEM31-C.+Free+dynamically+allocated+memory+when+no+longer+needed",
+                "url": "https://cmu-sei.github.io/secure-coding-standards/sei-cert-c-coding-standard/rules/memory-management-mem/mem31-c/",
                 "section": "Release dynamically allocated memory when no longer needed",
                 "role": "topic-specific source",
                 "source_status": "V75_RECONCILED_FROM_REFERENCE_RECORD"
