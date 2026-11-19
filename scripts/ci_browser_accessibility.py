@@ -85,13 +85,14 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
         }""",
         ACCESSIBILITY_TAGS,
     )
+    incomplete_count = len(result["incomplete"])
     report = {
         "route": route_name,
         "url": page.url,
         "viewport": page.evaluate("({width: innerWidth, height: innerHeight})"),
         "violations": result["violations"],
         "incomplete": result["incomplete"],
-        "incomplete_count": len(result["incomplete"]),
+        "incomplete_count": incomplete_count,
     }
     reports.append(report)
     severe = [
@@ -100,7 +101,7 @@ def scan_accessibility(page: Page, route_name: str, reports: list[dict[str, Any]
     ]
     print(
         f"ACCESSIBILITY {route_name}: {len(result['violations'])} total violations; "
-        f"{len(severe)} serious/critical; {len(result["incomplete"])} needs manual review"
+        f"{len(severe)} serious/critical; {incomplete_count} needs manual review"
     )
     for item in severe:
         targets = [node["target"] for node in item.get("nodes", [])[:5]]
