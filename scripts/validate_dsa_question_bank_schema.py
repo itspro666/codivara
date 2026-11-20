@@ -49,6 +49,7 @@ SECURITY = (ROOT / "backend/src/main/java/com/backendatlas/config/SecurityConfig
 RIGHTS_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V49__preserve_dsa_candidate_rights_metadata.sql").read_text(encoding="utf-8").lower()
 SEMANTIC_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V50__add_dsa_problem_semantic_signatures.sql").read_text(encoding="utf-8").lower()
 URL_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V51__enforce_dsa_canonical_url_identity.sql").read_text(encoding="utf-8").lower()
+IDENTITY_REVIEW_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V52__record_dsa_identity_rights_review_notes.sql").read_text(encoding="utf-8").lower()
 TEST = (ROOT / "backend/src/test/java/com/backendatlas/dsa/DsaQuestionBankServiceTest.java").read_text(encoding="utf-8")
 FRONTEND_PAGE = (ROOT / "frontend/src/pages/DsaQuestionBankAdminPage.tsx").read_text(encoding="utf-8")
 APP_ROUTER = (ROOT / "frontend/src/App.tsx").read_text(encoding="utf-8")
@@ -66,7 +67,7 @@ intake_contracts = {
     "review decision requires notes and pending-only transition": "notes.length() < 12" in SERVICE and "WHERE id=? AND review_status='PENDING'" in SERVICE,
     "intake does not mutate or publish exercise content": not re.search(r"\b(insert\s+into|update|delete\s+from)\s+dsa_exercises\b", SERVICE, re.I),
     "semantic and source identity registration workflows are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE and "registerSourceIdentity" in SERVICE,
-    "source identities require cleared rights and reviewer attribution": "A source identity can only be registered after rights are cleared" in SERVICE and "reviewed_by, reviewed_at" in SERVICE,
+    "source identities require cleared rights, reviewer attribution and audit notes": "A source identity can only be registered after rights are cleared" in SERVICE and "reviewed_by, reviewed_at, rights_review_notes" in SERVICE and "rights_review_notes" in IDENTITY_REVIEW_MIGRATION,
     "admin UI is routed and linked from the admin studio": "DsaQuestionBankAdminPage" in APP_ROUTER and 'path="admin/dsa-question-bank"' in APP_ROUTER and "/admin/dsa-question-bank" in ADMIN_STUDIO,
     "admin UI supports dry-run, rights registration, review decisions and semantic registration": all(x in FRONTEND_PAGE for x in ["/batches/dry-run", "/duplicate-reviews/", "/semantic-signatures/", "/identities/", "CONFIRMED_DUPLICATE", "DISTINCT", "REJECTED"]),
     "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique", "sourceIdentityRegistrationRequiresRightsEvidence", "sourceIdentityCannotBeRegisteredWithUnclearRights"]),
@@ -78,4 +79,4 @@ for name, ok in intake_contracts.items():
 if errors:
     print("\n".join(f"ERROR: {error}" for error in errors))
     sys.exit(1)
-print("DSA question-bank V48–V51 schema and intake contracts: all checks passed.")
+print("DSA question-bank V48–V52 schema and intake contracts: all checks passed.")
