@@ -1,0 +1,23 @@
+CREATE TABLE dsa_problem_authoring_drafts (
+ id BIGINT NOT NULL AUTO_INCREMENT, duplicate_review_id BIGINT NOT NULL, candidate_key CHAR(64) NOT NULL,
+ title VARCHAR(240) NOT NULL, topic_slug VARCHAR(140) NULL, difficulty VARCHAR(20) NOT NULL,
+ rights_status VARCHAR(32) NOT NULL, statement_markdown MEDIUMTEXT NOT NULL,
+ constraints_json JSON NOT NULL, examples_json JSON NOT NULL, hints_json JSON NOT NULL,
+ editorial_markdown MEDIUMTEXT NOT NULL, starter_code_json JSON NOT NULL,
+ reference_solutions_json JSON NOT NULL, testcase_suites_json JSON NOT NULL, tags_json JSON NOT NULL,
+ authoring_status VARCHAR(32) NOT NULL DEFAULT 'DRAFT', content_review_notes TEXT NULL,
+ content_reviewed_by BIGINT NULL, content_reviewed_at DATETIME(6) NULL, test_review_notes TEXT NULL,
+ tests_verified_by BIGINT NULL, tests_verified_at DATETIME(6) NULL, approved_by BIGINT NULL,
+ approved_at DATETIME(6) NULL, created_by BIGINT NOT NULL,
+ created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+ PRIMARY KEY (id), UNIQUE KEY uk_dsa_authoring_review (duplicate_review_id),
+ UNIQUE KEY uk_dsa_authoring_candidate (candidate_key), KEY idx_dsa_authoring_status (authoring_status, updated_at),
+ CONSTRAINT fk_dsa_authoring_candidate FOREIGN KEY (duplicate_review_id) REFERENCES dsa_problem_duplicate_reviews(id) ON DELETE RESTRICT,
+ CONSTRAINT fk_dsa_authoring_creator FOREIGN KEY (created_by) REFERENCES app_users(id),
+ CONSTRAINT fk_dsa_authoring_content_reviewer FOREIGN KEY (content_reviewed_by) REFERENCES app_users(id),
+ CONSTRAINT fk_dsa_authoring_test_reviewer FOREIGN KEY (tests_verified_by) REFERENCES app_users(id),
+ CONSTRAINT fk_dsa_authoring_approver FOREIGN KEY (approved_by) REFERENCES app_users(id),
+ CONSTRAINT chk_dsa_authoring_difficulty CHECK (difficulty IN ('EASY','MEDIUM','HARD')),
+ CONSTRAINT chk_dsa_authoring_status CHECK (authoring_status IN ('DRAFT','CONTENT_REVIEWED','TEST_VERIFIED','APPROVED'))
+) ENGINE=InnoDB;
