@@ -163,7 +163,7 @@ class DsaQuestionBankServiceTest {
         when(jdbc.update(contains("INSERT INTO dsa_problem_identities"),
             eq(23L), eq("codivara-original"), eq("problem-23"), eq("https://codivara.dev/problems/23"),
             eq("USER_OWNED"), isNull(), isNull(), eq("Codivara"), eq("Original Codivara content."),
-            eq("internal-authoring-record"), eq(41L))).thenReturn(1);
+            eq("internal-authoring-record"), eq(41L), eq("Confirmed original ownership and provenance."))).thenReturn(1);
 
         service.registerSourceIdentity(23L, new DsaQuestionBankService.IdentityRequest(
             "codivara-original", "problem-23", "https://codivara.dev/problems/23",
@@ -173,7 +173,7 @@ class DsaQuestionBankServiceTest {
 
         verify(jdbc).update(contains("reviewed_by"), eq(23L), eq("codivara-original"), eq("problem-23"),
             eq("https://codivara.dev/problems/23"), eq("USER_OWNED"), isNull(), isNull(),
-            eq("Codivara"), eq("Original Codivara content."), eq("internal-authoring-record"), eq(41L));
+            eq("Codivara"), eq("Original Codivara content."), eq("internal-authoring-record"), eq(41L), eq("Confirmed original ownership and provenance."));
     }
 
     @Test
