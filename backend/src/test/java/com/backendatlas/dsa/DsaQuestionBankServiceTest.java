@@ -99,7 +99,7 @@ class DsaQuestionBankServiceTest {
         ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
             service.dryRun(new BatchRequest("batch-003", "source", List.of(
                 new Candidate("Licensed candidate", "site", "x", "https://example.com/x",
-                    "arrays", "EASY", "LICENSED", null, null, null, null, null, null)
+                    "arrays", "EASY", "LICENSED", null, null, null, null, null, null, null, null, null, null)
             ))));
 
         assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
