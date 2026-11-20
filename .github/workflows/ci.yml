@@ -90,6 +90,10 @@ jobs:
         run: python scripts/validate_production_compose_network_v88.py
       - name: Validate production TLS reverse-proxy deployment contract
         run: python scripts/validate_production_tls_proxy_v89.py
+      - name: Validate DSA question-bank identity and deduplication schema
+        run: python scripts/validate_dsa_question_bank_schema.py
+      - name: Validate isolated DSA problem authoring and publication gates
+        run: python scripts/validate_dsa_problem_authoring.py
       - name: Validate DSA judge candidate coverage and draft-only import policy
         run: python scripts/validate_dsa_judge_candidate_coverage.py
       - name: Validate DSA judge testcase and implementation migration safety

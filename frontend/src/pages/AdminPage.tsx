@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { BookOpen, Braces, CheckCircle2, FilePlus2, Layers3, Plus, Save, ShieldCheck, Sparkles } from 'lucide-react'
 import { get, post } from '../lib/api'
 import type { Language, Technology, Topic } from '../lib/api'
@@ -39,7 +40,7 @@ export default function AdminPage(){
   const current=values[tab]
   if(loading)return <LoadingState label="Loading content administration…"/>
   return <div className="page-stack">
-    <PageHeading eyebrow="CONTENT OPERATIONS" title="Admin studio" description="Extend the knowledge engine without changing code. Add a language, attach technologies, create topics and publish detailed interview content." actions={<div className="admin-access"><ShieldCheck size={16}/> Administrator access</div>}/>
+    <PageHeading eyebrow="CONTENT OPERATIONS" title="Admin studio" description="Extend the knowledge engine without changing code. Add a language, attach technologies, create topics and publish detailed interview content." actions={<div className="admin-access"><ShieldCheck size={16}/> Administrator access <Link className="button button-secondary" to="/admin/dsa-question-bank">DSA question bank</Link> <Link className="button button-secondary" to="/admin/dsa-authoring">Problem authoring</Link></div>}/>
     {error&&<ErrorBanner message={error}/>}{success&&<div className="success-banner"><CheckCircle2 size={17}/>{success}</div>}
     <div className="admin-intro"><div className="admin-intro-mark"><Sparkles size={23}/></div><div><b>Content-first architecture</b><p>Languages, technologies, topics and questions are stored as data. Adding Python or another stack uses this same workflow; no language-specific entity or endpoint is needed.</p></div></div>
     <div className="admin-catalog-stats"><span><b>{languages.length}</b> languages</span><span><b>{technologies.length}</b> technologies</span><span><b>{topics.length}</b> topics</span></div>
