@@ -27,7 +27,7 @@ The migration intentionally creates no new exercise content, approves no rights,
 
 Implemented on this branch:
 
-- `DsaQuestionBankService` provides dry-run batch intake, source identity checks, authorized statement-fingerprint checks, normalized-title checks, idempotent candidate queueing, batch replay handling, review queue listing, and pending-only human decisions.
+- `DsaQuestionBankService` provides dry-run batch intake, source ID/canonical URL/authorized statement-fingerprint/semantic-signature/normalized-title checks, idempotent candidate queueing, batch replay handling, review queue listing, pending-only human decisions, and admin-reviewed registration of source identities and semantic signatures.
 - `DsaQuestionBankAdminController` exposes `/api/admin/dsa/question-bank/**`; the existing `SecurityConfig` already restricts `/api/admin/**` to `ROLE_ADMIN`.
 - Candidate intake accepts bounded metadata only. It does not accept problem statements, solutions, examples, or test cases, and it does not insert/update/publish `dsa_exercises`.
 - V49 stores candidate rights status, license details, copyright holder, attribution, and permission reference in the duplicate-review record.
@@ -35,7 +35,7 @@ Implemented on this branch:
 - Batch keys and candidate keys are database-unique. A repeated batch key returns its original result rather than reprocessing it.
 - Human review decisions are `CONFIRMED_DUPLICATE`, `DISTINCT`, or `REJECTED`, require meaningful notes, and can only transition a pending record.
 - `DsaQuestionBankServiceTest` covers title normalization, batch replay, invalid fingerprints, review attribution, invalid transitions, and rights-evidence requirements.
-- The existing CI schema-validation step now also checks the intake API/security/rights contracts and the admin UI route/workflows.\n- A protected `/admin/dsa-question-bank` workspace is linked from Admin Studio and provides metadata dry-run intake, pending duplicate decisions, semantic signature registration, and batch lookup.
+- The existing CI schema-validation step now also checks the intake API/security/rights contracts and the admin UI route/workflows.\n- A protected `/admin/dsa-question-bank` workspace is linked from Admin Studio and provides metadata dry-run intake, source rights/identity registration, pending duplicate decisions, semantic signature registration, and batch lookup.
 
 This is a metadata intake foundation, not a finished 1,000-question content pipeline. Semantic matching is now supported when a candidate and an existing exercise both have reviewed semantic signatures. Existing exercise records still need an admin-reviewed signature backfill; no automatic signatures are generated from existing statements or solutions.
 
