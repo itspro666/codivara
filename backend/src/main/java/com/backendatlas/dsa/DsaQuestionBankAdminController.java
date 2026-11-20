@@ -2,6 +2,7 @@ package com.backendatlas.dsa;
 
 import com.backendatlas.dsa.DsaQuestionBankService.BatchRequest;
 import com.backendatlas.dsa.DsaQuestionBankService.ReviewRequest;
+import com.backendatlas.dsa.DsaQuestionBankService.SemanticSignatureRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -25,6 +26,13 @@ public class DsaQuestionBankAdminController {
     @ResponseStatus(HttpStatus.OK)
     public Map<String, Object> dryRun(@Valid @RequestBody BatchRequest request) {
         return service.dryRun(request);
+    }
+
+    @PostMapping("/semantic-signatures/{exerciseId}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void registerSemanticSignature(@PathVariable long exerciseId,
+                                          @Valid @RequestBody SemanticSignatureRequest request) {
+        service.registerSemanticSignature(exerciseId, request);
     }
 
     @GetMapping("/batches/{batchKey}")
