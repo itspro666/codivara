@@ -49,7 +49,7 @@ class DsaQuestionBankServiceTest {
 
         Map<String, Object> result = service.dryRun(new BatchRequest("batch-001", "licensed source",
             List.of(new Candidate("Two Sum", "leetcode", "1", "https://example.com/1",
-                "arrays", "EASY", "LINK_ONLY", null, null, null, null, null, null))));
+                "arrays", "EASY", "LINK_ONLY", null, null, null, null, null, null, null, null, null, null))));
 
         assertEquals(true, result.get("idempotentReplay"));
         verify(jdbc, never()).update(anyString(), any(Object[].class));
@@ -63,7 +63,7 @@ class DsaQuestionBankServiceTest {
         ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
             service.dryRun(new BatchRequest("batch-002", "source", List.of(
                 new Candidate("Broken fingerprint", "site", "x", "https://example.com/x",
-                    "arrays", "EASY", "PENDING", null, null, null, null, null, "not-a-hash")
+                    "arrays", "EASY", "PENDING", null, null, null, null, null, null, null, null, null, "not-a-hash")
             ))));
 
         assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
