@@ -54,7 +54,7 @@ intake_contracts = {
     "metadata dry-run, duplicate-review and semantic registration routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER,
     "batch replay is checked before batch insertion": SERVICE.index("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.index("INSERT INTO dsa_problem_import_batches"),
     "exact source identity and fingerprint matching exist": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE and "fingerprint_type='STATEMENT' AND fingerprint_sha256=?" in SERVICE,
-    "normalized title matching exists": "normalizeTitle(title)" in SERVICE and "LOWER(TRIM(title))=?" in SERVICE,
+    "normalized title matching checks every existing exercise": "normalizeTitle(title)" in SERVICE and "SELECT id, title FROM dsa_exercises" in SERVICE and "titleIndex.get(candidate.normalizedTitle())" in SERVICE,
     "candidate count and fingerprint are bounded": "MAX_CANDIDATES = 100" in SERVICE and 'fingerprint.matches("[a-f0-9]{64}")' in SERVICE,
     "candidate and license URLs require HTTPS": 'url.startsWith("https://")' in SERVICE and 'licenseUrl.startsWith("https://")' in SERVICE,
     "rights and attribution metadata are retained": all(x in RIGHTS_MIGRATION for x in ["candidate_rights_status", "candidate_license_name", "candidate_license_url", "candidate_copyright_holder", "candidate_attribution_text", "candidate_permission_reference"]),
