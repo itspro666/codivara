@@ -208,6 +208,51 @@ public class DsaQuestionBankService {
     }
 
     @Transactional
+    public void registerSourceIdentity(long exerciseId, IdentityRequest request) {
+        AppUser reviewer = currentUser.requireUser();
+        String source = required(request.sourcePlatform(), 80, "sourcePlatform").toLowerCase(Locale.ROOT);
+        String externalId = required(request.externalProblemId(), 180, "externalProblemId");
+        String url = optional(request.canonicalUrl(), 1000, "canonicalUrl");
+        String rights = required(request.rightsStatus(), 32, "rightsStatus").toUpperCase(Locale.ROOT);
+        String license = optional(request.licenseName(), 180, "licenseName");
+        String licenseUrl = optional(request.licenseUrl(), 1000, "licenseUrl");
+        String holder = optional(request.copyrightHolder(), 240, "copyrightHolder");
+        String attribution = optional(request.attributionText(), 10000, "attributionText");
+        String permission = optional(request.permissionReference(), 500, "permissionReference");
+        String notes = required(request.reviewNotes(), 2000, "reviewNotes");
+        if (notes.length() < 12) badRequest("Rights review notes must contain at least 12 characters.");
+        if (!RIGHTS_STATES.contains(rights) || "PENDING".equals(rights) || "UNCLEAR".equals(rights) || "RESTRICTED".equals(rights)) {
+            badRequest("A source identity can only be registered after rights are cleared as LICENSED, PERMISSIONED, USER_OWNED, or LINK_ONLY.");
+        }
+        if (!url.isBlank() && !url.startsWith("https://")) badRequest("Canonical source URLs must use HTTPS.");
+        if (!licenseUrl.isBlank() && !licenseUrl.startsWith("https://")) badRequest("License URLs must use HTTPS.");
+        if ("LICENSED".equals(rights) && (license.isBlank() || licenseUrl.isBlank())) {
+            badRequest("LICENSED identities require a license name and HTTPS license URL.");
+        }
+        if ("PERMISSIONED".equals(rights) && permission.isBlank()) badRequest("PERMISSIONED identities require a permission reference.");
+        if ("USER_OWNED".equals(rights) && holder.isBlank() && permission.isBlank()) {
+            badRequest("USER_OWNED identities require a copyright holder or ownership reference.");
+        }
+        Integer exists = jdbc.queryForObject("SELECT COUNT(*) FROM dsa_exercises WHERE id=?", Integer.class, exerciseId);
+        if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA exercise was not found.");
+        try {
+            jdbc.update("""
+                INSERT INTO dsa_problem_identities
+                  (exercise_id, source_platform, external_problem_id, canonical_url, rights_status,
+                   license_name, license_url, copyright_holder, attribution_text, permission_reference,
+                   reviewed_by, reviewed_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP(6))
+                """, exerciseId, source, externalId, url.isBlank() ? null : url, rights,
+                license.isBlank() ? null : license, licenseUrl.isBlank() ? null : licenseUrl,
+                holder.isBlank() ? null : holder, attribution.isBlank() ? null : attribution,
+                permission.isBlank() ? null : permission, reviewer.getId());
+        } catch (DuplicateKeyException duplicate) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "This source ID or canonical URL is already associated with another DSA exercise.");
+        }
+    }
+
+    @Transactional
     public void registerSemanticSignature(long exerciseId, SemanticSignatureRequest request) {
         AppUser reviewer = currentUser.requireUser();
         String intent = normalizeSignature(required(request.algorithmicIntent(), 300, "algorithmicIntent"));
@@ -372,6 +417,10 @@ public class DsaQuestionBankService {
                             String statementFingerprintSha256) {}
     public record BatchRequest(String batchKey, String sourceDescription, List<Candidate> candidates) {}
     public record ReviewRequest(String decision, String reviewNotes) {}
+    public record IdentityRequest(String sourcePlatform, String externalProblemId, String canonicalUrl,
+                                  String rightsStatus, String licenseName, String licenseUrl,
+                                  String copyrightHolder, String attributionText, String permissionReference,
+                                  String reviewNotes) {}
     public record SemanticSignatureRequest(String algorithmicIntent, String inputOutputSignature,
                                            String constraintsSignature, String solutionPattern, String reviewNotes) {}
     private record CandidateData(String title, String source, String externalId, String canonicalUrl,
