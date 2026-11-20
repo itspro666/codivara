@@ -86,7 +86,8 @@ public class DsaQuestionBankService {
             Match match = findMatch(data);
             String candidateKey = sha256(String.join("\n",
                 data.source(), data.externalId(), data.canonicalUrl(), data.normalizedTitle(),
-                data.fingerprint() == null ? "" : data.fingerprint(),\n                data.semanticSha256() == null ? "" : data.semanticSha256()));
+                data.fingerprint() == null ? "" : data.fingerprint(),
+                data.semanticSha256() == null ? "" : data.semanticSha256()));
             Map<String, Object> outcome = new LinkedHashMap<>();
             outcome.put("candidateKey", candidateKey);
             outcome.put("title", data.title());
