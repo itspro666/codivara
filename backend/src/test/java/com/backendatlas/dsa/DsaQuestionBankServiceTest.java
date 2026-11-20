@@ -123,6 +123,40 @@ class DsaQuestionBankServiceTest {
     }
 
     @Test
+    void partialSemanticSignatureIsRejected() {
+        when(jdbc.queryForList(contains("FROM dsa_problem_import_batches WHERE batch_key=?"), eq("batch-005")))
+            .thenReturn(List.of());
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
+            service.dryRun(new BatchRequest("batch-005", "source", List.of(
+                new Candidate("Partial signature", "site", "x", "https://example.com/x",
+                    "arrays", "EASY", "LINK_ONLY", null, null, null, null, null,
+                    "two sum", null, null, null, null)
+            ))));
+
+        assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
+    }
+
+    @Test
+    void semanticSignatureRegistrationIsReviewedAndUnique() {
+        when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercises"), eq(Integer.class), eq(19L)))
+            .thenReturn(1);
+        when(jdbc.update(contains("INSERT INTO dsa_problem_semantic_signatures"),
+            eq(19L), anyString(), anyString(), anyString(), anyString(), anyString(), eq(41L),
+            eq("Compared intent, I/O, constraints and pattern."))).thenReturn(1);
+
+        service.registerSemanticSignature(19L, new DsaQuestionBankService.SemanticSignatureRequest(
+            "Find a pair summing to target", "Array of integers and target -> pair of indices",
+            "One solution pair; input size up to 100000", "Hash map complement lookup",
+            "Compared intent, I/O, constraints and pattern."
+        ));
+
+        verify(jdbc).update(contains("reviewed_by=?"), eq(19L), anyString(), anyString(),
+            anyString(), anyString(), anyString(), eq(41L),
+            eq("Compared intent, I/O, constraints and pattern."));
+    }
+
+    @Test
     void unsupportedQueueStatusIsRejected() {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
             () -> service.reviewQueue("ALL", 500));
