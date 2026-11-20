@@ -2,7 +2,7 @@
 
 **Branch:** `feature/dsa-arena-question-bank-policy`  
 **Policy:** `docs/DSA_ARENA_QUESTION_BANK_POLICY.md`  
-**Status:** In progress; no bulk import or publication has been performed.
+**Status:** Backend metadata intake slice implemented; no bulk import or publication has been performed.
 
 ## Existing foundation verified
 
@@ -23,12 +23,27 @@ Migration V48 adds, without rewriting prior migrations or changing existing exer
 
 The migration intentionally creates no new exercise content, approves no rights, verifies no solution, and publishes nothing. Existing content remains unchanged.
 
+## Slice 2 — metadata-only backend intake and human duplicate review
+
+Implemented on this branch:
+
+- `DsaQuestionBankService` provides dry-run batch intake, source identity checks, authorized statement-fingerprint checks, normalized-title checks, idempotent candidate queueing, batch replay handling, review queue listing, and pending-only human decisions.
+- `DsaQuestionBankAdminController` exposes `/api/admin/dsa/question-bank/**`; the existing `SecurityConfig` already restricts `/api/admin/**` to `ROLE_ADMIN`.
+- Candidate intake accepts bounded metadata only. It does not accept problem statements, solutions, examples, or test cases, and it does not insert/update/publish `dsa_exercises`.
+- V49 stores candidate rights status, license details, copyright holder, attribution, and permission reference in the duplicate-review record.
+- Batch keys and candidate keys are database-unique. A repeated batch key returns its original result rather than reprocessing it.
+- Human review decisions are `CONFIRMED_DUPLICATE`, `DISTINCT`, or `REJECTED`, require meaningful notes, and can only transition a pending record.
+- `DsaQuestionBankServiceTest` covers title normalization, batch replay, invalid fingerprints, review attribution and invalid transitions.
+- The existing CI schema-validation step now also checks the intake API/security/rights contracts.
+
+This is a metadata intake foundation, not a finished 1,000-question content pipeline. Semantic matching still needs richer signatures for algorithmic intent, I/O behavior, constraints and solution pattern. Existing problem records do not yet have those signatures populated.
+
 ## Next slices
 
-1. Add backend services and admin endpoints for dry-run candidate intake, identity/fingerprint checks, duplicate queue review, and batch audit.
-2. Add unit/integration tests for exact identity collisions, fingerprint collisions, retry idempotency, duplicate queue decisions, authorization and rights-state enforcement.
-3. Build a rights-cleared original-problem authoring/import pipeline and validate records before counting them toward the 1,030 planning target.
-4. Add frontend admin review surfaces and learner-facing problem discovery only after content has passed the existing publication gates.
+1. Add semantic signatures and backfill/review tooling for existing DSA exercises.
+2. Add controller/integration tests and verify the new Flyway migrations on an isolated CI database.
+3. Build a rights-cleared original-problem authoring/import pipeline with verified per-language solutions and test evidence.
+4. Add the admin duplicate-review interface and learner-facing problem discovery only after content has passed the existing publication gates.
 
 ## Safety
 
