@@ -35,7 +35,7 @@ Implemented on this branch:
 - Batch keys and candidate keys are database-unique. A repeated batch key returns its original result rather than reprocessing it.
 - Human review decisions are `CONFIRMED_DUPLICATE`, `DISTINCT`, or `REJECTED`, require meaningful notes, and can only transition a pending record.
 - `DsaQuestionBankServiceTest` covers title normalization, batch replay, invalid fingerprints, review attribution, invalid transitions, and rights-evidence requirements.
-- The existing CI schema-validation step now also checks the intake API/security/rights contracts.
+- The existing CI schema-validation step now also checks the intake API/security/rights contracts and the admin UI route/workflows.\n- A protected `/admin/dsa-question-bank` workspace is linked from Admin Studio and provides metadata dry-run intake, pending duplicate decisions, semantic signature registration, and batch lookup.
 
 This is a metadata intake foundation, not a finished 1,000-question content pipeline. Semantic matching is now supported when a candidate and an existing exercise both have reviewed semantic signatures. Existing exercise records still need an admin-reviewed signature backfill; no automatic signatures are generated from existing statements or solutions.
 
@@ -44,7 +44,7 @@ This is a metadata intake foundation, not a finished 1,000-question content pipe
 1. Add semantic signatures and backfill/review tooling for existing DSA exercises.
 2. Add controller/integration tests and verify the new Flyway migrations on an isolated CI database.
 3. Build a rights-cleared original-problem authoring/import pipeline with verified per-language solutions and test evidence.
-4. Add the admin duplicate-review interface and learner-facing problem discovery only after content has passed the existing publication gates.
+4. Add learner-facing problem discovery only after content has passed the existing publication gates.
 
 ## Safety
 
