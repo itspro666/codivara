@@ -50,6 +50,9 @@ RIGHTS_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V49__preserv
 SEMANTIC_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V50__add_dsa_problem_semantic_signatures.sql").read_text(encoding="utf-8").lower()
 URL_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V51__enforce_dsa_canonical_url_identity.sql").read_text(encoding="utf-8").lower()
 TEST = (ROOT / "backend/src/test/java/com/backendatlas/dsa/DsaQuestionBankServiceTest.java").read_text(encoding="utf-8")
+FRONTEND_PAGE = (ROOT / "frontend/src/pages/DsaQuestionBankAdminPage.tsx").read_text(encoding="utf-8")
+APP_ROUTER = (ROOT / "frontend/src/App.tsx").read_text(encoding="utf-8")
+ADMIN_STUDIO = (ROOT / "frontend/src/pages/AdminPage.tsx").read_text(encoding="utf-8")
 intake_contracts = {
     "admin namespace is role-protected": '@RequestMapping("/api/admin/dsa/question-bank")' in CONTROLLER and '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SECURITY,
     "metadata dry-run, duplicate-review and semantic registration routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER,
@@ -63,6 +66,8 @@ intake_contracts = {
     "review decision requires notes and pending-only transition": "notes.length() < 12" in SERVICE and "WHERE id=? AND review_status='PENDING'" in SERVICE,
     "intake does not mutate or publish exercise content": not re.search(r"\b(insert\s+into|update|delete\s+from)\s+dsa_exercises\b", SERVICE, re.I),
     "semantic duplicate matching and signature review are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE,
+    "admin UI is routed and linked from the admin studio": "DsaQuestionBankAdminPage" in APP_ROUTER and 'path="admin/dsa-question-bank"' in APP_ROUTER and "/admin/dsa-question-bank" in ADMIN_STUDIO,
+    "admin UI supports dry-run, review decisions and semantic registration": all(x in FRONTEND_PAGE for x in ["/batches/dry-run", "/duplicate-reviews/", "/semantic-signatures/", "CONFIRMED_DUPLICATE", "DISTINCT", "REJECTED"]),
     "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique"]),
 }
 for name, ok in intake_contracts.items():
