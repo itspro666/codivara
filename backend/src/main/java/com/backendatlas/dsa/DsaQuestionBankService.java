@@ -102,8 +102,9 @@ public class DsaQuestionBankService {
                        match_reason, review_status)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
                     """, batchKey, candidateKey, data.title(), data.source(), data.externalId(),
-                    data.canonicalUrl(), data.topicSlug(), data.difficulty(), data.fingerprint(),
-                    match.exerciseId(), match.reason());
+                    data.canonicalUrl(), data.topicSlug(), data.difficulty(), data.fingerprint(), data.rightsStatus(),
+                    data.licenseName(), data.licenseUrl(), data.copyrightHolder(), data.attributionText(),
+                    data.permissionReference(), match.exerciseId(), match.reason());
                 queued++;
                 if (!"NO_MATCH".equals(match.reason())) duplicates++;
                 else clear++;
@@ -155,7 +156,11 @@ public class DsaQuestionBankService {
                    r.candidate_external_id AS candidateExternalId, r.candidate_url AS candidateUrl,
                    r.candidate_topic_slug AS candidateTopicSlug,
                    r.candidate_difficulty AS candidateDifficulty,
-                   r.candidate_fingerprint AS candidateFingerprint,
+                   r.candidate_fingerprint AS candidateFingerprint, r.candidate_rights_status AS candidateRightsStatus,
+                   r.candidate_license_name AS candidateLicenseName, r.candidate_license_url AS candidateLicenseUrl,
+                   r.candidate_copyright_holder AS candidateCopyrightHolder,
+                   r.candidate_attribution_text AS candidateAttributionText,
+                   r.candidate_permission_reference AS candidatePermissionReference,
                    r.matched_exercise_id AS matchedExerciseId, r.match_reason AS matchReason,
                    r.review_status AS reviewStatus, r.review_notes AS reviewNotes,
                    r.reviewed_at AS reviewedAt, r.created_at AS createdAt
@@ -235,13 +240,21 @@ public class DsaQuestionBankService {
         String difficulty = optional(candidate.difficulty(), 20, "candidate.difficulty").toUpperCase(Locale.ROOT);
         if (!difficulty.isBlank() && !DIFFICULTIES.contains(difficulty)) badRequest("Difficulty must be EASY, MEDIUM, or HARD.");
         String rights = optional(candidate.rightsStatus(), 32, "candidate.rightsStatus").toUpperCase(Locale.ROOT);
-        if (!rights.isBlank() && !RIGHTS_STATES.contains(rights)) badRequest("Unsupported rights status.");
+        if (rights.isBlank()) rights = "PENDING";
+        if (!RIGHTS_STATES.contains(rights)) badRequest("Unsupported rights status.");
+        String licenseName = optional(candidate.licenseName(), 180, "candidate.licenseName");
+        String licenseUrl = optional(candidate.licenseUrl(), 1000, "candidate.licenseUrl");
+        String copyrightHolder = optional(candidate.copyrightHolder(), 240, "candidate.copyrightHolder");
+        String attributionText = optional(candidate.attributionText(), 10000, "candidate.attributionText");
+        String permissionReference = optional(candidate.permissionReference(), 500, "candidate.permissionReference");
+        if (!licenseUrl.isBlank() && !licenseUrl.startsWith("https://")) badRequest("License URLs must use HTTPS.");
         if (!url.isBlank() && !url.startsWith("https://")) badRequest("Canonical source URLs must use HTTPS.");
         String fingerprint = optional(candidate.statementFingerprintSha256(), 64, "candidate.statementFingerprintSha256").toLowerCase(Locale.ROOT);
         if (!fingerprint.isBlank() && !fingerprint.matches("[a-f0-9]{64}")) badRequest("Statement fingerprint must be a SHA-256 hex digest.");
         // Rights state is validated but intentionally not used to authorize copying or import.
-        return new CandidateData(title, source, externalId, url, topic, difficulty,
-            normalizeTitle(title), fingerprint.isBlank() ? null : fingerprint);
+        return new CandidateData(title, source, externalId, url, topic, difficulty, rights, licenseName,
+            licenseUrl, copyrightHolder, attributionText, permissionReference, normalizeTitle(title),
+            fingerprint.isBlank() ? null : fingerprint);
     }
 
     static String normalizeTitle(String title) {
@@ -274,10 +287,13 @@ public class DsaQuestionBankService {
 
     public record Candidate(String title, String sourcePlatform, String externalProblemId,
                             String canonicalUrl, String topicSlug, String difficulty,
-                            String rightsStatus, String statementFingerprintSha256) {}
+                            String rightsStatus, String licenseName, String licenseUrl, String copyrightHolder,
+                            String attributionText, String permissionReference, String statementFingerprintSha256) {}
     public record BatchRequest(String batchKey, String sourceDescription, List<Candidate> candidates) {}
     public record ReviewRequest(String decision, String reviewNotes) {}
     private record CandidateData(String title, String source, String externalId, String canonicalUrl,
-                                 String topicSlug, String difficulty, String normalizedTitle, String fingerprint) {}
+                                 String topicSlug, String difficulty, String rightsStatus, String licenseName, String licenseUrl,
+                                 String copyrightHolder, String attributionText, String permissionReference,
+                                 String normalizedTitle, String fingerprint) {}
     private record Match(String reason, Long exerciseId) {}
 }
