@@ -68,7 +68,7 @@ intake_contracts = {
     "semantic and source identity registration workflows are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE and "registerSourceIdentity" in SERVICE,
     "source identities require cleared rights and reviewer attribution": "A source identity can only be registered after rights are cleared" in SERVICE and "reviewed_by, reviewed_at" in SERVICE,
     "admin UI is routed and linked from the admin studio": "DsaQuestionBankAdminPage" in APP_ROUTER and 'path="admin/dsa-question-bank"' in APP_ROUTER and "/admin/dsa-question-bank" in ADMIN_STUDIO,
-    "admin UI supports dry-run, review decisions and semantic registration": all(x in FRONTEND_PAGE for x in ["/batches/dry-run", "/duplicate-reviews/", "/semantic-signatures/", "CONFIRMED_DUPLICATE", "DISTINCT", "REJECTED"]),
+    "admin UI supports dry-run, rights registration, review decisions and semantic registration": all(x in FRONTEND_PAGE for x in ["/batches/dry-run", "/duplicate-reviews/", "/semantic-signatures/", "/identities/", "CONFIRMED_DUPLICATE", "DISTINCT", "REJECTED"]),
     "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique", "sourceIdentityRegistrationRequiresRightsEvidence", "sourceIdentityCannotBeRegisteredWithUnclearRights"]),
 }
 for name, ok in intake_contracts.items():
