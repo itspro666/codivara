@@ -98,9 +98,10 @@ public class DsaQuestionBankService {
                     INSERT INTO dsa_problem_duplicate_reviews
                       (batch_key, candidate_key, candidate_title, candidate_source,
                        candidate_external_id, candidate_url, candidate_topic_slug,
-                       candidate_difficulty, candidate_fingerprint, matched_exercise_id,
-                       match_reason, review_status)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
+                       candidate_difficulty, candidate_fingerprint, candidate_rights_status, candidate_license_name, candidate_license_url,
+                       candidate_copyright_holder, candidate_attribution_text, candidate_permission_reference,
+                       matched_exercise_id, match_reason, review_status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
                     """, batchKey, candidateKey, data.title(), data.source(), data.externalId(),
                     data.canonicalUrl(), data.topicSlug(), data.difficulty(), data.fingerprint(), data.rightsStatus(),
                     data.licenseName(), data.licenseUrl(), data.copyrightHolder(), data.attributionText(),
