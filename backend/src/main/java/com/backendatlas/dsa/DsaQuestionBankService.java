@@ -112,10 +112,9 @@ public class DsaQuestionBankService {
                 outcome.put("queued", true);
             } catch (DuplicateKeyException duplicate) {
                 // Stable candidate identity makes retries safe even across different batch keys.
-                queued++;
+                // A previously queued candidate is counted as skipped for this batch.
                 outcome.put("queued", false);
                 outcome.put("existingCandidate", true);
-                clear++;
             }
             outcomes.add(outcome);
         }
@@ -252,7 +251,19 @@ public class DsaQuestionBankService {
         if (!url.isBlank() && !url.startsWith("https://")) badRequest("Canonical source URLs must use HTTPS.");
         String fingerprint = optional(candidate.statementFingerprintSha256(), 64, "candidate.statementFingerprintSha256").toLowerCase(Locale.ROOT);
         if (!fingerprint.isBlank() && !fingerprint.matches("[a-f0-9]{64}")) badRequest("Statement fingerprint must be a SHA-256 hex digest.");
-        // Rights state is validated but intentionally not used to authorize copying or import.
+        if (!fingerprint.isBlank() && !Set.of("LICENSED", "PERMISSIONED", "USER_OWNED").contains(rights)) {
+            badRequest("Statement fingerprints may only be stored when rights are LICENSED, PERMISSIONED, or USER_OWNED.");
+        }
+        if ("LICENSED".equals(rights) && (licenseName.isBlank() || licenseUrl.isBlank())) {
+            badRequest("LICENSED candidates require a license name and HTTPS license URL.");
+        }
+        if ("PERMISSIONED".equals(rights) && permissionReference.isBlank()) {
+            badRequest("PERMISSIONED candidates require a permission reference.");
+        }
+        if ("USER_OWNED".equals(rights) && copyrightHolder.isBlank() && permissionReference.isBlank()) {
+            badRequest("USER_OWNED candidates require a copyright holder or ownership reference.");
+        }
+        // Rights state is evidence metadata only; no rights state authorizes automatic publication.
         return new CandidateData(title, source, externalId, url, topic, difficulty, rights, licenseName,
             licenseUrl, copyrightHolder, attributionText, permissionReference, normalizeTitle(title),
             fingerprint.isBlank() ? null : fingerprint);
