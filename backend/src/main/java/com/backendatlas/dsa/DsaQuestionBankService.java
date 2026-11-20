@@ -86,7 +86,7 @@ public class DsaQuestionBankService {
             Match match = findMatch(data);
             String candidateKey = sha256(String.join("\n",
                 data.source(), data.externalId(), data.canonicalUrl(), data.normalizedTitle(),
-                data.fingerprint() == null ? "" : data.fingerprint()));
+                data.fingerprint() == null ? "" : data.fingerprint(),\n                data.semanticSha256() == null ? "" : data.semanticSha256()));
             Map<String, Object> outcome = new LinkedHashMap<>();
             outcome.put("candidateKey", candidateKey);
             outcome.put("title", data.title());
@@ -100,12 +100,16 @@ public class DsaQuestionBankService {
                        candidate_external_id, candidate_url, candidate_topic_slug,
                        candidate_difficulty, candidate_fingerprint, candidate_rights_status, candidate_license_name, candidate_license_url,
                        candidate_copyright_holder, candidate_attribution_text, candidate_permission_reference,
+                       candidate_algorithmic_intent, candidate_input_output_signature,
+                       candidate_constraints_signature, candidate_solution_pattern, candidate_semantic_sha256,
                        matched_exercise_id, match_reason, review_status)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')
                     """, batchKey, candidateKey, data.title(), data.source(), data.externalId(),
                     data.canonicalUrl(), data.topicSlug(), data.difficulty(), data.fingerprint(), data.rightsStatus(),
                     data.licenseName(), data.licenseUrl(), data.copyrightHolder(), data.attributionText(),
-                    data.permissionReference(), match.exerciseId(), match.reason());
+                    data.permissionReference(), data.algorithmicIntent(), data.inputOutputSignature(),
+                    data.constraintsSignature(), data.solutionPattern(), data.semanticSha256(),
+                    match.exerciseId(), match.reason());
                 queued++;
                 if (!"NO_MATCH".equals(match.reason())) duplicates++;
                 else clear++;
@@ -161,6 +165,11 @@ public class DsaQuestionBankService {
                    r.candidate_copyright_holder AS candidateCopyrightHolder,
                    r.candidate_attribution_text AS candidateAttributionText,
                    r.candidate_permission_reference AS candidatePermissionReference,
+                   r.candidate_algorithmic_intent AS candidateAlgorithmicIntent,
+                   r.candidate_input_output_signature AS candidateInputOutputSignature,
+                   r.candidate_constraints_signature AS candidateConstraintsSignature,
+                   r.candidate_solution_pattern AS candidateSolutionPattern,
+                   r.candidate_semantic_sha256 AS candidateSemanticSha256,
                    r.matched_exercise_id AS matchedExerciseId, r.match_reason AS matchReason,
                    r.review_status AS reviewStatus, r.review_notes AS reviewNotes,
                    r.reviewed_at AS reviewedAt, r.created_at AS createdAt
@@ -189,6 +198,31 @@ public class DsaQuestionBankService {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Duplicate-review candidate was not found.");
             }
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This candidate has already been reviewed.");
+        }
+    }
+
+    @Transactional
+    public void registerSemanticSignature(long exerciseId, SemanticSignatureRequest request) {
+        AppUser reviewer = currentUser.requireUser();
+        String intent = normalizeSignature(required(request.algorithmicIntent(), 300, "algorithmicIntent"));
+        String io = normalizeSignature(required(request.inputOutputSignature(), 300, "inputOutputSignature"));
+        String constraints = normalizeSignature(required(request.constraintsSignature(), 300, "constraintsSignature"));
+        String pattern = normalizeSignature(required(request.solutionPattern(), 120, "solutionPattern"));
+        String notes = required(request.reviewNotes(), 2000, "reviewNotes");
+        if (notes.length() < 12) badRequest("Semantic signature review notes must contain at least 12 characters.");
+        Integer exists = jdbc.queryForObject("SELECT COUNT(*) FROM dsa_exercises WHERE id=?", Integer.class, exerciseId);
+        if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA exercise was not found.");
+        String digest = sha256(String.join("\\n", intent, io, constraints, pattern));
+        try {
+            jdbc.update("""
+                INSERT INTO dsa_problem_semantic_signatures
+                  (exercise_id, algorithmic_intent, input_output_signature, constraints_signature,
+                   solution_pattern, semantic_sha256, normalization_version, reviewed_by, reviewed_at, review_notes)
+                VALUES (?, ?, ?, ?, ?, ?, 'semantic-v1', ?, CURRENT_TIMESTAMP(6), ?)
+                """, exerciseId, intent, io, constraints, pattern, digest, reviewer.getId(), notes);
+        } catch (DuplicateKeyException duplicate) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "This exercise already has a semantic signature or the signature matches another exercise.");
         }
     }
 
@@ -222,6 +256,13 @@ public class DsaQuestionBankService {
                 """, candidate.fingerprint());
             if (!rows.isEmpty()) return new Match("FINGERPRINT", ((Number) rows.getFirst().get("exerciseId")).longValue());
         }
+        if (candidate.semanticSha256() != null) {
+            List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT exercise_id AS exerciseId FROM dsa_problem_semantic_signatures
+                WHERE semantic_sha256=? LIMIT 1
+                """, candidate.semanticSha256());
+            if (!rows.isEmpty()) return new Match("SEMANTIC_SIGNATURE", ((Number) rows.getFirst().get("exerciseId")).longValue());
+        }
         List<Map<String, Object>> titleMatches = jdbc.queryForList("""
             SELECT id FROM dsa_exercises
             WHERE LOWER(TRIM(title))=? ORDER BY id LIMIT 2
@@ -248,6 +289,15 @@ public class DsaQuestionBankService {
         String attributionText = optional(candidate.attributionText(), 10000, "candidate.attributionText");
         String permissionReference = optional(candidate.permissionReference(), 500, "candidate.permissionReference");
         if (!licenseUrl.isBlank() && !licenseUrl.startsWith("https://")) badRequest("License URLs must use HTTPS.");
+        String algorithmicIntent = normalizeSignature(optional(candidate.algorithmicIntent(), 300, "candidate.algorithmicIntent"));
+        String inputOutputSignature = normalizeSignature(optional(candidate.inputOutputSignature(), 300, "candidate.inputOutputSignature"));
+        String constraintsSignature = normalizeSignature(optional(candidate.constraintsSignature(), 300, "candidate.constraintsSignature"));
+        String solutionPattern = normalizeSignature(optional(candidate.solutionPattern(), 120, "candidate.solutionPattern"));
+        int semanticParts = (algorithmicIntent.isBlank() ? 0 : 1) + (inputOutputSignature.isBlank() ? 0 : 1)
+            + (constraintsSignature.isBlank() ? 0 : 1) + (solutionPattern.isBlank() ? 0 : 1);
+        if (semanticParts != 0 && semanticParts != 4) badRequest("Semantic deduplication requires all four signature fields together.");
+        String semanticSha256 = semanticParts == 4
+            ? sha256(String.join("\\n", algorithmicIntent, inputOutputSignature, constraintsSignature, solutionPattern)) : null;
         if (!url.isBlank() && !url.startsWith("https://")) badRequest("Canonical source URLs must use HTTPS.");
         String fingerprint = optional(candidate.statementFingerprintSha256(), 64, "candidate.statementFingerprintSha256").toLowerCase(Locale.ROOT);
         if (!fingerprint.isBlank() && !fingerprint.matches("[a-f0-9]{64}")) badRequest("Statement fingerprint must be a SHA-256 hex digest.");
@@ -265,8 +315,14 @@ public class DsaQuestionBankService {
         }
         // Rights state is evidence metadata only; no rights state authorizes automatic publication.
         return new CandidateData(title, source, externalId, url, topic, difficulty, rights, licenseName,
-            licenseUrl, copyrightHolder, attributionText, permissionReference, normalizeTitle(title),
+            licenseUrl, copyrightHolder, attributionText, permissionReference, algorithmicIntent, inputOutputSignature,
+            constraintsSignature, solutionPattern, semanticSha256, normalizeTitle(title),
             fingerprint.isBlank() ? null : fingerprint);
+    }
+
+    static String normalizeSignature(String value) {
+        String normalized = Normalizer.normalize(value, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
+        return normalized.replaceAll("[^\\p{L}\\p{N}]+", " ").trim().replaceAll("\\s+", " ");
     }
 
     static String normalizeTitle(String title) {
@@ -300,12 +356,17 @@ public class DsaQuestionBankService {
     public record Candidate(String title, String sourcePlatform, String externalProblemId,
                             String canonicalUrl, String topicSlug, String difficulty,
                             String rightsStatus, String licenseName, String licenseUrl, String copyrightHolder,
-                            String attributionText, String permissionReference, String statementFingerprintSha256) {}
+                            String attributionText, String permissionReference, String algorithmicIntent,
+                            String inputOutputSignature, String constraintsSignature, String solutionPattern,
+                            String statementFingerprintSha256) {}
     public record BatchRequest(String batchKey, String sourceDescription, List<Candidate> candidates) {}
     public record ReviewRequest(String decision, String reviewNotes) {}
+    public record SemanticSignatureRequest(String algorithmicIntent, String inputOutputSignature,
+                                           String constraintsSignature, String solutionPattern, String reviewNotes) {}
     private record CandidateData(String title, String source, String externalId, String canonicalUrl,
                                  String topicSlug, String difficulty, String rightsStatus, String licenseName, String licenseUrl,
-                                 String copyrightHolder, String attributionText, String permissionReference,
-                                 String normalizedTitle, String fingerprint) {}
+                                 String copyrightHolder, String attributionText, String permissionReference, String algorithmicIntent,
+                                 String inputOutputSignature, String constraintsSignature, String solutionPattern,
+                                 String semanticSha256, String normalizedTitle, String fingerprint) {}
     private record Match(String reason, Long exerciseId) {}
 }
