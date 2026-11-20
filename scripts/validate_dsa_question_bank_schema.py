@@ -47,19 +47,22 @@ SERVICE = (ROOT / "backend/src/main/java/com/backendatlas/dsa/DsaQuestionBankSer
 CONTROLLER = (ROOT / "backend/src/main/java/com/backendatlas/dsa/DsaQuestionBankAdminController.java").read_text(encoding="utf-8")
 SECURITY = (ROOT / "backend/src/main/java/com/backendatlas/config/SecurityConfig.java").read_text(encoding="utf-8")
 RIGHTS_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V49__preserve_dsa_candidate_rights_metadata.sql").read_text(encoding="utf-8").lower()
+SEMANTIC_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V50__add_dsa_problem_semantic_signatures.sql").read_text(encoding="utf-8").lower()
 TEST = (ROOT / "backend/src/test/java/com/backendatlas/dsa/DsaQuestionBankServiceTest.java").read_text(encoding="utf-8")
 intake_contracts = {
     "admin namespace is role-protected": '@RequestMapping("/api/admin/dsa/question-bank")' in CONTROLLER and '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SECURITY,
-    "metadata dry-run and duplicate-review routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER,
+    "metadata dry-run, duplicate-review and semantic registration routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER,
     "batch replay is checked before batch insertion": SERVICE.index("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.index("INSERT INTO dsa_problem_import_batches"),
     "exact source identity and fingerprint matching exist": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE and "fingerprint_type='STATEMENT' AND fingerprint_sha256=?" in SERVICE,
     "normalized title matching exists": "normalizeTitle(title)" in SERVICE and "LOWER(TRIM(title))=?" in SERVICE,
     "candidate count and fingerprint are bounded": "MAX_CANDIDATES = 100" in SERVICE and 'fingerprint.matches("[a-f0-9]{64}")' in SERVICE,
     "candidate and license URLs require HTTPS": 'url.startsWith("https://")' in SERVICE and 'licenseUrl.startsWith("https://")' in SERVICE,
     "rights and attribution metadata are retained": all(x in RIGHTS_MIGRATION for x in ["candidate_rights_status", "candidate_license_name", "candidate_license_url", "candidate_copyright_holder", "candidate_attribution_text", "candidate_permission_reference"]),
+    "semantic signature table and candidate fields are additive": all(x in SEMANTIC_MIGRATION for x in ["create table dsa_problem_semantic_signatures", "semantic_sha256", "algorithmic_intent", "input_output_signature", "constraints_signature", "solution_pattern", "review_notes"]) and "candidate_semantic_sha256" in SEMANTIC_MIGRATION,
     "review decision requires notes and pending-only transition": "notes.length() < 12" in SERVICE and "WHERE id=? AND review_status='PENDING'" in SERVICE,
     "intake does not mutate or publish exercise content": not re.search(r"\b(insert\s+into|update|delete\s+from)\s+dsa_exercises\b", SERVICE, re.I),
-    "tests cover replay, invalid fingerprint, review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint"]),
+    "semantic duplicate matching and signature review are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE,
+    "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique"]),
 }
 for name, ok in intake_contracts.items():
     if not ok:
