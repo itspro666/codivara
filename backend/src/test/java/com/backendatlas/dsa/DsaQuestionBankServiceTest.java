@@ -114,7 +114,7 @@ class DsaQuestionBankServiceTest {
         ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
             service.dryRun(new BatchRequest("batch-004", "source", List.of(
                 new Candidate("Restricted candidate", "site", "x", "https://example.com/x",
-                    "arrays", "EASY", "RESTRICTED", null, null, null, null, null,
+                    "arrays", "EASY", "RESTRICTED", null, null, null, null, null, null, null, null, null,
                     "a".repeat(64))
             ))));
 
