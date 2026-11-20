@@ -11,6 +11,7 @@ services:
     ports: !reset []
 
   mysql:
+    ports: !reset []
     environment:
       MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set for production}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set for production}
@@ -29,4 +30,4 @@ services:
 
   frontend:
     # Terminate TLS in a host reverse proxy and forward to this loopback-only port.
-    ports: !override ["127.0.0.1:3000:80"]
+    ports: !override ["127.0.0.1:3000:8080"]
