@@ -33,10 +33,11 @@ class DsaProblemAuthoringServiceTest {
     }
 
     private Map<String,Object> candidate(String rights, String decision, String match, Object matchedId) {
-        return Map.of("id", 12L, "candidateKey", "a".repeat(64), "title", "Original Array Task",
-            "topicSlug", "arrays", "difficulty", "MEDIUM", "rightsStatus", rights,
-            "matchReason", match, "matchedExerciseId", matchedId == null ? "" : matchedId,
-            "reviewStatus", decision);
+        java.util.Map<String,Object> row = new java.util.HashMap<>();
+        row.put("id", 12L); row.put("candidateKey", "a".repeat(64)); row.put("title", "Original Array Task");
+        row.put("topicSlug", "arrays"); row.put("difficulty", "MEDIUM"); row.put("rightsStatus", rights);
+        row.put("matchReason", match); row.put("matchedExerciseId", matchedId); row.put("reviewStatus", decision);
+        return row;
     }
 
     @Test
