@@ -71,11 +71,26 @@ public class DsaQuestionBankService {
             return replay;
         }
 
-        jdbc.update("""
-            INSERT INTO dsa_problem_import_batches
-              (batch_key, source_description, batch_status, input_count, started_by)
-            VALUES (?, ?, 'DRY_RUN', ?, ?)
-            """, batchKey, description, request.candidates().size(), actor.getId());
+        try {
+            jdbc.update("""
+                INSERT INTO dsa_problem_import_batches
+                  (batch_key, source_description, batch_status, input_count, started_by)
+                VALUES (?, ?, 'DRY_RUN', ?, ?)
+                """, batchKey, description, request.candidates().size(), actor.getId());
+        } catch (DuplicateKeyException concurrentReplay) {
+            List<Map<String, Object>> replayRows = jdbc.queryForList("""
+                SELECT id, batch_status AS batchStatus, input_count AS inputCount,
+                       inserted_count AS insertedCount, skipped_count AS skippedCount,
+                       duplicate_count AS duplicateCount, rejected_count AS rejectedCount,
+                       summary_json AS summaryJson
+                FROM dsa_problem_import_batches WHERE batch_key=?
+                """, batchKey);
+            if (replayRows.isEmpty()) throw concurrentReplay;
+            Map<String, Object> replay = new LinkedHashMap<>(replayRows.getFirst());
+            replay.put("idempotentReplay", true);
+            replay.put("message", "A concurrent request already processed this batch key. The original result is returned.");
+            return replay;
+        }
 
         int queued = 0;
         int duplicates = 0;
