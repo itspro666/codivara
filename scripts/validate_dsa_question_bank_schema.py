@@ -48,12 +48,13 @@ CONTROLLER = (ROOT / "backend/src/main/java/com/backendatlas/dsa/DsaQuestionBank
 SECURITY = (ROOT / "backend/src/main/java/com/backendatlas/config/SecurityConfig.java").read_text(encoding="utf-8")
 RIGHTS_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V49__preserve_dsa_candidate_rights_metadata.sql").read_text(encoding="utf-8").lower()
 SEMANTIC_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V50__add_dsa_problem_semantic_signatures.sql").read_text(encoding="utf-8").lower()
+URL_MIGRATION = (ROOT / "backend/src/main/resources/db/migration/V51__enforce_dsa_canonical_url_identity.sql").read_text(encoding="utf-8").lower()
 TEST = (ROOT / "backend/src/test/java/com/backendatlas/dsa/DsaQuestionBankServiceTest.java").read_text(encoding="utf-8")
 intake_contracts = {
     "admin namespace is role-protected": '@RequestMapping("/api/admin/dsa/question-bank")' in CONTROLLER and '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SECURITY,
     "metadata dry-run, duplicate-review and semantic registration routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER,
     "batch replay is checked before batch insertion": SERVICE.index("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.index("INSERT INTO dsa_problem_import_batches"),
-    "exact source identity and fingerprint matching exist": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE and "fingerprint_type='STATEMENT' AND fingerprint_sha256=?" in SERVICE,
+    "exact source ID, canonical URL and fingerprint matching exist": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE and "WHERE i.canonical_url=?" in SERVICE and "fingerprint_type='STATEMENT' AND fingerprint_sha256=?" in SERVICE and "uk_dsa_problem_canonical_url" in URL_MIGRATION,
     "normalized title matching checks every existing exercise": "normalizeTitle(title)" in SERVICE and "SELECT id, title FROM dsa_exercises" in SERVICE and "titleIndex.get(candidate.normalizedTitle())" in SERVICE,
     "candidate count and fingerprint are bounded": "MAX_CANDIDATES = 100" in SERVICE and 'fingerprint.matches("[a-f0-9]{64}")' in SERVICE,
     "candidate and license URLs require HTTPS": 'url.startsWith("https://")' in SERVICE and 'licenseUrl.startsWith("https://")' in SERVICE,
@@ -71,4 +72,4 @@ for name, ok in intake_contracts.items():
 if errors:
     print("\n".join(f"ERROR: {error}" for error in errors))
     sys.exit(1)
-print("DSA question-bank V48 schema contract: all checks passed.")
+print("DSA question-bank V48–V51 schema and intake contracts: all checks passed.")
