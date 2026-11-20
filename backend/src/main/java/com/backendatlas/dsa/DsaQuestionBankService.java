@@ -255,6 +255,14 @@ public class DsaQuestionBankService {
                 """, candidate.source(), candidate.externalId());
             if (!rows.isEmpty()) return new Match("SOURCE_ID", ((Number) rows.getFirst().get("exerciseId")).longValue());
         }
+        if (!candidate.canonicalUrl().isBlank()) {
+            List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT i.exercise_id AS exerciseId
+                FROM dsa_problem_identities i
+                WHERE i.canonical_url=? LIMIT 1
+                """, candidate.canonicalUrl());
+            if (!rows.isEmpty()) return new Match("CANONICAL_URL", ((Number) rows.getFirst().get("exerciseId")).longValue());
+        }
         if (candidate.fingerprint() != null) {
             List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT exercise_id AS exerciseId FROM dsa_problem_fingerprints
