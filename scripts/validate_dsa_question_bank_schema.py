@@ -58,7 +58,7 @@ intake_contracts = {
     "candidate and license URLs require HTTPS": 'url.startsWith("https://")' in SERVICE and 'licenseUrl.startsWith("https://")' in SERVICE,
     "rights and attribution metadata are retained": all(x in RIGHTS_MIGRATION for x in ["candidate_rights_status", "candidate_license_name", "candidate_license_url", "candidate_copyright_holder", "candidate_attribution_text", "candidate_permission_reference"]),
     "review decision requires notes and pending-only transition": "notes.length() < 12" in SERVICE and "WHERE id=? AND review_status='PENDING'" in SERVICE,
-    "intake does not mutate or publish exercise content": not re.search(r"\\b(insert\\s+into|update|delete\\s+from)\\s+dsa_exercises\\b", SERVICE, re.I),
+    "intake does not mutate or publish exercise content": not re.search(r"\b(insert\s+into|update|delete\s+from)\s+dsa_exercises\b", SERVICE, re.I),
     "tests cover replay, invalid fingerprint, review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes"]),
 }
 for name, ok in intake_contracts.items():
