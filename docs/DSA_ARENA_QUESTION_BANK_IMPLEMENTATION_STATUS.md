@@ -33,7 +33,7 @@ Implemented on this branch:
 - V49 stores candidate rights status, license details, copyright holder, attribution, and permission reference in the duplicate-review record.
 - Batch keys and candidate keys are database-unique. A repeated batch key returns its original result rather than reprocessing it.
 - Human review decisions are `CONFIRMED_DUPLICATE`, `DISTINCT`, or `REJECTED`, require meaningful notes, and can only transition a pending record.
-- `DsaQuestionBankServiceTest` covers title normalization, batch replay, invalid fingerprints, review attribution and invalid transitions.
+- `DsaQuestionBankServiceTest` covers title normalization, batch replay, invalid fingerprints, review attribution, invalid transitions, and rights-evidence requirements.
 - The existing CI schema-validation step now also checks the intake API/security/rights contracts.
 
 This is a metadata intake foundation, not a finished 1,000-question content pipeline. Semantic matching still needs richer signatures for algorithmic intent, I/O behavior, constraints and solution pattern. Existing problem records do not yet have those signatures populated.
