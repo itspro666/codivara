@@ -157,6 +157,39 @@ class DsaQuestionBankServiceTest {
     }
 
     @Test
+    void sourceIdentityRegistrationRequiresRightsEvidenceAndAuthenticatedReviewer() {
+        when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercises"), eq(Integer.class), eq(23L)))
+            .thenReturn(1);
+        when(jdbc.update(contains("INSERT INTO dsa_problem_identities"),
+            eq(23L), eq("codivara-original"), eq("problem-23"), eq("https://codivara.dev/problems/23"),
+            eq("USER_OWNED"), isNull(), isNull(), eq("Codivara"), eq("Original Codivara content."),
+            eq("internal-authoring-record"), eq(41L))).thenReturn(1);
+
+        service.registerSourceIdentity(23L, new DsaQuestionBankService.IdentityRequest(
+            "codivara-original", "problem-23", "https://codivara.dev/problems/23",
+            "USER_OWNED", null, null, "Codivara", "Original Codivara content.",
+            "internal-authoring-record", "Confirmed original ownership and provenance."
+        ));
+
+        verify(jdbc).update(contains("reviewed_by"), eq(23L), eq("codivara-original"), eq("problem-23"),
+            eq("https://codivara.dev/problems/23"), eq("USER_OWNED"), isNull(), isNull(),
+            eq("Codivara"), eq("Original Codivara content."), eq("internal-authoring-record"), eq(41L));
+    }
+
+    @Test
+    void sourceIdentityCannotBeRegisteredWithUnclearRights() {
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
+            service.registerSourceIdentity(23L, new DsaQuestionBankService.IdentityRequest(
+                "platform", "external-23", "https://example.com/23",
+                "UNCLEAR", null, null, null, null, null,
+                "Rights are not established for redistribution."
+            )));
+
+        assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
+        verify(jdbc, never()).update(contains("INSERT INTO dsa_problem_identities"), any(Object[].class));
+    }
+
+    @Test
     void unsupportedQueueStatusIsRejected() {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
             () -> service.reviewQueue("ALL", 500));
