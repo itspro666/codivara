@@ -92,6 +92,37 @@ class DsaQuestionBankServiceTest {
     }
 
     @Test
+    void licensedCandidateRequiresExplicitLicenseEvidence() {
+        when(jdbc.queryForList(contains("FROM dsa_problem_import_batches WHERE batch_key=?"), eq("batch-003")))
+            .thenReturn(List.of());
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
+            service.dryRun(new BatchRequest("batch-003", "source", List.of(
+                new Candidate("Licensed candidate", "site", "x", "https://example.com/x",
+                    "arrays", "EASY", "LICENSED", null, null, null, null, null, null)
+            ))));
+
+        assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
+        verify(jdbc, never()).update(contains("INSERT INTO dsa_problem_duplicate_reviews"), any(Object[].class));
+    }
+
+    @Test
+    void restrictedCandidateCannotPersistStatementFingerprint() {
+        when(jdbc.queryForList(contains("FROM dsa_problem_import_batches WHERE batch_key=?"), eq("batch-004")))
+            .thenReturn(List.of());
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () ->
+            service.dryRun(new BatchRequest("batch-004", "source", List.of(
+                new Candidate("Restricted candidate", "site", "x", "https://example.com/x",
+                    "arrays", "EASY", "RESTRICTED", null, null, null, null, null,
+                    "a".repeat(64))
+            ))));
+
+        assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatusCode().value());
+        verify(jdbc, never()).update(contains("INSERT INTO dsa_problem_duplicate_reviews"), any(Object[].class));
+    }
+
+    @Test
     void unsupportedQueueStatusIsRejected() {
         ResponseStatusException error = assertThrows(ResponseStatusException.class,
             () -> service.reviewQueue("ALL", 500));
