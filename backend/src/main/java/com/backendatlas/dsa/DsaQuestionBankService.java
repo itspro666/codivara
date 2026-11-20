@@ -255,12 +255,12 @@ public class DsaQuestionBankService {
                 INSERT INTO dsa_problem_identities
                   (exercise_id, source_platform, external_problem_id, canonical_url, rights_status,
                    license_name, license_url, copyright_holder, attribution_text, permission_reference,
-                   reviewed_by, reviewed_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP(6))
+                   reviewed_by, reviewed_at, rights_review_notes)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP(6), ?)
                 """, exerciseId, source, externalId, url.isBlank() ? null : url, rights,
                 license.isBlank() ? null : license, licenseUrl.isBlank() ? null : licenseUrl,
                 holder.isBlank() ? null : holder, attribution.isBlank() ? null : attribution,
-                permission.isBlank() ? null : permission, reviewer.getId());
+                permission.isBlank() ? null : permission, reviewer.getId(), notes);
         } catch (DuplicateKeyException duplicate) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                 "This source ID or canonical URL is already associated with another DSA exercise.");
