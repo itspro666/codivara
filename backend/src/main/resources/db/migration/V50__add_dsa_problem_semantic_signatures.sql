@@ -18,6 +18,7 @@ CREATE TABLE dsa_problem_semantic_signatures (
   normalization_version VARCHAR(32) NOT NULL DEFAULT 'semantic-v1',
   reviewed_by BIGINT NOT NULL,
   reviewed_at DATETIME(6) NOT NULL,
+  review_notes TEXT NOT NULL,
   created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (id),
   UNIQUE KEY uk_dsa_problem_semantic_sha256 (semantic_sha256),
