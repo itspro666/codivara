@@ -19,6 +19,7 @@ import LanguagePage from './pages/LanguagePage'
 import ContentListPage from './pages/ContentListPage'
 import ContentDetailPage from './pages/ContentDetailPage'
 import ContentAdminPage from './pages/ContentAdminPage'
+import DsaQuestionBankAdminPage from './pages/DsaQuestionBankAdminPage'
 import SearchPage from './pages/SearchPage'
 import DsaCatalogPage from './pages/DsaCatalogPage'
 import DsaTopicPage from './pages/DsaTopicPage'
@@ -71,6 +72,7 @@ export default function App() {
       <Route path="analytics" element={<AnalyticsPage />} />
       <Route path="admin" element={<RequireAdmin><AdminPage /></RequireAdmin>} />
       <Route path="admin/content" element={<RequireAdmin><ContentAdminPage /></RequireAdmin>} />
+      <Route path="admin/dsa-question-bank" element={<RequireAdmin><DsaQuestionBankAdminPage /></RequireAdmin>} />
       <Route path="*" element={<NotFoundPage />} />
     </Route>
   </Routes>
