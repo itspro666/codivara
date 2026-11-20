@@ -55,7 +55,7 @@ APP_ROUTER = (ROOT / "frontend/src/App.tsx").read_text(encoding="utf-8")
 ADMIN_STUDIO = (ROOT / "frontend/src/pages/AdminPage.tsx").read_text(encoding="utf-8")
 intake_contracts = {
     "admin namespace is role-protected": '@RequestMapping("/api/admin/dsa/question-bank")' in CONTROLLER and '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SECURITY,
-    "metadata dry-run, duplicate-review and semantic registration routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER,
+    "metadata dry-run, identity, duplicate-review and semantic routes exist": '@PostMapping("/batches/dry-run")' in CONTROLLER and '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER and '@PostMapping("/semantic-signatures/{exerciseId}")' in CONTROLLER and '@PostMapping("/identities/{exerciseId}")' in CONTROLLER,
     "batch replay is checked before batch insertion": SERVICE.index("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.index("INSERT INTO dsa_problem_import_batches"),
     "exact source ID, canonical URL and fingerprint matching exist": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE and "WHERE i.canonical_url=?" in SERVICE and "fingerprint_type='STATEMENT' AND fingerprint_sha256=?" in SERVICE and "uk_dsa_problem_canonical_url" in URL_MIGRATION,
     "normalized title matching checks every existing exercise": "normalizeTitle(title)" in SERVICE and "SELECT id, title FROM dsa_exercises" in SERVICE and "titleIndex.get(candidate.normalizedTitle())" in SERVICE,
@@ -65,10 +65,11 @@ intake_contracts = {
     "semantic signature table and candidate fields are additive": all(x in SEMANTIC_MIGRATION for x in ["create table dsa_problem_semantic_signatures", "semantic_sha256", "algorithmic_intent", "input_output_signature", "constraints_signature", "solution_pattern", "review_notes"]) and "candidate_semantic_sha256" in SEMANTIC_MIGRATION,
     "review decision requires notes and pending-only transition": "notes.length() < 12" in SERVICE and "WHERE id=? AND review_status='PENDING'" in SERVICE,
     "intake does not mutate or publish exercise content": not re.search(r"\b(insert\s+into|update|delete\s+from)\s+dsa_exercises\b", SERVICE, re.I),
-    "semantic duplicate matching and signature review are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE,
+    "semantic and source identity registration workflows are implemented": "SEMANTIC_SIGNATURE" in SERVICE and "registerSemanticSignature" in SERVICE and "registerSourceIdentity" in SERVICE,
+    "source identities require cleared rights and reviewer attribution": "A source identity can only be registered after rights are cleared" in SERVICE and "reviewed_by, reviewed_at" in SERVICE,
     "admin UI is routed and linked from the admin studio": "DsaQuestionBankAdminPage" in APP_ROUTER and 'path="admin/dsa-question-bank"' in APP_ROUTER and "/admin/dsa-question-bank" in ADMIN_STUDIO,
     "admin UI supports dry-run, review decisions and semantic registration": all(x in FRONTEND_PAGE for x in ["/batches/dry-run", "/duplicate-reviews/", "/semantic-signatures/", "CONFIRMED_DUPLICATE", "DISTINCT", "REJECTED"]),
-    "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique"]),
+    "tests cover replay, rights, semantic review and normalization": all(x in TEST for x in ["replayingBatchKey", "invalidFingerprint", "duplicateReviewDecision", "normalizesPlatformPrefixes", "licensedCandidateRequiresLicenseEvidence", "restrictedCandidateCannotPersistStatementFingerprint", "partialSemanticSignatureIsRejected", "semanticSignatureRegistrationIsReviewedAndUnique", "sourceIdentityRegistrationRequiresRightsEvidence", "sourceIdentityCannotBeRegisteredWithUnclearRights"]),
 }
 for name, ok in intake_contracts.items():
     if not ok:
