@@ -81,9 +81,14 @@ public class DsaQuestionBankService {
         int duplicates = 0;
         int clear = 0;
         List<Map<String, Object>> outcomes = new ArrayList<>();
+        Map<String, Long> titleIndex = new java.util.HashMap<>();
+        for (Map<String, Object> row : jdbc.queryForList("SELECT id, title FROM dsa_exercises")) {
+            String normalized = normalizeTitle(String.valueOf(row.get("title")));
+            if (!normalized.isBlank()) titleIndex.putIfAbsent(normalized, ((Number) row.get("id")).longValue());
+        }
         for (Candidate candidate : request.candidates()) {
             CandidateData data = validate(candidate);
-            Match match = findMatch(data);
+            Match match = findMatch(data, titleIndex);
             String candidateKey = sha256(String.join("\n",
                 data.source(), data.externalId(), data.canonicalUrl(), data.normalizedTitle(),
                 data.fingerprint() == null ? "" : data.fingerprint(),
@@ -241,7 +246,7 @@ public class DsaQuestionBankService {
         return new LinkedHashMap<>(rows.getFirst());
     }
 
-    private Match findMatch(CandidateData candidate) {
+    private Match findMatch(CandidateData candidate, Map<String, Long> titleIndex) {
         if (!candidate.source().isBlank() && !candidate.externalId().isBlank()) {
             List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT i.exercise_id AS exerciseId
@@ -264,11 +269,8 @@ public class DsaQuestionBankService {
                 """, candidate.semanticSha256());
             if (!rows.isEmpty()) return new Match("SEMANTIC_SIGNATURE", ((Number) rows.getFirst().get("exerciseId")).longValue());
         }
-        List<Map<String, Object>> titleMatches = jdbc.queryForList("""
-            SELECT id FROM dsa_exercises
-            WHERE LOWER(TRIM(title))=? ORDER BY id LIMIT 2
-            """, candidate.normalizedTitle());
-        if (!titleMatches.isEmpty()) return new Match("NORMALIZED_TITLE", ((Number) titleMatches.getFirst().get("id")).longValue());
+        Long titleMatch = titleIndex.get(candidate.normalizedTitle());
+        if (titleMatch != null) return new Match("NORMALIZED_TITLE", titleMatch);
         return new Match("NO_MATCH", null);
     }
 
