@@ -15,7 +15,7 @@ checks = {
     "admin API is under protected /api/admin namespace": '@RequestMapping("/api/admin/dsa/question-bank")' in CONTROLLER and '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SECURITY,
     "dry-run endpoint exists": '@PostMapping("/batches/dry-run")' in CONTROLLER,
     "duplicate review queue and decision endpoints exist": '@GetMapping("/duplicate-reviews")' in CONTROLLER and '@PostMapping("/duplicate-reviews/{reviewId}/decision")' in CONTROLLER,
-    "batch replay is checked before any insert": SERVICE.indexOf("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.indexOf("INSERT INTO dsa_problem_import_batches"),
+    "batch replay is checked before any insert": SERVICE.index("FROM dsa_problem_import_batches WHERE batch_key=?") < SERVICE.index("INSERT INTO dsa_problem_import_batches"),
     "batch key is database-idempotent": "UNIQUE KEY uk_dsa_problem_import_batch_key (batch_key)" in (ROOT / "backend/src/main/resources/db/migration/V48__add_dsa_question_bank_identity_and_deduplication.sql").read_text(encoding="utf-8"),
     "candidate key is database-idempotent": "UNIQUE KEY uk_dsa_duplicate_candidate_key (candidate_key)" in (ROOT / "backend/src/main/resources/db/migration/V48__add_dsa_question_bank_identity_and_deduplication.sql").read_text(encoding="utf-8"),
     "exact external identity match exists": "WHERE i.source_platform=? AND i.external_problem_id=?" in SERVICE,
