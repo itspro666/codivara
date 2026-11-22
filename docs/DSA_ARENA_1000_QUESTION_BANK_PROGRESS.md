@@ -11,14 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts added in Batch 001 | 3 |
+| Original question drafts added in Batch 001 | 6 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Supported reference-solution languages in Batch 001 | 4 |
-| Batch 001 test cases per language | 15 |
+| Batch 001 test cases per language | 30 |
 | Total reference-solution executions completed in this authoring session | 0 |
 
-Batch 001 is an initial authoring slice, not a claim that the question bank is complete or production-ready. Its three original array problems are stored in `content/dsa/question-bank/original-arrays-batch-001.json`. Each contains a statement, constraints, examples, hints, editorial, complexity, starter code, reference solutions for Java/Python/C++/JavaScript, and public/hidden test inputs. The pack records original Codivara authorship and remains USER_OWNED, DRAFT and NOT_PUBLISHED.
+Batch 001 is an initial authoring slice, not a claim that the question bank is complete or production-ready. Its six original array problems are stored in `content/dsa/question-bank/original-arrays-batch-001.json`. Each contains a statement, constraints, examples, hints, editorial, complexity, starter code, reference solutions for Java/Python/C++/JavaScript, and public/hidden test inputs. The pack records original Codivara authorship and remains USER_OWNED, DRAFT and NOT_PUBLISHED.
 
 ## Existing inventory that must be preserved and deduplicated
 
@@ -50,7 +50,7 @@ Run structural validation plus Java, Python, C++20 and Node.js reference-solutio
 python scripts/validate_dsa_original_question_packs.py --execute
 ```
 
-This authoring session added the validator but did not execute it. No claim is made that these reference solutions have passed local or CI execution. CI, MySQL/Flyway integration, rights/editorial approval, secure judge verification and publication remain open.
+This authoring session added the validator but did not execute it. The pack now contains six array problems; the validator and reference solutions still require execution in a repository checkout or CI. No claim is made that these reference solutions have passed local or CI execution. CI, MySQL/Flyway integration, rights/editorial approval, secure judge verification and publication remain open.
 
 ## Non-negotiable boundaries
 
