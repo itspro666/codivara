@@ -11,14 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts added in Batch 001 | 6 |
+| Original question drafts added in Batch 001 | 10 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Supported reference-solution languages in Batch 001 | 4 |
-| Batch 001 test cases per language | 30 |
+| Batch 001 test cases per language | 50 |
 | Total reference-solution executions completed in this authoring session | 0 |
 
-Batch 001 is an initial authoring slice, not a claim that the question bank is complete or production-ready. Its six original array problems are stored in `content/dsa/question-bank/original-arrays-batch-001.json`. Each contains a statement, constraints, examples, hints, editorial, complexity, starter code, reference solutions for Java/Python/C++/JavaScript, and public/hidden test inputs. The pack records original Codivara authorship and remains USER_OWNED, DRAFT and NOT_PUBLISHED.
+Batch 001 is an initial authoring slice, not a claim that the question bank is complete or production-ready. Its ten original array problem drafts are stored in `content/dsa/question-bank/original-arrays-batch-001.json`. Each contains a statement, constraints, examples, hints, editorial, complexity, starter code, reference solutions for Java/Python/C++/JavaScript, and public/hidden test inputs. The pack records original Codivara authorship and remains USER_OWNED, DRAFT and NOT_PUBLISHED.
 
 ## Existing inventory that must be preserved and deduplicated
 
@@ -28,7 +28,7 @@ The existing database intake workflow (V48–V52) provides source identity, fing
 
 ## Planned content sequence
 
-1. Continue the Arrays allocation (100 total), comparing each candidate against all existing exercises and previously authored packs.
+1. Continue the Arrays allocation (100 total), comparing each candidate against all existing exercises and previously authored packs. Batch 001 now has ten drafts; four additional candidates cover second-largest distinct value, maximum non-empty subarray sum, merging sorted arrays, and aggregate membership across longest equal-value plateaus. These remain subject to semantic duplicate review.
 2. Complete Strings, Hashing, Two Pointers, Sliding Window, Binary Search and Sorting allocations.
 3. Complete recursion/backtracking, linked structures, stacks/queues, trees/BSTs, heaps and greedy.
 4. Complete dynamic programming, graphs, tries, bit manipulation, intervals, math/number theory and advanced algorithms.
@@ -50,7 +50,7 @@ Run structural validation plus Java, Python, C++20 and Node.js reference-solutio
 python scripts/validate_dsa_original_question_packs.py --execute
 ```
 
-This authoring session added the validator but did not execute it. The pack now contains six array problems; the validator and reference solutions still require execution in a repository checkout or CI. No claim is made that these reference solutions have passed local or CI execution. CI, MySQL/Flyway integration, rights/editorial approval, secure judge verification and publication remain open.
+This authoring session added the validator but did not execute it. The pack now contains ten array problem drafts (50 test cases per language). The JavaScript rotation parser was corrected to split on whitespace. The validator and reference solutions still require execution in a repository checkout or CI. No claim is made that these reference solutions have passed local or CI execution. CI, MySQL/Flyway integration, rights/editorial approval, secure judge verification and publication remain open.
 
 ## Non-negotiable boundaries
 
