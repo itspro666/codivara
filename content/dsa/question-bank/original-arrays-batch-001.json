@@ -659,7 +659,7 @@
         {
           "kind": "HIDDEN",
           "input": "7\n-4 5 -1 2 -7 6 3",
-          "output": "6"
+          "output": "9"
         }
       ],
       "tags": [
