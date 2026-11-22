@@ -473,7 +473,7 @@
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong()%n;long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[(int)((i+k)%n)]=a[i];for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+b[i]);System.out.println();}}",
         "python": "n,k=map(int,input().split()); a=list(map(int,input().split())); k%=n\nb=[0]*n\nfor i,x in enumerate(a): b[(i+k)%n]=x\nprint(*b)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;k%=n;for(int i=0;i<n;i++)b[(i+k)%n]=a[i];for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<b[i];cout<<'\\n';}",
-        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],k=t[1]%n,a=t.slice(2,2+n),b=Array(n);for(let i=0;i<n;i++)b[(i+k)%n]=a[i];console.log(b.join(' '));"
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\\\s+/);const n=Number(t[0]),k=Number(BigInt(t[1])%BigInt(n)),a=t.slice(2,2+n).map(Number),b=Array(n);for(let i=0;i<n;i++)b[(i+k)%n]=a[i];console.log(b.join(' '));"
       },
       "tests": [
         {
