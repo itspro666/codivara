@@ -418,7 +418,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n-1 2 -1 0 0",
-          "output": "2"
+          "output": "3"
         }
       ],
       "tags": [
