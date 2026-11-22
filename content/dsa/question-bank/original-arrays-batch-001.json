@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 3,
+    "draftProblems": 6,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -265,6 +265,247 @@
         "prefix-sum",
         "partition",
         "linear-scan"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0004",
+      "slug": "longest-strictly-increasing-contiguous-run",
+      "title": "Longest Strictly Increasing Contiguous Run",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, find the length of its longest contiguous segment in which every element is strictly greater than the element immediately before it. A segment of one element is strictly increasing by definition.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the maximum length of a strictly increasing contiguous segment.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8\n1 2 2 3 5 4 7 9",
+          "output": "3",
+          "explanation": "The longest strictly increasing contiguous runs are [2,3,5] and [4,7,9], each of length 3."
+        },
+        {
+          "input": "5\n9 7 5 3 1",
+          "output": "1",
+          "explanation": "No adjacent pair is increasing."
+        }
+      ],
+      "hints": [
+        "Track the length of the current increasing suffix.",
+        "Reset the current length whenever a[i] is not greater than a[i-1]."
+      ],
+      "editorial": "Set current and best to one. For each index i from 1 onward, if a[i] > a[i-1], increment current; otherwise reset current to one. Update best at every index. The invariant is that current is the length of the longest strictly increasing contiguous segment ending at i. Every candidate segment has a final index, so best eventually sees its length. Equality must reset the run because the increase is strict. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int longestIncreasingRun(long[] a) { /* implement */ return 0; }",
+        "python": "def longest_increasing_run(a):\n    pass",
+        "cpp": "int longestIncreasingRun(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function longestIncreasingRun(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long prev=s.nextLong();int cur=1,best=1;for(int i=1;i<n;i++){long x=s.nextLong();cur=x>prev?cur+1:1;best=Math.max(best,cur);prev=x;}System.out.println(best);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); cur=best=1\nfor i in range(1,n):\n    cur=cur+1 if a[i]>a[i-1] else 1\n    best=max(best,cur)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;long long prev;cin>>prev;int cur=1,best=1;for(int i=1;i<n;i++){long long x;cin>>x;cur=x>prev?cur+1:1;best=max(best,cur);prev=x;}cout<<best<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let cur=1,best=1;for(let i=1;i<n;i++){cur=a[i]>a[i-1]?cur+1:1;best=Math.max(best,cur);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n5",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "8\n1 2 2 3 5 4 7 9",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n9 7 5 3 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n-4 -3 -2 -2 -1 0 1",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "contiguous-segment",
+        "increasing-run",
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0005",
+      "slug": "count-equilibrium-indices",
+      "title": "Count Equilibrium Indices",
+      "topic": "arrays",
+      "difficulty": "MEDIUM",
+      "statement": "An index is an equilibrium index when the sum of all elements strictly to its left equals the sum of all elements strictly to its right. The element at the index itself belongs to neither side. Count all equilibrium indices.",
+      "input": "The first line contains n. The second line contains n signed integers.",
+      "output": "Print the number of equilibrium indices.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Signed 64-bit arithmetic is sufficient for all sums."
+      ],
+      "examples": [
+        {
+          "input": "5\n1 3 5 2 2",
+          "output": "1",
+          "explanation": "At index 2, the left sum is 1+3=4 and the right sum is 2+2=4."
+        },
+        {
+          "input": "4\n0 0 0 0",
+          "output": "4",
+          "explanation": "At every index, the left and right sums are both zero."
+        }
+      ],
+      "hints": [
+        "Compute the total sum before scanning.",
+        "At each index subtract its value from the remaining right sum, then compare left and right."
+      ],
+      "editorial": "Compute total once. Maintain left=0 and right=total. At index i, first subtract a[i] from right so right represents only elements after i. Compare left and right; if equal, count the index. Then add a[i] to left. The invariant at the comparison is that left contains exactly the sum before i and right contains exactly the sum after i. Negative values are permitted, so do not use monotonic assumptions. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int countEquilibriumIndices(long[] a) { /* implement */ return 0; }",
+        "python": "def count_equilibrium_indices(a):\n    pass",
+        "cpp": "int countEquilibriumIndices(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function countEquilibriumIndices(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];long right=0;for(int i=0;i<n;i++){a[i]=s.nextLong();right+=a[i];}long left=0;int ans=0;for(long x:a){right-=x;if(left==right)ans++;left+=x;}System.out.println(ans);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); right=sum(a); left=ans=0\nfor x in a:\n    right-=x\n    if left==right: ans+=1\n    left+=x\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);long long right=0;for(auto&x:a){cin>>x;right+=x;}long long left=0;int ans=0;for(long long x:a){right-=x;if(left==right)ans++;left+=x;}cout<<ans<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let right=a.reduce((s,x)=>s+x,0),left=0,ans=0;for(const x of a){right-=x;if(left===right)ans++;left+=x;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 3 5 2 2",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n0 0 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\n7",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-1 2 -1 0 0",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "prefix-sum",
+        "equilibrium-index",
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0006",
+      "slug": "right-rotate-array",
+      "title": "Right Rotate an Array",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Rotate an array to the right by k positions. Elements shifted past the final position wrap around to the beginning. Rotating by a multiple of n leaves the array unchanged.",
+      "input": "The first line contains n and k. The second line contains n integers.",
+      "output": "Print the rotated array on one line, separated by single spaces.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k <= 10^18",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 2 3 4 5",
+          "output": "4 5 1 2 3",
+          "explanation": "The final two elements move to the front in the same order."
+        },
+        {
+          "input": "4 8\n7 6 5 4",
+          "output": "7 6 5 4",
+          "explanation": "Eight rotations equal two complete cycles of length four."
+        }
+      ],
+      "hints": [
+        "Reduce k modulo n before using it as an index.",
+        "The element at original index i moves to (i + shift) modulo n."
+      ],
+      "editorial": "Let shift=k mod n. For each original index i, place a[i] at destination (i+shift) mod n in a result array. This mapping is a bijection over indices, so every original element appears exactly once and relative cyclic order is preserved. Using the reduced shift avoids large-index issues. O(n) time and O(n) auxiliary space. A signed 64-bit type is required for k in Java/C++.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static long[] rotateRight(long[] a, long k) { /* implement */ return a; }",
+        "python": "def rotate_right(a, k):\n    pass",
+        "cpp": "vector<long long> rotateRight(const vector<long long>& a, long long k) { /* implement */ return {}; }",
+        "javascript": "function rotateRight(a, k) { /* implement */ return []; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong()%n;long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[(int)((i+k)%n)]=a[i];for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+b[i]);System.out.println();}}",
+        "python": "n,k=map(int,input().split()); a=list(map(int,input().split())); k%=n\nb=[0]*n\nfor i,x in enumerate(a): b[(i+k)%n]=x\nprint(*b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;k%=n;for(int i=0;i<n;i++)b[(i+k)%n]=a[i];for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<b[i];cout<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],k=t[1]%n,a=t.slice(2,2+n),b=Array(n);for(let i=0;i<n;i++)b[(i+k)%n]=a[i];console.log(b.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 3 4 5",
+          "output": "4 5 1 2 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 8\n7 6 5 4",
+          "output": "7 6 5 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 999999999999999999\n-3",
+          "output": "-3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 1\n1 1 2 2 3 3",
+          "output": "3 1 1 2 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1000000000000000000\n-1 0 1 2 3",
+          "output": "-1 0 1 2 3"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "rotation",
+        "modular-indexing"
       ]
     }
   ]
