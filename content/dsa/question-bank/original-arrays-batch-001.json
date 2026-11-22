@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 6,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -473,7 +473,7 @@
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong()%n;long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[(int)((i+k)%n)]=a[i];for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+b[i]);System.out.println();}}",
         "python": "n,k=map(int,input().split()); a=list(map(int,input().split())); k%=n\nb=[0]*n\nfor i,x in enumerate(a): b[(i+k)%n]=x\nprint(*b)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;k%=n;for(int i=0;i<n;i++)b[(i+k)%n]=a[i];for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<b[i];cout<<'\\n';}",
-        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\\\s+/);const n=Number(t[0]),k=Number(BigInt(t[1])%BigInt(n)),a=t.slice(2,2+n).map(Number),b=Array(n);for(let i=0;i<n;i++)b[(i+k)%n]=a[i];console.log(b.join(' '));"
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]),k=Number(BigInt(t[1])%BigInt(n)),a=t.slice(2,2+n).map(Number),b=Array(n);for(let i=0;i<n;i++)b[(i+k)%n]=a[i];console.log(b.join(' '));"
       },
       "tests": [
         {
@@ -506,6 +506,328 @@
         "arrays",
         "rotation",
         "modular-indexing"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0007",
+      "slug": "second-largest-distinct-value",
+      "title": "Second-Largest Distinct Value",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty integer array, print its second-largest distinct value. If fewer than two distinct values exist, print NONE. The second-largest value must be strictly smaller than the maximum.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the second-largest distinct value, or NONE if it does not exist.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n8 3 8 5 2 5 7",
+          "output": "7",
+          "explanation": "The distinct values in descending order begin with 8 and 7."
+        },
+        {
+          "input": "4\n-4 -4 -9 -4",
+          "output": "NONE",
+          "explanation": "There is only one distinct value."
+        }
+      ],
+      "hints": [
+        "Track the largest and second-largest distinct values while scanning.",
+        "When a new maximum appears, the previous maximum becomes the second-largest."
+      ],
+      "editorial": "Maintain two optional values: largest and second. For each x, ignore it if x equals largest or second. If largest is absent or x is greater than largest, move largest into second and set largest=x. Otherwise, if second is absent or x is greater than second, set second=x. This preserves the invariant that the two stored values are the two greatest distinct values seen so far. Print NONE if second remains absent. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Long secondLargest(long[] a) { /* implement */ return null; }",
+        "python": "def second_largest(a):\n    pass",
+        "cpp": "optional<long long> secondLargest(const vector<long long>& a) { /* implement */ return nullopt; }",
+        "javascript": "function secondLargest(a) { /* implement */ return null; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Long first=null,second=null;for(int i=0;i<n;i++){long x=s.nextLong();if(first!=null&&x==first||second!=null&&x==second)continue;if(first==null||x>first){second=first;first=x;}else if(second==null||x>second)second=x;}System.out.println(second==null?\"NONE\":second);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); first=second=None\nfor x in a:\n    if x==first or x==second: continue\n    if first is None or x>first: second,first=first,x\n    elif second is None or x>second: second=x\nprint(second if second is not None else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;long long first=0,second=0;bool hasFirst=false,hasSecond=false;for(int i=0;i<n;i++){long long x;cin>>x;if((hasFirst&&x==first)||(hasSecond&&x==second))continue;if(!hasFirst||x>first){second=first;hasSecond=hasFirst;first=x;hasFirst=true;}else if(!hasSecond||x>second){second=x;hasSecond=true;}}if(hasSecond)cout<<second<<'\\n';else cout<<\"NONE\\n\";}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let first=null,second=null;for(const x of a){if(x===first||x===second)continue;if(first===null||x>first){second=first;first=x;}else if(second===null||x>second)second=x;}console.log(second===null?'NONE':second);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n5",
+          "output": "NONE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n8 3 8 5 2 5 7",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-4 -4 -9 -4",
+          "output": "-9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n-8 -3 -5 -3 -10 -8",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "8\n9 9 9 8 8 7 7 6",
+          "output": "8"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "linear-scan",
+        "distinct-values",
+        "order-statistic"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0008",
+      "slug": "maximum-contiguous-subarray-sum",
+      "title": "Maximum Contiguous Subarray Sum",
+      "topic": "arrays",
+      "difficulty": "MEDIUM",
+      "statement": "Find the largest possible sum of a non-empty contiguous subarray. The chosen subarray may contain one element, and all array values may be negative.",
+      "input": "The first line contains n. The second line contains n signed integers.",
+      "output": "Print the maximum non-empty contiguous subarray sum.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "The answer fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "8\n-2 3 -1 5 -6 4 2 -1",
+          "output": "7",
+          "explanation": "The subarray [3,-1,5] has sum 7, which is maximal."
+        },
+        {
+          "input": "5\n-8 -3 -6 -2 -5",
+          "output": "-2",
+          "explanation": "The best non-empty subarray is the single value -2."
+        }
+      ],
+      "hints": [
+        "At each position, compare starting a new subarray with extending the previous best-ending subarray.",
+        "Do not initialize the answer to zero because the subarray must be non-empty."
+      ],
+      "editorial": "Use Kadane's recurrence. Let ending be the maximum sum of a non-empty subarray ending at the current index. Initially ending=best=a[0]. For each next x, set ending=max(x, ending+x), then best=max(best, ending). The recurrence considers exactly the two possibilities for a subarray ending here: start at x or extend one ending at the previous position. Taking the maximum over all endpoints yields the global optimum. Use 64-bit sums. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static long maxSubarraySum(long[] a) { /* implement */ return 0; }",
+        "python": "def max_subarray_sum(a):\n    pass",
+        "cpp": "long long maxSubarraySum(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function maxSubarraySum(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),ending=x,best=x;for(int i=1;i<n;i++){x=s.nextLong();ending=Math.max(x,ending+x);best=Math.max(best,ending);}System.out.println(best);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); ending=best=a[0]\nfor x in a[1:]:\n    ending=max(x,ending+x)\n    best=max(best,ending)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;long long x;cin>>x;long long ending=x,best=x;for(int i=1;i<n;i++){cin>>x;ending=max(x,ending+x);best=max(best,ending);}cout<<best<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let ending=a[0],best=a[0];for(let i=1;i<n;i++){ending=Math.max(a[i],ending+a[i]);best=Math.max(best,ending);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n-7",
+          "output": "-7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "8\n-2 3 -1 5 -6 4 2 -1",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-8 -3 -6 -2 -5",
+          "output": "-2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 2 3 4 5 6",
+          "output": "21"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n-4 5 -1 2 -7 6 3",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "dynamic-programming",
+        "kadane",
+        "contiguous-subarray"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0009",
+      "slug": "merge-two-sorted-arrays",
+      "title": "Merge Two Sorted Arrays",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Given two arrays sorted in non-decreasing order, produce one non-decreasing array containing every element from both inputs, including duplicates. Preserve multiplicity; do not remove repeated values.",
+      "input": "The first line contains n and m. The second line contains n integers, and the third line contains m integers. Either length may be zero.",
+      "output": "Print the merged array on one line in non-decreasing order. If both arrays are empty, print an empty line.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "-10^9 <= values <= 10^9",
+        "Both input arrays are sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "4 3\n1 3 3 8\n2 3 9",
+          "output": "1 2 3 3 3 8 9",
+          "explanation": "All seven values are retained and placed in sorted order."
+        },
+        {
+          "input": "0 3\n\n-2 0 4",
+          "output": "-2 0 4",
+          "explanation": "An empty first array leaves the second array unchanged."
+        }
+      ],
+      "hints": [
+        "Maintain one pointer into each input array.",
+        "When values are equal, take either one and advance only its own pointer; the other copy must still be emitted."
+      ],
+      "editorial": "Use two indices i and j. While both arrays have remaining elements, append the smaller current value and advance that array's index. If they are equal, append one and advance only one pointer; the equal value from the other array will be emitted in a later step. Append the remaining suffix of whichever array is not exhausted. This is a stable merge by value and preserves all duplicates. O(n+m) time and O(n+m) output space.",
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(n + m)"
+      },
+      "starterCode": {
+        "java": "static long[] mergeSorted(long[] a, long[] b) { /* implement */ return new long[0]; }",
+        "python": "def merge_sorted(a, b):\n    pass",
+        "cpp": "vector<long long> mergeSorted(const vector<long long>& a, const vector<long long>& b) { /* implement */ return {}; }",
+        "javascript": "function mergeSorted(a, b) { /* implement */ return []; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]a=new long[n],b=new long[m],c=new long[n+m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int j=0;j<m;j++)b[j]=s.nextLong();int i=0,j=0,k=0;while(i<n&&j<m){if(a[i]<=b[j])c[k++]=a[i++];else c[k++]=b[j++];}while(i<n)c[k++]=a[i++];while(j<m)c[k++]=b[j++];for(int q=0;q<k;q++)System.out.print((q==0?\"\":\" \")+c[q]);System.out.println();}}",
+        "python": "n,m=map(int,input().split()); a=list(map(int,input().split())) if n else []; b=list(map(int,input().split())) if m else []; i=j=0; out=[]\nwhile i<n and j<m:\n    if a[i]<=b[j]: out.append(a[i]); i+=1\n    else: out.append(b[j]); j+=1\nout.extend(a[i:]); out.extend(b[j:]); print(*out)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;int i=0,j=0;vector<long long>c;c.reserve(n+m);while(i<n&&j<m){if(a[i]<=b[j])c.push_back(a[i++]);else c.push_back(b[j++]);}while(i<n)c.push_back(a[i++]);while(j<m)c.push_back(b[j++]);for(int q=0;q<(int)c.size();q++)cout<<(q?\" \":\"\")<<c[q];cout<<'\\n';}",
+        "javascript": "const fs=require('fs');const lines=fs.readFileSync(0,'utf8').trimEnd().split(/\\r?\\n/);const [n,m]=lines[0].trim().split(/\\s+/).map(Number);const a=n?lines[1].trim().split(/\\s+/).map(Number):[],b=m?lines[2].trim().split(/\\s+/).map(Number):[];let i=0,j=0;const out=[];while(i<n&&j<m){if(a[i]<=b[j])out.push(a[i++]);else out.push(b[j++]);}while(i<n)out.push(a[i++]);while(j<m)out.push(b[j++]);console.log(out.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n1 3 3 8\n2 3 9",
+          "output": "1 2 3 3 3 8 9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0 3\n\n-2 0 4",
+          "output": "-2 0 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0\n-1 2 2\n",
+          "output": "-1 2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 1 1\n1 1 1",
+          "output": "1 1 1 1 1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n",
+          "output": ""
+        }
+      ],
+      "tags": [
+        "arrays",
+        "two-pointers",
+        "merge",
+        "sorted-arrays"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0010",
+      "slug": "count-longest-plateau-length",
+      "title": "Count Elements in the Longest Plateau",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "A plateau is a maximal contiguous run of equal values. Find the total number of array elements that belong to a plateau having the maximum plateau length. If several plateaus tie for the maximum length, include all of them.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the total number of elements that belong to any longest plateau.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9\n2 2 5 5 5 1 1 7 7",
+          "output": "3",
+          "explanation": "The longest plateau is [5,5,5], so three elements belong to a maximum-length plateau."
+        },
+        {
+          "input": "8\n4 4 1 1 7 7 3 3",
+          "output": "8",
+          "explanation": "Four plateaus tie at length two, so all eight elements are counted."
+        }
+      ],
+      "hints": [
+        "Process each maximal equal-value run as a unit.",
+        "Keep both the greatest run length and the sum of lengths tied at that greatest length."
+      ],
+      "editorial": "Scan maximal runs using a start index and an end index. For each run, compute its length. If it exceeds the best length, replace best length and reset the total to this run length. If it equals the best length, add this run length to the total. Shorter runs do not affect the answer. Every array element belongs to exactly one maximal run, so each is considered once. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int totalElementsInLongestPlateaus(long[] a) { /* implement */ return 0; }",
+        "python": "def total_elements_in_longest_plateaus(a):\n    pass",
+        "cpp": "long long totalElementsInLongestPlateaus(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function totalElementsInLongestPlateaus(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long prev=s.nextLong();int run=1,best=0,total=0;for(int i=1;i<n;i++){long x=s.nextLong();if(x==prev)run++;else{if(run>best){best=run;total=run;}else if(run==best)total+=run;run=1;}prev=x;}if(run>best){best=run;total=run;}else if(run==best)total+=run;System.out.println(total);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); best=total=0; i=0\nwhile i<n:\n    j=i+1\n    while j<n and a[j]==a[i]: j+=1\n    run=j-i\n    if run>best: best,total=run,run\n    elif run==best: total+=run\n    i=j\nprint(total)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;long long prev;cin>>prev;int run=1,best=0,total=0;for(int i=1;i<n;i++){long long x;cin>>x;if(x==prev)run++;else{if(run>best){best=run;total=run;}else if(run==best)total+=run;run=1;}prev=x;}if(run>best){best=run;total=run;}else if(run==best)total+=run;cout<<total<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let best=0,total=0;for(let i=0;i<n;){let j=i+1;while(j<n&&a[j]===a[i])j++;const run=j-i;if(run>best){best=run;total=run;}else if(run===best)total+=run;i=j;}console.log(total);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n5",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "9\n2 2 5 5 5 1 1 7 7",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "8\n4 4 1 1 7 7 3 3",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 2 3 4 5 6",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10\n9 9 9 1 1 2 2 2 2 3",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "contiguous-segment",
+        "run-length",
+        "linear-scan"
       ]
     }
   ]
