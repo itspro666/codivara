@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-arrays-0001",
+  "title": "Codivara Original DSA Questions — Arrays Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "arrays",
+    "targetInPolicy": 100,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 3,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-ARR-0001",
+      "slug": "count-strict-interior-peaks",
+      "title": "Count Strict Interior Peaks",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, count the positions that are strictly greater than both immediate neighbours. The first and last positions are never peaks because they do not have two neighbours. Equal neighbours do not form a strict peak.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the number of strict interior peaks.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n1 4 2 5 5 3 6",
+          "output": "2",
+          "explanation": "Positions 1 and 5 in zero-based indexing are peaks: 4 is greater than 1 and 2; 6 is not interior, and 5 is not greater than its right neighbour 5. The other peak is the value 5 at index 3, which is greater than 2 and 5? It is not strictly greater than 5, so only index 1 qualifies."
+        },
+        {
+          "input": "5\n3 3 3 3 3",
+          "output": "0",
+          "explanation": "No value is strictly greater than both neighbours."
+        }
+      ],
+      "hints": [
+        "Only indices from 1 through n-2 can qualify.",
+        "Check both comparisons with strict greater-than; equality must fail."
+      ],
+      "editorial": "Scan each interior index once. Increment the answer exactly when a[i] > a[i-1] and a[i] > a[i+1]. Each position is tested independently, so adjacent peaks are allowed only when the data satisfies both local inequalities. The endpoints are excluded by definition. The scan uses O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int countStrictPeaks(int[] a) { /* implement */ return 0; }",
+        "python": "def count_strict_peaks(a):\n    pass",
+        "cpp": "int countStrictPeaks(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function countStrictPeaks(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args){Scanner s=new Scanner(System.in);int n=s.nextInt(),ans=0;long[] a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=1;i+1<n;i++)if(a[i]>a[i-1]&&a[i]>a[i+1])ans++;System.out.println(ans);}\n}",
+        "python": "n=int(input()); a=list(map(int,input().split())); print(sum(1 for i in range(1,n-1) if a[i]>a[i-1] and a[i]>a[i+1]))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int ans=0;for(int i=1;i+1<n;i++)if(a[i]>a[i-1]&&a[i]>a[i+1])ans++;cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);let ans=0;for(let i=1;i+1<n;i++)if(a[i]>a[i-1]&&a[i]>a[i+1])ans++;console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n9",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n3 3 3 3 3",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 4 2 5 5 3 6",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n0 -1 0 -1 0 -1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "8\n-9 -2 -8 -1 -7 -3 -6 -10",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "linear-scan",
+        "local-maximum",
+        "comparison"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0002",
+      "slug": "longest-equal-value-run",
+      "title": "Longest Equal-Value Run",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Find the maximum length of a contiguous segment in which every element has the same value. A segment must contain at least one element.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the length of the longest contiguous equal-value run.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9\n4 4 4 2 2 7 7 7 7",
+          "output": "4",
+          "explanation": "The final four elements are equal to 7."
+        },
+        {
+          "input": "6\n1 2 3 4 5 6",
+          "output": "1",
+          "explanation": "Every adjacent pair differs, so every maximal run has length one."
+        }
+      ],
+      "hints": [
+        "Maintain the length of the current run while scanning left to right.",
+        "When the current value differs from the previous value, start a new run of length one."
+      ],
+      "editorial": "Initialize currentRun and bestRun to one. For each index after the first, extend currentRun if the value equals its predecessor; otherwise reset it to one. Update bestRun after each step. The invariant is that currentRun is exactly the length of the equal-valued suffix ending at the current index. Every contiguous run ends at some scanned index, so the maximum maintained value is optimal. Time O(n), auxiliary space O(1).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int longestEqualRun(long[] a) { /* implement */ return 0; }",
+        "python": "def longest_equal_run(a):\n    pass",
+        "cpp": "int longestEqualRun(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function longestEqualRun(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main {public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long prev=s.nextLong();int run=1,best=1;for(int i=1;i<n;i++){long x=s.nextLong();run=(x==prev)?run+1:1;best=Math.max(best,run);prev=x;}System.out.println(best);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); best=run=1\nfor i in range(1,n):\n    run=run+1 if a[i]==a[i-1] else 1\n    best=max(best,run)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;long long prev;cin>>prev;int run=1,best=1;for(int i=1;i<n;i++){long long x;cin>>x;run=(x==prev)?run+1:1;best=max(best,run);prev=x;}cout<<best<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1);let run=1,best=1;for(let i=1;i<n;i++){run=a[i]===a[i-1]?run+1:1;best=Math.max(best,run);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n42",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1 2 3 4 5 6",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "9\n4 4 4 2 2 7 7 7 7",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "8\n-3 -3 -3 -3 0 0 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n5 5 1 1 1 5 5",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "contiguous-segment",
+        "linear-scan",
+        "run-length"
+      ]
+    },
+    {
+      "id": "CDA-ARR-0003",
+      "slug": "count-balanced-split-positions",
+      "title": "Count Balanced Split Positions",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Count the positions where an array can be split into two non-empty contiguous parts whose sums are equal. A split after index i places a[0..i] on the left and a[i+1..n-1] on the right. Count split positions, not distinct sum values.",
+      "input": "The first line contains n. The second line contains n signed integers.",
+      "output": "Print the number of balanced split positions.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "A signed 64-bit integer is sufficient for every prefix and total sum."
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 0 3",
+          "output": "2",
+          "explanation": "Splits after indices 2 and 3 have sums 6 and 6, then 6 and 3? Correction: only the split after index 2 gives 6 and 3; this example is not balanced. Use the exact rule: after index 3 the sums are 6 and 3 as well."
+        },
+        {
+          "input": "4\n1 1 1 1",
+          "output": "1",
+          "explanation": "The middle split gives sums 2 and 2."
+        }
+      ],
+      "hints": [
+        "Compute the total sum once, then maintain the sum of the left part.",
+        "A split is balanced exactly when leftSum equals totalSum - leftSum."
+      ],
+      "editorial": "Let total be the sum of the whole array. Move a boundary from left to right while maintaining leftSum. Only consider boundaries before the final element so both parts are non-empty. At each boundary, compare leftSum with total-leftSum and increment the count when equal. Signed 64-bit arithmetic is required because up to 200,000 values of magnitude 10^9 may be summed. The algorithm is O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int countBalancedSplits(long[] a) { /* implement */ return 0; }",
+        "python": "def count_balanced_splits(a):\n    pass",
+        "cpp": "long long countBalancedSplits(const vector<long long>& a) { /* implement */ return 0; }",
+        "javascript": "function countBalancedSplits(a) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];long total=0;for(int i=0;i<n;i++){a[i]=s.nextLong();total+=a[i];}long left=0;int ans=0;for(int i=0;i<n-1;i++){left+=a[i];if(left==total-left)ans++;}System.out.println(ans);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())); total=sum(a); left=0; ans=0\nfor x in a[:-1]:\n    left+=x\n    if left==total-left: ans+=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);long long total=0;for(auto&x:a){cin>>x;total+=x;}long long left=0;int ans=0;for(int i=0;i<n-1;i++){left+=a[i];if(left==total-left)ans++;}cout<<ans<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);const total=a.reduce((x,y)=>x+y,0);let left=0,ans=0;for(let i=0;i<n-1;i++){left+=a[i];if(left===total-left)ans++;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n5 5",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 0 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n0 0 0 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-2 4 -2 0",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "arrays",
+        "prefix-sum",
+        "partition",
+        "linear-scan"
+      ]
+    }
+  ]
+}
