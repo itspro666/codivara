@@ -96,7 +96,7 @@
         {
           "kind": "HIDDEN",
           "input": "8\n-9 -2 -8 -1 -7 -3 -6 -10",
-          "output": "2"
+          "output": "3"
         }
       ],
       "tags": [
