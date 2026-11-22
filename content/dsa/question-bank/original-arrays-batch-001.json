@@ -42,8 +42,8 @@
       "examples": [
         {
           "input": "7\n1 4 2 5 5 3 6",
-          "output": "2",
-          "explanation": "Positions 1 and 5 in zero-based indexing are peaks: 4 is greater than 1 and 2; 6 is not interior, and 5 is not greater than its right neighbour 5. The other peak is the value 5 at index 3, which is greater than 2 and 5? It is not strictly greater than 5, so only index 1 qualifies."
+          "output": "1",
+          "explanation": "Only the value 4 is strictly greater than both immediate neighbours. The two adjacent 5s are not strict peaks because they are equal."
         },
         {
           "input": "5\n3 3 3 3 3",
@@ -96,7 +96,7 @@
         {
           "kind": "HIDDEN",
           "input": "8\n-9 -2 -8 -1 -7 -3 -6 -10",
-          "output": "3"
+          "output": "2"
         }
       ],
       "tags": [
@@ -202,9 +202,9 @@
       ],
       "examples": [
         {
-          "input": "5\n1 2 3 0 3",
-          "output": "2",
-          "explanation": "Splits after indices 2 and 3 have sums 6 and 6, then 6 and 3? Correction: only the split after index 2 gives 6 and 3; this example is not balanced. Use the exact rule: after index 3 the sums are 6 and 3 as well."
+          "input": "5\n1 2 3 3 3",
+          "output": "1",
+          "explanation": "The split after the third element has left sum 1+2+3=6 and right sum 3+3=6."
         },
         {
           "input": "4\n1 1 1 1",
