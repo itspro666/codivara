@@ -43,13 +43,13 @@
       "examples": [
         {
           "input": "7\n1 2 3 4 5 6 7\n10",
-          "output": "1 2 4 5 3 6 7",
-          "explanation": "Every root-to-leaf path in the example reaches the threshold."
+          "output": "1 3 6 7",
+          "explanation": "The left subtree's root-to-leaf sums are below ten and are removed; both right-side paths remain."
         },
         {
-          "input": "5\n1 2 3 4 #\n10",
+          "input": "5\n1 2 3 4 #\n7",
           "output": "1 2 4",
-          "explanation": "Only the path through node 4 has sufficient sum."
+          "explanation": "The path 1 -> 2 -> 4 reaches seven, while the shorter path through node 3 is pruned."
         }
       ],
       "hints": [
@@ -77,11 +77,11 @@
         {
           "kind": "PUBLIC",
           "input": "7\n1 2 3 4 5 6 7\n10",
-          "output": "1 2 4 5 3 6 7"
+          "output": "1 3 6 7"
         },
         {
           "kind": "PUBLIC",
-          "input": "5\n1 2 3 4 #\n10",
+          "input": "5\n1 2 3 4 #\n7",
           "output": "1 2 4"
         },
         {
