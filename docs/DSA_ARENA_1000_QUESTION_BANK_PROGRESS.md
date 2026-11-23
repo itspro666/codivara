@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 320 |
+| Original question drafts authored | 365 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -20,10 +20,11 @@
 | Binary Search drafts | 50 / 50 |
 | Sorting drafts | 30 / 30 |
 | Recursion and Backtracking drafts | 60 / 60 |
+| Linked Lists drafts | 45 / 45 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all forty-seven packs | 1,600 |
+| Defined test cases per language across all fifty-four packs | 1,825 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -69,6 +70,13 @@
 - `content/dsa/question-bank/original-sorting-batch-001.json` — 10 Sorting drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-sorting-batch-002.json` — 10 Sorting drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-sorting-batch-003.json` — 10 Sorting drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-001.json` — 9 Linked Lists foundation drafts (45 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-002.json` — 9 Linked Lists insertion, deletion, and recursive traversal drafts (45 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-003.json` — 9 Linked Lists fast/slow-pointer and intersection drafts (45 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-004.json` — 9 Linked Lists rewiring and transformation drafts (45 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-005.json` — 3 Linked Lists random-pointer and doubly linked-list drafts (15 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-006.json` — 3 Linked Lists doubly and circular list drafts (15 testcase definitions per language).
+- `content/dsa/question-bank/original-linked-lists-batch-007.json` — 3 Linked Lists polynomial and partitioning drafts (15 testcase definitions per language).
 - `content/dsa/question-bank/original-recursion-backtracking-batch-001.json` — 10 foundation Recursion and Backtracking drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-recursion-backtracking-batch-002.json` — 10 recursive-pattern drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-recursion-backtracking-batch-003.json` — 10 combination and permutation drafts (50 testcase definitions per language).
@@ -87,7 +95,7 @@ Per the user's current direction, structural validation, compilation, and testca
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
 3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
-4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
+4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
@@ -96,13 +104,13 @@ The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Poin
 
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 320 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 365 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 320 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 365 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
@@ -260,3 +268,16 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Current overall authoring total: 320 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50, Sorting 30/30, Recursion and Backtracking 60/60). Forty-seven packs contain 1,600 authored testcase definitions per language.
 - All six new packs remain USER_OWNED, DRAFT, NOT_PUBLISHED. Semantic duplicate, rights, editorial, and reference-solution review remain pending; no candidate has been accepted or published. Testcase definitions are authored content, not verified executions.
 - No validator, compiler, or testcase runner was invoked. Per the user's instruction, structural validation and solution execution remain deferred until the full 1,030-question authoring phase is complete. The next topic is Linked Lists (0/45).
+
+
+## Latest increment — Linked Lists completed (2026-11-24)
+
+- Completed Linked Lists at 45 / 45 original draft candidates, IDs CDA-LL-0001 through CDA-LL-0045, across seven packs: `original-linked-lists-batch-001.json` through `original-linked-lists-batch-007.json`.
+- Foundation coverage includes traversal, counting, searching, indexed access, head/tail insertion, insertion by position, and head/tail deletion. Intermediate coverage adds predecessor-based insertion/deletion, recursive traversal, identity/equality checks, alternating splits, fast/slow pointer patterns, kth-from-end, removal from end, cycle entry and length, first shared-node detection, sorted merge, palindrome checking, rotation, pair swaps, sublist and k-group reversal, reordering, stable partitioning, deduplication, merge-sort, digit-list addition, forward-order addition, doubly-list operations, and balanced k-part splitting. Advanced coverage includes random-pointer deep cloning, circular-list split/insertion, and polynomial addition/multiplication.
+- Inspected existing linked-list exercises, lesson material, interview notes, and language implementation examples. Avoided duplicating the existing full-list reversal and cycle-detection exercises; the new cycle-entry and cycle-length tasks ask distinct questions. Reused the documented singly/doubly linked-list invariants as context, but authored new statements, examples, editorials, implementations, and tests.
+- Every draft includes an original statement, explicit input/output contract, constraints, two examples, progressive hints, editorial, complexity, starter-code contracts, reference solutions for Java/Python/C++/JavaScript, five testcase definitions, `learningPath`, and `interviewFocus`. Empty-list and circular-list output formats are explicitly represented where relevant.
+- Learning-stage distribution: 9 FOUNDATION, 31 INTERMEDIATE, and 5 ADVANCED. Interview-priority distribution: 19 CORE, 22 COMMON, and 4 ADVANCED. CORE and COMMON independently exceed the policy floors of 30% and a further 20%.
+- Manually corrected reference-code and content issues found during authoring, including indexed insertion and linked-list clone separation, reorder/merge-sort output syntax, empty-list parsing for multi-list and polynomial inputs, and linear-time handling of forward-order digit addition. Refined exact empty-line testcase expectations for multi-part outputs. These are authoring corrections only.
+- Current overall authoring total: 365 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50, Sorting 30/30, Recursion and Backtracking 60/60, Linked Lists 45/45). Fifty-four packs contain 1,825 authored testcase definitions per language.
+- All seven new packs remain USER_OWNED, DRAFT, NOT_PUBLISHED. Semantic duplicate, rights, editorial, and reference-solution review remain pending. Testcase definitions are authored content, not verified execution results.
+- No validator, compiler, or testcase runner was invoked. Per the user's instruction, structural validation and solution execution remain deferred until the full 1,030-question authoring phase is complete. The next topic is Stacks and Queues (0/45).
