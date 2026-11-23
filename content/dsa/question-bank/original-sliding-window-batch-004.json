@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sliding-window-batch-004",
+  "title": "Codivara Original Sliding Window Questions — Batch 004",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored content."
+  },
+  "scope": {
+    "topic": "sliding-window",
+    "firstId": "CDA-SW-0016",
+    "lastId": "CDA-SW-0020",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 5,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SW-0016",
+      "slug": "minimum-window-containing-required-multiset",
+      "title": "Minimum Window Containing a Required Character Multiset",
+      "topic": "sliding-window",
+      "difficulty": "HARD",
+      "statement": "Given two lowercase English strings source and pattern, return the shortest substring of source that contains every character in pattern with at least the required multiplicity. If no such substring exists, print -1. If several shortest windows exist, return the leftmost one.",
+      "input": "First line: source. Second line: pattern.",
+      "output": "Print the shortest qualifying substring, or -1.",
+      "constraints": [
+        "1 <= |source|, |pattern| <= 200000",
+        "Both strings contain only lowercase English letters."
+      ],
+      "examples": [
+        {
+          "input": "ADOBECODEBANC\nABC",
+          "output": "BANC",
+          "explanation": "BANC is the shortest substring containing A, B, and C."
+        },
+        {
+          "input": "a\naa",
+          "output": "-1",
+          "explanation": "The source does not contain two copies of a."
+        }
+      ],
+      "hints": [
+        "Count the required multiplicity of each letter.",
+        "Expand until all required characters are satisfied, then shrink while validity remains."
+      ],
+      "editorial": "Build need[26] from pattern and maintain have[26] in a variable window. Track how many distinct letter requirements are currently satisfied, where a letter becomes satisfied exactly when its count reaches need[x]. Expand right; once satisfied equals the number of required letters, repeatedly record the candidate and remove source[left], updating satisfied when a count drops below need. Continue until invalid, then expand again. Strictly update only on a shorter length to preserve the leftmost tie. O(n+alphabet) time and O(alphabet) space.",
+      "complexity": {
+        "time": "O(n+alphabet)",
+        "space": "O(alphabet)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String a=s.nextLine(),p=s.nextLine();int[]need=new int[26],have=new int[26];for(char c:p.toCharArray())need[c-'a']++;int req=0;for(int x:need)if(x>0)req++;int sat=0,l=0,bl=-1,best=Integer.MAX_VALUE;for(int r=0;r<a.length();r++){int x=a.charAt(r)-'a';have[x]++;if(need[x]>0&&have[x]==need[x])sat++;while(sat==req){if(r-l+1<best){best=r-l+1;bl=l;}int y=a.charAt(l++)-'a';if(need[y]>0&&have[y]==need[y])sat--;have[y]--;}}System.out.println(bl<0?\"-1\":a.substring(bl,bl+best));}}",
+        "python": "s=input().strip();t=input().strip();need=[0]*26;have=[0]*26\nfor c in t:need[ord(c)-97]+=1\nreq=sum(x>0 for x in need);sat=l=0;best=len(s)+1;start=-1\nfor r,c in enumerate(s):\n x=ord(c)-97;have[x]+=1\n if need[x] and have[x]==need[x]:sat+=1\n while sat==req:\n  if r-l+1<best:best=r-l+1;start=l\n  y=ord(s[l])-97\n  if need[y] and have[y]==need[y]:sat-=1\n  have[y]-=1;l+=1\nprint(-1 if start<0 else s[start:start+best])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s,t;if(!getline(cin,s)||!getline(cin,t))return 0;int need[26]={},have[26]={};for(char c:t)need[c-'a']++;int req=0;for(int x:need)req+=x>0;int sat=0,l=0,bl=-1,best=INT_MAX;for(int r=0;r<(int)s.size();r++){int x=s[r]-'a';have[x]++;if(need[x]&&have[x]==need[x])sat++;while(sat==req){if(r-l+1<best)best=r-l+1,bl=l;int y=s[l++]-'a';if(need[y]&&have[y]==need[y])sat--;have[y]--;}}if(bl<0)cout<<-1;else cout<<s.substr(bl,best);cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').split(/\\r?\\n/),s=v[0]||'',t=v[1]||'',need=Array(26).fill(0),have=Array(26).fill(0);for(const c of t)need[c.charCodeAt(0)-97]++;let req=need.filter(x=>x>0).length,sat=0,l=0,bl=-1,best=Infinity;for(let r=0;r<s.length;r++){let x=s.charCodeAt(r)-97;have[x]++;if(need[x]&&have[x]===need[x])sat++;while(sat===req){if(r-l+1<best){best=r-l+1;bl=l;}let y=s.charCodeAt(l++)-97;if(need[y]&&have[y]===need[y])sat--;have[y]--;}}console.log(bl<0?-1:s.slice(bl,bl+best));"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "minimum-cover",
+        "frequency-requirements",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ADOBECODEBANC\nABC",
+          "output": "BANC"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "a\naa",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaabdabcefa\nabc",
+          "output": "abc"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abca\nac",
+          "output": "ca"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "zzxyzz\nxyz",
+          "output": "zxy"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "minimum-cover-window",
+          "multiplicity-tracking",
+          "leftmost-tie-breaking"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Advanced minimum-cover invariant: all required character multiplicities must be satisfied simultaneously."
+      }
+    },
+    {
+      "id": "CDA-SW-0017",
+      "slug": "all-starting-indices-of-anagram-windows",
+      "title": "Find Every Starting Index of an Anagram Window",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given lowercase strings text and pattern, report every zero-based starting index where a substring of text is an anagram of pattern. Return indices in increasing order.",
+      "input": "First line: text. Second line: pattern.",
+      "output": "Print all matching indices separated by spaces; print an empty line if there are none.",
+      "constraints": [
+        "0 <= |text| <= 200000",
+        "1 <= |pattern| <= 200000",
+        "Both strings contain only lowercase English letters."
+      ],
+      "examples": [
+        {
+          "input": "cbaebabacd\nabc",
+          "output": "0 6",
+          "explanation": "Substrings 'cba' and 'bac' are anagrams of 'abc'."
+        },
+        {
+          "input": "abab\nab",
+          "output": "0 1 2",
+          "explanation": "Each length-two substring is an anagram of 'ab'."
+        }
+      ],
+      "hints": [
+        "Maintain a fixed-size window of length pattern length.",
+        "Compare the 26 letter frequencies as the window shifts."
+      ],
+      "editorial": "If pattern is longer than text, there are no matches. Build the pattern frequency array, then slide a window of the same width through text, updating one outgoing and one incoming letter. Whenever the window frequency array equals the required array, record its left index. This straightforward comparison costs O(26n), which is O(n) for a fixed alphabet. The result indices are naturally increasing.",
+      "complexity": {
+        "time": "O(26n)",
+        "space": "O(26)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String a=s.nextLine(),p=s.nextLine();int[]f=new int[26],g=new int[26];for(char c:p.toCharArray())f[c-'a']++;List<Integer>o=new ArrayList<>();for(int i=0;i<a.length();i++){g[a.charAt(i)-'a']++;if(i>=p.length())g[a.charAt(i-p.length())-'a']--;if(i>=p.length()-1&&Arrays.equals(f,g))o.add(i-p.length()+1);}for(int i=0;i<o.size();i++)System.out.print((i>0?\" \":\"\")+o.get(i));System.out.println();}}",
+        "python": "s=input();p=input();f=[0]*26;g=[0]*26\nfor c in p:f[ord(c)-97]+=1\nout=[]\nfor i,c in enumerate(s):\n g[ord(c)-97]+=1\n if i>=len(p):g[ord(s[i-len(p)])-97]-=1\n if i>=len(p)-1 and g==f:out.append(str(i-len(p)+1))\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s,p;getline(cin,s);getline(cin,p);int f[26]={},g[26]={};for(char c:p)f[c-'a']++;vector<int>o;for(int i=0;i<(int)s.size();i++){g[s[i]-'a']++;if(i>=(int)p.size())g[s[i-p.size()]-'a']--;if(i>=(int)p.size()-1&&equal(f,f+26,g))o.push_back(i-p.size()+1);}for(int i=0;i<(int)o.size();i++)cout<<(i?\" \":\"\")<<o[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').split(/\\r?\\n/),s=v[0]||'',p=v[1]||'',f=Array(26).fill(0),g=Array(26).fill(0),out=[];for(const c of p)f[c.charCodeAt(0)-97]++;for(let i=0;i<s.length;i++){g[s.charCodeAt(i)-97]++;if(i>=p.length)g[s.charCodeAt(i-p.length)-97]--;if(i>=p.length-1&&f.every((x,j)=>x===g[j]))out.push(i-p.length+1);}console.log(out.join(' '));"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "anagram",
+        "frequency-array",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "cbaebabacd\nabc",
+          "output": "0 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abab\nab",
+          "output": "0 1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc\nabcd",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaaa\naa",
+          "output": "0 1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "\na",
+          "output": ""
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "fixed-width-frequency-window",
+          "anagram-detection"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses a fixed-width frequency window to locate all permutation matches in a string."
+      }
+    },
+    {
+      "id": "CDA-SW-0018",
+      "slug": "check-whether-text-contains-a-pattern-permutation",
+      "title": "Check Whether Text Contains a Permutation of a Pattern",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given lowercase strings pattern and text, determine whether text contains at least one contiguous substring that is an anagram of pattern. Print YES or NO.",
+      "input": "First line: pattern. Second line: text.",
+      "output": "Print YES if a permutation window exists; otherwise NO.",
+      "constraints": [
+        "1 <= |pattern|, |text| <= 200000",
+        "Both strings contain only lowercase English letters."
+      ],
+      "examples": [
+        {
+          "input": "ab\n eidbaooo",
+          "output": "YES",
+          "explanation": "The text contains 'ba', which is a permutation of 'ab'."
+        },
+        {
+          "input": "ab\neidboaoo",
+          "output": "NO",
+          "explanation": "No length-two window contains one a and one b."
+        }
+      ],
+      "hints": [
+        "A matching permutation must have exactly the same length as pattern.",
+        "Track how many required letter counts are currently matched."
+      ],
+      "editorial": "Maintain a fixed-size window equal to pattern length and two 26-entry frequency arrays. Update the incoming and outgoing counts as the window advances. If the arrays match for any complete window, print YES. Otherwise print NO. For a fixed alphabet, comparing 26 counters per window is linear overall. Leading spaces in the text line are part of the input and do not represent lowercase letters, so the contract's text line must contain only a-z.",
+      "complexity": {
+        "time": "O(26n)",
+        "space": "O(26)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String p=s.nextLine(),a=s.nextLine();if(p.length()>a.length()){System.out.println(\"NO\");return;}int[]f=new int[26],g=new int[26];for(char c:p.toCharArray())f[c-'a']++;for(int i=0;i<a.length();i++){g[a.charAt(i)-'a']++;if(i>=p.length())g[a.charAt(i-p.length())-'a']--;if(i>=p.length()-1&&Arrays.equals(f,g)){System.out.println(\"YES\");return;}}System.out.println(\"NO\");}}",
+        "python": "p=input();s=input();f=[0]*26;g=[0]*26\nfor c in p:f[ord(c)-97]+=1\nfor i,c in enumerate(s):\n g[ord(c)-97]+=1\n if i>=len(p):g[ord(s[i-len(p)])-97]-=1\n if i>=len(p)-1 and g==f:print('YES');break\nelse:print('NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string p,s;getline(cin,p);getline(cin,s);if(p.size()>s.size()){cout<<\"NO\\n\";return 0;}int f[26]={},g[26]={};for(char c:p)f[c-'a']++;for(int i=0;i<(int)s.size();i++){g[s[i]-'a']++;if(i>=(int)p.size())g[s[i-p.size()]-'a']--;if(i>=(int)p.size()-1&&equal(f,f+26,g)){cout<<\"YES\\n\";return 0;}}cout<<\"NO\\n\";}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').split(/\\r?\\n/),p=v[0]||'',s=v[1]||'',f=Array(26).fill(0),g=Array(26).fill(0);for(const c of p)f[c.charCodeAt(0)-97]++;let ok=false;for(let i=0;i<s.length;i++){g[s.charCodeAt(i)-97]++;if(i>=p.length)g[s.charCodeAt(i-p.length)-97]--;if(i>=p.length-1&&f.every((x,j)=>x===g[j])){ok=true;break;}}console.log(ok?'YES':'NO');"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "permutation-check",
+        "frequency-array",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ab\n eidbaooo",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "ab\neidboaoo",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc\ncba",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcd\nabc",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a\na",
+          "output": "YES"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "fixed-width-window",
+          "frequency-equality"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A decision version of the anagram-window scan, emphasizing fixed window width and early success."
+      }
+    },
+    {
+      "id": "CDA-SW-0019",
+      "slug": "longest-subarray-with-at-most-two-distinct-values",
+      "title": "Longest Subarray With at Most Two Distinct Values",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, find the maximum length of a contiguous subarray containing at most two distinct values. Values need not be adjacent in sorted order; only contiguity in the original array matters.",
+      "input": "n followed by n integers.",
+      "output": "Print the maximum valid subarray length.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9\n1 2 1 2 3 3 3 2 2",
+          "output": "5",
+          "explanation": "The segment [3,3,3,2,2] contains two distinct values and has length five."
+        },
+        {
+          "input": "5\n7 7 7 7 7",
+          "output": "5",
+          "explanation": "The entire array contains only one distinct value."
+        }
+      ],
+      "hints": [
+        "Maintain a frequency map of values in the current window.",
+        "Shrink until the map contains no more than two keys."
+      ],
+      "editorial": "Expand right and increment the value frequency. While the map has more than two keys, decrement A[left], delete its key when its frequency reaches zero, and advance left. The remaining window is the longest valid suffix ending at right. Track its maximum width. O(n) expected time and O(1) map entries (at most three transiently).",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(1) distinct keys"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),l=0,b=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Map<Long,Integer>m=new HashMap<>();for(int r=0;r<n;r++){m.put(a[r],m.getOrDefault(a[r],0)+1);while(m.size()>2){long x=a[l++];int c=m.get(x)-1;if(c==0)m.remove(x);else m.put(x,c);}b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "from collections import defaultdict\nn=int(input());a=list(map(int,input().split()));m=defaultdict(int);l=b=0\nfor r,x in enumerate(a):\n m[x]+=1\n while len(m)>2:\n  y=a[l];m[y]-=1;l+=1\n  if m[y]==0:del m[y]\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;unordered_map<long long,int>m;int l=0,b=0;for(int r=0;r<n;r++){m[a[r]]++;while(m.size()>2){auto it=m.find(a[l++]);if(--it->second==0)m.erase(it);}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],a=v.slice(1),m=new Map(),l=0,b=0;for(let r=0;r<n;r++){m.set(a[r],(m.get(a[r])||0)+1);while(m.size>2){let x=a[l++],c=m.get(x)-1;if(c)m.set(x,c);else m.delete(x);}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "two-distinct",
+        "frequency-map",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9\n1 2 1 2 3 3 3 2 2",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n7 7 7 7 7",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-4",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 2 3 2 2 2",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bounded-distinct-window",
+          "frequency-map-shrink"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A classic at-most-two category window; reinforces frequency map deletion at zero."
+      }
+    },
+    {
+      "id": "CDA-SW-0020",
+      "slug": "count-subarrays-with-exactly-k-odd-numbers",
+      "title": "Count Subarrays With Exactly K Odd Numbers",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and positive integer k, count the non-empty contiguous subarrays containing exactly k odd numbers. Negative odd values count as odd.",
+      "input": "n k followed by n integers.",
+      "output": "Print the number of qualifying subarrays.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 1 2 1 1",
+          "output": "4",
+          "explanation": "There are four subarrays containing exactly two odd elements."
+        },
+        {
+          "input": "4 1\n2 4 6 8",
+          "output": "0",
+          "explanation": "There are no odd elements."
+        }
+      ],
+      "hints": [
+        "Count subarrays with at most k odd values.",
+        "Subtract the count with at most k-1 odd values."
+      ],
+      "editorial": "Let F(k) count subarrays with at most k odd values. A variable window computes F(k): count odd values, shrink while the count exceeds k, then add right-left+1. The exact count is F(k)-F(k-1). Use signed remainder checks so negative odd values are handled. The answer can be quadratic, so use 64-bit integer storage. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long[]a,int k){if(k<0)return 0;int l=0,c=0;long z=0;for(int r=0;r<a.length;r++){if(a[r]%2!=0)c++;while(c>k)if(a[l++]%2!=0)c--;z+=r-l+1;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,k)-f(a,k-1));}}",
+        "python": "def f(a,k):\n if k<0:return 0\n l=c=z=0\n for r,x in enumerate(a):\n  c+=x%2!=0\n  while c>k:c-=a[l]%2!=0;l+=1\n  z+=r-l+1\n return z\nn,k=map(int,input().split());a=list(map(int,input().split()));print(f(a,k)-f(a,k-1))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(vector<long long>&a,int k){if(k<0)return 0;int l=0,c=0;long long z=0;for(int r=0;r<(int)a.size();r++){c+=(a[r]%2!=0);while(c>k)c-=(a[l++]%2!=0);z+=r-l+1;}return z;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;cout<<f(a,k)-f(a,k-1)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2);function f(k){if(k<0)return 0;let l=0,c=0,z=0;for(let r=0;r<n;r++){if(Math.abs(a[r]%2)===1)c++;while(c>k){if(Math.abs(a[l++]%2)===1)c--;}z+=r-l+1;}return z;}console.log(f(k)-f(k-1));"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "exactly-k",
+        "parity-counting",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 1 2 1 1",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n2 4 6 8",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n-1 2 -3",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-7",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n1 3 5 7 9",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "at-most-difference",
+          "subarray-counting",
+          "negative-parity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Transfers the at-most/exactly transformation to parity-counted subarrays."
+      }
+    }
+  ]
+}
