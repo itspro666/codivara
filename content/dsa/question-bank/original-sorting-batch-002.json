@@ -1,0 +1,1105 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sorting-batch-002",
+  "title": "Codivara Original Sorting Questions — Batch 002 (Intermediate)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content; no third-party platform wording, examples, editorials, solutions, or testcases copied."
+  },
+  "scope": {
+    "topic": "sorting",
+    "firstId": "CDA-SRT-0011",
+    "lastId": "CDA-SRT-0020",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SRT-0011",
+      "slug": "relative-sort-array-by-reference-order",
+      "title": "Relative Sort Using a Reference Order",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "You are given an array A and a reference list R containing distinct values. First output every occurrence of values that appear in R, grouped in the same order as R. Then output all remaining values in ascending numeric order. Values in A that occur multiple times must be output with the same multiplicity.",
+      "input": "Read n m, then n integers for A, followed by m distinct integers for R.",
+      "output": "Print the resulting n values on one line.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "R contains no duplicate values.",
+        "-10^9 <= A[i],R[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "11 4\n2 3 1 3 2 4 6 7 9 2 19\n2 1 4 3",
+          "output": "2 2 2 1 4 3 3 6 7 9 19",
+          "explanation": "Values in R appear in the requested order; remaining values are appended in ascending order."
+        },
+        {
+          "input": "6 2\n5 5 4 3 2 1\n5 3",
+          "output": "5 5 3 1 2 4",
+          "explanation": "Both copies of 5 are emitted before 3, then the remaining values are sorted."
+        }
+      ],
+      "hints": [
+        "Count the frequency of each input value.",
+        "Emit reference values in the order they appear in R, then sort only the leftover values."
+      ],
+      "editorial": "Build a frequency map for A. For each value x in R, append x exactly frequency[x] times and remove it from the map. Collect every remaining value with its frequency, sort the remaining distinct keys numerically, and append each key its recorded number of times. Every input occurrence is emitted exactly once. Expected time is O(n+m+u log u), where u is the number of distinct values; auxiliary space is O(u).",
+      "complexity": {
+        "time": "O(n + m + u log u) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1,Integer::sum);List<Long>out=new ArrayList<>();for(int i=0;i<m;i++){long x=s.nextLong();int c=f.getOrDefault(x,0);for(int j=0;j<c;j++)out.add(x);f.remove(x);}List<Long>keys=new ArrayList<>(f.keySet());Collections.sort(keys);for(long x:keys)for(int j=0;j<f.get(x);j++)out.add(x);for(int i=0;i<out.size();i++)System.out.print((i==0?\"\":\" \")+out.get(i));System.out.println();}}",
+        "python": "n,m=map(int,input().split());a=list(map(int,input().split()));r=list(map(int,input().split()));from collections import Counter\nf=Counter(a);out=[]\nfor x in r:out.extend([x]*f.pop(x,0))\nfor x in sorted(f):out.extend([x]*f[x])\nprint(*out)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;f[x]++;}vector<long long>out;for(int i=0;i<m;i++){long long x;cin>>x;int c=f[x];while(c--)out.push_back(x);f.erase(x);}vector<long long>keys;for(auto [x,c]:f)keys.push_back(x);sort(keys.begin(),keys.end());for(long long x:keys)for(int j=0;j<f[x];j++)out.push_back(x);for(int i=0;i<(int)out.size();i++)cout<<(i?\" \":\"\")<<out[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],m=v[1],a=v.slice(2,2+n),r=v.slice(2+n),f=new Map(),out=[];for(const x of a)f.set(x,(f.get(x)||0)+1);for(const x of r){let c=f.get(x)||0;for(let i=0;i<c;i++)out.push(x);f.delete(x);}let keys=[...f.keys()].sort((x,y)=>x-y);for(const x of keys)for(let i=0;i<f.get(x);i++)out.push(x);console.log(out.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "relative-sorting",
+        "frequency-map",
+        "custom-order",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "11 4\n2 3 1 3 2 4 6 7 9 2 19\n2 1 4 3",
+          "output": "2 2 2 1 4 3 3 6 7 9 19"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "6 2\n5 5 4 3 2 1\n5 3",
+          "output": "5 5 3 1 2 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n1 1 1 2 2\n2 1 3",
+          "output": "2 2 1 1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n4 3 2 1\n9 8",
+          "output": "1 2 3 4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-counting",
+          "partial-ordering",
+          "leftover-sort"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces a custom priority order for selected keys followed by an ordinary sorted remainder."
+      }
+    },
+    {
+      "id": "CDA-SRT-0012",
+      "slug": "sort-by-frequency-descending-then-value",
+      "title": "Sort Values by Frequency, Then by Numeric Value",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Sort the distinct values of an integer array by decreasing frequency. When two values have the same frequency, order them by increasing numeric value. Print each distinct value once together with its frequency.",
+      "input": "Read n followed by n integers.",
+      "output": "Print one line per distinct value: value frequency.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9\n4 5 4 6 5 4 7 6 5",
+          "output": "4 3\n5 3\n6 2\n7 1",
+          "explanation": "4 and 5 both occur three times, so the smaller value is listed first."
+        },
+        {
+          "input": "5\n8 8 3 3 1",
+          "output": "3 2\n8 2\n1 1",
+          "explanation": "The values with frequency two are ordered numerically before the value with frequency one."
+        }
+      ],
+      "hints": [
+        "Count each value's frequency first.",
+        "Sort (value,frequency) records with frequency descending and value ascending."
+      ],
+      "editorial": "Build a frequency map, convert its entries to records, and sort the records by frequency descending, then value ascending. The count phase is expected O(n), sorting u distinct records costs O(u log u), and the map/list use O(u) memory. This is a deterministic composite comparator: the numeric value fully resolves frequency ties.",
+      "complexity": {
+        "time": "O(n + u log u) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1,Integer::sum);List<long[]>a=new ArrayList<>();for(var e:f.entrySet())a.add(new long[]{e.getKey(),e.getValue()});a.sort((x,y)->{int c=Long.compare(y[1],x[1]);return c!=0?c:Long.compare(x[0],y[0]);});for(long[]x:a)System.out.println(x[0]+\" \"+x[1]);}}",
+        "python": "from collections import Counter\nn=int(input());a=list(map(int,input().split())) if n else [];f=Counter(a)\nfor x,c in sorted(f.items(),key=lambda z:(-z[1],z[0])):print(x,c)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;f[x]++;}vector<pair<long long,int>>a(f.begin(),f.end());sort(a.begin(),a.end(),[](auto x,auto y){return x.second!=y.second?x.second>y.second:x.first<y.first;});for(auto [x,c]:a)cout<<x<<' '<<c<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1),f=new Map();for(const x of a)f.set(x,(f.get(x)||0)+1);let out=[...f].sort((p,q)=>q[1]-p[1]||p[0]-q[0]).map(([x,c])=>`${x} ${c}`);console.log(out.join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "frequency-sort",
+        "composite-comparator",
+        "hash-map",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9\n4 5 4 6 5 4 7 6 5",
+          "output": "4 3\n5 3\n6 2\n7 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 8 3 3 1",
+          "output": "3 2\n8 2\n1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-1 -1 2 2",
+          "output": "-1 2\n2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n9 9 9 1 2 3",
+          "output": "9 3\n1 1\n2 1\n3 1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-counting",
+          "multi-key-comparator"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0011"
+        ],
+        "note": "Sorts compact frequency records using two explicit keys; distinct from printing an unordered frequency report."
+      }
+    },
+    {
+      "id": "CDA-SRT-0013",
+      "slug": "largest-number-from-integer-concatenation",
+      "title": "Form the Largest Number by Concatenating Integers",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given non-negative integers, arrange their decimal representations so that concatenating them produces the numerically largest possible decimal string. Print the concatenated result without leading zeroes, except that an all-zero input must produce a single 0.",
+      "input": "Read n followed by n non-negative integers.",
+      "output": "Print the largest concatenated number as a string.",
+      "constraints": [
+        "1 <= n <= 100000",
+        "0 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n3 30 34 5 9",
+          "output": "9534330",
+          "explanation": "The order is 9, 5, 34, 3, 30 because each adjacent choice maximizes the concatenated prefix."
+        },
+        {
+          "input": "4\n0 0 0 0",
+          "output": "0",
+          "explanation": "An all-zero concatenation is normalized to one zero character."
+        }
+      ],
+      "hints": [
+        "For two strings a and b, compare a+b with b+a.",
+        "Place a before b exactly when a+b is lexicographically greater than b+a."
+      ],
+      "editorial": "Convert each integer to a decimal string. Define the comparator so a precedes b when the concatenation a+b is lexicographically greater than b+a. This comparator orders strings by their contribution to the final concatenated prefix. Sort using it, concatenate the result, and normalize any result beginning with zero to exactly \"0\". O(n log n * L) time for maximum string length L and O(nL) storage.",
+      "complexity": {
+        "time": "O(n log n * L)",
+        "space": "O(nL)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a,(x,y)->(y+x).compareTo(x+y));if(n==0||a[0].equals(\"0\")){System.out.println(\"0\");return;}StringBuilder b=new StringBuilder();for(String x:a)b.append(x);System.out.println(b);}}",
+        "python": "n=int(input());a=input().split() if n else []\nfrom functools import cmp_to_key\ndef cmp(x,y):\n if x+y>y+x:return -1\n if x+y<y+x:return 1\n return 0\na.sort(key=cmp_to_key(cmp));out=''.join(a)\nprint('0' if not out or out[0]=='0' else out)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<string>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[](const string&x,const string&y){return x+y>y+x;});if(n==0||a[0]==\"0\"){cout<<0<<'\\n';return 0;}for(auto&x:a)cout<<x;cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/),n=Number(v[0]||0),a=v.slice(1,1+n);a.sort((x,y)=>{let xy=x+y,yx=y+x;return xy>yx?-1:xy<yx?1:0;});let out=a.join('');console.log(!out||out[0]==='0'?'0':out);"
+      },
+      "tags": [
+        "sorting",
+        "custom-concatenation-comparator",
+        "greedy-ordering",
+        "string-sort",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n3 30 34 5 9",
+          "output": "9534330"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n0 0 0 0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n10 2 21",
+          "output": "22110"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n12 121 9 91 0",
+          "output": "991212100"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "pairwise-order-proof",
+          "lexicographic-concatenation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0003"
+        ],
+        "note": "A core interview comparator problem where ordinary numeric or lexicographical ordering is insufficient."
+      }
+    },
+    {
+      "id": "CDA-SRT-0014",
+      "slug": "sort-software-versions-numerically",
+      "title": "Sort Software Version Strings Numerically",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Sort software version strings in ascending numerical version order. A version is a dot-separated sequence of non-negative integer components. Compare components numerically, not lexicographically. Missing trailing components are treated as zero, so 2.4, 2.4.0, and 2.04.00 represent the same version. Keep equivalent versions in their original input order.",
+      "input": "Read n followed by n version strings, one per line.",
+      "output": "Print the versions in sorted order, one per line.",
+      "constraints": [
+        "0 <= n <= 100000",
+        "Each version has 1 to 20 components.",
+        "Each component contains 1 to 100 decimal digits.",
+        "Components contain only digits 0-9."
+      ],
+      "examples": [
+        {
+          "input": "6\n1.10\n1.2\n2.0\n1.2.0\n1.02\n1.0.12",
+          "output": "1.0.12\n1.2\n1.2.0\n1.02\n1.10\n2.0",
+          "explanation": "Components are compared as integers; equivalent 1.2 variants keep their original relative order."
+        },
+        {
+          "input": "4\n3.0\n3\n2.99\n10.1",
+          "output": "2.99\n3.0\n3\n10.1",
+          "explanation": "3.0 and 3 are numerically equivalent and retain input order."
+        }
+      ],
+      "hints": [
+        "Split each version into dot-separated components.",
+        "Normalize a component by removing leading zeroes, then compare numeric strings by length and lexicographic order."
+      ],
+      "editorial": "Use a stable sort with a version comparator. Compare corresponding components after removing leading zeroes (an all-zero component normalizes to \"0\"). Numeric string comparison is exact: shorter normalized length is smaller; equal lengths compare lexicographically. If all shared components match, treat all missing trailing components as zero. If both versions are numerically equivalent, return comparator equality so stable sorting preserves their original order. Avoid parsing components into fixed-width integers because a component may contain 100 digits. O(n log n * C) comparisons with up to C components, plus component-string work.",
+      "complexity": {
+        "time": "O(n log n * C * D)",
+        "space": "O(nC)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static String norm(String x){int i=0;while(i+1<x.length()&&x.charAt(i)=='0')i++;return x.substring(i);}static int cmpNum(String a,String b){a=norm(a);b=norm(b);if(a.length()!=b.length())return Integer.compare(a.length(),b.length());return a.compareTo(b);}static int cmp(String x,String y){String[]a=x.split(\"\\\\.\",-1),b=y.split(\"\\\\.\",-1);int n=Math.max(a.length,b.length);for(int i=0;i<n;i++){String p=i<a.length?a[i]:\"0\",q=i<b.length?b[i]:\"0\";int c=cmpNum(p,q);if(c!=0)return c;}return 0;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a,(x,y)->cmp(x,y));for(String x:a)System.out.println(x);}}",
+        "python": "from functools import cmp_to_key\ndef norm(x):return x.lstrip('0') or '0'\ndef cmp_num(a,b):\n a=norm(a);b=norm(b)\n return (len(a)>len(b))-(len(a)<len(b)) or (a>b)-(a<b)\ndef cmp(x,y):\n a=x.split('.');b=y.split('.')\n for i in range(max(len(a),len(b))):\n  c=cmp_num(a[i] if i<len(a) else '0',b[i] if i<len(b) else '0')\n  if c:return c\n return 0\nn=int(input());a=[input().strip() for _ in range(n)];a.sort(key=cmp_to_key(cmp));print('\\n'.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;string norm(string s){size_t p=s.find_first_not_of('0');return p==string::npos?\"0\":s.substr(p);}int cmpNum(string a,string b){a=norm(a);b=norm(b);if(a.size()!=b.size())return a.size()<b.size()?-1:1;if(a==b)return 0;return a<b?-1:1;}vector<string> parts(const string&s){vector<string>v;stringstream ss(s);string x;while(getline(ss,x,'.'))v.push_back(x);return v;}int cmpVer(const string&x,const string&y){auto a=parts(x),b=parts(y);for(size_t i=0;i<max(a.size(),b.size());i++){int c=cmpNum(i<a.size()?a[i]:\"0\",i<b.size()?b[i]:\"0\");if(c)return c;}return 0;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<string>a(n);for(auto&x:a)cin>>x;stable_sort(a.begin(),a.end(),[](auto&x,auto&y){return cmpVer(x,y)<0;});for(auto&x:a)cout<<x<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),n=Number(v[0]||0),a=v.slice(1,1+n);function norm(x){return x.replace(/^0+(?=\\d)/,'');}function cmpNum(x,y){x=norm(x);y=norm(y);return x.length-y.length||(x<y?-1:x>y?1:0);}function cmp(x,y){let p=x.split('.'),q=y.split('.');for(let i=0;i<Math.max(p.length,q.length);i++){let c=cmpNum(p[i]??'0',q[i]??'0');if(c)return c;}return 0;}a.sort(cmp);console.log(a.join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "natural-version-order",
+        "stable-comparator",
+        "arbitrary-precision-components",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1.10\n1.2\n2.0\n1.2.0\n1.02\n1.0.12",
+          "output": "1.0.12\n1.2\n1.2.0\n1.02\n1.10\n2.0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n3.0\n3\n2.99\n10.1",
+          "output": "2.99\n3.0\n3\n10.1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1.00000000000000000000000000000000000000000000000000\n1\n1.0\n1.00",
+          "output": "1.00000000000000000000000000000000000000000000000000\n1\n1.0\n1.00"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n1.9\n1.10\n1.2\n2",
+          "output": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n1.2\n1.9\n1.10\n2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "numeric-string-comparison",
+          "stable-tie-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0003"
+        ],
+        "note": "Advanced comparator design for multi-component numeric strings; demonstrates why lexical comparison and fixed-width parsing both fail."
+      }
+    },
+    {
+      "id": "CDA-SRT-0015",
+      "slug": "minimum-swaps-to-sort-distinct-array",
+      "title": "Find the Minimum Number of Arbitrary Swaps to Sort Distinct Values",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "An array contains distinct integers. In one operation, you may swap any two positions. Find the minimum number of swaps required to place the array in non-decreasing order.",
+      "input": "Read n followed by n distinct integers.",
+      "output": "Print the minimum number of swaps.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "All values are distinct."
+      ],
+      "examples": [
+        {
+          "input": "5\n4 3 2 1 5",
+          "output": "2",
+          "explanation": "The first four values form two cycles of length two, so two swaps are sufficient and necessary."
+        },
+        {
+          "input": "4\n1 2 3 4",
+          "output": "0",
+          "explanation": "The array is already sorted."
+        }
+      ],
+      "hints": [
+        "Pair each value with its target sorted index.",
+        "The permutation decomposes into disjoint cycles; a cycle of length L needs L-1 swaps."
+      ],
+      "editorial": "Create (value,originalIndex) pairs and sort by value. The sorted position of each pair gives a permutation from original indices to target indices. Traverse each unvisited cycle; a cycle of length L contributes L-1 swaps. Summing over all cycles is minimal because one swap can reduce the number of misplaced cycle components by at most one, and each cycle can be fixed with L-1 swaps. O(n log n) time and O(n) space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class E{long v;int i;E(long x,int j){v=x;i=j;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();E[]a=new E[n];for(int i=0;i<n;i++)a[i]=new E(s.nextLong(),i);Arrays.sort(a,Comparator.comparingLong(x->x.v));boolean[]seen=new boolean[n];long ans=0;for(int i=0;i<n;i++)if(!seen[i]){int j=i,len=0;while(!seen[j]){seen[j]=true;j=a[j].i;len++;}if(len>0)ans+=len-1;}System.out.println(ans);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));order=sorted((x,i) for i,x in enumerate(a));seen=[False]*n;ans=0\nfor i in range(n):\n if seen[i]:continue\n j=i;length=0\n while not seen[j]:\n  seen[j]=True;j=order[j][1];length+=1\n ans+=max(0,length-1)\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<pair<long long,int>>a(n);for(int i=0;i<n;i++){cin>>a[i].first;a[i].second=i;}sort(a.begin(),a.end());vector<char>seen(n);long long ans=0;for(int i=0;i<n;i++)if(!seen[i]){int j=i,len=0;while(!seen[j]){seen[j]=1;j=a[j].second;len++;}if(len)ans+=len-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1),order=a.map((x,i)=>({x,i})).sort((p,q)=>p.x-q.x),seen=Array(n).fill(false);let ans=0;for(let i=0;i<n;i++)if(!seen[i]){let j=i,len=0;while(!seen[j]){seen[j]=true;j=order[j].i;len++;}if(len)ans+=len-1;}console.log(ans);"
+      },
+      "tags": [
+        "sorting",
+        "cycle-decomposition",
+        "minimum-swaps",
+        "sort-permutation",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n4 3 2 1 5",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 2 3 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n2 3 4 1",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n5 1 4 2 3",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "permutation-cycles",
+          "minimum-operation-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0006"
+        ],
+        "note": "Uses the permutation induced by sorting to calculate the exact minimum number of arbitrary swaps."
+      }
+    },
+    {
+      "id": "CDA-SRT-0016",
+      "slug": "kth-largest-element-using-quickselect",
+      "title": "Find the K-th Largest Element Using Quickselect",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given an unsorted integer array and a valid one-based rank k, return the k-th largest value. Duplicates count as separate array elements. Use an in-place three-way quickselect strategy rather than fully sorting the array.",
+      "input": "Read n k followed by n integers.",
+      "output": "Print the k-th largest value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 2\n3 2 1 5 6 4",
+          "output": "5",
+          "explanation": "The values in descending order are 6, 5, 4, 3, 2, 1."
+        },
+        {
+          "input": "7 4\n3 2 3 1 2 4 5",
+          "output": "3",
+          "explanation": "The sorted descending multiset is 5, 4, 3, 3, 2, 2, 1."
+        }
+      ],
+      "hints": [
+        "Convert the k-th largest rank to zero-based ascending index n-k.",
+        "Partition into values less than, equal to, and greater than a pivot; recurse only into the region containing the target index."
+      ],
+      "editorial": "Set target=n-k. Use iterative three-way partitioning on the active interval [left,right]. Choose a pivot (for example, the median of the first, middle, and last values). Maintain regions <pivot, =pivot, and >pivot while scanning. If target lies left of the equal region, continue on the left region; if it lies right, continue on the right; otherwise return the pivot. Three-way partition handles duplicates efficiently. Average time is O(n), worst-case time O(n^2) for deterministic pivot selection, and auxiliary space is O(1).",
+      "complexity": {
+        "time": "Average O(n); worst O(n^2)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long med(long a,long b,long c){return Math.max(Math.min(a,b),Math.min(Math.max(a,b),c));}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int target=n-k,l=0,r=n-1;while(l<=r){long p=med(a[l],a[l+(r-l)/2],a[r]);int lt=l,i=l,gt=r;while(i<=gt){if(a[i]<p){long t=a[lt];a[lt++]=a[i];a[i++]=t;}else if(a[i]>p){long t=a[gt];a[gt--]=a[i];a[i]=t;}else i++;}if(target<lt)r=lt-1;else if(target>gt)l=gt+1;else{System.out.println(p);return;}}}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));target=n-k;l=0;r=n-1\nwhile l<=r:\n m=l+(r-l)//2;p=sorted((a[l],a[m],a[r]))[1];lt=i=l;gt=r\n while i<=gt:\n  if a[i]<p:a[lt],a[i]=a[i],a[lt];lt+=1;i+=1\n  elif a[i]>p:a[i],a[gt]=a[gt],a[i];gt-=1\n  else:i+=1\n if target<lt:r=lt-1\n elif target>gt:l=gt+1\n else:print(p);break",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long med3(long long a,long long b,long long c){return max(min(a,b),min(max(a,b),c));}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int target=n-k,l=0,r=n-1;while(l<=r){long long p=med3(a[l],a[l+(r-l)/2],a[r]);int lt=l,i=l,gt=r;while(i<=gt){if(a[i]<p)swap(a[lt++],a[i++]);else if(a[i]>p)swap(a[i],a[gt--]);else i++;}if(target<lt)r=lt-1;else if(target>gt)l=gt+1;else{cout<<p<<'\\n';return 0;}}}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2),target=n-k;let l=0,r=n-1;while(l<=r){let mid=l+Math.floor((r-l)/2),p=[a[l],a[mid],a[r]].sort((x,y)=>x-y)[1],lt=l,i=l,gt=r;while(i<=gt){if(a[i]<p){[a[lt],a[i]]=[a[i],a[lt]];lt++;i++;}else if(a[i]>p){[a[i],a[gt]]=[a[gt],a[i]];gt--;}else i++;}if(target<lt)r=lt-1;else if(target>gt)l=gt+1;else{console.log(p);break;}}"
+      },
+      "tags": [
+        "sorting",
+        "quickselect",
+        "three-way-partition",
+        "kth-order-statistic",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 2\n3 2 1 5 6 4",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n3 2 3 1 2 4 5",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-7",
+          "output": "-7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n2 2 2 2 2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n-9 0 8 3 1",
+          "output": "-9"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "selection-not-full-sort",
+          "duplicate-aware-partition"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0001"
+        ],
+        "note": "Introduces selection as a partial-ordering task and reuses the three-way partition idea without repeating the existing quicksort exercise."
+      }
+    },
+    {
+      "id": "CDA-SRT-0017",
+      "slug": "sort-k-displaced-array-with-min-heap",
+      "title": "Sort an Array Whose Elements Are at Most K Positions Away",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "The array is nearly sorted: every element is at most k positions away from its position in the fully sorted array. Sort it in non-decreasing order using a min-heap of bounded size.",
+      "input": "Read n k followed by n integers.",
+      "output": "Print the sorted values on one line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n6 5 3 2 8 10 9",
+          "output": "2 3 5 6 8 9 10",
+          "explanation": "A min-heap of at most k+1 values always contains the next value that can be finalized."
+        },
+        {
+          "input": "5 0\n1 2 3 4 5",
+          "output": "1 2 3 4 5",
+          "explanation": "When k is zero, the input is already sorted."
+        }
+      ],
+      "hints": [
+        "The next smallest final element must be among the next k+1 unprocessed values.",
+        "Push k+1 items, repeatedly extract the minimum, and insert the next unseen item."
+      ],
+      "editorial": "Insert the first min(n,k+1) values into a min-heap. Repeatedly extract the minimum into the output; after each extraction, insert the next input value if one remains. When the input is exhausted, drain the heap. The displacement guarantee ensures the minimum not yet output is always inside the heap. O(n log(k+1)) time and O(k+1) extra space.",
+      "complexity": {
+        "time": "O(n log(k+1))",
+        "space": "O(k+1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();PriorityQueue<Long>h=new PriorityQueue<>();int i=0;for(;i<Math.min(n,k+1);i++)h.add(a[i]);StringBuilder out=new StringBuilder();while(i<n){long x=h.remove();if(out.length()>0)out.append(' ');out.append(x);h.add(a[i++]);}while(!h.isEmpty()){if(out.length()>0)out.append(' ');out.append(h.remove());}System.out.println(out);}}",
+        "python": "import heapq\nn,k=map(int,input().split());a=list(map(int,input().split()));h=a[:k+1];heapq.heapify(h);out=[]\nfor x in a[k+1:]:out.append(heapq.heappop(h));heapq.heappush(h,x)\nwhile h:out.append(heapq.heappop(h))\nprint(*out)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;priority_queue<long long,vector<long long>,greater<long long>>h;int i=0;for(;i<min(n,k+1);i++)h.push(a[i]);vector<long long>out;while(i<n){out.push_back(h.top());h.pop();h.push(a[i++]);}while(!h.empty()){out.push_back(h.top());h.pop();}for(int j=0;j<(int)out.size();j++)cout<<(j?\" \":\"\")<<out[j];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);class H{constructor(){this.a=[]}push(x){let a=this.a;a.push(x);let i=a.length-1;while(i){let p=(i-1)>>1;if(a[p]<=a[i])break;[a[p],a[i]]=[a[i],a[p]];i=p;}}pop(){let a=this.a,x=a[0],z=a.pop();if(a.length){a[0]=z;let i=0;while(true){let l=2*i+1,r=l+1,m=i;if(l<a.length&&a[l]<a[m])m=l;if(r<a.length&&a[r]<a[m])m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m;}}return x;}get size(){return this.a.length;}}let h=new H(),i=0,out=[];for(;i<Math.min(n,k+1);i++)h.push(a[i]);while(i<n){out.push(h.pop());h.push(a[i++]);}while(h.size)out.push(h.pop());console.log(out.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "nearly-sorted-array",
+        "min-heap",
+        "bounded-displacement",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3\n6 5 3 2 8 10 9",
+          "output": "2 3 5 6 8 9 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n1 2 3 4 5",
+          "output": "1 2 3 4 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n4 3 2 1",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 1\n2 1 4 3 6 5",
+          "output": "1 2 3 4 5 6"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-window",
+          "displacement-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0001"
+        ],
+        "note": "Applies a bounded heap to finish sorting efficiently when each item is known to be close to its final position."
+      }
+    },
+    {
+      "id": "CDA-SRT-0018",
+      "slug": "merge-k-sorted-arrays",
+      "title": "Merge K Sorted Arrays Into One Sorted Sequence",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given k individually sorted arrays, merge all their elements into one non-decreasing sequence. Preserve every occurrence, including duplicates.",
+      "input": "Read k. For each array, read its length followed by its sorted values.",
+      "output": "Print all merged values on one line, separated by spaces.",
+      "constraints": [
+        "0 <= k <= 100000",
+        "Total number of values N <= 200000",
+        "Each input array is sorted in non-decreasing order.",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3\n3 1 4 7\n4 2 3 6 8\n2 0 9",
+          "output": "0 1 2 3 4 6 7 8 9",
+          "explanation": "At each step, the heap exposes the smallest unconsumed value among all current array heads."
+        },
+        {
+          "input": "4\n0\n3 -2 0 5\n1 0\n2 -2 8",
+          "output": "-2 -2 0 0 5 8",
+          "explanation": "Empty input arrays are skipped; all duplicate values are retained."
+        }
+      ],
+      "hints": [
+        "Insert the first value from each non-empty array into a min-heap.",
+        "When a value is removed, insert the next value from the same array, if one exists."
+      ],
+      "editorial": "Store each non-empty array's first value in a min-heap together with its source-array index and position. Repeatedly extract the minimum, append its value, and insert the next value from that same source array. At all times, the heap contains the smallest unconsumed value of every non-empty source array. Therefore, each extraction is the next global output value. O(N log k) time and O(k) heap space, excluding the input and output arrays.",
+      "complexity": {
+        "time": "O(N log k)",
+        "space": "O(k) heap"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class E{long v;int a,i;E(long v,int a,int i){this.v=v;this.a=a;this.i=i;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int k=s.nextInt();long[][]a=new long[k][];PriorityQueue<E>h=new PriorityQueue<>((x,y)->Long.compare(x.v,y.v));for(int j=0;j<k;j++){int n=s.nextInt();a[j]=new long[n];for(int i=0;i<n;i++)a[j][i]=s.nextLong();if(n>0)h.add(new E(a[j][0],j,0));}StringBuilder out=new StringBuilder();while(!h.isEmpty()){E e=h.remove();if(out.length()>0)out.append(' ');out.append(e.v);int ni=e.i+1;if(ni<a[e.a].length)h.add(new E(a[e.a][ni],e.a,ni));}System.out.println(out);}}",
+        "python": "import heapq\nk=int(input());arrays=[]\nfor _ in range(k):\n row=list(map(int,input().split()));arrays.append(row[1:])\nh=[]\nfor j,row in enumerate(arrays):\n if row:heapq.heappush(h,(row[0],j,0))\nout=[]\nwhile h:\n x,j,i=heapq.heappop(h);out.append(x);i+=1\n if i<len(arrays[j]):heapq.heappush(h,(arrays[j][i],j,i))\nprint(*out)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct E{long long v;int a,i;bool operator>(const E&o)const{return v!=o.v?v>o.v:a!=o.a?a>o.a:i>o.i;}};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;if(!(cin>>k))return 0;vector<vector<long long>>a(k);priority_queue<E,vector<E>,greater<E>>h;for(int j=0;j<k;j++){int n;cin>>n;a[j].resize(n);for(auto&x:a[j])cin>>x;if(n)h.push({a[j][0],j,0});}bool first=true;while(!h.empty()){auto e=h.top();h.pop();cout<<(first?\"\":\" \")<<e.v;first=false;int ni=e.i+1;if(ni<(int)a[e.a].size())h.push({a[e.a][ni],e.a,ni});}cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,k=v[p++],a=[];for(let j=0;j<k;j++){let n=v[p++];a.push(v.slice(p,p+n));p+=n;}class H{constructor(){this.a=[]}push(e){let a=this.a;a.push(e);let i=a.length-1;while(i){let q=(i-1)>>1;if(this.c(a[q],a[i])<=0)break;[a[q],a[i]]=[a[i],a[q]];i=q;}}c(x,y){return x.v-y.v||x.a-y.a||x.i-y.i}pop(){let a=this.a,x=a[0],z=a.pop();if(a.length){a[0]=z;let i=0;while(true){let l=2*i+1,r=l+1,m=i;if(l<a.length&&this.c(a[l],a[m])<0)m=l;if(r<a.length&&this.c(a[r],a[m])<0)m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m;}}return x;}get size(){return this.a.length;}}let h=new H();for(let j=0;j<k;j++)if(a[j].length)h.push({v:a[j][0],a:j,i:0});let out=[];while(h.size){let e=h.pop();out.push(e.v);let i=e.i+1;if(i<a[e.a].length)h.push({v:a[e.a][i],a:e.a,i});}console.log(out.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "k-way-merge",
+        "min-heap",
+        "multiway-sorting",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n3 1 4 7\n4 2 3 6 8\n2 0 9",
+          "output": "0 1 2 3 4 6 7 8 9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n0\n3 -2 0 5\n1 0\n2 -2 8",
+          "output": "-2 -2 0 0 5 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 1 1\n2 1 2\n2 0 3",
+          "output": "0 1 1 1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n0\n0",
+          "output": ""
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-frontier",
+          "sorted-stream-merge"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0001"
+        ],
+        "note": "Generalizes two-way merging to k streams and introduces a heap frontier for scalable multiway merge."
+      }
+    },
+    {
+      "id": "CDA-SRT-0019",
+      "slug": "minimum-number-of-meeting-rooms",
+      "title": "Find the Minimum Number of Meeting Rooms",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given meeting intervals [start,end), find the minimum number of rooms required so that no two meetings assigned to the same room overlap. Meetings that end at time t do not overlap meetings that start at time t.",
+      "input": "Read n followed by n pairs start end, with start < end.",
+      "output": "Print the minimum number of rooms required.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= start < end <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n0 30\n5 10\n15 20\n35 40\n10 15",
+          "output": "2",
+          "explanation": "At most two meetings overlap at once; a meeting starting exactly when another ends can reuse its room."
+        },
+        {
+          "input": "3\n1 4\n4 7\n7 9",
+          "output": "1",
+          "explanation": "The half-open intervals touch but do not overlap, so one room is sufficient."
+        }
+      ],
+      "hints": [
+        "Sort all start times and all end times separately.",
+        "Before assigning a meeting that starts at s, release every room whose meeting has end time <=s."
+      ],
+      "editorial": "Sort start times and end times independently. Iterate through starts in ascending order, releasing all meetings whose earliest end time is <= the current start. Then allocate one room for the current meeting and update the maximum number of rooms in use. The half-open interval convention is why equality releases a room. O(n log n) time for sorting and O(n) space for the time arrays.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]st=new long[n],en=new long[n];for(int i=0;i<n;i++){st[i]=s.nextLong();en[i]=s.nextLong();}Arrays.sort(st);Arrays.sort(en);int j=0,used=0,best=0;for(long x:st){while(j<n&&en[j]<=x){used--;j++;}used++;best=Math.max(best,used);}System.out.println(best);}}",
+        "python": "n=int(input());a=[tuple(map(int,input().split())) for _ in range(n)];st=sorted(x for x,y in a);en=sorted(y for x,y in a);j=used=best=0\nfor x in st:\n while j<n and en[j]<=x:used-=1;j+=1\n used+=1;best=max(best,used)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>s(n),e(n);for(int i=0;i<n;i++)cin>>s[i]>>e[i];sort(s.begin(),s.end());sort(e.begin(),e.end());int j=0,used=0,best=0;for(long long x:s){while(j<n&&e[j]<=x){used--;j++;}used++;best=max(best,used);}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,st=[],en=[];for(let i=0;i<n;i++){st.push(v[1+2*i]);en.push(v[2+2*i]);}st.sort((a,b)=>a-b);en.sort((a,b)=>a-b);let j=0,used=0,best=0;for(const x of st){while(j<n&&en[j]<=x){used--;j++;}used++;best=Math.max(best,used);}console.log(best);"
+      },
+      "tags": [
+        "sorting",
+        "interval-sorting",
+        "meeting-scheduling",
+        "event-order",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n0 30\n5 10\n15 20\n35 40\n10 15",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 4\n4 7\n7 9",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-5 -1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n0 10\n1 9\n2 8\n3 7",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "start-end-sweep",
+          "half-open-intervals"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0004"
+        ],
+        "note": "A practical event-ordering problem that makes endpoint tie semantics explicit."
+      }
+    },
+    {
+      "id": "CDA-SRT-0020",
+      "slug": "merge-overlapping-closed-intervals",
+      "title": "Merge Overlapping Closed Intervals",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given a collection of closed intervals [start,end], merge every group of overlapping intervals and return the resulting disjoint intervals sorted by start. Intervals that share an endpoint overlap.",
+      "input": "Read n followed by n pairs start end, where start <= end.",
+      "output": "Print the number of merged intervals, followed by one merged start end pair per line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= start <= end <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 3\n2 6\n8 10\n15 18\n17 20\n21 21",
+          "output": "4\n1 6\n8 10\n15 20\n21 21",
+          "explanation": "The first two intervals overlap, as do [15,18] and [17,20]. The point interval [21,21] remains separate because it does not share an endpoint with [15,20]."
+        },
+        {
+          "input": "4\n5 7\n1 2\n2 4\n9 9",
+          "output": "3\n1 4\n5 7\n9 9",
+          "explanation": "Closed intervals [1,2] and [2,4] overlap at endpoint 2."
+        }
+      ],
+      "hints": [
+        "Sort intervals by start, then end.",
+        "Keep one current merged interval; merge the next interval when its start is at most the current end."
+      ],
+      "editorial": "Sort intervals by (start,end). Initialize the current merged interval from the first item. For each following interval, if its start<=currentEnd, extend currentEnd to max(currentEnd,end); otherwise emit the current interval and start a new one. The <= comparison is required because intervals are closed and sharing an endpoint counts as overlap. Each interval is processed once after sorting. O(n log n) time and O(n) output space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[][]a=new long[n][2];for(int i=0;i<n;i++){a[i][0]=s.nextLong();a[i][1]=s.nextLong();}Arrays.sort(a,(x,y)->x[0]!=y[0]?Long.compare(x[0],y[0]):Long.compare(x[1],y[1]));List<long[]>o=new ArrayList<>();for(long[]x:a){if(o.isEmpty()||x[0]>o.get(o.size()-1)[1])o.add(new long[]{x[0],x[1]});else o.get(o.size()-1)[1]=Math.max(o.get(o.size()-1)[1],x[1]);}System.out.println(o.size());for(long[]x:o)System.out.println(x[0]+\" \"+x[1]);}}",
+        "python": "n=int(input());a=[tuple(map(int,input().split())) for _ in range(n)];a.sort();o=[]\nfor l,r in a:\n if not o or l>o[-1][1]:o.append([l,r])\n else:o[-1][1]=max(o[-1][1],r)\nprint(len(o))\nfor l,r in o:print(l,r)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<pair<long long,long long>>a(n);for(auto&x:a)cin>>x.first>>x.second;sort(a.begin(),a.end());vector<pair<long long,long long>>o;for(auto [l,r]:a){if(o.empty()||l>o.back().second)o.push_back({l,r});else o.back().second=max(o.back().second,r);}cout<<o.size()<<'\\n';for(auto [l,r]:o)cout<<l<<' '<<r<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=[];for(let i=0;i<n;i++)a.push([v[1+2*i],v[2+2*i]]);a.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let o=[];for(const [l,r] of a){if(!o.length||l>o[o.length-1][1])o.push([l,r]);else o[o.length-1][1]=Math.max(o[o.length-1][1],r);}console.log([o.length,...o.map(x=>x.join(' '))].join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "interval-merging",
+        "sort-by-start",
+        "closed-intervals",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1 3\n2 6\n8 10\n15 18\n17 20\n21 21",
+          "output": "4\n1 6\n8 10\n15 20\n21 21"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n5 7\n1 2\n2 4\n9 9",
+          "output": "3\n1 4\n5 7\n9 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 10\n2 3\n4 5",
+          "output": "1\n1 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-5 -5\n-5 -4\n0 0",
+          "output": "2\n-5 -4\n0 0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sweep-after-sort",
+          "endpoint-semantics"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0004"
+        ],
+        "note": "A canonical sorting-and-sweep pattern with a clearly defined closed-interval overlap rule."
+      }
+    }
+  ]
+}
