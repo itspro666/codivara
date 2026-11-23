@@ -314,7 +314,7 @@
         {
           "kind": "HIDDEN",
           "input": "2 2 0\n-5 1\n-2 3",
-          "output": "-5 3"
+          "output": "1 -2"
         }
       ],
       "tags": [
@@ -423,7 +423,7 @@
         {
           "kind": "HIDDEN",
           "input": "3 3 1\n-2 0 5\n-1 1 9",
-          "output": "2"
+          "output": "3"
         }
       ],
       "tags": [
