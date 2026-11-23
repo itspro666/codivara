@@ -11,33 +11,34 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 30 |
+| Original question drafts authored | 40 |
 | Arrays drafts | 10 / 100 |
-| Strings drafts | 20 / 70 |
+| Strings drafts | 30 / 70 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all three packs | 150 |
+| Defined test cases per language across all four packs | 200 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
 
-- `content/dsa/question-bank/original-arrays-batch-001.json` — 10 Arrays drafts (50 test definitions per language).
-- `content/dsa/question-bank/original-strings-batch-001.json` — 10 Strings drafts (50 test definitions per language).
-- `content/dsa/question-bank/original-strings-batch-002.json` — 10 Strings drafts (50 test definitions per language).
+- `content/dsa/question-bank/original-arrays-batch-001.json` — 10 Arrays drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-strings-batch-001.json` — 10 Strings drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-strings-batch-002.json` — 10 Strings drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-strings-batch-003.json` — 10 Strings drafts (50 testcase definitions per language).
 
-Each pack includes original problem statements, input/output contracts, constraints, examples, hints, editorials, complexity expectations, starter-code contracts, Java/Python/C++/JavaScript reference solutions, and public/hidden test definitions. All three packs are marked USER_OWNED, DRAFT, and NOT_PUBLISHED.
+Each pack includes original problem statements, input/output contracts, constraints, examples, hints, editorials, complexity expectations, starter-code contracts, Java/Python/C++/JavaScript reference solutions, and public/hidden testcase definitions. All packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED.
 
-Per the user's current direction, structural validation, compilation, and testcase execution are deliberately deferred until the full 1,000-question authoring phase is complete. Test definitions are authored content, not verified execution results. No test pass or runtime correctness is claimed.
+Per the user's current direction, structural validation, compilation, and testcase execution are deliberately deferred until the full 1,000-question authoring phase is complete. Testcase definitions are authored content, not verified execution results. No test pass or runtime correctness is claimed.
 
 ## Topic allocation and sequence
 
 1. Arrays — 10 / 100 drafted.
-2. Strings — 20 / 70 drafted.
+2. Strings — 30 / 70 drafted.
 3. Hashing — 0 / 50; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
-6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through the approval and publication workflow.
+6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
 
@@ -45,9 +46,9 @@ The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Poin
 
 The existing DSA learning platform already contains 36 roadmap topics, 72 exercise drafts, 36 interview prompts, 144 implementation examples, and 70 executable judge candidates. These are not automatically counted as accepted questions. Existing exercises, staging records, authoring drafts, published records, and all previous packs must be included in semantic duplicate review; different titles or topic tags do not establish uniqueness.
 
-The existing V48–V52 workflow provides source identity, fingerprints, semantic signatures, duplicate review, and batch idempotency. V53 adds isolated authoring drafts. Every new candidate remains subject to human DISTINCT review, rights clearance (USER_OWNED / LICENSED / PERMISSIONED), editorial review, executable test verification, approval, and the separate publication process. New packs do not write directly to learner-visible `dsa_exercises`.
+The existing V48–V52 workflow provides source identity, fingerprints, semantic signatures, duplicate review, and batch idempotency. V53 adds isolated authoring drafts. Every new candidate remains subject to human DISTINCT review, rights clearance (USER_OWNED / LICENSED / PERMISSIONED), editorial review, executable test verification, approval, and separate publication. New packs do not write directly to learner-visible `dsa_exercises`.
 
-All candidates in the new packs remain pending human semantic duplicate review against the complete existing platform inventory and all other pending packs. Draft counts must not be represented as accepted or published questions.
+All candidates in these packs remain pending human semantic duplicate review against the complete existing platform inventory and all other pending packs. Draft counts must not be represented as accepted or published questions.
 
 ## Deferred validation plan
 
