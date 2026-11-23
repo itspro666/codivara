@@ -323,7 +323,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n12 121 9 91 0",
-          "output": "991212100"
+          "output": "991121210"
         }
       ],
       "interviewFocus": {
@@ -538,7 +538,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n5 1 4 2 3",
-          "output": "3"
+          "output": "4"
         }
       ],
       "interviewFocus": {
