@@ -316,7 +316,7 @@
         {
           "kind": "HIDDEN",
           "input": "5 0\n-3 -2 -1 0 1",
-          "output": "7"
+          "output": "9"
         }
       ],
       "tags": [
