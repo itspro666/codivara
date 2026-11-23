@@ -911,12 +911,12 @@
         {
           "kind": "HIDDEN",
           "input": "0",
-          "output": ""
+          "output": "\n\n"
         },
         {
           "kind": "HIDDEN",
           "input": "1\n5",
-          "output": "5\n"
+          "output": "5\n\n"
         },
         {
           "kind": "HIDDEN",
