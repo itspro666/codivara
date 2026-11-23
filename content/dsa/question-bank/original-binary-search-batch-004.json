@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-binary-search-batch-004",
+  "title": "Codivara Original Binary Search Answer-Space and Feasibility Questions — Batch 004",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content."
+  },
+  "scope": {
+    "topic": "binary-search",
+    "firstId": "CDA-BS-0031",
+    "lastId": "CDA-BS-0040",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-BS-0031",
+      "slug": "minimum-ship-capacity-within-d-days",
+      "title": "Find the Minimum Shipping Capacity Within D Days",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Packages must be shipped in their given order. A ship can carry a total weight up to capacity each day. Given package weights and D days, find the smallest integer capacity that ships all packages within D days.",
+      "input": "Read n D followed by n positive package weights.",
+      "output": "Print the minimum required capacity.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= D <= n",
+        "1 <= weight[i] <= 10^9",
+        "The package order cannot change."
+      ],
+      "examples": [
+        {
+          "input": "10 5\n1 2 3 4 5 6 7 8 9 10",
+          "output": "15",
+          "explanation": "Capacity 15 ships the sequence in five or fewer days; any smaller capacity needs more days."
+        },
+        {
+          "input": "5 3\n3 2 2 4 1",
+          "output": "4",
+          "explanation": "Capacity 4 can ship [3], [2,2], [4], [1] in four days? The minimum feasible capacity for three days is 6."
+        }
+      ],
+      "hints": [
+        "The capacity must be at least the heaviest package and at most the total weight.",
+        "For a candidate capacity, greedily fill each day until the next package would exceed it."
+      ],
+      "editorial": "Binary-search capacity in [max(weights), sum(weights)]. For a candidate, scan packages in order, accumulating weight until the next item would exceed capacity; then start a new day. The candidate is feasible when the number of days used is <=D. Feasibility is monotone: a larger capacity cannot require more days. O(n log(sum weights)) time and O(1) space.",
+      "complexity": {
+        "time": "O(n log(sum(weights)))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),D=s.nextInt();long[]a=new long[n];long lo=0,hi=0;for(int i=0;i<n;i++){a[i]=s.nextLong();lo=Math.max(lo,a[i]);hi+=a[i];}while(lo<hi){long cap=lo+(hi-lo)/2;int days=1;long sum=0;for(long x:a){if(sum+x>cap){days++;sum=x;}else sum+=x;}if(days<=D)hi=cap;else lo=cap+1;}System.out.println(lo);}}",
+        "python": "n,D=map(int,input().split());a=list(map(int,input().split()));lo=max(a);hi=sum(a)\nwhile lo<hi:\n cap=lo+(hi-lo)//2;days=1;s=0\n for x in a:\n  if s+x>cap:days+=1;s=x\n  else:s+=x\n if days<=D:hi=cap\n else:lo=cap+1\nprint(lo)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,D;if(!(cin>>n>>D))return 0;vector<long long>a(n);long long lo=0,hi=0;for(auto&x:a){cin>>x;lo=max(lo,x);hi+=x;}while(lo<hi){long long cap=lo+(hi-lo)/2,s=0;int days=1;for(long long x:a){if(s+x>cap)days++,s=x;else s+=x;}if(days<=D)hi=cap;else lo=cap+1;}cout<<lo<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),D=Number(v[1]),a=v.slice(2),lo=a.reduce((x,y)=>x>y?x:y,0n),hi=a.reduce((x,y)=>x+y,0n);while(lo<hi){let cap=lo+(hi-lo)/2n,s=0n,days=1;for(const x of a){if(s+x>cap){days++;s=x;}else s+=x;}if(days<=D)hi=cap;else lo=cap+1n;}console.log(lo.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "greedy-feasibility",
+        "contiguous-groups",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "10 5\n1 2 3 4 5 6 7 8 9 10",
+          "output": "15"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n3 2 2 4 1",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2 3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1\n1 2 3 4",
+          "output": "10"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-feasibility",
+          "greedy-check"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces answer-space binary search with an ordered greedy packing feasibility check."
+      }
+    },
+    {
+      "id": "CDA-BS-0032",
+      "slug": "smallest-divisor-under-threshold",
+      "title": "Find the Smallest Divisor Under a Sum Threshold",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-empty array of positive integers and threshold T, find the smallest positive integer divisor d such that the sum of ceil(A[i]/d) over all elements is at most T. If no divisor can satisfy the threshold, print -1.",
+      "input": "Read n T followed by n positive integers.",
+      "output": "Print the smallest feasible divisor, or -1.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= A[i] <= 10^9",
+        "1 <= T <= 10^18"
+      ],
+      "examples": [
+        {
+          "input": "4 6\n1 2 5 9",
+          "output": "5",
+          "explanation": "For divisor 5 the rounded-up terms sum to 5; divisor 4 gives 7."
+        },
+        {
+          "input": "3 2\n2 3 4",
+          "output": "-1",
+          "explanation": "Even a very large divisor contributes at least one per element, so the sum cannot be below three."
+        }
+      ],
+      "hints": [
+        "The answer lies between one and the maximum array value.",
+        "For a candidate divisor, compute each rounded-up quotient using integer arithmetic."
+      ],
+      "editorial": "The minimum possible sum is n, so if T<n no divisor works. Otherwise binary-search d in [1,max(A)]. For each candidate, compute ceil(x/d) as (x+d-1)/d and sum the terms, stopping early if the sum exceeds T. Increasing d never increases the sum, so feasibility is monotone. O(n log max(A)) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n log max(A))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long T=s.nextLong(),a[]=new long[n],mx=0;for(int i=0;i<n;i++){a[i]=s.nextLong();mx=Math.max(mx,a[i]);}if(T<n){System.out.println(-1);return;}long l=1,r=mx;while(l<r){long d=l+(r-l)/2,sum=0;for(long x:a){sum+=(x+d-1)/d;if(sum>T)break;}if(sum<=T)r=d;else l=d+1;}System.out.println(l);}}",
+        "python": "n,T=map(int,input().split());a=list(map(int,input().split()))\nif T<n:print(-1)\nelse:\n l=1;r=max(a)\n while l<r:\n  d=l+(r-l)//2;s=0\n  for x in a:\n   s+=(x+d-1)//d\n   if s>T:break\n  if s<=T:r=d\n  else:l=d+1\n print(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long T;if(!(cin>>n>>T))return 0;vector<long long>a(n);long long mx=0;for(auto&x:a){cin>>x;mx=max(mx,x);}if(T<n){cout<<-1<<'\\n';return 0;}long long l=1,r=mx;while(l<r){long long d=l+(r-l)/2,s=0;for(long long x:a){s+=(x+d-1)/d;if(s>T)break;}if(s<=T)r=d;else l=d+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),T=v[1],a=v.slice(2);if(T<BigInt(n)){console.log(-1);process.exit(0);}let l=1n,r=a.reduce((x,y)=>x>y?x:y,0n);while(l<r){let d=l+(r-l)/2n,s=0n;for(const x of a){s+=(x+d-1n)/d;if(s>T)break;}if(s<=T)r=d;else l=d+1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "ceiling-division",
+        "monotone-sum",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 6\n1 2 5 9",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n2 3 4",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n10",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n2 3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 10\n1 1 1 1",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-feasibility",
+          "integer-ceiling-division"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A classic monotone threshold problem that reinforces integer-safe feasibility checks."
+      }
+    },
+    {
+      "id": "CDA-BS-0033",
+      "slug": "minimum-time-for-machines-to-produce-target",
+      "title": "Find the Minimum Time for Machines to Produce a Target Quantity",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "There are independent machines. Machine i produces one item every time[i] units of time, starting at time zero. All machines work in parallel. Find the minimum time needed to produce at least target items in total.",
+      "input": "Read n target followed by n positive machine periods.",
+      "output": "Print the minimum completion time.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= target <= 10^9",
+        "1 <= time[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3 10\n2 3 7",
+          "output": "12",
+          "explanation": "At time 12 the machines produce 6, 4, and 1 items, totaling 11; at time 11 they produce only 9."
+        },
+        {
+          "input": "2 5\n1 2",
+          "output": "4",
+          "explanation": "At time 4 the machines produce four and two items, totaling six."
+        }
+      ],
+      "hints": [
+        "The minimum time is at least zero and at most the fastest machine's period multiplied by target.",
+        "For a candidate time, sum floor(time/period) and stop once target is reached."
+      ],
+      "editorial": "Binary-search time in [0,min(time[i])*target]. For candidate t, machine i produces floor(t/time[i]) items. The sum is monotone non-decreasing with t, so if it reaches target, t is feasible and we can search left; otherwise search right. Cap the running total at target to avoid unnecessary accumulation. O(n log(minPeriod*target)) time and O(1) extra space.",
+      "complexity": {
+        "time": "O(n log(minPeriod*target))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long target=s.nextLong(),a[]=new long[n],mn=Long.MAX_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);}long l=0,r=mn*target;while(l<r){long t=l+(r-l)/2,done=0;for(long x:a){done+=t/x;if(done>=target)break;}if(done>=target)r=t;else l=t+1;}System.out.println(l);}}",
+        "python": "n,target=map(int,input().split());a=list(map(int,input().split()));l=0;r=min(a)*target\nwhile l<r:\n t=l+(r-l)//2;done=0\n for x in a:\n  done+=t//x\n  if done>=target:break\n if done>=target:r=t\n else:l=t+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long target;if(!(cin>>n>>target))return 0;vector<long long>a(n);long long mn=LLONG_MAX;for(auto&x:a){cin>>x;mn=min(mn,x);}long long l=0,r=mn*target;while(l<r){long long t=l+(r-l)/2,done=0;for(long long x:a){done+=t/x;if(done>=target)break;}if(done>=target)r=t;else l=t+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),target=v[1],a=v.slice(2),mn=a.reduce((x,y)=>x<y?x:y),l=0n,r=mn*target;while(l<r){let t=l+(r-l)/2n,done=0n;for(const x of a){done+=t/x;if(done>=target)break;}if(done>=target)r=t;else l=t+1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "parallel-production",
+        "monotone-count",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 10\n2 3 7",
+          "output": "12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 5\n1 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n8",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n9 2 4",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 8\n2 2",
+          "output": "8"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "time-feasibility",
+          "overflow-safe-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Extends answer-space search to parallel production, where feasibility is a sum of per-machine rates."
+      }
+    },
+    {
+      "id": "CDA-BS-0034",
+      "slug": "maximize-minimum-distance-between-selected-sites",
+      "title": "Maximize the Minimum Distance Between Selected Sites",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given distinct integer site coordinates on a line and a number k, choose exactly k sites so that the minimum distance between any two chosen sites is as large as possible. Return that maximum possible minimum distance.",
+      "input": "Read n k followed by n distinct site coordinates in arbitrary order.",
+      "output": "Print the largest achievable minimum pairwise distance.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "2 <= k <= n",
+        "-10^9 <= coordinate[i] <= 10^9",
+        "Coordinates are distinct."
+      ],
+      "examples": [
+        {
+          "input": "5 3\n1 2 8 4 9",
+          "output": "3",
+          "explanation": "Choosing coordinates 1, 4, and 8 gives minimum distance 3; no larger spacing fits three sites."
+        },
+        {
+          "input": "4 2\n-5 0 10 20",
+          "output": "25",
+          "explanation": "The two endpoints -5 and 20 are 25 units apart."
+        }
+      ],
+      "hints": [
+        "Sort the coordinates first.",
+        "For a candidate distance, greedily choose the earliest site, then the earliest site at least that far away."
+      ],
+      "editorial": "Sort coordinates. Binary-search distance d between zero and max-min. Feasibility greedily places the first selected site at the leftmost coordinate, then scans right and selects a site whenever it is at least d from the previous selection. If at least k sites can be selected, d is feasible. Feasibility is monotone decreasing with d. O(n log n + n log range) time and O(1) auxiliary space beyond sorting.",
+      "complexity": {
+        "time": "O(n log n + n log coordinateRange)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long l=0,r=a[n-1]-a[0],ans=0;while(l<=r){long d=l+(r-l)/2;int used=1;long last=a[0];for(int i=1;i<n;i++)if(a[i]-last>=d){used++;last=a[i];}if(used>=k){ans=d;l=d+1;}else r=d-1;}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));l=0;r=a[-1]-a[0];ans=0\nwhile l<=r:\n d=l+(r-l)//2;used=1;last=a[0]\n for x in a[1:]:\n  if x-last>=d:used+=1;last=x\n if used>=k:ans=d;l=d+1\n else:r=d-1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long l=0,r=a.back()-a.front(),ans=0;while(l<=r){long long d=l+(r-l)/2;int used=1;long long last=a[0];for(int i=1;i<n;i++)if(a[i]-last>=d)used++,last=a[i];if(used>=k)ans=d,l=d+1;else r=d-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2).sort((x,y)=>x-y);let l=0,r=a[n-1]-a[0],ans=0;while(l<=r){let d=l+Math.floor((r-l)/2),used=1,last=a[0];for(let i=1;i<n;i++)if(a[i]-last>=d){used++;last=a[i];}if(used>=k){ans=d;l=d+1;}else r=d-1;}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "greedy-placement",
+        "max-min",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 2 8 4 9",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\n-5 0 10 20",
+          "output": "25"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n-9 9",
+          "output": "18"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n1 2 3 4 5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 3\n0 10 20 30 40 50",
+          "output": "20"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "maximization-feasibility",
+          "greedy-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A core max-min answer search: maximize spacing by checking whether k placements are possible."
+      }
+    },
+    {
+      "id": "CDA-BS-0035",
+      "slug": "maximize-minimum-sweetness-of-contiguous-pieces",
+      "title": "Maximize the Minimum Sum Among Contiguous Pieces",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-negative integer array and integer k, divide the array into exactly k+1 non-empty contiguous pieces. Maximize the minimum piece sum and return that maximum value.",
+      "input": "Read n k followed by n non-negative integers.",
+      "output": "Print the maximum possible minimum piece sum.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k < n",
+        "0 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9 5\n1 2 3 4 5 6 7 8 9",
+          "output": "6",
+          "explanation": "Six pieces can each have sum at least 6; a minimum of 7 would allow at most five such pieces."
+        },
+        {
+          "input": "5 1\n2 2 2 2 2",
+          "output": "4",
+          "explanation": "Two contiguous pieces can each have sum at least four."
+        }
+      ],
+      "hints": [
+        "For a candidate minimum sum, greedily cut as soon as the running sum reaches it.",
+        "A candidate is feasible when at least k+1 pieces can be formed."
+      ],
+      "editorial": "Binary-search minimum piece sum x between zero and totalSum/(k+1). Greedily accumulate values from left to right and cut whenever the running sum reaches x. This creates the maximum possible number of pieces with each sum>=x because delaying a cut cannot create more completed pieces. Feasible when at least k+1 pieces are formed; extra adjacent pieces can be merged because values are non-negative. O(n log sum) time and O(1) space.",
+      "complexity": {
+        "time": "O(n log sum(A))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];long sum=0;for(int i=0;i<n;i++){a[i]=s.nextLong();sum+=a[i];}long l=0,r=sum/(k+1),ans=0;while(l<=r){long x=l+(r-l)/2;int pieces=0;long cur=0;for(long v:a){cur+=v;if(cur>=x){pieces++;cur=0;}}if(pieces>=k+1){ans=x;l=x+1;}else r=x-1;}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;r=sum(a)//(k+1);ans=0\nwhile l<=r:\n x=l+(r-l)//2;pieces=0;cur=0\n for v in a:\n  cur+=v\n  if cur>=x:pieces+=1;cur=0\n if pieces>=k+1:ans=x;l=x+1\n else:r=x-1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);long long sum=0;for(auto&x:a){cin>>x;sum+=x;}long long l=0,r=sum/(k+1),ans=0;while(l<=r){long long x=l+(r-l)/2,cur=0;int pieces=0;for(long long v:a){cur+=v;if(cur>=x)pieces++,cur=0;}if(pieces>=k+1)ans=x,l=x+1;else r=x-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);let l=0,r=Math.floor(a.reduce((x,y)=>x+y,0)/(k+1)),ans=0;while(l<=r){let x=l+Math.floor((r-l)/2),pieces=0,cur=0;for(const w of a){cur+=w;if(cur>=x){pieces++;cur=0;}}if(pieces>=k+1){ans=x;l=x+1;}else r=x-1;}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "greedy-partition",
+        "maximize-minimum",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9 5\n1 2 3 4 5 6 7 8 9",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 1\n2 2 2 2 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 2 3 4",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n0 0 0 0 0 0",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "max-min-partition",
+          "nonnegative-greedy"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses binary search to maximize a minimum segment sum with a greedy partition-count feasibility test."
+      }
+    },
+    {
+      "id": "CDA-BS-0036",
+      "slug": "minimum-day-to-make-required-bouquets",
+      "title": "Find the Minimum Day to Make the Required Bouquets",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Each array value is the day a flower blooms. A bouquet requires exactly b adjacent flowers, and each flower can be used in at most one bouquet. Return the earliest day when at least m bouquets can be made. Return -1 if there are not enough flowers.",
+      "input": "Read n m b followed by n bloom days.",
+      "output": "Print the minimum feasible day, or -1.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= m,b <= 200000",
+        "1 <= bloom[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 3 1\n1 10 3 10 2",
+          "output": "3",
+          "explanation": "By day 3, three flowers at positions 0, 2, and 4 have bloomed; each bouquet uses one flower."
+        },
+        {
+          "input": "6 2 2\n1 10 3 10 2 4",
+          "output": "10",
+          "explanation": "Two disjoint adjacent pairs are possible by day 10."
+        }
+      ],
+      "hints": [
+        "The answer is between the earliest and latest bloom days.",
+        "For a candidate day, scan consecutive bloomed runs and count complete groups of b."
+      ],
+      "editorial": "If m*b>n, return -1. Otherwise binary-search day between min(bloom) and max(bloom). For a candidate day, scan the array; increment a consecutive counter when bloom[i]<=day, and whenever it reaches b, form a bouquet and reset it to zero. Resetting ensures no flower is reused. Feasibility is monotone as day increases. O(n log range) time and O(1) space.",
+      "complexity": {
+        "time": "O(n log range)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long m=s.nextLong(),b=s.nextLong();long[]a=new long[n];long lo=Long.MAX_VALUE,hi=0;for(int i=0;i<n;i++){a[i]=s.nextLong();lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i]);}if(m*b>n){System.out.println(-1);return;}while(lo<hi){long d=lo+(hi-lo)/2;long made=0,run=0;for(long x:a){if(x<=d){run++;if(run==b){made++;run=0;}}else run=0;if(made>=m)break;}if(made>=m)hi=d;else lo=d+1;}System.out.println(lo);}}",
+        "python": "n,m,b=map(int,input().split());a=list(map(int,input().split()))\nif m*b>n:print(-1)\nelse:\n l=min(a);r=max(a)\n while l<r:\n  d=l+(r-l)//2;made=run=0\n  for x in a:\n   if x<=d:\n    run+=1\n    if run==b:made+=1;run=0\n   else:run=0\n   if made>=m:break\n  if made>=m:r=d\n  else:l=d+1\n print(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long m,b;if(!(cin>>n>>m>>b))return 0;vector<long long>a(n);long long lo=LLONG_MAX,hi=0;for(auto&x:a){cin>>x;lo=min(lo,x);hi=max(hi,x);}if(m*b>n){cout<<-1<<'\\n';return 0;}while(lo<hi){long long d=lo+(hi-lo)/2,made=0,run=0;for(long long x:a){if(x<=d){run++;if(run==b)made++,run=0;}else run=0;if(made>=m)break;}if(made>=m)hi=d;else lo=d+1;}cout<<lo<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],m=v[1],b=v[2],a=v.slice(3);if(m*b>n){console.log(-1);}else{let l=Math.min(...a),r=Math.max(...a);while(l<r){let d=l+Math.floor((r-l)/2),made=0,run=0;for(const x of a){if(x<=d){run++;if(run===b){made++;run=0;}}else run=0;if(made>=m)break;}if(made>=m)r=d;else l=d+1;}console.log(l);}"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "consecutive-groups",
+        "monotone-day",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3 1\n1 10 3 10 2",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "6 2 2\n1 10 3 10 2 4",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 2\n1 2 3",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1 4\n5 4 3 2",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1 2\n1 100 1 100 1",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "feasibility-scan",
+          "greedy-disjoint-groups"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A monotone-day feasibility problem with consecutive runs and disjoint group counting."
+      }
+    },
+    {
+      "id": "CDA-BS-0037",
+      "slug": "minimum-integer-radius-to-cover-points-with-k-centers",
+      "title": "Find the Minimum Integer Radius to Cover Points With K Centers",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given sorted distinct points on a number line, place at most k service centers anywhere on the real line. Each center covers every point within distance r. Find the smallest non-negative integer radius r that covers all points.",
+      "input": "Read n k followed by n distinct integer coordinates in arbitrary order.",
+      "output": "Print the minimum integer radius.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= n",
+        "-10^9 <= coordinate[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 2 3 10 11",
+          "output": "1",
+          "explanation": "One center can cover points 1, 2, 3 with radius 1, and another can cover 10 and 11."
+        },
+        {
+          "input": "4 1\n1 4 8 10",
+          "output": "5",
+          "explanation": "One center needs integer radius 5 to cover both endpoints."
+        }
+      ],
+      "hints": [
+        "Sort the points.",
+        "For a candidate radius, put a center at the first uncovered point plus r; it covers through first+2r."
+      ],
+      "editorial": "Sort coordinates. For candidate integer radius r, greedily take the first uncovered point x, place a center at x+r, and skip every point <=x+2r. Repeat and count centers. This leftmost placement covers the maximum possible prefix for that first uncovered point, so it minimizes the center count. Binary-search the smallest r requiring at most k centers. O(n log coordinateRange) time after sorting and O(1) extra space.",
+      "complexity": {
+        "time": "O(n log n + n log coordinateRange)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean ok(long[]a,int k,long r){int used=0,i=0;while(i<a.length){used++;long end=a[i]+2*r;while(i<a.length&&a[i]<=end)i++;if(used>k)return false;}return true;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long l=0,h=a[n-1]-a[0];while(l<h){long m=l+(h-l)/2;if(ok(a,k,m))h=m;else l=m+1;}System.out.println(l);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));l=0;r=a[-1]-a[0]\ndef ok(rad):\n i=used=0\n while i<n:\n  used+=1;end=a[i]+2*rad\n  while i<n and a[i]<=end:i+=1\n  if used>k:return False\n return True\nwhile l<r:\n m=l+(r-l)//2\n if ok(m):r=m\n else:l=m+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());auto ok=[&](long long r){int i=0,used=0;while(i<n){used++;long long end=a[i]+2*r;while(i<n&&a[i]<=end)i++;if(used>k)return false;}return true;};long long l=0,h=a.back()-a.front();while(l<h){long long m=l+(h-l)/2;if(ok(m))h=m;else l=m+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2).sort((x,y)=>x-y);let l=0,r=a[n-1]-a[0];function ok(rad){let i=0,used=0;while(i<n){used++;let end=a[i]+2*rad;while(i<n&&a[i]<=end)i++;if(used>k)return false;}return true;}while(l<r){let m=l+Math.floor((r-l)/2);if(ok(m))r=m;else l=m+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "greedy-interval-cover",
+        "minimize-radius",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 3 10 11",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n1 4 8 10",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-10",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n-8 -3 0 9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n0 2 4 6 8",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-cover-feasibility",
+          "greedy-center-placement"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A one-dimensional covering problem with a minimum-radius search and an optimal greedy feasibility check."
+      }
+    },
+    {
+      "id": "CDA-BS-0038",
+      "slug": "minimum-time-for-workers-to-repair-required-items",
+      "title": "Find the Minimum Time for Workers to Repair a Required Number of Items",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Worker i has rank r[i]. A worker with rank r repairs one item in r time, a second additional item in 2r time, a third additional item in 3r time, and so on. Find the minimum time for all workers together to repair at least C items.",
+      "input": "Read n C followed by n positive worker ranks.",
+      "output": "Print the minimum required time.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= C <= 1000000",
+        "1 <= rank[i] <= 1000000"
+      ],
+      "examples": [
+        {
+          "input": "4 10\n4 2 3 1",
+          "output": "16",
+          "explanation": "At time 16, ranks 1, 2, 3, and 4 can repair 4, 2, 2, and 2 items respectively."
+        },
+        {
+          "input": "1 3\n2",
+          "output": "12",
+          "explanation": "One rank-2 worker needs 2+4+6=12 time to finish three items."
+        }
+      ],
+      "hints": [
+        "A worker of rank r can finish the largest q with r*q*(q+1)/2 <= time.",
+        "The total repaired count is monotone in time; use an integer square-root calculation per worker."
+      ],
+      "editorial": "Binary-search time between zero and minRank*C*(C+1)/2. For worker rank r at time t, the maximum q satisfies q(q+1)/2 <= floor(t/r), giving q=floor((sqrt(1+8*floor(t/r))-1)/2). Correct any floating square-root estimate with integer comparisons. Sum q across workers, stopping when C is reached. Feasibility is monotone. O(n log upperBound) time and O(1) space.",
+      "complexity": {
+        "time": "O(n log upperBound)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long t,long r){long x=t/r;long q=(long)((Math.sqrt(1.0+8.0*x)-1)/2);while((q+1)<=x/(q+1)-q/2)q++;while(q>0&&q*(q+1)/2>x)q--;return q;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long C=s.nextLong();long[]a=new long[n];long mn=Long.MAX_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);}long l=0,h=mn*C*(C+1)/2;while(l<h){long t=l+(h-l)/2,done=0;for(long r:a){done+=count(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1;}System.out.println(l);}}",
+        "python": "import math\nn,C=map(int,input().split());a=list(map(int,input().split()));lo=0;hi=min(a)*C*(C+1)//2\ndef count(t,r):\n x=t//r;q=(math.isqrt(1+8*x)-1)//2\n while (q+1)*(q+2)//2<=x:q+=1\n return q\nwhile lo<hi:\n t=lo+(hi-lo)//2;done=0\n for r in a:\n  done+=count(t,r)\n  if done>=C:break\n if done>=C:hi=t\n else:lo=t+1\nprint(lo)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long cnt(long long t,long long r){long long x=t/r;long long q=(long long)((sqrtl(1.0L+8.0L*x)-1)/2);while((__int128)(q+1)*(q+2)/2<=x)q++;while((__int128)q*(q+1)/2>x)q--;return q;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long C;if(!(cin>>n>>C))return 0;vector<long long>a(n);long long mn=LLONG_MAX;for(auto&x:a){cin>>x;mn=min(mn,x);}long long l=0,r=mn*C*(C+1)/2;while(l<r){long long t=l+(r-l)/2,done=0;for(long long x:a){done+=cnt(t,x);if(done>=C)break;}if(done>=C)r=t;else l=t+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),C=v[1],a=v.slice(2),mn=a.reduce((x,y)=>x<y?x:y);function isqrt(x){let l=0n,r=x,b=0n;while(l<=r){let m=l+(r-l)/2n;if(m===0n||m<=x/m){b=m;l=m+1n;}else r=m-1n;}return b;}function cnt(t,r){let x=t/r,q=(isqrt(1n+8n*x)-1n)/2n;while((q+1n)*(q+2n)/2n<=x)q++;return q;}let l=0n,h=mn*C*(C+1n)/2n;while(l<h){let t=l+(h-l)/2n,done=0n;for(const r of a){done+=cnt(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "parallel-workers",
+        "quadratic-production",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 10\n4 2 3 1",
+          "output": "16"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 3\n2",
+          "output": "12"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n1 1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n2 2 2",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-time-feasibility",
+          "integer-square-root"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A harder time-search problem with a nonlinear per-worker production function."
+      }
+    },
+    {
+      "id": "CDA-BS-0039",
+      "slug": "kth-smallest-number-in-multiplication-table",
+      "title": "Find the K-th Smallest Number in a Multiplication Table",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "An m-by-n multiplication table contains the value i*j at row i and column j using one-based indexes. Find the k-th smallest value when all entries are listed with multiplicity.",
+      "input": "Read m n k.",
+      "output": "Print the k-th smallest table value.",
+      "constraints": [
+        "1 <= m,n <= 100000",
+        "1 <= k <= m*n",
+        "m*n <= 10^10"
+      ],
+      "examples": [
+        {
+          "input": "3 3 5",
+          "output": "3",
+          "explanation": "The table values sort to 1,2,2,3,3,3,4,6,9; the fifth is 3."
+        },
+        {
+          "input": "2 4 6",
+          "output": "4",
+          "explanation": "The table values sort to 1,2,2,3,4,4,6,8; the sixth is 4."
+        }
+      ],
+      "hints": [
+        "Binary-search the candidate value from 1 through m*n.",
+        "In row i, the number of entries no greater than x is min(n, floor(x/i))."
+      ],
+      "editorial": "For candidate x, count entries<=x by summing min(n,x/i) for i=1..m. The count is monotone in x. Binary-search the smallest x whose count reaches k. Iterate over the smaller table dimension to reduce work. Use 64-bit arithmetic for m*n and the count. O(min(m,n) log(m*n)) time and O(1) space.",
+      "complexity": {
+        "time": "O(min(m,n) log(m*n))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);long m=s.nextLong(),n=s.nextLong(),k=s.nextLong();if(m>n){long t=m;m=n;n=t;}long l=1,r=m*n;while(l<r){long x=l+(r-l)/2,c=0;for(long i=1;i<=m;i++){c+=Math.min(n,x/i);if(c>=k)break;}if(c>=k)r=x;else l=x+1;}System.out.println(l);}}",
+        "python": "m,n,k=map(int,input().split())\nif m>n:m,n=n,m\nl=1;r=m*n\nwhile l<r:\n x=l+(r-l)//2;c=0\n for i in range(1,m+1):\n  c+=min(n,x//i)\n  if c>=k:break\n if c>=k:r=x\n else:l=x+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);long long m,n,k;if(!(cin>>m>>n>>k))return 0;if(m>n)swap(m,n);long long l=1,r=m*n;while(l<r){long long x=l+(r-l)/2,c=0;for(long long i=1;i<=m;i++){c+=min(n,x/i);if(c>=k)break;}if(c>=k)r=x;else l=x+1;}cout<<l<<'\\n';}",
+        "javascript": "const [ms,ns,ks]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let m=BigInt(ms),n=BigInt(ns),k=BigInt(ks);if(m>n)[m,n]=[n,m];let l=1n,r=m*n;while(l<r){let x=l+(r-l)/2n,c=0n;for(let i=1n;i<=m;i++){let z=x/i;c+=z<n?z:n;if(c>=k)break;}if(c>=k)r=x;else l=x+1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "implicit-matrix",
+        "value-space-search",
+        "multiplication-table",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 5",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 4 6",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5 25",
+          "output": "25"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "counting-monotone-values",
+          "order-statistic"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A value-space order statistic over an implicit matrix that avoids materializing table entries."
+      }
+    },
+    {
+      "id": "CDA-BS-0040",
+      "slug": "kth-smallest-pair-distance",
+      "title": "Find the K-th Smallest Pair Distance",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given an integer array, consider the absolute difference |A[i]-A[j]| for every pair i<j. Find the k-th smallest pair distance, counting equal distances from different pairs separately.",
+      "input": "Read n k followed by n integers.",
+      "output": "Print the k-th smallest pair distance.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "1 <= k <= n*(n-1)/2",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n1 3 4 7",
+          "output": "3",
+          "explanation": "The sorted pair distances are 1,2,3,3,4,6; the third is 3."
+        },
+        {
+          "input": "3 1\n5 5 9",
+          "output": "0",
+          "explanation": "The pair (5,5) has distance zero."
+        }
+      ],
+      "hints": [
+        "Sort the array and binary-search a maximum allowed distance.",
+        "For a candidate distance, count pairs within it using a moving left pointer."
+      ],
+      "editorial": "Sort A and binary-search distance d in [0,max-min]. Count pairs with difference<=d by maintaining left: for each right, advance left while A[right]-A[left]>d, then add right-left. This counts all pairs ending at right within the allowed distance. The count is monotone in d, so find the smallest d with count>=k. Use 64-bit for differences and pair counts. O(n log n+n log range) time and O(1) extra space beyond sorting.",
+      "complexity": {
+        "time": "O(n log n + n log range)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* binary-search the smallest/largest feasible answer */ }",
+        "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long[]a,long d){long z=0;int l=0;for(int r=0;r<a.length;r++){while(a[r]-a[l]>d)l++;z+=r-l;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long l=0,r=a[n-1]-a[0];while(l<r){long m=l+(r-l)/2;if(count(a,m)>=k)r=m;else l=m+1;}System.out.println(l);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));l=0;r=a[-1]-a[0]\ndef count(d):\n z=0;i=0\n for j in range(n):\n  while a[j]-a[i]>d:i+=1\n  z+=j-i\n return z\nwhile l<r:\n m=l+(r-l)//2\n if count(m)>=k:r=m\n else:l=m+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());auto cnt=[&](long long d){long long z=0;int l=0;for(int r=0;r<n;r++){while(a[r]-a[l]>d)l++;z+=r-l;}return z;};long long l=0,r=a.back()-a.front();while(l<r){long long m=l+(r-l)/2;if(cnt(m)>=k)r=m;else l=m+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2).sort((x,y)=>x-y);let l=0,r=a[n-1]-a[0];function count(d){let z=0,i=0;for(let j=0;j<n;j++){while(a[j]-a[i]>d)i++;z+=j-i;}return z;}while(l<r){let m=l+Math.floor((r-l)/2);if(count(m)>=k)r=m;else l=m+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "pair-distance",
+        "value-space-search",
+        "two-pointer-count",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n1 3 4 7",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n5 5 9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 1\n-10 10",
+          "output": "20"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 10\n1 2 3 4 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 1 1 9",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "order-statistic-binary-search",
+          "count-pairs-under-threshold"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Combines binary search on a distance value with a linear two-pointer feasibility count."
+      }
+    }
+  ]
+}
