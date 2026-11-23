@@ -160,8 +160,8 @@
         },
         {
           "input": "4\n-1 0 1 2",
-          "output": "2",
-          "explanation": "The qualifying pairs are (0,1) and (0,2); the sum -1+1 is zero, which is not a positive power of two."
+          "output": "3",
+          "explanation": "The qualifying pairs are (-1,2), (0,1), and (0,2), with sums one, one, and two."
         }
       ],
       "hints": [
@@ -194,7 +194,7 @@
         {
           "kind": "PUBLIC",
           "input": "4\n-1 0 1 2",
-          "output": "2"
+          "output": "3"
         },
         {
           "kind": "HIDDEN",
