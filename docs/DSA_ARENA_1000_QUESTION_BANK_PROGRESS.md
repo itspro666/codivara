@@ -11,14 +11,16 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 140 |
+| Original question drafts authored | 180 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
+| Two Pointers drafts | 40 / 40 |
+| Sliding Window drafts | 40 / 40 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all twenty-five packs | 700 |
+| Defined test cases per language across all thirty-three packs | 900 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -48,6 +50,14 @@
 - `content/dsa/question-bank/original-two-pointers-batch-010.json` — 2 Two Pointers drafts (10 testcase definitions per language).
 - `content/dsa/question-bank/original-two-pointers-batch-011.json` — 4 Two Pointers drafts (20 testcase definitions per language).
 - `content/dsa/question-bank/original-two-pointers-batch-012.json` — 4 Two Pointers drafts (20 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-001.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-002.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-003.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-004.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-005.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-006.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-007.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-sliding-window-batch-008.json` — 5 Sliding Window drafts (25 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -59,7 +69,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
+3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -183,3 +193,15 @@ Each candidate includes an original statement, input/output contract, constraint
 Two Pointers is now 40 / 40 authored drafts. Current overall authoring progress is 140 / 1,030: Arrays 10 / 100, Strings 40 / 70, Hashing 50 / 50, and Two Pointers 40 / 40. Twenty-five packs contain 700 authored testcase definitions per language. This completes the topic's numeric authoring allocation only; it does not mean the candidates are accepted, verified, or published.
 
 All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending human semantic-duplicate, rights, editorial, and reference-solution review. No pack validator, compiler, or testcase runner was invoked; the deferred validation instruction remains in force until the full 1,000-question authoring phase is complete. The next planned topic is Sliding Window (0 / 40).
+
+
+## Latest increment — Sliding Window completed (2026-11-24)
+
+- Completed Sliding Window at 40 / 40 original draft candidates, IDs CDA-SW-0001 through CDA-SW-0040, across `original-sliding-window-batch-001.json` through `original-sliding-window-batch-008.json`.
+- Coverage includes fixed-width rolling sums and counts, first-negative queues, monotonic deques for window extrema, bounded-range windows, at-most/exactly-K distinct counting, character replacement and permutation windows, minimum-cover windows, binary/parity windows, product and sum constraints, circular windows, grouping swaps, and complement-count transformations.
+- Every problem includes two examples, progressive hints, original editorial, complexity, starter-code contracts and reference solutions for Java/Python/C++/JavaScript, five testcase definitions, `interviewFocus`, and `learningPath`. The first two public testcase definitions are aligned with the two examples in each draft.
+- Learning-stage distribution: 9 FOUNDATION, 27 INTERMEDIATE, 4 ADVANCED. Interview-priority distribution: 16 CORE, 21 COMMON, and 3 ADVANCED; this exceeds the required 30% CORE and 20% COMMON topic coverage floor.
+- Manually corrected sample expectations and explanations, including fixed-window counts, negative/parity windows, circular maximum sums, product counts, and range-count transformations. Hardened multiplicative C++ reference arithmetic to use `__int128`; Java/JavaScript multiplicative references use arbitrary-precision integer types where needed. These are authoring corrections only, not execution verification.
+- Current overall total: 180 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40). Thirty-three packs contain 900 authored testcase definitions per language.
+- All Sliding Window packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcases are authored definitions, not verified results.
+- No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Binary Search (0/50).
