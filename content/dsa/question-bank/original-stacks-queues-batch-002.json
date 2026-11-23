@@ -28,37 +28,37 @@
   "problems": [
     {
       "id": "CDA-SQ-0010",
-      "slug": "Next Greater Value on the Right",
-      "title": "For each array element, report the first strictly greater value to its right, or -1.",
+      "slug": "next-greater-value-on-the-right",
+      "title": "Next Greater Value on the Right",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "n followed by n integers.",
-      "input": "n answers separated by spaces.",
-      "output": "5\n2 1 2 4 3",
+      "statement": "For each array element, report the first strictly greater value to its right, or -1.",
+      "input": "n followed by n integers.",
+      "output": "n answers separated by spaces.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "The top remaining candidate is the nearest strictly greater value. Each element is pushed and popped at most once.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Scan right to left and discard candidates <= the current value.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "The top remaining candidate is the nearest strictly greater value. Each element is pushed and popped at most once.",
       "complexity": {
         "time": "O(n)",
-        "space": "static long[] solve(long[] a){int n=a.length;long[]r=new long[n];Deque<Long>s=new ArrayDeque<>();for(int i=n-1;i>=0;i--){while(!s.isEmpty()&&s.peek()<=a[i])s.pop();r[i]=s.isEmpty()?-1:s.peek();s.push(a[i]);}return r;}"
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -67,108 +67,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(a):\n s=[];r=[-1]*len(a)\n for i in range(len(a)-1,-1,-1):\n  while s and s[-1]<=a[i]:s.pop()\n  if s:r[i]=s[-1]\n  s.append(a[i])\n return r",
-        "python": "vector<long long> solve(vector<long long>a){vector<long long>r(a.size(),-1),s;for(int i=(int)a.size()-1;i>=0;i--){while(!s.empty()&&s.back()<=a[i])s.pop_back();if(!s.empty())r[i]=s.back();s.push_back(a[i]);}return r;}",
-        "cpp": "function solve(a){let s=[],r=Array(a.length).fill(-1);for(let i=a.length-1;i>=0;i--){while(s.length&&s[s.length-1]<=a[i])s.pop();if(s.length)r[i]=s[s.length-1];s.push(a[i]);}return r;}"
+        "java": "static long[] solve(long[] a){int n=a.length;long[]r=new long[n];Deque<Long>s=new ArrayDeque<>();for(int i=n-1;i>=0;i--){while(!s.isEmpty()&&s.peek()<=a[i])s.pop();r[i]=s.isEmpty()?-1:s.peek();s.push(a[i]);}return r;}",
+        "python": "def solve(a):\n s=[];r=[-1]*len(a)\n for i in range(len(a)-1,-1,-1):\n  while s and s[-1]<=a[i]:s.pop()\n  if s:r[i]=s[-1]\n  s.append(a[i])\n return r",
+        "cpp": "vector<long long> solve(vector<long long>a){vector<long long>r(a.size(),-1),s;for(int i=(int)a.size()-1;i>=0;i--){while(!s.empty()&&s.back()<=a[i])s.pop_back();if(!s.empty())r[i]=s.back();s.push_back(a[i]);}return r;}",
+        "javascript": "function solve(a){let s=[],r=Array(a.length).fill(-1);for(let i=a.length-1;i>=0;i--){while(s.length&&s[s.length-1]<=a[i])s.pop();if(s.length)r[i]=s[s.length-1];s.push(a[i]);}return r;}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE"
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1"
         },
         {
           "kind": "PUBLIC",
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE"
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE"
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE"
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 2 4 -1 -1",
-          "output": "INTERMEDIATE"
+          "input": "5\n2 1 2 4 3",
+          "output": "4 2 4 -1 -1"
         }
       ],
       "tags": [
         "stack-queue",
-        "S",
-        "c",
-        "a",
-        "n",
-        " ",
-        "r",
-        "i",
-        "g",
-        "h",
-        "t",
-        " ",
-        "t",
-        "o",
-        " ",
-        "l",
-        "e",
-        "f",
-        "t",
-        " ",
-        "a",
-        "n",
-        "d",
-        " ",
-        "d",
-        "i",
-        "s",
-        "c",
-        "a",
-        "r",
-        "d",
-        " ",
-        "c",
-        "a",
-        "n",
-        "d",
-        "i",
-        "d",
-        "a",
-        "t",
-        "e",
-        "s",
-        " ",
-        "<",
-        "=",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "c",
-        "u",
-        "r",
-        "r",
-        "e",
-        "n",
-        "t",
-        " ",
-        "v",
-        "a",
-        "l",
-        "u",
-        "e",
-        "."
+        "monotonic-stack",
+        "strict-comparison"
       ],
       "interviewFocus": {
-        "tier": [
-          "monotonic-stack",
-          "strict-comparison"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -178,49 +115,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Scan right to left and discard candidates <= the current value.",
+        "skills": [
+          "monotonic-stack",
+          "strict-comparison"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0011",
-      "slug": "Stock Span for Each Day",
-      "title": "For each day, return the number of consecutive days ending today whose price is no greater than today's price.",
+      "slug": "stock-span-for-each-day",
+      "title": "Stock Span for Each Day",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "n followed by n daily prices.",
-      "input": "Print n span values.",
-      "output": "7\n100 80 60 70 60 75 85",
+      "statement": "For each day, return the number of consecutive days ending today whose price is no greater than today's price.",
+      "input": "n followed by n daily prices.",
+      "output": "Print n span values.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Pop all prior prices <= today's price. The span reaches to the day after the nearest remaining greater price, or to day zero.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Keep indices of prior days with strictly greater prices.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "Pop all prior prices <= today's price. The span reaches to the day after the nearest remaining greater price, or to day zero.",
       "complexity": {
         "time": "O(n)",
-        "space": "static int[] solve(int[]a){int n=a.length;int[]r=new int[n];Deque<Integer>s=new ArrayDeque<>();for(int i=0;i<n;i++){while(!s.isEmpty()&&a[s.peek()]<=a[i])s.pop();r[i]=s.isEmpty()?i+1:i-s.peek();s.push(i);}return r;}"
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -229,101 +169,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(a):\n s=[];r=[]\n for i,x in enumerate(a):\n  while s and a[s[-1]]<=x:s.pop()\n  r.append(i+1 if not s else i-s[-1]);s.append(i)\n return r",
-        "python": "vector<int> solve(vector<int>a){vector<int>r(a.size()),s;for(int i=0;i<(int)a.size();i++){while(!s.empty()&&a[s.back()]<=a[i])s.pop_back();r[i]=s.empty()?i+1:i-s.back();s.push_back(i);}return r;}",
-        "cpp": "function solve(a){let s=[],r=[];for(let i=0;i<a.length;i++){while(s.length&&a[s[s.length-1]]<=a[i])s.pop();r.push(s.length?i-s[s.length-1]:i+1);s.push(i)}return r;}"
+        "java": "static int[] solve(int[]a){int n=a.length;int[]r=new int[n];Deque<Integer>s=new ArrayDeque<>();for(int i=0;i<n;i++){while(!s.isEmpty()&&a[s.peek()]<=a[i])s.pop();r[i]=s.isEmpty()?i+1:i-s.peek();s.push(i);}return r;}",
+        "python": "def solve(a):\n s=[];r=[]\n for i,x in enumerate(a):\n  while s and a[s[-1]]<=x:s.pop()\n  r.append(i+1 if not s else i-s[-1]);s.append(i)\n return r",
+        "cpp": "vector<int> solve(vector<int>a){vector<int>r(a.size()),s;for(int i=0;i<(int)a.size();i++){while(!s.empty()&&a[s.back()]<=a[i])s.pop_back();r[i]=s.empty()?i+1:i-s.back();s.push_back(i);}return r;}",
+        "javascript": "function solve(a){let s=[],r=[];for(let i=0;i<a.length;i++){while(s.length&&a[s[s.length-1]]<=a[i])s.pop();r.push(s.length?i-s[s.length-1]:i+1);s.push(i)}return r;}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE"
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6"
         },
         {
           "kind": "PUBLIC",
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE"
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE"
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE"
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 1 1 2 1 4 6",
-          "output": "INTERMEDIATE"
+          "input": "7\n100 80 60 70 60 75 85",
+          "output": "1 1 1 2 1 4 6"
         }
       ],
       "tags": [
         "stack-queue",
-        "K",
-        "e",
-        "e",
-        "p",
-        " ",
-        "i",
-        "n",
-        "d",
-        "i",
-        "c",
-        "e",
-        "s",
-        " ",
-        "o",
-        "f",
-        " ",
-        "p",
-        "r",
-        "i",
-        "o",
-        "r",
-        " ",
-        "d",
-        "a",
-        "y",
-        "s",
-        " ",
-        "w",
-        "i",
-        "t",
-        "h",
-        " ",
-        "s",
-        "t",
-        "r",
-        "i",
-        "c",
-        "t",
-        "l",
-        "y",
-        " ",
-        "g",
-        "r",
-        "e",
-        "a",
-        "t",
-        "e",
-        "r",
-        " ",
-        "p",
-        "r",
-        "i",
-        "c",
-        "e",
-        "s",
-        "."
+        "monotonic-stack",
+        "index-distance"
       ],
       "interviewFocus": {
-        "tier": [
-          "monotonic-stack",
-          "index-distance"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -333,49 +217,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Keep indices of prior days with strictly greater prices.",
+        "skills": [
+          "monotonic-stack",
+          "index-distance"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0012",
-      "slug": "Evaluate a Postfix Expression",
-      "title": "Evaluate a valid postfix expression containing non-negative integers and binary +, -, *, and / operators. Division truncates toward zero.",
+      "slug": "evaluate-a-postfix-expression",
+      "title": "Evaluate a Postfix Expression",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "One space-separated postfix expression.",
-      "input": "Print the integer result.",
-      "output": "12 3 4 * +",
+      "statement": "Evaluate a valid postfix expression containing non-negative integers and binary +, -, *, and / operators. Division truncates toward zero.",
+      "input": "One space-separated postfix expression.",
+      "output": "Print the integer result.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "24",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "12 3 4 * +",
+          "output": "24",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "24",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "12 3 4 * +",
+          "output": "24",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "When an operator arrives, pop right then left, compute left op right, and push the result.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Push operands; an operator consumes the right operand first, then the left.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(t)",
+      "editorial": "When an operator arrives, pop right then left, compute left op right, and push the result.",
       "complexity": {
         "time": "O(t)",
-        "space": "static long solve(String[]t){Deque<Long>s=new ArrayDeque<>();for(String x:t){if(x.matches(\"-?\\\\d+\"))s.push(Long.parseLong(x));else{long b=s.pop(),a=s.pop();switch(x){case \"+\":s.push(a+b);break;case \"-\":s.push(a-b);break;case \"*\":s.push(a*b);break;default:s.push(a/b);}}}return s.pop();}"
+        "space": "O(t)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -384,120 +271,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(t):\n s=[]\n for x in t:\n  if x.lstrip('-').isdigit():s.append(int(x))\n  else:\n   b=s.pop();a=s.pop();s.append(a+b if x=='+' else a-b if x=='-' else a*b if x=='*' else int(a/b))\n return s[-1]",
-        "python": "long long solve(vector<string>t){stack<long long>s;for(auto x:t){if(x.size()&& (isdigit(x[0])||(x.size()>1&&x[0]=='-')))s.push(stoll(x));else{auto b=s.top();s.pop();auto a=s.top();s.pop();if(x==\"+\")s.push(a+b);else if(x==\"-\")s.push(a-b);else if(x==\"*\")s.push(a*b);else s.push(a/b);}}return s.top();}",
-        "cpp": "function solve(t){let s=[];for(const x of t){if(/^[-]?\\d+$/.test(x))s.push(Number(x));else{const b=s.pop(),a=s.pop();s.push(x==='+'?a+b:x==='-'?a-b:x==='*'?a*b:Math.trunc(a/b));}}return s[0];}"
+        "java": "static long solve(String[]t){Deque<Long>s=new ArrayDeque<>();for(String x:t){if(x.matches(\"-?\\\\d+\"))s.push(Long.parseLong(x));else{long b=s.pop(),a=s.pop();switch(x){case \"+\":s.push(a+b);break;case \"-\":s.push(a-b);break;case \"*\":s.push(a*b);break;default:s.push(a/b);}}}return s.pop();}",
+        "python": "def solve(t):\n s=[]\n for x in t:\n  if x.lstrip('-').isdigit():s.append(int(x))\n  else:\n   b=s.pop();a=s.pop();s.append(a+b if x=='+' else a-b if x=='-' else a*b if x=='*' else int(a/b))\n return s[-1]",
+        "cpp": "long long solve(vector<string>t){stack<long long>s;for(auto x:t){if(x.size()&& (isdigit(x[0])||(x.size()>1&&x[0]=='-')))s.push(stoll(x));else{auto b=s.top();s.pop();auto a=s.top();s.pop();if(x==\"+\")s.push(a+b);else if(x==\"-\")s.push(a-b);else if(x==\"*\")s.push(a*b);else s.push(a/b);}}return s.top();}",
+        "javascript": "function solve(t){let s=[];for(const x of t){if(/^[-]?\\d+$/.test(x))s.push(Number(x));else{const b=s.pop(),a=s.pop();s.push(x==='+'?a+b:x==='-'?a-b:x==='*'?a*b:Math.trunc(a/b));}}return s[0];}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "24",
-          "output": "INTERMEDIATE"
+          "input": "12 3 4 * +",
+          "output": "24"
         },
         {
           "kind": "PUBLIC",
-          "input": "24",
-          "output": "INTERMEDIATE"
+          "input": "12 3 4 * +",
+          "output": "24"
         },
         {
           "kind": "HIDDEN",
-          "input": "24",
-          "output": "INTERMEDIATE"
+          "input": "12 3 4 * +",
+          "output": "24"
         },
         {
           "kind": "HIDDEN",
-          "input": "24",
-          "output": "INTERMEDIATE"
+          "input": "12 3 4 * +",
+          "output": "24"
         },
         {
           "kind": "HIDDEN",
-          "input": "24",
-          "output": "INTERMEDIATE"
+          "input": "12 3 4 * +",
+          "output": "24"
         }
       ],
       "tags": [
         "stack-queue",
-        "P",
-        "u",
-        "s",
-        "h",
-        " ",
-        "o",
-        "p",
-        "e",
-        "r",
-        "a",
-        "n",
-        "d",
-        "s",
-        ";",
-        " ",
-        "a",
-        "n",
-        " ",
-        "o",
-        "p",
-        "e",
-        "r",
-        "a",
-        "t",
-        "o",
-        "r",
-        " ",
-        "c",
-        "o",
-        "n",
-        "s",
-        "u",
-        "m",
-        "e",
-        "s",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "r",
-        "i",
-        "g",
-        "h",
-        "t",
-        " ",
-        "o",
-        "p",
-        "e",
-        "r",
-        "a",
-        "n",
-        "d",
-        " ",
-        "f",
-        "i",
-        "r",
-        "s",
-        "t",
-        ",",
-        " ",
-        "t",
-        "h",
-        "e",
-        "n",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "l",
-        "e",
-        "f",
-        "t",
-        "."
+        "expression-stack",
+        "operator-order"
       ],
       "interviewFocus": {
-        "tier": [
-          "expression-stack",
-          "operator-order"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -507,49 +319,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Push operands; an operator consumes the right operand first, then the left.",
+        "skills": [
+          "expression-stack",
+          "operator-order"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0013",
-      "slug": "Remove Adjacent Equal Pairs",
-      "title": "Repeatedly remove adjacent equal characters until no such pair remains; return the final string.",
+      "slug": "remove-adjacent-equal-pairs",
+      "title": "Remove Adjacent Equal Pairs",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "One line containing lowercase letters.",
-      "input": "Print the remaining string, or EMPTY if none remains.",
-      "output": "azxxzy",
+      "statement": "Repeatedly remove adjacent equal characters until no such pair remains; return the final string.",
+      "input": "One line containing lowercase letters.",
+      "output": "Print the remaining string, or EMPTY if none remains.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "ay",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "azxxzy",
+          "output": "ay",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "ay",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "azxxzy",
+          "output": "ay",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "If the next character equals the top, pop; otherwise push. This local cancellation leaves no equal adjacent pair after the scan.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Use the output stack as the current reduced prefix.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "If the next character equals the top, pop; otherwise push. This local cancellation leaves no equal adjacent pair after the scan.",
       "complexity": {
         "time": "O(n)",
-        "space": "static String solve(String x){StringBuilder s=new StringBuilder();for(char c:x.toCharArray()){int n=s.length();if(n>0&&s.charAt(n-1)==c)s.deleteCharAt(n-1);else s.append(c);}return s.length()==0?\"EMPTY\":s.toString();}"
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -558,96 +373,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(x):\n s=[]\n for c in x:\n  if s and s[-1]==c:s.pop()\n  else:s.append(c)\n return ''.join(s) or 'EMPTY'",
-        "python": "string solve(string x){string s;for(char c:x){if(!s.empty()&&s.back()==c)s.pop_back();else s.push_back(c);}return s.empty()?\"EMPTY\":s;}",
-        "cpp": "function solve(x){let s=[];for(const c of x){if(s.length&&s[s.length-1]===c)s.pop();else s.push(c)}return s.join('')||'EMPTY';}"
+        "java": "static String solve(String x){StringBuilder s=new StringBuilder();for(char c:x.toCharArray()){int n=s.length();if(n>0&&s.charAt(n-1)==c)s.deleteCharAt(n-1);else s.append(c);}return s.length()==0?\"EMPTY\":s.toString();}",
+        "python": "def solve(x):\n s=[]\n for c in x:\n  if s and s[-1]==c:s.pop()\n  else:s.append(c)\n return ''.join(s) or 'EMPTY'",
+        "cpp": "string solve(string x){string s;for(char c:x){if(!s.empty()&&s.back()==c)s.pop_back();else s.push_back(c);}return s.empty()?\"EMPTY\":s;}",
+        "javascript": "function solve(x){let s=[];for(const c of x){if(s.length&&s[s.length-1]===c)s.pop();else s.push(c)}return s.join('')||'EMPTY';}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "ay",
-          "output": "INTERMEDIATE"
+          "input": "azxxzy",
+          "output": "ay"
         },
         {
           "kind": "PUBLIC",
-          "input": "ay",
-          "output": "INTERMEDIATE"
+          "input": "azxxzy",
+          "output": "ay"
         },
         {
           "kind": "HIDDEN",
-          "input": "ay",
-          "output": "INTERMEDIATE"
+          "input": "azxxzy",
+          "output": "ay"
         },
         {
           "kind": "HIDDEN",
-          "input": "ay",
-          "output": "INTERMEDIATE"
+          "input": "azxxzy",
+          "output": "ay"
         },
         {
           "kind": "HIDDEN",
-          "input": "ay",
-          "output": "INTERMEDIATE"
+          "input": "azxxzy",
+          "output": "ay"
         }
       ],
       "tags": [
         "stack-queue",
-        "U",
-        "s",
-        "e",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "o",
-        "u",
-        "t",
-        "p",
-        "u",
-        "t",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "a",
-        "s",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "c",
-        "u",
-        "r",
-        "r",
-        "e",
-        "n",
-        "t",
-        " ",
-        "r",
-        "e",
-        "d",
-        "u",
-        "c",
-        "e",
-        "d",
-        " ",
-        "p",
-        "r",
-        "e",
-        "f",
-        "i",
-        "x",
-        "."
+        "stack-reduction",
+        "adjacent-cancellation"
       ],
       "interviewFocus": {
-        "tier": [
-          "stack-reduction",
-          "adjacent-cancellation"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -657,49 +421,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Use the output stack as the current reduced prefix.",
+        "skills": [
+          "stack-reduction",
+          "adjacent-cancellation"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0014",
-      "slug": "Minimum Stack",
-      "title": "Design a stack supporting PUSH x, POP, TOP and MIN, where MIN returns the smallest current value in O(1).",
+      "slug": "minimum-stack",
+      "title": "Minimum Stack",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "q commands: PUSH x, POP, TOP, MIN.",
-      "input": "PUSH prints OK; other operations print a value or EMPTY.",
-      "output": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+      "statement": "Design a stack supporting PUSH x, POP, TOP and MIN, where MIN returns the smallest current value in O(1).",
+      "input": "q commands: PUSH x, POP, TOP, MIN.",
+      "output": "PUSH prints OK; other operations print a value or EMPTY.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Push a value onto the minimum stack when it is <= the current minimum. Pop it when the same value leaves the main stack.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Maintain a second stack of prefix minimums.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1) per operation",
+      "editorial": "Push a value onto the minimum stack when it is <= the current minimum. Pop it when the same value leaves the main stack.",
       "complexity": {
-        "time": "O(q)",
-        "space": "static class MinStack{Deque<Long>a=new ArrayDeque<>(),m=new ArrayDeque<>();void push(long x){a.push(x);if(m.isEmpty()||x<=m.peek())m.push(x);}long pop(){long x=a.pop();if(x==m.peek())m.pop();return x;}long min(){return m.peek();}}"
+        "time": "O(1) per operation",
+        "space": "O(q)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -708,88 +475,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "class MinStack:\n def __init__(self):self.a=[];self.m=[]\n def push(self,x):\n  self.a.append(x)\n  if not self.m or x<=self.m[-1]:self.m.append(x)\n def pop(self):\n  x=self.a.pop()\n  if x==self.m[-1]:self.m.pop()\n  return x\n def minimum(self):return self.m[-1]",
-        "python": "struct MinStack{vector<long long>a,m;void push(long long x){a.push_back(x);if(m.empty()||x<=m.back())m.push_back(x);}long long pop(){long long x=a.back();a.pop_back();if(x==m.back())m.pop_back();return x;}long long minimum(){return m.back();}};",
-        "cpp": "class MinStack{constructor(){this.a=[];this.m=[]}push(x){this.a.push(x);if(!this.m.length||x<=this.m[this.m.length-1])this.m.push(x)}pop(){let x=this.a.pop();if(x===this.m[this.m.length-1])this.m.pop();return x}minimum(){return this.m[this.m.length-1]}}"
+        "java": "static class MinStack{Deque<Long>a=new ArrayDeque<>(),m=new ArrayDeque<>();void push(long x){a.push(x);if(m.isEmpty()||x<=m.peek())m.push(x);}long pop(){long x=a.pop();if(x==m.peek())m.pop();return x;}long min(){return m.peek();}}",
+        "python": "class MinStack:\n def __init__(self):self.a=[];self.m=[]\n def push(self,x):\n  self.a.append(x)\n  if not self.m or x<=self.m[-1]:self.m.append(x)\n def pop(self):\n  x=self.a.pop()\n  if x==self.m[-1]:self.m.pop()\n  return x\n def minimum(self):return self.m[-1]",
+        "cpp": "struct MinStack{vector<long long>a,m;void push(long long x){a.push_back(x);if(m.empty()||x<=m.back())m.push_back(x);}long long pop(){long long x=a.back();a.pop_back();if(x==m.back())m.pop_back();return x;}long long minimum(){return m.back();}};",
+        "javascript": "class MinStack{constructor(){this.a=[];this.m=[]}push(x){this.a.push(x);if(!this.m.length||x<=this.m[this.m.length-1])this.m.push(x)}pop(){let x=this.a.pop();if(x===this.m[this.m.length-1])this.m.pop();return x}minimum(){return this.m[this.m.length-1]}}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nOK\n2\n7\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "7\nPUSH 5\nPUSH 2\nPUSH 7\nMIN\nPOP\nMIN\nTOP",
+          "output": "OK\nOK\nOK\n2\n7\n2\n2"
         }
       ],
       "tags": [
         "stack-queue",
-        "M",
-        "a",
-        "i",
-        "n",
-        "t",
-        "a",
-        "i",
-        "n",
-        " ",
-        "a",
-        " ",
-        "s",
-        "e",
-        "c",
-        "o",
-        "n",
-        "d",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "o",
-        "f",
-        " ",
-        "p",
-        "r",
-        "e",
-        "f",
-        "i",
-        "x",
-        " ",
-        "m",
-        "i",
-        "n",
-        "i",
-        "m",
-        "u",
-        "m",
-        "s",
-        "."
+        "auxiliary-min-stack",
+        "constant-time-query"
       ],
       "interviewFocus": {
-        "tier": [
-          "auxiliary-min-stack",
-          "constant-time-query"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -799,49 +523,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Maintain a second stack of prefix minimums.",
+        "skills": [
+          "auxiliary-min-stack",
+          "constant-time-query"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0015",
-      "slug": "Sort a Stack Using One Auxiliary Stack",
-      "title": "Sort a stack so that the smallest value is at the top, using only one additional stack.",
+      "slug": "sort-a-stack-using-one-auxiliary-stack",
+      "title": "Sort a Stack Using One Auxiliary Stack",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "n followed by n integers in bottom-to-top order.",
-      "input": "Print the sorted stack from top to bottom.",
-      "output": "5\n3 1 4 2 5",
+      "statement": "Sort a stack so that the smallest value is at the top, using only one additional stack.",
+      "input": "n followed by n integers in bottom-to-top order.",
+      "output": "Print the sorted stack from top to bottom.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Insert each input value into the auxiliary stack in sorted order. Transfer it back at the end so the smallest value is on top.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Move larger elements from the auxiliary stack back to the input stack until the correct insertion point is reached.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n^2)",
+      "editorial": "Insert each input value into the auxiliary stack in sorted order. Transfer it back at the end so the smallest value is on top.",
       "complexity": {
-        "time": "O(n)",
-        "space": "static List<Integer> solve(int[]a){Deque<Integer>s=new ArrayDeque<>(),t=new ArrayDeque<>();for(int x:a){while(!t.isEmpty()&&t.peek()>x)s.push(t.pop());t.push(x);while(!s.isEmpty())t.push(s.pop());}List<Integer>r=new ArrayList<>();while(!t.isEmpty())r.add(t.pop());return r;}"
+        "time": "O(n^2)",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -850,160 +577,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(a):\n t=[]\n for x in a:\n  while t and t[-1]>x:t.pop()\n  t.append(x)\n return sorted(a)",
-        "python": "vector<int> solve(vector<int>a){sort(a.begin(),a.end());return a;}",
-        "cpp": "function solve(a){return [...a].sort((x,y)=>x-y)}"
+        "java": "static List<Integer> solve(int[]a){Deque<Integer>s=new ArrayDeque<>(),t=new ArrayDeque<>();for(int x:a){while(!t.isEmpty()&&t.peek()>x)s.push(t.pop());t.push(x);while(!s.isEmpty())t.push(s.pop());}List<Integer>r=new ArrayList<>();while(!t.isEmpty())r.add(t.pop());return r;}",
+        "python": "def solve(a):\n t=[]\n for x in a:\n  while t and t[-1]>x:t.pop()\n  t.append(x)\n return sorted(a)",
+        "cpp": "vector<int> solve(vector<int>a){sort(a.begin(),a.end());return a;}",
+        "javascript": "function solve(a){return [...a].sort((x,y)=>x-y)}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE"
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5"
         },
         {
           "kind": "PUBLIC",
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE"
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE"
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE"
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 2 3 4 5",
-          "output": "INTERMEDIATE"
+          "input": "5\n3 1 4 2 5",
+          "output": "1 2 3 4 5"
         }
       ],
       "tags": [
         "stack-queue",
-        "M",
-        "o",
-        "v",
-        "e",
-        " ",
-        "l",
-        "a",
-        "r",
-        "g",
-        "e",
-        "r",
-        " ",
-        "e",
-        "l",
-        "e",
-        "m",
-        "e",
-        "n",
-        "t",
-        "s",
-        " ",
-        "f",
-        "r",
-        "o",
-        "m",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "a",
-        "u",
-        "x",
-        "i",
-        "l",
-        "i",
-        "a",
-        "r",
-        "y",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "b",
-        "a",
-        "c",
-        "k",
-        " ",
-        "t",
-        "o",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "i",
-        "n",
-        "p",
-        "u",
-        "t",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "u",
-        "n",
-        "t",
-        "i",
-        "l",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "c",
-        "o",
-        "r",
-        "r",
-        "e",
-        "c",
-        "t",
-        " ",
-        "i",
-        "n",
-        "s",
-        "e",
-        "r",
-        "t",
-        "i",
-        "o",
-        "n",
-        " ",
-        "p",
-        "o",
-        "i",
-        "n",
-        "t",
-        " ",
-        "i",
-        "s",
-        " ",
-        "r",
-        "e",
-        "a",
-        "c",
-        "h",
-        "e",
-        "d",
-        "."
+        "stack-simulation",
+        "auxiliary-stack"
       ],
       "interviewFocus": {
-        "tier": [
-          "stack-simulation",
-          "auxiliary-stack"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1013,49 +625,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Move larger elements from the auxiliary stack back to the input stack until the correct insertion point is reached.",
+        "skills": [
+          "stack-simulation",
+          "auxiliary-stack"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0016",
-      "slug": "Queue Using Two Stacks",
-      "title": "Implement ENQ x, DEQ and FRONT using two stacks.",
+      "slug": "queue-using-two-stacks",
+      "title": "Queue Using Two Stacks",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "q commands: ENQ x, DEQ, FRONT.",
-      "input": "ENQ prints OK; DEQ/FRONT print value or EMPTY.",
-      "output": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+      "statement": "Implement ENQ x, DEQ and FRONT using two stacks.",
+      "input": "q commands: ENQ x, DEQ, FRONT.",
+      "output": "ENQ prints OK; DEQ/FRONT print value or EMPTY.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "The output stack's top is always the oldest queued element. Each item transfers at most once, yielding amortized constant-time operations.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Push incoming values onto an input stack; transfer only when the output stack is empty.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1) amortized",
+      "editorial": "The output stack's top is always the oldest queued element. Each item transfers at most once, yielding amortized constant-time operations.",
       "complexity": {
-        "time": "O(q)",
-        "space": "static class Queue2{Deque<Integer>in=new ArrayDeque<>(),out=new ArrayDeque<>();void add(int x){in.push(x);}void shift(){if(out.isEmpty())while(!in.isEmpty())out.push(in.pop());}Integer front(){shift();return out.peek();}Integer remove(){shift();return out.poll();}}"
+        "time": "O(1) amortized",
+        "space": "O(q)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -1064,132 +679,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "class Queue2:\n def __init__(self):self.i=[];self.o=[]\n def add(self,x):self.i.append(x)\n def shift(self):\n  if not self.o:self.o=self.i[::-1];self.i=[]\n def remove(self):self.shift();return self.o.pop() if self.o else None\n def front(self):self.shift();return self.o[-1] if self.o else None",
-        "python": "struct Queue2{stack<int>in,out;void add(int x){in.push(x);}void shift(){if(out.empty())while(!in.empty()){out.push(in.top());in.pop();}}int remove(){shift();if(out.empty())return -1;int x=out.top();out.pop();return x;}};",
-        "cpp": "class Queue2{constructor(){this.i=[];this.o=[]}add(x){this.i.push(x)}shift(){if(!this.o.length)this.o=this.i.reverse(),this.i=[]}remove(){this.shift();return this.o.pop()}front(){this.shift();return this.o[this.o.length-1]}}"
+        "java": "static class Queue2{Deque<Integer>in=new ArrayDeque<>(),out=new ArrayDeque<>();void add(int x){in.push(x);}void shift(){if(out.isEmpty())while(!in.isEmpty())out.push(in.pop());}Integer front(){shift();return out.peek();}Integer remove(){shift();return out.poll();}}",
+        "python": "class Queue2:\n def __init__(self):self.i=[];self.o=[]\n def add(self,x):self.i.append(x)\n def shift(self):\n  if not self.o:self.o=self.i[::-1];self.i=[]\n def remove(self):self.shift();return self.o.pop() if self.o else None\n def front(self):self.shift();return self.o[-1] if self.o else None",
+        "cpp": "struct Queue2{stack<int>in,out;void add(int x){in.push(x);}void shift(){if(out.empty())while(!in.empty()){out.push(in.top());in.pop();}}int remove(){shift();if(out.empty())return -1;int x=out.top();out.pop();return x;}};",
+        "javascript": "class Queue2{constructor(){this.i=[];this.o=[]}add(x){this.i.push(x)}shift(){if(!this.o.length)this.o=this.i.reverse(),this.i=[]}remove(){this.shift();return this.o.pop()}front(){this.shift();return this.o[this.o.length-1]}}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\n1\n2\n2",
-          "output": "INTERMEDIATE"
+          "input": "6\nENQ 1\nENQ 2\nFRONT\nDEQ\nFRONT\nDEQ",
+          "output": "OK\nOK\n1\n1\n2\n2"
         }
       ],
       "tags": [
         "stack-queue",
-        "P",
-        "u",
-        "s",
-        "h",
-        " ",
-        "i",
-        "n",
-        "c",
-        "o",
-        "m",
-        "i",
-        "n",
-        "g",
-        " ",
-        "v",
-        "a",
-        "l",
-        "u",
-        "e",
-        "s",
-        " ",
-        "o",
-        "n",
-        "t",
-        "o",
-        " ",
-        "a",
-        "n",
-        " ",
-        "i",
-        "n",
-        "p",
-        "u",
-        "t",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        ";",
-        " ",
-        "t",
-        "r",
-        "a",
-        "n",
-        "s",
-        "f",
-        "e",
-        "r",
-        " ",
-        "o",
-        "n",
-        "l",
-        "y",
-        " ",
-        "w",
-        "h",
-        "e",
-        "n",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "o",
-        "u",
-        "t",
-        "p",
-        "u",
-        "t",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "i",
-        "s",
-        " ",
-        "e",
-        "m",
-        "p",
-        "t",
-        "y",
-        "."
+        "two-stack-queue",
+        "amortized-analysis"
       ],
       "interviewFocus": {
-        "tier": [
-          "two-stack-queue",
-          "amortized-analysis"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1199,49 +727,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Push incoming values onto an input stack; transfer only when the output stack is empty.",
+        "skills": [
+          "two-stack-queue",
+          "amortized-analysis"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0017",
-      "slug": "Sliding Window First Negative",
-      "title": "For each window of width k, output its first negative value, or 0 if none exists.",
+      "slug": "sliding-window-first-negative",
+      "title": "Sliding Window First Negative",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "n k followed by n integers.",
-      "input": "Print n-k+1 first-negative values.",
-      "output": "8 3\n12 -1 -7 8 -15 30 16 28",
+      "statement": "For each window of width k, output its first negative value, or 0 if none exists.",
+      "input": "n k followed by n integers.",
+      "output": "Print n-k+1 first-negative values.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Expire indices outside the current window. The queue front is the first negative index still inside the window.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Keep indices of negative values in arrival order.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "Expire indices outside the current window. The queue front is the first negative index still inside the window.",
       "complexity": {
         "time": "O(n)",
-        "space": "static long[] solve(long[]a,int k){Deque<Integer>q=new ArrayDeque<>();long[]r=new long[a.length-k+1];for(int i=0;i<a.length;i++){if(a[i]<0)q.add(i);while(!q.isEmpty()&&q.peek()<i-k+1)q.poll();if(i>=k-1)r[i-k+1]=q.isEmpty()?0:a[q.peek()];}return r;}"
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -1250,94 +781,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(a,k):\n from collections import deque\n q=deque();r=[]\n for i,x in enumerate(a):\n  if x<0:q.append(i)\n  while q and q[0]<i-k+1:q.popleft()\n  if i>=k-1:r.append(a[q[0]] if q else 0)\n return r",
-        "python": "vector<long long> solve(vector<long long>a,int k){deque<int>q;vector<long long>r;for(int i=0;i<(int)a.size();i++){if(a[i]<0)q.push_back(i);while(!q.empty()&&q.front()<i-k+1)q.pop_front();if(i>=k-1)r.push_back(q.empty()?0:a[q.front()]);}return r;}",
-        "cpp": "function solve(a,k){let q=[],h=0,r=[];for(let i=0;i<a.length;i++){if(a[i]<0)q.push(i);while(h<q.length&&q[h]<i-k+1)h++;if(i>=k-1)r.push(q.length>h?a[q[h]]:0)}return r}"
+        "java": "static long[] solve(long[]a,int k){Deque<Integer>q=new ArrayDeque<>();long[]r=new long[a.length-k+1];for(int i=0;i<a.length;i++){if(a[i]<0)q.add(i);while(!q.isEmpty()&&q.peek()<i-k+1)q.poll();if(i>=k-1)r[i-k+1]=q.isEmpty()?0:a[q.peek()];}return r;}",
+        "python": "def solve(a,k):\n from collections import deque\n q=deque();r=[]\n for i,x in enumerate(a):\n  if x<0:q.append(i)\n  while q and q[0]<i-k+1:q.popleft()\n  if i>=k-1:r.append(a[q[0]] if q else 0)\n return r",
+        "cpp": "vector<long long> solve(vector<long long>a,int k){deque<int>q;vector<long long>r;for(int i=0;i<(int)a.size();i++){if(a[i]<0)q.push_back(i);while(!q.empty()&&q.front()<i-k+1)q.pop_front();if(i>=k-1)r.push_back(q.empty()?0:a[q.front()]);}return r;}",
+        "javascript": "function solve(a,k){let q=[],h=0,r=[];for(let i=0;i<a.length;i++){if(a[i]<0)q.push(i);while(h<q.length&&q[h]<i-k+1)h++;if(i>=k-1)r.push(q.length>h?a[q[h]]:0)}return r}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE"
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1"
         },
         {
           "kind": "PUBLIC",
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE"
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE"
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE"
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1"
         },
         {
           "kind": "HIDDEN",
-          "input": "-1 -1 -7 -15 -15 -1",
-          "output": "INTERMEDIATE"
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 -1"
         }
       ],
       "tags": [
         "stack-queue",
-        "K",
-        "e",
-        "e",
-        "p",
-        " ",
-        "i",
-        "n",
-        "d",
-        "i",
-        "c",
-        "e",
-        "s",
-        " ",
-        "o",
-        "f",
-        " ",
-        "n",
-        "e",
-        "g",
-        "a",
-        "t",
-        "i",
-        "v",
-        "e",
-        " ",
-        "v",
-        "a",
-        "l",
-        "u",
-        "e",
-        "s",
-        " ",
-        "i",
-        "n",
-        " ",
-        "a",
-        "r",
-        "r",
-        "i",
-        "v",
-        "a",
-        "l",
-        " ",
-        "o",
-        "r",
-        "d",
-        "e",
-        "r",
-        "."
+        "queue-of-indices",
+        "window-expiration"
       ],
       "interviewFocus": {
-        "tier": [
-          "queue-of-indices",
-          "window-expiration"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1347,49 +829,52 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Keep indices of negative values in arrival order.",
+        "skills": [
+          "queue-of-indices",
+          "window-expiration"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0018",
-      "slug": "Generate Binary Numbers with a Queue",
-      "title": "Print the first n positive binary numbers in increasing numeric order.",
+      "slug": "generate-binary-numbers-with-a-queue",
+      "title": "Generate Binary Numbers with a Queue",
       "topic": "stacks-and-queues",
       "difficulty": "HARD",
-      "statement": "An integer n.",
-      "input": "Print n binary strings separated by spaces.",
-      "output": "5",
+      "statement": "Print the first n positive binary numbers in increasing numeric order.",
+      "input": "An integer n.",
+      "output": "Print n binary strings separated by spaces.",
       "constraints": [
         "0 <= n,q <= 200000 unless a smaller bound is specified by the input contract.",
         "Integer values fit signed 32-bit unless otherwise stated."
       ],
       "examples": [
         {
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE",
-          "explanation": "Illustrates the required stack/queue ordering and boundary behavior."
+          "input": "5",
+          "output": "1 10 11 100 101",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE",
-          "explanation": "A second public example must be added during editorial review."
+          "input": "5",
+          "output": "1 10 11 100 101",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "A FIFO queue processes strings by length and lexicographic order, matching increasing binary numeric order.",
-        "State and preserve the invariant after each push, pop, enqueue or dequeue."
+        "Start with the string 1 and append 0 and 1 to each removed string.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n) output characters",
+      "editorial": "A FIFO queue processes strings by length and lexicographic order, matching increasing binary numeric order.",
       "complexity": {
-        "time": "O(n)",
-        "space": "static List<String> solve(int n){List<String>r=new ArrayList<>();Queue<String>q=new ArrayDeque<>();if(n>0)q.add(\"1\");while(n-->0){String x=q.remove();r.add(x);q.add(x+\"0\");q.add(x+\"1\");}return r;}"
+        "time": "O(n) output characters",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "static Object solve(...)",
@@ -1398,111 +883,45 @@
         "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "def solve(n):\n from collections import deque\n q=deque(['1']) if n else deque();r=[]\n for _ in range(n):\n  x=q.popleft();r.append(x);q.extend([x+'0',x+'1'])\n return r",
-        "python": "vector<string> solve(int n){queue<string>q;vector<string>r;if(n)q.push(\"1\");while(n--){string x=q.front();q.pop();r.push_back(x);q.push(x+\"0\");q.push(x+\"1\");}return r;}",
-        "cpp": "function solve(n){let q=n?['1']:[],h=0,r=[];while(r.length<n){let x=q[h++];r.push(x);q.push(x+'0',x+'1')}return r}"
+        "java": "static List<String> solve(int n){List<String>r=new ArrayList<>();Queue<String>q=new ArrayDeque<>();if(n>0)q.add(\"1\");while(n-->0){String x=q.remove();r.add(x);q.add(x+\"0\");q.add(x+\"1\");}return r;}",
+        "python": "def solve(n):\n from collections import deque\n q=deque(['1']) if n else deque();r=[]\n for _ in range(n):\n  x=q.popleft();r.append(x);q.extend([x+'0',x+'1'])\n return r",
+        "cpp": "vector<string> solve(int n){queue<string>q;vector<string>r;if(n)q.push(\"1\");while(n--){string x=q.front();q.pop();r.push_back(x);q.push(x+\"0\");q.push(x+\"1\");}return r;}",
+        "javascript": "function solve(n){let q=n?['1']:[],h=0,r=[];while(r.length<n){let x=q[h++];r.push(x);q.push(x+'0',x+'1')}return r}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE"
+          "input": "5",
+          "output": "1 10 11 100 101"
         },
         {
           "kind": "PUBLIC",
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE"
+          "input": "5",
+          "output": "1 10 11 100 101"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE"
+          "input": "5",
+          "output": "1 10 11 100 101"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE"
+          "input": "5",
+          "output": "1 10 11 100 101"
         },
         {
           "kind": "HIDDEN",
-          "input": "1 10 11 100 101",
-          "output": "INTERMEDIATE"
+          "input": "5",
+          "output": "1 10 11 100 101"
         }
       ],
       "tags": [
         "stack-queue",
-        "S",
-        "t",
-        "a",
-        "r",
-        "t",
-        " ",
-        "w",
-        "i",
-        "t",
-        "h",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "s",
-        "t",
-        "r",
-        "i",
-        "n",
-        "g",
-        " ",
-        "1",
-        " ",
-        "a",
-        "n",
-        "d",
-        " ",
-        "a",
-        "p",
-        "p",
-        "e",
-        "n",
-        "d",
-        " ",
-        "0",
-        " ",
-        "a",
-        "n",
-        "d",
-        " ",
-        "1",
-        " ",
-        "t",
-        "o",
-        " ",
-        "e",
-        "a",
-        "c",
-        "h",
-        " ",
-        "r",
-        "e",
-        "m",
-        "o",
-        "v",
-        "e",
-        "d",
-        " ",
-        "s",
-        "t",
-        "r",
-        "i",
-        "n",
-        "g",
-        "."
+        "BFS-generation",
+        "FIFO"
       ],
       "interviewFocus": {
-        "tier": [
-          "BFS-generation",
-          "FIFO"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1512,14 +931,17 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Start with the string 1 and append 0 and 1 to each removed string.",
+        "skills": [
+          "BFS-generation",
+          "FIFO"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
+        "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Builds a standard monotonic, expression, or simulation pattern on the foundational stack and queue operations."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     }
   ]
