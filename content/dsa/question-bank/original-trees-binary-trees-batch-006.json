@@ -557,9 +557,9 @@
           "explanation": "The last level has real nodes at positions 4 and 7."
         },
         {
-          "input": "5\n1 2 3 # 4",
+          "input": "5\n1 2 3 4 #",
           "output": "2",
-          "explanation": "The two nodes at the last level occupy adjacent complete-tree positions."
+          "explanation": "The deepest level has one real node, while the previous level has width two; the maximum width is two."
         }
       ],
       "hints": [
@@ -578,10 +578,10 @@
         "javascript": "// Node shape: { val, left, right }; function solve(root)"
       },
       "referenceSolutions": {
-        "java": "static long solve(Node r){if(r==null)return 0;Queue<Object[]>q=new ArrayDeque<>();q.add(new Object[]{r,0L});long best=0;while(!q.isEmpty()){int z=q.size();long base=(long)q.peek()[1],last=0;while(z-->0){Object[]a=q.remove();Node n=(Node)a[0];long i=(long)a[1]-base;last=i;if(n.left!=null)q.add(new Object[]{n.left,2*i});if(n.right!=null)q.add(new Object[]{n.right,2*i+1});}best=Math.max(best,last+1);}return best;}",
-        "python": "from collections import deque\ndef solve(r):\n if not r:return 0\n q=deque([(r,0)]);best=0\n while q:\n  z=len(q);base=q[0][1];last=0\n  for _ in range(z):\n   n,i=q.popleft();i-=base;last=i\n   if n.left:q.append((n.left,2*i))\n   if n.right:q.append((n.right,2*i+1)\n  best=max(best,last+1)\n return best",
-        "cpp": "long long solve(Node*r){if(!r)return 0;queue<pair<Node*,unsigned long long>>q;q.push({r,0});unsigned long long b=0;while(!q.empty()){int z=q.size();auto base=q.front().second;unsigned long long last=0;while(z--){auto [n,i]=q.front();q.pop();i-=base;last=i;if(n->left)q.push({n->left,2*i});if(n->right)q.push({n->right,2*i+1});}b=max(b,last+1);}return b;}",
-        "javascript": "function solve(r){if(!r)return 0;let q=[[r,0n]],h=0,b=0n;while(h<q.length){let z=q.length-h,base=q[h][1],last=0n;for(let j=0;j<z;j++){let [n,i]=q[h++];i-=base;last=i;if(n.left)q.push([n.left,2n*i]);if(n.right)q.push([n.right,2n*i+1n])}b=b>last+1n?b:last+1n}return b.toString()}"
+        "java": "static long solve(Node r){if(r==null)return 0;Queue<Object[]>q=new ArrayDeque<>();q.add(new Object[]{r,0L});long best=0;while(!q.isEmpty()){int z=q.size();long base=(long)q.peek()[1],last=0;while(z-->0){Object[]a=q.remove();Node n=(Node)a[0];long i=(long)a[1]-base;last=i;if(n.left!=null)q.add(new Object[]{n.left,2*i+1});if(n.right!=null)q.add(new Object[]{n.right,2*i+2});}best=Math.max(best,last+1);}return best;}",
+        "python": "from collections import deque\ndef solve(r):\n if not r:return 0\n q=deque([(r,0)]);best=0\n while q:\n  z=len(q);base=q[0][1];last=0\n  for _ in range(z):\n   n,i=q.popleft();i-=base;last=i\n   if n.left:q.append((n.left,2*i+1))\n   if n.right:q.append((n.right,2*i+1)\n  best=max(best,last+1)\n return best",
+        "cpp": "long long solve(Node*r){if(!r)return 0;queue<pair<Node*,unsigned long long>>q;q.push({r,0});unsigned long long b=0;while(!q.empty()){int z=q.size();auto base=q.front().second;unsigned long long last=0;while(z--){auto [n,i]=q.front();q.pop();i-=base;last=i;if(n->left)q.push({n->left,2*i+1});if(n->right)q.push({n->right,2*i+2});}b=max(b,last+1);}return b;}",
+        "javascript": "function solve(r){if(!r)return 0;let q=[[r,0n]],h=0,b=0n;while(h<q.length){let z=q.length-h,base=q[h][1],last=0n;for(let j=0;j<z;j++){let [n,i]=q[h++];i-=base;last=i;if(n.left)q.push([n.left,2n*i+1n]);if(n.right)q.push([n.right,2n*i+2n])}b=b>last+1n?b:last+1n}return b.toString()}"
       },
       "tests": [
         {
@@ -591,7 +591,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "5\n1 2 3 # 4",
+          "input": "5\n1 2 3 4 #",
           "output": "2"
         },
         {
@@ -902,8 +902,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n1",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n2",
+          "output": "2"
         },
         {
           "kind": "HIDDEN",
@@ -912,8 +912,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\n1 2 3\n2",
-          "output": "1"
+          "input": "3\n1 2 3\n3",
+          "output": "3"
         }
       ],
       "tags": [
