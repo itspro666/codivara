@@ -247,8 +247,8 @@
       "examples": [
         {
           "input": "7\n10 1 2 10 1 1 10",
-          "output": "30",
-          "explanation": "Choosing the root and the four grandchildren gives the largest total."
+          "output": "32",
+          "explanation": "Selecting the root (10) and all four grandchildren (10+1+1+10) gives 32, with no selected parent-child pair."
         },
         {
           "input": "3\n-5 -2 -3",
@@ -281,7 +281,7 @@
         {
           "kind": "PUBLIC",
           "input": "7\n10 1 2 10 1 1 10",
-          "output": "30"
+          "output": "32"
         },
         {
           "kind": "PUBLIC",
@@ -349,8 +349,8 @@
       "examples": [
         {
           "input": "7\n4 8 5 0 1 # 6",
-          "output": "5",
-          "explanation": "Several subtrees have integer averages equal to their root values."
+          "output": "4",
+          "explanation": "The three leaves and the root have values equal to their own subtree averages."
         },
         {
           "input": "3\n2 1 3",
@@ -383,7 +383,7 @@
         {
           "kind": "PUBLIC",
           "input": "7\n4 8 5 0 1 # 6",
-          "output": "5"
+          "output": "4"
         },
         {
           "kind": "PUBLIC",
@@ -494,13 +494,13 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n1 2",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n2 1",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n5\n5 0",
-          "output": ""
+          "input": "3\n1 2 3\n2 0",
+          "output": "2"
         },
         {
           "kind": "HIDDEN",
@@ -884,10 +884,10 @@
         "javascript": "// Node shape: { val, left, right }; function solve(root)"
       },
       "referenceSolutions": {
-        "java": "static List<Integer> solve(Node r){Map<Node,Long>m=new HashMap<>();down(r,m);List<Integer>o=new ArrayList<>();Node n=r;while(n!=null){o.add(n.val);if(n.left==null)n=n.right;else if(n.right==null)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right;}return o;}static long down(Node n,Map<Node,Long>m){if(n==null)return Long.MIN_VALUE/4;if(n.left==null&&n.right==null)return n.val;long z;if(n.left==null)z=n.val+down(n.right,m);else if(n.right==null)z=n.val+down(n.left,m);else z=n.val+Math.max(down(n.left,m),down(n.right,m));m.put(n,z);return z;}",
+        "java": "static List<Integer> solve(Node r){Map<Node,Long>m=new HashMap<>();down(r,m);List<Integer>o=new ArrayList<>();Node n=r;while(n!=null){o.add(n.val);if(n.left==null)n=n.right;else if(n.right==null)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right;}return o;}static long down(Node n,Map<Node,Long>m){if(n==null)return Long.MIN_VALUE/4;if(n.left==null&&n.right==null){m.put(n,(long)n.val);return n.val;}long z;if(n.left==null)z=n.val+down(n.right,m);else if(n.right==null)z=n.val+down(n.left,m);else z=n.val+Math.max(down(n.left,m),down(n.right,m));m.put(n,z);return z;}",
         "python": "def solve(r):\n memo={}\n def down(n):\n  if n is None:return float('-inf')\n  if n.left is None and n.right is None:return n.val\n  if n.left is None:z=n.val+down(n.right)\n  elif n.right is None:z=n.val+down(n.left)\n  else:z=n.val+max(down(n.left),down(n.right))\n  memo[n]=z;return z\n down(r);o=[];n=r\n while n:\n  o.append(n.val)\n  if n.left is None:n=n.right\n  elif n.right is None:n=n.left\n  else:n=n.left if down_cached(n.left)>=down_cached(n.right) else n.right\n return o\ndef down_cached(n):\n if n is None:return float('-inf')\n if n.left is None and n.right is None:return n.val\n return memo[n]",
         "cpp": "vector<int> solve(Node*r){unordered_map<Node*,long long>m;function<long long(Node*)>d=[&](Node*n){if(!n)return LLONG_MIN/4;if(!n->left&&!n->right)return (long long)n->val;long long z;if(!n->left)z=n->val+d(n->right);else if(!n->right)z=n->val+d(n->left);else z=n->val+max(d(n->left),d(n->right));m[n]=z;return z;};d(r);vector<int>o;for(Node*n=r;n;){o.push_back(n->val);if(!n->left)n=n->right;else if(!n->right)n=n->left;else n=m[n->left]>=m[n->right]?n->left:n->right;}return o;}",
-        "javascript": "function solve(r){let m=new Map();function d(n){if(!n)return -Infinity;if(!n.left&&!n.right)return n.val;let z=!n.left?n.val+d(n.right):!n.right?n.val+d(n.left):n.val+Math.max(d(n.left),d(n.right));m.set(n,z);return z}d(r);let o=[],n=r;while(n){o.push(n.val);if(!n.left)n=n.right;else if(!n.right)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right}return o}"
+        "javascript": "function solve(r){let m=new Map();function d(n){if(!n)return -Infinity;if(!n.left&&!n.right){m.set(n,n.val);return n.val;}let z=!n.left?n.val+d(n.right):!n.right?n.val+d(n.left):n.val+Math.max(d(n.left),d(n.right));m.set(n,z);return z}d(r);let o=[],n=r;while(n){o.push(n.val);if(!n.left)n=n.right;else if(!n.right)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right}return o}"
       },
       "tests": [
         {
