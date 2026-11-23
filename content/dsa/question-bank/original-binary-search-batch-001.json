@@ -356,7 +356,7 @@
       "difficulty": "EASY",
       "statement": "Given a non-decreasing integer array and target x, return the greatest array value that is less than or equal to x. Print -1 if no such value exists.",
       "input": "Read n x, followed by n non-decreasing integers.",
-      "output": "Print the floor value, or -1 when it does not exist.",
+      "output": "Print the floor value, or NONE when no array value is less than or equal to x.",
       "constraints": [
         "0 <= n <= 200000",
         "-10^9 <= A[i], x <= 10^9"
@@ -369,7 +369,7 @@
         },
         {
           "input": "4 0\n2 3 5 9",
-          "output": "-1",
+          "output": "NONE",
           "explanation": "Every array value is greater than zero."
         }
       ],
@@ -389,10 +389,10 @@
         "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=-1;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x){b=a[m];l=m+1;}else r=m-1;}System.out.println(b);}}",
-        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]<=x:b=a[m];l=m+1\n else:r=m-1\nprint(b)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x)b=a[m],l=m+1;else r=m-1;}cout<<b<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]<=x){b=a[m];l=m+1;}else r=m-1;}console.log(b);"
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x){b=a[m];found=true;l=m+1;}else r=m-1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]<=x:b=a[m];l=m+1\n else:r=m-1\nprint('NONE' if b is None else b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x)b=a[m],found=true,l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]<=x){b=a[m];l=m+1;}else r=m-1;}console.log(b===null?'NONE':b);"
       },
       "tags": [
         "binary-search",
@@ -410,12 +410,12 @@
         {
           "kind": "PUBLIC",
           "input": "4 0\n2 3 5 9",
-          "output": "-1"
+          "output": "NONE"
         },
         {
           "kind": "HIDDEN",
-          "input": "3 99\n-5 0 7",
-          "output": "7"
+          "input": "3 -1\n-5 -1 2",
+          "output": "-1"
         },
         {
           "kind": "HIDDEN",
@@ -460,7 +460,7 @@
       "difficulty": "EASY",
       "statement": "Given a non-decreasing integer array and target x, return the smallest array value that is greater than or equal to x. Print -1 if no such value exists.",
       "input": "Read n x, followed by n non-decreasing integers.",
-      "output": "Print the ceiling value, or -1 when it does not exist.",
+      "output": "Print the ceiling value, or NONE when no array value is greater than or equal to x.",
       "constraints": [
         "0 <= n <= 200000",
         "-10^9 <= A[i], x <= 10^9"
@@ -473,7 +473,7 @@
         },
         {
           "input": "4 12\n2 3 5 9",
-          "output": "-1",
+          "output": "NONE",
           "explanation": "No array value is at least twelve."
         }
       ],
@@ -493,10 +493,10 @@
         "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=-1;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x){b=a[m];r=m-1;}else l=m+1;}System.out.println(b);}}",
-        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]>=x:b=a[m];r=m-1\n else:l=m+1\nprint(b)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x)b=a[m],r=m-1;else l=m+1;}cout<<b<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]>=x){b=a[m];r=m-1;}else l=m+1;}console.log(b);"
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x){b=a[m];found=true;r=m-1;}else l=m+1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]>=x:b=a[m];r=m-1\n else:l=m+1\nprint('NONE' if b is None else b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x)b=a[m],found=true,r=m-1;else l=m+1;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]>=x){b=a[m];r=m-1;}else l=m+1;}console.log(b===null?'NONE':b);"
       },
       "tags": [
         "binary-search",
@@ -514,12 +514,12 @@
         {
           "kind": "PUBLIC",
           "input": "4 12\n2 3 5 9",
-          "output": "-1"
+          "output": "NONE"
         },
         {
           "kind": "HIDDEN",
-          "input": "3 -10\n-5 0 7",
-          "output": "-5"
+          "input": "3 -1\n-5 -1 2",
+          "output": "-1"
         },
         {
           "kind": "HIDDEN",
