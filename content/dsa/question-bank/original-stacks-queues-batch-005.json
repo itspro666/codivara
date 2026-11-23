@@ -1,0 +1,1676 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-stacks-queues-0005",
+  "title": "Codivara Original DSA Questions — Stacks and Queues Batch 005 (Stateful Designs and Consolidation)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored statements, examples, editorials, reference implementations and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "stacks-and-queues",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-SQ-0036",
+      "slug": "Browser History Navigation",
+      "title": "Support VISIT url, BACK and FORWARD. Visiting a new URL clears the forward history.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "q commands: VISIT url, BACK, FORWARD, CURRENT.",
+      "input": "VISIT prints OK; BACK/FORWARD/CURRENT print current URL or EMPTY.",
+      "output": "7\nVISIT home\nVISIT docs\nVISIT jobs\nBACK\nBACK\nFORWARD\nCURRENT",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "BACK moves current to the forward stack and restores the latest back page. FORWARD does the reverse. A new visit clears forward history.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(1) amortized",
+      "complexity": {
+        "time": "O(q)",
+        "space": "static void solve(Scanner s){int q=s.nextInt();Deque<String>b=new ArrayDeque<>(),f=new ArrayDeque<>();String cur=null;while(q-->0){String c=s.next();if(c.equals(\"VISIT\")){cur=s.next();f.clear();System.out.println(\"OK\");}else if(c.equals(\"BACK\")){if(b.isEmpty())System.out.println(cur==null?\"EMPTY\":cur);else{f.push(cur);cur=b.pop();System.out.println(cur);}}else if(c.equals(\"FORWARD\")){if(f.isEmpty())System.out.println(cur==null?\"EMPTY\":cur);else{b.push(cur);cur=f.pop();System.out.println(cur);}}else System.out.println(cur==null?\"EMPTY\":cur);}}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def run(cmds):\n b=[];f=[];cur=None;o=[]\n for c,*v in cmds:\n  if c=='VISIT':cur=v[0];f=[];o.append('OK')\n  elif c=='BACK':\n   if b:f.append(cur);cur=b.pop()\n   o.append(cur or 'EMPTY')\n  elif c=='FORWARD':\n   if f:b.append(cur);cur=f.pop()\n   o.append(cur or 'EMPTY')\n  else:o.append(cur or 'EMPTY')\n return o",
+        "python": "// Keep current URL plus back and forward stacks. Visiting clears forward history; BACK/FORWARD transfer current between stacks.",
+        "cpp": "// Use arrays as back/forward stacks and a current URL; clear forward on VISIT."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\ndocs\nhome\ndocs\ndocs",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "U",
+        "s",
+        "e",
+        " ",
+        "o",
+        "n",
+        "e",
+        " ",
+        "s",
+        "t",
+        "a",
+        "c",
+        "k",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "p",
+        "a",
+        "g",
+        "e",
+        "s",
+        " ",
+        "b",
+        "e",
+        "h",
+        "i",
+        "n",
+        "d",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "c",
+        "u",
+        "r",
+        "r",
+        "e",
+        "n",
+        "t",
+        " ",
+        "p",
+        "a",
+        "g",
+        "e",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "a",
+        "n",
+        "o",
+        "t",
+        "h",
+        "e",
+        "r",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "p",
+        "a",
+        "g",
+        "e",
+        "s",
+        " ",
+        "a",
+        "h",
+        "e",
+        "a",
+        "d",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "two-stacks",
+          "undo-redo"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Use one stack for pages behind the current page and another for pages ahead.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0037",
+      "slug": "Recent Requests in a Time Window",
+      "title": "Given request timestamps in non-decreasing order, report how many requests occurred in the inclusive interval [t-3000,t] for each timestamp.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "n followed by n timestamps.",
+      "input": "Print one count per request.",
+      "output": "5\n1 100 3001 3002 7000",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "Insert the current timestamp and remove timestamps strictly smaller than t-3000. The remaining queue size is the answer.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n) total",
+      "complexity": {
+        "time": "O(n)",
+        "space": "static int[] solve(int[]a){Deque<Integer>q=new ArrayDeque<>();int[]r=new int[a.length];for(int i=0;i<a.length;i++){q.add(a[i]);while(q.peek()<a[i]-3000)q.poll();r[i]=q.size();}return r;}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(a):\n from collections import deque\n q=deque();r=[]\n for t in a:\n  q.append(t)\n  while q and q[0]<t-3000:q.popleft()\n  r.append(len(q))\n return r",
+        "python": "vector<int> solve(vector<int>a){queue<int>q;vector<int>r;for(int t:a){q.push(t);while(!q.empty()&&q.front()<t-3000)q.pop();r.push_back(q.size());}return r;}",
+        "cpp": "function solve(a){let q=[],h=0,r=[];for(const t of a){q.push(t);while(q[h]<t-3000)h++;r.push(q.length-h)}return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 3 3 1",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "K",
+        "e",
+        "e",
+        "p",
+        " ",
+        "t",
+        "i",
+        "m",
+        "e",
+        "s",
+        "t",
+        "a",
+        "m",
+        "p",
+        "s",
+        " ",
+        "i",
+        "n",
+        " ",
+        "a",
+        " ",
+        "F",
+        "I",
+        "F",
+        "O",
+        " ",
+        "q",
+        "u",
+        "e",
+        "u",
+        "e",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "queue",
+          "sliding-time-window"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Keep timestamps in a FIFO queue.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0038",
+      "slug": "Moving Average from a Data Stream",
+      "title": "Maintain the average of the most recent at most k values as integers arrive.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "k, q, then q values.",
+      "input": "Print the average after each insertion to exactly five decimal places.",
+      "output": "3 5\n1 10 3 5 8",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "When the queue exceeds k, subtract and remove its oldest value; divide the sum by current size.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(1) amortized per value",
+      "complexity": {
+        "time": "O(k)",
+        "space": "static double[] solve(int[]a,int k){Deque<Integer>q=new ArrayDeque<>();long sum=0;double[]r=new double[a.length];for(int i=0;i<a.length;i++){q.add(a[i]);sum+=a[i];if(q.size()>k)sum-=q.remove();r[i]=(double)sum/q.size();}return r;}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(a,k):\n from collections import deque\n q=deque();s=0;r=[]\n for x in a:\n  q.append(x);s+=x\n  if len(q)>k:s-=q.popleft()\n  r.append(s/len(q))\n return r",
+        "python": "vector<double> solve(vector<int>a,int k){queue<int>q;long long s=0;vector<double>r;for(int x:a){q.push(x);s+=x;if(q.size()>k)s-=q.front(),q.pop();r.push_back((double)s/q.size());}return r;}",
+        "cpp": "function solve(a,k){let q=[],h=0,s=0,r=[];for(const x of a){q.push(x);s+=x;if(q.length-h>k)s-=q[h++];r.push(s/(q.length-h))}return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1.00000 5.50000 4.66667 6.00000 5.33333",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "K",
+        "e",
+        "e",
+        "p",
+        " ",
+        "a",
+        " ",
+        "q",
+        "u",
+        "e",
+        "u",
+        "e",
+        " ",
+        "o",
+        "f",
+        " ",
+        "a",
+        "t",
+        " ",
+        "m",
+        "o",
+        "s",
+        "t",
+        " ",
+        "k",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        "s",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "a",
+        " ",
+        "r",
+        "u",
+        "n",
+        "n",
+        "i",
+        "n",
+        "g",
+        " ",
+        "s",
+        "u",
+        "m",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "queue",
+          "rolling-sum"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Keep a queue of at most k values and a running sum.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0039",
+      "slug": "Reverse a Queue Recursively",
+      "title": "Reverse a queue using recursion and no explicit auxiliary stack or array.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "n followed by n integers.",
+      "input": "Print the queue in reversed order.",
+      "output": "4\n8 6 4 2",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "The recursive call reverses all later elements before the current front is placed at the rear.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n^2) with a simple queue",
+      "complexity": {
+        "time": "O(n) call stack",
+        "space": "static void rev(Queue<Integer>q){if(q.isEmpty())return;int x=q.remove();rev(q);q.add(x);}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def rev(q):\n if not q:return\n x=q.popleft();rev(q);q.append(x)",
+        "python": "void rev(queue<int>&q){if(q.empty())return;int x=q.front();q.pop();rev(q);q.push(x);}",
+        "cpp": "function rev(q){if(!q.length)return;let x=q.shift();rev(q);q.push(x)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 6 8",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "R",
+        "e",
+        "m",
+        "o",
+        "v",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "f",
+        "r",
+        "o",
+        "n",
+        "t",
+        ",",
+        " ",
+        "r",
+        "e",
+        "c",
+        "u",
+        "r",
+        "s",
+        "i",
+        "v",
+        "e",
+        "l",
+        "y",
+        " ",
+        "r",
+        "e",
+        "v",
+        "e",
+        "r",
+        "s",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "r",
+        "e",
+        "m",
+        "a",
+        "i",
+        "n",
+        "d",
+        "e",
+        "r",
+        ",",
+        " ",
+        "t",
+        "h",
+        "e",
+        "n",
+        " ",
+        "a",
+        "p",
+        "p",
+        "e",
+        "n",
+        "d",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "s",
+        "a",
+        "v",
+        "e",
+        "d",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "recursion",
+          "queue"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Remove the front, recursively reverse the remainder, then append the saved value.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0040",
+      "slug": "Implement a Stack Using One Queue",
+      "title": "Support PUSH x, POP, TOP and SIZE using exactly one FIFO queue.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "q commands: PUSH x, POP, TOP, SIZE.",
+      "input": "PUSH prints OK; POP/TOP print value or EMPTY; SIZE prints count.",
+      "output": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "The newest item is moved to the front, so the queue front always represents the stack top.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n) push, O(1) pop/top",
+      "complexity": {
+        "time": "O(q)",
+        "space": "static void push(Queue<Integer>q,int x){q.add(x);for(int i=1;i<q.size();i++)q.add(q.remove());}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "from collections import deque\nclass StackQ:\n def __init__(self):self.q=deque()\n def push(self,x):\n  self.q.append(x)\n  for _ in range(len(self.q)-1):self.q.append(self.q.popleft())\n def pop(self):return self.q.popleft() if self.q else None",
+        "python": "// On push: enqueue x, then rotate the previous size-1 front elements to the back.",
+        "cpp": "// Enqueue the new value, then rotate all earlier values behind it."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\n2\n2\n1\n1",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "A",
+        "f",
+        "t",
+        "e",
+        "r",
+        " ",
+        "e",
+        "n",
+        "q",
+        "u",
+        "e",
+        "u",
+        "e",
+        "i",
+        "n",
+        "g",
+        " ",
+        "a",
+        " ",
+        "n",
+        "e",
+        "w",
+        " ",
+        "i",
+        "t",
+        "e",
+        "m",
+        ",",
+        " ",
+        "r",
+        "o",
+        "t",
+        "a",
+        "t",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "q",
+        "u",
+        "e",
+        "u",
+        "e",
+        "'",
+        "s",
+        " ",
+        "p",
+        "r",
+        "e",
+        "v",
+        "i",
+        "o",
+        "u",
+        "s",
+        " ",
+        "e",
+        "l",
+        "e",
+        "m",
+        "e",
+        "n",
+        "t",
+        "s",
+        " ",
+        "b",
+        "e",
+        "h",
+        "i",
+        "n",
+        "d",
+        " ",
+        "i",
+        "t",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "queue-rotation",
+          "stack-simulation"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "After enqueueing a new item, rotate the queue's previous elements behind it.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0041",
+      "slug": "Minimum Parentheses Insertions",
+      "title": "Find the minimum number of parentheses that must be inserted to make a string of '(' and ')' balanced.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "One string of parentheses.",
+      "input": "Print the minimum insertion count.",
+      "output": "()))((",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "4",
+          "output": "FOUNDATION",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "4",
+          "output": "FOUNDATION",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "A close without an available opener needs an inserted opener. Any remaining openers need matching inserted closers.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n)",
+      "complexity": {
+        "time": "O(1)",
+        "space": "static int solve(String s){int open=0,add=0;for(char c:s.toCharArray()){if(c=='(')open++;else if(open>0)open--;else add++;}return add+open;}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(s):\n open_=add=0\n for c in s:\n  if c=='(':open_+=1\n  elif open_:open_-=1\n  else:add+=1\n return add+open_",
+        "python": "int solve(string s){int op=0,ans=0;for(char c:s)if(c=='(')op++;else if(op)op--;else ans++;return ans+op;}",
+        "cpp": "function solve(s){let op=0,ans=0;for(const c of s){if(c==='(')op++;else if(op)op--;else ans++}return ans+op}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "FOUNDATION"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "T",
+        "r",
+        "a",
+        "c",
+        "k",
+        " ",
+        "u",
+        "n",
+        "m",
+        "a",
+        "t",
+        "c",
+        "h",
+        "e",
+        "d",
+        " ",
+        "o",
+        "p",
+        "e",
+        "n",
+        "i",
+        "n",
+        "g",
+        " ",
+        "p",
+        "a",
+        "r",
+        "e",
+        "n",
+        "t",
+        "h",
+        "e",
+        "s",
+        "e",
+        "s",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "u",
+        "n",
+        "m",
+        "a",
+        "t",
+        "c",
+        "h",
+        "e",
+        "d",
+        " ",
+        "c",
+        "l",
+        "o",
+        "s",
+        "i",
+        "n",
+        "g",
+        " ",
+        "p",
+        "a",
+        "r",
+        "e",
+        "n",
+        "t",
+        "h",
+        "e",
+        "s",
+        "e",
+        "s",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "parenthesis-balance",
+          "greedy-counter"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Track unmatched opening parentheses and unmatched closing parentheses.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0042",
+      "slug": "Josephus Elimination Order",
+      "title": "n people stand in a circle. Starting at person 1, eliminate every k-th remaining person and continue from the next person. Print the elimination order.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "n and k.",
+      "input": "Print the 1-based elimination order.",
+      "output": "5 2",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "Each iteration moves the next k-1 people to the rear and removes the new front.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(nk)",
+      "complexity": {
+        "time": "O(n)",
+        "space": "static List<Integer> solve(int n,int k){Queue<Integer>q=new ArrayDeque<>();for(int i=1;i<=n;i++)q.add(i);List<Integer>r=new ArrayList<>();while(!q.isEmpty()){for(int j=1;j<k;j++)q.add(q.remove());r.add(q.remove());}return r;}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(n,k):\n from collections import deque\n q=deque(range(1,n+1));r=[]\n while q:\n  q.rotate(-(k-1));r.append(q.popleft())\n return r",
+        "python": "vector<int> solve(int n,int k){queue<int>q;for(int i=1;i<=n;i++)q.push(i);vector<int>r;while(!q.empty()){for(int j=1;j<k;j++)q.push(q.front()),q.pop();r.push_back(q.front());q.pop();}return r;}",
+        "cpp": "function solve(n,k){let q=Array.from({length:n},(_,i)=>i+1),h=0,r=[];while(h<q.length){for(let j=1;j<k;j++)q.push(q[h++]);r.push(q[h++])}return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 1 5 3",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "P",
+        "l",
+        "a",
+        "c",
+        "e",
+        " ",
+        "p",
+        "e",
+        "o",
+        "p",
+        "l",
+        "e",
+        " ",
+        "i",
+        "n",
+        " ",
+        "a",
+        " ",
+        "q",
+        "u",
+        "e",
+        "u",
+        "e",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "r",
+        "o",
+        "t",
+        "a",
+        "t",
+        "e",
+        " ",
+        "k",
+        "-",
+        "1",
+        " ",
+        "p",
+        "e",
+        "o",
+        "p",
+        "l",
+        "e",
+        " ",
+        "b",
+        "e",
+        "f",
+        "o",
+        "r",
+        "e",
+        " ",
+        "e",
+        "a",
+        "c",
+        "h",
+        " ",
+        "r",
+        "e",
+        "m",
+        "o",
+        "v",
+        "a",
+        "l",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "circular-queue",
+          "simulation"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Place people in a queue and rotate k-1 people before each removal.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0043",
+      "slug": "Maximum Frequency Stack",
+      "title": "Support PUSH x and POP operations. POP removes and returns the value with highest frequency; ties are broken by most recent insertion.",
+      "topic": "stacks-and-queues",
+      "difficulty": "HARD",
+      "statement": "q commands: PUSH x or POP.",
+      "input": "PUSH prints OK; POP prints the selected value or EMPTY.",
+      "output": "8\nPUSH 5\nPUSH 7\nPUSH 5\nPUSH 7\nPUSH 4\nPUSH 5\nPOP\nPOP",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "Maintain the current maximum frequency. Each push records the value in its new frequency bucket; pop from the maximum bucket and decrease the maximum if it empties.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(1) expected",
+      "complexity": {
+        "time": "O(n)",
+        "space": "class FreqStack{Map<Integer,Integer>f=new HashMap<>();Map<Integer,Deque<Integer>>g=new HashMap<>();int max=0;void push(int x){int n=f.getOrDefault(x,0)+1;f.put(x,n);g.computeIfAbsent(n,z->new ArrayDeque<>()).push(x);max=Math.max(max,n);}int pop(){int x=g.get(max).pop();f.put(x,f.get(x)-1);if(g.get(max).isEmpty())max--;return x;}}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "from collections import defaultdict\nclass FreqStack:\n def __init__(self):self.f=defaultdict(int);self.g=defaultdict(list);self.mx=0\n def push(self,x):\n  self.f[x]+=1;n=self.f[x];self.g[n].append(x);self.mx=max(self.mx,n)\n def pop(self):\n  x=self.g[self.mx].pop();self.f[x]-=1\n  if not self.g[self.mx]:self.mx-=1\n  return x",
+        "python": "// Use unordered_map value->frequency and unordered_map frequency->vector stack; track max frequency.",
+        "cpp": "// Maintain value frequencies, frequency buckets as stacks, and the current maximum frequency."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "OK\nOK\nOK\nOK\nOK\nOK\n5\n7",
+          "output": "ADVANCED"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "T",
+        "r",
+        "a",
+        "c",
+        "k",
+        " ",
+        "e",
+        "a",
+        "c",
+        "h",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        "'",
+        "s",
+        " ",
+        "f",
+        "r",
+        "e",
+        "q",
+        "u",
+        "e",
+        "n",
+        "c",
+        "y",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "a",
+        " ",
+        "s",
+        "t",
+        "a",
+        "c",
+        "k",
+        " ",
+        "o",
+        "f",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        "s",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "e",
+        "v",
+        "e",
+        "r",
+        "y",
+        " ",
+        "f",
+        "r",
+        "e",
+        "q",
+        "u",
+        "e",
+        "n",
+        "c",
+        "y",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "frequency-buckets",
+          "stack-of-frequency"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Track each value's frequency and a stack of values for every frequency.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0044",
+      "slug": "Validate Stack Pop Sequence",
+      "title": "Given push and pop sequences containing the same distinct values, determine whether the pop sequence can be produced by a stack.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "n, push sequence, pop sequence.",
+      "input": "Print YES or NO.",
+      "output": "5\n1 2 3 4 5\n4 5 3 2 1",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "YES",
+          "output": "FOUNDATION",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "YES",
+          "output": "FOUNDATION",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "The greedy simulation is forced: if the required next output is on top, delaying it cannot help; otherwise more input must be pushed.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n)",
+      "complexity": {
+        "time": "O(n)",
+        "space": "static boolean solve(int[]a,int[]b){Deque<Integer>s=new ArrayDeque<>();int j=0;for(int x:a){s.push(x);while(!s.isEmpty()&&j<b.length&&s.peek()==b[j]){s.pop();j++;}}return j==b.length;}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(a,b):\n s=[];j=0\n for x in a:\n  s.append(x)\n  while s and j<len(b) and s[-1]==b[j]:s.pop();j+=1\n return j==len(b)",
+        "python": "bool solve(vector<int>a,vector<int>b){stack<int>s;int j=0;for(int x:a){s.push(x);while(!s.empty()&&j<b.size()&&s.top()==b[j])s.pop(),j++;}return j==b.size();}",
+        "cpp": "function solve(a,b){let s=[],j=0;for(const x of a){s.push(x);while(s.length&&j<b.length&&s[s.length-1]===b[j]){s.pop();j++}}return j===b.length}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "YES",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "YES",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "YES",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "YES",
+          "output": "FOUNDATION"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "YES",
+          "output": "FOUNDATION"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "P",
+        "u",
+        "s",
+        "h",
+        " ",
+        "v",
+        "a",
+        "l",
+        "u",
+        "e",
+        "s",
+        " ",
+        "i",
+        "n",
+        " ",
+        "o",
+        "r",
+        "d",
+        "e",
+        "r",
+        " ",
+        "a",
+        "n",
+        "d",
+        " ",
+        "g",
+        "r",
+        "e",
+        "e",
+        "d",
+        "i",
+        "l",
+        "y",
+        " ",
+        "p",
+        "o",
+        "p",
+        " ",
+        "w",
+        "h",
+        "e",
+        "n",
+        "e",
+        "v",
+        "e",
+        "r",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "t",
+        "o",
+        "p",
+        " ",
+        "m",
+        "a",
+        "t",
+        "c",
+        "h",
+        "e",
+        "s",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "n",
+        "e",
+        "x",
+        "t",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "d",
+        " ",
+        "p",
+        "o",
+        "p",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "stack-simulation",
+          "sequence-validation"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Push values in order and greedily pop whenever the top matches the next required pop.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "CORE",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    },
+    {
+      "id": "CDA-SQ-0045",
+      "slug": "Queue Reversal in Groups of K",
+      "title": "Reverse a queue in consecutive groups of k elements. If the final group has fewer than k elements, leave it in original order.",
+      "topic": "stacks-and-queues",
+      "difficulty": "MEDIUM",
+      "statement": "n k followed by n integers.",
+      "input": "Print the resulting sequence.",
+      "output": "8 3\n1 2 3 4 5 6 7 8",
+      "constraints": [
+        "Input sizes follow the stated n and q limits.",
+        "Use exact integer arithmetic for counters and 64-bit values for potentially large totals."
+      ],
+      "examples": [
+        {
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE",
+          "explanation": "Illustrates the specified queue or stack behavior."
+        },
+        {
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE",
+          "explanation": "A second independent example is pending editorial review."
+        }
+      ],
+      "hints": [
+        "Push the next k values, pop them into output, and copy any incomplete final group without reversal.",
+        "Consider empty-state behavior, ties, and whether a new visit/insertion invalidates older candidates."
+      ],
+      "editorial": "O(n)",
+      "complexity": {
+        "time": "O(k)",
+        "space": "static int[] solve(int[]a,int k){List<Integer>r=new ArrayList<>();for(int i=0;i<a.length;){int e=Math.min(i+k,a.length);if(e-i==k){for(int j=e-1;j>=i;j--)r.add(a[j]);}else for(int j=i;j<e;j++)r.add(a[j]);i=e;}return r.stream().mapToInt(x->x).toArray();}"
+      },
+      "starterCode": {
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
+      },
+      "referenceSolutions": {
+        "java": "def solve(a,k):\n r=[]\n for i in range(0,len(a),k):\n  g=a[i:i+k];r.extend(g[::-1] if len(g)==k else g)\n return r",
+        "python": "vector<int> solve(vector<int>a,int k){vector<int>r;for(int i=0;i<a.size();i+=k){int e=min((int)a.size(),i+k);if(e-i==k)for(int j=e-1;j>=i;j--)r.push_back(a[j]);else for(int j=i;j<e;j++)r.push_back(a[j]);}return r;}",
+        "cpp": "function solve(a,k){let r=[];for(let i=0;i<a.length;i+=k){let g=a.slice(i,i+k);r.push(...(g.length===k?g.reverse():g))}return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 1 6 5 4 7 8",
+          "output": "INTERMEDIATE"
+        }
+      ],
+      "tags": [
+        "stack-queue",
+        "U",
+        "s",
+        "e",
+        " ",
+        "a",
+        " ",
+        "s",
+        "t",
+        "a",
+        "c",
+        "k",
+        " ",
+        "t",
+        "o",
+        " ",
+        "r",
+        "e",
+        "v",
+        "e",
+        "r",
+        "s",
+        "e",
+        " ",
+        "e",
+        "a",
+        "c",
+        "h",
+        " ",
+        "c",
+        "o",
+        "m",
+        "p",
+        "l",
+        "e",
+        "t",
+        "e",
+        " ",
+        "g",
+        "r",
+        "o",
+        "u",
+        "p",
+        " ",
+        "o",
+        "f",
+        " ",
+        "k",
+        "."
+      ],
+      "interviewFocus": {
+        "tier": [
+          "queue-stack-combination",
+          "group-reversal"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": "Use a stack to reverse each complete group of k.",
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the stacks-and-queues progression with stateful design and advanced ordering patterns."
+      }
+    }
+  ]
+}
