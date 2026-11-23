@@ -78,7 +78,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;import java.math.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();if(k<=1){System.out.println(0);return;}BigInteger p=BigInteger.ONE,K=BigInteger.valueOf(k),ans=BigInteger.ZERO;int l=0;for(int r=0;r<n;r++){p=p.multiply(BigInteger.valueOf(a[r]));while(p.compareTo(K)>=0)p=p.divide(BigInteger.valueOf(a[l++]));ans=ans.add(BigInteger.valueOf(r-l+1));}System.out.println(ans);}}",
         "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;p=1;ans=0\nif k>1:\n for r,x in enumerate(a):\n  p*=x\n  while p>=k:p//=a[l];l+=1\n  ans+=r-l+1\nprint(ans)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;if(k<=1){cout<<0<<'\\n';return 0;}long double p=1;int l=0;long long ans=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>=k)p/=a[l++];ans+=r-l+1;}cout<<ans<<'\\n';}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;if(k<=1){cout<<0<<'\\n';return 0;}__int128 p=1;int l=0;long long ans=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>=k)p/=a[l++];ans+=r-l+1;}cout<<ans<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),k=v[1],a=v.slice(2),l=0,p=1n,ans=0n;if(k>1n){for(let r=0;r<n;r++){p*=a[r];while(p>=k)p/=a[l++];ans+=BigInt(r-l+1);}}console.log(ans.toString());"
       },
       "tags": [
@@ -184,7 +184,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;import java.math.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();BigInteger p=BigInteger.ONE,K=BigInteger.valueOf(k);int l=0,b=0;for(int r=0;r<n;r++){p=p.multiply(BigInteger.valueOf(a[r]));while(l<=r&&p.compareTo(K)>0)p=p.divide(BigInteger.valueOf(a[l++]));b=Math.max(b,r-l+1);}System.out.println(b);}}",
         "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;p=1;b=0\nfor r,x in enumerate(a):\n p*=x\n while l<=r and p>k:p//=a[l];l+=1\n b=max(b,r-l+1)\nprint(b)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;long double p=1;int l=0,b=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>k)p/=a[l++];b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;__int128 p=1;int l=0,b=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>k)p/=a[l++];b=max(b,r-l+1);}cout<<b<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),k=v[1],a=v.slice(2),l=0,p=1n,b=0;for(let r=0;r<n;r++){p*=a[r];while(l<=r&&p>k)p/=a[l++];b=Math.max(b,r-l+1);}console.log(b);"
       },
       "tags": [
@@ -371,8 +371,8 @@
         },
         {
           "input": "5 2\n-5 -2 -3 -4 -1",
-          "output": "-3",
-          "explanation": "Taking -2 and -1 from the two ends gives -3."
+          "output": "-5",
+          "explanation": "Taking the two rightmost values, -4 and -1, gives the best possible score of -5."
         }
       ],
       "hints": [
