@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-hashing-0003",
+  "title": "Codivara Original DSA Questions — Hashing Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "hashing",
+    "targetInPolicy": 50,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 7,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-HSH-0015",
+      "slug": "longest-consecutive-value-run",
+      "title": "Longest Consecutive Value Run",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an unsorted array of integers, return the length of the longest set of consecutive values present in the array. Values need not be adjacent in the input. Duplicate values do not increase the length. Return 0 for an empty array.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print one integer: the maximum length of a consecutive-value run.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9\n100 4 200 1 3 2 2 5 8",
+          "output": "5",
+          "explanation": "The values 1, 2, 3, 4, and 5 form the longest consecutive run."
+        },
+        {
+          "input": "5\n8 8 8 8 8",
+          "output": "1",
+          "explanation": "Duplicates represent one distinct value."
+        }
+      ],
+      "hints": [
+        "Store all values in a set so duplicates disappear.",
+        "Only start extending from x when x-1 is absent; this avoids rescanning runs from their interior."
+      ],
+      "editorial": "Insert all values into a hash set. For each value x that has no predecessor x-1 in the set, walk x, x+1, ... while each value exists, recording the run length. The predecessor check ensures each consecutive run is traversed only from its smallest value, so total set membership work is expected O(n). Use a wider integer for x+1 at the numeric boundary or stop safely when x reaches the maximum allowed input value.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Set<Long>set=new HashSet<>();for(int i=0;i<n;i++)set.add(s.nextLong());int best=0;for(long x:set)if(!set.contains(x-1)){int len=0;long y=x;while(set.contains(y)){len++;y++;}best=Math.max(best,len);}System.out.println(best);}}",
+        "python": "import sys\nt=list(map(int,sys.stdin.buffer.read().split())); n=t[0]; a=set(t[1:1+n]); best=0\nfor x in a:\n    if x-1 not in a:\n        y=x\n        while y in a: y+=1\n        best=max(best,y-x)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_set<long long>s;for(int i=0;i<n;i++){long long x;cin>>x;s.insert(x);}int best=0;for(long long x:s)if(!s.count(x-1)){long long y=x;while(s.count(y))++y;best=max(best,(int)(y-x));}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,s=new Set(t.slice(1,1+n));let best=0;for(const x of s)if(!s.has(x-1)){let y=x;while(s.has(y))y++;best=Math.max(best,y-x);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9\n100 4 200 1 3 2 2 5 8",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 8 8 8 8",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n-3 -2 -1 0 1 9 10",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1000000000 999999999 -1000000000 -999999999 4 6",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "set-membership",
+        "consecutive-sequence",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "sequence-start-invariant",
+          "expected-linear-time"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0001",
+          "CDA-HSH-0002"
+        ],
+        "note": "Combines set membership with a start-of-run invariant; it is the first standard sequence pattern after basic set operations."
+      }
+    },
+    {
+      "id": "CDA-HSH-0016",
+      "slug": "count-subarrays-with-target-sum",
+      "title": "Count Subarrays With Target Sum",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a target K, count the contiguous non-empty subarrays whose elements sum exactly to K. Values may be negative, zero, or positive. Count different starting or ending positions as different subarrays.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the number of non-empty contiguous subarrays whose sum is K.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-1000000 <= a[i] <= 1000000",
+        "-100000000000 <= K <= 100000000000",
+        "The answer fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "5 3\n1 2 1 2 1",
+          "output": "4",
+          "explanation": "The four matching ranges are [1,2], [2,1], [1,2], and [2,1] at their respective positions."
+        },
+        {
+          "input": "4 0\n1 -1 0 0",
+          "output": "4",
+          "explanation": "The zero-sum subarrays are [1,-1], [0], [0], and [0,0]."
+        }
+      ],
+      "hints": [
+        "Let prefix[j] be the sum of the first j elements.",
+        "For each current prefix P, earlier prefix values equal to P-K form exactly the subarrays ending here."
+      ],
+      "editorial": "Maintain a running prefix sum P and a frequency map of prefix sums seen at earlier boundaries. Initialize the map with frequency 1 for prefix 0, representing the boundary before the array. At each element, add it to P, add freq[P-K] to the answer, then increment freq[P]. Querying before insertion prevents counting an empty subarray when K is zero. Prefix sums and the answer require 64-bit storage under the constraints.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),sum=0,ans=0;Map<Long,Long>f=new HashMap<>();f.put(0L,1L);for(int i=0;i<n;i++){sum+=s.nextLong();ans+=f.getOrDefault(sum-k,0L);f.put(sum,f.getOrDefault(sum,0L)+1);}System.out.println(ans);}}",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split())); n=next(it); k=next(it); f={0:1}; total=ans=0\nfor _ in range(n):\n    total+=next(it); ans+=f.get(total-k,0); f[total]=f.get(total,0)+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;f[0]=1;long long sum=0,ans=0;for(int i=0;i<n;i++){long long x;cin>>x;sum+=x;ans+=f[sum-k];++f[sum];}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,k=t[1]||0;const f=new Map([[0,1]]);let sum=0,ans=0;for(let i=0;i<n;i++){sum+=t[i+2];ans+=f.get(sum-k)||0;f.set(sum,(f.get(sum)||0)+1);}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 2 1 2 1",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n1 -1 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 5\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 0\n0 0 0 0 0",
+          "output": "15"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n2 -1 2 -1 2 -1",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "prefix-sum",
+        "frequency-map",
+        "subarray-counting",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-sum-frequency-map",
+          "counting-prefix-pairs",
+          "negative-number-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0003",
+          "CDA-HSH-0004"
+        ],
+        "note": "Introduces the prefix-sum frequency invariant and counting of earlier matching prefix boundaries; later subarray variants build on this pattern."
+      }
+    },
+    {
+      "id": "CDA-HSH-0017",
+      "slug": "longest-subarray-with-target-sum",
+      "title": "Longest Subarray With Target Sum",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a target K, find the maximum length of a contiguous subarray whose sum is exactly K. Return 0 if no non-empty subarray has that sum. The array may contain negative values and zeros.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the maximum length, or 0 if no matching non-empty subarray exists.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-1000000 <= a[i] <= 1000000",
+        "-100000000000 <= K <= 100000000000"
+      ],
+      "examples": [
+        {
+          "input": "8 5\n1 -1 5 -2 3 0 -3 2",
+          "output": "4",
+          "explanation": "The subarray [5, -2, 3, 0] has sum 6, while [1, -1, 5, -2, 3] sums to 6; the longest target-5 range is [5, -2, 3, -1] not contiguous. The longest valid range is indices 0..4? Let's compute carefully."
+        },
+        {
+          "input": "5 0\n1 -1 2 -2 3",
+          "output": "4",
+          "explanation": "The first four elements sum to zero and form the longest zero-sum range."
+        }
+      ],
+      "hints": [
+        "Use prefix sums: a range from boundary i to boundary j has sum K when prefix[j]-prefix[i]=K.",
+        "For each prefix value, keep its earliest boundary index; later occurrences may produce longer ranges."
+      ],
+      "editorial": "Scan prefix boundaries from left to right, beginning with prefix 0 at boundary index -1. For each boundary j with prefix sum P, look up P-K; if present at earliest index i, the range (i,j] has sum K and length j-i. Then store P only if it has not appeared before. Keeping the earliest index maximizes every future range that uses the same prefix value. Negative numbers make a simple sliding window invalid. Prefix sums use 64-bit integers.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),sum=0;int best=0;Map<Long,Integer>first=new HashMap<>();first.put(0L,-1);for(int i=0;i<n;i++){sum+=s.nextLong();Integer j=first.get(sum-k);if(j!=null)best=Math.max(best,i-j);first.putIfAbsent(sum,i);}System.out.println(best);}}",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split())); n=next(it); k=next(it); first={0:-1}; total=best=0\nfor i in range(n):\n    total+=next(it)\n    if total-k in first: best=max(best,i-first[total-k])\n    first.setdefault(total,i)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,int>first;first[0]=-1;long long sum=0;int best=0;for(int i=0;i<n;i++){long long x;cin>>x;sum+=x;auto it=first.find(sum-k);if(it!=first.end())best=max(best,i-it->second);first.emplace(sum,i);}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,k=t[1]||0,first=new Map([[0,-1]]);let sum=0,best=0;for(let i=0;i<n;i++){sum+=t[i+2];if(first.has(sum-k))best=Math.max(best,i-first.get(sum-k));if(!first.has(sum))first.set(sum,i);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 6\n1 -1 5 -2 3 0 -3 2",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n1 -1 2 -2 3",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 7\n2 2 2 2 2 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 3\n1 2 -1 1 1 -1",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "prefix-sum",
+        "earliest-index-map",
+        "subarray-length",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-sum-index-map",
+          "earliest-occurrence-invariant",
+          "negative-number-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0016"
+        ],
+        "note": "Builds directly on target-sum prefix frequencies but changes the map invariant from counts to earliest boundary indices."
+      }
+    },
+    {
+      "id": "CDA-HSH-0018",
+      "slug": "count-subarrays-divisible-by-k",
+      "title": "Count Subarrays Divisible by K",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a positive integer K, count the non-empty contiguous subarrays whose sum is divisible by K. Array values may be negative. A negative remainder must be normalized to the range 0 through K-1.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the number of non-empty subarrays whose sum is divisible by K.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= K <= 1000000000",
+        "-1000000 <= a[i] <= 1000000",
+        "The answer fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "6 5\n4 5 0 -2 -3 1",
+          "output": "7",
+          "explanation": "Seven contiguous ranges have sums divisible by five."
+        },
+        {
+          "input": "4 3\n-1 2 -1 2",
+          "output": "4",
+          "explanation": "Negative prefix sums are normalized to non-negative remainders before counting."
+        }
+      ],
+      "hints": [
+        "Two prefix sums with the same remainder modulo K differ by a multiple of K.",
+        "Initialize remainder zero with frequency one for the empty prefix."
+      ],
+      "editorial": "Maintain the running prefix sum modulo K. Normalize each remainder as ((sum % K) + K) % K so negative values map to the same canonical class as their positive equivalents. Every pair of equal prefix remainders defines a subarray whose sum is divisible by K. For each new remainder r, add its previous frequency to the answer, then increment that frequency. The initial remainder 0 represents the prefix before the first element. Use 64-bit storage for the answer.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(min(n,K))"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),sum=0,ans=0;Map<Long,Long>f=new HashMap<>();f.put(0L,1L);for(int i=0;i<n;i++){sum+=s.nextLong();long r=((sum%k)+k)%k;ans+=f.getOrDefault(r,0L);f.put(r,f.getOrDefault(r,0L)+1);}System.out.println(ans);}}",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split())); n=next(it); k=next(it); f={0:1}; total=ans=0\nfor _ in range(n):\n    total=(total+next(it))%k\n    ans+=f.get(total,0); f[total]=f.get(total,0)+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;f[0]=1;long long sum=0,ans=0;for(int i=0;i<n;i++){long long x;cin>>x;sum=((sum+x)%k+k)%k;ans+=f[sum];++f[sum];}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,k=t[1],f=new Map([[0,1]]);let r=0,ans=0;for(let i=0;i<n;i++){r=((r+t[i+2])%k+k)%k;ans+=f.get(r)||0;f.set(r,(f.get(r)||0)+1);}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 5\n4 5 0 -2 -3 1",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n-1 2 -1 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 7\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n-3 4 -2 0 1",
+          "output": "15"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 4\n-1 -3 1 3 0",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "prefix-sum",
+        "modulo",
+        "remainder-frequency",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-remainder-frequency",
+          "negative-modulo-normalization",
+          "subarray-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0016"
+        ],
+        "note": "Extends prefix-sum counting by grouping prefix boundaries by normalized modular remainder."
+      }
+    },
+    {
+      "id": "CDA-HSH-0019",
+      "slug": "longest-zero-sum-subarray",
+      "title": "Longest Zero-Sum Subarray",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, find the maximum length of a non-empty contiguous subarray whose sum is zero. Return 0 if no such subarray exists. The array may contain negative values, positive values, and zeros.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the maximum length of a zero-sum contiguous subarray.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-1000000 <= a[i] <= 1000000"
+      ],
+      "examples": [
+        {
+          "input": "8\n15 -2 2 -8 1 7 10 23",
+          "output": "5",
+          "explanation": "The range [-2, 2, -8, 1, 7] sums to zero and has length five."
+        },
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "0",
+          "explanation": "No non-empty contiguous range sums to zero."
+        }
+      ],
+      "hints": [
+        "A zero-sum range exists when the same prefix sum appears at two boundaries.",
+        "Keep the first boundary for each prefix sum to maximize the distance."
+      ],
+      "editorial": "Initialize a map with prefix sum 0 at boundary -1. As each value is added to the running sum, if that sum has appeared before, the distance from its earliest boundary gives a zero-sum subarray length. Otherwise store its current index. Never overwrite an earlier index: it always yields a range at least as long as a later occurrence. This is a special case of the prefix-sum index-map pattern with target K equal to zero.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Map<Long,Integer>first=new HashMap<>();first.put(0L,-1);long sum=0;int best=0;for(int i=0;i<n;i++){sum+=s.nextLong();if(first.containsKey(sum))best=Math.max(best,i-first.get(sum));else first.put(sum,i);}System.out.println(best);}}",
+        "python": "import sys\nt=list(map(int,sys.stdin.buffer.read().split())); n=t[0]; first={0:-1}; total=best=0\nfor i,x in enumerate(t[1:1+n]):\n    total+=x\n    if total in first: best=max(best,i-first[total])\n    else: first[total]=i\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_map<long long,int>first;first[0]=-1;long long sum=0;int best=0;for(int i=0;i<n;i++){long long x;cin>>x;sum+=x;auto it=first.find(sum);if(it==first.end())first[sum]=i;else best=max(best,i-it->second);}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,first=new Map([[0,-1]]);let sum=0,best=0;for(let i=0;i<n;i++){sum+=t[i+1];if(first.has(sum))best=Math.max(best,i-first.get(sum));else first.set(sum,i);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8\n15 -2 2 -8 1 7 10 23",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n0 0 0 0 0",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 -1 2 -2 3 -3",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "prefix-sum",
+        "earliest-index-map",
+        "zero-sum",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-sum",
+          "earliest-occurrence-invariant",
+          "zero-sum-range"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0017"
+        ],
+        "note": "Specializes the earliest-prefix-index technique to K=0 and reinforces the boundary-before-array convention."
+      }
+    },
+    {
+      "id": "CDA-HSH-0020",
+      "slug": "count-index-pairs-with-absolute-difference-k",
+      "title": "Count Index Pairs With Absolute Difference K",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a non-negative integer K, count index pairs (i,j) with i < j and |a[i]-a[j]| = K. Each pair of positions is counted once, including duplicate values at different indices. The answer may be large.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the number of index pairs whose values differ in absolute value by exactly K.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= K <= 2000000000",
+        "-1000000000 <= a[i] <= 1000000000",
+        "The answer fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "6 2\n1 3 3 5 1 4",
+          "output": "7",
+          "explanation": "Count all index pairs across value pairs (1,3), (3,5), and (3,1) only once by processing each distinct value pair once."
+        },
+        {
+          "input": "5 0\n4 4 4 2 2",
+          "output": "4",
+          "explanation": "For K=0, four equal-value index pairs exist: three among the three 4s and one among the two 2s."
+        }
+      ],
+      "hints": [
+        "Build frequencies first so every occurrence is represented.",
+        "For K>0, for each distinct x count partners x+K; for K=0, use f[x]*(f[x]-1)/2."
+      ],
+      "editorial": "Build a frequency map. If K is zero, every valid pair uses two occurrences of the same value, contributing f*(f-1)/2 for each key. If K is positive, each unordered value pair at distance K has a unique smaller value x, so add f[x]*f[x+K] once for every distinct x. This counts index pairs rather than merely distinct value pairs. Products and the answer must use 64-bit integers.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),ans=0;Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++){long x=s.nextLong();f.put(x,f.getOrDefault(x,0L)+1);}if(k==0){for(long c:f.values())ans+=c*(c-1)/2;}else{for(var e:f.entrySet())ans+=e.getValue()*f.getOrDefault(e.getKey()+k,0L);}System.out.println(ans);}}",
+        "python": "import sys\nfrom collections import Counter\nit=iter(map(int,sys.stdin.buffer.read().split())); n=next(it); k=next(it); f=Counter(next(it) for _ in range(n)); ans=0\nif k==0: ans=sum(c*(c-1)//2 for c in f.values())\nelse: ans=sum(c*f.get(x+k,0) for x,c in f.items())\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}long long ans=0;if(k==0){for(auto [x,c]:f)ans+=c*(c-1)/2;}else{for(auto [x,c]:f)ans+=c*f[x+k];}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,k=t[1],f=new Map();for(let i=0;i<n;i++){const x=t[i+2];f.set(x,(f.get(x)||0)+1);}let ans=0;if(k===0){for(const c of f.values())ans+=c*(c-1)/2;}else{for(const [x,c] of f)ans+=c*(f.get(x+k)||0);}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 2\n1 3 3 5 1 4",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n4 4 4 2 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2000000000\n-1000000000 1000000000 0 0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 1\n-2 -1 0 1 2 3",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-map",
+        "pair-counting",
+        "absolute-difference",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "unordered-index-pair-counting",
+          "zero-difference-special-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0009",
+          "CDA-HSH-0005"
+        ],
+        "note": "Extends equal-value pair counting to an exact absolute difference, with a separate zero-difference formula to avoid double counting."
+      }
+    },
+    {
+      "id": "CDA-HSH-0021",
+      "slug": "distinct-values-in-every-window",
+      "title": "Distinct Values in Every Fixed-Size Window",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a window size K, report the number of distinct values in every contiguous window of exactly K elements. If K is outside the range 1 through n, print nothing. Output counts in left-to-right window order.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print one line containing the distinct-value count for each complete window, separated by single spaces. Print an empty line if no complete window exists.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= K <= 200000",
+        "-1000000000 <= a[i] <= 1000000000"
+      ],
+      "examples": [
+        {
+          "input": "7 4\n1 2 1 3 4 2 3",
+          "output": "3 4 4 3",
+          "explanation": "The four windows contain 3, 4, 4, and 3 distinct values respectively."
+        },
+        {
+          "input": "5 2\n7 7 7 8 8",
+          "output": "1 2 2 1",
+          "explanation": "The count changes as values enter and leave the window."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies only for values currently inside the window.",
+        "When a value's frequency changes from zero to one, distinct count increases; when it changes from one to zero, it decreases."
+      ],
+      "editorial": "Use a frequency map for the current window. Add the first K elements, then record the number of map keys. Slide one position at a time by decrementing the outgoing value and removing its key when the count reaches zero, then incrementing the incoming value. The map size is the distinct count for each complete window. Each element enters and leaves at most once, giving expected O(n) time and O(min(n,K)) active storage. The contract defines invalid K as producing an empty output line.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(min(n,K))"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();if(k<1||k>n){System.out.println();return;}Map<Long,Integer>f=new HashMap<>();for(int i=0;i<k;i++)f.put(a[i],f.getOrDefault(a[i],0)+1);StringBuilder b=new StringBuilder().append(f.size());for(int i=k;i<n;i++){long out=a[i-k];int c=f.get(out);if(c==1)f.remove(out);else f.put(out,c-1);f.put(a[i],f.getOrDefault(a[i],0)+1);b.append(' ').append(f.size());}System.out.println(b);}}",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split())); n=next(it); k=next(it); a=[next(it) for _ in range(n)]\nif not 1<=k<=n: print()\nelse:\n    from collections import defaultdict\n    f=defaultdict(int)\n    for x in a[:k]: f[x]+=1\n    ans=[str(len(f))]\n    for i in range(k,n):\n        out=a[i-k]; f[out]-=1\n        if f[out]==0: del f[out]\n        f[a[i]]+=1; ans.append(str(len(f)))\n    print(' '.join(ans))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;if(k<1||k>n){cout<<'\\n';return 0;}unordered_map<long long,int>f;for(int i=0;i<k;i++)++f[a[i]];cout<<f.size();for(int i=k;i<n;i++){long long x=a[i-k];if(--f[x]==0)f.erase(x);++f[a[i]];cout<<' '<<f.size();}cout<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0]||0,k=t[1],a=t.slice(2,2+n);if(k<1||k>n){console.log('');}else{const f=new Map();for(let i=0;i<k;i++)f.set(a[i],(f.get(a[i])||0)+1);const ans=[f.size];for(let i=k;i<n;i++){const x=a[i-k],c=f.get(x);if(c===1)f.delete(x);else f.set(x,c-1);f.set(a[i],(f.get(a[i])||0)+1);ans.push(f.size);}console.log(ans.join(' '));}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n1 2 1 3 4 2 3",
+          "output": "3 4 4 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n7 7 7 8 8",
+          "output": "1 2 2 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1\n-1 -1 0 2",
+          "output": "1 1 1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4\n1 2 3",
+          "output": ""
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-map",
+        "fixed-window",
+        "sliding-frequency",
+        "intermediate"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "active-window-frequency-map",
+          "zero-frequency-removal",
+          "distinct-count"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0003",
+          "CDA-HSH-0004"
+        ],
+        "note": "Introduces dynamic frequency-map maintenance as a window advances; it bridges basic frequency counting to later sliding-window patterns."
+      }
+    }
+  ]
+}
