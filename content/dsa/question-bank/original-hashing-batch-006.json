@@ -98,12 +98,12 @@
         {
           "kind": "HIDDEN",
           "input": "3\n-1 0 1",
-          "output": "2"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
           "input": "4\n-2 -1 1 2",
-          "output": "0"
+          "output": "2"
         }
       ],
       "tags": [
@@ -205,7 +205,7 @@
         {
           "kind": "HIDDEN",
           "input": "1\n0\n0\n0\n0",
-          "output": "4"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -312,12 +312,12 @@
         {
           "kind": "HIDDEN",
           "input": "3 0 0\n-1 0 1",
-          "output": "4"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
           "input": "3 2 4\n1 2 3",
-          "output": "0"
+          "output": "1"
         }
       ],
       "tags": [
@@ -418,7 +418,7 @@
         {
           "kind": "HIDDEN",
           "input": "4\n2 2 2 2",
-          "output": "2"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -525,12 +525,12 @@
         {
           "kind": "HIDDEN",
           "input": "3\n0 1 2",
-          "output": "2"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
           "input": "6\n0 0 1 1 2 2",
-          "output": "0"
+          "output": "2"
         }
       ],
       "tags": [
@@ -631,12 +631,12 @@
         {
           "kind": "HIDDEN",
           "input": "3\n1 1 2",
-          "output": "2"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
           "input": "4\n5 4 3 5",
-          "output": "NONE"
+          "output": "1"
         }
       ],
       "tags": [
