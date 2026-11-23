@@ -209,7 +209,7 @@
         "tree-distance"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -223,7 +223,7 @@
           "tree-distance",
           "tree-traversal"
         ],
-        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+        "classificationNote": "High-return company-agnostic interview pattern: combine LCA reasoning with depth computation; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
         "stage": "INTERMEDIATE",
