@@ -606,7 +606,7 @@
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long m=s.nextLong(),b=s.nextLong();long[]a=new long[n];long lo=Long.MAX_VALUE,hi=0;for(int i=0;i<n;i++){a[i]=s.nextLong();lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i]);}if(m*b>n){System.out.println(-1);return;}while(lo<hi){long d=lo+(hi-lo)/2;long made=0,run=0;for(long x:a){if(x<=d){run++;if(run==b){made++;run=0;}}else run=0;if(made>=m)break;}if(made>=m)hi=d;else lo=d+1;}System.out.println(lo);}}",
         "python": "n,m,b=map(int,input().split());a=list(map(int,input().split()))\nif m*b>n:print(-1)\nelse:\n l=min(a);r=max(a)\n while l<r:\n  d=l+(r-l)//2;made=run=0\n  for x in a:\n   if x<=d:\n    run+=1\n    if run==b:made+=1;run=0\n   else:run=0\n   if made>=m:break\n  if made>=m:r=d\n  else:l=d+1\n print(l)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long m,b;if(!(cin>>n>>m>>b))return 0;vector<long long>a(n);long long lo=LLONG_MAX,hi=0;for(auto&x:a){cin>>x;lo=min(lo,x);hi=max(hi,x);}if(m*b>n){cout<<-1<<'\\n';return 0;}while(lo<hi){long long d=lo+(hi-lo)/2,made=0,run=0;for(long long x:a){if(x<=d){run++;if(run==b)made++,run=0;}else run=0;if(made>=m)break;}if(made>=m)hi=d;else lo=d+1;}cout<<lo<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],m=v[1],b=v[2],a=v.slice(3);if(m*b>n){console.log(-1);}else{let l=Math.min(...a),r=Math.max(...a);while(l<r){let d=l+Math.floor((r-l)/2),made=0,run=0;for(const x of a){if(x<=d){run++;if(run===b){made++;run=0;}}else run=0;if(made>=m)break;}if(made>=m)r=d;else l=d+1;}console.log(l);}"
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],m=v[1],b=v[2],a=v.slice(3);if(m*b>n){console.log(-1);}else{let l=a.reduce((x,y)=>Math.min(x,y),Infinity),r=a.reduce((x,y)=>Math.max(x,y),-Infinity);while(l<r){let d=l+Math.floor((r-l)/2),made=0,run=0;for(const x of a){if(x<=d){run++;if(run===b){made++;run=0;}}else run=0;if(made>=m)break;}if(made>=m)r=d;else l=d+1;}console.log(l);}"
       },
       "tags": [
         "binary-search",
@@ -639,7 +639,7 @@
         {
           "kind": "HIDDEN",
           "input": "5 1 2\n1 100 1 100 1",
-          "output": "1"
+          "output": "100"
         }
       ],
       "interviewFocus": {
@@ -813,10 +813,10 @@
         "javascript": "function solve() { /* binary-search the smallest/largest feasible answer */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{static long count(long t,long r){long x=t/r;long q=(long)((Math.sqrt(1.0+8.0*x)-1)/2);while((q+1)<=x/(q+1)-q/2)q++;while(q>0&&q*(q+1)/2>x)q--;return q;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long C=s.nextLong();long[]a=new long[n];long mn=Long.MAX_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);}long l=0,h=mn*C*(C+1)/2;while(l<h){long t=l+(h-l)/2,done=0;for(long r:a){done+=count(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1;}System.out.println(l);}}",
+        "java": "import java.util.*;public class Main{static long count(long t,long r){long x=t/r;long q=(long)((Math.sqrt(1.0+8.0*x)-1)/2);while((q+1)*(q+2)/2<=x)q++;while(q*(q+1)/2>x)q--;return q;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long C=s.nextLong();long[]a=new long[n];long mn=Long.MAX_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);}long l=0,h=mn*C*(C+1)/2;while(l<h){long t=l+(h-l)/2,done=0;for(long r:a){done+=count(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1;}System.out.println(l);}}",
         "python": "import math\nn,C=map(int,input().split());a=list(map(int,input().split()));lo=0;hi=min(a)*C*(C+1)//2\ndef count(t,r):\n x=t//r;q=(math.isqrt(1+8*x)-1)//2\n while (q+1)*(q+2)//2<=x:q+=1\n return q\nwhile lo<hi:\n t=lo+(hi-lo)//2;done=0\n for r in a:\n  done+=count(t,r)\n  if done>=C:break\n if done>=C:hi=t\n else:lo=t+1\nprint(lo)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long cnt(long long t,long long r){long long x=t/r;long long q=(long long)((sqrtl(1.0L+8.0L*x)-1)/2);while((__int128)(q+1)*(q+2)/2<=x)q++;while((__int128)q*(q+1)/2>x)q--;return q;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long C;if(!(cin>>n>>C))return 0;vector<long long>a(n);long long mn=LLONG_MAX;for(auto&x:a){cin>>x;mn=min(mn,x);}long long l=0,r=mn*C*(C+1)/2;while(l<r){long long t=l+(r-l)/2,done=0;for(long long x:a){done+=cnt(t,x);if(done>=C)break;}if(done>=C)r=t;else l=t+1;}cout<<l<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),C=v[1],a=v.slice(2),mn=a.reduce((x,y)=>x<y?x:y);function isqrt(x){let l=0n,r=x,b=0n;while(l<=r){let m=l+(r-l)/2n;if(m===0n||m<=x/m){b=m;l=m+1n;}else r=m-1n;}return b;}function cnt(t,r){let x=t/r,q=(isqrt(1n+8n*x)-1n)/2n;while((q+1n)*(q+2n)/2n<=x)q++;return q;}let l=0n,h=mn*C*(C+1n)/2n;while(l<h){let t=l+(h-l)/2n,done=0n;for(const r of a){done+=cnt(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1n;}console.log(l.toString());"
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),C=v[1],a=v.slice(2),mn=a.reduce((x,y)=>x<y?x:y);function isqrt(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let y=(x+n/x)>>1n;if(y>=x)return x;x=y;}}function cnt(t,r){let x=t/r,q=(isqrt(1n+8n*x)-1n)/2n;while((q+1n)*(q+2n)/2n<=x)q++;return q;}let l=0n,h=mn*C*(C+1n)/2n;while(l<h){let t=l+(h-l)/2n,done=0n;for(const r of a){done+=cnt(t,r);if(done>=C)break;}if(done>=C)h=t;else l=t+1n;}console.log(l.toString());"
       },
       "tags": [
         "binary-search",
@@ -844,12 +844,12 @@
         {
           "kind": "HIDDEN",
           "input": "2 2\n1 1",
-          "output": "2"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
           "input": "3 3\n2 2 2",
-          "output": "4"
+          "output": "2"
         }
       ],
       "interviewFocus": {
@@ -894,7 +894,7 @@
         {
           "input": "3 3 5",
           "output": "3",
-          "explanation": "The table values sort to 1,2,2,3,3,3,4,6,9; the fifth is 3."
+          "explanation": "The table entries sort to 1, 2, 2, 3, 3, 4, 6, 6, 9; the fifth is 3."
         },
         {
           "input": "2 4 6",
