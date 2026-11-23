@@ -272,10 +272,10 @@
         "javascript": "function solve(board, cell)"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{static boolean ok(int[][]b,int r,int c,int v){for(int i=0;i<9;i++)if(b[r][i]==v||b[i][c]==v)return false;int R=r/3*3,C=c/3*3;for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;return true;}static boolean f(int[][]b,int k){if(k==81)return true;int r=k/9,c=k%9;if(b[r][c]!=0)return f(b,k+1);for(int v=1;v<=9;v++)if(ok(b,r,c,v)){b[r][c]=v;if(f(b,k+1))return true;b[r][c]=0;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int[][]b=new int[9][9];for(int i=0;i<9;i++)for(int j=0;j<9;j++)b[i][j]=s.nextInt();if(!f(b,0))System.out.println(\"NONE\");else for(int[]r:b){for(int j=0;j<9;j++)System.out.print((j==0?\"\":\" \")+r[j]);System.out.println();}}}",
-        "python": "def ok(b,r,c,v):\n    if v in b[r] or any(b[i][c]==v for i in range(9)):return False\n    R,C=r//3*3,c//3*3\n    return all(b[i][j]!=v for i in range(R,R+3) for j in range(C,C+3))\ndef f(b,k=0):\n    if k==81:return True\n    r,c=divmod(k,9)\n    if b[r][c]:return f(b,k+1)\n    for v in range(1,10):\n        if ok(b,r,c,v):\n            b[r][c]=v\n            if f(b,k+1):return True\n            b[r][c]=0\n    return False\nb=[list(map(int,input().split())) for _ in range(9)]\nif not f(b):print('NONE')\nelse:\n    for row in b:print(*row)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool ok(vector<vector<int>>&b,int r,int c,int v){for(int i=0;i<9;i++)if(b[r][i]==v||b[i][c]==v)return false;int R=r/3*3,C=c/3*3;for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;return true;}bool f(vector<vector<int>>&b,int k){if(k==81)return true;int r=k/9,c=k%9;if(b[r][c])return f(b,k+1);for(int v=1;v<=9;v++)if(ok(b,r,c,v)){b[r][c]=v;if(f(b,k+1))return true;b[r][c]=0;}return false;}int main(){vector<vector<int>>b(9,vector<int>(9));for(auto&r:b)for(int&v:r)if(!(cin>>v))return 0;if(!f(b,0))cout<<\"NONE\\n\";else for(auto&r:b){for(int j=0;j<9;j++)cout<<(j?\" \":\"\")<<r[j];cout<<'\\n';}}",
-        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,b=Array.from({length:9},()=>t.slice(z,z+=9));function ok(r,c,v){for(let i=0;i<9;i++)if(b[r][i]===v||b[i][c]===v)return false;const R=Math.floor(r/3)*3,C=Math.floor(c/3)*3;for(let i=R;i<R+3;i++)for(let j=C;j<C+3;j++)if(b[i][j]===v)return false;return true;}function f(k){if(k===81)return true;const r=Math.floor(k/9),c=k%9;if(b[r][c])return f(k+1);for(let v=1;v<=9;v++)if(ok(r,c,v)){b[r][c]=v;if(f(k+1))return true;b[r][c]=0;}return false;}if(!f(0))console.log('NONE');else for(const row of b)console.log(row.join(' '));"
+        "java": "import java.util.*;\npublic class Main{\n static boolean ok(int[][] b,int r,int c,int v){\n  for(int i=0;i<9;i++) if(b[r][i]==v||b[i][c]==v)return false;\n  int R=r/3*3,C=c/3*3;\n  for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;\n  return true;\n }\n static boolean solve(int[][] b,int cell){\n  if(cell==81)return true;\n  int r=cell/9,c=cell%9;\n  if(b[r][c]!=0)return solve(b,cell+1);\n  for(int v=1;v<=9;v++)if(ok(b,r,c,v)){\n   b[r][c]=v;\n   if(solve(b,cell+1))return true;\n   b[r][c]=0;\n  }\n  return false;\n }\n public static void main(String[] args){\n  Scanner s=new Scanner(System.in);int[][] b=new int[9][9];\n  for(int i=0;i<9;i++){String row=s.next();for(int j=0;j<9;j++)b[i][j]=row.charAt(j)-'0';}\n  if(!solve(b,0))System.out.println(\"NONE\");\n  else for(int[] row:b){for(int j=0;j<9;j++)System.out.print((j==0?\"\":\" \")+row[j]);System.out.println();}\n }\n}",
+        "python": "def ok(b,r,c,v):\n    if v in b[r] or any(b[i][c]==v for i in range(9)):\n        return False\n    R,C=(r//3)*3,(c//3)*3\n    return all(b[i][j]!=v for i in range(R,R+3) for j in range(C,C+3))\ndef solve(b,cell=0):\n    if cell==81:\n        return True\n    r,c=divmod(cell,9)\n    if b[r][c]:\n        return solve(b,cell+1)\n    for v in range(1,10):\n        if ok(b,r,c,v):\n            b[r][c]=v\n            if solve(b,cell+1):\n                return True\n            b[r][c]=0\n    return False\nb=[list(map(int,input().strip())) for _ in range(9)]\nif not solve(b):\n    print(\"NONE\")\nelse:\n    for row in b:\n        print(*row)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nbool ok(vector<vector<int>>& b,int r,int c,int v){\n for(int i=0;i<9;i++)if(b[r][i]==v||b[i][c]==v)return false;\n int R=r/3*3,C=c/3*3;\n for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;\n return true;\n}\nbool solve(vector<vector<int>>& b,int cell){\n if(cell==81)return true;\n int r=cell/9,c=cell%9;\n if(b[r][c])return solve(b,cell+1);\n for(int v=1;v<=9;v++)if(ok(b,r,c,v)){\n  b[r][c]=v;\n  if(solve(b,cell+1))return true;\n  b[r][c]=0;\n }\n return false;\n}\nint main(){\n vector<vector<int>> b(9,vector<int>(9));\n for(int i=0;i<9;i++){string row;if(!(cin>>row))return 0;for(int j=0;j<9;j++)b[i][j]=row[j]-'0';}\n if(!solve(b,0))cout<<\"NONE\\\\n\";\n else for(auto& row:b){for(int j=0;j<9;j++)cout<<(j?\" \":\"\")<<row[j];cout<<'\\\\n';}\n}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\\\s+/);\nconst b=t.slice(0,9).map(row=>row.split('').map(Number));\nfunction ok(r,c,v){\n for(let i=0;i<9;i++)if(b[r][i]===v||b[i][c]===v)return false;\n const R=Math.floor(r/3)*3,C=Math.floor(c/3)*3;\n for(let i=R;i<R+3;i++)for(let j=C;j<C+3;j++)if(b[i][j]===v)return false;\n return true;\n}\nfunction solve(cell){\n if(cell===81)return true;\n const r=Math.floor(cell/9),c=cell%9;\n if(b[r][c])return solve(cell+1);\n for(let v=1;v<=9;v++)if(ok(r,c,v)){\n  b[r][c]=v;\n  if(solve(cell+1))return true;\n  b[r][c]=0;\n }\n return false;\n}\nif(!solve(0))console.log('NONE');\nelse for(const row of b)console.log(row.join(' '));"
       },
       "tests": [
         {
@@ -285,23 +285,23 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "123456789\n456789123\n789123456\n234567891\n567891234\n891234567\n345678912\n678912345\n912345678",
-          "output": "1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8"
+          "input": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
         },
         {
           "kind": "HIDDEN",
-          "input": "11",
-          "output": "(this input is 81 digits in rows)"
+          "input": "034678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
         },
         {
           "kind": "HIDDEN",
-          "input": "000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
-          "output": "(valid completed Sudoku grid, generated after authoring)"
+          "input": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
         },
         {
           "kind": "HIDDEN",
-          "input": "000000010\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
-          "output": "(first solution after backtracking)"
+          "input": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
         }
       ],
       "tags": [
@@ -667,8 +667,8 @@
         },
         {
           "input": "2\n.#\n#.",
-          "output": "0",
-          "explanation": "Only the main diagonal is open, but the two rooks would share no rows or columns only if both open positions could be used; here each row has exactly one available cell and those are in the same column? Actually positions are (1,1) and (2,2), so one placement exists."
+          "output": "1",
+          "explanation": "The two open diagonal cells form a valid placement with one rook in each row and column."
         }
       ],
       "hints": [
@@ -818,8 +818,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "5\n1 1",
-          "output": "(tour is search-dependent; no fixed output until a reference run)"
+          "input": "3\n2 2",
+          "output": "NONE"
         }
       ],
       "tags": [
