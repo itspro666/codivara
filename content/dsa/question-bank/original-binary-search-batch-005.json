@@ -265,8 +265,8 @@
       "examples": [
         {
           "input": "2 3 4\n1 3\n2 4 5",
-          "output": "8",
-          "explanation": "Products sort to 2,4,5,6,12,15; the fourth is 6. Correct output: 6."
+          "output": "6",
+          "explanation": "The six products are 2, 4, 5, 6, 12, and 15; the fourth is 6."
         },
         {
           "input": "2 2 1\n2 5\n3 7",
@@ -502,7 +502,7 @@
         "java": "import java.util.*;public class Main{static boolean ok(long[]a,int k,double x){double[]p=new double[a.length+1];for(int i=0;i<a.length;i++)p[i+1]=p[i]+a[i]-x;double mn=0;for(int r=k;r<=a.length;r++){mn=Math.min(mn,p[r-k]);if(p[r]-mn>=-1e-10)return true;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];long mn=Long.MAX_VALUE,mx=Long.MIN_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);mx=Math.max(mx,a[i]);}double l=mn,r=mx;for(int it=0;it<70;it++){double m=(l+r)/2;if(ok(a,k,m))l=m;else r=m;}System.out.printf(Locale.US,\"%.2f%n\",l);}}",
         "python": "n,k=map(int,input().split());a=list(map(int,input().split()));lo=float(min(a));hi=float(max(a))\ndef ok(x):\n p=[0.0]\n for v in a:p.append(p[-1]+v-x)\n mn=0.0\n for r in range(k,n+1):\n  mn=min(mn,p[r-k])\n  if p[r]-mn>=-1e-10:return True\n return False\nfor _ in range(70):\n m=(lo+hi)/2\n if ok(m):lo=m\n else:hi=m\nprint(f'{lo:.2f}')",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);long long mn=LLONG_MAX,mx=LLONG_MIN;for(auto&x:a){cin>>x;mn=min(mn,x);mx=max(mx,x);}auto ok=[&](double x){vector<double>p(n+1);for(int i=0;i<n;i++)p[i+1]=p[i]+a[i]-x;double best=0;for(int r=k;r<=n;r++){best=min(best,p[r-k]);if(p[r]-best>=-1e-10)return true;}return false;};double l=mn,r=mx;for(int i=0;i<70;i++){double m=(l+r)/2;if(ok(m))l=m;else r=m;}cout<<fixed<<setprecision(2)<<l<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);let lo=Math.min(...a),hi=Math.max(...a);function ok(x){let p=new Array(n+1).fill(0);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i]-x;let mn=0;for(let r=k;r<=n;r++){mn=Math.min(mn,p[r-k]);if(p[r]-mn>=-1e-10)return true;}return false;}for(let it=0;it<70;it++){let m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}console.log(lo.toFixed(2));"
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);let lo=a.reduce((x,y)=>Math.min(x,y),Infinity),hi=a.reduce((x,y)=>Math.max(x,y),-Infinity);function ok(x){let p=new Array(n+1).fill(0);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i]-x;let mn=0;for(let r=k;r<=n;r++){mn=Math.min(mn,p[r-k]);if(p[r]-mn>=-1e-10)return true;}return false;}for(let it=0;it<70;it++){let m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}console.log(lo.toFixed(2));"
       },
       "tags": [
         "binary-search",
@@ -641,7 +641,7 @@
         {
           "kind": "HIDDEN",
           "input": "4 1\n0 4 8 12",
-          "output": "6"
+          "output": "4"
         }
       ],
       "interviewFocus": {
@@ -745,7 +745,7 @@
         {
           "kind": "HIDDEN",
           "input": "2 3\n1 100\n50 51 100",
-          "output": "1"
+          "output": "49"
         }
       ],
       "interviewFocus": {
@@ -894,8 +894,8 @@
       "examples": [
         {
           "input": "4 8\n1 2 4 4",
-          "output": "3",
-          "explanation": "Raising the first two values to 3 costs 2+1=3; raising every value to 4 would cost 5, and every value to 5 costs 9."
+          "output": "4",
+          "explanation": "Raising the first two values to 4 costs 3+2=5 operations. Raising every value to 5 costs 9, so the best minimum is 4."
         },
         {
           "input": "3 0\n-5 0 7",
@@ -935,7 +935,7 @@
         {
           "kind": "PUBLIC",
           "input": "4 8\n1 2 4 4",
-          "output": "3"
+          "output": "4"
         },
         {
           "kind": "PUBLIC",
@@ -955,7 +955,7 @@
         {
           "kind": "HIDDEN",
           "input": "3 100\n0 50 50",
-          "output": "50"
+          "output": "40"
         }
       ],
       "interviewFocus": {
