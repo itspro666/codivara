@@ -97,12 +97,12 @@
         {
           "kind": "HIDDEN",
           "input": "3\n1 1 2",
-          "output": "1"
+          "output": "2"
         },
         {
           "kind": "HIDDEN",
           "input": "4\n-1 0 1 2",
-          "output": "2"
+          "output": "5"
         }
       ],
       "tags": [
@@ -526,7 +526,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n1 1 2 2 3",
-          "output": "2"
+          "output": "3"
         }
       ],
       "tags": [
