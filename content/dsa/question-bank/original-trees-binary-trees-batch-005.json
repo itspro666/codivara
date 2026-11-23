@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 9,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -940,6 +940,111 @@
         "sequencePriority": 2,
         "prerequisites": [],
         "note": "Extends traversal and tree invariants to reconstruction, serialization, and iterative processing."
+      }
+    },
+    {
+      "id": "CDA-TB-0050",
+      "slug": "iterative-postorder-one-stack",
+      "title": "Postorder Traversal Using One Stack",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Return the postorder traversal of a binary tree using one explicit stack and no recursion.",
+      "input": "A level-order serialization: n followed by n tokens; # denotes a missing child.",
+      "output": "Print postorder values separated by spaces.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization is structurally valid and includes n tokens."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 5 2 6 7 3 1",
+          "explanation": "Children are emitted before each parent."
+        },
+        {
+          "input": "5\n1 2 # 3 # 4 #",
+          "output": "4 3 2 1",
+          "explanation": "A skewed tree still emits from deepest node to root."
+        }
+      ],
+      "hints": [
+        "Track the last node visited while walking down the right side.",
+        "Visit a node after its right subtree has been completed."
+      ],
+      "editorial": "Keep a stack and a current pointer. Push while descending left. When there is no left child, inspect the right child of the stack top: descend right if it exists and has not just been visited; otherwise pop and emit the top, marking it as last visited. This simulates recursive postorder with one stack.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static List<Integer> solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // vector<int> solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static List<Integer> solve(Node r){List<Integer>o=new ArrayList<>();Deque<Node>s=new ArrayDeque<>();Node cur=r,last=null;while(cur!=null||!s.isEmpty()){if(cur!=null){s.push(cur);cur=cur.left;}else{Node t=s.peek();if(t.right!=null&&last!=t.right)cur=t.right;else{o.add(t.val);last=s.pop();}}}return o;}",
+        "python": "def solve(r):\n o=[];s=[];cur=r;last=None\n while cur or s:\n  if cur:s.append(cur);cur=cur.left\n  else:\n   t=s[-1]\n   if t.right is not None and last is not t.right:cur=t.right\n   else:o.append(t.val);last=s.pop()\n return o",
+        "cpp": "vector<int> solve(Node*r){vector<int>o;stack<Node*>s;Node*cur=r,*last=nullptr;while(cur||!s.empty()){if(cur){s.push(cur);cur=cur->left;}else{Node*t=s.top();if(t->right&&last!=t->right)cur=t->right;else{o.push_back(t->val);last=t;s.pop();}}}return o;}",
+        "javascript": "function solve(r){let o=[],s=[],cur=r,last=null;while(cur||s.length){if(cur){s.push(cur);cur=cur.left}else{let t=s[s.length-1];if(t.right&&last!==t.right)cur=t.right;else{o.push(t.val);last=s.pop()}}}return o}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 5 2 6 7 3 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 # 3 # 4 #",
+          "output": "4 3 2 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n8",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 # 2",
+          "output": "2 1"
+        }
+      ],
+      "tags": [
+        "tree",
+        "iterative-postorder",
+        "explicit-stack"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "iterative-postorder",
+          "last-visited-state",
+          "stack-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TB-0003"
+        ],
+        "note": "Reproduces postorder's child-before-parent dependency with explicit state instead of the call stack."
       }
     }
   ]
