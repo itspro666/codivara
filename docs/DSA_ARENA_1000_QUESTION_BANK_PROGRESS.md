@@ -46,6 +46,10 @@ Per the user's current direction, structural validation, compilation, and testca
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
 
 
+## Foundation-first curriculum rule
+
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. The first 50 drafts already carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
