@@ -14,6 +14,12 @@ Sources:
 
 These sources inform topic breadth and interview skill expectations only. Codivara problem statements, examples, editorials, solutions, and tests remain independently authored.
 
+## Foundation-first curriculum progression
+
+Interview priority does not determine teaching order. The learning sequence is a separate dimension and must follow **FOUNDATION → INTERMEDIATE → ADVANCED** within every topic. Start with concepts, operations, simple traversals and core invariants; then introduce standard interview patterns; then add optimized and multi-concept challenges.
+
+A question can be both FOUNDATION and CORE. Keep `learningPath.stage` independent from `interviewFocus.tier`. Interview-focused problems must not assume techniques that have not been introduced in the learner pathway. Every new question must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a short sequencing note, as defined by the governing `DSA_ARENA_QUESTION_BANK_POLICY.md`.
+
 ## Question priority metadata
 
 Every question intended to help with interviews should carry this optional object:
