@@ -11,14 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 100 |
+| Original question drafts authored | 140 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all thirteen packs | 500 |
+| Defined test cases per language across all twenty-five packs | 700 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -36,6 +36,18 @@
 - `content/dsa/question-bank/original-hashing-batch-006.json` — 6 Hashing drafts (30 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-007.json` — 5 Hashing drafts (25 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-008.json` — 5 Hashing drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-001.json` — 8 Two Pointers drafts (40 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-002.json` — 8 Two Pointers drafts (40 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-003.json` — 2 Two Pointers drafts (10 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-004.json` — 1 Two Pointers draft (5 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-005.json` — 1 Two Pointers draft (5 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-006.json` — 2 Two Pointers drafts (10 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-007.json` — 2 Two Pointers drafts (10 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-008.json` — 4 Two Pointers drafts (20 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-009.json` — 2 Two Pointers drafts (10 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-010.json` — 2 Two Pointers drafts (10 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-011.json` — 4 Two Pointers drafts (20 testcase definitions per language).
+- `content/dsa/question-bank/original-two-pointers-batch-012.json` — 4 Two Pointers drafts (20 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -47,7 +59,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 50 / 50 drafted; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
+3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -57,13 +69,13 @@ The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Poin
 
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. The first 64 drafts already carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 140 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. The first 64 drafts (10 Arrays, 40 Strings, and 14 Hashing) now carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 140 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
@@ -160,3 +172,14 @@ Each new problem contains an original statement, input/output contract, constrai
 Hashing is now at 50 / 50 authored drafts. Overall authoring progress is 100 / 1,030: Arrays 10 / 100, Strings 40 / 70, and Hashing 50 / 50. Thirteen packs contain 500 authored testcase definitions per language. This completes the Hashing topic's numeric authoring allocation only; it does not mean the drafts are accepted, verified, or published.
 
 No pack validator, compiler, or testcase runner was invoked. The deferred validation instruction remains in force until the full 1,000-question authoring phase is complete. Continue with the next topic allocation after this completed Hashing checkpoint.
+
+
+## Latest increment — Two Pointers completed (2026-11-24)
+
+Completed the Two Pointers allocation with 40 original draft candidates (CDA-TP-0001 through CDA-TP-0040) across twelve isolated packs, batches 001–012. Coverage includes segment reversal, stable movement and partitioning, sorted-array subsequences and intersections, duplicate-aware cross-array pair counting, 3Sum/4Sum patterns, triangle counting, container area, rainwater, rotated sorted arrays, interval intersections, multi-array searches and ranges, string word reversal, mountain detection, index-gap optimization, and greedy matching variants.
+
+Each candidate includes an original statement, input/output contract, constraints, two examples, hints, editorial, complexity, Java/Python/C++/JavaScript starter-code contracts and reference solutions, five testcase definitions, interviewFocus, and learningPath metadata. Foundation/intermediate/advanced distribution is 9 / 26 / 5. Several Python parsers were hardened to consume token streams correctly when one or more input arrays are empty. Example and testcase expectations were manually reconciled during authoring; no reference solution was compiled or executed.
+
+Two Pointers is now 40 / 40 authored drafts. Current overall authoring progress is 140 / 1,030: Arrays 10 / 100, Strings 40 / 70, Hashing 50 / 50, and Two Pointers 40 / 40. Twenty-five packs contain 700 authored testcase definitions per language. This completes the topic's numeric authoring allocation only; it does not mean the candidates are accepted, verified, or published.
+
+All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending human semantic-duplicate, rights, editorial, and reference-solution review. No pack validator, compiler, or testcase runner was invoked; the deferred validation instruction remains in force until the full 1,000-question authoring phase is complete. The next planned topic is Sliding Window (0 / 40).
