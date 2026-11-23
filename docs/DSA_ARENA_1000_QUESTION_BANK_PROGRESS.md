@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 260 |
+| Original question drafts authored | 320 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -19,10 +19,11 @@
 | Sliding Window drafts | 40 / 40 |
 | Binary Search drafts | 50 / 50 |
 | Sorting drafts | 30 / 30 |
+| Recursion and Backtracking drafts | 60 / 60 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all forty-one packs | 1,300 |
+| Defined test cases per language across all forty-seven packs | 1,600 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -68,6 +69,12 @@
 - `content/dsa/question-bank/original-sorting-batch-001.json` — 10 Sorting drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-sorting-batch-002.json` — 10 Sorting drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-sorting-batch-003.json` — 10 Sorting drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-001.json` — 10 foundation Recursion and Backtracking drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-002.json` — 10 recursive-pattern drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-003.json` — 10 combination and permutation drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-004.json` — 10 grid and graph-search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-005.json` — 10 recursive string-search and parsing drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-recursion-backtracking-batch-006.json` — 10 advanced search and memoization drafts (50 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -80,7 +87,7 @@ Per the user's current direction, structural validation, compilation, and testca
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
 3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
-4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
+4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
@@ -89,13 +96,13 @@ The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Poin
 
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 140 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 320 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 140 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 320 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
@@ -240,3 +247,16 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Current overall total: 260 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50, Sorting 30/30). Forty-one packs contain 1,300 authored testcase definitions per language.
 - All Sorting packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcase definitions are authored content, not verified results.
 - No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Recursion and Backtracking (0/60).
+
+
+## Latest increment — Recursion and Backtracking completed (2026-11-24)
+
+- Completed the Recursion and Backtracking allocation with 60 original draft candidates, IDs CDA-RB-0001 through CDA-RB-0060, across six packs: `original-recursion-backtracking-batch-001.json` through `original-recursion-backtracking-batch-006.json`.
+- Foundation coverage establishes base cases, recursive reduction, termination, suffix aggregation, recursive search, number representation, and call-stack reasoning. Intermediate coverage introduces memoized recurrences, combinations, distinct permutations, Combination Sum variants, balanced parentheses, IPv4 restoration, grid and graph DFS, Sudoku constraints, string partitioning, recursive descent, and expression construction. Advanced coverage adds target-sum partitioning, scheduling branch-and-bound, factorization, integer partitions, assignment counting, alphametics, Boolean parenthesization, the 24 Game, and memoized DAG path counting.
+- Inspected existing recursion/backtracking exercises, lessons, interview notes, and adjacent question-bank themes. Avoided re-authoring the existing recursive array sum, all-subsets/unique-subsets, and N-Queens-count exercises. The new permutation, combination, path, parser, and constraint-search problems are separate formulations and require the normal global semantic duplicate review before acceptance.
+- Every draft includes an original statement, explicit input/output contract, constraints, two examples, progressive hints, editorial, complexity, starter-code contracts, reference solutions for Java/Python/C++/JavaScript, five testcase definitions, `learningPath`, and `interviewFocus`. The first two testcase definitions in each draft are public examples; the remaining three are hidden authoring definitions.
+- Learning-stage distribution: 15 FOUNDATION, 31 INTERMEDIATE, and 14 ADVANCED. Interview-priority distribution: 26 CORE, 20 COMMON, and 14 ADVANCED. CORE and COMMON independently exceed the 30% and further 20% policy floors.
+- Manually reconciled authoring defects found during review, including modular exponentiation and Tower of Hanoi expected outputs; combination/permutation examples and edge cases; Sudoku's row-string input contract and four-language parsers; graph path and rook-placement expectations; palindrome-partition Python result sequencing; minimum-parentheses-removal Java bookkeeping; nested string decoding; and the optimal worker-load example. These were content corrections only.
+- Current overall authoring total: 320 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50, Sorting 30/30, Recursion and Backtracking 60/60). Forty-seven packs contain 1,600 authored testcase definitions per language.
+- All six new packs remain USER_OWNED, DRAFT, NOT_PUBLISHED. Semantic duplicate, rights, editorial, and reference-solution review remain pending; no candidate has been accepted or published. Testcase definitions are authored content, not verified executions.
+- No validator, compiler, or testcase runner was invoked. Per the user's instruction, structural validation and solution execution remain deferred until the full 1,030-question authoring phase is complete. The next topic is Linked Lists (0/45).
