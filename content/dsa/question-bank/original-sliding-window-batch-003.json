@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sliding-window-batch-003",
+  "title": "Codivara Original Sliding Window Questions — Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored content."
+  },
+  "scope": {
+    "topic": "sliding-window",
+    "firstId": "CDA-SW-0011",
+    "lastId": "CDA-SW-0015",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 5,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SW-0011",
+      "slug": "longest-uniform-substring-after-k-replacements",
+      "title": "Longest Uniform Substring After at Most K Replacements",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an uppercase English string and integer k, find the maximum length of a substring that can be made of one repeated letter by replacing at most k characters. A replacement changes one character to any uppercase letter.",
+      "input": "First line: uppercase string s. Second line: integer k.",
+      "output": "Print the maximum achievable substring length.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "0 <= k <= |s|",
+        "s contains only A-Z"
+      ],
+      "examples": [
+        {
+          "input": "AABABBA\n1",
+          "output": "4",
+          "explanation": "Changing one character in 'AABA' or 'ABBA' creates a uniform substring of length four."
+        },
+        {
+          "input": "AAAA\n0",
+          "output": "4",
+          "explanation": "No replacements are needed."
+        }
+      ],
+      "hints": [
+        "Track the frequency of each letter in the current window.",
+        "A window is feasible when its length minus its most frequent letter count is at most k."
+      ],
+      "editorial": "Expand right and increment the new letter's frequency while tracking the largest frequency seen in the active scan. While windowLength-maxFrequency>k, remove the left character and advance left. Update the best length. The maintained maximum frequency may be stale after shrinking, but it remains an upper bound; this standard invariant does not cause an invalid best answer because any recorded feasible length has a real frequency at least the required threshold. O(n*26) if recomputing the maximum each step, or O(n) with a monotone historical maximum.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement sliding-window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement sliding-window invariant */ }",
+        "javascript": "function solve() { /* implement sliding-window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String a=s.nextLine();int k=Integer.parseInt(s.nextLine()),f[]=new int[26],l=0,m=0,b=0;for(int r=0;r<a.length();r++){m=Math.max(m,++f[a.charAt(r)-'A']);while(r-l+1-m>k)f[a.charAt(l++)-'A']--;b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "s=input().strip();k=int(input());f=[0]*26;l=m=b=0\nfor r,ch in enumerate(s):\n x=ord(ch)-65;f[x]+=1;m=max(m,f[x])\n while r-l+1-m>k:f[ord(s[l])-65]-=1;l+=1\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;int k;if(!getline(cin,s)||!(cin>>k))return 0;int f[26]={},l=0,m=0,b=0;for(int r=0;r<(int)s.size();r++){m=max(m,++f[s[r]-'A']);while(r-l+1-m>k)f[s[l++]-'A']--;b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').split(/\\r?\\n/),s=v[0]||'',k=Number(v[1]),f=Array(26).fill(0);let l=0,m=0,b=0;for(let r=0;r<s.length;r++){let x=s.charCodeAt(r)-65;f[x]++;m=Math.max(m,f[x]);while(r-l+1-m>k)f[s.charCodeAt(l++)-65]--;b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "frequency-array",
+        "replacement-budget",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "AABABBA\n1",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "AAAA\n0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ABCDE\n5",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ABAB\n0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "BAAA\n1",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-window",
+          "replacement-budget-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combines a variable window with a bounded replacement budget and a dominant-frequency invariant."
+      }
+    },
+    {
+      "id": "CDA-SW-0012",
+      "slug": "longest-ones-after-k-zero-flips",
+      "title": "Longest Run of Ones After at Most K Zero Flips",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given a binary array and non-negative k, find the maximum length of a contiguous segment that can contain all ones after flipping at most k zeroes to one.",
+      "input": "n k followed by n binary values.",
+      "output": "Print the maximum achievable segment length.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k <= n",
+        "A[i] is 0 or 1"
+      ],
+      "examples": [
+        {
+          "input": "11 2\n1 1 1 0 0 0 1 1 1 1 0",
+          "output": "6",
+          "explanation": "Flipping the two zeroes in [0,0,1,1,1,1] gives a run of six ones."
+        },
+        {
+          "input": "5 0\n1 0 1 1 1",
+          "output": "3",
+          "explanation": "Without flips, the longest existing run of ones has length three."
+        }
+      ],
+      "hints": [
+        "Count zeroes in the current window.",
+        "Shrink from the left while more than k zeroes remain."
+      ],
+      "editorial": "Expand right, adding one to zeroCount when A[right]==0. While zeroCount>k, remove the left value's zero contribution and increment left. The remaining window can be made all ones using at most k flips. Track the maximum width. Each index enters and leaves once: O(n) time and O(1) extra space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement sliding-window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement sliding-window invariant */ }",
+        "javascript": "function solve() { /* implement sliding-window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt(),l=0,c=0,b=0;int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();for(int r=0;r<n;r++){if(a[r]==0)c++;while(c>k)if(a[l++]==0)c--;b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=c=b=0\nfor r,x in enumerate(a):\n c+=x==0\n while c>k:c-=a[l]==0;l+=1\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,c=0,b=0;for(int r=0;r<n;r++){c+=(a[r]==0);while(c>k){c-=(a[l]==0);l++;}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),l=0,c=0,b=0;for(let r=0;r<n;r++){if(a[r]===0)c++;while(c>k){if(a[l++]===0)c--;}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "binary-array",
+        "flip-budget",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "11 2\n1 1 1 0 0 0 1 1 1 1 0",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n1 0 1 1 1",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n0 0 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 0\n0 0 0 0 0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 1\n1 0 1 0 1 1",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "at-most-k-violations",
+          "window-shrink"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Applies the at-most-K invalid-element pattern to binary arrays and a limited operation budget."
+      }
+    },
+    {
+      "id": "CDA-SW-0013",
+      "slug": "count-subarrays-with-at-most-k-distinct-values",
+      "title": "Count Subarrays With at Most K Distinct Values",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and non-negative k, count all non-empty contiguous subarrays containing at most k distinct values. Print zero when k is zero.",
+      "input": "n k followed by n integers.",
+      "output": "Print the count of qualifying subarrays.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 2 1 2 3",
+          "output": "12",
+          "explanation": "For each right endpoint, every suffix of the current valid window is valid; summing their counts gives twelve."
+        },
+        {
+          "input": "3 0\n1 1 1",
+          "output": "0",
+          "explanation": "Every non-empty subarray has at least one distinct value."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies and shrink until the distinct count is at most k.",
+        "For each right endpoint, add the current window length to the answer."
+      ],
+      "editorial": "Maintain a frequency map for [left,right]. Add A[right], update distinct when a new key appears, then shrink left while distinct>k, deleting keys at zero. After the window is valid, exactly right-left+1 non-empty subarrays ending at right are valid: each suffix is contained in this window. Sum that count using 64-bit arithmetic. O(n) expected time and O(n) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement sliding-window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement sliding-window invariant */ }",
+        "javascript": "function solve() { /* implement sliding-window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt(),l=0,d=0;long ans=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Map<Long,Integer>m=new HashMap<>();for(int r=0;r<n;r++){int c=m.getOrDefault(a[r],0);m.put(a[r],c+1);if(c==0)d++;while(d>k){long x=a[l++];int v=m.get(x)-1;if(v==0){m.remove(x);d--;}else m.put(x,v);}ans+=r-l+1;}System.out.println(ans);}}",
+        "python": "from collections import defaultdict\nn,k=map(int,input().split());a=list(map(int,input().split()));m=defaultdict(int);l=d=0;ans=0\nfor r,x in enumerate(a):\n m[x]+=1\n if m[x]==1:d+=1\n while d>k:\n  y=a[l];m[y]-=1;l+=1\n  if m[y]==0:d-=1;del m[y]\n ans+=r-l+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;unordered_map<long long,int>m;int l=0,d=0;long long ans=0;for(int r=0;r<n;r++){if(++m[a[r]]==1)d++;while(d>k){if(--m[a[l++]]==0)d--;}ans+=r-l+1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),m=new Map(),l=0,ans=0;for(let r=0;r<n;r++){m.set(a[r],(m.get(a[r])||0)+1);while(m.size>k){let x=a[l++],c=m.get(x)-1;if(c)m.set(x,c);else m.delete(x);}ans+=r-l+1;}console.log(ans);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "subarray-counting",
+        "at-most-k-distinct",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 1 2 3",
+          "output": "12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0\n1 1 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2 3 4",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n7 7 7 7 7",
+          "output": "15"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "count-by-right-endpoint",
+          "frequency-map"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces the key counting invariant: a valid window contributes its width in valid subarrays ending at the right edge."
+      }
+    },
+    {
+      "id": "CDA-SW-0014",
+      "slug": "count-subarrays-with-exactly-k-distinct-values",
+      "title": "Count Subarrays With Exactly K Distinct Values",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and positive integer k, count all non-empty contiguous subarrays containing exactly k distinct values.",
+      "input": "n k followed by n integers.",
+      "output": "Print the number of subarrays with exactly k distinct values.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 2 1 2 3",
+          "output": "7",
+          "explanation": "There are seven subarrays with exactly two distinct values."
+        },
+        {
+          "input": "4 1\n5 5 2 5",
+          "output": "6",
+          "explanation": "Six subarrays consist of only one distinct value."
+        }
+      ],
+      "hints": [
+        "Count subarrays with at most k distinct values.",
+        "Subtract the count with at most k-1 distinct values."
+      ],
+      "editorial": "Define F(k) as the number of subarrays with at most k distinct values. Every subarray with exactly k distinct values is counted by F(k) but not by F(k-1), so the answer is F(k)-F(k-1). Compute F using a frequency map and a variable window; after shrinking to validity, add right-left+1. Two linear passes give O(n) expected time and O(n) space. Use 64-bit result storage.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement sliding-window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement sliding-window invariant */ }",
+        "javascript": "function solve() { /* implement sliding-window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long[]a,int k){if(k<0)return 0;Map<Long,Integer>m=new HashMap<>();int l=0,d=0;long z=0;for(int r=0;r<a.length;r++){int c=m.getOrDefault(a[r],0);m.put(a[r],c+1);if(c==0)d++;while(d>k){long x=a[l++];int v=m.get(x)-1;if(v==0){m.remove(x);d--;}else m.put(x,v);}z+=r-l+1;}return z;}public static void main(String[]x){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,k)-f(a,k-1));}}",
+        "python": "from collections import defaultdict\ndef f(a,k):\n if k<0:return 0\n m=defaultdict(int);l=d=z=0\n for r,x in enumerate(a):\n  m[x]+=1\n  if m[x]==1:d+=1\n  while d>k:\n   y=a[l];m[y]-=1;l+=1\n   if m[y]==0:d-=1;del m[y]\n  z+=r-l+1\n return z\nn,k=map(int,input().split());a=list(map(int,input().split()));print(f(a,k)-f(a,k-1))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(vector<long long>&a,int k){if(k<0)return 0;unordered_map<long long,int>m;int l=0,d=0;long long z=0;for(int r=0;r<(int)a.size();r++){if(++m[a[r]]==1)d++;while(d>k){if(--m[a[l++]]==0)d--;}z+=r-l+1;}return z;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;cout<<f(a,k)-f(a,k-1)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2);function f(k){if(k<0)return 0;let m=new Map(),l=0,z=0;for(let r=0;r<n;r++){m.set(a[r],(m.get(a[r])||0)+1);while(m.size>k){let x=a[l++],c=m.get(x)-1;if(c)m.set(x,c);else m.delete(x);}z+=r-l+1;}return z;}console.log(f(k)-f(k-1));"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "subarray-counting",
+        "exactly-k-distinct",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 1 2 3",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n5 5 2 5",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n9",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2 3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2\n1 1 1 1 1",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "at-most-transformation",
+          "counting-difference"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Builds directly on the at-most-K subarray count and derives exact-K through a difference of monotone counts."
+      }
+    },
+    {
+      "id": "CDA-SW-0015",
+      "slug": "longest-window-with-at-most-k-odd-values",
+      "title": "Longest Subarray With at Most K Odd Values",
+      "topic": "sliding-window",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and non-negative k, find the maximum length of a contiguous subarray containing at most k odd values. Negative odd integers count as odd.",
+      "input": "n k followed by n integers.",
+      "output": "Print the maximum valid length.",
+      "constraints": [
+        "0 <= k <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 1\n2 3 4 5 6 8 9",
+          "output": "5",
+          "explanation": "The segment [4,5,6,8,9] contains two odd values, so it is not valid; [2,3,4,5,6] contains two as well. The longest valid segment with at most one odd is [6,8,9] of length three."
+        },
+        {
+          "input": "5 2\n1 2 4 6 3",
+          "output": "5",
+          "explanation": "The entire array contains exactly two odd values."
+        }
+      ],
+      "hints": [
+        "Treat odd values as violations of the window constraint.",
+        "Shrink while the odd counter exceeds k."
+      ],
+      "editorial": "Expand the right boundary and count odd values using x%2!=0, which works for negative odd integers as well. While oddCount>k, remove the left value's odd contribution and advance left. Update the maximum width. Every index enters and leaves once, so O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement sliding-window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement sliding-window invariant */ }",
+        "javascript": "function solve() { /* implement sliding-window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt(),l=0,c=0,b=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int r=0;r<n;r++){if(a[r]%2!=0)c++;while(c>k){if(a[l++]%2!=0)c--;}b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=c=b=0\nfor r,x in enumerate(a):\n c+=x%2!=0\n while c>k:c-=a[l]%2!=0;l+=1\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,c=0,b=0;for(int r=0;r<n;r++){c+=(a[r]%2!=0);while(c>k){c-=(a[l++]%2!=0);}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),l=0,c=0,b=0;for(let r=0;r<n;r++){if(Math.abs(a[r]%2)===1)c++;while(c>k){if(Math.abs(a[l++]%2)===1)c--;}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "at-most-k",
+        "parity",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 1\n2 3 4 5 6 8 9",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 4 6 3",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 0\n2 4 6 8",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n-1 -3 -5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-7",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bounded-violation-count",
+          "negative-modulo-awareness"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "A second elementary at-most-K constraint reinforces the generic expand/shrink invariant with parity."
+      }
+    }
+  ]
+}
