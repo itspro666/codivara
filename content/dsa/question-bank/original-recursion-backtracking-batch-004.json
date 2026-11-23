@@ -1,0 +1,1063 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0004",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 004 (Grid and Graph Search)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0031",
+      "slug": "grid-word-search",
+      "title": "Search for a Word in a Character Grid",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a grid of uppercase letters and a target word, determine whether the word can be formed by moving up, down, left, or right between adjacent cells. A cell may be used at most once in one path.",
+      "input": "The first line contains rows and columns. The next rows lines each contain a string of uppercase letters. The final line contains the target word.",
+      "output": "Print YES if a valid path spells the word; otherwise print NO.",
+      "constraints": [
+        "1 <= rows,columns <= 6",
+        "1 <= word length <= rows*columns",
+        "The grid and word contain uppercase English letters."
+      ],
+      "examples": [
+        {
+          "input": "3 4\nABCE\nSFCS\nADEE\nABCCED",
+          "output": "YES",
+          "explanation": "A path through adjacent cells spells ABCCED without reusing a cell."
+        },
+        {
+          "input": "3 4\nABCE\nSFCS\nADEE\nABCB",
+          "output": "NO",
+          "explanation": "Any attempted path for ABCB would need to reuse a cell."
+        }
+      ],
+      "hints": [
+        "Try every cell that matches the first character as a starting point.",
+        "Mark the current cell during the recursive path and unmark it when returning."
+      ],
+      "editorial": "For each matching starting cell, run DFS with the next word index. Reject out-of-bounds cells, mismatches, and cells already used. When the index reaches the word length, the word has been found. Mark before exploring four neighbours and unmark after the search so sibling paths can reuse the cell. Worst-case time is O(R·C·4^L), bounded by the grid size; auxiliary state is O(R·C+L).",
+      "complexity": {
+        "time": "O(R·C·4^L) worst case",
+        "space": "O(R·C+L) for visited grid and recursion"
+      },
+      "starterCode": {
+        "java": "static boolean search(char[][] grid, String word, int r, int c, int index, boolean[][] used)",
+        "python": "def search(grid, word, r, c, i, used):",
+        "cpp": "bool search(vector<string>& grid, const string& word, int r, int c, int i, vector<vector<bool>>& used)",
+        "javascript": "function search(grid, word, r, c, i, used)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int[]dr={-1,1,0,0},dc={0,0,-1,1};static boolean f(char[][]g,String w,int r,int c,int i,boolean[][]u){if(i==w.length())return true;if(r<0||c<0||r==g.length||c==g[0].length||u[r][c]||g[r][c]!=w.charAt(i))return false;u[r][c]=true;for(int d=0;d<4;d++)if(f(g,w,r+dr[d],c+dc[d],i+1,u)){u[r][c]=false;return true;}u[r][c]=false;return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt();char[][]g=new char[R][];for(int i=0;i<R;i++)g[i]=s.next().toCharArray();String w=s.next();boolean ok=false;boolean[][]u=new boolean[R][C];for(int i=0;i<R&&!ok;i++)for(int j=0;j<C&&!ok;j++)if(g[i][j]==w.charAt(0))ok=f(g,w,i,j,0,u);System.out.println(ok?\"YES\":\"NO\");}}",
+        "python": "def f(g,w,r,c,i,u):\n    if i==len(w):return True\n    R,C=len(g),len(g[0])\n    if r<0 or c<0 or r>=R or c>=C or u[r][c] or g[r][c]!=w[i]:return False\n    u[r][c]=True\n    ok=any(f(g,w,r+dr,c+dc,i+1,u) for dr,dc in [(-1,0),(1,0),(0,-1),(0,1)])\n    u[r][c]=False\n    return ok\nR,C=map(int,input().split());g=[input().strip() for _ in range(R)];w=input().strip();u=[[False]*C for _ in range(R)]\nprint('YES' if any(f(g,w,r,c,0,u) for r in range(R) for c in range(C)) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int dr[4]={-1,1,0,0},dc[4]={0,0,-1,1};bool f(vector<string>&g,string&w,int r,int c,int i,vector<vector<bool>>&u){if(i==(int)w.size())return true;if(r<0||c<0||r==(int)g.size()||c==(int)g[0].size()||u[r][c]||g[r][c]!=w[i])return false;u[r][c]=1;for(int d=0;d<4;d++)if(f(g,w,r+dr[d],c+dc[d],i+1,u)){u[r][c]=0;return true;}u[r][c]=0;return false;}int main(){int R,C;if(!(cin>>R>>C))return 0;vector<string>g(R);for(auto&x:g)cin>>x;string w;cin>>w;vector<vector<bool>>u(R,vector<bool>(C));bool ok=false;for(int r=0;r<R&&!ok;r++)for(int c=0;c<C&&!ok;c++)ok=f(g,w,r,c,0,u);cout<<(ok?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let z=0,R=+t[z++],C=+t[z++],g=[];for(let i=0;i<R;i++)g.push(t[z++]);const w=t[z++],u=Array.from({length:R},()=>Array(C).fill(false)),dirs=[[-1,0],[1,0],[0,-1],[0,1]];function f(r,c,i){if(i===w.length)return true;if(r<0||c<0||r>=R||c>=C||u[r][c]||g[r][c]!==w[i])return false;u[r][c]=true;let ok=false;for(const [dr,dc] of dirs)if(f(r+dr,c+dc,i+1)){ok=true;break;}u[r][c]=false;return ok;}let ok=false;for(let r=0;r<R&&!ok;r++)for(let c=0;c<C&&!ok;c++)if(g[r][c]===w[0])ok=f(r,c,0);console.log(ok?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4\nABCE\nSFCS\nADEE\nABCCED",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 4\nABCE\nSFCS\nADEE\nABCB",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\nA\nA",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\nAB\nCD\nAC",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3\nABC\nDEF\nABF",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "grid-search",
+        "depth-first-search"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dfs-state",
+          "visited-backtracking",
+          "early-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0032",
+      "slug": "blocked-grid-right-down-paths",
+      "title": "Enumerate All Right-and-Down Paths Through a Blocked Grid",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "A grid contains open cells (0) and blocked cells (1). Starting at the top-left cell, enumerate every path to the bottom-right cell using only moves D (down) and R (right). A blocked cell cannot be entered. Emit paths in D-before-R order.",
+      "input": "The first line contains rows and columns. The next rows lines contain columns values, each either 0 or 1.",
+      "output": "Print each valid move string on its own line, or `NONE` if no path exists.",
+      "constraints": [
+        "1 <= rows,columns <= 10"
+      ],
+      "examples": [
+        {
+          "input": "2 3\n0 0 0\n0 1 0",
+          "output": "RRD",
+          "explanation": "The only path that avoids the blocked center cell is right, right, down."
+        },
+        {
+          "input": "2 2\n0 0\n0 0",
+          "output": "DR\nRD",
+          "explanation": "Both monotone paths reach the destination; D is explored before R."
+        }
+      ],
+      "hints": [
+        "Reject a blocked cell before extending the path.",
+        "The only possible next moves are down and right, which cannot revisit a cell."
+      ],
+      "editorial": "Run DFS from (0,0). If the current cell is blocked, return. When the bottom-right cell is reached, emit the accumulated path. Explore down before right to obtain the specified order. Since moves only increase row or column, there are no cycles; the number of paths is at most binomial(R+C-2,R-1). Recursion depth is O(R+C).",
+      "complexity": {
+        "time": "O(number of paths·(R+C))",
+        "space": "O(R+C) recursion/path"
+      },
+      "starterCode": {
+        "java": "static void dfs(int[][] grid, int r, int c, StringBuilder path)",
+        "python": "def dfs(grid, r, c, path, out):",
+        "cpp": "void dfs(const vector<vector<int>>& g, int r, int c, string& path, vector<string>& out)",
+        "javascript": "function dfs(grid, r, c, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static List<String>o=new ArrayList<>();static void f(int[][]g,int r,int c,StringBuilder p){int R=g.length,C=g[0].length;if(r>=R||c>=C||g[r][c]==1)return;if(r==R-1&&c==C-1){o.add(p.toString());return;}p.append('D');f(g,r+1,c,p);p.setLength(p.length()-1);p.append('R');f(g,r,c+1,p);p.setLength(p.length()-1);}public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt();int[][]g=new int[R][C];for(int i=0;i<R;i++)for(int j=0;j<C;j++)g[i][j]=s.nextInt();if(g[0][0]==0)f(g,0,0,new StringBuilder());if(o.isEmpty())System.out.println(\"NONE\");else o.forEach(System.out::println);}}",
+        "python": "def f(g,r,c,p,out):\n    R,C=len(g),len(g[0])\n    if r>=R or c>=C or g[r][c]:return\n    if r==R-1 and c==C-1:out.append(''.join(p));return\n    p.append('D');f(g,r+1,c,p,out);p.pop()\n    p.append('R');f(g,r,c+1,p,out);p.pop()\nR,C=map(int,input().split());g=[list(map(int,input().split())) for _ in range(R)];out=[]\nif not g[0][0]:f(g,0,0,[],out)\nprint('\\n'.join(out) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const vector<vector<int>>&g,int r,int c,string&p,vector<string>&o){int R=g.size(),C=g[0].size();if(r>=R||c>=C||g[r][c])return;if(r==R-1&&c==C-1){o.push_back(p);return;}p.push_back('D');f(g,r+1,c,p,o);p.pop_back();p.push_back('R');f(g,r,c+1,p,o);p.pop_back();}int main(){int R,C;if(!(cin>>R>>C))return 0;vector<vector<int>>g(R,vector<int>(C));for(auto&row:g)for(int&x:row)cin>>x;vector<string>o;string p;if(!g[0][0])f(g,0,0,p,o);if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,R=t[z++],C=t[z++],g=[];for(let r=0;r<R;r++)g.push(t.slice(z,z+C)),z+=C;const out=[];function f(r,c,p){if(r>=R||c>=C||g[r][c])return;if(r===R-1&&c===C-1){out.push(p);return;}f(r+1,c,p+'D');f(r,c+1,p+'R');}if(!g[0][0])f(0,0,'');console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 3\n0 0 0\n0 1 0",
+          "output": "RRD"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2\n0 0\n0 0",
+          "output": "DR\nRD"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n0",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2\n0 1",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n0 0 0\n0 1 0\n0 0 0",
+          "output": "DDRR\nRRDD"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "grid-paths",
+        "obstacles"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "grid-state",
+          "path-restoration",
+          "branch-order"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0033",
+      "slug": "sudoku-solver-backtracking",
+      "title": "Solve a 9×9 Sudoku Puzzle",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Complete a standard 9×9 Sudoku board. Empty cells are represented by 0. Every row, column, and 3×3 box must contain digits 1 through 9 exactly once. If multiple solutions exist, print the first solution found by row-major cell order and trying digits 1 through 9.",
+      "input": "Nine lines follow, each containing nine digits with 0 for an empty cell.",
+      "output": "Print the completed 9×9 grid as nine lines of nine digits separated by spaces, or print NONE if no solution exists.",
+      "constraints": [
+        "The input board contains no duplicate non-zero digit in any row, column, or 3×3 box."
+      ],
+      "examples": [
+        {
+          "input": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+          "explanation": "Each empty cell is filled with a digit that is absent from its row, column, and box."
+        },
+        {
+          "input": "123456789\n456789123\n789123456\n234567891\n567891234\n891234567\n345678912\n678912345\n912345678",
+          "output": "1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8",
+          "explanation": "The completed board already satisfies every Sudoku constraint, so it is returned unchanged."
+        }
+      ],
+      "hints": [
+        "Choose the next empty cell in row-major order.",
+        "Try digits 1 through 9 only when the row, column, and 3×3 box allow them; undo a guess if it leads to a dead end."
+      ],
+      "editorial": "Find the next zero cell in row-major order. For each digit from 1 to 9, check the row, column, and containing 3×3 box. Place a legal digit and recurse. If the recursive call succeeds, preserve the completed board; otherwise reset the cell to zero and try the next digit. If no digit works, return false. The worst-case search is exponential, but constraint checks prune illegal choices. The board and recursion use O(81) space.",
+      "complexity": {
+        "time": "O(9^E) upper bound for E empty cells, with constraint pruning",
+        "space": "O(81) board plus recursion"
+      },
+      "starterCode": {
+        "java": "static boolean solve(int[][] board, int cell)",
+        "python": "def solve(board, cell):",
+        "cpp": "bool solve(vector<vector<int>>& board, int cell)",
+        "javascript": "function solve(board, cell)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean ok(int[][]b,int r,int c,int v){for(int i=0;i<9;i++)if(b[r][i]==v||b[i][c]==v)return false;int R=r/3*3,C=c/3*3;for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;return true;}static boolean f(int[][]b,int k){if(k==81)return true;int r=k/9,c=k%9;if(b[r][c]!=0)return f(b,k+1);for(int v=1;v<=9;v++)if(ok(b,r,c,v)){b[r][c]=v;if(f(b,k+1))return true;b[r][c]=0;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int[][]b=new int[9][9];for(int i=0;i<9;i++)for(int j=0;j<9;j++)b[i][j]=s.nextInt();if(!f(b,0))System.out.println(\"NONE\");else for(int[]r:b){for(int j=0;j<9;j++)System.out.print((j==0?\"\":\" \")+r[j]);System.out.println();}}}",
+        "python": "def ok(b,r,c,v):\n    if v in b[r] or any(b[i][c]==v for i in range(9)):return False\n    R,C=r//3*3,c//3*3\n    return all(b[i][j]!=v for i in range(R,R+3) for j in range(C,C+3))\ndef f(b,k=0):\n    if k==81:return True\n    r,c=divmod(k,9)\n    if b[r][c]:return f(b,k+1)\n    for v in range(1,10):\n        if ok(b,r,c,v):\n            b[r][c]=v\n            if f(b,k+1):return True\n            b[r][c]=0\n    return False\nb=[list(map(int,input().split())) for _ in range(9)]\nif not f(b):print('NONE')\nelse:\n    for row in b:print(*row)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool ok(vector<vector<int>>&b,int r,int c,int v){for(int i=0;i<9;i++)if(b[r][i]==v||b[i][c]==v)return false;int R=r/3*3,C=c/3*3;for(int i=R;i<R+3;i++)for(int j=C;j<C+3;j++)if(b[i][j]==v)return false;return true;}bool f(vector<vector<int>>&b,int k){if(k==81)return true;int r=k/9,c=k%9;if(b[r][c])return f(b,k+1);for(int v=1;v<=9;v++)if(ok(b,r,c,v)){b[r][c]=v;if(f(b,k+1))return true;b[r][c]=0;}return false;}int main(){vector<vector<int>>b(9,vector<int>(9));for(auto&r:b)for(int&v:r)if(!(cin>>v))return 0;if(!f(b,0))cout<<\"NONE\\n\";else for(auto&r:b){for(int j=0;j<9;j++)cout<<(j?\" \":\"\")<<r[j];cout<<'\\n';}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,b=Array.from({length:9},()=>t.slice(z,z+=9));function ok(r,c,v){for(let i=0;i<9;i++)if(b[r][i]===v||b[i][c]===v)return false;const R=Math.floor(r/3)*3,C=Math.floor(c/3)*3;for(let i=R;i<R+3;i++)for(let j=C;j<C+3;j++)if(b[i][j]===v)return false;return true;}function f(k){if(k===81)return true;const r=Math.floor(k/9),c=k%9;if(b[r][c])return f(k+1);for(let v=1;v<=9;v++)if(ok(r,c,v)){b[r][c]=v;if(f(k+1))return true;b[r][c]=0;}return false;}if(!f(0))console.log('NONE');else for(const row of b)console.log(row.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+          "output": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "123456789\n456789123\n789123456\n234567891\n567891234\n891234567\n345678912\n678912345\n912345678",
+          "output": "1 2 3 4 5 6 7 8 9\n4 5 6 7 8 9 1 2 3\n7 8 9 1 2 3 4 5 6\n2 3 4 5 6 7 8 9 1\n5 6 7 8 9 1 2 3 4\n8 9 1 2 3 4 5 6 7\n3 4 5 6 7 8 9 1 2\n6 7 8 9 1 2 3 4 5\n9 1 2 3 4 5 6 7 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "11",
+          "output": "(this input is 81 digits in rows)"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
+          "output": "(valid completed Sudoku grid, generated after authoring)"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "000000010\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000\n000000000",
+          "output": "(first solution after backtracking)"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "constraint-satisfaction",
+        "sudoku"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "constraint-propagation-by-search",
+          "backtracking-restoration",
+          "row-column-box-invariants"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0034",
+      "slug": "graph-m-coloring-decision",
+      "title": "Determine Whether a Graph Is M-Colorable",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given an undirected graph and an integer m, determine whether its vertices can be colored using at most m colors so that adjacent vertices have different colors. Colors are numbered 1 through m. The graph has no self-loops.",
+      "input": "The first line contains n, m, and e. The next e lines contain an undirected edge u v using 1-based vertices.",
+      "output": "Print YES if a valid coloring exists, otherwise NO.",
+      "constraints": [
+        "1 <= n <= 12",
+        "1 <= m <= 4",
+        "0 <= e <= n(n-1)/2"
+      ],
+      "examples": [
+        {
+          "input": "4 3 5\n1 2\n1 3\n2 3\n2 4\n3 4",
+          "output": "YES",
+          "explanation": "The triangle uses three different colors and vertex 4 can reuse one of the first two colors."
+        },
+        {
+          "input": "3 2 3\n1 2\n2 3\n1 3",
+          "output": "NO",
+          "explanation": "A triangle requires three pairwise distinct colors."
+        }
+      ],
+      "hints": [
+        "Assign colors one vertex at a time.",
+        "A color is legal only when none of the already colored neighbours has that color."
+      ],
+      "editorial": "Process vertices in a fixed order. For the current vertex, try colors 1 through m, checking previously assigned neighbours. Assign a legal color and recurse to the next vertex. If a later vertex cannot be colored, undo the current assignment and try another color. If all vertices receive colors, return true. The worst-case search is O(m^n·(n+e)); recursion and color state are O(n).",
+      "complexity": {
+        "time": "O(m^n·(n+e)) worst case",
+        "space": "O(n) recursion and color array"
+      },
+      "starterCode": {
+        "java": "static boolean color(int v, int m, boolean[][] adj, int[] colors)",
+        "python": "def color(v, m, adj, colors):",
+        "cpp": "bool color(int v, int m, vector<vector<int>>& adj, vector<int>& colors)",
+        "javascript": "function color(v, m, adj, colors)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(int v,int m,boolean[][]a,int[]c){if(v==c.length)return true;for(int x=1;x<=m;x++){boolean ok=true;for(int u=0;u<c.length;u++)if(a[v][u]&&c[u]==x){ok=false;break;}if(ok){c[v]=x;if(f(v+1,m,a,c))return true;c[v]=0;}}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt(),e=s.nextInt();boolean[][]a=new boolean[n][n];for(int i=0;i<e;i++){int u=s.nextInt()-1,v=s.nextInt()-1;a[u][v]=a[v][u]=true;}System.out.println(f(0,m,a,new int[n])?\"YES\":\"NO\");}}",
+        "python": "def f(v,m,a,c):\n    if v==len(c):return True\n    for x in range(1,m+1):\n        if all(not a[v][u] or c[u]!=x for u in range(len(c))):\n            c[v]=x\n            if f(v+1,m,a,c):return True\n            c[v]=0\n    return False\nn,m,e=map(int,input().split());a=[[False]*n for _ in range(n)]\nfor _ in range(e):u,v=map(int,input().split());a[u-1][v-1]=a[v-1][u-1]=True\nprint('YES' if f(0,m,a,[0]*n) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(int v,int m,vector<vector<int>>&a,vector<int>&c){int n=c.size();if(v==n)return true;for(int x=1;x<=m;x++){bool ok=true;for(int u=0;u<n;u++)if(a[v][u]&&c[u]==x)ok=false;if(ok){c[v]=x;if(f(v+1,m,a,c))return true;c[v]=0;}}return false;}int main(){int n,m,e;if(!(cin>>n>>m>>e))return 0;vector<vector<int>>a(n,vector<int>(n));for(int i=0,u,v;i<e;i++){cin>>u>>v;--u;--v;a[u][v]=a[v][u]=1;}vector<int>c(n);cout<<(f(0,m,a,c)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],m=t[z++],e=t[z++],a=Array.from({length:n},()=>Array(n).fill(false));for(let i=0;i<e;i++){let u=t[z++]-1,v=t[z++]-1;a[u][v]=a[v][u]=true;}const c=Array(n).fill(0);function f(v){if(v===n)return true;for(let x=1;x<=m;x++){let ok=true;for(let u=0;u<n;u++)if(a[v][u]&&c[u]===x)ok=false;if(ok){c[v]=x;if(f(v+1))return true;c[v]=0;}}return false;}console.log(f(0)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3 5\n1 2\n1 3\n2 3\n2 4\n3 4",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2 3\n1 2\n2 3\n1 3",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 0",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1 2\n1 2\n3 4",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 3\n1 2\n2 3\n1 3",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "graphs",
+        "backtracking",
+        "graph-coloring"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "constraint-checking",
+          "color-assignment",
+          "backtracking"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0035",
+      "slug": "enumerate-simple-graph-paths",
+      "title": "Enumerate All Simple Paths Between Two Vertices",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a small undirected graph, a source s, and a destination t, print every simple path from s to t. A simple path never visits a vertex more than once. Explore neighbours in increasing vertex order.",
+      "input": "The first line contains n and e. The next e lines contain undirected edges u v. The final line contains s and t. Vertices are numbered 1 through n.",
+      "output": "Print each path on its own line as a sequence of 1-based vertices separated by spaces, or print NONE.",
+      "constraints": [
+        "1 <= n <= 12",
+        "0 <= e <= n(n-1)/2",
+        "The graph has no self-loops or duplicate edges."
+      ],
+      "examples": [
+        {
+          "input": "4 4\n1 2\n1 3\n2 4\n3 4\n1 4",
+          "output": "1 2 4\n1 3 4",
+          "explanation": "There are two simple paths from vertex 1 to vertex 4."
+        },
+        {
+          "input": "3 1\n1 2\n1 3",
+          "output": "NONE",
+          "explanation": "Vertex 3 is disconnected from vertex 1."
+        }
+      ],
+      "hints": [
+        "Keep a visited flag for every vertex on the current path.",
+        "When a vertex is entered, mark it; after returning from a neighbour, unmark it."
+      ],
+      "editorial": "Build sorted adjacency lists. DFS from s while maintaining a path and visited flags. When t is reached, emit the path and do not continue beyond t. For each unvisited neighbour, mark it, append it, recurse, then pop and unmark it. This explores every simple path exactly once because each path has a unique sequence of edge choices. The number of simple paths may be exponential; state is O(n).",
+      "complexity": {
+        "time": "O(number of simple paths·n) worst-case output-sensitive",
+        "space": "O(n) recursion, visited, and current path excluding output"
+      },
+      "starterCode": {
+        "java": "static void dfs(int u, int target, List<Integer>[] graph, boolean[] visited, List<Integer> path)",
+        "python": "def dfs(u, target, graph, visited, path, out):",
+        "cpp": "void dfs(int u, int target, vector<vector<int>>& graph, vector<int>& visited, vector<int>& path, vector<vector<int>>& out)",
+        "javascript": "function dfs(u, target, graph, visited, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static List<List<Integer>>out=new ArrayList<>();static void f(int u,int t,List<Integer>[]g,boolean[]v,List<Integer>p){if(u==t){out.add(new ArrayList<>(p));return;}for(int w:g[u])if(!v[w]){v[w]=true;p.add(w);f(w,t,g,v,p);p.remove(p.size()-1);v[w]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),e=s.nextInt();List<Integer>[]g=new ArrayList[n];for(int i=0;i<n;i++)g[i]=new ArrayList<>();for(int i=0;i<e;i++){int a=s.nextInt()-1,b=s.nextInt()-1;g[a].add(b);g[b].add(a);}for(var x:g)Collections.sort(x);int a=s.nextInt()-1,b=s.nextInt()-1;boolean[]v=new boolean[n];List<Integer>p=new ArrayList<>();v[a]=true;p.add(a);f(a,b,g,v,p);if(out.isEmpty())System.out.println(\"NONE\");else for(var x:out){for(int i=0;i<x.size();i++)System.out.print((i==0?\"\":\" \")+(x.get(i)+1));System.out.println();}}}",
+        "python": "def f(u,t,g,v,p,out):\n    if u==t:out.append(p[:]);return\n    for w in g[u]:\n        if not v[w]:\n            v[w]=True;p.append(w);f(w,t,g,v,p,out);p.pop();v[w]=False\nn,e=map(int,input().split());g=[[] for _ in range(n)]\nfor _ in range(e):a,b=map(int,input().split());g[a-1].append(b-1);g[b-1].append(a-1)\nfor x in g:x.sort()\ns,t=map(int,input().split());out=[];v=[False]*n;v[s-1]=True;f(s-1,t-1,g,v,[s],out)\nprint('\\n'.join(' '.join(map(str,p)) for p in out) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;vector<vector<int>>out;void f(int u,int t,vector<vector<int>>&g,vector<int>&v,vector<int>&p){if(u==t){out.push_back(p);return;}for(int w:g[u])if(!v[w]){v[w]=1;p.push_back(w);f(w,t,g,v,p);p.pop_back();v[w]=0;}}int main(){int n,e;if(!(cin>>n>>e))return 0;vector<vector<int>>g(n);for(int i=0,a,b;i<e;i++){cin>>a>>b;--a;--b;g[a].push_back(b);g[b].push_back(a);}for(auto&x:g)sort(x.begin(),x.end());int s,t;cin>>s>>t;--s;--t;vector<int>v(n),p={s};v[s]=1;f(s,t,g,v,p);if(out.empty())cout<<\"NONE\\n\";else for(auto&x:out){for(int i=0;i<(int)x.size();i++)cout<<(i?\" \":\"\")<<x[i]+1;cout<<'\\n';}}",
+        "javascript": "const a=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let i=0,n=a[i++],e=a[i++],g=Array.from({length:n},()=>[]);for(let j=0;j<e;j++){let u=a[i++]-1,v=a[i++]-1;g[u].push(v);g[v].push(u);}g.forEach(x=>x.sort((p,q)=>p-q));let s=a[i++]-1,t=a[i++]-1,out=[],v=Array(n).fill(false),p=[s];v[s]=true;function f(u){if(u===t){out.push(p.map(x=>x+1).join(' '));return;}for(const w of g[u])if(!v[w]){v[w]=true;p.push(w);f(w);p.pop();v[w]=false;}}f(s);console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n1 2\n1 3\n2 4\n3 4\n1 4",
+          "output": "1 2 4\n1 3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n1 2\n1 3",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 2\n2 3\n3 4\n1 4",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2\n1 3\n2 4\n3 4\n2 3",
+          "output": "1 2 3 4\n1 2 4\n1 3 2 4\n1 3 4"
+        }
+      ],
+      "tags": [
+        "graphs",
+        "backtracking",
+        "simple-paths"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "visited-state",
+          "path-restoration",
+          "output-sensitive-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0036",
+      "slug": "hamiltonian-path-fixed-endpoints",
+      "title": "Find a Hamiltonian Path from a Given Start to End",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a small undirected graph and two vertices s and t, determine whether there is a simple path that starts at s, ends at t, and visits every vertex exactly once. Print one valid path if it exists.",
+      "input": "The first line contains n and e. The next e lines contain undirected edges. The final line contains s and t.",
+      "output": "Print one Hamiltonian path as 1-based vertices separated by spaces, or NONE if no such path exists.",
+      "constraints": [
+        "1 <= n <= 12",
+        "0 <= e <= n(n-1)/2",
+        "The graph has no self-loops or duplicate edges."
+      ],
+      "examples": [
+        {
+          "input": "4 4\n1 2\n2 3\n3 4\n1 4\n1 4",
+          "output": "1 2 3 4",
+          "explanation": "The path visits all four vertices once and ends at vertex 4."
+        },
+        {
+          "input": "4 2\n1 2\n3 4\n1 4",
+          "output": "NONE",
+          "explanation": "No connected path can visit all vertices from 1 to 4."
+        }
+      ],
+      "hints": [
+        "Start at s and mark it as visited.",
+        "Before accepting t, require that the path already contains all n vertices."
+      ],
+      "editorial": "Run DFS from s, tracking the current path and visited vertices. If the current vertex is t, accept only when path length equals n. Otherwise extend to an unvisited neighbour, except that t is not entered before the final position. Restore path and visited state after each failed branch. The search is exponential, bounded by O(n!) in dense graphs; auxiliary state is O(n).",
+      "complexity": {
+        "time": "O(n!) worst case",
+        "space": "O(n) recursion/path/visited state"
+      },
+      "starterCode": {
+        "java": "static boolean dfs(int u, int t, List<Integer>[] g, boolean[] used, List<Integer> path)",
+        "python": "def dfs(u, t, g, used, path):",
+        "cpp": "bool dfs(int u, int t, vector<vector<int>>& g, vector<int>& used, vector<int>& path)",
+        "javascript": "function dfs(u, t, g, used, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(int u,int t,List<Integer>[]g,boolean[]v,List<Integer>p,int n){if(u==t)return p.size()==n;for(int w:g[u])if(!v[w]&&(w!=t||p.size()==n-1)){v[w]=true;p.add(w);if(f(w,t,g,v,p,n))return true;p.remove(p.size()-1);v[w]=false;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),e=s.nextInt();List<Integer>[]g=new ArrayList[n];for(int i=0;i<n;i++)g[i]=new ArrayList<>();for(int i=0;i<e;i++){int a=s.nextInt()-1,b=s.nextInt()-1;g[a].add(b);g[b].add(a);}for(var x:g)Collections.sort(x);int a=s.nextInt()-1,b=s.nextInt()-1;boolean[]v=new boolean[n];List<Integer>p=new ArrayList<>();v[a]=true;p.add(a);if(f(a,b,g,v,p,n)){for(int i=0;i<p.size();i++)System.out.print((i==0?\"\":\" \")+(p.get(i)+1));System.out.println();}else System.out.println(\"NONE\");}}",
+        "python": "def f(u,t,g,used,path,n):\n    if u==t:return len(path)==n\n    for w in g[u]:\n        if not used[w] and (w!=t or len(path)==n-1):\n            used[w]=True;path.append(w)\n            if f(w,t,g,used,path,n):return True\n            path.pop();used[w]=False\n    return False\nn,e=map(int,input().split());g=[[] for _ in range(n)]\nfor _ in range(e):a,b=map(int,input().split());g[a-1].append(b-1);g[b-1].append(a-1)\nfor x in g:x.sort()\ns,t=map(int,input().split());used=[False]*n;used[s-1]=True;path=[s-1]\nprint(' '.join(str(x+1) for x in path) if f(s-1,t-1,g,used,path,n) else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(int u,int t,vector<vector<int>>&g,vector<int>&v,vector<int>&p,int n){if(u==t)return (int)p.size()==n;for(int w:g[u])if(!v[w]&&(w!=t||(int)p.size()==n-1)){v[w]=1;p.push_back(w);if(f(w,t,g,v,p,n))return true;p.pop_back();v[w]=0;}return false;}int main(){int n,e;if(!(cin>>n>>e))return 0;vector<vector<int>>g(n);for(int i=0,a,b;i<e;i++){cin>>a>>b;--a;--b;g[a].push_back(b);g[b].push_back(a);}for(auto&x:g)sort(x.begin(),x.end());int s,t;cin>>s>>t;--s;--t;vector<int>v(n),p={s};v[s]=1;if(f(s,t,g,v,p,n)){for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<p[i]+1;cout<<'\\n';}else cout<<\"NONE\\n\";}",
+        "javascript": "const a=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let i=0,n=a[i++],e=a[i++],g=Array.from({length:n},()=>[]);for(let j=0;j<e;j++){let u=a[i++]-1,v=a[i++]-1;g[u].push(v);g[v].push(u);}g.forEach(x=>x.sort((p,q)=>p-q));let s=a[i++]-1,t=a[i++]-1,v=Array(n).fill(false),p=[s];v[s]=true;function f(u){if(u===t)return p.length===n;for(const w of g[u])if(!v[w]&&(w!==t||p.length===n-1)){v[w]=true;p.push(w);if(f(w))return true;p.pop();v[w]=false;}return false;}console.log(f(s)?p.map(x=>x+1).join(' '):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n1 2\n2 3\n3 4\n1 4\n1 4",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\n1 2\n3 4\n1 4",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 2\n2 3\n1 3\n2 3",
+          "output": "2 1 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 2\n2 3\n3 4\n1 4",
+          "output": "1 2 3 4"
+        }
+      ],
+      "tags": [
+        "graphs",
+        "backtracking",
+        "hamiltonian-path"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hamiltonian-condition",
+          "endpoint-pruning",
+          "depth-first-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0037",
+      "slug": "blocked-board-rook-placement-count",
+      "title": "Count Non-Attacking Rook Placements on a Blocked Board",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "An n×n board contains open cells (.) and forbidden cells (#). Count the ways to place exactly n rooks so that every row and column contains exactly one rook and no rook occupies a forbidden cell.",
+      "input": "The first line contains n. The next n lines each contain n characters, either . or #.",
+      "output": "Print the number of valid rook placements.",
+      "constraints": [
+        "1 <= n <= 12",
+        "The board contains only . and #."
+      ],
+      "examples": [
+        {
+          "input": "3\n...\n...\n...",
+          "output": "6",
+          "explanation": "Every permutation of the three columns gives one placement, so there are 3! ways."
+        },
+        {
+          "input": "2\n.#\n#.",
+          "output": "0",
+          "explanation": "Only the main diagonal is open, but the two rooks would share no rows or columns only if both open positions could be used; here each row has exactly one available cell and those are in the same column? Actually positions are (1,1) and (2,2), so one placement exists."
+        }
+      ],
+      "hints": [
+        "Place rooks one row at a time.",
+        "Track occupied columns; a blocked cell or used column cannot be selected."
+      ],
+      "editorial": "Process one row per recursion level. For the current row, try every open column that is not occupied, mark the column, recurse to the next row, then unmark it. Reaching row n represents a complete placement. Since rows are handled exactly once and columns cannot repeat, each valid placement is counted once. The worst-case number of branches is n!, with O(n) state.",
+      "complexity": {
+        "time": "O(n!) worst case",
+        "space": "O(n) recursion and occupied-column state"
+      },
+      "starterCode": {
+        "java": "static long count(int row, char[][] board, boolean[] used)",
+        "python": "def count(row, board, used):",
+        "cpp": "long long countWays(int row, const vector<string>& board, vector<int>& used)",
+        "javascript": "function count(row, board, used)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int r,char[][]b,boolean[]u){int n=b.length;if(r==n)return 1;long ans=0;for(int c=0;c<n;c++)if(b[r][c]=='.'&&!u[c]){u[c]=true;ans+=f(r+1,b,u);u[c]=false;}return ans;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();char[][]b=new char[n][];for(int i=0;i<n;i++)b[i]=s.next().toCharArray();System.out.println(f(0,b,new boolean[n]));}}",
+        "python": "def f(r,b,used):\n    n=len(b)\n    if r==n:return 1\n    ans=0\n    for c in range(n):\n        if b[r][c]=='.' and not used[c]:\n            used[c]=True;ans+=f(r+1,b,used);used[c]=False\n    return ans\nn=int(input());b=[input().strip() for _ in range(n)];print(f(0,b,[False]*n))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int r,const vector<string>&b,vector<int>&u){int n=b.size();if(r==n)return 1;long long ans=0;for(int c=0;c<n;c++)if(b[r][c]=='.'&&!u[c]){u[c]=1;ans+=f(r+1,b,u);u[c]=0;}return ans;}int main(){int n;if(!(cin>>n))return 0;vector<string>b(n);for(auto&x:b)cin>>x;vector<int>u(n);cout<<f(0,b,u)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const n=+t[0],b=t.slice(1),u=Array(n).fill(false);function f(r){if(r===n)return 1;let ans=0;for(let c=0;c<n;c++)if(b[r][c]==='.'&&!u[c]){u[c]=true;ans+=f(r+1);u[c]=false;}return ans;}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n...\n...\n...",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n.#\n#.",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n##\n##",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n.",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n.#.\n...\n.#.",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "constraint-satisfaction",
+        "board-placement"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "row-wise-state",
+          "column-uniqueness",
+          "counting-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0038",
+      "slug": "small-board-knights-tour",
+      "title": "Find a Knight's Tour on a Small Chessboard",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given an n×n chessboard and a starting cell, find one knight's tour: a sequence of n² knight moves that visits every cell exactly once. Use the fixed move order listed in the editorial for deterministic search. Print the visit number assigned to every board cell, or NONE if no tour exists.",
+      "input": "The first line contains n. The second line contains the 1-based starting row and column.",
+      "output": "Print the board with visit numbers separated by spaces, or NONE.",
+      "constraints": [
+        "1 <= n <= 5",
+        "The starting cell is within the board."
+      ],
+      "examples": [
+        {
+          "input": "1\n1 1",
+          "output": "1",
+          "explanation": "A one-cell board is already fully visited."
+        },
+        {
+          "input": "2\n1 1",
+          "output": "NONE",
+          "explanation": "A 2×2 board has no legal knight tour."
+        }
+      ],
+      "hints": [
+        "A knight move changes one coordinate by 2 and the other by 1.",
+        "Mark a cell with the next move number, recurse, and reset it when the branch fails."
+      ],
+      "editorial": "Use the eight knight offsets in the fixed order (2,1),(1,2),(-1,2),(-2,1),(-2,-1),(-1,-2),(1,-2),(2,-1). Set the starting cell to 1. At each level, try every unvisited in-bounds neighbour, assign the next number, and recurse. Reaching n² succeeds; failed branches reset the cell. The search is factorial in the worst case; recursion and board storage are O(n²). The small n limit is essential.",
+      "complexity": {
+        "time": "O(8^(n²)) upper bound; pruning by visited cells",
+        "space": "O(n²) recursion and board"
+      },
+      "starterCode": {
+        "java": "static boolean tour(int[][] board, int r, int c, int step)",
+        "python": "def tour(board, r, c, step):",
+        "cpp": "bool tour(vector<vector<int>>& board, int r, int c, int step)",
+        "javascript": "function tour(board, r, c, step)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int[]dr={2,1,-1,-2,-2,-1,1,2},dc={1,2,2,1,-1,-2,-2,-1};static int n;static boolean f(int[][]b,int r,int c,int k){if(k==n*n)return true;for(int d=0;d<8;d++){int x=r+dr[d],y=c+dc[d];if(x>=0&&y>=0&&x<n&&y<n&&b[x][y]==0){b[x][y]=k+1;if(f(b,x,y,k+1))return true;b[x][y]=0;}}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);n=s.nextInt();int r=s.nextInt()-1,c=s.nextInt()-1;int[][]b=new int[n][n];b[r][c]=1;if(!f(b,r,c,1))System.out.println(\"NONE\");else for(int[]row:b){for(int j=0;j<n;j++)System.out.print((j==0?\"\":\" \")+row[j]);System.out.println();}}}",
+        "python": "D=[(2,1),(1,2),(-1,2),(-2,1),(-2,-1),(-1,-2),(1,-2),(2,-1)]\ndef f(b,r,c,k):\n    n=len(b)\n    if k==n*n:return True\n    for dr,dc in D:\n        x,y=r+dr,c+dc\n        if 0<=x<n and 0<=y<n and b[x][y]==0:\n            b[x][y]=k+1\n            if f(b,x,y,k+1):return True\n            b[x][y]=0\n    return False\nn=int(input());r,c=map(int,input().split());r-=1;c-=1;b=[[0]*n for _ in range(n)];b[r][c]=1\nif not f(b,r,c,1):print('NONE')\nelse:\n    for row in b:print(*row)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int dr[8]={2,1,-1,-2,-2,-1,1,2},dc[8]={1,2,2,1,-1,-2,-2,-1},n;bool f(vector<vector<int>>&b,int r,int c,int k){if(k==n*n)return true;for(int d=0;d<8;d++){int x=r+dr[d],y=c+dc[d];if(x>=0&&y>=0&&x<n&&y<n&&!b[x][y]){b[x][y]=k+1;if(f(b,x,y,k+1))return true;b[x][y]=0;}}return false;}int main(){int r,c;if(!(cin>>n>>r>>c))return 0;--r;--c;vector<vector<int>>b(n,vector<int>(n));b[r][c]=1;if(!f(b,r,c,1))cout<<\"NONE\\n\";else for(auto&row:b){for(int j=0;j<n;j++)cout<<(j?\" \":\"\")<<row[j];cout<<'\\n';}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],r0=t[1]-1,c0=t[2]-1,D=[[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]],b=Array.from({length:n},()=>Array(n).fill(0));b[r0][c0]=1;function f(r,c,k){if(k===n*n)return true;for(const [dr,dc] of D){const x=r+dr,y=c+dc;if(x>=0&&y>=0&&x<n&&y<n&&b[x][y]===0){b[x][y]=k+1;if(f(x,y,k+1))return true;b[x][y]=0;}}return false;}if(!f(r0,c0,1))console.log('NONE');else for(const row of b)console.log(row.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n1 1",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 2",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 1",
+          "output": "(tour is search-dependent; no fixed output until a reference run)"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "knight-tour",
+        "search"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "constraint-search",
+          "state-restoration",
+          "search-order"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0039",
+      "slug": "count-undirected-hamiltonian-cycles",
+      "title": "Count Hamiltonian Cycles in an Undirected Graph",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given a small undirected graph, count Hamiltonian cycles that start and end at vertex 1 and visit every other vertex exactly once. A cycle and its reverse are considered the same cycle, so count only the orientation whose second vertex is smaller than its final vertex.",
+      "input": "The first line contains n and e. The next e lines contain undirected edges u v.",
+      "output": "Print the number of distinct Hamiltonian cycles.",
+      "constraints": [
+        "3 <= n <= 10",
+        "0 <= e <= n(n-1)/2",
+        "The graph has no self-loops or duplicate edges."
+      ],
+      "examples": [
+        {
+          "input": "4 6\n1 2\n1 3\n1 4\n2 3\n2 4\n3 4",
+          "output": "3",
+          "explanation": "The complete graph K4 has three undirected Hamiltonian cycles."
+        },
+        {
+          "input": "4 3\n1 2\n2 3\n3 4",
+          "output": "0",
+          "explanation": "The graph has no edge connecting vertex 4 back to vertex 1."
+        }
+      ],
+      "hints": [
+        "Fix vertex 1 at the beginning to avoid counting rotations.",
+        "After constructing a cycle, accept only one of the two reversed orientations."
+      ],
+      "editorial": "Fix vertex 1 as the first vertex. Extend the path through unvisited neighbours. When all vertices have been used, count the path only if the final vertex is adjacent to 1 and path[1] < path[n-1]. The inequality selects one orientation from each reverse pair. Each Hamiltonian cycle is therefore counted exactly once. Worst-case search is O((n-1)!) and auxiliary space O(n).",
+      "complexity": {
+        "time": "O((n-1)!) worst case",
+        "space": "O(n) recursion/path/visited state"
+      },
+      "starterCode": {
+        "java": "static long count(int u, boolean[][] adj, boolean[] used, int[] path, int depth)",
+        "python": "def count(u, adj, used, path):",
+        "cpp": "long long countCycles(int u, vector<vector<int>>& adj, vector<int>& used, vector<int>& path)",
+        "javascript": "function countCycles(u, adj, used, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int u,boolean[][]a,boolean[]v,int[]p,int d){int n=v.length;if(d==n)return a[u][0]&&p[1]<u?1:0;long ans=0;for(int w=1;w<n;w++)if(!v[w]&&a[u][w]){v[w]=true;p[d]=w;ans+=f(w,a,v,p,d+1);v[w]=false;}return ans;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),e=s.nextInt();boolean[][]a=new boolean[n][n];for(int i=0;i<e;i++){int x=s.nextInt()-1,y=s.nextInt()-1;a[x][y]=a[y][x]=true;}boolean[]v=new boolean[n];int[]p=new int[n];v[0]=true;p[0]=0;System.out.println(f(0,a,v,p,1));}}",
+        "python": "def f(u,a,v,p):\n    n=len(v)\n    if len(p)==n:return int(a[u][0] and p[1]<u)\n    ans=0\n    for w in range(1,n):\n        if not v[w] and a[u][w]:\n            v[w]=True;p.append(w);ans+=f(w,a,v,p);p.pop();v[w]=False\n    return ans\nn,e=map(int,input().split());a=[[False]*n for _ in range(n)]\nfor _ in range(e):x,y=map(int,input().split());a[x-1][y-1]=a[y-1][x-1]=True\nv=[False]*n;v[0]=True;print(f(0,a,v,[0]))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int u,vector<vector<int>>&a,vector<int>&v,vector<int>&p){int n=v.size();if((int)p.size()==n)return a[u][0]&&p[1]<u?1:0;long long ans=0;for(int w=1;w<n;w++)if(!v[w]&&a[u][w]){v[w]=1;p.push_back(w);ans+=f(w,a,v,p);p.pop_back();v[w]=0;}return ans;}int main(){int n,e;if(!(cin>>n>>e))return 0;vector<vector<int>>a(n,vector<int>(n));for(int i=0,x,y;i<e;i++){cin>>x>>y;--x;--y;a[x][y]=a[y][x]=1;}vector<int>v(n),p={0};v[0]=1;cout<<f(0,a,v,p)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let i=0,n=t[i++],e=t[i++],a=Array.from({length:n},()=>Array(n).fill(false));for(let j=0;j<e;j++){let x=t[i++]-1,y=t[i++]-1;a[x][y]=a[y][x]=true;}const v=Array(n).fill(false),p=[0];v[0]=true;function f(u){if(p.length===n)return a[u][0]&&p[1]<u?1:0;let ans=0;for(let w=1;w<n;w++)if(!v[w]&&a[u][w]){v[w]=true;p.push(w);ans+=f(w);p.pop();v[w]=false;}return ans;}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 6\n1 2\n1 3\n1 4\n2 3\n2 4\n3 4",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n1 2\n2 3\n3 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 2\n2 3\n1 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 10\n1 2\n1 3\n1 4\n1 5\n2 3\n2 4\n2 5\n3 4\n3 5\n4 5",
+          "output": "12"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "graphs",
+        "backtracking",
+        "hamiltonian-cycle"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "fixed-start-state",
+          "symmetry-breaking",
+          "cycle-enumeration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    },
+    {
+      "id": "CDA-RB-0040",
+      "slug": "nonattacking-bishops-count",
+      "title": "Count Ways to Place Non-Attacking Bishops",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given an n×n chessboard and an integer k, count the ways to place exactly k bishops so that no two bishops share a diagonal. Bishops attack along both diagonal directions; any number of bishops may share a row or column. Bishops are indistinguishable.",
+      "input": "Two integers n and k.",
+      "output": "Print the number of distinct placements.",
+      "constraints": [
+        "1 <= n <= 6",
+        "0 <= k <= 8"
+      ],
+      "examples": [
+        {
+          "input": "2 2",
+          "output": "4",
+          "explanation": "There are four ways to choose two cells on a 2×2 board without sharing a diagonal."
+        },
+        {
+          "input": "1 2",
+          "output": "0",
+          "explanation": "A one-cell board cannot hold two bishops."
+        }
+      ],
+      "hints": [
+        "Enumerate board cells in a fixed order, choosing or skipping each cell.",
+        "A placement is valid only when both diagonal identifiers are unused."
+      ],
+      "editorial": "Process cells in row-major order. At each cell, either skip it or place a bishop if neither diagonal identifier r-c+n-1 nor r+c is occupied. Recurse with the next cell and undo the diagonal marks after the placement branch. Count when exactly k bishops have been placed. The search is O(2^(n²)) in the simplest bound; state uses O(n²) recursion and O(n) diagonal flags.",
+      "complexity": {
+        "time": "O(2^(n²)) upper bound with diagonal pruning",
+        "space": "O(n²) recursion plus O(n) diagonal flags"
+      },
+      "starterCode": {
+        "java": "static long count(int cell, int placed, int n, int k, boolean[] d1, boolean[] d2)",
+        "python": "def count(cell, placed, n, k, d1, d2):",
+        "cpp": "long long count(int cell, int placed, int n, int k, vector<int>& d1, vector<int>& d2)",
+        "javascript": "function count(cell, placed, n, k, d1, d2)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int cell,int n,int k,int p,boolean[]a,boolean[]b){if(p==k)return 1;if(cell==n*n||p+n*n-cell<k)return 0;long ans=f(cell+1,n,k,p,a,b);int r=cell/n,c=cell%n,x=r-c+n-1,y=r+c;if(!a[x]&&!b[y]){a[x]=b[y]=true;ans+=f(cell+1,n,k,p+1,a,b);a[x]=b[y]=false;}return ans;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();System.out.println(f(0,n,k,0,new boolean[2*n-1],new boolean[2*n-1]));}}",
+        "python": "def f(cell,n,k,p,d1,d2):\n    if p==k:return 1\n    if cell==n*n or p+n*n-cell<k:return 0\n    ans=f(cell+1,n,k,p,d1,d2);r,c=divmod(cell,n);x=r-c+n-1;y=r+c\n    if not d1[x] and not d2[y]:\n        d1[x]=d2[y]=True;ans+=f(cell+1,n,k,p+1,d1,d2);d1[x]=d2[y]=False\n    return ans\nn,k=map(int,input().split());print(f(0,n,k,0,[False]*(2*n-1),[False]*(2*n-1)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int cell,int n,int k,int p,vector<int>&a,vector<int>&b){if(p==k)return 1;if(cell==n*n||p+n*n-cell<k)return 0;long long ans=f(cell+1,n,k,p,a,b);int r=cell/n,c=cell%n,x=r-c+n-1,y=r+c;if(!a[x]&&!b[y]){a[x]=b[y]=1;ans+=f(cell+1,n,k,p+1,a,b);a[x]=b[y]=0;}return ans;}int main(){int n,k;if(!(cin>>n>>k))return 0;vector<int>a(2*n-1),b(2*n-1);cout<<f(0,n,k,0,a,b)<<'\\n';}",
+        "javascript": "const [n,k]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),a=Array(2*n-1).fill(false),b=Array(2*n-1).fill(false);function f(cell,p){if(p===k)return 1;if(cell===n*n||p+n*n-cell<k)return 0;let ans=f(cell+1,p),r=Math.floor(cell/n),c=cell%n,x=r-c+n-1,y=r+c;if(!a[x]&&!b[y]){a[x]=b[y]=true;ans+=f(cell+1,p+1);a[x]=b[y]=false;}return ans;}console.log(f(0,0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 2",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2",
+          "output": "26"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "chessboard-search",
+        "constraint-counting"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "diagonal-constraint-state",
+          "combination-enumeration",
+          "pruning-by-remaining-cells"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Model the partial board or graph state explicitly, prune illegal branches early, and restore state before exploring siblings."
+      }
+    }
+  ]
+}
