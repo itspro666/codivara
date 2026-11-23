@@ -126,7 +126,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -228,7 +229,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -332,7 +334,8 @@
       "learningPath": {
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -434,7 +437,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -537,7 +541,8 @@
       "learningPath": {
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -639,7 +644,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -741,7 +747,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -844,7 +851,8 @@
       "learningPath": {
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -947,7 +955,8 @@
       "learningPath": {
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     },
     {
@@ -1049,7 +1058,8 @@
       "learningPath": {
         "stage": "FOUNDATION",
         "sequencePriority": 1,
-        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
       }
     }
   ]
