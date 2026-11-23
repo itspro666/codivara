@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0004",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 004",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 1,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0019",
+      "slug": "pair-sum-closest-to-zero",
+      "title": "Find the Pair With Sum Closest to Zero",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, choose two distinct positions whose values have a sum with minimum absolute value. If multiple pairs tie, choose the pair of values in ascending order that is lexicographically smallest.",
+      "input": "n followed by n integers.",
+      "output": "Print the chosen two values in non-decreasing order.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n-8 -3 1 4 10",
+          "output": "-3 1",
+          "explanation": "The sum -2 has the smallest absolute value."
+        },
+        {
+          "input": "4\n-5 -1 1 5",
+          "output": "-5 5",
+          "explanation": "Two pairs sum to zero; (-5,5) is lexicographically smaller than (-1,1)."
+        }
+      ],
+      "hints": [
+        "Sort the array. If the current sum is negative, move the left pointer right; if positive, move the right pointer left.",
+        "On equal absolute sums, compare the sorted value pair lexicographically."
+      ],
+      "editorial": "Sort A and initialize l=0,r=n-1. Track the pair with the smallest absolute sum; on ties compare the ascending value pair lexicographically. If A[l]+A[r]<0, increment l to increase the sum; otherwise decrement r to decrease it. O(n log n) sorting plus O(n) scan.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);int l=0,r=n-1;long x=a[l],y=a[r],best=Math.abs(x+y);while(l<r){long sum=a[l]+a[r],d=Math.abs(sum);if(d<best||(d==best&&(a[l]<x||(a[l]==x&&a[r]<y)))){best=d;x=a[l];y=a[r];}if(sum<0)l++;else r--;}System.out.println(x+\" \"+y);}}",
+        "python": "n=int(input());a=sorted(map(int,input().split()));l=0;r=n-1;best=None;ans=None\nwhile l<r:\n x,y=a[l],a[r];key=(abs(x+y),x,y)\n if best is None or key<best:best=key;ans=(x,y)\n if x+y<0:l+=1\n else:r-=1\nprint(*ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());int l=0,r=n-1;long long x=a[l],y=a[r],best=llabs(x+y);while(l<r){long long sum=a[l]+a[r],d=llabs(sum);if(d<best||(d==best&&(a[l]<x||(a[l]==x&&a[r]<y))))best=d,x=a[l],y=a[r];if(sum<0)l++;else r--;}cout<<x<<' '<<y<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y);let l=0,r=n-1,best=null,ans=null;while(l<r){const x=a[l],y=a[r],d=Math.abs(x+y);if(best===null||d<best||(d===best&&(x<ans[0]||(x===ans[0]&&y<ans[1])))){best=d;ans=[x,y];}if(x+y<0)l++;else r--;}console.log(ans.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-8 -3 1 4 10",
+          "output": "-3 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-5 -1 1 5",
+          "output": "-5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n-7 2",
+          "output": "-7 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 1 5",
+          "output": "-1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-8 -3 2 10",
+          "output": "-3 2"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "opposite-direction",
+        "closest-to-zero",
+        "sorting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "opposite-direction",
+          "closest-to-zero",
+          "sorting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0006"
+        ],
+        "note": "Builds on opposite-direction pointers and sorted-order elimination."
+      }
+    }
+  ]
+}
