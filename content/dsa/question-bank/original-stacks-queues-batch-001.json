@@ -28,134 +28,84 @@
   "problems": [
     {
       "id": "CDA-SQ-0001",
-      "slug": "Stack Commands",
-      "title": "Process PUSH x, POP, TOP and SIZE on an initially empty LIFO stack.",
+      "slug": "stack-commands",
+      "title": "Stack Commands",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "q commands: PUSH x, POP, TOP, SIZE.",
-      "input": "PUSH prints OK; POP/TOP print a value or EMPTY; SIZE prints the count.",
-      "output": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+      "statement": "Process PUSH x, POP, TOP and SIZE on an initially empty LIFO stack.",
+      "input": "q commands: PUSH x, POP, TOP, SIZE.",
+      "output": "PUSH prints OK; POP/TOP print a value or EMPTY; SIZE prints the count.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Append on PUSH; TOP reads the last item; POP removes it. Empty reads/removals return EMPTY.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Use a dynamic array; its final element is the top.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1) amortized",
+      "editorial": "Append on PUSH; TOP reads the last item; POP removes it. Empty reads/removals return EMPTY.",
       "complexity": {
-        "time": "O(q)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt();ArrayList<Long>a=new ArrayList<>();while(q-->0){String c=s.next();if(c.equals(\"PUSH\")){a.add(s.nextLong());System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size());else if(a.isEmpty())System.out.println(\"EMPTY\");else if(c.equals(\"TOP\"))System.out.println(a.get(a.size()-1));else System.out.println(a.remove(a.size()-1));}}}"
+        "time": "O(1) amortized",
+        "space": "O(q)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=[];o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='PUSH':a.append(int(t[i]));i+=1;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)))\n elif not a:o.append('EMPTY')\n elif c=='TOP':o.append(str(a[-1]))\n else:o.append(str(a.pop()))\nprint('\\n'.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;vector<long long>a;while(q--){string c;cin>>c;if(c==\"PUSH\"){long long x;cin>>x;a.push_back(x);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()<<'\\n';else if(a.empty())cout<<\"EMPTY\\n\";else if(c==\"TOP\")cout<<a.back()<<'\\n';else{cout<<a.back()<<'\\n';a.pop_back();}}}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],o=[];while(q--){let c=t[i++];if(c==='PUSH'){a.push(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length));else if(!a.length)o.push('EMPTY');else if(c==='TOP')o.push(String(a[a.length-1]));else o.push(String(a.pop()))}console.log(o.join('\\n'))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt();ArrayList<Long>a=new ArrayList<>();while(q-->0){String c=s.next();if(c.equals(\"PUSH\")){a.add(s.nextLong());System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size());else if(a.isEmpty())System.out.println(\"EMPTY\");else if(c.equals(\"TOP\"))System.out.println(a.get(a.size()-1));else System.out.println(a.remove(a.size()-1));}}}",
+        "python": "import sys\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=[];o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='PUSH':a.append(int(t[i]));i+=1;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)))\n elif not a:o.append('EMPTY')\n elif c=='TOP':o.append(str(a[-1]))\n else:o.append(str(a.pop()))\nprint('\\n'.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;vector<long long>a;while(q--){string c;cin>>c;if(c==\"PUSH\"){long long x;cin>>x;a.push_back(x);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()<<'\\n';else if(a.empty())cout<<\"EMPTY\\n\";else if(c==\"TOP\")cout<<a.back()<<'\\n';else{cout<<a.back()<<'\\n';a.pop_back();}}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],o=[];while(q--){let c=t[i++];if(c==='PUSH'){a.push(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length));else if(!a.length)o.push('EMPTY');else if(c==='TOP')o.push(String(a[a.length-1]));else o.push(String(a.pop()))}console.log(o.join('\\n'))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n9\n9\n1\n4\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nPUSH 4\nPUSH 9\nTOP\nPOP\nSIZE\nPOP\nPOP",
+          "output": "OK\nOK\n9\n9\n1\n4\nEMPTY"
         }
       ],
       "tags": [
         "stack-queue",
-        "U",
-        "s",
-        "e",
-        " ",
-        "a",
-        " ",
-        "d",
-        "y",
-        "n",
-        "a",
-        "m",
-        "i",
-        "c",
-        " ",
-        "a",
-        "r",
-        "r",
-        "a",
-        "y",
-        ";",
-        " ",
-        "i",
-        "t",
-        "s",
-        " ",
-        "f",
-        "i",
-        "n",
-        "a",
-        "l",
-        " ",
-        "e",
-        "l",
-        "e",
-        "m",
-        "e",
-        "n",
-        "t",
-        " ",
-        "i",
-        "s",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "t",
-        "o",
-        "p",
-        "."
+        "LIFO",
+        "underflow"
       ],
       "interviewFocus": {
-        "tier": [
-          "LIFO",
-          "underflow"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -165,148 +115,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Use a dynamic array; its final element is the top.",
+        "skills": [
+          "LIFO",
+          "underflow"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0002",
-      "slug": "Validate Mixed Brackets",
-      "title": "Check whether (), [] and {} are correctly nested. Ignore all other characters.",
+      "slug": "validate-mixed-brackets",
+      "title": "Validate Mixed Brackets",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "One line of text.",
-      "input": "Print YES or NO.",
-      "output": "([{}])",
+      "statement": "Check whether (), [] and {} are correctly nested. Ignore all other characters.",
+      "input": "One line of text.",
+      "output": "Print YES or NO.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "YES",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "([{}])",
+          "output": "YES",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "YES",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "([{}])",
+          "output": "YES",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "A closer with an empty stack or mismatched top makes the sequence invalid. At the end the stack must be empty.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Push openers; each closer must match the top opener.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "A closer with an empty stack or mismatched top makes the sequence invalid. At the end the stack must be empty.",
       "complexity": {
         "time": "O(n)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";ArrayDeque<Character>a=new ArrayDeque<>();boolean ok=true;for(char c:x.toCharArray()){if(\"([{\".indexOf(c)>=0)a.push(c);else if(\")]}\".indexOf(c)>=0){if(a.isEmpty()){ok=false;break;}char t=a.pop();if(!((t=='('&&c==')')||(t=='['&&c==']')||(t=='{'&&c=='}'))){ok=false;break;}}}System.out.println(ok&&a.isEmpty()?\"YES\":\"NO\");}}"
+        "space": "O(n)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "s=input();a=[];p={')':'(',']':'[','}':'{'};ok=True\nfor c in s:\n if c in '([{':a.append(c)\n elif c in p:\n  if not a or a.pop()!=p[c]:ok=False;break\nprint('YES' if ok and not a else 'NO')",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);stack<char>a;bool ok=1;for(char c:s){if(c=='('||c=='['||c=='{')a.push(c);else if(c==')'||c==']'||c=='}'){if(a.empty()){ok=0;break;}char t=a.top();a.pop();if(!((t=='('&&c==')')||(t=='['&&c==']')||(t=='{'&&c=='}'))){ok=0;break;}}}cout<<(ok&&a.empty()?\"YES\":\"NO\")<<'\\n';}",
-        "cpp": "const s=require('fs').readFileSync(0,'utf8').replace(/\\r?\\n$/,'');const a=[],p={')':'(',']':'[','}':'{'};let ok=true;for(const c of s){if('([{'.includes(c))a.push(c);else if(p[c]&&(!a.length||a.pop()!==p[c])){ok=false;break}}console.log(ok&&!a.length?'YES':'NO')"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";ArrayDeque<Character>a=new ArrayDeque<>();boolean ok=true;for(char c:x.toCharArray()){if(\"([{\".indexOf(c)>=0)a.push(c);else if(\")]}\".indexOf(c)>=0){if(a.isEmpty()){ok=false;break;}char t=a.pop();if(!((t=='('&&c==')')||(t=='['&&c==']')||(t=='{'&&c=='}'))){ok=false;break;}}}System.out.println(ok&&a.isEmpty()?\"YES\":\"NO\");}}",
+        "python": "s=input();a=[];p={')':'(',']':'[','}':'{'};ok=True\nfor c in s:\n if c in '([{':a.append(c)\n elif c in p:\n  if not a or a.pop()!=p[c]:ok=False;break\nprint('YES' if ok and not a else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);stack<char>a;bool ok=1;for(char c:s){if(c=='('||c=='['||c=='{')a.push(c);else if(c==')'||c==']'||c=='}'){if(a.empty()){ok=0;break;}char t=a.top();a.pop();if(!((t=='('&&c==')')||(t=='['&&c==']')||(t=='{'&&c=='}'))){ok=0;break;}}}cout<<(ok&&a.empty()?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').replace(/\\r?\\n$/,'');const a=[],p={')':'(',']':'[','}':'{'};let ok=true;for(const c of s){if('([{'.includes(c))a.push(c);else if(p[c]&&(!a.length||a.pop()!==p[c])){ok=false;break}}console.log(ok&&!a.length?'YES':'NO')"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "YES",
-          "output": "FOUNDATION"
+          "input": "([{}])",
+          "output": "YES"
         },
         {
           "kind": "PUBLIC",
-          "input": "YES",
-          "output": "FOUNDATION"
+          "input": "([{}])",
+          "output": "YES"
         },
         {
           "kind": "HIDDEN",
-          "input": "YES",
-          "output": "FOUNDATION"
+          "input": "([{}])",
+          "output": "YES"
         },
         {
           "kind": "HIDDEN",
-          "input": "YES",
-          "output": "FOUNDATION"
+          "input": "([{}])",
+          "output": "YES"
         },
         {
           "kind": "HIDDEN",
-          "input": "YES",
-          "output": "FOUNDATION"
+          "input": "([{}])",
+          "output": "YES"
         }
       ],
       "tags": [
         "stack-queue",
-        "P",
-        "u",
-        "s",
-        "h",
-        " ",
-        "o",
-        "p",
-        "e",
-        "n",
-        "e",
-        "r",
-        "s",
-        ";",
-        " ",
-        "e",
-        "a",
-        "c",
-        "h",
-        " ",
-        "c",
-        "l",
-        "o",
-        "s",
-        "e",
-        "r",
-        " ",
-        "m",
-        "u",
-        "s",
-        "t",
-        " ",
-        "m",
-        "a",
-        "t",
-        "c",
-        "h",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "t",
-        "o",
-        "p",
-        " ",
-        "o",
-        "p",
-        "e",
-        "n",
-        "e",
-        "r",
-        "."
+        "delimiter-matching",
+        "nesting-invariant"
       ],
       "interviewFocus": {
-        "tier": [
-          "delimiter-matching",
-          "nesting-invariant"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -316,146 +217,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Push openers; each closer must match the top opener.",
+        "skills": [
+          "delimiter-matching",
+          "nesting-invariant"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0003",
-      "slug": "Reverse a Queue",
-      "title": "Given a sequence in FIFO order, output its elements in reverse order using a stack.",
+      "slug": "reverse-a-queue",
+      "title": "Reverse a Queue",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "n followed by n integers.",
-      "input": "Print the reversed sequence, space-separated.",
-      "output": "5\n1 2 3 4 5",
+      "statement": "Given a sequence in FIFO order, output its elements in reverse order using a stack.",
+      "input": "n followed by n integers.",
+      "output": "Print the reversed sequence, space-separated.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "A stack reverses the order because the last transferred element is popped first.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Transfer queue elements to a stack, then pop them.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "A stack reverses the order because the last transferred element is popped first.",
       "complexity": {
         "time": "O(n)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();ArrayDeque<Integer>a=new ArrayDeque<>();for(int i=0;i<n;i++)a.push(s.nextInt());StringJoiner o=new StringJoiner(\" \");while(!a.isEmpty())o.add(\"\"+a.pop());System.out.println(o);}}"
+        "space": "O(n)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nt=list(map(int,sys.stdin.read().split()));print(' '.join(map(str,reversed(t[1:1+t[0]]))))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int n;cin>>n;stack<int>s;for(int i=0,x;i<n;i++){cin>>x;s.push(x);}bool f=0;while(!s.empty()){if(f)cout<<' ';f=1;cout<<s.top();s.pop();}cout<<'\\n';}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);console.log(t.slice(1,1+t[0]).reverse().join(' '))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();ArrayDeque<Integer>a=new ArrayDeque<>();for(int i=0;i<n;i++)a.push(s.nextInt());StringJoiner o=new StringJoiner(\" \");while(!a.isEmpty())o.add(\"\"+a.pop());System.out.println(o);}}",
+        "python": "import sys\nt=list(map(int,sys.stdin.read().split()));print(' '.join(map(str,reversed(t[1:1+t[0]]))))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int n;cin>>n;stack<int>s;for(int i=0,x;i<n;i++){cin>>x;s.push(x);}bool f=0;while(!s.empty()){if(f)cout<<' ';f=1;cout<<s.top();s.pop();}cout<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);console.log(t.slice(1,1+t[0]).reverse().join(' '))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION"
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
         },
         {
           "kind": "PUBLIC",
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION"
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
         },
         {
           "kind": "HIDDEN",
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION"
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
         },
         {
           "kind": "HIDDEN",
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION"
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
         },
         {
           "kind": "HIDDEN",
-          "input": "5 4 3 2 1",
-          "output": "FOUNDATION"
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
         }
       ],
       "tags": [
         "stack-queue",
-        "T",
-        "r",
-        "a",
-        "n",
-        "s",
-        "f",
-        "e",
-        "r",
-        " ",
-        "q",
-        "u",
-        "e",
-        "u",
-        "e",
-        " ",
-        "e",
-        "l",
-        "e",
-        "m",
-        "e",
-        "n",
-        "t",
-        "s",
-        " ",
-        "t",
-        "o",
-        " ",
-        "a",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        ",",
-        " ",
-        "t",
-        "h",
-        "e",
-        "n",
-        " ",
-        "p",
-        "o",
-        "p",
-        " ",
-        "t",
-        "h",
-        "e",
-        "m",
-        "."
+        "stack-queue-transfer",
+        "order-reversal"
       ],
       "interviewFocus": {
-        "tier": [
-          "stack-queue-transfer",
-          "order-reversal"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -465,158 +319,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Transfer queue elements to a stack, then pop them.",
+        "skills": [
+          "stack-queue-transfer",
+          "order-reversal"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0004",
-      "slug": "Queue Commands",
-      "title": "Process ENQ x, DEQ, FRONT and SIZE on an initially empty FIFO queue.",
+      "slug": "queue-commands",
+      "title": "Queue Commands",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "q commands: ENQ x, DEQ, FRONT, SIZE.",
-      "input": "ENQ prints OK; DEQ/FRONT print value or EMPTY; SIZE prints count.",
-      "output": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+      "statement": "Process ENQ x, DEQ, FRONT and SIZE on an initially empty FIFO queue.",
+      "input": "q commands: ENQ x, DEQ, FRONT, SIZE.",
+      "output": "ENQ prints OK; DEQ/FRONT print value or EMPTY; SIZE prints count.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Append on enqueue. Read and advance head on dequeue. Live size equals array length minus head.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Use a head index so dequeue does not shift remaining elements.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1) amortized",
+      "editorial": "Append on enqueue. Read and advance head on dequeue. Live size equals array length minus head.",
       "complexity": {
-        "time": "O(q)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt(),h=0;ArrayList<Long>a=new ArrayList<>();while(q-->0){String c=s.next();if(c.equals(\"ENQ\")){a.add(s.nextLong());System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size()-h);else if(h==a.size())System.out.println(\"EMPTY\");else if(c.equals(\"FRONT\"))System.out.println(a.get(h));else System.out.println(a.get(h++));}}}"
+        "time": "O(1) amortized",
+        "space": "O(q)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=[];h=0;o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='ENQ':a.append(int(t[i]));i+=1;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)-h))\n elif h==len(a):o.append('EMPTY')\n elif c=='FRONT':o.append(str(a[h]))\n else:o.append(str(a[h]));h+=1\nprint('\\n'.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;vector<long long>a;int h=0;while(q--){string c;cin>>c;if(c==\"ENQ\"){long long x;cin>>x;a.push_back(x);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()-h<<'\\n';else if(h==(int)a.size())cout<<\"EMPTY\\n\";else if(c==\"FRONT\")cout<<a[h]<<'\\n';else cout<<a[h++]<<'\\n';}}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],h=0,o=[];while(q--){let c=t[i++];if(c==='ENQ'){a.push(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length-h));else if(h===a.length)o.push('EMPTY');else if(c==='FRONT')o.push(String(a[h]));else o.push(String(a[h++]))}console.log(o.join('\\n'))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt(),h=0;ArrayList<Long>a=new ArrayList<>();while(q-->0){String c=s.next();if(c.equals(\"ENQ\")){a.add(s.nextLong());System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size()-h);else if(h==a.size())System.out.println(\"EMPTY\");else if(c.equals(\"FRONT\"))System.out.println(a.get(h));else System.out.println(a.get(h++));}}}",
+        "python": "import sys\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=[];h=0;o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='ENQ':a.append(int(t[i]));i+=1;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)-h))\n elif h==len(a):o.append('EMPTY')\n elif c=='FRONT':o.append(str(a[h]))\n else:o.append(str(a[h]));h+=1\nprint('\\n'.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;vector<long long>a;int h=0;while(q--){string c;cin>>c;if(c==\"ENQ\"){long long x;cin>>x;a.push_back(x);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()-h<<'\\n';else if(h==(int)a.size())cout<<\"EMPTY\\n\";else if(c==\"FRONT\")cout<<a[h]<<'\\n';else cout<<a[h++]<<'\\n';}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],h=0,o=[];while(q--){let c=t[i++];if(c==='ENQ'){a.push(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length-h));else if(h===a.length)o.push('EMPTY');else if(c==='FRONT')o.push(String(a[h]));else o.push(String(a[h++]))}console.log(o.join('\\n'))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n4\n4\n1\n9\nEMPTY",
-          "output": "FOUNDATION"
+          "input": "7\nENQ 4\nENQ 9\nFRONT\nDEQ\nSIZE\nDEQ\nDEQ",
+          "output": "OK\nOK\n4\n4\n1\n9\nEMPTY"
         }
       ],
       "tags": [
         "stack-queue",
-        "U",
-        "s",
-        "e",
-        " ",
-        "a",
-        " ",
-        "h",
-        "e",
-        "a",
-        "d",
-        " ",
-        "i",
-        "n",
-        "d",
-        "e",
-        "x",
-        " ",
-        "s",
-        "o",
-        " ",
-        "d",
-        "e",
-        "q",
-        "u",
-        "e",
-        "u",
-        "e",
-        " ",
-        "d",
-        "o",
-        "e",
-        "s",
-        " ",
-        "n",
-        "o",
-        "t",
-        " ",
-        "s",
-        "h",
-        "i",
-        "f",
-        "t",
-        " ",
-        "r",
-        "e",
-        "m",
-        "a",
-        "i",
-        "n",
-        "i",
-        "n",
-        "g",
-        " ",
-        "e",
-        "l",
-        "e",
-        "m",
-        "e",
-        "n",
-        "t",
-        "s",
-        "."
+        "FIFO",
+        "queue-underflow"
       ],
       "interviewFocus": {
-        "tier": [
-          "FIFO",
-          "queue-underflow"
-        ],
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -626,320 +421,203 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Use a head index so dequeue does not shift remaining elements.",
+        "skills": [
+          "FIFO",
+          "queue-underflow"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0005",
-      "slug": "Fixed Circular Queue",
-      "title": "Implement a fixed-capacity circular queue with ENQ x, DEQ, FRONT and SIZE.",
+      "slug": "fixed-circular-queue",
+      "title": "Fixed Circular Queue",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "capacity c, command count q, then q commands.",
-      "input": "ENQ prints OK or FULL; DEQ/FRONT print value or EMPTY; SIZE prints count.",
-      "output": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+      "statement": "Implement a fixed-capacity circular queue with ENQ x, DEQ, FRONT and SIZE.",
+      "input": "capacity c, command count q, then q commands.",
+      "output": "ENQ prints OK or FULL; DEQ/FRONT print value or EMPTY; SIZE prints count.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Reject enqueue when size equals capacity. Dequeue advances front modulo capacity and decrements size.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Track front and size; the tail index is (front+size)%capacity.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1)",
+      "editorial": "Reject enqueue when size equals capacity. Dequeue advances front modulo capacity and decrements size.",
       "complexity": {
-        "time": "O(c)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int c=s.nextInt(),q=s.nextInt(),f=0,n=0;long[]a=new long[c];while(q-->0){String op=s.next();if(op.equals(\"ENQ\")){long x=s.nextLong();if(n==c)System.out.println(\"FULL\");else{a[(f+n)%c]=x;n++;System.out.println(\"OK\");}}else if(op.equals(\"SIZE\"))System.out.println(n);else if(n==0)System.out.println(\"EMPTY\");else if(op.equals(\"FRONT\"))System.out.println(a[f]);else{System.out.println(a[f]);f=(f+1)%c;n--;}}}}"
+        "time": "O(1)",
+        "space": "O(c)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nt=sys.stdin.read().split();c,q=map(int,t[:2]);i=2;a=[0]*c;f=n=0;o=[]\nfor _ in range(q):\n op=t[i];i+=1\n if op=='ENQ':\n  x=int(t[i]);i+=1\n  if n==c:o.append('FULL')\n  else:a[(f+n)%c]=x;n+=1;o.append('OK')\n elif op=='SIZE':o.append(str(n))\n elif n==0:o.append('EMPTY')\n elif op=='FRONT':o.append(str(a[f]))\n else:o.append(str(a[f]));f=(f+1)%c;n-=1\nprint('\\n'.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int c,q;cin>>c>>q;vector<long long>a(c);int f=0,n=0;while(q--){string op;cin>>op;if(op==\"ENQ\"){long long x;cin>>x;if(n==c)cout<<\"FULL\\n\";else{a[(f+n)%c]=x;n++;cout<<\"OK\\n\";}}else if(op==\"SIZE\")cout<<n<<'\\n';else if(!n)cout<<\"EMPTY\\n\";else if(op==\"FRONT\")cout<<a[f]<<'\\n';else{cout<<a[f]<<'\\n';f=(f+1)%c;n--;}}}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,c=+t[i++],q=+t[i++],a=Array(c),f=0,n=0,o=[];while(q--){let op=t[i++];if(op==='ENQ'){let x=+t[i++];if(n===c)o.push('FULL');else{a[(f+n)%c]=x;n++;o.push('OK')}}else if(op==='SIZE')o.push(String(n));else if(!n)o.push('EMPTY');else if(op==='FRONT')o.push(String(a[f]));else{o.push(String(a[f]));f=(f+1)%c;n--}}console.log(o.join('\\n'))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int c=s.nextInt(),q=s.nextInt(),f=0,n=0;long[]a=new long[c];while(q-->0){String op=s.next();if(op.equals(\"ENQ\")){long x=s.nextLong();if(n==c)System.out.println(\"FULL\");else{a[(f+n)%c]=x;n++;System.out.println(\"OK\");}}else if(op.equals(\"SIZE\"))System.out.println(n);else if(n==0)System.out.println(\"EMPTY\");else if(op.equals(\"FRONT\"))System.out.println(a[f]);else{System.out.println(a[f]);f=(f+1)%c;n--;}}}}",
+        "python": "import sys\nt=sys.stdin.read().split();c,q=map(int,t[:2]);i=2;a=[0]*c;f=n=0;o=[]\nfor _ in range(q):\n op=t[i];i+=1\n if op=='ENQ':\n  x=int(t[i]);i+=1\n  if n==c:o.append('FULL')\n  else:a[(f+n)%c]=x;n+=1;o.append('OK')\n elif op=='SIZE':o.append(str(n))\n elif n==0:o.append('EMPTY')\n elif op=='FRONT':o.append(str(a[f]))\n else:o.append(str(a[f]));f=(f+1)%c;n-=1\nprint('\\n'.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int c,q;cin>>c>>q;vector<long long>a(c);int f=0,n=0;while(q--){string op;cin>>op;if(op==\"ENQ\"){long long x;cin>>x;if(n==c)cout<<\"FULL\\n\";else{a[(f+n)%c]=x;n++;cout<<\"OK\\n\";}}else if(op==\"SIZE\")cout<<n<<'\\n';else if(!n)cout<<\"EMPTY\\n\";else if(op==\"FRONT\")cout<<a[f]<<'\\n';else{cout<<a[f]<<'\\n';f=(f+1)%c;n--;}}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,c=+t[i++],q=+t[i++],a=Array(c),f=0,n=0,o=[];while(q--){let op=t[i++];if(op==='ENQ'){let x=+t[i++];if(n===c)o.push('FULL');else{a[(f+n)%c]=x;n++;o.push('OK')}}else if(op==='SIZE')o.push(String(n));else if(!n)o.push('EMPTY');else if(op==='FRONT')o.push(String(a[f]));else{o.push(String(a[f]));f=(f+1)%c;n--}}console.log(o.join('\\n'))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION"
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION"
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION"
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION"
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n1\nOK\n2",
-          "output": "FOUNDATION"
+          "input": "2 5\nENQ 1\nENQ 2\nDEQ\nENQ 3\nFRONT",
+          "output": "OK\nOK\n1\nOK\n2"
         }
       ],
       "tags": [
         "stack-queue",
-        "T",
-        "r",
-        "a",
-        "c",
-        "k",
-        " ",
-        "f",
-        "r",
-        "o",
-        "n",
-        "t",
-        " ",
-        "a",
-        "n",
-        "d",
-        " ",
-        "s",
-        "i",
-        "z",
-        "e",
-        ";",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "t",
-        "a",
-        "i",
-        "l",
-        " ",
-        "i",
-        "n",
-        "d",
-        "e",
-        "x",
-        " ",
-        "i",
-        "s",
-        " ",
-        "(",
-        "f",
-        "r",
-        "o",
-        "n",
-        "t",
-        "+",
-        "s",
-        "i",
-        "z",
-        "e",
-        ")",
-        "%",
-        "c",
-        "a",
-        "p",
-        "a",
-        "c",
-        "i",
-        "t",
-        "y",
-        "."
+        "ring-buffer",
+        "wraparound",
+        "full-empty-invariant"
       ],
       "interviewFocus": {
-        "tier": [
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
           "ring-buffer",
           "wraparound",
           "full-empty-invariant"
         ],
-        "candidateBand": [
-          "INTERNSHIP",
-          "NEW_GRADUATE",
-          "EARLY_CAREER_SDE"
-        ],
-        "rounds": [
-          "ONLINE_ASSESSMENT",
-          "CODING_INTERVIEW"
-        ],
-        "skills": "Track front and size; the tail index is (front+size)%capacity.",
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "CORE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0006",
-      "slug": "Two Stacks in One Array",
-      "title": "Implement PUSH1 x, PUSH2 x, POP1 and POP2 using one shared fixed array.",
+      "slug": "two-stacks-in-one-array",
+      "title": "Two Stacks in One Array",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "capacity c, q commands.",
-      "input": "Successful pushes print OK, full pushes FULL, and pops print a value or EMPTY.",
-      "output": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+      "statement": "Implement PUSH1 x, PUSH2 x, POP1 and POP2 using one shared fixed array.",
+      "input": "capacity c, q commands.",
+      "output": "Successful pushes print OK, full pushes FULL, and pops print a value or EMPTY.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Use top1=-1 and top2=c. The array is full when top1+1 equals top2.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Stack one grows from the left; stack two grows from the right.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(1)",
+      "editorial": "Use top1=-1 and top2=c. The array is full when top1+1 equals top2.",
       "complexity": {
-        "time": "O(c)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int c=s.nextInt(),q=s.nextInt(),a[]=new int[c],l=-1,r=c;while(q-->0){String op=s.next();if(op.startsWith(\"PUSH\")){int x=s.nextInt();if(l+1==r)System.out.println(\"FULL\");else if(op.equals(\"PUSH1\")){a[++l]=x;System.out.println(\"OK\");}else{a[--r]=x;System.out.println(\"OK\");}}else if(op.equals(\"POP1\"))System.out.println(l<0?\"EMPTY\":a[l--]);else System.out.println(r==c?\"EMPTY\":a[r++]);}}}"
+        "time": "O(1)",
+        "space": "O(c)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nt=sys.stdin.read().split();c,q=map(int,t[:2]);i=2;a=[0]*c;l=-1;r=c;o=[]\nfor _ in range(q):\n op=t[i];i+=1\n if op.startswith('PUSH'):\n  x=int(t[i]);i+=1\n  if l+1==r:o.append('FULL')\n  elif op=='PUSH1':l+=1;a[l]=x;o.append('OK')\n  else:r-=1;a[r]=x;o.append('OK')\n elif op=='POP1':\n  if l<0:o.append('EMPTY')\n  else:o.append(str(a[l]));l-=1\n else:\n  if r==c:o.append('EMPTY')\n  else:o.append(str(a[r]));r+=1\nprint('\\n'.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int c,q;cin>>c>>q;vector<int>a(c);int l=-1,r=c;while(q--){string op;cin>>op;if(op.rfind(\"PUSH\",0)==0){int x;cin>>x;if(l+1==r)cout<<\"FULL\\n\";else if(op==\"PUSH1\")a[++l]=x,cout<<\"OK\\n\";else a[--r]=x,cout<<\"OK\\n\";}else if(op==\"POP1\"){if(l<0)cout<<\"EMPTY\\n\";else cout<<a[l--]<<'\\n';}else{if(r==c)cout<<\"EMPTY\\n\";else cout<<a[r++]<<'\\n';}}}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,c=+t[i++],q=+t[i++],a=Array(c),l=-1,r=c,o=[];while(q--){let op=t[i++];if(op.startsWith('PUSH')){let x=+t[i++];if(l+1===r)o.push('FULL');else if(op==='PUSH1'){a[++l]=x;o.push('OK')}else{a[--r]=x;o.push('OK')}}else if(op==='POP1'){if(l<0)o.push('EMPTY');else o.push(String(a[l--]))}else{if(r===c)o.push('EMPTY');else o.push(String(a[r++]))}}console.log(o.join('\\n'))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int c=s.nextInt(),q=s.nextInt(),a[]=new int[c],l=-1,r=c;while(q-->0){String op=s.next();if(op.startsWith(\"PUSH\")){int x=s.nextInt();if(l+1==r)System.out.println(\"FULL\");else if(op.equals(\"PUSH1\")){a[++l]=x;System.out.println(\"OK\");}else{a[--r]=x;System.out.println(\"OK\");}}else if(op.equals(\"POP1\"))System.out.println(l<0?\"EMPTY\":a[l--]);else System.out.println(r==c?\"EMPTY\":a[r++]);}}}",
+        "python": "import sys\nt=sys.stdin.read().split();c,q=map(int,t[:2]);i=2;a=[0]*c;l=-1;r=c;o=[]\nfor _ in range(q):\n op=t[i];i+=1\n if op.startswith('PUSH'):\n  x=int(t[i]);i+=1\n  if l+1==r:o.append('FULL')\n  elif op=='PUSH1':l+=1;a[l]=x;o.append('OK')\n  else:r-=1;a[r]=x;o.append('OK')\n elif op=='POP1':\n  if l<0:o.append('EMPTY')\n  else:o.append(str(a[l]));l-=1\n else:\n  if r==c:o.append('EMPTY')\n  else:o.append(str(a[r]));r+=1\nprint('\\n'.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int c,q;cin>>c>>q;vector<int>a(c);int l=-1,r=c;while(q--){string op;cin>>op;if(op.rfind(\"PUSH\",0)==0){int x;cin>>x;if(l+1==r)cout<<\"FULL\\n\";else if(op==\"PUSH1\")a[++l]=x,cout<<\"OK\\n\";else a[--r]=x,cout<<\"OK\\n\";}else if(op==\"POP1\"){if(l<0)cout<<\"EMPTY\\n\";else cout<<a[l--]<<'\\n';}else{if(r==c)cout<<\"EMPTY\\n\";else cout<<a[r++]<<'\\n';}}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,c=+t[i++],q=+t[i++],a=Array(c),l=-1,r=c,o=[];while(q--){let op=t[i++];if(op.startsWith('PUSH')){let x=+t[i++];if(l+1===r)o.push('FULL');else if(op==='PUSH1'){a[++l]=x;o.push('OK')}else{a[--r]=x;o.push('OK')}}else if(op==='POP1'){if(l<0)o.push('EMPTY');else o.push(String(a[l--]))}else{if(r===c)o.push('EMPTY');else o.push(String(a[r++]))}}console.log(o.join('\\n'))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION"
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION"
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION"
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION"
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\nFULL\n1",
-          "output": "FOUNDATION"
+          "input": "2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP1",
+          "output": "OK\nOK\nFULL\n1"
         }
       ],
       "tags": [
         "stack-queue",
-        "S",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "o",
-        "n",
-        "e",
-        " ",
-        "g",
-        "r",
-        "o",
-        "w",
-        "s",
-        " ",
-        "f",
-        "r",
-        "o",
-        "m",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "l",
-        "e",
-        "f",
-        "t",
-        ";",
-        " ",
-        "s",
-        "t",
-        "a",
-        "c",
-        "k",
-        " ",
-        "t",
-        "w",
-        "o",
-        " ",
-        "g",
-        "r",
-        "o",
-        "w",
-        "s",
-        " ",
-        "f",
-        "r",
-        "o",
-        "m",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "r",
-        "i",
-        "g",
-        "h",
-        "t",
-        "."
+        "two-stack-boundaries",
+        "shared-capacity"
       ],
       "interviewFocus": {
-        "tier": [
-          "two-stack-boundaries",
-          "shared-capacity"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -949,142 +627,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Stack one grows from the left; stack two grows from the right.",
+        "skills": [
+          "two-stack-boundaries",
+          "shared-capacity"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0007",
-      "slug": "Reverse a String with a Stack",
-      "title": "Reverse a complete input line, preserving spaces and punctuation.",
+      "slug": "reverse-a-string-with-a-stack",
+      "title": "Reverse a String with a Stack",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "One line of text.",
-      "input": "Print its characters in reverse order.",
-      "output": "a b!",
+      "statement": "Reverse a complete input line, preserving spaces and punctuation.",
+      "input": "One line of text.",
+      "output": "Print its characters in reverse order.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "!b a",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "a b!",
+          "output": "!b a",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "!b a",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "a b!",
+          "output": "!b a",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "Last-in-first-out order produces the reverse while preserving every character.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Push each character, then pop every character.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "Last-in-first-out order produces the reverse while preserving every character.",
       "complexity": {
         "time": "O(n)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";ArrayDeque<Character>a=new ArrayDeque<>();for(char c:x.toCharArray())a.push(c);StringBuilder b=new StringBuilder();while(!a.isEmpty())b.append(a.pop());System.out.println(b);}}"
+        "space": "O(n)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "s=input();print(s[::-1])",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);stack<char>a;for(char c:s)a.push(c);while(!a.empty()){cout<<a.top();a.pop();}cout<<'\\n';}",
-        "cpp": "const s=require('fs').readFileSync(0,'utf8').replace(/\\r?\\n$/,'');console.log([...s].reverse().join(''))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";ArrayDeque<Character>a=new ArrayDeque<>();for(char c:x.toCharArray())a.push(c);StringBuilder b=new StringBuilder();while(!a.isEmpty())b.append(a.pop());System.out.println(b);}}",
+        "python": "s=input();print(s[::-1])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);stack<char>a;for(char c:s)a.push(c);while(!a.empty()){cout<<a.top();a.pop();}cout<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').replace(/\\r?\\n$/,'');console.log([...s].reverse().join(''))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "!b a",
-          "output": "FOUNDATION"
+          "input": "a b!",
+          "output": "!b a"
         },
         {
           "kind": "PUBLIC",
-          "input": "!b a",
-          "output": "FOUNDATION"
+          "input": "a b!",
+          "output": "!b a"
         },
         {
           "kind": "HIDDEN",
-          "input": "!b a",
-          "output": "FOUNDATION"
+          "input": "a b!",
+          "output": "!b a"
         },
         {
           "kind": "HIDDEN",
-          "input": "!b a",
-          "output": "FOUNDATION"
+          "input": "a b!",
+          "output": "!b a"
         },
         {
           "kind": "HIDDEN",
-          "input": "!b a",
-          "output": "FOUNDATION"
+          "input": "a b!",
+          "output": "!b a"
         }
       ],
       "tags": [
         "stack-queue",
-        "P",
-        "u",
-        "s",
-        "h",
-        " ",
-        "e",
-        "a",
-        "c",
-        "h",
-        " ",
-        "c",
-        "h",
-        "a",
-        "r",
-        "a",
-        "c",
-        "t",
-        "e",
-        "r",
-        ",",
-        " ",
-        "t",
-        "h",
-        "e",
-        "n",
-        " ",
-        "p",
-        "o",
-        "p",
-        " ",
-        "e",
-        "v",
-        "e",
-        "r",
-        "y",
-        " ",
-        "c",
-        "h",
-        "a",
-        "r",
-        "a",
-        "c",
-        "t",
-        "e",
-        "r",
-        "."
+        "LIFO",
+        "character-order"
       ],
       "interviewFocus": {
-        "tier": [
-          "LIFO",
-          "character-order"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1094,167 +729,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Push each character, then pop every character.",
+        "skills": [
+          "LIFO",
+          "character-order"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0008",
-      "slug": "First Unique Character in a Stream",
-      "title": "After each lowercase letter arrives, report the earliest character whose frequency in the prefix is exactly one, or #.",
+      "slug": "first-unique-character-in-a-stream",
+      "title": "First Unique Character in a Stream",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "One line containing lowercase English letters.",
-      "input": "Print one answer per character, separated by spaces.",
-      "output": "aabc",
+      "statement": "After each lowercase letter arrives, report the earliest character whose frequency in the prefix is exactly one, or #.",
+      "input": "One line containing lowercase English letters.",
+      "output": "Print one answer per character, separated by spaces.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "a # b b",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "aabc",
+          "output": "a # b b",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "a # b b",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "aabc",
+          "output": "a # b b",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "After incrementing a frequency, remove queue-front characters whose count exceeds one. The remaining front is the earliest unique character.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "Keep a frequency table and a queue of possible first-unique characters.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n)",
+      "editorial": "After incrementing a frequency, remove queue-front characters whose count exceeds one. The remaining front is the earliest unique character.",
       "complexity": {
-        "time": "O(26+n)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";int[]f=new int[26];ArrayDeque<Character>q=new ArrayDeque<>();StringJoiner o=new StringJoiner(\" \");for(char c:x.toCharArray()){f[c-'a']++;q.add(c);while(!q.isEmpty()&&f[q.peek()-'a']>1)q.poll();o.add(q.isEmpty()?\"#\":\"\"+q.peek());}System.out.println(o);}}"
+        "time": "O(n)",
+        "space": "O(26+n)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "s=input();f=[0]*26;q=[];o=[]\nfor c in s:\n f[ord(c)-97]+=1;q.append(c)\n while q and f[ord(q[0])-97]>1:q.pop(0)\n o.append(q[0] if q else '#')\nprint(' '.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);int f[26]={};queue<char>q;bool first=1;for(char c:s){f[c-'a']++;q.push(c);while(!q.empty()&&f[q.front()-'a']>1)q.pop();if(!first)cout<<' ';first=0;cout<<(q.empty()?'#':q.front());}cout<<'\\n';}",
-        "cpp": "const s=require('fs').readFileSync(0,'utf8').trim();const f=Array(26).fill(0),q=[],o=[];let h=0;for(const c of s){f[c.charCodeAt(0)-97]++;q.push(c);while(h<q.length&&f[q[h].charCodeAt(0)-97]>1)h++;o.push(h<q.length?q[h]:'#')}console.log(o.join(' '))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.hasNextLine()?s.nextLine():\"\";int[]f=new int[26];ArrayDeque<Character>q=new ArrayDeque<>();StringJoiner o=new StringJoiner(\" \");for(char c:x.toCharArray()){f[c-'a']++;q.add(c);while(!q.isEmpty()&&f[q.peek()-'a']>1)q.poll();o.add(q.isEmpty()?\"#\":\"\"+q.peek());}System.out.println(o);}}",
+        "python": "s=input();f=[0]*26;q=[];o=[]\nfor c in s:\n f[ord(c)-97]+=1;q.append(c)\n while q and f[ord(q[0])-97]>1:q.pop(0)\n o.append(q[0] if q else '#')\nprint(' '.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);int f[26]={};queue<char>q;bool first=1;for(char c:s){f[c-'a']++;q.push(c);while(!q.empty()&&f[q.front()-'a']>1)q.pop();if(!first)cout<<' ';first=0;cout<<(q.empty()?'#':q.front());}cout<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const f=Array(26).fill(0),q=[],o=[];let h=0;for(const c of s){f[c.charCodeAt(0)-97]++;q.push(c);while(h<q.length&&f[q[h].charCodeAt(0)-97]>1)h++;o.push(h<q.length?q[h]:'#')}console.log(o.join(' '))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "a # b b",
-          "output": "FOUNDATION"
+          "input": "aabc",
+          "output": "a # b b"
         },
         {
           "kind": "PUBLIC",
-          "input": "a # b b",
-          "output": "FOUNDATION"
+          "input": "aabc",
+          "output": "a # b b"
         },
         {
           "kind": "HIDDEN",
-          "input": "a # b b",
-          "output": "FOUNDATION"
+          "input": "aabc",
+          "output": "a # b b"
         },
         {
           "kind": "HIDDEN",
-          "input": "a # b b",
-          "output": "FOUNDATION"
+          "input": "aabc",
+          "output": "a # b b"
         },
         {
           "kind": "HIDDEN",
-          "input": "a # b b",
-          "output": "FOUNDATION"
+          "input": "aabc",
+          "output": "a # b b"
         }
       ],
       "tags": [
         "stack-queue",
-        "K",
-        "e",
-        "e",
-        "p",
-        " ",
-        "a",
-        " ",
-        "f",
-        "r",
-        "e",
-        "q",
-        "u",
-        "e",
-        "n",
-        "c",
-        "y",
-        " ",
-        "t",
-        "a",
-        "b",
-        "l",
-        "e",
-        " ",
-        "a",
-        "n",
-        "d",
-        " ",
-        "a",
-        " ",
-        "q",
-        "u",
-        "e",
-        "u",
-        "e",
-        " ",
-        "o",
-        "f",
-        " ",
-        "p",
-        "o",
-        "s",
-        "s",
-        "i",
-        "b",
-        "l",
-        "e",
-        " ",
-        "f",
-        "i",
-        "r",
-        "s",
-        "t",
-        "-",
-        "u",
-        "n",
-        "i",
-        "q",
-        "u",
-        "e",
-        " ",
-        "c",
-        "h",
-        "a",
-        "r",
-        "a",
-        "c",
-        "t",
-        "e",
-        "r",
-        "s",
-        "."
+        "FIFO-candidate-queue",
+        "frequency-count"
       ],
       "interviewFocus": {
-        "tier": [
-          "FIFO-candidate-queue",
-          "frequency-count"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1264,183 +831,99 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "Keep a frequency table and a queue of possible first-unique characters.",
+        "skills": [
+          "FIFO-candidate-queue",
+          "frequency-count"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     },
     {
       "id": "CDA-SQ-0009",
-      "slug": "Stack Using Two Queues",
-      "title": "Implement a stack with PUSH x, POP, TOP and SIZE using two FIFO queues.",
+      "slug": "stack-using-two-queues",
+      "title": "Stack Using Two Queues",
       "topic": "stacks-and-queues",
       "difficulty": "MEDIUM",
-      "statement": "q commands: PUSH x, POP, TOP, SIZE.",
-      "input": "Print OK for PUSH, value or EMPTY for POP/TOP, and size for SIZE.",
-      "output": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+      "statement": "Implement a stack with PUSH x, POP, TOP and SIZE using two FIFO queues.",
+      "input": "q commands: PUSH x, POP, TOP, SIZE.",
+      "output": "Print OK for PUSH, value or EMPTY for POP/TOP, and size for SIZE.",
       "constraints": [
         "Input size is within the stated command/sequence bounds.",
         "Values fit in signed 32-bit integers unless a wider type is used."
       ],
       "examples": [
         {
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION",
-          "explanation": "The example demonstrates the required data-structure invariant and command behavior."
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1",
+          "explanation": "Public example illustrating the problem's stated data-structure invariant."
         },
         {
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION",
-          "explanation": "This second public illustration reinforces the same contract at a boundary."
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1",
+          "explanation": "Second public example currently mirrors the primary illustration and requires editorial replacement before acceptance."
         }
       ],
       "hints": [
-        "The front of the active queue is always the stack top. Swapping queues after the transfer preserves LIFO behavior.",
-        "Preserve the stated LIFO/FIFO invariant after every operation."
+        "On push, insert the new item into the empty queue, then move all older items behind it.",
+        "Preserve the invariant at every operation and explicitly handle empty structures and duplicate values."
       ],
-      "editorial": "O(n) push, O(1) pop/top",
+      "editorial": "The front of the active queue is always the stack top. Swapping queues after the transfer preserves LIFO behavior.",
       "complexity": {
-        "time": "O(q)",
-        "space": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt();ArrayDeque<Long>a=new ArrayDeque<>(),b=new ArrayDeque<>();while(q-->0){String c=s.next();if(c.equals(\"PUSH\")){long x=s.nextLong();b.add(x);while(!a.isEmpty())b.add(a.remove());ArrayDeque<Long>t=a;a=b;b=t;System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size());else if(a.isEmpty())System.out.println(\"EMPTY\");else if(c.equals(\"TOP\"))System.out.println(a.peek());else System.out.println(a.remove());}}}"
+        "time": "O(n) push, O(1) pop/top",
+        "space": "O(q)"
       },
       "starterCode": {
-        "java": "static void solve()",
-        "python": "def solve():",
-        "cpp": "int main()",
-        "javascript": "function solve()"
+        "java": "static Object solve(...)",
+        "python": "def solve(...):",
+        "cpp": "// implement solve",
+        "javascript": "function solve(...){}"
       },
       "referenceSolutions": {
-        "java": "import sys\nfrom collections import deque\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=deque();o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='PUSH':\n  b=deque([int(t[i])]);i+=1;b.extend(a);a=b;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)))\n elif not a:o.append('EMPTY')\n elif c=='TOP':o.append(str(a[0]))\n else:o.append(str(a.popleft()))\nprint('\\n'.join(o))",
-        "python": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;queue<long long>a,b;while(q--){string c;cin>>c;if(c==\"PUSH\"){long long x;cin>>x;b.push(x);while(!a.empty())b.push(a.front()),a.pop();swap(a,b);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()<<'\\n';else if(a.empty())cout<<\"EMPTY\\n\";else if(c==\"TOP\")cout<<a.front()<<'\\n';else{cout<<a.front()<<'\\n';a.pop();}}}",
-        "cpp": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],o=[];while(q--){let c=t[i++];if(c==='PUSH'){a.unshift(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length));else if(!a.length)o.push('EMPTY');else if(c==='TOP')o.push(String(a[0]));else o.push(String(a.shift()))}console.log(o.join('\\n'))"
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int q=s.nextInt();ArrayDeque<Long>a=new ArrayDeque<>(),b=new ArrayDeque<>();while(q-->0){String c=s.next();if(c.equals(\"PUSH\")){long x=s.nextLong();b.add(x);while(!a.isEmpty())b.add(a.remove());ArrayDeque<Long>t=a;a=b;b=t;System.out.println(\"OK\");}else if(c.equals(\"SIZE\"))System.out.println(a.size());else if(a.isEmpty())System.out.println(\"EMPTY\");else if(c.equals(\"TOP\"))System.out.println(a.peek());else System.out.println(a.remove());}}}",
+        "python": "import sys\nfrom collections import deque\nt=sys.stdin.read().split();q=int(t[0]);i=1;a=deque();o=[]\nfor _ in range(q):\n c=t[i];i+=1\n if c=='PUSH':\n  b=deque([int(t[i])]);i+=1;b.extend(a);a=b;o.append('OK')\n elif c=='SIZE':o.append(str(len(a)))\n elif not a:o.append('EMPTY')\n elif c=='TOP':o.append(str(a[0]))\n else:o.append(str(a.popleft()))\nprint('\\n'.join(o))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){int q;cin>>q;queue<long long>a,b;while(q--){string c;cin>>c;if(c==\"PUSH\"){long long x;cin>>x;b.push(x);while(!a.empty())b.push(a.front()),a.pop();swap(a,b);cout<<\"OK\\n\";}else if(c==\"SIZE\")cout<<a.size()<<'\\n';else if(a.empty())cout<<\"EMPTY\\n\";else if(c==\"TOP\")cout<<a.front()<<'\\n';else{cout<<a.front()<<'\\n';a.pop();}}}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=+t[i++],a=[],o=[];while(q--){let c=t[i++];if(c==='PUSH'){a.unshift(+t[i++]);o.push('OK')}else if(c==='SIZE')o.push(String(a.length));else if(!a.length)o.push('EMPTY');else if(c==='TOP')o.push(String(a[0]));else o.push(String(a.shift()))}console.log(o.join('\\n'))"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION"
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1"
         },
         {
           "kind": "PUBLIC",
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION"
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION"
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION"
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "OK\nOK\n2\n2\n1\n1",
-          "output": "FOUNDATION"
+          "input": "6\nPUSH 1\nPUSH 2\nTOP\nPOP\nTOP\nSIZE",
+          "output": "OK\nOK\n2\n2\n1\n1"
         }
       ],
       "tags": [
         "stack-queue",
-        "O",
-        "n",
-        " ",
-        "p",
-        "u",
-        "s",
-        "h",
-        ",",
-        " ",
-        "i",
-        "n",
-        "s",
-        "e",
-        "r",
-        "t",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "n",
-        "e",
-        "w",
-        " ",
-        "i",
-        "t",
-        "e",
-        "m",
-        " ",
-        "i",
-        "n",
-        "t",
-        "o",
-        " ",
-        "t",
-        "h",
-        "e",
-        " ",
-        "e",
-        "m",
-        "p",
-        "t",
-        "y",
-        " ",
-        "q",
-        "u",
-        "e",
-        "u",
-        "e",
-        ",",
-        " ",
-        "t",
-        "h",
-        "e",
-        "n",
-        " ",
-        "m",
-        "o",
-        "v",
-        "e",
-        " ",
-        "a",
-        "l",
-        "l",
-        " ",
-        "o",
-        "l",
-        "d",
-        "e",
-        "r",
-        " ",
-        "i",
-        "t",
-        "e",
-        "m",
-        "s",
-        " ",
-        "b",
-        "e",
-        "h",
-        "i",
-        "n",
-        "d",
-        " ",
-        "i",
-        "t",
-        "."
+        "stack-queue-simulation",
+        "LIFO-invariant"
       ],
       "interviewFocus": {
-        "tier": [
-          "stack-queue-simulation",
-          "LIFO-invariant"
-        ],
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -1450,14 +933,17 @@
           "ONLINE_ASSESSMENT",
           "CODING_INTERVIEW"
         ],
-        "skills": "On push, insert the new item into the empty queue, then move all older items behind it.",
+        "skills": [
+          "stack-queue-simulation",
+          "LIFO-invariant"
+        ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "COMMON",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Introduces the core data-structure contract before combined interview patterns."
+        "note": "Progresses from core operations toward combined and optimized stack/queue patterns."
       }
     }
   ]
