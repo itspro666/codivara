@@ -633,7 +633,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n-1 -5 -2 -2 -9",
-          "output": "1 5 2 2 6"
+          "output": "1 4 2 2 5"
         },
         {
           "kind": "HIDDEN",
@@ -785,8 +785,8 @@
       "examples": [
         {
           "input": "6 10\n12 7 15 9 5 11",
-          "output": "9 11 12 7 15 5",
-          "explanation": "Distances are 1, 1, 2, 3, 5, and 5; numeric ascending order resolves equal distances."
+          "output": "9 11 12 7 5 15",
+          "explanation": "Distances are 1, 1, 2, 3, 5, and 5; numeric ascending order places 5 before 15 at distance five."
         },
         {
           "input": "5 0\n-2 2 -1 1 0",
@@ -826,7 +826,7 @@
         {
           "kind": "PUBLIC",
           "input": "6 10\n12 7 15 9 5 11",
-          "output": "9 11 12 7 15 5"
+          "output": "9 11 12 7 5 15"
         },
         {
           "kind": "PUBLIC",
@@ -890,7 +890,7 @@
       "examples": [
         {
           "input": "6\npear\nfig\napple\nkiwi\nplum\nbee",
-          "output": "bee\nfig\nkiwi\nplum\npear\napple",
+          "output": "bee\nfig\nkiwi\npear\nplum\napple",
           "explanation": "Three-letter words come first; words of equal length are then ordered alphabetically."
         },
         {
@@ -931,7 +931,7 @@
         {
           "kind": "PUBLIC",
           "input": "6\npear\nfig\napple\nkiwi\nplum\nbee",
-          "output": "bee\nfig\nkiwi\nplum\npear\napple"
+          "output": "bee\nfig\nkiwi\npear\nplum\napple"
         },
         {
           "kind": "PUBLIC",
