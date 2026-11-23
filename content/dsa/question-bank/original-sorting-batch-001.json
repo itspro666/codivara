@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sorting-batch-001",
+  "title": "Codivara Original Sorting Questions — Batch 001 (Foundation)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content; no third-party platform wording, examples, editorials, solutions, or testcases copied."
+  },
+  "scope": {
+    "topic": "sorting",
+    "firstId": "CDA-SRT-0001",
+    "lastId": "CDA-SRT-0010",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SRT-0001",
+      "slug": "selection-sort-integer-array",
+      "title": "Sort an Integer Array Using Selection Sort",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Sort the given integer array in non-decreasing order using selection sort. Preserve every input occurrence, including duplicates. The empty array is valid.",
+      "input": "Read n followed by n signed integers.",
+      "output": "Print the sorted values on one line, separated by single spaces. Print an empty line when n is zero.",
+      "constraints": [
+        "0 <= n <= 5000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n29 10 14 37 13 10",
+          "output": "10 10 13 14 29 37",
+          "explanation": "Each pass selects the smallest value from the unsorted suffix and places it at the next position."
+        },
+        {
+          "input": "4\n-3 -8 0 -1",
+          "output": "-8 -3 -1 0",
+          "explanation": "Selection sort also handles negative values."
+        }
+      ],
+      "hints": [
+        "Divide the array into a sorted prefix and an unsorted suffix.",
+        "On each pass, locate the minimum in the suffix and swap it into the first suffix position."
+      ],
+      "editorial": "For each index i from 0 to n-2, scan j from i+1 to n-1 to find the index of the minimum value in A[i..n). Swap that value with A[i]. At the start of a pass, the prefix A[0..i) is sorted and contains the i smallest values from the original array. Selecting the minimum remaining value extends the invariant by one. After all passes, the entire array is sorted. The algorithm is in-place and uses O(n^2) comparisons and O(1) auxiliary space. Selection sort is not stable in its usual swap-based form.",
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();for(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;int t=a[i];a[i]=a[m];a[m]=t;}for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else []\nfor i in range(n-1):\n m=i\n for j in range(i+1,n):\n  if a[j]<a[m]:m=j\n a[i],a[m]=a[m],a[i]\nprint(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;for(int i=0;i<n-1;i++){int m=i;for(int j=i+1;j<n;j++)if(a[j]<a[m])m=j;swap(a[i],a[m]);}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++)if(a[j]<a[m])m=j;[a[i],a[m]]=[a[m],a[i]];}console.log(a.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "selection-sort",
+        "in-place-sort",
+        "quadratic-sort",
+        "algorithm-implementation",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n29 10 14 37 13 10",
+          "output": "10 10 13 14 29 37"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-3 -8 0 -1",
+          "output": "-8 -3 -1 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n4 4 4 4 4",
+          "output": "4 4 4 4 4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "minimum-selection",
+          "loop-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "First concrete sorting-algorithm implementation; learners practice the sorted-prefix invariant and the distinction between in-place and stable sorting."
+      }
+    },
+    {
+      "id": "CDA-SRT-0002",
+      "slug": "bubble-sort-with-early-exit",
+      "title": "Sort an Integer Array Using Optimized Bubble Sort",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Sort the integer array in non-decreasing order using bubble sort with an early-exit optimization. Stop when a complete pass makes no swaps.",
+      "input": "Read n followed by n signed integers.",
+      "output": "Print the sorted values on one line, separated by single spaces; print an empty line for an empty array.",
+      "constraints": [
+        "0 <= n <= 5000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n5 1 4 2 8",
+          "output": "1 2 4 5 8",
+          "explanation": "Adjacent out-of-order values are swapped; the final pass with no swaps ends the algorithm."
+        },
+        {
+          "input": "4\n-2 -2 0 7",
+          "output": "-2 -2 0 7",
+          "explanation": "The array is already sorted, so the first pass detects that no swaps are needed."
+        }
+      ],
+      "hints": [
+        "Compare neighboring values and swap them when they are in the wrong order.",
+        "Track whether a pass changed the array; no changes means the array is sorted."
+      ],
+      "editorial": "Perform passes over adjacent positions. During a pass, compare A[j] and A[j+1] and swap when A[j]>A[j+1]. After the first pass, the maximum value reaches the final position; after each further pass, the sorted suffix grows by one. Maintain a swapped flag. If a pass performs no swap, the entire array is already non-decreasing and the algorithm may stop. Worst-case time is O(n^2), best-case time is O(n), and auxiliary space is O(1).",
+      "complexity": {
+        "time": "Best O(n); worst O(n^2)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();for(int end=n-1;end>0;end--){boolean changed=false;for(int j=0;j<end;j++)if(a[j]>a[j+1]){int t=a[j];a[j]=a[j+1];a[j+1]=t;changed=true;}if(!changed)break;}for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else []\nfor end in range(n-1,0,-1):\n changed=False\n for j in range(end):\n  if a[j]>a[j+1]:a[j],a[j+1]=a[j+1],a[j];changed=True\n if not changed:break\nprint(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;for(int e=n-1;e>0;e--){bool changed=false;for(int j=0;j<e;j++)if(a[j]>a[j+1])swap(a[j],a[j+1]),changed=true;if(!changed)break;}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);for(let e=n-1;e>0;e--){let changed=false;for(let j=0;j<e;j++)if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];changed=true;}if(!changed)break;}console.log(a.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "bubble-sort",
+        "early-exit",
+        "adjacent-swaps",
+        "quadratic-sort",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n5 1 4 2 8",
+          "output": "1 2 4 5 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-2 -2 0 7",
+          "output": "-2 -2 0 7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n9 7 5 3 1",
+          "output": "1 3 5 7 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 2 2 1 3 0",
+          "output": "0 1 1 2 2 3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "adjacent-inversion-removal",
+          "adaptive-sorting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-SRT-0001"
+        ],
+        "note": "Contrasts an adaptive adjacent-swap algorithm with selection sort and highlights the best-case early-exit optimization."
+      }
+    },
+    {
+      "id": "CDA-SRT-0003",
+      "slug": "lexicographically-sort-lowercase-words",
+      "title": "Sort Words in Lexicographical Order",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Given a collection of lowercase English words, print them in lexicographical (dictionary) order. Keep duplicate words as separate entries.",
+      "input": "Read n followed by n lowercase words, one per line.",
+      "output": "Print the sorted words, one per line.",
+      "constraints": [
+        "0 <= n <= 100000",
+        "1 <= word length <= 100",
+        "Words contain only characters a-z."
+      ],
+      "examples": [
+        {
+          "input": "5\npear\napple\napp\nbanana\napple",
+          "output": "app\napple\napple\nbanana\npear",
+          "explanation": "A word that is a proper prefix comes before the longer word; duplicates remain present."
+        },
+        {
+          "input": "4\nzoo\nant\nbee\nant",
+          "output": "ant\nant\nbee\nzoo",
+          "explanation": "Repeated entries are not removed by sorting."
+        }
+      ],
+      "hints": [
+        "Compare characters from left to right until they differ.",
+        "When one word is a prefix of another, the shorter word comes first."
+      ],
+      "editorial": "Sort the complete word list using lexicographical order. Compare the first differing character; the word with the smaller character comes first. If all characters of the shorter word match the corresponding prefix of the longer word, the shorter word comes first. A comparison sort takes O(n log n) comparisons, with up to O(L) work per comparison for maximum word length L. Sorting must retain all duplicates.",
+      "complexity": {
+        "time": "O(n log n * L)",
+        "space": "O(n) for stored words and sort workspace"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a);for(String x:a)System.out.println(x);}}",
+        "python": "n=int(input());a=[input().strip() for _ in range(n)];a.sort();print('\\n'.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<string>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());for(auto&x:a)cout<<x<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),n=Number(v[0]||0),a=v.slice(1,1+n);a.sort((x,y)=>x<y?-1:x>y?1:0);console.log(a.join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "lexicographic-order",
+        "string-comparator",
+        "duplicate-preservation",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\npear\napple\napp\nbanana\napple",
+          "output": "app\napple\napple\nbanana\npear"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\nzoo\nant\nbee\nant",
+          "output": "ant\nant\nbee\nzoo"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\nsame\nsame\nsame\nsame",
+          "output": "same\nsame\nsame\nsame"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\nb\nba\na\nab\naa",
+          "output": "a\naa\nab\nb\nba"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "lexicographic-comparison",
+          "prefix-tie-rule"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces sorting non-numeric keys and the prefix rule before later custom comparators."
+      }
+    },
+    {
+      "id": "CDA-SRT-0004",
+      "slug": "sort-points-lexicographically",
+      "title": "Sort Points by Their Coordinates",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Given points with integer coordinates, sort them by x-coordinate ascending. When x-coordinates are equal, sort by y-coordinate ascending. Preserve duplicate points.",
+      "input": "Read n followed by n pairs x y.",
+      "output": "Print the sorted points, one pair per line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= x,y <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n2 3\n1 9\n2 1\n-1 4\n1 2",
+          "output": "-1 4\n1 2\n1 9\n2 1\n2 3",
+          "explanation": "The comparator orders by x first and uses y only to break x ties."
+        },
+        {
+          "input": "4\n0 0\n0 -1\n0 0\n-1 5",
+          "output": "-1 5\n0 -1\n0 0\n0 0",
+          "explanation": "Duplicate coordinate pairs are retained."
+        }
+      ],
+      "hints": [
+        "Define a comparator with two ordered keys.",
+        "Do not compare coordinates by subtraction if values may approach integer limits."
+      ],
+      "editorial": "Sort the point records lexicographically by (x,y): compare x values first, then y values when x ties. A comparison sort uses O(n log n) comparisons and O(n) storage for the point collection. Use relational comparisons rather than subtracting coordinates to avoid overflow in comparators. Equal coordinate pairs compare as equal and must both remain in output.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for stored points"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class P{long x,y;P(long a,long b){x=a;y=b;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();P[]a=new P[n];for(int i=0;i<n;i++)a[i]=new P(s.nextLong(),s.nextLong());Arrays.sort(a,(p,q)->{int c=Long.compare(p.x,q.x);return c!=0?c:Long.compare(p.y,q.y);});for(P p:a)System.out.println(p.x+\" \"+p.y);}}",
+        "python": "n=int(input());a=[tuple(map(int,input().split())) for _ in range(n)];a.sort();print('\\n'.join(f'{x} {y}' for x,y in a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<pair<long long,long long>>a(n);for(auto&[x,y]:a)cin>>x>>y;sort(a.begin(),a.end());for(auto [x,y]:a)cout<<x<<' '<<y<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=[];for(let i=0;i<n;i++)a.push([v[1+2*i],v[2+2*i]]);a.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);console.log(a.map(p=>p.join(' ')).join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "custom-comparator",
+        "multi-key-sort",
+        "coordinate-order",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n2 3\n1 9\n2 1\n-1 4\n1 2",
+          "output": "-1 4\n1 2\n1 9\n2 1\n2 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n0 0\n0 -1\n0 0\n-1 5",
+          "output": "-1 5\n0 -1\n0 0\n0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n5 5\n-5 -5\n0 0",
+          "output": "-5 -5\n0 0\n5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n1000000000 -1000000000\n1000000000 1000000000",
+          "output": "1000000000 -1000000000\n1000000000 1000000000"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "lexicographic-tuples",
+          "overflow-safe-comparator"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Moves from scalar keys to records with an explicit lexicographic comparator."
+      }
+    },
+    {
+      "id": "CDA-SRT-0005",
+      "slug": "sort-candidates-by-score-and-identifier",
+      "title": "Order Candidates by Score and Identifier",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Each candidate has a unique identifier, a one-token name, and a score. Sort candidates by score descending. For equal scores, sort by identifier ascending. Print the complete records in that order.",
+      "input": "Read n followed by n records: id name score.",
+      "output": "Print id name score for each candidate on its own line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "Identifiers are unique integers.",
+        "-10^9 <= score,id <= 10^9",
+        "Names contain only letters and underscores."
+      ],
+      "examples": [
+        {
+          "input": "5\n14 Asha 91\n8 Bilal 95\n3 Chen 91\n11 Diya 95\n20 Esha 82",
+          "output": "8 Bilal 95\n11 Diya 95\n3 Chen 91\n14 Asha 91\n20 Esha 82",
+          "explanation": "Higher scores come first; identifiers decide the order within equal scores."
+        },
+        {
+          "input": "3\n2 Noor 70\n1 Omar 70\n3 Pari 80",
+          "output": "3 Pari 80\n1 Omar 70\n2 Noor 70",
+          "explanation": "Candidate 1 precedes candidate 2 because both scored 70 and 1 is the smaller identifier."
+        }
+      ],
+      "hints": [
+        "Treat each candidate as one record; never sort fields independently.",
+        "Use score descending as the primary key and identifier ascending as the secondary key."
+      ],
+      "editorial": "Sort record objects with a two-key comparator. Compare scores in descending order without subtraction; if scores tie, compare identifiers in ascending order. Because identifiers are unique, the comparator defines a total order. Keep name and score attached to the same identifier throughout sorting. O(n log n) comparison time and O(n) storage for the records.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for stored records"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class C{long id,score;String name;C(long i,String n,long s){id=i;name=n;score=s;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();C[]a=new C[n];for(int i=0;i<n;i++)a[i]=new C(s.nextLong(),s.next(),s.nextLong());Arrays.sort(a,(x,y)->{int c=Long.compare(y.score,x.score);return c!=0?c:Long.compare(x.id,y.id);});for(C x:a)System.out.println(x.id+\" \"+x.name+\" \"+x.score);}}",
+        "python": "n=int(input());a=[]\nfor _ in range(n):\n i,name,score=input().split();a.append((int(i),name,int(score)))\na.sort(key=lambda x:(-x[2],x[0]))\nprint('\\n'.join(f'{i} {name} {score}' for i,name,score in a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct C{long long id,score;string name;};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<C>a(n);for(auto&x:a)cin>>x.id>>x.name>>x.score;sort(a.begin(),a.end(),[](const C&x,const C&y){if(x.score!=y.score)return x.score>y.score;return x.id<y.id;});for(auto&x:a)cout<<x.id<<' '<<x.name<<' '<<x.score<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let n=Number(v[0]),a=[];for(let i=0;i<n;i++)a.push({id:Number(v[1+3*i]),name:v[2+3*i],score:Number(v[3+3*i])});a.sort((x,y)=>y.score-x.score||x.id-y.id);console.log(a.map(x=>`${x.id} ${x.name} ${x.score}`).join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "record-sorting",
+        "multi-key-comparator",
+        "descending-primary-key",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n14 Asha 91\n8 Bilal 95\n3 Chen 91\n11 Diya 95\n20 Esha 82",
+          "output": "8 Bilal 95\n11 Diya 95\n3 Chen 91\n14 Asha 91\n20 Esha 82"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n2 Noor 70\n1 Omar 70\n3 Pari 80",
+          "output": "3 Pari 80\n1 Omar 70\n2 Noor 70"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5 Zed -100",
+          "output": "5 Zed -100"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n4 D 50\n3 C 50\n2 B 50\n1 A 50",
+          "output": "1 A 50\n2 B 50\n3 C 50\n4 D 50"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "comparator-contract",
+          "record-integrity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Teaches multi-key record ordering used in practical backend/reporting tasks without repeating the generic stable-sort exercise."
+      }
+    },
+    {
+      "id": "CDA-SRT-0006",
+      "slug": "assign-competition-ranks-with-ties",
+      "title": "Assign Competition Ranks to Scores",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Given scores in input order, assign competition ranks and print one rank for each score in the same order. The highest score receives rank 1. Equal scores share the same rank, and the next rank is the position that follows the entire tie group. For example, scores 100, 90, 90, 80 receive ranks 1, 2, 2, 4.",
+      "input": "Read n followed by n signed integer scores.",
+      "output": "Print the ranks in original input order, separated by spaces.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= score[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n100 90 90 80 90 70",
+          "output": "1 2 2 5 2 6",
+          "explanation": "The three 90 scores share rank 2; the 80 score receives rank 5 because four scores are ahead of or tied above it."
+        },
+        {
+          "input": "4\n5 5 5 5",
+          "output": "1 1 1 1",
+          "explanation": "Every score ties for first place."
+        }
+      ],
+      "hints": [
+        "Sort a copy of the scores in descending order.",
+        "For each distinct score, its first position in the sorted copy determines its competition rank."
+      ],
+      "editorial": "Create pairs (score,originalIndex) and sort by score descending. Scan the sorted sequence. At each position i, assign rank i+1 when the score differs from the previous score; otherwise reuse the previous rank. Store each computed rank at its original index. This is competition ranking: ties share a rank and cause a gap in subsequent ranks. O(n log n) time and O(n) storage.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class E{long v;int i;E(long x,int j){v=x;i=j;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();E[]a=new E[n];for(int i=0;i<n;i++)a[i]=new E(s.nextLong(),i);Arrays.sort(a,(x,y)->Long.compare(y.v,x.v));int[]ans=new int[n];for(int i=0;i<n;i++){int rank=(i>0&&a[i].v==a[i-1].v)?ans[a[i-1].i]:i+1;ans[a[i].i]=rank;}for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+ans[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split()));order=sorted(enumerate(a),key=lambda x:-x[1]);ans=[0]*n;prev=None;rank=0\nfor pos,(idx,val) in enumerate(order,1):\n if pos==1 or val!=prev:rank=pos\n ans[idx]=rank;prev=val\nprint(*ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<pair<long long,int>>a(n);for(int i=0;i<n;i++){cin>>a[i].first;a[i].second=i;}sort(a.begin(),a.end(),[](auto x,auto y){return x.first>y.first;});vector<int>ans(n);for(int i=0;i<n;i++){int rank=(i&&a[i].first==a[i-1].first)?ans[a[i-1].second]:i+1;ans[a[i].second]=rank;}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<ans[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1),order=a.map((x,i)=>({x,i})).sort((p,q)=>q.x-p.x),ans=Array(n);let prev=null,rank=0;for(let j=0;j<n;j++){let e=order[j];if(j===0||e.x!==prev)rank=j+1;ans[e.i]=rank;prev=e.x;}console.log(ans.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "ranking",
+        "sort-and-map-back",
+        "tie-groups",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n100 90 90 80 90 70",
+          "output": "1 2 2 5 2 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n5 5 5 5",
+          "output": "1 1 1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-1 -5 -2 -2 -9",
+          "output": "1 5 2 2 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n10 8 7 8 10",
+          "output": "1 3 5 3 1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "rank-assignment",
+          "original-index-tracking"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Uses sorting to transform unordered scores into rank groups, then maps answers back to original order."
+      }
+    },
+    {
+      "id": "CDA-SRT-0007",
+      "slug": "minimum-difference-pair-in-an-array",
+      "title": "Find the Pair With the Smallest Absolute Difference",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, find two distinct array elements whose absolute difference is minimum. Print the pair in ascending value order. If several pairs achieve the same minimum difference, print the lexicographically smallest pair. Print NONE if fewer than two elements are present.",
+      "input": "Read n followed by n signed integers.",
+      "output": "Print the two values in ascending order, or NONE.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n8 1 5 3 10 4",
+          "output": "3 4",
+          "explanation": "After sorting, adjacent gaps are 2, 1, 1, 2, and 2. The tie is resolved by choosing (3,4) before (4,5)."
+        },
+        {
+          "input": "5\n7 2 9 2 12",
+          "output": "2 2",
+          "explanation": "Two occurrences of 2 form a pair with difference zero."
+        }
+      ],
+      "hints": [
+        "Sort the values first.",
+        "The closest pair in a sorted list must be adjacent."
+      ],
+      "editorial": "Sort the array in non-decreasing order. Scan adjacent pairs and compute their difference using a 64-bit type. Track the smallest difference; on a tie, compare the candidate pair lexicographically and keep the smaller one. Any non-adjacent pair has at least one value between its endpoints and therefore cannot have a smaller difference than both adjacent gaps. Return NONE when n<2. Sorting dominates at O(n log n), followed by an O(n) scan.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for stored values and sort workspace"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();if(n<2){System.out.println(\"NONE\");return;}Arrays.sort(a);long best=Long.MAX_VALUE,x=0,y=0;for(int i=1;i<n;i++){long d=a[i]-a[i-1];if(d<best||(d==best&&(a[i-1]<x||(a[i-1]==x&&a[i]<y)))){best=d;x=a[i-1];y=a[i];}}System.out.println(x+\" \"+y);}}",
+        "python": "n=int(input());a=sorted(map(int,input().split())) if n else []\nif n<2:print('NONE')\nelse:\n best=None;pair=None\n for i in range(1,n):\n  p=(a[i-1],a[i]);d=p[1]-p[0]\n  if best is None or d<best or (d==best and p<pair):best=d;pair=p\n print(*pair)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;if(n<2){cout<<\"NONE\\n\";return 0;}sort(a.begin(),a.end());long long best=LLONG_MAX,x=0,y=0;for(int i=1;i<n;i++){long long d=a[i]-a[i-1];if(d<best||(d==best&&pair<long long,long long>{a[i-1],a[i]}<pair<long long,long long>{x,y}))best=d,x=a[i-1],y=a[i];}cout<<x<<' '<<y<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1).sort((x,y)=>x-y);if(n<2)console.log('NONE');else{let best=Infinity,x=0,y=0;for(let i=1;i<n;i++){let d=a[i]-a[i-1];if(d<best||(d===best&&(a[i-1]<x||(a[i-1]===x&&a[i]<y)))){best=d;x=a[i-1];y=a[i];}}console.log(x+' '+y);}"
+      },
+      "tags": [
+        "sorting",
+        "sorting-as-preprocessing",
+        "adjacent-gap",
+        "tie-breaking",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n8 1 5 3 10 4",
+          "output": "3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n7 2 9 2 12",
+          "output": "2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-8 -3 4 11",
+          "output": "-8 -3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n0 10 20 30 40",
+          "output": "0 10"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-neighbor-property",
+          "lexicographic-ties"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "A first applied sorting pattern: sorting converts a pairwise minimization problem into a single adjacent scan."
+      }
+    },
+    {
+      "id": "CDA-SRT-0008",
+      "slug": "sort-values-by-distance-from-target",
+      "title": "Sort Values by Distance From a Target",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Given an array and target T, sort values by increasing absolute distance from T. If two values are equally distant, place the smaller numeric value first. Preserve all duplicates.",
+      "input": "Read n T followed by n signed integers.",
+      "output": "Print the ordered values on one line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= T,A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 10\n12 7 15 9 5 11",
+          "output": "9 11 12 7 15 5",
+          "explanation": "Distances are 1, 1, 2, 3, 5, and 5; numeric ascending order resolves equal distances."
+        },
+        {
+          "input": "5 0\n-2 2 -1 1 0",
+          "output": "0 -1 1 -2 2",
+          "explanation": "Values are ordered by distance; negative values precede positive values at equal distance."
+        }
+      ],
+      "hints": [
+        "The comparator needs the distance from T as its primary key.",
+        "Use the value itself as the secondary key to make ties deterministic."
+      ],
+      "editorial": "Define key(A[i])=(abs(A[i]-T), A[i]) and sort lexicographically by that pair. Under the constraints, the difference and absolute value fit safely in a signed 64-bit integer. A comparison sort takes O(n log n) time. Do not compare by subtracting distances in a narrow integer type, and do not omit the tie rule.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for stored values and sort workspace"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long t=s.nextLong();Long[]a=new Long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a,(x,y)->{int c=Long.compare(Math.abs(x-t),Math.abs(y-t));return c!=0?c:Long.compare(x,y);});for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));a.sort(key=lambda x:(abs(x-t),x));print(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long t;if(!(cin>>n>>t))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[&](long long x,long long y){long long dx=llabs(x-t),dy=llabs(y-t);return dx!=dy?dx<dy:x<y;});for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],t=v[1],a=v.slice(2);a.sort((x,y)=>Math.abs(x-t)-Math.abs(y-t)||x-y);console.log(a.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "custom-comparator",
+        "distance-order",
+        "deterministic-tie-break",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 10\n12 7 15 9 5 11",
+          "output": "9 11 12 7 15 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n-2 2 -1 1 0",
+          "output": "0 -1 1 -2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 4\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 -5\n-5 -6 -4 0",
+          "output": "-5 -6 -4 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1000000000\n-1000000000 1000000000 999999999 1000000001 0",
+          "output": "1000000000 999999999 1000000001 0 -1000000000"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "comparator-composition",
+          "absolute-distance"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces a nontrivial primary/secondary comparator built from a query-specific distance."
+      }
+    },
+    {
+      "id": "CDA-SRT-0009",
+      "slug": "sort-words-by-length-then-lexicographically",
+      "title": "Sort Words by Length, Then Lexicographically",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Sort the given lowercase words by increasing length. If two words have the same length, sort them lexicographically. Keep duplicate words.",
+      "input": "Read n followed by n lowercase words, one per line.",
+      "output": "Print the sorted words, one per line.",
+      "constraints": [
+        "0 <= n <= 100000",
+        "1 <= word length <= 100",
+        "Words contain only characters a-z."
+      ],
+      "examples": [
+        {
+          "input": "6\npear\nfig\napple\nkiwi\nplum\nbee",
+          "output": "bee\nfig\nkiwi\nplum\npear\napple",
+          "explanation": "Three-letter words come first; words of equal length are then ordered alphabetically."
+        },
+        {
+          "input": "5\nxx\naa\nb\ncc\na",
+          "output": "a\nb\naa\ncc\nxx",
+          "explanation": "Length is the primary key and lexicographical order breaks ties."
+        }
+      ],
+      "hints": [
+        "Compare lengths before comparing characters.",
+        "Use lexicographical order only when lengths are equal."
+      ],
+      "editorial": "Sort words by the tuple (word length, word text). This is a total ordering: shorter words precede longer ones, and equal-length words use ordinary lexicographical order. Duplicates compare equal and remain as separate entries. O(n log n * L) comparison time for maximum word length L.",
+      "complexity": {
+        "time": "O(n log n * L)",
+        "space": "O(n) for stored words and sort workspace"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a,(x,y)->{int c=Integer.compare(x.length(),y.length());return c!=0?c:x.compareTo(y);});for(String x:a)System.out.println(x);}}",
+        "python": "n=int(input());a=[input().strip() for _ in range(n)];a.sort(key=lambda x:(len(x),x));print('\\n'.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<string>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[](const string&x,const string&y){return x.size()!=y.size()?x.size()<y.size():x<y;});for(auto&x:a)cout<<x<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),n=Number(v[0]||0),a=v.slice(1,1+n);a.sort((x,y)=>x.length-y.length||(x<y?-1:x>y?1:0));console.log(a.join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "custom-string-sort",
+        "length-key",
+        "lexicographic-tie-break",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\npear\nfig\napple\nkiwi\nplum\nbee",
+          "output": "bee\nfig\nkiwi\nplum\npear\napple"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\nxx\naa\nb\ncc\na",
+          "output": "a\nb\naa\ncc\nxx"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\ncat\ncat\ndog\nant",
+          "output": "ant\ncat\ncat\ndog"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\nz\nab\na",
+          "output": "a\nz\nab"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "multi-key-string-order",
+          "prefix-independent-tie"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Adds a simple multi-key comparator after ordinary lexicographical sorting."
+      }
+    },
+    {
+      "id": "CDA-SRT-0010",
+      "slug": "check-if-array-can-be-sorted-with-one-swap",
+      "title": "Check Whether One Swap Can Sort the Array",
+      "topic": "sorting",
+      "difficulty": "EASY",
+      "statement": "Determine whether a given integer array can be made non-decreasing using at most one swap of two positions. A swap may exchange any two indices. The array is already acceptable without a swap.",
+      "input": "Read n followed by n integers.",
+      "output": "Print YES if zero or one swap can make the array non-decreasing; otherwise print NO.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 5 3 3 6",
+          "output": "YES",
+          "explanation": "Swapping the values 5 and the first 3 produces [1,3,3,5,6]."
+        },
+        {
+          "input": "4\n3 1 2 4",
+          "output": "NO",
+          "explanation": "The two misplaced positions cannot be corrected by one swap."
+        }
+      ],
+      "hints": [
+        "Create a sorted copy and compare it with the original positions.",
+        "If exactly two positions differ, swapping those two values is the only possible one-swap repair."
+      ],
+      "editorial": "Make a sorted copy B of A. Collect every index i where A[i]!=B[i]. If there are no mismatches, the array is already sorted. If there are exactly two mismatches i and j, check that swapping A[i] and A[j] makes both positions equal to B; this is guaranteed when they are the two mismatches in a permutation of the same multiset. Any other mismatch count means one swap cannot suffice. O(n log n) time and O(n) extra space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the required sorting strategy */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the required sorting strategy */ }",
+        "javascript": "function solve() { /* implement the required sorting strategy */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n],b=new int[n];for(int i=0;i<n;i++)a[i]=b[i]=s.nextInt();Arrays.sort(b);int x=-1,y=-1,c=0;for(int i=0;i<n;i++)if(a[i]!=b[i]){c++;if(x<0)x=i;else y=i;}if(c==0){System.out.println(\"YES\");return;}if(c!=2){System.out.println(\"NO\");return;}int t=a[x];a[x]=a[y];a[y]=t;System.out.println(Arrays.equals(a,b)?\"YES\":\"NO\");}}",
+        "python": "n=int(input());a=list(map(int,input().split()));b=sorted(a);d=[i for i in range(n) if a[i]!=b[i]]\nif not d:print('YES')\nelif len(d)!=2:print('NO')\nelse:\n i,j=d;a[i],a[j]=a[j],a[i];print('YES' if a==b else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b;for(auto&x:a)cin>>x;b=a;sort(b.begin(),b.end());int x=-1,y=-1,c=0;for(int i=0;i<n;i++)if(a[i]!=b[i]){c++;if(x<0)x=i;else y=i;}if(c==0){cout<<\"YES\\n\";return 0;}if(c!=2){cout<<\"NO\\n\";return 0;}swap(a[x],a[y]);cout<<(a==b?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1),b=[...a].sort((x,y)=>x-y),d=[];for(let i=0;i<n;i++)if(a[i]!==b[i])d.push(i);if(d.length===0)console.log('YES');else if(d.length!==2)console.log('NO');else{[a[d[0]],a[d[1]]]=[a[d[1]],a[d[0]]];console.log(a.every((x,i)=>x===b[i])?'YES':'NO');}"
+      },
+      "tags": [
+        "sorting",
+        "sort-and-compare",
+        "minimum-edit-check",
+        "permutation-invariant",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 5 3 3 6",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n3 1 2 4",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n2 1 2 1",
+          "output": "NO"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "mismatch-localization",
+          "one-operation-validation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Uses a sorted target arrangement to prove whether a single arbitrary swap is sufficient."
+      }
+    }
+  ]
+}
