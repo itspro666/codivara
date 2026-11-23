@@ -273,10 +273,10 @@
         }
       ],
       "hints": [
-        "Sort both arrays. Match the smallest remaining A value with the smallest remaining B value when their sum is feasible.",
+        "Sort both arrays. Try pairing the smallest remaining A value with the largest remaining B value; if they fit, keep the pair, otherwise discard that too-large B value.",
         "Use the sorted-order invariant to justify the greedy pointer movement or pairing rule."
       ],
-      "editorial": "Sort A and B. Use i=j=0. If A[i]+B[j]<=K, pair these two smallest remaining values and advance both pointers. Otherwise, no pair among the remaining values is feasible because every remaining A and B value is at least as large, so stop. This greedy pairing maximizes the number of disjoint pairs. O(n log n+m log m) time.",
+      "editorial": "Sort A and B. Use i=0 and j=m-1. If A[i]+B[j]<=K, pair these values and advance i while decrementing j. Otherwise, the largest remaining B value cannot pair with any remaining A value, because A[i] is the smallest remaining A; discard B[j] by decrementing j. This greedy strategy maximizes the number of disjoint pairs. O(n log n + m log m) time.",
       "complexity": {
         "time": "O(n log n + m log m)",
         "space": "O(1) auxiliary excluding sorting"
@@ -288,10 +288,10 @@
         "javascript": "function solve() { /* read input and implement */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long k=s.nextLong();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int j=0;j<m;j++)b[j]=s.nextLong();Arrays.sort(a);Arrays.sort(b);int i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k){ans++;i++;j++;}else break;}System.out.println(ans);}}",
-        "python": "n,m,k=map(int,input().split());a=sorted(map(int,input().split())) if n else [];b=sorted(map(int,input().split())) if m else [];i=j=ans=0\nwhile i<n and j<m:\n if a[i]+b[j]<=k:ans+=1;i+=1;j+=1\n else:break\nprint(ans)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;long long k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());int i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k)ans++,i++,j++;else break;}cout<<ans<<'\\n';}",
-        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],k=t[p++],a=t.slice(p,p+n).sort((x,y)=>x-y);p+=n;const b=t.slice(p,p+m).sort((x,y)=>x-y);let i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k){ans++;i++;j++;}else break;}console.log(ans);"
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long k=s.nextLong();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int j=0;j<m;j++)b[j]=s.nextLong();Arrays.sort(a);Arrays.sort(b);int i=0,j=m-1,ans=0;while(i<n&&j>=0){if(a[i]+b[j]<=k){ans++;i++;j--;}else j--;}System.out.println(ans);}}",
+        "python": "n,m,k=map(int,input().split());a=sorted(map(int,input().split())) if n else [];b=sorted(map(int,input().split())) if m else [];i=0;j=m-1;ans=0\nwhile i<n and j>=0:\n if a[i]+b[j]<=k:ans+=1;i+=1;j-=1\n else:j-=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;long long k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());int i=0,j=m-1,ans=0;while(i<n&&j>=0){if(a[i]+b[j]<=k)ans++,i++,j--;else j--;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],k=t[p++],a=t.slice(p,p+n).sort((x,y)=>x-y);p+=n;const b=t.slice(p,p+m).sort((x,y)=>x-y);let i=0,j=m-1,ans=0;while(i<n&&j>=0){if(a[i]+b[j]<=k){ans++;i++;j--;}else j--;}console.log(ans);"
       },
       "tests": [
         {
