@@ -97,8 +97,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\naabacbebebe",
-          "output": "13"
+          "input": "2\nabac",
+          "output": "4"
         },
         {
           "kind": "HIDDEN",
@@ -134,9 +134,9 @@
           "explanation": "Within bcde, the letters b, d, and e appear in order. No shorter substring contains that subsequence."
         },
         {
-          "input": "fgrqsqsnodwmxzkzxwqegkndaa tfn",
-          "output": "tfn",
-          "explanation": "The letters t, f, and n appear in order in the three-character substring tfn."
+          "input": "axbyczd abcd",
+          "output": "axbyczd",
+          "explanation": "The characters a, b, c, and d appear in order across the entire source string, so the whole string is the minimum window."
         }
       ],
       "hints": [
@@ -168,8 +168,8 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "fgrqsqsnodwmxzkzxwqegkndaa tfn",
-          "output": "tfn"
+          "input": "axbyczd abcd",
+          "output": "axbyczd"
         },
         {
           "kind": "PUBLIC",
@@ -654,7 +654,7 @@
         {
           "kind": "PUBLIC",
           "input": "aabbba a",
-          "output": "0"
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -696,7 +696,7 @@
         {
           "input": "abcd xyz",
           "output": "0",
-          "explanation": "The strings share no character, so there is no non-empty common substring."
+          "explanation": "The strings share no character, so the longest common contiguous substring has length zero."
         }
       ],
       "hints": [
