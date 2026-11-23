@@ -11,14 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 64 |
+| Original question drafts authored | 71 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
-| Hashing drafts | 14 / 50 |
+| Hashing drafts | 21 / 50 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all seven packs | 320 |
+| Defined test cases per language across all eight packs | 355 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -30,6 +30,7 @@
 - `content/dsa/question-bank/original-strings-batch-004.json` — 10 Strings drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-001.json` — 7 Hashing drafts (35 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-002.json` — 7 Hashing foundation drafts (35 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-003.json` — 7 Hashing intermediate drafts (35 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -102,3 +103,21 @@ Added seven original Hashing drafts (`CDA-HSH-0001` through `CDA-HSH-0007`) on t
 ## Latest increment — Hashing foundation batch 002 (2026-11-23)
 
 Added seven more original FOUNDATION drafts (`CDA-HSH-0008` through `CDA-HSH-0014`) in `content/dsa/question-bank/original-hashing-batch-002.json`. Coverage includes most-frequent value with deterministic tie-breaking, equal-value index-pair counting, values meeting a frequency threshold, sorted frequency output, majority detection, distinct-frequency validation, and even-frequency validation. Each includes four-language reference solutions and five authored testcase definitions. The first sample for `CDA-HSH-0013` was corrected to `NO`, matching its repeated frequency of two. Updated total: 64 / 1,030 drafts; Hashing 14 / 50; 320 testcase definitions per language across seven packs. All remain USER_OWNED, DRAFT, NOT_PUBLISHED and pending review. No structural validation, compilation, or testcase execution was performed, per the deferred-validation instruction.
+
+
+## Latest increment — Hashing intermediate batch 003 (2026-11-24)
+
+Added seven original INTERMEDIATE Hashing drafts (`CDA-HSH-0015` through `CDA-HSH-0021`) in `content/dsa/question-bank/original-hashing-batch-003.json`.
+
+Coverage:
+- Longest consecutive value run using a set and a sequence-start invariant.
+- Count subarrays with target sum using prefix-sum frequencies.
+- Longest subarray with target sum using earliest prefix indices.
+- Count subarrays divisible by K with normalized negative remainders.
+- Longest zero-sum subarray using earliest prefix occurrences.
+- Count index pairs with an exact absolute difference, including the K=0 case.
+- Distinct-value counts in every fixed-size window using active frequency updates.
+
+Every problem includes a complete original statement, input/output contract, constraints, two examples, hints, editorial, complexity, starter-code contracts, Java/Python/C++/JavaScript reference solutions, five authored testcase definitions, `learningPath`, and `interviewFocus`. The sequence builds on foundation IDs HSH-0001 through HSH-0009 and explicitly connects target-sum prefix patterns.
+
+Updated totals: 71 / 1,030 drafts; Arrays 10 / 100; Strings 40 / 70; Hashing 21 / 50. Eight packs now contain 355 authored testcase definitions per language. All new candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending human duplicate, rights, and editorial review. No validation, compilation, or testcase execution was performed; all verification remains deferred until the full authoring phase is complete.
