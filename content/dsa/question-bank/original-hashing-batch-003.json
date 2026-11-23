@@ -266,8 +266,8 @@
       "examples": [
         {
           "input": "8 5\n1 -1 5 -2 3 0 -3 2",
-          "output": "4",
-          "explanation": "The first five elements sum to 6, giving the longest matching subarray of length five."
+          "output": "6",
+          "explanation": "The first six elements sum to 6, giving the longest matching subarray."
         },
         {
           "input": "5 0\n1 -1 2 -2 3",
@@ -300,7 +300,7 @@
         {
           "kind": "PUBLIC",
           "input": "8 6\n1 -1 5 -2 3 0 -3 2",
-          "output": "5"
+          "output": "6"
         },
         {
           "kind": "PUBLIC",
