@@ -295,3 +295,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - All 45 remain `USER_OWNED`, `DRAFT`, `NOT_PUBLISHED`; accepted and published counts remain zero. Global semantic duplicate, rights, editorial, reference-solution, and execution review remain pending.
 - No validator, compiler, or testcase runner was invoked, per the user's instruction. Do not treat this topic's 45 draft records as acceptance-ready until the noted testcase and language-reference refinements are completed.
 - Next topic: **Trees and Binary Trees (0/90)**.
+
+
+## Latest increment — Trees and Binary Trees authored (2026-11-24)
+
+- Completed the 90-question Trees and Binary Trees allocation with draft IDs `CDA-TB-0001`–`CDA-TB-0090`, across nine packs: `original-trees-binary-trees-batch-001.json` through `batch-009.json`.
+- Coverage progresses from preorder/inorder/postorder traversal, counting and core tree properties to BFS views, width, symmetry, root-to-leaf paths, ancestor and distance queries, vertical/diagonal ordering, traversal reconstruction, serialization, inversion/flattening, tree-to-list conversion, subtree/path dynamic programming, diameter and path optimization, cameras/vertex cover, leaf-pair distance, rerooting distance sums, and structural equivalence.
+- Inspected existing tree traversal and binary-tree exercises, lessons, interview notes, implementation examples, and the existing level-order serialization contract before authoring. Existing level-order/zigzag traversal, depth and balance topics were considered as overlap risks; the question-bank additions emphasize new traversal variants, structural predicates, path objectives, construction, and aggregate queries. Global semantic duplicate review remains a separate pending gate.
+- Learning-stage distribution: **16 FOUNDATION, 51 INTERMEDIATE, 23 ADVANCED**. Interview priority: **27 CORE, 59 COMMON, 4 ADVANCED**. CORE meets the 30% floor exactly; COMMON exceeds the additional 20% floor.
+- All 90 records contain two distinct public examples, five distinct testcase-definition inputs, constraints, hints, editorial, complexity, starter-code contracts, four language reference-code fields, `learningPath`, and `interviewFocus`. Some references are method-level snippets built around the documented `Node` model rather than standalone judge programs; they require the later language-by-language editorial and execution pass.
+- Manually corrected content discovered during review, including sparse-tree view expectations, leaf-to-leaf and root-to-leaf path sums, level/width handling, target-distance samples, sum-of-distances outputs, and edge-cut product bounds. These were authoring changes only.
+- Current overall draft total: **500 / 1,030** across **68 packs**, with **2,500 authored testcase-definition slots per language**. These are draft definitions, not verified runtime results.
+- All 90 remain `USER_OWNED`, `DRAFT`, and `NOT_PUBLISHED`. Semantic duplicate, rights, editorial, reference-solution, and testcase execution review remain pending.
+- No pack validator, compiler, or testcase runner was invoked, per the user's instruction. Do not treat these drafts as accepted or publishable until the outstanding human review and execution gates are completed.
+- Next topic: **Binary Search Trees (0/35)**.
