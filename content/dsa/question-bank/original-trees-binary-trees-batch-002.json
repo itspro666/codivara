@@ -912,7 +912,7 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\n1 2 3\n3\n1 3 2",
+          "input": "3\n9 8 10\n3\n9 10 8",
           "output": "YES"
         }
       ],
