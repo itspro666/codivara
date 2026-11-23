@@ -444,9 +444,10 @@
       "input": "A level-order serialization of a tree with at least two nodes.",
       "output": "Print the maximum product modulo 1,000,000,007.",
       "constraints": [
-        "At most 100000 non-null nodes unless a smaller bound is stated.",
-        "All structural serializations and traversal sequences are valid and consistent.",
-        "Node values are signed 32-bit integers; aggregate calculations use 64-bit arithmetic."
+        "2 <= number of nodes <= 10000.",
+        "Node values are integers from 0 through 1000.",
+        "The total sum is at most 10000000; the maximum product fits exact JavaScript integer arithmetic before modulo.",
+        "The tree is a valid binary tree."
       ],
       "examples": [
         {
