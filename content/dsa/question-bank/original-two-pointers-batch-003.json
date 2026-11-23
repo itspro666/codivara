@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0003",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 2,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0017",
+      "slug": "count-pairs-sum-below-target-sorted",
+      "title": "Count Pairs With Sum Below a Target",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-decreasing integer array, count index pairs i<j whose sum is strictly less than K. Each pair of positions is counted once.",
+      "input": "n and K, followed by n sorted integers.",
+      "output": "Print the number of qualifying pairs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= values,K <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "5 5\n1 2 3 4 5",
+          "output": "4",
+          "explanation": "Pairs are (1,2), (1,3), (1,4), and (2,3)."
+        },
+        {
+          "input": "4 0\n-3 -1 0 2",
+          "output": "3",
+          "explanation": "The qualifying pairs are (-3,-1), (-3,0), and (-3,2)."
+        }
+      ],
+      "hints": [
+        "If A[left]+A[right]<K, every pair (left,j) for left<j<=right also qualifies.",
+        "Use sorted order to prove the range of positions counted by each pointer state."
+      ],
+      "editorial": "Set l=0,r=n-1. If A[l]+A[r]<K, all r-l pairs using l and any index through r qualify; add r-l and increment l. Otherwise decrement r. Each pointer moves inward once, giving O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),ans=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<r){if(a[l]+a[r]<k){ans+=r-l;l++;}else r--;}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split())) if n else [];l=0;r=n-1;ans=0\nwhile l<r:\n if a[l]+a[r]<k:ans+=r-l;l+=1\n else:r-=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,r=n-1;long long ans=0;while(l<r){if(a[l]+a[r]<k)ans+=r-l,l++;else r--;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),k=t[1],a=t.slice(2,2+n);let l=0,r=n-1,ans=0n;while(l<r){if(a[l]+a[r]<k){ans+=BigInt(r-l);l++;}else r--;}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 5\n1 2 3 4 5",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n-3 -1 0 2",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n-1 0 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 10\n1 2 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 -5\n-3 -2",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "sorted-array",
+        "pair-counting",
+        "monotonicity"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-array",
+          "pair-counting",
+          "monotonicity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0005"
+        ],
+        "note": "Builds on sorted-array pointer movement and monotonic counting boundaries."
+      }
+    },
+    {
+      "id": "CDA-TP-0018",
+      "slug": "count-pairs-maximum-difference",
+      "title": "Count Pairs Within a Maximum Difference",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-decreasing integer array and non-negative K, count index pairs i<j for which A[j]-A[i] is at most K. Duplicate positions are counted separately.",
+      "input": "n and K, followed by n sorted integers.",
+      "output": "Print the number of qualifying pairs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= K <= 2*10^9",
+        "-10^9 <= values <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 2 3 5 6",
+          "output": "4",
+          "explanation": "Qualifying pairs are (1,2), (1,3), (2,3), and (5,6)."
+        },
+        {
+          "input": "4 0\n2 2 2 3",
+          "output": "3",
+          "explanation": "The three pairs among the three occurrences of 2 have difference zero."
+        }
+      ],
+      "hints": [
+        "For each left endpoint, move a right pointer until the difference exceeds K. All positions between left+1 and right-1 qualify.",
+        "Use sorted order to prove the range of positions counted by each pointer state."
+      ],
+      "editorial": "Maintain a non-decreasing right pointer. For each l, ensure r>=l+1, then advance r while r<n and A[r]-A[l]<=K. Exactly r-l-1 positions after l qualify. Add that count. Because A is sorted, r never moves backward. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();long ans=0;int r=1;for(int l=0;l<n;l++){if(r<l+1)r=l+1;while(r<n&&a[r]-a[l]<=k)r++;ans+=r-l-1;}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split())) if n else [];r=1;ans=0\nfor l in range(n):\n r=max(r,l+1)\n while r<n and a[r]-a[l]<=k:r+=1\n ans+=r-l-1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;long long ans=0;int r=1;for(int l=0;l<n;l++){r=max(r,l+1);while(r<n&&a[r]-a[l]<=k)r++;ans+=r-l-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),k=t[1],a=t.slice(2,2+n);let r=1,ans=0n;for(let l=0;l<n;l++){r=Math.max(r,l+1);while(r<n&&a[r]-a[l]<=k)r++;ans+=BigInt(r-l-1);}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 3 5 6",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n2 2 2 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n1 1 2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 5\n1 2 4 8",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 100\n7",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "sorted-array",
+        "bounded-difference",
+        "pair-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-array",
+          "bounded-difference",
+          "pair-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0017"
+        ],
+        "note": "Builds on sorted-array pointer movement and monotonic counting boundaries."
+      }
+    }
+  ]
+}
