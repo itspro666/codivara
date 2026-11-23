@@ -603,7 +603,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static class E{long v;int i;E(long x,int j){v=x;i=j;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();E[]a=new E[n];for(int i=0;i<n;i++)a[i]=new E(s.nextLong(),i);Arrays.sort(a,(x,y)->Long.compare(y.v,x.v));int[]ans=new int[n];for(int i=0;i<n;i++){int rank=(i>0&&a[i].v==a[i-1].v)?ans[a[i-1].i]:i+1;ans[a[i].i]=rank;}for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+ans[i]);System.out.println();}}",
-        "python": "n=int(input());a=list(map(int,input().split()));order=sorted(enumerate(a),key=lambda x:-x[1]);ans=[0]*n;prev=None;rank=0\nfor pos,(idx,val) in enumerate(order,1):\n if pos==1 or val!=prev:rank=pos\n ans[idx]=rank;prev=val\nprint(*ans)",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];order=sorted(enumerate(a),key=lambda x:-x[1]);ans=[0]*n;prev=None;rank=0\nfor pos,(idx,val) in enumerate(order,1):\n if pos==1 or val!=prev:rank=pos\n ans[idx]=rank;prev=val\nprint(*ans)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<pair<long long,int>>a(n);for(int i=0;i<n;i++){cin>>a[i].first;a[i].second=i;}sort(a.begin(),a.end(),[](auto x,auto y){return x.first>y.first;});vector<int>ans(n);for(int i=0;i<n;i++){int rank=(i&&a[i].first==a[i-1].first)?ans[a[i-1].second]:i+1;ans[a[i].second]=rank;}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<ans[i];cout<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1),order=a.map((x,i)=>({x,i})).sort((p,q)=>q.x-p.x),ans=Array(n);let prev=null,rank=0;for(let j=0;j<n;j++){let e=order[j];if(j===0||e.x!==prev)rank=j+1;ans[e.i]=rank;prev=e.x;}console.log(ans.join(' '));"
       },
@@ -811,7 +811,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long t=s.nextLong();Long[]a=new Long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a,(x,y)->{int c=Long.compare(Math.abs(x-t),Math.abs(y-t));return c!=0?c:Long.compare(x,y);});for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
-        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));a.sort(key=lambda x:(abs(x-t),x));print(*a)",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split())) if n else [];a.sort(key=lambda x:(abs(x-t),x));print(*a)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long t;if(!(cin>>n>>t))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[&](long long x,long long y){long long dx=llabs(x-t),dy=llabs(y-t);return dx!=dy?dx<dy:x<y;});for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],t=v[1],a=v.slice(2);a.sort((x,y)=>Math.abs(x-t)-Math.abs(y-t)||x-y);console.log(a.join(' '));"
       },
@@ -1020,7 +1020,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n],b=new int[n];for(int i=0;i<n;i++)a[i]=b[i]=s.nextInt();Arrays.sort(b);int x=-1,y=-1,c=0;for(int i=0;i<n;i++)if(a[i]!=b[i]){c++;if(x<0)x=i;else y=i;}if(c==0){System.out.println(\"YES\");return;}if(c!=2){System.out.println(\"NO\");return;}int t=a[x];a[x]=a[y];a[y]=t;System.out.println(Arrays.equals(a,b)?\"YES\":\"NO\");}}",
-        "python": "n=int(input());a=list(map(int,input().split()));b=sorted(a);d=[i for i in range(n) if a[i]!=b[i]]\nif not d:print('YES')\nelif len(d)!=2:print('NO')\nelse:\n i,j=d;a[i],a[j]=a[j],a[i];print('YES' if a==b else 'NO')",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];b=sorted(a);d=[i for i in range(n) if a[i]!=b[i]]\nif not d:print('YES')\nelif len(d)!=2:print('NO')\nelse:\n i,j=d;a[i],a[j]=a[j],a[i];print('YES' if a==b else 'NO')",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b;for(auto&x:a)cin>>x;b=a;sort(b.begin(),b.end());int x=-1,y=-1,c=0;for(int i=0;i<n;i++)if(a[i]!=b[i]){c++;if(x<0)x=i;else y=i;}if(c==0){cout<<\"YES\\n\";return 0;}if(c!=2){cout<<\"NO\\n\";return 0;}swap(a[x],a[y]);cout<<(a==b?\"YES\":\"NO\")<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1),b=[...a].sort((x,y)=>x-y),d=[];for(let i=0;i<n;i++)if(a[i]!==b[i])d.push(i);if(d.length===0)console.log('YES');else if(d.length!==2)console.log('NO');else{[a[d[0]],a[d[1]]]=[a[d[1]],a[d[0]]];console.log(a.every((x,i)=>x===b[i])?'YES':'NO');}"
       },
