@@ -144,4 +144,4 @@ Skills: deriving the data structure from query/update needs, preprocessing, amor
 
 ## Current implementation
 
-The first 50 drafts (10 Arrays and 40 Strings) have been tagged with `interviewFocus` metadata. Their priority labels identify their preparation value and skill patterns, not actual employer frequency. Upcoming packs must follow this coverage matrix.
+The first 50 drafts (10 Arrays and 40 Strings) now carry both `interviewFocus` and `learningPath` metadata. Their learning stages are independent of interview priority; foundation-level questions can also be CORE or COMMON. Their priority labels identify preparation value and skill patterns, not actual employer frequency. Upcoming packs must follow both this coverage matrix and the foundation-first sequence in the governing policy.
