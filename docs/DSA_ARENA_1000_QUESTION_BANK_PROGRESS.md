@@ -11,14 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 78 |
+| Original question drafts authored | 100 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
-| Hashing drafts | 28 / 50 |
+| Hashing drafts | 50 / 50 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all nine packs | 390 |
+| Defined test cases per language across all thirteen packs | 500 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -43,7 +43,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 14 / 50 drafted; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
+3. Hashing — 50 / 50 drafted; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -140,3 +140,19 @@ Coverage:
 Every problem includes an original statement, precise input/output contract, constraints, two examples, hints, editorial, complexity, starter-code contracts, Java/Python/C++/JavaScript reference solutions, five authored testcase definitions, `learningPath`, and `interviewFocus`. The pack remains isolated as USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, and solution review pending. No validation, compilation, or testcase execution was performed. Manually reviewed two boundary testcase expectations before checkpointing; execution remains deferred until the full authoring phase is complete.
 
 Updated totals: 78 / 1,030 drafts; Arrays 10 / 100; Strings 40 / 70; Hashing 28 / 50. Nine packs now contain 390 authored testcase definitions per language.
+
+
+## Latest increment — Hashing completion batches 005–008 (2026-11-24)
+
+Completed the Hashing allocation with 22 additional original draft candidates (CDA-HSH-0029 through CDA-HSH-0050) across four isolated packs:
+
+- original-hashing-batch-005.json — equal-value index triplets; smallest missing non-negative integer; values occurring more than n/3 times; isomorphic integer sequences; pairs sharing a normalized remainder; and product-target index pairs.
+- original-hashing-batch-006.json — zero-sum index triplets; four-array zero-sum quadruples; pair sums in a closed range; prime frequencies; subarrays with equal counts of 0, 1, and 2; and minimum-gap repeated values.
+- original-hashing-batch-007.json — distinct unordered pair sums; pairs whose sum is a power of two; double-relationship pairs; first value to reach frequency K; and equal-distinct-count splits.
+- original-hashing-batch-008.json — target-XOR index pairs; pair sums divisible by K; exact-frequency counting; distinct union cardinality; and sorted reporting of values occurring exactly K times.
+
+Each new problem contains an original statement, input/output contract, constraints, two examples, progressive hints, an editorial, complexity expectations, starter-code contracts, Java/Python/C++/JavaScript reference solutions, five testcase definitions, interviewFocus, and learningPath. The packs are USER_OWNED, DRAFT, and NOT_PUBLISHED. Semantic duplicate, rights, editorial, and reference-solution review remain pending. Some example and testcase expectations were manually reconciled during authoring; none were executed.
+
+Hashing is now at 50 / 50 authored drafts. Overall authoring progress is 100 / 1,030: Arrays 10 / 100, Strings 40 / 70, and Hashing 50 / 50. Thirteen packs contain 500 authored testcase definitions per language. This completes the Hashing topic's numeric authoring allocation only; it does not mean the drafts are accepted, verified, or published.
+
+No pack validator, compiler, or testcase runner was invoked. The deferred validation instruction remains in force until the full 1,000-question authoring phase is complete. Continue with the next topic allocation after this completed Hashing checkpoint.
