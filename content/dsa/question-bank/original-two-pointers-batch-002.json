@@ -1,0 +1,889 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0002",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 002",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 8,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0009",
+      "slug": "unique-three-sum-zero",
+      "title": "Unique Triplets With a Zero Sum",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, return every unique value triplet (x,y,z) with x<=y<=z and x+y+z=0. The same input position cannot be used more than once. Output triplets in lexicographically increasing order.",
+      "input": "n followed by n integers.",
+      "output": "Print the number of unique triplets, then one triplet per line. Print only 0 when none exist.",
+      "constraints": [
+        "3 <= n <= 3000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n-1 0 1 2 -1 -4",
+          "output": "2\n-1 -1 2\n-1 0 1",
+          "explanation": "The two distinct value triplets sum to zero; duplicate index combinations with the same values are reported once."
+        },
+        {
+          "input": "4\n0 0 0 0",
+          "output": "1\n0 0 0",
+          "explanation": "Four equal zeros produce one unique value triplet."
+        }
+      ],
+      "hints": [
+        "Sort the array, fix the first value, and use two pointers for the remaining pair. Skip repeated values after recording a triplet.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Sort A. For each i, skip duplicate fixed values, then set l=i+1 and r=n-1. If the three-value sum is below zero, increment l; if above zero, decrement r; on zero, record the sorted triple and advance both pointers past all copies of the matched endpoint values. This avoids duplicate value triplets. O(n²) time and O(1) auxiliary space beyond sorting/output.",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1) auxiliary excluding sorting/output"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);List<String>out=new ArrayList<>();for(int i=0;i<n-2;i++){if(i>0&&a[i]==a[i-1])continue;int l=i+1,r=n-1;while(l<r){long sum=a[i]+a[l]+a[r];if(sum<0)l++;else if(sum>0)r--;else{out.add(a[i]+\" \"+a[l]+\" \"+a[r]);long x=a[l],y=a[r];while(l<r&&a[l]==x)l++;while(l<r&&a[r]==y)r--;}}}System.out.println(out.size());for(String x:out)System.out.println(x);}}",
+        "python": "n=int(input());a=sorted(map(int,input().split()));out=[]\nfor i in range(n-2):\n if i and a[i]==a[i-1]:continue\n l,r=i+1,n-1\n while l<r:\n  s=a[i]+a[l]+a[r]\n  if s<0:l+=1\n  elif s>0:r-=1\n  else:\n   out.append((a[i],a[l],a[r]));x,y=a[l],a[r]\n   while l<r and a[l]==x:l+=1\n   while l<r and a[r]==y:r-=1\nprint(len(out))\nfor q in out:print(*q)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());vector<array<long long,3>>o;for(int i=0;i<n-2;i++){if(i&&a[i]==a[i-1])continue;int l=i+1,r=n-1;while(l<r){long long s=a[i]+a[l]+a[r];if(s<0)l++;else if(s>0)r--;else{o.push_back({a[i],a[l],a[r]});long long x=a[l],y=a[r];while(l<r&&a[l]==x)l++;while(l<r&&a[r]==y)r--;}}}cout<<o.size()<<'\\n';for(auto q:o)cout<<q[0]<<' '<<q[1]<<' '<<q[2]<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y),out=[];for(let i=0;i<n-2;i++){if(i&&a[i]===a[i-1])continue;let l=i+1,r=n-1;while(l<r){const s=a[i]+a[l]+a[r];if(s<0)l++;else if(s>0)r--;else{out.push([a[i],a[l],a[r]]);const x=a[l],y=a[r];while(l<r&&a[l]===x)l++;while(l<r&&a[r]===y)r--;}}}console.log(out.length+'\\n'+out.map(x=>x.join(' ')).join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n-1 0 1 2 -1 -4",
+          "output": "2\n-1 -1 2\n-1 0 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n0 0 0 0",
+          "output": "1\n0 0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-2 0 1 1 2",
+          "output": "2\n-2 0 2\n-2 1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 0 1",
+          "output": "1\n-1 0 1"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-sum",
+        "sorting",
+        "duplicate-elimination"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-sum",
+          "sorting",
+          "duplicate-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0005",
+          "CDA-TP-0006"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0010",
+      "slug": "three-sum-closest-target",
+      "title": "Three Values With Sum Closest to a Target",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array of length at least three and target K, choose three distinct positions whose values have a sum closest to K. If sums tie by absolute difference, choose the smaller sum.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the selected sum.",
+      "constraints": [
+        "3 <= n <= 5000",
+        "-10^9 <= A[i],K <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 1\n-1 2 1 -4",
+          "output": "2",
+          "explanation": "The sum -1+1+2=2 is one away from target 1 and is the closest possible."
+        },
+        {
+          "input": "3 1\n0 0 0",
+          "output": "0",
+          "explanation": "Only one triplet sum exists."
+        }
+      ],
+      "hints": [
+        "Sort, fix one element, and scan the remaining range with two pointers while tracking the best sum.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Sort the array. For each fixed i, initialize l=i+1 and r=n-1. Evaluate the sum and update the best using absolute distance, then smaller-sum tie-break. If sum<K move l right; otherwise move r left. Every pair of pointers is visited O(1) times per i, giving O(n²) time.",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long best=a[0]+a[1]+a[2];for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){long sum=a[i]+a[l]+a[r];if(Math.abs(sum-k)<Math.abs(best-k)||(Math.abs(sum-k)==Math.abs(best-k)&&sum<best))best=sum;if(sum<k)l++;else r--;}}System.out.println(best);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));best=sum(a[:3])\nfor i in range(n-2):\n l,r=i+1,n-1\n while l<r:\n  s=a[i]+a[l]+a[r]\n  if (abs(s-k),s)<(abs(best-k),best):best=s\n  if s<k:l+=1\n  else:r-=1\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long best=a[0]+a[1]+a[2];for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){long long s=a[i]+a[l]+a[r];if(llabs(s-k)<llabs(best-k)||(llabs(s-k)==llabs(best-k)&&s<best))best=s;if(s<k)l++;else r--;}}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y);let best=a[0]+a[1]+a[2];for(let i=0;i<n-2;i++){let l=i+1,r=n-1;while(l<r){const s=a[i]+a[l]+a[r];if(Math.abs(s-k)<Math.abs(best-k)||(Math.abs(s-k)===Math.abs(best-k)&&s<best))best=s;if(s<k)l++;else r--;}}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n-1 2 1 -4",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n0 0 0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 100\n1 2 3",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 -10\n-5 -2 1 4",
+          "output": "-6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 0\n-2 -1 1 2 4",
+          "output": "-1"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-sum-closest",
+        "sorting",
+        "optimization"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-sum-closest",
+          "sorting",
+          "optimization"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0009"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0011",
+      "slug": "count-triplets-sum-below-target",
+      "title": "Count Triplets With Sum Below a Target",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Count index triplets i<j<k whose values sum to less than target K. Different index triplets are counted separately.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of qualifying index triplets.",
+      "constraints": [
+        "0 <= n <= 5000",
+        "-10^9 <= A[i],K <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "4 2\n-2 0 1 3",
+          "output": "2",
+          "explanation": "The qualifying triplets are (-2,0,1) and (-2,0,3)."
+        },
+        {
+          "input": "3 10\n1 2 3",
+          "output": "1",
+          "explanation": "The only triplet sums to six, which is below ten."
+        }
+      ],
+      "hints": [
+        "After sorting and fixing i, if A[i]+A[l]+A[r] is below K, every third index from l+1 through r also works.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Sort A. For each i, use l=i+1 and r=n-1. If the sum is below K, then because the array is sorted, all choices k in [l+1,r] produce sums no larger than the current sum, so add r-l and increment l. Otherwise decrement r. O(n²) time.",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long ans=0;for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){if(a[i]+a[l]+a[r]<k){ans+=r-l;l++;}else r--;}}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));ans=0\nfor i in range(n-2):\n l,r=i+1,n-1\n while l<r:\n  if a[i]+a[l]+a[r]<k:ans+=r-l;l+=1\n  else:r-=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long ans=0;for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){if(a[i]+a[l]+a[r]<k)ans+=r-l,l++;else r--;}}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]),k=t[1],a=t.slice(2,2+n).sort((x,y)=>x<y?-1:x>y?1:0);let ans=0n;for(let i=0;i<n-2;i++){let l=i+1,r=n-1;while(l<r){if(a[i]+a[l]+a[r]<k){ans+=BigInt(r-l);l++;}else r--;}}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\n-2 0 1 3",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 10\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 100\n1 1 1 1",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 0\n-3 -2 -1 0 1",
+          "output": "7"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-sum-counting",
+        "sorted-array",
+        "combinatorial-count"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-sum-counting",
+          "sorted-array",
+          "combinatorial-count"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0009"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0012",
+      "slug": "count-valid-triangle-triplets",
+      "title": "Count Valid Triangle Triplets",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array of positive side lengths, count index triplets that can form a non-degenerate triangle. For sorted sides x<=y<=z, a triplet is valid exactly when x+y>z.",
+      "input": "n followed by n positive integers.",
+      "output": "Print the number of valid index triplets.",
+      "constraints": [
+        "0 <= n <= 5000",
+        "1 <= A[i] <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "4\n4 6 3 7",
+          "output": "3",
+          "explanation": "After sorting to [3,4,6,7], the valid triplets are (3,4,6), (3,6,7), and (4,6,7)."
+        },
+        {
+          "input": "3\n1 2 3",
+          "output": "0",
+          "explanation": "The only triplet is degenerate because 1+2 is not greater than 3."
+        }
+      ],
+      "hints": [
+        "Sort the sides and fix the largest side. If the two smallest remaining sides sum to more than it, every pair between them and the right endpoint is valid.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Sort A. For each largest index k, set l=0 and r=k-1. If A[l]+A[r]>A[k], then every index from l through r-1 paired with r also forms a valid triangle, so add r-l and decrement r. Otherwise increment l. O(n²) time.",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long ans=0;for(int k=2;k<n;k++){int l=0,r=k-1;while(l<r){if(a[l]+a[r]>a[k]){ans+=r-l;r--;}else l++;}}System.out.println(ans);}}",
+        "python": "n=int(input());a=sorted(map(int,input().split())) if n else [];ans=0\nfor k in range(2,n):\n l,r=0,k-1\n while l<r:\n  if a[l]+a[r]>a[k]:ans+=r-l;r-=1\n  else:l+=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long ans=0;for(int k=2;k<n;k++){int l=0,r=k-1;while(l<r){if(a[l]+a[r]>a[k])ans+=r-l,r--;else l++;}}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),a=t.slice(1,1+n).sort((x,y)=>x<y?-1:x>y?1:0);let ans=0n;for(let k=2;k<n;k++){let l=0,r=k-1;while(l<r){if(a[l]+a[r]>a[k]){ans+=BigInt(r-l);r--;}else l++;}}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\n4 6 3 7",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 2 2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n2 3 4 5 10",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "triangle-inequality",
+        "triplet-counting",
+        "sorting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "triangle-inequality",
+          "triplet-counting",
+          "sorting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0011"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0013",
+      "slug": "maximum-container-area",
+      "title": "Maximum Water Between Two Vertical Lines",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given non-negative heights at equally spaced positions, choose two different positions i<j to form a container. Its area is (j-i)*min(height[i],height[j]). Return the maximum possible area.",
+      "input": "n followed by n non-negative heights.",
+      "output": "Print the maximum area.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "0 <= height[i] <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "9\n1 8 6 2 5 4 8 3 7",
+          "output": "49",
+          "explanation": "The lines at indices 2 and 9 have width 7 and limiting height 7, giving area 49."
+        },
+        {
+          "input": "2\n3 3",
+          "output": "3",
+          "explanation": "The only pair has width one and height three."
+        }
+      ],
+      "hints": [
+        "Start at both ends. After evaluating an area, move the endpoint with the shorter height; the current shorter side limits the area.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Set l=0 and r=n-1. Evaluate (r-l)*min(h[l],h[r]). If h[l]<=h[r], move l inward; otherwise move r inward. Keeping the shorter endpoint cannot improve width, and pairing it with any position inside cannot exceed its current limiting height; it is safe to discard. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]h=new long[n];for(int i=0;i<n;i++)h[i]=s.nextLong();int l=0,r=n-1;long best=0;while(l<r){best=Math.max(best,(long)(r-l)*Math.min(h[l],h[r]));if(h[l]<=h[r])l++;else r--;}System.out.println(best);}}",
+        "python": "n=int(input());h=list(map(int,input().split()));l=0;r=n-1;best=0\nwhile l<r:\n best=max(best,(r-l)*min(h[l],h[r]))\n if h[l]<=h[r]:l+=1\n else:r-=1\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>h(n);for(auto&x:h)cin>>x;int l=0,r=n-1;long long best=0;while(l<r){best=max(best,(long long)(r-l)*min(h[l],h[r]));if(h[l]<=h[r])l++;else r--;}cout<<best<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]),h=t.slice(1,1+n);let l=0,r=n-1,best=0n;while(l<r){const area=BigInt(r-l)*(h[l]<h[r]?h[l]:h[r]);if(area>best)best=area;if(h[l]<=h[r])l++;else r--;}console.log(best.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9\n1 8 6 2 5 4 8 3 7",
+          "output": "49"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n3 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n0 0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n5 1 1 1 5",
+          "output": "20"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "inward-pointers",
+        "greedy-elimination",
+        "container-area"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "inward-pointers",
+          "greedy-elimination",
+          "container-area"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0006"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0014",
+      "slug": "trapping-rainwater-two-pointers",
+      "title": "Trap Rainwater Between Bars",
+      "topic": "two-pointers",
+      "difficulty": "HARD",
+      "statement": "Given non-negative bar heights of unit width, compute how many units of rainwater remain trapped after rainfall.",
+      "input": "n followed by n non-negative heights.",
+      "output": "Print the total trapped water.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= height[i] <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+          "output": "6",
+          "explanation": "Water accumulates in the dips between taller bars, totaling six units."
+        },
+        {
+          "input": "6\n4 2 0 3 2 5",
+          "output": "9",
+          "explanation": "The left and right boundaries allow nine units of water to be trapped."
+        }
+      ],
+      "hints": [
+        "Maintain the greatest wall seen from each side. The side with the smaller current boundary determines the water level that can be finalized.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Use l=0, r=n-1, leftMax=0, rightMax=0. While l<=r, if height[l]<=height[r], update leftMax and add leftMax-height[l], then advance l; otherwise update rightMax and add rightMax-height[r], then retreat r. The smaller boundary guarantees the opposite side has a wall at least as tall, so the processed side's water is determined. O(n) time, O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]h=new long[n];for(int i=0;i<n;i++)h[i]=s.nextLong();int l=0,r=n-1;long lm=0,rm=0,ans=0;while(l<=r){if(h[l]<=h[r]){lm=Math.max(lm,h[l]);ans+=lm-h[l];l++;}else{rm=Math.max(rm,h[r]);ans+=rm-h[r];r--;}}System.out.println(ans);}}",
+        "python": "n=int(input());h=list(map(int,input().split())) if n else [];l=0;r=n-1;lm=rm=ans=0\nwhile l<=r:\n if h[l]<=h[r]:lm=max(lm,h[l]);ans+=lm-h[l];l+=1\n else:rm=max(rm,h[r]);ans+=rm-h[r];r-=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>h(n);for(auto&x:h)cin>>x;int l=0,r=n-1;long long lm=0,rm=0,ans=0;while(l<=r){if(h[l]<=h[r]){lm=max(lm,h[l]);ans+=lm-h[l++];}else{rm=max(rm,h[r]);ans+=rm-h[r--];}}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),h=t.slice(1,1+n);let l=0,r=n-1,lm=0n,rm=0n,ans=0n;while(l<=r){if(h[l]<=h[r]){if(h[l]>lm)lm=h[l];ans+=lm-h[l];l++;}else{if(h[r]>rm)rm=h[r];ans+=rm-h[r];r--;}}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "6\n4 2 0 3 2 5",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n5 4 3 2 1",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "rainwater",
+        "prefix-maximum",
+        "suffix-maximum"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "rainwater",
+          "prefix-maximum",
+          "suffix-maximum"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0013"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0015",
+      "slug": "sort-three-colors-dutch-flag",
+      "title": "Sort an Array of Three Colors In Place",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "An array contains only 0, 1, and 2. Sort it in non-decreasing order in place using constant extra space and a single traversal.",
+      "input": "n followed by n values, each either 0, 1, or 2.",
+      "output": "Print the sorted array.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "A[i] is one of 0, 1, or 2"
+      ],
+      "examples": [
+        {
+          "input": "6\n2 0 2 1 1 0",
+          "output": "0 0 1 1 2 2",
+          "explanation": "All zeroes move before ones, and all ones before twos."
+        },
+        {
+          "input": "5\n1 1 1 0 2",
+          "output": "0 1 1 1 2",
+          "explanation": "The array is partitioned into three ordered regions."
+        }
+      ],
+      "hints": [
+        "Maintain three regions: values before low are zero, values from low to mid-1 are one, and values after high are two.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Initialize low=mid=0 and high=n-1. While mid<=high: if A[mid]==0, swap with A[low] and increment both; if it is 1, increment mid; if it is 2, swap with A[high] and decrement high without advancing mid because the incoming value is unclassified. The invariant maintains three regions. O(n) time, O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int lo=0,mid=0,hi=n-1;while(mid<=hi){if(a[mid]==0){int t=a[lo];a[lo++]=a[mid];a[mid++]=t;}else if(a[mid]==1)mid++;else{int t=a[hi];a[hi--]=a[mid];a[mid]=t;}}for(int i=0;i<n;i++)System.out.print((i>0?\" \":\"\")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];lo=mid=0;hi=n-1\nwhile mid<=hi:\n if a[mid]==0:a[lo],a[mid]=a[mid],a[lo];lo+=1;mid+=1\n elif a[mid]==1:mid+=1\n else:a[mid],a[hi]=a[hi],a[mid];hi-=1\nprint(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(auto&x:a)cin>>x;int lo=0,mid=0,hi=n-1;while(mid<=hi){if(a[mid]==0)swap(a[lo++],a[mid++]);else if(a[mid]==1)mid++;else swap(a[mid],a[hi--]);}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n);let lo=0,mid=0,hi=n-1;while(mid<=hi){if(a[mid]===0){[a[lo],a[mid]]=[a[mid],a[lo]];lo++;mid++;}else if(a[mid]===1)mid++;else{[a[mid],a[hi]]=[a[hi],a[mid]];hi--;}}console.log(a.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n2 0 2 1 1 0",
+          "output": "0 0 1 1 2 2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 1 1 0 2",
+          "output": "0 1 1 1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n2 2 2 2",
+          "output": "2 2 2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n0 1 2 0 1",
+          "output": "0 0 1 1 2"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-way-partition",
+        "dutch-national-flag",
+        "in-place"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-way-partition",
+          "dutch-national-flag",
+          "in-place"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-TP-0002"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    },
+    {
+      "id": "CDA-TP-0016",
+      "slug": "partition-even-before-odd",
+      "title": "Partition Even Values Before Odd Values",
+      "topic": "two-pointers",
+      "difficulty": "EASY",
+      "statement": "Rearrange an integer array in place so that every even value appears before every odd value. The relative order within each group does not need to be preserved.",
+      "input": "n followed by n integers.",
+      "output": "Print any valid partition with all even values before all odd values.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n3 2 4 1 6 5 8",
+          "output": "8 2 4 6 1 5 3",
+          "explanation": "One valid partition places all four even values before all odd values."
+        },
+        {
+          "input": "4\n2 4 6 8",
+          "output": "2 4 6 8",
+          "explanation": "An all-even array is already valid."
+        }
+      ],
+      "hints": [
+        "Use one pointer from the left to find an odd value and another from the right to find an even value; swap them.",
+        "Write down the region or elimination invariant before moving either pointer."
+      ],
+      "editorial": "Move left forward while A[left] is even and right backward while A[right] is odd. If left<right, swap the misplaced values and continue inward. When pointers meet or cross, every position before the boundary is even and every position after it is odd. Negative even values are detected by remainder zero. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<r){while(l<r&&a[l]%2==0)l++;while(l<r&&a[r]%2!=0)r--;if(l<r){long t=a[l];a[l++]=a[r];a[r--]=t;}}for(int i=0;i<n;i++)System.out.print((i>0?\" \":\"\")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];l=0;r=n-1\nwhile l<r:\n while l<r and a[l]%2==0:l+=1\n while l<r and a[r]%2!=0:r-=1\n if l<r:a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,r=n-1;while(l<r){while(l<r&&a[l]%2==0)l++;while(l<r&&a[r]%2!=0)r--;if(l<r)swap(a[l++],a[r--]);}for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n);let l=0,r=n-1;while(l<r){while(l<r&&a[l]%2===0)l++;while(l<r&&Math.abs(a[r]%2)===1)r--;if(l<r){[a[l],a[r]]=[a[r],a[l]];l++;r--;}}console.log(a.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n3 2 4 1 6 5 8",
+          "output": "8 2 4 6 1 5 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n2 4 6 8",
+          "output": "2 4 6 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 3 5 7 9",
+          "output": "1 3 5 7 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n-2 -3 0 5 8 7",
+          "output": "-2 8 0 5 -3 7"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "partitioning",
+        "in-place",
+        "parity"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "partitioning",
+          "in-place",
+          "parity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-TP-0001"
+        ],
+        "note": "Introduces or extends a two-pointer invariant in the foundation-first topic pathway."
+      }
+    }
+  ]
+}
