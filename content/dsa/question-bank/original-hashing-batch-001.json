@@ -86,8 +86,8 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "0\n",
-          "output": "0"
+          "input": "5\n-3 -3 -3 -3 -3",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
