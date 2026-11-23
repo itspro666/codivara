@@ -581,7 +581,7 @@
       "examples": [
         {
           "input": "7\n1 1 2 2 2 3 3",
-          "output": "YES",
+          "output": "NO",
           "explanation": "The frequencies are 2, 3, and 2 — wait, values 1 and 3 both occur twice, so the correct result is NO."
         },
         {
