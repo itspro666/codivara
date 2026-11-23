@@ -11,17 +11,18 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 230 |
+| Original question drafts authored | 260 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
 | Two Pointers drafts | 40 / 40 |
 | Sliding Window drafts | 40 / 40 |
 | Binary Search drafts | 50 / 50 |
+| Sorting drafts | 30 / 30 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all thirty-eight packs | 1,150 |
+| Defined test cases per language across all forty-one packs | 1,300 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -64,6 +65,9 @@
 - `content/dsa/question-bank/original-binary-search-batch-003.json` — 10 Binary Search drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-binary-search-batch-004.json` — 10 Binary Search drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-binary-search-batch-005.json` — 10 Binary Search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-sorting-batch-001.json` — 10 Sorting drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-sorting-batch-002.json` — 10 Sorting drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-sorting-batch-003.json` — 10 Sorting drafts (50 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -75,7 +79,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 0 / 30.
+3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -222,4 +226,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Manually corrected sample/testcase expectations and explanations for matrix order statistics, shipping capacity, machine repair counts, pair products, matching distance, and increment budgets. Floor/ceiling queries now use an unambiguous NONE result when no candidate exists, preserving legitimate -1 values. Hardened integer-root and large-integer arithmetic in reference code; these edits were manually reviewed but not executed.
 - Current overall total: 230 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50). Thirty-eight packs contain 1,150 authored testcase definitions per language.
 - All Binary Search packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcase definitions are authored content, not verified results.
-- No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Sorting (0/30).
+- No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Recursion and Backtracking (0/60).
+
+
+## Latest increment — Sorting completed (2026-11-24)
+
+- Completed Sorting at 30 / 30 original draft candidates, IDs CDA-SRT-0001 through CDA-SRT-0030, across `original-sorting-batch-001.json` through `original-sorting-batch-003.json`.
+- Coverage includes selection sort, optimized bubble sort, lexicographical and custom-alphabet ordering, multi-key record and coordinate comparators, competition ranks, closest-value pairs, one-swap sortability, relative/frequency ordering, largest-number concatenation, natural version ordering, minimum swaps via permutation cycles, Quickselect, k-displaced sorting, arbitrary-precision integer-string ordering, interval merging, circular clock gaps, earliest-due-date scheduling, row-key sorting, bit-count and digit-sum keys, maximum gap via buckets, exact fraction ordering, polar-angle ordering, Smith's weighted completion rule, and minimum-sum pairing.
+- Existing exercises and prior question-bank content were inspected to avoid duplicating insertion/stable sort, inversion counting, two-array merge, quicksort partition/sort, counting/radix sort, sort-colors, k-way merge, activity selection, meeting-room/platform counting, and sorted frequency reporting. Duplicate candidates were replaced with distinct problems before finalizing the packs.
+- Every draft includes two examples, hints, original editorial, complexity, Java/Python/C++/JavaScript starter contracts and reference solutions, five testcase definitions, `learningPath`, and `interviewFocus`. The first two public testcase definitions align with the examples.
+- Learning-stage distribution: 10 FOUNDATION, 16 INTERMEDIATE, 4 ADVANCED. Interview-priority distribution: 13 CORE, 13 COMMON, and 4 ADVANCED; this exceeds the required 30% CORE and 20% COMMON topic coverage floor.
+- Corrected manually reviewed expected outputs and explanations for tie-breaking, numeric sorting, weighted scheduling, custom alphabet prefix rules, exact pairing costs, and other sample boundaries. Hardened empty-array parsing and clarified the bucket-sort maximum-gap proof. These are authoring edits only, not runtime verification.
+- Current overall total: 260 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50, Sorting 30/30). Forty-one packs contain 1,300 authored testcase definitions per language.
+- All Sorting packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcase definitions are authored content, not verified results.
+- No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Recursion and Backtracking (0/60).
