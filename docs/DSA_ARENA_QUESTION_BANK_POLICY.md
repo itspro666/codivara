@@ -254,4 +254,17 @@ Do not call the DSA Arena complete until all of the following are evidenced:
 
 ---
 
-**Agent handoff instruction:** Start by reading this file and auditing the current repository implementation and data model. Report what already exists, what is missing, and the safest next implementation slice. Do not ask the user to repeat requirements documented here.
+## 11. Future-agent execution standard
+
+Every future contributor or agent working on DSA Arena must apply the rules in this document as the implementation contract.
+
+- Continue from the current feature branch, latest progress ledger, open pull request, and existing content. Preserve previous work and commit history.
+- Before creating a problem, inspect the existing DSA lessons, exercises, interview prompts, question packs, authoring drafts, and relevant review records. Reuse suitable existing material only through the approved workflow; do not create title-only variants of existing questions.
+- Select the next topic and problem types from the approved 1,030-question allocation. Fill prerequisite gaps first and author in the order FOUNDATION → INTERMEDIATE → ADVANCED. Keep learning stage separate from interview priority.
+- Author complete, original, learner-ready drafts in the existing structured question-pack format. Include the required learning-path and interview metadata, all four language contracts, explanations, constraints, examples, hints, complexity, reference solutions, and public/hidden testcase definitions.
+- Preserve all rights, semantic duplicate, human review, authoring, and publication gates. Keep new content DRAFT / NOT_PUBLISHED until the authorized approval and publication process is completed.
+- Follow the user's current validation instruction. At present, structural validation, compilation, and testcase execution are deferred until the question-authoring target is complete. Do not imply that deferred work has passed.
+- After each meaningful authoring increment, update the progress ledger and the existing draft PR description with accurate counts, changed files, remaining gates, and current status.
+- Carry out the next safe, well-scoped implementation increment rather than stopping at a plan or asking the user to restate settled requirements. Ask only when a genuinely blocking decision cannot be resolved from the documented requirements and repository state.
+
+**Handoff:** Read this policy, the interview coverage guide, the authoring workflow, and the current progress ledger. Then continue the next foundation-first authoring increment on the existing feature branch. Do not merge the draft PR, publish content, enable the judge, modify historical migrations, or access environment files or secrets.
