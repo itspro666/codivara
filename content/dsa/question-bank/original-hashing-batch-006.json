@@ -33,7 +33,7 @@
   },
   "problems": [
     {
-      "id": "CDA-HSH-35",
+      "id": "CDA-HSH-0035",
       "slug": "count-zero-sum-index-triplets",
       "title": "Count Zero-Sum Index Triplets",
       "topic": "hashing",
@@ -140,7 +140,7 @@
       }
     },
     {
-      "id": "CDA-HSH-36",
+      "id": "CDA-HSH-0036",
       "slug": "four-array-zero-sum-count",
       "title": "Count Zero-Sum Quadruples Across Four Arrays",
       "topic": "hashing",
@@ -247,7 +247,7 @@
       }
     },
     {
-      "id": "CDA-HSH-37",
+      "id": "CDA-HSH-0037",
       "slug": "count-pairs-sum-in-closed-range",
       "title": "Count Pairs With Sum in a Closed Range",
       "topic": "hashing",
@@ -354,7 +354,7 @@
       }
     },
     {
-      "id": "CDA-HSH-38",
+      "id": "CDA-HSH-0038",
       "slug": "count-values-with-prime-frequencies",
       "title": "Count Values With Prime Frequencies",
       "topic": "hashing",
@@ -369,8 +369,8 @@
       "examples": [
         {
           "input": "8\n1 1 1 2 2 3 3 3",
-          "output": "2",
-          "explanation": "Values 1 and 3 occur three times; value 2 occurs twice, so three values qualify. Actually all three frequencies are prime."
+          "output": "3",
+          "explanation": "The three distinct values have frequencies three, two, and three; all three frequencies are prime."
         },
         {
           "input": "4\n5 5 7 8",
@@ -403,7 +403,7 @@
         {
           "kind": "PUBLIC",
           "input": "8\n1 1 1 2 2 3 3 3",
-          "output": "2"
+          "output": "3"
         },
         {
           "kind": "PUBLIC",
@@ -460,7 +460,7 @@
       }
     },
     {
-      "id": "CDA-HSH-39",
+      "id": "CDA-HSH-0039",
       "slug": "count-subarrays-equal-zero-one-two",
       "title": "Count Subarrays With Equal Counts of Zero, One, and Two",
       "topic": "hashing",
@@ -567,7 +567,7 @@
       }
     },
     {
-      "id": "CDA-HSH-40",
+      "id": "CDA-HSH-0040",
       "slug": "minimum-gap-repeated-value",
       "title": "Find the Repeated Value With the Smallest Repetition Gap",
       "topic": "hashing",
