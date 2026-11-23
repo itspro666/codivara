@@ -11,13 +11,14 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 50 |
+| Original question drafts authored | 57 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
+| Hashing drafts | 7 / 50 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all five packs | 250 |
+| Defined test cases per language across all six packs | 285 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -27,8 +28,9 @@
 - `content/dsa/question-bank/original-strings-batch-002.json` — 10 Strings drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-strings-batch-003.json` — 10 Strings drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-strings-batch-004.json` — 10 Strings drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-001.json` — 7 Hashing drafts (35 testcase definitions per language).
 
-The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation.
+The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order.
 
 Each pack includes original problem statements, input/output contracts, constraints, examples, hints, editorials, complexity expectations, starter-code contracts, Java/Python/C++/JavaScript reference solutions, and public/hidden testcase definitions. All packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED.
 
@@ -38,7 +40,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 0 / 50; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
+3. Hashing — 7 / 50 drafted; Two Pointers — 0 / 40; Sliding Window — 0 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -48,13 +50,13 @@ The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Poin
 
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. The first 50 drafts already carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. The first 57 drafts already carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. The first 50 drafts (10 Arrays and 40 Strings) now carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. The first 57 drafts (10 Arrays, 40 Strings, and 7 Hashing) now carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
@@ -89,3 +91,8 @@ The first command checks pack structure and draft-only safety metadata. The seco
 - No changes to existing database data or historical migrations.
 - No inspection or modification of `.env` files or secrets.
 - Keep work on dedicated feature branches; do not merge into `main` or the release branch before the required review and release gates.
+
+
+## Latest increment — Hashing foundation batch 001 (2026-11-23)
+
+Added seven original Hashing drafts (`CDA-HSH-0001` through `CDA-HSH-0007`) on the existing feature branch. The sequence introduces set membership and frequency-map reasoning before advanced hashing patterns. Every problem includes a complete statement and I/O contract, constraints, two examples, progressive hints, editorial, complexity, starter-code contracts, Java/Python/C++/JavaScript reference solutions, five public/hidden testcase definitions, `learningPath`, and `interviewFocus`. All seven remain USER_OWNED, DRAFT, and NOT_PUBLISHED; duplicate, rights, editorial, and solution verification remain pending. No validation, compilation, or testcase execution was performed, in accordance with the deferred-validation instruction.
