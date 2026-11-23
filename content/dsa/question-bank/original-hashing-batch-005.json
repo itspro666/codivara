@@ -267,8 +267,8 @@
         },
         {
           "input": "5\n4 4 2 3 5",
-          "output": "NONE",
-          "explanation": "No value occurs more than floor(5/3)=1 times? Values 4 occurs twice, so output should be 4."
+          "output": "4",
+          "explanation": "Value 4 occurs twice, which is greater than floor(5/3)=1."
         }
       ],
       "hints": [
@@ -301,7 +301,7 @@
         {
           "kind": "PUBLIC",
           "input": "5\n4 4 2 3 5",
-          "output": "NONE"
+          "output": "4"
         },
         {
           "kind": "HIDDEN",
@@ -477,8 +477,8 @@
       "examples": [
         {
           "input": "6 4\n1 5 2 6 3 7",
-          "output": "6",
-          "explanation": "Remainder classes are {1,5}, {2,6}, and {3,7}; each pair contributes one."
+          "output": "7",
+          "explanation": "Remainder one occurs four times and contributes six pairs; remainder two occurs twice and contributes one pair."
         },
         {
           "input": "5 3\n-1 2 5 0 3",
@@ -511,7 +511,7 @@
         {
           "kind": "PUBLIC",
           "input": "6 4\n1 5 2 6 3 7",
-          "output": "6"
+          "output": "7"
         },
         {
           "kind": "PUBLIC",
