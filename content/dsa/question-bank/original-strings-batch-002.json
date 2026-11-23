@@ -239,7 +239,7 @@
         "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);int n=Integer.parseInt(sc.nextLine().trim());String[]w=new String[n];for(int i=0;i<n;i++)w[i]=sc.nextLine().trim();int lim=w[0].length(),k=0;for(String x:w)lim=Math.min(lim,x.length());while(k<lim){char c=w[0].charAt(k);boolean ok=true;for(int i=1;i<n;i++)if(w[i].charAt(k)!=c){ok=false;break;}if(!ok)break;k++;}System.out.println(w[0].substring(0,k));}}",
         "python": "n=int(input()); words=[input().strip() for _ in range(n)]; k=0\nwhile k<min(map(len,words)) and all(w[k]==words[0][k] for w in words[1:]): k+=1\nprint(words[0][:k])",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;cin>>n;vector<string>w(n);for(auto&x:w)cin>>x;int lim=w[0].size();for(auto&x:w)lim=min(lim,(int)x.size());int k=0;while(k<lim){bool ok=true;for(int i=1;i<n;i++)if(w[i][k]!=w[0][k]){ok=false;break;}if(!ok)break;k++;}cout<<w[0].substr(0,k)<<'\\n';}",
-        "javascript": "const lines=require('fs').readFileSync(0,'utf8').trimEnd().split(/\\r?\\n/);const n=Number(lines[0]);const w=lines.slice(1,1+n);let k=0;while(k<Math.min(...w.map(x=>x.length))&&w.every(x=>x[k]===w[0][k]))k++;console.log(w[0].slice(0,k));"
+        "javascript": "const lines=require('fs').readFileSync(0,'utf8').trimEnd().split(/\\r?\\n/);const n=Number(lines[0]);const w=lines.slice(1,1+n);let k=0;const limit=w.reduce((m,x)=>Math.min(m,x.length),Infinity);while(k<limit&&w.every(x=>x[k]===w[0][k]))k++;console.log(w[0].slice(0,k));"
       },
       "tests": [
         {
@@ -697,8 +697,8 @@
         },
         {
           "input": "aaabdabce aabc",
-          "output": "abce",
-          "explanation": "The window abce contains two a characters, one b, and one c."
+          "output": "abdabc",
+          "explanation": "The window abdabc contains two a characters, one b, and one c; no shorter window contains all required multiplicities."
         }
       ],
       "hints": [
