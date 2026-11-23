@@ -50,8 +50,8 @@
       "examples": [
         {
           "input": "6 3 6\n1 2 3 1 2 3",
-          "output": "2",
-          "explanation": "The windows [1,2,3] and [1,2,3] each sum to 6."
+          "output": "4",
+          "explanation": "All four length-three windows sum to six."
         },
         {
           "input": "4 2 0\n-2 2 -1 1",
@@ -157,7 +157,7 @@
         {
           "input": "6 3 2\n2 1 4 3 6 5",
           "output": "2",
-          "explanation": "[2,1,4] and [3,6,5] contain at least two even values."
+          "explanation": "[2,1,4] and [4,3,6] each contain at least two even values."
         },
         {
           "input": "5 2 1\n1 3 5 7 9",
@@ -369,8 +369,8 @@
         },
         {
           "input": "5 0\n-1 2 0 3 -4",
-          "output": "2",
-          "explanation": "The longest negative-free segment is [2,0,3] of length three."
+          "output": "3",
+          "explanation": "The longest negative-free segment is [2,0,3], of length three."
         }
       ],
       "hints": [
