@@ -103,7 +103,7 @@
         {
           "kind": "HIDDEN",
           "input": "4 7\n1 2 4 5",
-          "output": "2"
+          "output": "1"
         }
       ],
       "tags": [
@@ -211,7 +211,7 @@
         {
           "kind": "HIDDEN",
           "input": "4 2\n1 1 1 1",
-          "output": "2"
+          "output": "6"
         }
       ],
       "tags": [
@@ -317,7 +317,7 @@
         {
           "kind": "HIDDEN",
           "input": "3 1\n7 7 7",
-          "output": "3"
+          "output": "0"
         }
       ],
       "tags": [
@@ -423,7 +423,7 @@
         {
           "kind": "HIDDEN",
           "input": "2 2\n-1 -1\n0 0",
-          "output": "1"
+          "output": "2"
         }
       ],
       "tags": [
@@ -530,7 +530,7 @@
         {
           "kind": "HIDDEN",
           "input": "5 1\n3 2 3 4 4",
-          "output": "3"
+          "output": "2 4"
         }
       ],
       "tags": [
