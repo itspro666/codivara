@@ -406,7 +406,7 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\n1 2 3\n1",
+          "input": "5\n1 2 3 4 #\n2",
           "output": "2"
         }
       ],
