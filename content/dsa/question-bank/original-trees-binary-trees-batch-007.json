@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 9,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -451,8 +451,8 @@
       "examples": [
         {
           "input": "7\n1 2 3 4 5 6 7",
-          "output": "12",
-          "explanation": "The root and internal nodes contribute their left-right sum differences."
+          "output": "7",
+          "explanation": "The two child nodes contribute tilt 1 each, and the root contributes |11-16|=5, for total 7."
         },
         {
           "input": "3\n1 2 3",
@@ -485,7 +485,7 @@
         {
           "kind": "PUBLIC",
           "input": "7\n1 2 3 4 5 6 7",
-          "output": "12"
+          "output": "7"
         },
         {
           "kind": "PUBLIC",
@@ -659,9 +659,9 @@
           "explanation": "A path such as 4-2-1 has two edges with alternating directions."
         },
         {
-          "input": "7\n1 2 3 4 # # 5",
+          "input": "7\n1 2 3 4 # 5 #",
           "output": "2",
-          "explanation": "A two-edge alternating path exists on a branch."
+          "explanation": "The path 2 -> 1 -> 3 is not downward, but the downward path 1 -> 3 -> 5 alternates right then left and has two edges."
         }
       ],
       "hints": [
@@ -693,7 +693,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "7\n1 2 3 4 # # 5",
+          "input": "7\n1 2 3 4 # 5 #",
           "output": "2"
         },
         {
@@ -761,9 +761,9 @@
           "explanation": "The path 1-2-3 or 3-4-5 has three nodes."
         },
         {
-          "input": "5\n4 5 2 3 4",
+          "input": "5\n2 3 3 4 4",
           "output": "3",
-          "explanation": "The path 2-3-4 is consecutive and increasing."
+          "explanation": "The path 2 -> 3 -> 4 contains three nodes with each child exactly one greater."
         }
       ],
       "hints": [
@@ -795,7 +795,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "5\n4 5 2 3 4",
+          "input": "5\n2 3 3 4 4",
           "output": "3"
         },
         {
@@ -902,12 +902,12 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n1 2",
+          "input": "3\n1 2 3\n2 3",
           "output": "NO"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n1\n1 2",
+          "input": "3\n1 2 3\n1 2",
           "output": "NO"
         },
         {
@@ -942,6 +942,109 @@
         "sequencePriority": 2,
         "prerequisites": [],
         "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0070",
+      "slug": "count-good-nodes",
+      "title": "Count Nodes Not Smaller Than Any Ancestor",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "A node is good when its value is greater than or equal to every value on the path from the root to its parent. The root is always good. Count all good nodes.",
+      "input": "A level-order tree serialization.",
+      "output": "Print the number of good nodes.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "Node values are signed 32-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "7\n3 1 4 3  # 1 5",
+          "output": "4",
+          "explanation": "The good nodes are root 3, node 4, and node 5; nodes with values 1 are below a larger ancestor."
+        },
+        {
+          "input": "5\n5 5 4 6 3",
+          "output": "3",
+          "explanation": "Root 5, left child 5, and right child 6 meet the ancestor maximum."
+        }
+      ],
+      "hints": [
+        "Carry the maximum value seen on the path from the root.",
+        "A node is good when its value is at least the carried maximum."
+      ],
+      "editorial": "DFS with the maximum ancestor value on the current root-to-node path. Count the current node when its value is at least that maximum, then recurse with max(previousMaximum,node.value). The root is counted unconditionally.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static int solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // int solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int dfs(Node n,int mx){if(n==null)return 0;int c=n.val>=mx?1:0;mx=Math.max(mx,n.val);return c+dfs(n.left,mx)+dfs(n.right,mx);}static int solve(Node r){return r==null?0:1+dfs(r.left,r.val)+dfs(r.right,r.val);}",
+        "python": "def solve(r):\n def dfs(n,mx):\n  if not n:return 0\n  c=int(n.val>=mx);mx=max(mx,n.val)\n  return c+dfs(n.left,mx)+dfs(n.right,mx)\n return 0 if r is None else 1+dfs(r.left,r.val)+dfs(r.right,r.val)",
+        "cpp": "int dfs(Node*n,int mx){if(!n)return 0;int c=n->val>=mx;mx=max(mx,n->val);return c+dfs(n->left,mx)+dfs(n->right,mx);}int solve(Node*r){return r?1+dfs(r->left,r->val)+dfs(r->right,r->val):0;}",
+        "javascript": "function solve(r){function d(n,mx){if(!n)return 0;let c=n.val>=mx?1:0;mx=Math.max(mx,n.val);return c+d(n.left,mx)+d(n.right,mx)}return r?1+d(r.left,r.val)+d(r.right,r.val):0}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n3 1 4 3 # 1 5",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n5 5 4 6 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-8",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n5 4 6",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "good-nodes",
+        "root-to-node-state"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "path-state",
+          "ancestor-maximum",
+          "dfs"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses a root-to-node invariant to evaluate each node against all of its ancestors."
       }
     }
   ]
