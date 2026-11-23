@@ -511,7 +511,7 @@
         {
           "kind": "PUBLIC",
           "input": "7 1\n2 3 4 5 6 8 9",
-          "output": "3"
+          "output": "4"
         },
         {
           "kind": "PUBLIC",
