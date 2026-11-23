@@ -164,7 +164,7 @@
         {
           "input": "3 2\n5 5\n-1 0\n2 1",
           "output": "-1 0\n2 1\n5 5",
-          "explanation": "Rows are ordered by sums 10, -1, and 3? The two sums are -1, 3, and 10, so the displayed order is increasing."
+          "explanation": "The row sums are 10, -1, and 3, so increasing sum order is [-1,0], [2,1], [5,5]."
         }
       ],
       "hints": [
@@ -370,7 +370,7 @@
       "examples": [
         {
           "input": "7\n21 13 100 9 32 4 11",
-          "output": "100 11 4 13 21 32 9",
+          "output": "100 11 21 4 13 32 9",
           "explanation": "Digit sums are 1, 2, 4, 4, 3, 4, and 9; values with equal digit sums are numerically ordered."
         },
         {
@@ -411,7 +411,7 @@
         {
           "kind": "PUBLIC",
           "input": "7\n21 13 100 9 32 4 11",
-          "output": "100 11 13 4 21 32 9"
+          "output": "100 11 21 4 13 32 9"
         },
         {
           "kind": "PUBLIC",
@@ -431,7 +431,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n19 91 28 82 10",
-          "output": "10 19 91 28 82"
+          "output": "10 19 28 82 91"
         }
       ],
       "interviewFocus": {
@@ -504,7 +504,7 @@
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];if(n==0){System.out.println(0);return;}long mn=Long.MAX_VALUE,mx=Long.MIN_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);mx=Math.max(mx,a[i]);}if(n<2||mn==mx){System.out.println(0);return;}long width=(mx-mn+n-2)/(n-1);int b=(int)((mx-mn)/width)+1;long[]lo=new long[b],hi=new long[b];boolean[]used=new boolean[b];for(long x:a){int id=(int)((x-mn)/width);if(!used[id]){used[id]=true;lo[id]=hi[id]=x;}else{lo[id]=Math.min(lo[id],x);hi[id]=Math.max(hi[id],x);}}long best=0,prev=mn;for(int i=0;i<b;i++)if(used[i]){best=Math.max(best,lo[i]-prev);prev=hi[i];}System.out.println(best);}}",
         "python": "n=int(input());a=list(map(int,input().split())) if n else []\nif n<2 or min(a)==max(a):print(0)\nelse:\n mn=min(a);mx=max(a);w=(mx-mn+n-2)//(n-1);b=(mx-mn)//w+1;lo=[None]*b;hi=[None]*b\n for x in a:\n  i=(x-mn)//w;lo[i]=x if lo[i] is None else min(lo[i],x);hi[i]=x if hi[i] is None else max(hi[i],x)\n best=0;prev=mn\n for i in range(b):\n  if lo[i] is not None:best=max(best,lo[i]-prev);prev=hi[i]\n print(best)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);if(n<2){for(auto&x:a)cin>>x;cout<<0<<'\\n';return 0;}long long mn=LLONG_MAX,mx=LLONG_MIN;for(auto&x:a){cin>>x;mn=min(mn,x);mx=max(mx,x);}if(mn==mx){cout<<0<<'\\n';return 0;}long long w=(mx-mn+n-2)/(n-1);int b=(int)((mx-mn)/w)+1;vector<long long>lo(b),hi(b);vector<char>used(b);for(long long x:a){int i=(int)((x-mn)/w);if(!used[i])used[i]=1,lo[i]=hi[i]=x;else lo[i]=min(lo[i],x),hi[i]=max(hi[i],x);}long long ans=0,prev=mn;for(int i=0;i<b;i++)if(used[i])ans=max(ans,lo[i]-prev),prev=hi[i];cout<<ans<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);if(n<2){console.log(0);}else{let mn=Math.min(...a),mx=Math.max(...a);if(mn===mx){console.log(0);}else{let w=Math.ceil((mx-mn)/(n-1)),b=Math.floor((mx-mn)/w)+1,lo=Array(b).fill(Infinity),hi=Array(b).fill(-Infinity),used=Array(b).fill(false);for(const x of a){let i=Math.floor((x-mn)/w);used[i]=true;lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x);}let best=0,prev=mn;for(let i=0;i<b;i++)if(used[i]){best=Math.max(best,lo[i]-prev);prev=hi[i];}console.log(best);}}"
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);if(n<2){console.log(0);}else{let mn=a.reduce((x,y)=>Math.min(x,y),Infinity),mx=a.reduce((x,y)=>Math.max(x,y),-Infinity);if(mn===mx){console.log(0);}else{let w=Math.ceil((mx-mn)/(n-1)),b=Math.floor((mx-mn)/w)+1,lo=Array(b).fill(Infinity),hi=Array(b).fill(-Infinity),used=Array(b).fill(false);for(const x of a){let i=Math.floor((x-mn)/w);used[i]=true;lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x);}let best=0,prev=mn;for(let i=0;i<b;i++)if(used[i]){best=Math.max(best,lo[i]-prev);prev=hi[i];}console.log(best);}}"
       },
       "tags": [
         "sorting",
@@ -794,13 +794,13 @@
       "examples": [
         {
           "input": "3\n3 1\n1 3\n2 2",
-          "output": "17",
-          "explanation": "The order (1,3), (2,2), (3,1) gives completion times 1, 3, and 6, for weighted sum 3+6+6=15. Correct minimum: 15."
+          "output": "15",
+          "explanation": "The order (1,3), (2,2), (3,1) gives completion times 1, 3, and 6, for weighted sum 3+6+6=15."
         },
         {
           "input": "2\n5 1\n1 10",
-          "output": "25",
-          "explanation": "Process the high-weight short job first: 10*1 + 1*6 = 16. Correct minimum: 16."
+          "output": "16",
+          "explanation": "Process the short high-weight job first: 10*1 + 1*6 = 16."
         }
       ],
       "hints": [
@@ -820,7 +820,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;import java.math.*;public class Main{static class J{long p,w;int i;J(long p,long w,int i){this.p=p;this.w=w;this.i=i;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();J[]a=new J[n];for(int i=0;i<n;i++)a[i]=new J(s.nextLong(),s.nextLong(),i);Arrays.sort(a,(x,y)->{int c=Long.compare(x.p*y.w,y.p*x.w);return c!=0?c:Integer.compare(x.i,y.i);});BigInteger t=BigInteger.ZERO,ans=BigInteger.ZERO;for(J j:a){t=t.add(BigInteger.valueOf(j.p));ans=ans.add(t.multiply(BigInteger.valueOf(j.w)));}System.out.println(ans);}}",
-        "python": "n=int(input());jobs=[tuple(map(int,input().split()))+(i,) for i in range(n)];jobs.sort(key=lambda x:(x[0]/x[1],x[2]))\n# Exact cross-product comparator avoids floating-point ratio ordering.\nfrom functools import cmp_to_key\ndef cmp(a,b):\n x=a[0]*b[1]-b[0]*a[1]\n return (x>0)-(x<0) or (a[2]>b[2])-(a[2]<b[2])\njobs.sort(key=cmp_to_key(cmp));t=ans=0\nfor p,w,_ in jobs:t+=p;ans+=w*t\nprint(ans)",
+        "python": "n=int(input());jobs=[tuple(map(int,input().split()))+(i,) for i in range(n)];from functools import cmp_to_key\ndef cmp(a,b):\n x=a[0]*b[1]-b[0]*a[1]\n return (x>0)-(x<0) or (a[2]>b[2])-(a[2]<b[2])\njobs.sort(key=cmp_to_key(cmp));t=ans=0\nfor p,w,_ in jobs:t+=p;ans+=w*t\nprint(ans)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct J{long long p,w;int i;};string out128(__int128 x){if(!x)return \"0\";string s;while(x){s.push_back('0'+x%10);x/=10;}reverse(s.begin(),s.end());return s;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<J>a(n);for(int i=0;i<n;i++){cin>>a[i].p>>a[i].w;a[i].i=i;}sort(a.begin(),a.end(),[](J x,J y){__int128 l=(__int128)x.p*y.w,r=(__int128)y.p*x.w;if(l!=r)return l<r;return x.i<y.i;});__int128 t=0,ans=0;for(auto j:a){t+=j.p;ans+=t*j.w;}cout<<out128(ans)<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/),n=Number(v[0]||0),a=[];for(let i=0;i<n;i++)a.push({p:BigInt(v[1+2*i]),w:BigInt(v[2+2*i]),i});a.sort((x,y)=>{let l=x.p*y.w,r=y.p*x.w;return l<r?-1:l>r?1:x.i-y.i;});let t=0n,ans=0n;for(const j of a){t+=j.p;ans+=t*j.w;}console.log(ans.toString());"
       },
@@ -903,12 +903,12 @@
       "examples": [
         {
           "input": "zyxwvutsrqponmlkjihgfedcba\n5\napple\nbanana\ncherry\napp\nzoo",
-          "output": "zoo\ncherry\nbanana\napple\napp",
+          "output": "zoo\ncherry\nbanana\napp\napple",
           "explanation": "The custom alphabet begins with z, then y, and proceeds in reverse order; a word that is a prefix comes before its extension."
         },
         {
           "input": "bacdefghijklmnopqrstuvwxyz\n4\nab\nba\naa\na",
-          "output": "ba\nab\naa\na",
+          "output": "ba\na\nab\naa",
           "explanation": "Under the custom order b precedes a; among a-prefixed words, the shorter word comes first."
         }
       ],
@@ -944,12 +944,12 @@
         {
           "kind": "PUBLIC",
           "input": "zyxwvutsrqponmlkjihgfedcba\n5\napple\nbanana\ncherry\napp\nzoo",
-          "output": "zoo\ncherry\nbanana\napple\napp"
+          "output": "zoo\ncherry\nbanana\napp\napple"
         },
         {
           "kind": "PUBLIC",
           "input": "bacdefghijklmnopqrstuvwxyz\n4\nab\nba\naa\na",
-          "output": "ba\nab\na\naa"
+          "output": "ba\na\nab\naa"
         },
         {
           "kind": "HIDDEN",
@@ -1010,13 +1010,13 @@
       "examples": [
         {
           "input": "4\n4 1 8 7\n2 3 6 9",
-          "output": "6",
-          "explanation": "Sorting both arrays gives pairs (1,2), (4,3), (7,6), and (8,9), with total absolute difference 1+1+1+1=4. Correct minimum: 4."
+          "output": "4",
+          "explanation": "Sorted pairings are (1,2), (4,3), (7,6), and (8,9), each with absolute difference 1, for a total of 4."
         },
         {
           "input": "3\n-5 0 10\n8 -2 4",
-          "output": "11",
-          "explanation": "Sorted pairings are (-5,-2), (0,4), and (10,8), with total cost 3+4+2=9. Correct minimum: 9."
+          "output": "9",
+          "explanation": "Sorted pairings are (-5,-2), (0,4), and (10,8), with total cost 3+4+2=9."
         }
       ],
       "hints": [
