@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0012",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 012",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 4,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0037",
+      "slug": "count-three-array-triplets-sum-at-most-k",
+      "title": "Count Triplets Across Three Sorted Arrays Under a Limit",
+      "topic": "two-pointers",
+      "difficulty": "HARD",
+      "statement": "Given three non-decreasing integer arrays A, B, and C and target K, count triples of indices (i,j,k) for which A[i]+B[j]+C[k] is at most K. Every index triple is counted separately.",
+      "input": "The first line contains n, m, p, and K. The next three lines contain sorted arrays A, B, and C.",
+      "output": "Print the number of qualifying index triples.",
+      "constraints": [
+        "0 <= n,m,p <= 2000",
+        "-10^9 <= values,K <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "2 2 2 7\n1 2\n1 3\n2 4",
+          "output": "6",
+          "explanation": "For A=1 there are three qualifying (B,C) pairs; for A=2 there are three more."
+        },
+        {
+          "input": "1 1 1 0\n-1\n0\n1",
+          "output": "1",
+          "explanation": "The only triple sums to zero and qualifies."
+        }
+      ],
+      "hints": [
+        "Fix each value from A. In B and C, use one pointer from the start and one from the end; if their sum is within the remaining limit, count all smaller C values.",
+        "Use the sorted-order invariant to justify the greedy pointer movement or pairing rule."
+      ],
+      "editorial": "For each x in A, set j=0,k=p-1 and limit=K-x. If B[j]+C[k]<=limit, then every C index from 0 through k also qualifies for this B[j], so add k+1 and increment j. Otherwise decrement k. Repeat for each x. O(n(m+p)) time, acceptable for the stated bounds.",
+      "complexity": {
+        "time": "O(n(m+p))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt(),p=s.nextInt();long target=s.nextLong();long[]a=new long[n],b=new long[m],c=new long[p];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();for(int i=0;i<p;i++)c[i]=s.nextLong();long ans=0;for(long x:a){int j=0,k=p-1;while(j<m&&k>=0){if(b[j]+c[k]<=target-x){ans+=k+1;j++;}else k--;}}System.out.println(ans);}}",
+        "python": "n,m,p,t=map(int,input().split());a=list(map(int,input().split())) if n else [];b=list(map(int,input().split())) if m else [];c=list(map(int,input().split())) if p else [];ans=0\nfor x in a:\n j=0;k=p-1\n while j<m and k>=0:\n  if b[j]+c[k]<=t-x:ans+=k+1;j+=1\n  else:k-=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m,p;long long t;if(!(cin>>n>>m>>p>>t))return 0;vector<long long>a(n),b(m),c(p);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;for(auto&x:c)cin>>x;long long ans=0;for(long long x:a){int j=0,k=p-1;while(j<m&&k>=0){if(b[j]+c[k]<=t-x)ans+=k+1,j++;else k--;}}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let q=0,n=Number(t[q++]),m=Number(t[q++]),p=Number(t[q++]),target=t[q++],a=t.slice(q,q+n);q+=n;const b=t.slice(q,q+m);q+=m;const c=t.slice(q,q+p);let ans=0n;for(const x of a){let j=0,k=p-1;while(j<m&&k>=0){if(b[j]+c[k]<=target-x){ans+=BigInt(k+1);j++;}else k--;}}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 2 7\n1 2\n1 3\n2 4",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 1 1 0\n-1\n0\n1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1 1 5\n\n1\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 2 10\n1\n2 3\n4 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 2 -100\n1 2\n3 4\n5 6",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-arrays",
+        "triplet-counting",
+        "sorted-pair-count"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-arrays",
+          "triplet-counting",
+          "sorted-pair-count"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-TP-0022",
+          "CDA-TP-0017"
+        ],
+        "note": "Completes the Two Pointers pathway with multi-array counting and proof-based greedy matching."
+      }
+    },
+    {
+      "id": "CDA-TP-0038",
+      "slug": "pair-array-equal-pair-sums",
+      "title": "Pair Every Value to Reach One Common Pair Sum",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array of even length, determine whether its elements can be paired so that every pair has the same sum. Every array position must be used exactly once.",
+      "input": "n followed by n integers.",
+      "output": "Print YES if such a pairing exists; otherwise print NO.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "n is even",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n1 2 3 4 5 6",
+          "output": "YES",
+          "explanation": "Pair the smallest with the largest: 1+6, 2+5, and 3+4 all equal seven."
+        },
+        {
+          "input": "4\n1 2 3 5",
+          "output": "NO",
+          "explanation": "The extreme pair sums are six and five, so no common pair sum is possible."
+        }
+      ],
+      "hints": [
+        "Sort the array. If all pairs must have the same sum, the smallest and largest values must be paired; continue inward.",
+        "Use the sorted-order invariant to justify the greedy pointer movement or pairing rule."
+      ],
+      "editorial": "Sort A. Let target=A[0]+A[n-1]. For i from 0 to n/2-1, check whether A[i]+A[n-1-i] equals target. Pairing extremes is necessary: if the smallest were paired with anything other than the largest, the largest would need a partner too small to preserve the same sum. Thus the check is both necessary and sufficient. O(n log n) time.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);boolean ok=true;if(n>0){long sum=a[0]+a[n-1];for(int i=0;i<n/2;i++)if(a[i]+a[n-1-i]!=sum)ok=false;}System.out.println(ok?\"YES\":\"NO\");}}",
+        "python": "n=int(input());a=sorted(map(int,input().split())) if n else [];target=a[0]+a[-1] if n else 0;print('YES' if all(a[i]+a[-1-i]==target for i in range(n//2)) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());bool ok=true;if(n){long long sum=a.front()+a.back();for(int i=0;i<n/2;i++)if(a[i]+a[n-1-i]!=sum)ok=false;}cout<<(ok?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n).sort((x,y)=>x-y);let ok=true;if(n){const sum=a[0]+a[n-1];for(let i=0;i<n/2;i++)if(a[i]+a[n-1-i]!==sum)ok=false;}console.log(ok?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1 2 3 4 5 6",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 2 3 5",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n-3 8",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 1 2 2 3 3",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "pairing",
+        "sorting",
+        "invariant-check"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "pairing",
+          "sorting",
+          "invariant-check"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0001"
+        ],
+        "note": "Completes the Two Pointers pathway with multi-array counting and proof-based greedy matching."
+      }
+    },
+    {
+      "id": "CDA-TP-0039",
+      "slug": "maximum-cross-array-pairs-under-limit",
+      "title": "Maximum Number of Disjoint Cross-Array Pairs Under a Limit",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given two integer arrays and limit K, form as many disjoint pairs as possible, each containing one value from each array and having sum at most K. Each array position can be used at most once.",
+      "input": "The first line contains n, m, and K. The next two lines contain the arrays A and B.",
+      "output": "Print the maximum number of disjoint pairs.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "-10^9 <= values,K <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3 3 8\n1 4 7\n2 3 5",
+          "output": "2",
+          "explanation": "A maximum matching can form two pairs whose sums do not exceed eight."
+        },
+        {
+          "input": "2 2 0\n5 6\n-1 -2",
+          "output": "0",
+          "explanation": "Even the smallest A value cannot be paired with either B value under the limit."
+        }
+      ],
+      "hints": [
+        "Sort both arrays. Match the smallest remaining A value with the smallest remaining B value when their sum is feasible.",
+        "Use the sorted-order invariant to justify the greedy pointer movement or pairing rule."
+      ],
+      "editorial": "Sort A and B. Use i=j=0. If A[i]+B[j]<=K, pair these two smallest remaining values and advance both pointers. Otherwise, no pair among the remaining values is feasible because every remaining A and B value is at least as large, so stop. This greedy pairing maximizes the number of disjoint pairs. O(n log n+m log m) time.",
+      "complexity": {
+        "time": "O(n log n + m log m)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long k=s.nextLong();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int j=0;j<m;j++)b[j]=s.nextLong();Arrays.sort(a);Arrays.sort(b);int i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k){ans++;i++;j++;}else break;}System.out.println(ans);}}",
+        "python": "n,m,k=map(int,input().split());a=sorted(map(int,input().split())) if n else [];b=sorted(map(int,input().split())) if m else [];i=j=ans=0\nwhile i<n and j<m:\n if a[i]+b[j]<=k:ans+=1;i+=1;j+=1\n else:break\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;long long k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());int i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k)ans++,i++,j++;else break;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],k=t[p++],a=t.slice(p,p+n).sort((x,y)=>x-y);p+=n;const b=t.slice(p,p+m).sort((x,y)=>x-y);let i=0,j=0,ans=0;while(i<n&&j<m){if(a[i]+b[j]<=k){ans++;i++;j++;}else break;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 8\n1 4 7\n2 3 5",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 0\n5 6\n-1 -2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2 5\n\n1 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 10\n1 2 3\n7 8 9",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 4\n1 5\n2 3 4",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "greedy-matching",
+        "sorted-arrays",
+        "disjoint-pairs"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-matching",
+          "sorted-arrays",
+          "disjoint-pairs"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0025",
+          "CDA-TP-0035"
+        ],
+        "note": "Completes the Two Pointers pathway with multi-array counting and proof-based greedy matching."
+      }
+    },
+    {
+      "id": "CDA-TP-0040",
+      "slug": "minimize-maximum-difference-pairing",
+      "title": "Minimum Possible Maximum Difference in One-to-One Pairing",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Two arrays have the same length. Pair every position from A with exactly one position from B, using each value once, so that the largest absolute difference among pairs is minimized. Return that minimum possible largest difference.",
+      "input": "n followed by n integers for A, then n integers for B.",
+      "output": "Print the minimum possible maximum absolute difference.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 4 7\n2 6 8",
+          "output": "2",
+          "explanation": "Pairing sorted positions gives differences 1, 2, and 1; no matching can achieve a smaller maximum."
+        },
+        {
+          "input": "2\n-5 10\n-4 12",
+          "output": "2",
+          "explanation": "The sorted pairing has differences one and two."
+        }
+      ],
+      "hints": [
+        "Sort both arrays and pair their values at equal sorted positions.",
+        "Use the sorted-order invariant to justify the greedy pointer movement or pairing rule."
+      ],
+      "editorial": "Sort A and B independently. Pair A[i] with B[i] for every i and compute the maximum absolute difference. The sorted order minimizes the maximum pairwise distance: if two pairs cross, uncrossing them cannot increase the larger of their two absolute differences. Therefore sorted-to-sorted matching is optimal. O(n log n) time.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[i]=s.nextLong();Arrays.sort(a);Arrays.sort(b);long ans=0;for(int i=0;i<n;i++)ans=Math.max(ans,Math.abs(a[i]-b[i]));System.out.println(ans);}}",
+        "python": "n=int(input());a=sorted(map(int,input().split())) if n else [];b=sorted(map(int,input().split())) if n else [];print(max((abs(x-y) for x,y in zip(a,b)),default=0))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());long long ans=0;for(int i=0;i<n;i++)ans=max(ans,llabs(a[i]-b[i]));cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n).sort((x,y)=>x-y),b=t.slice(1+n,1+2*n).sort((x,y)=>x-y);let ans=0;for(let i=0;i<n;i++)ans=Math.max(ans,Math.abs(a[i]-b[i]));console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 4 7\n2 6 8",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n-5 10\n-4 12",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-9\n4",
+          "output": "13"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 10\n2 3 9",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "sorted-matching",
+        "minimax-pairing",
+        "greedy-proof"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-matching",
+          "minimax-pairing",
+          "greedy-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0024"
+        ],
+        "note": "Completes the Two Pointers pathway with multi-array counting and proof-based greedy matching."
+      }
+    }
+  ]
+}
