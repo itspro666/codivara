@@ -611,7 +611,7 @@
         {
           "kind": "HIDDEN",
           "input": "1000000000 1000000000000000000 999999937",
-          "output": "(manually-review-required)"
+          "output": "306034211"
         }
       ],
       "tags": [
@@ -915,7 +915,7 @@
         {
           "kind": "HIDDEN",
           "input": "4\nA B C",
-          "output": "MOVE_SEQUENCE_15_LINES"
+          "output": "disk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C\ndisk 3: A -> B\ndisk 1: C -> A\ndisk 2: C -> B\ndisk 1: A -> B\ndisk 4: A -> C\ndisk 1: B -> C\ndisk 2: B -> A\ndisk 1: C -> A\ndisk 3: B -> C\ndisk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C"
         },
         {
           "kind": "HIDDEN",
