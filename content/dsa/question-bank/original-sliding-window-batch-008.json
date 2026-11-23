@@ -156,8 +156,8 @@
       "examples": [
         {
           "input": "8 2 2\n1 2 3 2 4 2 5 2",
-          "output": "2",
-          "explanation": "The pair [2,3] has only one target; [3,2,4,2] has two target occurrences and length four. The minimum length is four."
+          "output": "3",
+          "explanation": "The shortest windows containing two copies of 2 are [2,3,2], [2,4,2], and [2,5,2], each of length three."
         },
         {
           "input": "5 7 2\n7 1 2 3 7",
@@ -366,8 +366,8 @@
       "examples": [
         {
           "input": "4 10\n1 2 5 2",
-          "output": "6",
-          "explanation": "There are ten total subarrays; four have product below ten, leaving six at least ten."
+          "output": "5",
+          "explanation": "Five of the ten non-empty subarrays have product at least ten."
         },
         {
           "input": "3 1\n1 2 3",
