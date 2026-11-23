@@ -39,7 +39,7 @@
       "slug": "maximum-vowels-in-fixed-length-substring",
       "title": "Maximum Vowels in Any Fixed-Length Substring",
       "topic": "sliding-window",
-      "difficulty": "MEDIUM",
+      "difficulty": "EASY",
       "statement": "Given a lowercase English string and width k, find the maximum number of vowels (a, e, i, o, u) in any contiguous substring of exactly k characters.",
       "input": "First line: lowercase string s. Second line: integer k.",
       "output": "Print the maximum vowel count in a length-k substring.",
@@ -133,10 +133,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "INTERMEDIATE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "A focused string application of fixed-size rolling counts."
+        "note": "Introduces a direct fixed-window count before more complex variable-window patterns."
       }
     },
     {
@@ -157,7 +157,7 @@
         {
           "input": "8 2 2\n1 2 3 2 4 2 5 2",
           "output": "3",
-          "explanation": "The shortest windows containing two copies of 2 are [2,3,2], [2,4,2], and [2,5,2], each of length three."
+          "explanation": "The shortest qualifying windows have length three, such as [2,3,2]."
         },
         {
           "input": "5 7 2\n7 1 2 3 7",
@@ -197,7 +197,7 @@
         {
           "kind": "PUBLIC",
           "input": "8 2 2\n1 2 3 2 4 2 5 2",
-          "output": "4"
+          "output": "3"
         },
         {
           "kind": "PUBLIC",
@@ -249,7 +249,7 @@
       "slug": "count-fixed-windows-with-exactly-k-odd-values",
       "title": "Count Fixed-Width Windows With Exactly K Odd Values",
       "topic": "sliding-window",
-      "difficulty": "MEDIUM",
+      "difficulty": "EASY",
       "statement": "Given an integer array, fixed window width w, and non-negative k, count how many contiguous windows of exactly w elements contain exactly k odd values. Negative odd values count as odd.",
       "input": "n w k followed by n integers.",
       "output": "Print the number of windows containing exactly k odd values.",
@@ -343,10 +343,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "INTERMEDIATE",
-        "sequencePriority": 2,
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Pairs fixed-width counting with exact parity frequency rather than an at-least threshold."
+        "note": "Introduces a direct fixed-window count before more complex variable-window patterns."
       }
     },
     {
@@ -407,7 +407,7 @@
         {
           "kind": "PUBLIC",
           "input": "4 10\n1 2 5 2",
-          "output": "6"
+          "output": "5"
         },
         {
           "kind": "PUBLIC",
