@@ -470,8 +470,8 @@
       "examples": [
         {
           "input": "7 1\n2 3 4 5 6 8 9",
-          "output": "5",
-          "explanation": "The segment [4,5,6,8,9] contains two odd values, so it is not valid; [2,3,4,5,6] contains two as well. The longest valid segment with at most one odd is [6,8,9] of length three."
+          "output": "4",
+          "explanation": "The segment [4,5,6,8] contains one odd value and has length four."
         },
         {
           "input": "5 2\n1 2 4 6 3",
