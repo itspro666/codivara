@@ -891,82 +891,80 @@
     },
     {
       "id": "CDA-SRT-0019",
-      "slug": "minimum-number-of-meeting-rooms",
-      "title": "Find the Minimum Number of Meeting Rooms",
+      "slug": "minimum-circular-time-difference",
+      "title": "Find the Minimum Difference Between Circular Clock Times",
       "topic": "sorting",
       "difficulty": "MEDIUM",
-      "statement": "Given meeting intervals [start,end), find the minimum number of rooms required so that no two meetings assigned to the same room overlap. Meetings that end at time t do not overlap meetings that start at time t.",
-      "input": "Read n followed by n pairs start end, with start < end.",
-      "output": "Print the minimum number of rooms required.",
+      "statement": "Given several times in a 24-hour day, find the smallest difference in minutes between any two distinct entries. Time wraps around at midnight, so 23:59 and 00:00 are one minute apart. Duplicate times are allowed and produce a difference of zero.",
+      "input": "Read n followed by n times in HH:MM format, one per line.",
+      "output": "Print the minimum circular time difference in minutes.",
       "constraints": [
-        "0 <= n <= 200000",
-        "-10^9 <= start < end <= 10^9"
+        "2 <= n <= 200000",
+        "Each time is a valid 24-hour time from 00:00 through 23:59."
       ],
       "examples": [
         {
-          "input": "5\n0 30\n5 10\n15 20\n35 40\n10 15",
-          "output": "2",
-          "explanation": "At most two meetings overlap at once; a meeting starting exactly when another ends can reuse its room."
+          "input": "5\n23:59\n00:00\n12:30\n09:15\n00:05",
+          "output": "1",
+          "explanation": "The pair 23:59 and 00:00 are adjacent across midnight and differ by one minute."
         },
         {
-          "input": "3\n1 4\n4 7\n7 9",
-          "output": "1",
-          "explanation": "The half-open intervals touch but do not overlap, so one room is sufficient."
+          "input": "4\n10:00\n10:30\n11:00\n12:00",
+          "output": "30",
+          "explanation": "The smallest gap between consecutive sorted times is thirty minutes."
         }
       ],
       "hints": [
-        "Sort all start times and all end times separately.",
-        "Before assigning a meeting that starts at s, release every room whose meeting has end time <=s."
+        "Convert every time to minutes after midnight and sort the values.",
+        "Check adjacent differences and also the wraparound gap from the last time to the first time on the next day."
       ],
-      "editorial": "Sort start times and end times independently. Iterate through starts in ascending order, releasing all meetings whose earliest end time is <= the current start. Then allocate one room for the current meeting and update the maximum number of rooms in use. The half-open interval convention is why equality releases a room. O(n log n) time for sorting and O(n) space for the time arrays.",
+      "editorial": "Convert HH:MM to minute-of-day m=60*HH+MM and sort the resulting integers. The minimum difference among points on a circle occurs either between adjacent sorted values or across the midnight boundary. Scan adjacent differences and compare the wrap gap 1440-last+first. Duplicate time values naturally produce a zero gap. O(n log n) time and O(n) storage.",
       "complexity": {
         "time": "O(n log n)",
         "space": "O(n)"
       },
       "starterCode": {
-        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "java": "static void solve() { /* convert times to minutes, sort, and include the midnight wrap gap */ }",
         "python": "def solve():\n    pass",
-        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
-        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+        "cpp": "void solve() { /* convert times to minutes, sort, and include the midnight wrap gap */ }",
+        "javascript": "function solve() { /* convert times to minutes, sort, and include the midnight wrap gap */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]st=new long[n],en=new long[n];for(int i=0;i<n;i++){st[i]=s.nextLong();en[i]=s.nextLong();}Arrays.sort(st);Arrays.sort(en);int j=0,used=0,best=0;for(long x:st){while(j<n&&en[j]<=x){used--;j++;}used++;best=Math.max(best,used);}System.out.println(best);}}",
-        "python": "n=int(input());a=[tuple(map(int,input().split())) for _ in range(n)];st=sorted(x for x,y in a);en=sorted(y for x,y in a);j=used=best=0\nfor x in st:\n while j<n and en[j]<=x:used-=1;j+=1\n used+=1;best=max(best,used)\nprint(best)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>s(n),e(n);for(int i=0;i<n;i++)cin>>s[i]>>e[i];sort(s.begin(),s.end());sort(e.begin(),e.end());int j=0,used=0,best=0;for(long long x:s){while(j<n&&e[j]<=x){used--;j++;}used++;best=max(best,used);}cout<<best<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,st=[],en=[];for(let i=0;i<n;i++){st.push(v[1+2*i]);en.push(v[2+2*i]);}st.sort((a,b)=>a-b);en.sort((a,b)=>a-b);let j=0,used=0,best=0;for(const x of st){while(j<n&&en[j]<=x){used--;j++;}used++;best=Math.max(best,used);}console.log(best);"
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++){String t=s.next();a[i]=Integer.parseInt(t.substring(0,2))*60+Integer.parseInt(t.substring(3,5));}Arrays.sort(a);int best=1440;for(int i=1;i<n;i++)best=Math.min(best,a[i]-a[i-1]);best=Math.min(best,1440-a[n-1]+a[0]);System.out.println(best);}}",
+        "python": "n=int(input());a=[]\nfor _ in range(n):\n h,m=map(int,input().split(':'));a.append(h*60+m)\na.sort();print(min([a[i]-a[i-1] for i in range(1,n)]+[1440-a[-1]+a[0]]))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&i:a){string t;cin>>t;i=stoi(t.substr(0,2))*60+stoi(t.substr(3,2));}sort(a.begin(),a.end());int ans=1440;for(int i=1;i<n;i++)ans=min(ans,a[i]-a[i-1]);ans=min(ans,1440-a.back()+a.front());cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),n=Number(v[0]),a=v.slice(1,1+n).map(t=>{let [h,m]=t.split(':').map(Number);return h*60+m;}).sort((x,y)=>x-y);let best=1440;for(let i=1;i<n;i++)best=Math.min(best,a[i]-a[i-1]);best=Math.min(best,1440-a[n-1]+a[0]);console.log(best);"
       },
       "tags": [
-        "sorting",
-        "interval-sorting",
-        "meeting-scheduling",
-        "event-order",
-        "intermediate"
+        "sorting-as-preprocessing",
+        "circular-distance",
+        "time-normalization"
       ],
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "5\n0 30\n5 10\n15 20\n35 40\n10 15",
-          "output": "2"
-        },
-        {
-          "kind": "PUBLIC",
-          "input": "3\n1 4\n4 7\n7 9",
+          "input": "5\n23:59\n00:00\n12:30\n09:15\n00:05",
           "output": "1"
         },
         {
+          "kind": "PUBLIC",
+          "input": "4\n10:00\n10:30\n11:00\n12:00",
+          "output": "30"
+        },
+        {
           "kind": "HIDDEN",
-          "input": "0\n",
+          "input": "2\n00:00\n12:00",
+          "output": "720"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n08:15\n08:15\n20:00",
           "output": "0"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n-5 -1",
-          "output": "1"
-        },
-        {
-          "kind": "HIDDEN",
-          "input": "4\n0 10\n1 9\n2 8\n3 7",
-          "output": "4"
+          "input": "2\n23:00\n01:00",
+          "output": "120"
         }
       ],
       "interviewFocus": {
@@ -981,8 +979,9 @@
           "CODING_INTERVIEW"
         ],
         "skills": [
-          "start-end-sweep",
-          "half-open-intervals"
+          "sort-before-scan",
+          "circular-wraparound",
+          "time-normalization"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
@@ -990,9 +989,9 @@
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [
-          "CDA-SRT-0004"
+          "CDA-SRT-0007"
         ],
-        "note": "A practical event-ordering problem that makes endpoint tie semantics explicit."
+        "note": "Applies sorted-neighbor reasoning to a circular domain by explicitly checking the midnight boundary."
       }
     },
     {
