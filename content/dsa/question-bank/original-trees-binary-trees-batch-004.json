@@ -87,13 +87,13 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n1 2",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n2 3",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n9\n9 9",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n1 3",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -190,13 +190,13 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n1 2",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n1 3",
+          "output": "2"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n8\n8 9",
-          "output": "INVALID"
+          "input": "5\n1 2 3 4 #\n4 3",
+          "output": "3"
         },
         {
           "kind": "HIDDEN",
@@ -293,8 +293,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n5 0",
-          "output": "INVALID"
+          "input": "3\n1 2 3\n2 1",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -396,13 +396,13 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n#\n3",
-          "output": "INVALID"
+          "input": "1\n9\n9",
+          "output": "0"
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n9\n9",
-          "output": "0"
+          "input": "3\n1 2 3\n1",
+          "output": "1"
         },
         {
           "kind": "HIDDEN",
@@ -871,9 +871,9 @@
           "explanation": "Nodes at depth one are counted."
         },
         {
-          "input": "5\n1 2 3 # 4",
+          "input": "5\n1 2 # 3 #\n1",
           "output": "1",
-          "explanation": "Only node 2 is at an odd depth."
+          "explanation": "Only node 2 is at odd depth; node 3 is at even depth two."
         }
       ],
       "hints": [
@@ -905,7 +905,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "5\n1 2 3 # 4",
+          "input": "5\n1 2 # 3 #\n1",
           "output": "1"
         },
         {
