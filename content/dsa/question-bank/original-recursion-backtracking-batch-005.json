@@ -507,7 +507,7 @@
         {
           "kind": "HIDDEN",
           "input": "ab xyx",
-          "output": "NO"
+          "output": "YES"
         }
       ],
       "tags": [
