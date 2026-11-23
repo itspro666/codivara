@@ -32,6 +32,10 @@
 - `content/dsa/question-bank/original-hashing-batch-002.json` — 7 Hashing foundation drafts (35 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-003.json` — 7 Hashing intermediate drafts (35 testcase definitions per language).
 - `content/dsa/question-bank/original-hashing-batch-004.json` — 7 Hashing intermediate drafts (35 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-005.json` — 6 Hashing drafts (30 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-006.json` — 6 Hashing drafts (30 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-007.json` — 5 Hashing drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-hashing-batch-008.json` — 5 Hashing drafts (25 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
