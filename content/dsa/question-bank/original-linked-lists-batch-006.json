@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-linked-lists-0006",
+  "title": "Codivara Original DSA Questions — Linked Lists Batch 006 (Doubly and Circular Lists)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored linked-list problem statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "linked-lists",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 3,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-LL-0040",
+      "slug": "delete-index-from-doubly-linked-list",
+      "title": "Delete a Node at an Index in a Doubly Linked List",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a doubly linked list and a zero-based index p, remove the node at that position if it exists. Use the prev link when it is advantageous to reach the target from the tail. An invalid index leaves the list unchanged.",
+      "input": "The first line contains n and p. The second line contains n integer values.",
+      "output": "Print the resulting list from head to tail.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= p <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 3\n1 2 3 4 5",
+          "output": "1 2 3 5",
+          "explanation": "The node at index 3 is unlinked."
+        },
+        {
+          "input": "4 0\n7 8 9 10",
+          "output": "8 9 10",
+          "explanation": "Deleting the head makes the next node the new head."
+        }
+      ],
+      "hints": [
+        "Start from the head for indices in the first half, otherwise start from the tail.",
+        "Reconnect both directions and update head or tail when an endpoint is deleted."
+      ],
+      "editorial": "Build and maintain head and tail pointers. If p is valid, traverse from whichever endpoint is closer. Reconnect the target's predecessor and successor; update head or tail when needed. The prev link makes search take O(min(p,n-1-p)) pointer advances.",
+      "complexity": {
+        "time": "O(min(p,n-1-p)) after construction",
+        "space": "O(n) for construction; O(1) deletion space"
+      },
+      "starterCode": {
+        "java": "static Node deleteAt(Node head, Node tail, int p)",
+        "python": "def delete_at(head, tail, p):",
+        "cpp": "pair<Node*,Node*> deleteAt(Node* head, Node* tail, int p)",
+        "javascript": "function deleteAt(head, tail, p)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{static class N{long v;N next,prev;N(long v){this.v=v;}}\npublic static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),p=s.nextInt();N h=null,t=null;\nfor(int i=0;i<n;i++){N q=new N(s.nextLong());q.prev=t;if(t!=null)t.next=q;else h=q;t=q;}\nif(p>=0&&p<n){N q;if(p<=n-1-p){q=h;for(int i=0;i<p;i++)q=q.next;}else{q=t;for(int i=n-1;i>p;i--)q=q.prev;}\nif(q.prev!=null)q.prev.next=q.next;else h=q.next;\nif(q.next!=null)q.next.prev=q.prev;else t=q.prev;}\nboolean f=true;for(N q=h;q!=null;q=q.next){if(!f)System.out.print(\" \");f=false;System.out.print(q.v);}System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None;self.prev=None\nn,p=map(int,input().split());a=list(map(int,input().split())) if n else [];h=tail=None\nfor v in a:\n q=Node(v);q.prev=tail\n if tail:tail.next=q\n else:h=q\n tail=q\nif 0<=p<n:\n if p<=n-1-p:q=h\n else:q=tail\n steps=p if p<=n-1-p else n-1-p\n for _ in range(steps):q=q.next if p<=n-1-p else q.prev\n if q.prev:q.prev.next=q.next\n else:h=q.next\n if q.next:q.next.prev=q.prev\n else:tail=q.prev\nout=[];q=h\nwhile q:out.append(str(q.v));q=q.next\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr,*prev=nullptr;N(long long x):v(x){}};\nint main(){int n,p;if(!(cin>>n>>p))return 0;N*h=nullptr,*t=nullptr;\nfor(int i=0;i<n;i++){long long x;cin>>x;N*q=new N(x);q->prev=t;if(t)t->next=q;else h=q;t=q;}\nif(p>=0&&p<n){N*q;if(p<=n-1-p){q=h;for(int i=0;i<p;i++)q=q->next;}else{q=t;for(int i=n-1;i>p;i--)q=q->prev;}\nif(q->prev)q->prev->next=q->next;else h=q->next;\nif(q->next)q->next->prev=q->prev;else t=q->prev;}\nbool f=true;for(N*q=h;q;q=q->next){if(!f)cout<<' ';f=false;cout<<q->v;}cout<<'\\n';}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;this.prev=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],p=t[1],a=t.slice(2,2+n);let h=null,tail=null;\nfor(const v of a){const q=new Node(v);q.prev=tail;if(tail)tail.next=q;else h=q;tail=q;}\nif(p>=0&&p<n){let q;if(p<=n-1-p){q=h;for(let i=0;i<p;i++)q=q.next;}else{q=tail;for(let i=n-1;i>p;i--)q=q.prev;}\nif(q.prev)q.prev.next=q.next;else h=q.next;\nif(q.next)q.next.prev=q.prev;else tail=q.prev;}\nconst out=[];for(let q=h;q;q=q.next)out.push(q.v);console.log(out.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 2 3 4 5",
+          "output": "1 2 3 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n7 8 9 10",
+          "output": "8 9 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n5",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 9\n1 2 3",
+          "output": "1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 4\n1 2 3 4 5",
+          "output": "1 2 3 4"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "doubly-linked-list",
+        "deletion"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bidirectional-search",
+          "head-tail-updates",
+          "prev-next-consistency"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Manage circular topology and two-way links while keeping endpoint and wraparound invariants intact."
+      }
+    },
+    {
+      "id": "CDA-LL-0041",
+      "slug": "split-circular-linked-list-halves",
+      "title": "Split a Circular Linked List into Two Circular Halves",
+      "topic": "linked-lists",
+      "difficulty": "HARD",
+      "statement": "A singly linked list is circular: the tail points back to the head. Split it into two circular lists while preserving order. If the length is odd, the first list contains one more node than the second. A single node forms the first circle; the second part is empty.",
+      "input": "The first line contains n followed by n values in one traversal order; the circular tail link is implied.",
+      "output": "Print the first half's values on line one and the second half's values on line two, starting each line at that half's head.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "1 2 3\n4 5",
+          "explanation": "The first circle contains three nodes and the second contains two."
+        },
+        {
+          "input": "4\n7 8 9 10",
+          "output": "7 8\n9 10",
+          "explanation": "An even-length circular list splits into equal halves."
+        }
+      ],
+      "hints": [
+        "Use slow and fast pointers on the circular chain.",
+        "Close each half by connecting its tail to its own head."
+      ],
+      "editorial": "For one node, keep it as a one-node circle and return an empty second part. Otherwise advance slow by one and fast by two until fast.next or fast.next.next reaches head. Set secondHead=slow.next and close the first circle with slow.next=head. Find the second tail and link it to secondHead. The first half contains ceil(n/2) nodes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node[] splitCircular(Node head)",
+        "python": "def split_circular(head):",
+        "cpp": "pair<Node*,Node*> splitCircular(Node* head)",
+        "javascript": "function splitCircular(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{static class N{long v;N next;N(long v){this.v=v;}}\nstatic void out(N h){if(h==null){System.out.println();return;}N p=h;boolean f=true;do{if(!f)System.out.print(\" \");f=false;System.out.print(p.v);p=p.next;}while(p!=h);System.out.println();}\npublic static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N h=null,t=null;for(int i=0;i<n;i++){N q=new N(s.nextLong());if(h==null)h=q;else t.next=q;t=q;}if(h!=null)t.next=h;N h2=null;\nif(n>1){N slow=h,fast=h;while(fast.next!=h&&fast.next.next!=h){slow=slow.next;fast=fast.next.next;}h2=slow.next;slow.next=h;N tail=h2;while(tail.next!=h)tail=tail.next;tail.next=h2;}\nout(h);out(h2);\n}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef circle_values(h):\n if h is None:return ''\n a=[];p=h\n while True:\n  a.append(str(p.v));p=p.next\n  if p is h:break\n return ' '.join(a)\nn=int(input());a=list(map(int,input().split())) if n else [];nodes=[Node(x) for x in a]\nfor i in range(n):nodes[i].next=nodes[(i+1)%n]\nh=nodes[0] if n else None;h2=None\nif n>1:\n slow=fast=h\n while fast.next is not h and fast.next.next is not h:slow=slow.next;fast=fast.next.next\n h2=slow.next;slow.next=h;tail=h2\n while tail.next is not h:tail=tail.next\n tail.next=h2\nprint(circle_values(h));print(circle_values(h2))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr;N(long long x):v(x){}};\nvoid out(N*h){if(!h){cout<<'\\n';return;}N*p=h;bool f=true;do{cout<<(f?\"\":\" \")<<p->v;f=false;p=p->next;}while(p!=h);cout<<'\\n';}\nint main(){int n;if(!(cin>>n))return 0;vector<N*>a(n);for(int i=0;i<n;i++){long long x;cin>>x;a[i]=new N(x);}for(int i=0;i<n;i++)a[i]->next=a[(i+1)%n];N*h=n?a[0]:nullptr,*h2=nullptr;\nif(n>1){N*s=h,*f=h;while(f->next!=h&&f->next->next!=h){s=s->next;f=f->next->next;}h2=s->next;s->next=h;N*t=h2;while(t->next!=h)t=t->next;t->next=h2;}\nout(h);out(h2);\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction vals(h){if(!h)return '';let a=[],p=h;do{a.push(p.v);p=p.next;}while(p!==h);return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).map(x=>new Node(x));for(let i=0;i<n;i++)a[i].next=a[(i+1)%n];\nlet h=a[0]||null,h2=null;if(n>1){let s=h,f=h;while(f.next!==h&&f.next.next!==h){s=s.next;f=f.next.next;}h2=s.next;s.next=h;let tail=h2;while(tail.next!==h)tail=tail.next;tail.next=h2;}\nconsole.log(vals(h)+'\\n'+vals(h2));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "1 2 3\n4 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n7 8 9 10",
+          "output": "7 8\n9 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n6",
+          "output": "6\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n-1 4",
+          "output": "-1\n4"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "circular-list",
+        "split"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "circular-boundary",
+          "slow-fast-midpoint",
+          "reclosing-cycles"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Manage circular topology and two-way links while keeping endpoint and wraparound invariants intact."
+      }
+    },
+    {
+      "id": "CDA-LL-0042",
+      "slug": "insert-sorted-circular-linked-list",
+      "title": "Insert a Value into a Sorted Circular Linked List",
+      "topic": "linked-lists",
+      "difficulty": "HARD",
+      "statement": "Given a sorted circular singly linked list and a value x, insert x while preserving non-decreasing circular order. Print the resulting list beginning at its smallest value; if x is smaller than the old minimum, the new node becomes the printed head.",
+      "input": "The first line contains n and x. The second line contains n sorted values in one traversal order starting at the minimum. The circular tail link is implied.",
+      "output": "Print n+1 values in sorted order starting at the minimum.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= values,x <= 10^9",
+        "Input values are sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "4 5\n1 3 5 8",
+          "output": "1 3 5 5 8",
+          "explanation": "The new 5 is inserted before the first existing 5."
+        },
+        {
+          "input": "3 -2\n1 4 7",
+          "output": "-2 1 4 7",
+          "explanation": "The new value is smaller than the old minimum."
+        }
+      ],
+      "hints": [
+        "For x <= head.value, insert before head and update the head.",
+        "Otherwise find the last node whose value is less than x; this also handles insertion after the maximum."
+      ],
+      "editorial": "Build the circular chain. For an empty list, create a node whose next points to itself. If x<=head.value, insert before head using the tail predecessor and choose the new node as head. Otherwise move from head while the next node exists in sorted order and its value is less than x; insert after that predecessor. If x exceeds every value, the predecessor is the tail and insertion occurs between tail and head.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) to build the list; O(1) insertion space"
+      },
+      "starterCode": {
+        "java": "static Node insertCircularSorted(Node head, long x)",
+        "python": "def insert_circular_sorted(head, x):",
+        "cpp": "Node* insertCircularSorted(Node* head, long long x)",
+        "javascript": "function insertCircularSorted(head, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{static class N{long v;N next;N(long v){this.v=v;}}\npublic static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();N h=null,tail=null;\nfor(int i=0;i<n;i++){N q=new N(s.nextLong());if(h==null)h=q;else tail.next=q;tail=q;}\nN q=new N(x);if(h==null){q.next=q;h=q;}else{tail.next=h;\n if(x<=h.v){q.next=h;tail.next=q;h=q;}\n else{N p=h;while(p.next!=h&&p.next.v<x)p=p.next;q.next=p.next;p.next=q;}}\nN p=h;boolean f=true;do{if(!f)System.out.print(\" \");f=false;System.out.print(p.v);p=p.next;}while(p!=h);System.out.println();\n}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else [];nodes=[Node(v) for v in a]\nfor i in range(n):nodes[i].next=nodes[(i+1)%n]\nh=nodes[0] if n else None;q=Node(x)\nif h is None:q.next=q;h=q\nelse:\n tail=nodes[-1];tail.next=h\n if x<=h.v:q.next=h;tail.next=q;h=q\n else:\n  p=h\n  while p.next is not h and p.next.v<x:p=p.next\n  q.next=p.next;p.next=q\nout=[];p=h\nwhile True:\n out.append(str(p.v));p=p.next\n if p is h:break\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr;N(long long x):v(x){}};\nint main(){int n;long long x;if(!(cin>>n>>x))return 0;N*h=nullptr,*tail=nullptr;\nfor(int i=0;i<n;i++){long long v;cin>>v;N*q=new N(v);if(!h)h=q;else tail->next=q;tail=q;}\nN*q=new N(x);if(!h){q->next=q;h=q;}else{tail->next=h;\n if(x<=h->v){q->next=h;tail->next=q;h=q;}\n else{N*p=h;while(p->next!=h&&p->next->v<x)p=p->next;q->next=p->next;p->next=q;}}\nN*p=h;bool f=true;do{cout<<(f?\"\":\" \")<<p->v;f=false;p=p->next;}while(p!=h);cout<<'\\n';\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],x=t[1],a=t.slice(2,2+n).map(v=>new Node(v));for(let i=0;i<n;i++)a[i].next=a[(i+1)%n];\nlet h=a[0]||null,q=new Node(x);if(!h){q.next=q;h=q;}else{const tail=a[n-1];if(x<=h.v){q.next=h;tail.next=q;h=q;}else{let p=h;while(p.next!==h&&p.next.v<x)p=p.next;q.next=p.next;p.next=q;}}\nconst out=[];let p=h;do{out.push(p.v);p=p.next;}while(p!==h);console.log(out.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 5\n1 3 5 8",
+          "output": "1 3 5 5 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 -2\n1 4 7",
+          "output": "-2 1 4 7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 4\n",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 9\n1 3",
+          "output": "1 3 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n2 2 2",
+          "output": "2 2 2 2"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "circular-list",
+        "insertion"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "circular-insertion",
+          "head-minimum-update",
+          "wraparound-boundary"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Manage circular topology and two-way links while keeping endpoint and wraparound invariants intact."
+      }
+    }
+  ]
+}
