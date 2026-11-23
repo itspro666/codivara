@@ -124,10 +124,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "ADVANCED",
-        "sequencePriority": 3,
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Manage circular topology and two-way links while keeping endpoint and wraparound invariants intact."
+        "note": "Extend singly linked list deletion to bidirectional traversal and maintain both head and tail invariants."
       }
     },
     {
@@ -190,12 +190,12 @@
         {
           "kind": "HIDDEN",
           "input": "0\n",
-          "output": "\n"
+          "output": "\n\n"
         },
         {
           "kind": "HIDDEN",
           "input": "1\n6",
-          "output": "6\n"
+          "output": "6\n\n"
         },
         {
           "kind": "HIDDEN",
