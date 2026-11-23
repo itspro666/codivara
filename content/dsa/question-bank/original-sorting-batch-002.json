@@ -783,69 +783,68 @@
     },
     {
       "id": "CDA-SRT-0018",
-      "slug": "merge-k-sorted-arrays",
-      "title": "Merge K Sorted Arrays Into One Sorted Sequence",
+      "slug": "sort-arbitrarily-large-integer-strings",
+      "title": "Sort Arbitrarily Large Integer Strings Numerically",
       "topic": "sorting",
       "difficulty": "MEDIUM",
-      "statement": "Given k individually sorted arrays, merge all their elements into one non-decreasing sequence. Preserve every occurrence, including duplicates.",
-      "input": "Read k. For each array, read its length followed by its sorted values.",
-      "output": "Print all merged values on one line, separated by spaces.",
+      "statement": "Each input token is the canonical decimal representation of a non-negative integer that may be too large for built-in numeric types. Sort the tokens by their mathematical integer value in non-decreasing order. Keep duplicate representations as separate entries.",
+      "input": "Read n followed by n decimal integer strings, one per line.",
+      "output": "Print the strings in increasing numeric order, one per line.",
       "constraints": [
-        "0 <= k <= 100000",
-        "Total number of values N <= 200000",
-        "Each input array is sorted in non-decreasing order.",
-        "-10^9 <= value <= 10^9"
+        "0 <= n <= 100000",
+        "1 <= token length <= 1000",
+        "Total number of input digits <= 2000000",
+        "Tokens contain only digits 0-9 and have no leading zeroes unless the token is exactly 0."
       ],
       "examples": [
         {
-          "input": "3\n3 1 4 7\n4 2 3 6 8\n2 0 9",
-          "output": "0 1 2 3 4 6 7 8 9",
-          "explanation": "At each step, the heap exposes the smallest unconsumed value among all current array heads."
+          "input": "5\n99999999999999999999\n100000000000000000000\n7\n42\n100000000000000000000",
+          "output": "7\n42\n99999999999999999999\n100000000000000000000\n100000000000000000000",
+          "explanation": "A longer canonical non-negative decimal string represents a larger integer; equal-length values use lexicographical digit order."
         },
         {
-          "input": "4\n0\n3 -2 0 5\n1 0\n2 -2 8",
-          "output": "-2 -2 0 0 5 8",
-          "explanation": "Empty input arrays are skipped; all duplicate values are retained."
+          "input": "5\n0\n10\n2\n1\n10",
+          "output": "0\n1\n2\n10\n10",
+          "explanation": "The two copies of 10 remain present, and 10 is greater than 2 despite its first digit being smaller."
         }
       ],
       "hints": [
-        "Insert the first value from each non-empty array into a min-heap.",
-        "When a value is removed, insert the next value from the same array, if one exists."
+        "Canonical non-negative decimal strings with different lengths can be ordered by length.",
+        "When lengths are equal, lexicographical order matches numeric order."
       ],
-      "editorial": "Store each non-empty array's first value in a min-heap together with its source-array index and position. Repeatedly extract the minimum, append its value, and insert the next value from that same source array. At all times, the heap contains the smallest unconsumed value of every non-empty source array. Therefore, each extraction is the next global output value. O(N log k) time and O(k) heap space, excluding the input and output arrays.",
+      "editorial": "Because leading zeroes are forbidden, a decimal string with fewer digits represents a smaller non-negative integer. If two strings have equal length, their first differing digit determines their numeric order, exactly as lexicographical comparison does. Sort by (string length, string lexicographical order). This avoids parsing into a fixed-width or arbitrary-precision numeric type. Complexity is O(n log n * D) in the worst case for maximum token length D, with O(total digits) storage for the tokens and sorting workspace.",
       "complexity": {
-        "time": "O(N log k)",
-        "space": "O(k) heap"
+        "time": "O(n log n * D)",
+        "space": "O(total input digits)"
       },
       "starterCode": {
-        "java": "static void solve() { /* choose an ordering and preserve the required invariant */ }",
+        "java": "static void solve() { /* compare canonical decimal strings by length, then digits */ }",
         "python": "def solve():\n    pass",
-        "cpp": "void solve() { /* choose an ordering and preserve the required invariant */ }",
-        "javascript": "function solve() { /* choose an ordering and preserve the required invariant */ }"
+        "cpp": "void solve() { /* compare canonical decimal strings by length, then digits */ }",
+        "javascript": "function solve() { /* compare canonical decimal strings by length, then digits */ }"
       },
       "referenceSolutions": {
-        "java": "import java.util.*;public class Main{static class E{long v;int a,i;E(long v,int a,int i){this.v=v;this.a=a;this.i=i;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int k=s.nextInt();long[][]a=new long[k][];PriorityQueue<E>h=new PriorityQueue<>((x,y)->Long.compare(x.v,y.v));for(int j=0;j<k;j++){int n=s.nextInt();a[j]=new long[n];for(int i=0;i<n;i++)a[j][i]=s.nextLong();if(n>0)h.add(new E(a[j][0],j,0));}StringBuilder out=new StringBuilder();while(!h.isEmpty()){E e=h.remove();if(out.length()>0)out.append(' ');out.append(e.v);int ni=e.i+1;if(ni<a[e.a].length)h.add(new E(a[e.a][ni],e.a,ni));}System.out.println(out);}}",
-        "python": "import heapq\nk=int(input());arrays=[]\nfor _ in range(k):\n row=list(map(int,input().split()));arrays.append(row[1:])\nh=[]\nfor j,row in enumerate(arrays):\n if row:heapq.heappush(h,(row[0],j,0))\nout=[]\nwhile h:\n x,j,i=heapq.heappop(h);out.append(x);i+=1\n if i<len(arrays[j]):heapq.heappush(h,(arrays[j][i],j,i))\nprint(*out)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct E{long long v;int a,i;bool operator>(const E&o)const{return v!=o.v?v>o.v:a!=o.a?a>o.a:i>o.i;}};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;if(!(cin>>k))return 0;vector<vector<long long>>a(k);priority_queue<E,vector<E>,greater<E>>h;for(int j=0;j<k;j++){int n;cin>>n;a[j].resize(n);for(auto&x:a[j])cin>>x;if(n)h.push({a[j][0],j,0});}bool first=true;while(!h.empty()){auto e=h.top();h.pop();cout<<(first?\"\":\" \")<<e.v;first=false;int ni=e.i+1;if(ni<(int)a[e.a].size())h.push({a[e.a][ni],e.a,ni});}cout<<'\\n';}",
-        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,k=v[p++],a=[];for(let j=0;j<k;j++){let n=v[p++];a.push(v.slice(p,p+n));p+=n;}class H{constructor(){this.a=[]}push(e){let a=this.a;a.push(e);let i=a.length-1;while(i){let q=(i-1)>>1;if(this.c(a[q],a[i])<=0)break;[a[q],a[i]]=[a[i],a[q]];i=q;}}c(x,y){return x.v-y.v||x.a-y.a||x.i-y.i}pop(){let a=this.a,x=a[0],z=a.pop();if(a.length){a[0]=z;let i=0;while(true){let l=2*i+1,r=l+1,m=i;if(l<a.length&&this.c(a[l],a[m])<0)m=l;if(r<a.length&&this.c(a[r],a[m])<0)m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m;}}return x;}get size(){return this.a.length;}}let h=new H();for(let j=0;j<k;j++)if(a[j].length)h.push({v:a[j][0],a:j,i:0});let out=[];while(h.size){let e=h.pop();out.push(e.v);let i=e.i+1;if(i<a[e.a].length)h.push({v:a[e.a][i],a:e.a,i});}console.log(out.join(' '));"
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a,(x,y)->{int c=Integer.compare(x.length(),y.length());return c!=0?c:x.compareTo(y);});for(String x:a)System.out.println(x);}}",
+        "python": "n=int(input());a=[input().strip() for _ in range(n)];a.sort(key=lambda x:(len(x),x));print('\\n'.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<string>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[](const string&x,const string&y){return x.size()!=y.size()?x.size()<y.size():x<y;});for(auto&x:a)cout<<x<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),n=Number(v[0]||0),a=v.slice(1,1+n);a.sort((x,y)=>x.length-y.length||(x<y?-1:x>y?1:0));console.log(a.join('\\n'));"
       },
       "tags": [
-        "sorting",
-        "k-way-merge",
-        "min-heap",
-        "multiway-sorting",
+        "decimal-string-order",
+        "arbitrary-precision-sort",
+        "length-and-lexicographic-comparator",
         "intermediate"
       ],
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "3\n3 1 4 7\n4 2 3 6 8\n2 0 9",
-          "output": "0 1 2 3 4 6 7 8 9"
+          "input": "5\n99999999999999999999\n100000000000000000000\n7\n42\n100000000000000000000",
+          "output": "7\n42\n99999999999999999999\n100000000000000000000\n100000000000000000000"
         },
         {
           "kind": "PUBLIC",
-          "input": "4\n0\n3 -2 0 5\n1 0\n2 -2 8",
-          "output": "-2 -2 0 0 5 8"
+          "input": "5\n0\n10\n2\n1\n10",
+          "output": "0\n1\n2\n10\n10"
         },
         {
           "kind": "HIDDEN",
@@ -854,17 +853,17 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\n2 1 1\n2 1 2\n2 0 3",
-          "output": "0 1 1 1 2 3"
+          "input": "4\n9\n10\n99\n100",
+          "output": "9\n10\n99\n100"
         },
         {
           "kind": "HIDDEN",
-          "input": "2\n0\n0",
-          "output": ""
+          "input": "5\n123456789012345678901234567890\n123456789012345678901234567889\n2\n1\n0",
+          "output": "0\n1\n2\n123456789012345678901234567889\n123456789012345678901234567890"
         }
       ],
       "interviewFocus": {
-        "tier": "CORE",
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -875,8 +874,9 @@
           "CODING_INTERVIEW"
         ],
         "skills": [
-          "heap-frontier",
-          "sorted-stream-merge"
+          "string-comparator",
+          "arbitrary-precision-ordering",
+          "canonical-representation"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
@@ -884,9 +884,9 @@
         "stage": "INTERMEDIATE",
         "sequencePriority": 2,
         "prerequisites": [
-          "CDA-SRT-0001"
+          "CDA-SRT-0003"
         ],
-        "note": "Generalizes two-way merging to k streams and introduces a heap frontier for scalable multiway merge."
+        "note": "Builds on lexicographical sorting while applying a numeric-order proof to strings that exceed machine integer ranges."
       }
     },
     {
