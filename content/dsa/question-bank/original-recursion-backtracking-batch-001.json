@@ -1,0 +1,1057 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0001",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 001 (Foundation)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0001",
+      "slug": "recursive-factorial",
+      "title": "Compute Factorial Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative integer n, compute n! recursively. Define 0! as 1. The result is guaranteed to fit in a signed 64-bit integer.",
+      "input": "A single integer n.",
+      "output": "Print n!.",
+      "constraints": [
+        "0 <= n <= 20"
+      ],
+      "examples": [
+        {
+          "input": "5",
+          "output": "120",
+          "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120."
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "explanation": "The empty product is 1, so 0! = 1."
+        }
+      ],
+      "hints": [
+        "Use n=0 as the base case.",
+        "For n>0, multiply n by the factorial of n-1."
+      ],
+      "editorial": "Define fact(n) to return n!. The base case fact(0)=1 terminates the recursion. For n>0, fact(n)=n×fact(n-1). The argument decreases by one on each call, so termination is guaranteed. There are n non-base calls and depth n+1; time and stack space are both O(n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long factorial(int n)",
+        "python": "def factorial(n):",
+        "cpp": "long long factorial(int n)",
+        "javascript": "function factorial(n)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{static long f(int n){return n==0?1L:n*f(n-1);}public static void main(String[]x){Scanner s=new Scanner(System.in);System.out.println(f(s.nextInt()));}}",
+        "python": "def f(n):\n    return 1 if n == 0 else n * f(n-1)\nprint(f(int(input())))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; long long f(int n){return n==0?1LL:n*f(n-1);}int main(){int n;if(cin>>n)cout<<f(n)<<'\\n';}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim());function f(x){return x===0?1n:BigInt(x)*f(x-1);}console.log(f(n).toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5",
+          "output": "120"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10",
+          "output": "3628800"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "20",
+          "output": "2432902008176640000"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "base-case",
+        "factorial"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "base-cases",
+          "termination-proof",
+          "recursive-composition"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0002",
+      "slug": "recursive-euclidean-gcd",
+      "title": "Find the Greatest Common Divisor Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given two non-negative integers a and b, compute their greatest common divisor using the recursive Euclidean algorithm. gcd(0,0) is defined as 0 for this task.",
+      "input": "Two non-negative integers a and b.",
+      "output": "Print gcd(a,b).",
+      "constraints": [
+        "0 <= a,b <= 10^12"
+      ],
+      "examples": [
+        {
+          "input": "48 18",
+          "output": "6",
+          "explanation": "gcd(48,18)=gcd(18,12)=gcd(12,6)=6."
+        },
+        {
+          "input": "0 25",
+          "output": "25",
+          "explanation": "The gcd of zero and a positive value is that positive value."
+        }
+      ],
+      "hints": [
+        "When the second argument is zero, the first argument is the answer.",
+        "Replace (a,b) with (b,a mod b)."
+      ],
+      "editorial": "Use gcd(a,b)=a when b=0; otherwise gcd(a,b)=gcd(b,a mod b). The remainder is strictly smaller than b whenever b>0, proving progress. Consecutive Fibonacci numbers give the worst-case number of calls, so time and stack depth are O(log(min(a,b))) for positive inputs.",
+      "complexity": {
+        "time": "O(log(min(a,b)))",
+        "space": "O(log(min(a,b))) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long gcd(long a, long b)",
+        "python": "def gcd(a, b):",
+        "cpp": "long long gcd(long long a, long long b)",
+        "javascript": "function gcd(a, b)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long g(long a,long b){return b==0?a:g(b,a%b);}public static void main(String[]z){Scanner s=new Scanner(System.in);System.out.println(g(s.nextLong(),s.nextLong()));}}",
+        "python": "def g(a,b):\n    return a if b == 0 else g(b,a%b)\na,b=map(int,input().split()); print(g(a,b))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long g(long long a,long long b){return b==0?a:g(b,a%b);}int main(){long long a,b;if(cin>>a>>b)cout<<g(a,b)<<'\\n';}",
+        "javascript": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);function g(x,y){return y===0n?x:g(y,x%y);}console.log(g(a,b).toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "48 18",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0 25",
+          "output": "25"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1000000000000 999999999999",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "270 192",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "euclidean-algorithm",
+        "number-theory"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-reduction",
+          "modulo",
+          "termination-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0003",
+      "slug": "recursive-digit-sum",
+      "title": "Calculate the Digit Sum Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative decimal integer n, return the sum of its decimal digits. You must solve the task with recursion.",
+      "input": "A single non-negative integer n.",
+      "output": "Print the sum of the digits of n.",
+      "constraints": [
+        "0 <= n <= 10^15"
+      ],
+      "examples": [
+        {
+          "input": "5082",
+          "output": "15",
+          "explanation": "5+0+8+2=15."
+        },
+        {
+          "input": "0",
+          "output": "0",
+          "explanation": "The number zero has one digit whose value is zero."
+        }
+      ],
+      "hints": [
+        "The last digit is n modulo 10.",
+        "The remaining prefix is n divided by 10."
+      ],
+      "editorial": "For n<10, the digit sum is n. Otherwise add n mod 10 to the digit sum of n/10. Each call removes one decimal digit, so at most 16 calls are active. The algorithm uses O(log10(n+1)) time and stack space.",
+      "complexity": {
+        "time": "O(log10(n+1))",
+        "space": "O(log10(n+1)) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int digitSum(long n)",
+        "python": "def digit_sum(n):",
+        "cpp": "int digitSum(long long n)",
+        "javascript": "function digitSum(n)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long n){return n<10?n%10:f(n/10)+n%10;}public static void main(String[]z){System.out.println(f(new Scanner(System.in).nextLong()));}}",
+        "python": "def f(n):\n    return n if n < 10 else n%10 + f(n//10)\nprint(f(int(input())))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(long long n){return n<10?n%10:f(n/10)+n%10;}int main(){long long n;if(cin>>n)cout<<f(n)<<'\\n';}",
+        "javascript": "let n=BigInt(require('fs').readFileSync(0,'utf8').trim());function f(x){return x<10n?x:x%10n+f(x/10n);}console.log(f(n).toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5082",
+          "output": "15"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "999999999999999",
+          "output": "135"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "100000000000001",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "digits",
+        "decimal-arithmetic"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-decomposition",
+          "integer-division",
+          "base-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0004",
+      "slug": "count-decimal-digits-recursively",
+      "title": "Count Decimal Digits Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative integer n, determine how many decimal digits it contains. Treat zero as a one-digit number. Use recursion rather than converting n to a string.",
+      "input": "A single non-negative integer n.",
+      "output": "Print the number of decimal digits.",
+      "constraints": [
+        "0 <= n <= 10^18"
+      ],
+      "examples": [
+        {
+          "input": "90731",
+          "output": "5",
+          "explanation": "The number 90731 contains five digits."
+        },
+        {
+          "input": "0",
+          "output": "1",
+          "explanation": "Zero is represented by one decimal digit."
+        }
+      ],
+      "hints": [
+        "A one-digit number is smaller than 10.",
+        "Each recursive call can discard the final digit by integer division by 10."
+      ],
+      "editorial": "Return 1 when n<10. Otherwise return 1+countDigits(n/10). Each call removes one digit, giving O(log10(n+1)) time and stack space. The special handling of zero avoids returning zero digits.",
+      "complexity": {
+        "time": "O(log10(n+1))",
+        "space": "O(log10(n+1)) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int countDigits(long n)",
+        "python": "def count_digits(n):",
+        "cpp": "int countDigits(long long n)",
+        "javascript": "function countDigits(n)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int f(long n){return n<10?1:1+f(n/10);}public static void main(String[]z){System.out.println(f(new Scanner(System.in).nextLong()));}}",
+        "python": "def f(n):\n    return 1 if n < 10 else 1+f(n//10)\nprint(f(int(input())))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int f(long long n){return n<10?1:1+f(n/10);}int main(){long long n;if(cin>>n)cout<<f(n)<<'\\n';}",
+        "javascript": "let n=BigInt(require('fs').readFileSync(0,'utf8').trim());function f(x){return x<10n?1:1+f(x/10n);}console.log(f(n));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "90731",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "9",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1000000000000000000",
+          "output": "19"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "100000000000000001",
+          "output": "18"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "digits",
+        "base-case"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "base-case",
+          "decreasing-input",
+          "numeric-representation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0005",
+      "slug": "reverse-a-string-recursively",
+      "title": "Reverse a String Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty token containing printable ASCII characters, print its characters in reverse order. Implement the reversal recursively without using a built-in reverse operation.",
+      "input": "A single whitespace-free ASCII token.",
+      "output": "Print the token with its characters reversed.",
+      "constraints": [
+        "1 <= token length <= 900",
+        "The token contains printable ASCII characters and no whitespace."
+      ],
+      "examples": [
+        {
+          "input": "codivara",
+          "output": "aravidoc",
+          "explanation": "The first and last characters exchange positions, continuing toward the center."
+        },
+        {
+          "input": "level",
+          "output": "level",
+          "explanation": "A palindrome remains unchanged when reversed."
+        }
+      ],
+      "hints": [
+        "Use two indices that move toward the center.",
+        "Swap the characters at the current endpoints, then recurse on the inner range."
+      ],
+      "editorial": "Define reverse(l,r). If l>=r, stop. Otherwise swap s[l] and s[r], then call reverse(l+1,r-1). Each level handles two fewer characters. Time is O(n) and recursion-stack space is O(n). The implementation mutates one character array in place.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack; O(n) character storage"
+      },
+      "starterCode": {
+        "java": "static void reverse(char[] s, int left, int right)",
+        "python": "def reverse_chars(chars, left, right):",
+        "cpp": "void reverseChars(string& s, int left, int right)",
+        "javascript": "function reverseChars(chars, left, right)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void r(char[]a,int l,int h){if(l>=h)return;char c=a[l];a[l]=a[h];a[h]=c;r(a,l+1,h-1);}public static void main(String[]z){char[]a=new Scanner(System.in).next().toCharArray();r(a,0,a.length-1);System.out.println(new String(a));}}",
+        "python": "def r(a,l,h):\n    if l>=h:return\n    a[l],a[h]=a[h],a[l]\n    r(a,l+1,h-1)\na=list(input().strip());r(a,0,len(a)-1);print(''.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void r(string&s,int l,int h){if(l>=h)return;swap(s[l],s[h]);r(s,l+1,h-1);}int main(){string s;if(cin>>s){r(s,0,(int)s.size()-1);cout<<s<<'\\n';}}",
+        "javascript": "let a=require('fs').readFileSync(0,'utf8').trim().split('');function r(l,h){if(l>=h)return;[a[l],a[h]]=[a[h],a[l]];r(l+1,h-1);}r(0,a.length-1);console.log(a.join(''));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "codivara",
+          "output": "aravidoc"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "level",
+          "output": "level"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ab",
+          "output": "ba"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "racecar",
+          "output": "racecar"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "strings",
+        "two-indices"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-state",
+          "in-place-mutation",
+          "termination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0006",
+      "slug": "recursive-palindrome-check",
+      "title": "Check Whether a String Is a Palindrome Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty ASCII token, determine whether it reads the same from left to right and right to left. Comparison is case-sensitive and every character is significant. Use recursion.",
+      "input": "A single whitespace-free ASCII token.",
+      "output": "Print YES if it is a palindrome; otherwise print NO.",
+      "constraints": [
+        "1 <= token length <= 900",
+        "The token contains printable ASCII characters and no whitespace."
+      ],
+      "examples": [
+        {
+          "input": "radar",
+          "output": "YES",
+          "explanation": "Every mirrored pair of characters matches."
+        },
+        {
+          "input": "Codivara",
+          "output": "NO",
+          "explanation": "The uppercase C and lowercase a do not mirror matching characters."
+        }
+      ],
+      "hints": [
+        "Compare the two characters at the ends of the current range.",
+        "If they match, recurse on the inner substring; a mismatch can return immediately."
+      ],
+      "editorial": "The recursive state is the inclusive range [l,r]. An empty or one-character range is a palindrome. If s[l] differs from s[r], return false; otherwise recurse on [l+1,r-1]. At most ceil(n/2) calls are made, so time and stack space are O(n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static boolean isPalindrome(char[] s, int left, int right)",
+        "python": "def is_palindrome(s, left, right):",
+        "cpp": "bool isPalindrome(const string& s, int left, int right)",
+        "javascript": "function isPalindrome(s, left, right)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean p(char[]a,int l,int r){if(l>=r)return true;return a[l]==a[r]&&p(a,l+1,r-1);}public static void main(String[]z){char[]a=new Scanner(System.in).next().toCharArray();System.out.println(p(a,0,a.length-1)?\"YES\":\"NO\");}}",
+        "python": "def p(s,l,r):\n    if l>=r:return True\n    return s[l]==s[r] and p(s,l+1,r-1)\ns=input().strip();print('YES' if p(s,0,len(s)-1) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool p(const string&s,int l,int r){if(l>=r)return true;return s[l]==s[r]&&p(s,l+1,r-1);}int main(){string s;if(cin>>s)cout<<(p(s,0,(int)s.size()-1)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();function p(l,r){if(l>=r)return true;return s[l]===s[r]&&p(l+1,r-1);}console.log(p(0,s.length-1)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "radar",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Codivara",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aa",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abca",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "strings",
+        "palindrome"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "short-circuiting",
+          "recursive-invariant",
+          "base-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0007",
+      "slug": "recursive-array-maximum",
+      "title": "Find the Maximum Array Value Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty integer array, find its maximum value using a recursive function over an array suffix. Do not sort or modify the array.",
+      "input": "The first line contains n. The second line contains n signed integers.",
+      "output": "Print the maximum array value.",
+      "constraints": [
+        "1 <= n <= 900",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n-8 -3 -11 -2 -9 -4",
+          "output": "-2",
+          "explanation": "The largest value is -2; the algorithm must not assume the maximum is non-negative."
+        },
+        {
+          "input": "1\n42",
+          "output": "42",
+          "explanation": "For a one-element array, that element is the maximum."
+        }
+      ],
+      "hints": [
+        "Use the last element as the base case for a one-element suffix.",
+        "Combine the current element with the maximum of the remaining suffix."
+      ],
+      "editorial": "Define maxFrom(i) as the maximum of a[i..n-1]. When i=n-1, return a[i]. Otherwise return max(a[i],maxFrom(i+1)). The suffix shortens by one per call. Every element participates in exactly one comparison with the best of its suffix, giving O(n) time and O(n) stack space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long maxFrom(long[] a, int i)",
+        "python": "def max_from(a, i):",
+        "cpp": "long long maxFrom(const vector<long long>& a, int i)",
+        "javascript": "function maxFrom(a, i)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long[]a,int i){return i==a.length-1?a[i]:Math.max(a[i],f(a,i+1));}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,0));}}",
+        "python": "def f(a,i):\n    return a[i] if i==len(a)-1 else max(a[i],f(a,i+1))\nn=int(input());a=list(map(int,input().split()));print(f(a,0))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(const vector<long long>&a,int i){return i==(int)a.size()-1?a[i]:max(a[i],f(a,i+1));}int main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;cout<<f(a,0)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);function f(i){return i===n-1?a[i]:Math.max(a[i],f(i+1));}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n-8 -3 -11 -2 -9 -4",
+          "output": "-2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\n42",
+          "output": "42"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-9 -2 -30 -7",
+          "output": "-2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n7 7 7 7 7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1000000000 999999999 -1000000000",
+          "output": "1000000000"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "arrays",
+        "suffix-state"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-decomposition",
+          "negative-values",
+          "array-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0008",
+      "slug": "recursive-count-target",
+      "title": "Count Target Values Recursively in an Array",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and a target x, count how many array positions contain x. Use recursion and do not modify the array.",
+      "input": "The first line contains n and x. The second line contains n integers.",
+      "output": "Print the number of occurrences of x.",
+      "constraints": [
+        "0 <= n <= 900",
+        "-10^9 <= a[i],x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 4\n4 1 4 2 4 4 9",
+          "output": "4",
+          "explanation": "The value 4 occurs at indices 0, 2, 4, and 5."
+        },
+        {
+          "input": "5 8\n1 2 3 4 5",
+          "output": "0",
+          "explanation": "No array element equals 8."
+        }
+      ],
+      "hints": [
+        "Use the empty suffix as a base case.",
+        "Add one when the current value equals x, then recurse on the remaining suffix."
+      ],
+      "editorial": "Let count(i) count target occurrences in a[i..n-1]. Return zero when i=n. Otherwise add the indicator [a[i]=x] to count(i+1). Every position is inspected exactly once. Time and recursion-stack space are O(n), and n=0 naturally returns zero.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int count(long[] a, int i, long x)",
+        "python": "def count_from(a, i, x):",
+        "cpp": "int countFrom(const vector<long long>& a, int i, long long x)",
+        "javascript": "function countFrom(a, i, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int f(long[]a,int i,long x){return i==a.length?0:(a[i]==x?1:0)+f(a,i+1,x);}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,0,x));}}",
+        "python": "def f(a,i,x):\n    return 0 if i==len(a) else (a[i]==x)+f(a,i+1,x)\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else [];print(f(a,0,x))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int f(const vector<long long>&a,int i,long long x){return i==(int)a.size()?0:(a[i]==x)+f(a,i+1,x);}int main(){int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;cout<<f(a,0,x)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],x=t[1],a=t.slice(2,2+n);function f(i){return i===n?0:(a[i]===x?1:0)+f(i+1);}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n4 1 4 2 4 4 9",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 8\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 7\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 -1\n-1 -1 0 -1",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n2 2 2 2 2 2",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "arrays",
+        "counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "empty-input",
+          "indicator-function",
+          "recursive-suffix"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0009",
+      "slug": "recursive-first-occurrence-binary-search",
+      "title": "Find the First Occurrence with Recursive Binary Search",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-decreasing array that may contain duplicates and a target x, return the smallest index where x occurs. If x is absent, return -1. Implement binary search recursively.",
+      "input": "The first line contains n and x. The second line contains n sorted integers.",
+      "output": "Print the zero-based index of the first occurrence, or -1.",
+      "constraints": [
+        "0 <= n <= 900",
+        "-10^9 <= a[i],x <= 10^9",
+        "The array is sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "7 4\n1 2 4 4 4 7 9",
+          "output": "2",
+          "explanation": "Several values equal 4, but index 2 is the first one."
+        },
+        {
+          "input": "5 6\n1 2 3 4 5",
+          "output": "-1",
+          "explanation": "The target does not occur in the array."
+        }
+      ],
+      "hints": [
+        "When a[m] equals x, do not stop immediately.",
+        "Continue searching in the left half while remembering the matching index."
+      ],
+      "editorial": "Maintain an inclusive interval [l,r] and a best answer initialized to -1. If a[m]<x, the first occurrence must be to the right. Otherwise search the left half; when a[m]=x, save m before continuing. The interval shrinks by at least half each call, so time and stack space are O(log n).",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(log n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int first(long[] a, int l, int r, long x)",
+        "python": "def first(a, left, right, x):",
+        "cpp": "int first(const vector<long long>& a, int l, int r, long long x)",
+        "javascript": "function first(a, l, r, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int f(long[]a,int l,int r,long x){if(l>r)return -1;int m=l+(r-l)/2;if(a[m]<x)return f(a,m+1,r,x);int z=f(a,l,m-1,x);return a[m]==x?(z==-1?m:z):z;}public static void main(String[]q){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,0,n-1,x));}}",
+        "python": "def f(a,l,r,x):\n    if l>r:return -1\n    m=(l+r)//2\n    if a[m]<x:return f(a,m+1,r,x)\n    z=f(a,l,m-1,x)\n    return (m if z==-1 else z) if a[m]==x else z\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else [];print(f(a,0,n-1,x))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int f(const vector<long long>&a,int l,int r,long long x){if(l>r)return -1;int m=l+(r-l)/2;if(a[m]<x)return f(a,m+1,r,x);int z=f(a,l,m-1,x);return a[m]==x?(z==-1?m:z):z;}int main(){int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;cout<<f(a,0,n-1,x)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],x=t[1],a=t.slice(2,2+n);function f(l,r){if(l>r)return -1;const m=Math.floor((l+r)/2);if(a[m]<x)return f(m+1,r);const z=f(l,m-1);return a[m]===x?(z===-1?m:z):z;}console.log(f(0,n-1));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n1 2 4 4 4 7 9",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 6\n1 2 3 4 5",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n2 2 2 2 2 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 -3\n-5 -3 -3 0 4",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "binary-search",
+        "boundary-search"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "search-invariant",
+          "duplicate-handling",
+          "logarithmic-recursion"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    },
+    {
+      "id": "CDA-RB-0010",
+      "slug": "recursive-base-conversion",
+      "title": "Convert a Non-Negative Integer to Any Base Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative integer n and a base b from 2 through 36, print the representation of n in base b. Use uppercase letters A through Z for digit values 10 through 35. Do not use a built-in base-conversion routine.",
+      "input": "Two integers n and b.",
+      "output": "Print the base-b representation of n using digits 0-9 and uppercase A-Z.",
+      "constraints": [
+        "0 <= n <= 10^15",
+        "2 <= b <= 36"
+      ],
+      "examples": [
+        {
+          "input": "31 16",
+          "output": "1F",
+          "explanation": "31 = 1×16 + 15, and digit value 15 is F."
+        },
+        {
+          "input": "0 2",
+          "output": "0",
+          "explanation": "Zero is represented as 0 in every supported base."
+        }
+      ],
+      "hints": [
+        "The final digit is n modulo b.",
+        "Recursively print the quotient before printing the remainder."
+      ],
+      "editorial": "For n<b, output its single digit. Otherwise recursively convert n/b and then append the character for n mod b. Printing the quotient first ensures digits appear from most significant to least significant. The recursion depth is O(log_b(n+1)); output construction is O(log_b(n+1)).",
+      "complexity": {
+        "time": "O(log_b(n+1))",
+        "space": "O(log_b(n+1)) recursion/output"
+      },
+      "starterCode": {
+        "java": "static String convert(long n, int base)",
+        "python": "def convert(n, base):",
+        "cpp": "string convert(unsigned long long n, int base)",
+        "javascript": "function convert(n, base)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static final String D=\"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\";static String f(long n,int b){if(n<b)return \"\"+D.charAt((int)n);return f(n/b,b)+D.charAt((int)(n%b));}public static void main(String[]z){Scanner s=new Scanner(System.in);long n=s.nextLong();int b=s.nextInt();System.out.println(f(n,b));}}",
+        "python": "D='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'\ndef f(n,b):\n    return D[n] if n<b else f(n//b,b)+D[n%b]\nn,b=map(int,input().split());print(f(n,b))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;string d=\"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\";string f(unsigned long long n,int b){if(n<(unsigned)b)return string(1,d[n]);return f(n/b,b)+d[n%b];}int main(){unsigned long long n;int b;if(cin>>n>>b)cout<<f(n,b)<<'\\n';}",
+        "javascript": "const [ns,bs]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const D='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',n=BigInt(ns),b=BigInt(bs);function f(x){return x<b?D[Number(x)]:f(x/b)+D[Number(x%b)];}console.log(f(n));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "31 16",
+          "output": "1F"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "35 36",
+          "output": "Z"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "100 10",
+          "output": "100"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "255 2",
+          "output": "11111111"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "number-representation",
+        "divide-and-conquer"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "positional-notation",
+          "recursive-output-order",
+          "integer-division"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Build recursive state and base-case fundamentals before moving to more involved search-tree and backtracking patterns."
+      }
+    }
+  ]
+}
