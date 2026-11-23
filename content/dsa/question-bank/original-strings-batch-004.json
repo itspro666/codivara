@@ -1,0 +1,838 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-strings-0004",
+  "title": "Codivara Original DSA Questions — Strings Batch 004",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content independently created for this question bank; no third-party statement, editorial, solution, example, illustration or testcase reproduced.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "strings",
+    "targetInPolicy": 70,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW_AGAINST_EXISTING_PLATFORM_AND_ALL_PENDING_PACKS",
+    "editorialReview": "PENDING_HUMAN_REVIEW",
+    "referenceExecution": "NOT_RUN_BY_USER_DIRECTION",
+    "publication": "NOT_PUBLISHED"
+  },
+  "problems": [
+    {
+      "id": "CDA-STR-0031",
+      "slug": "count-substrings-with-exactly-k-distinct-characters",
+      "title": "Count Substrings With Exactly K Distinct Characters",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given a lowercase English string s and an integer k, count the non-empty contiguous substrings that contain exactly k distinct characters. Different start and end positions count as different substrings.",
+      "input": "The first line contains integer k. The second line contains a non-empty lowercase English string s.",
+      "output": "Print the number of non-empty substrings containing exactly k distinct characters.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "0 <= k <= 26",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "2\npqp",
+          "output": "3",
+          "explanation": "The qualifying substrings are pq, pqp, and qp."
+        },
+        {
+          "input": "1\naaaa",
+          "output": "10",
+          "explanation": "Every non-empty substring contains exactly one distinct character, giving 4*5/2 = 10 substrings."
+        }
+      ],
+      "hints": [
+        "Count substrings with at most k distinct characters and subtract those with at most k-1 distinct characters.",
+        "A sliding-window helper can count all valid substrings ending at each right boundary by adding the current window length."
+      ],
+      "editorial": "Define atMost(x) as the number of non-empty substrings containing at most x distinct characters. Use a sliding window with character frequencies and a distinct counter. For each right endpoint, shrink the left boundary until the window has at most x distinct characters; then every start position from left through right forms a valid substring ending at right, contributing right-left+1. If x is negative, return zero. The required count is atMost(k)-atMost(k-1). Use a 64-bit integer because the answer can be n(n+1)/2.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(26)"
+      },
+      "starterCode": {
+        "java": "static long countExactlyKDistinct(String s, int k) { /* implement */ return 0L; }",
+        "python": "def count_exactly_k_distinct(s, k):\n    pass",
+        "cpp": "long long countExactlyKDistinct(const string& s, int k) { /* implement */ return 0; }",
+        "javascript": "function countExactlyKDistinct(s, k) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{static long atMost(String s,int k){if(k<0)return 0;int[]f=new int[26];int l=0,d=0;long ans=0;for(int r=0;r<s.length();r++){int x=s.charAt(r)-'a';if(f[x]++==0)d++;while(d>k){int y=s.charAt(l++)-'a';if(--f[y]==0)d--;}ans+=r-l+1;}return ans;}public static void main(String[]z){Scanner sc=new Scanner(System.in);int k=Integer.parseInt(sc.nextLine().trim());String s=sc.nextLine().trim();System.out.println(atMost(s,k)-atMost(s,k-1));}}",
+        "python": "k=int(input());s=input().strip()\ndef at_most(x):\n    if x<0:return 0\n    f=[0]*26;left=d=0;ans=0\n    for r,c in enumerate(s):\n        q=ord(c)-97\n        if f[q]==0:d+=1\n        f[q]+=1\n        while d>x:\n            y=ord(s[left])-97;f[y]-=1;left+=1\n            if f[y]==0:d-=1\n        ans+=r-left+1\n    return ans\nprint(at_most(k)-at_most(k-1))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long atMost(const string&s,int k){if(k<0)return 0;int f[26]={},l=0,d=0;long long ans=0;for(int r=0;r<(int)s.size();r++){int x=s[r]-'a';if(f[x]++==0)d++;while(d>k){int y=s[l++]-'a';if(--f[y]==0)d--;}ans+=r-l+1;}return ans;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;string s;cin>>k>>s;cout<<atMost(s,k)-atMost(s,k-1)<<'\\n';}",
+        "javascript": "const lines=require('fs').readFileSync(0,'utf8').trim().split(/\\r?\\n/);const k=Number(lines[0]),s=lines[1];function atMost(x){if(x<0)return 0;const f=Array(26).fill(0);let left=0,d=0,ans=0;for(let r=0;r<s.length;r++){const q=s.charCodeAt(r)-97;if(f[q]++===0)d++;while(d>x){const y=s.charCodeAt(left++)-97;if(--f[y]===0)d--;}ans+=r-left+1;}return ans;}console.log(atMost(k)-atMost(k-1));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2\npqp",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\naaaa",
+          "output": "10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0\nabc",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\naabacbebebe",
+          "output": "13"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "26\nabcdefghijklmnopqrstuvwxyz",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "strings",
+        "sliding-window",
+        "substring-counting",
+        "frequency-counting"
+      ]
+    },
+    {
+      "id": "CDA-STR-0032",
+      "slug": "minimum-window-subsequence",
+      "title": "Minimum Window Subsequence",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given lowercase strings s and t, find the shortest contiguous substring of s in which t appears as a subsequence. Characters of t must appear in order, but other characters may occur between them. If multiple shortest windows exist, return the one with the smallest starting index. Print -1 if no such window exists.",
+      "input": "One line contains two non-empty lowercase strings s and t separated by a space.",
+      "output": "Print the shortest qualifying substring, or -1 if no qualifying window exists.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "1 <= |t| <= 2000",
+        "s and t contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "abcdebdde bde",
+          "output": "bcde",
+          "explanation": "Within bcde, the letters b, d, and e appear in order. No shorter substring contains that subsequence."
+        },
+        {
+          "input": "fgrqsqsnodwmxzkzxwqegkndaa tfn",
+          "output": "tfn",
+          "explanation": "The letters t, f, and n appear in order in the three-character substring tfn."
+        }
+      ],
+      "hints": [
+        "Scan forward until all characters of t have been matched in order.",
+        "After finding a complete window, scan backward to shrink it while preserving the subsequence; restart after that window's start to find later candidates."
+      ],
+      "editorial": "Use a forward scan with two indices: i in s and j in t. Advance j whenever s[i] equals t[j]. When j reaches the end of t, a complete window has been found. Starting from that end position, scan backward through s while matching t backward; the position after the backward scan is the earliest start for this end and therefore gives the shortest window ending there. Update the best answer only when the new window is strictly shorter, preserving the earliest start on ties. Resume the forward scan at start+1 so later windows can be found. Each forward/backward pass may revisit characters, giving O(nm) worst-case time with the stated bounded pattern length.",
+      "complexity": {
+        "time": "O(n * m) worst case",
+        "space": "O(1) auxiliary"
+      },
+      "starterCode": {
+        "java": "static String minimumWindowSubsequence(String s, String t) { /* implement */ return \"-1\"; }",
+        "python": "def minimum_window_subsequence(s, t):\n    pass",
+        "cpp": "string minimumWindowSubsequence(const string& s, const string& t) { /* implement */ return \"-1\"; }",
+        "javascript": "function minimumWindowSubsequence(s, t) { /* implement */ return '-1'; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next(),t=sc.next();int n=s.length(),m=t.length(),best=Integer.MAX_VALUE,bestL=-1,i=0;while(i<n){int j=0;while(i<n){if(s.charAt(i)==t.charAt(j))j++;i++;if(j==m)break;}if(j<m)break;int end=i-1;j=m-1;int k=end;while(k>=0&&j>=0){if(s.charAt(k)==t.charAt(j))j--;k--;}int start=k+1;int len=end-start+1;if(len<best){best=len;bestL=start;}i=start+1;}System.out.println(bestL<0?\"-1\":s.substring(bestL,bestL+best));}}",
+        "python": "s,t=input().split();n=len(s);m=len(t);best=len(s)+1;best_l=-1;i=0\nwhile i<n:\n    j=0\n    while i<n:\n        if s[i]==t[j]:j+=1\n        i+=1\n        if j==m:break\n    if j<m:break\n    end=i-1;j=m-1;k=end\n    while k>=0 and j>=0:\n        if s[k]==t[j]:j-=1\n        k-=1\n    start=k+1;length=end-start+1\n    if length<best:best=length;best_l=start\n    i=start+1\nprint(-1 if best_l<0 else s[best_l:best_l+best])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s,t;cin>>s>>t;int n=s.size(),m=t.size(),best=INT_MAX,bestL=-1,i=0;while(i<n){int j=0;while(i<n){if(s[i]==t[j])j++;i++;if(j==m)break;}if(j<m)break;int end=i-1;j=m-1;int k=end;while(k>=0&&j>=0){if(s[k]==t[j])j--;k--;}int start=k+1,len=end-start+1;if(len<best){best=len;bestL=start;}i=start+1;}if(bestL<0)cout<<-1<<'\\n';else cout<<s.substr(bestL,best)<<'\\n';}",
+        "javascript": "const [s,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const n=s.length,m=t.length;let best=Infinity,bestL=-1,i=0;while(i<n){let j=0;while(i<n){if(s[i]===t[j])j++;i++;if(j===m)break;}if(j<m)break;const end=i-1;j=m-1;let k=end;while(k>=0&&j>=0){if(s[k]===t[j])j--;k--;}const start=k+1,len=end-start+1;if(len<best){best=len;bestL=start;}i=start+1;}console.log(bestL<0?'-1':s.slice(bestL,bestL+best));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abcdebdde bde",
+          "output": "bcde"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "fgrqsqsnodwmxzkzxwqegkndaa tfn",
+          "output": "tfn"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc d",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaaa aaa",
+          "output": "aaa"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abxxcxxd abcd",
+          "output": "abxxcxxd"
+        }
+      ],
+      "tags": [
+        "strings",
+        "two-pointers",
+        "subsequence",
+        "minimum-window"
+      ]
+    },
+    {
+      "id": "CDA-STR-0033",
+      "slug": "count-palindromic-substrings",
+      "title": "Count Palindromic Substrings",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given a non-empty lowercase English string s, count every non-empty contiguous substring that is a palindrome. Two palindromic substrings with different start or end positions count separately, even if their text is equal.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the total number of palindromic substrings.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "aaa",
+          "output": "6",
+          "explanation": "There are three single-character palindromes, two length-two palindromes, and one length-three palindrome."
+        },
+        {
+          "input": "ababa",
+          "output": "9",
+          "explanation": "There are five single-character palindromes, three length-three palindromes, and one length-five palindrome."
+        }
+      ],
+      "hints": [
+        "Every palindrome has either one center character or a center between two characters.",
+        "Manacher's algorithm computes the maximum radius at every odd and even center in linear time; each radius contributes that many palindromic substrings."
+      ],
+      "editorial": "Run Manacher's algorithm for odd-length and even-length palindromes. For each odd center i, d1[i] is the number of palindromes centered at i, including the one-character palindrome, so add d1[i] to the answer. For each even center i (between i-1 and i), d2[i] is the number of palindromes centered there, so add d2[i]. The maintained rightmost palindrome interval lets each pass run in linear time. The maximum count is n(n+1)/2, so use a 64-bit integer.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static long countPalindromicSubstrings(String s) { /* implement */ return 0L; }",
+        "python": "def count_palindromic_substrings(s):\n    pass",
+        "cpp": "long long countPalindromicSubstrings(const string& s) { /* implement */ return 0; }",
+        "javascript": "function countPalindromicSubstrings(s) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int n=s.length();int[]d1=new int[n],d2=new int[n];int l=0,r=-1;long ans=0;for(int i=0;i<n;i++){int k=i>r?1:Math.min(d1[l+r-i],r-i+1);while(i-k>=0&&i+k<n&&s.charAt(i-k)==s.charAt(i+k))k++;d1[i]=k;ans+=k;if(i+k-1>r){l=i-k+1;r=i+k-1;}}l=0;r=-1;for(int i=0;i<n;i++){int k=i>r?0:Math.min(d2[l+r-i+1],r-i+1);while(i-k-1>=0&&i+k<n&&s.charAt(i-k-1)==s.charAt(i+k))k++;d2[i]=k;ans+=k;if(i+k-1>r){l=i-k;r=i+k-1;}}System.out.println(ans);}}",
+        "python": "s=input().strip();n=len(s);d1=[0]*n;d2=[0]*n;l=0;r=-1;ans=0\nfor i in range(n):\n    k=1 if i>r else min(d1[l+r-i],r-i+1)\n    while i-k>=0 and i+k<n and s[i-k]==s[i+k]:k+=1\n    d1[i]=k;ans+=k\n    if i+k-1>r:l=i-k+1;r=i+k-1\nl=0;r=-1\nfor i in range(n):\n    k=0 if i>r else min(d2[l+r-i+1],r-i+1)\n    while i-k-1>=0 and i+k<n and s[i-k-1]==s[i+k]:k+=1\n    d2[i]=k;ans+=k\n    if i+k-1>r:l=i-k;r=i+k-1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int n=s.size();vector<int>d1(n),d2(n);int l=0,r=-1;long long ans=0;for(int i=0;i<n;i++){int k=i>r?1:min(d1[l+r-i],r-i+1);while(i-k>=0&&i+k<n&&s[i-k]==s[i+k])k++;d1[i]=k;ans+=k;if(i+k-1>r){l=i-k+1;r=i+k-1;}}l=0;r=-1;for(int i=0;i<n;i++){int k=i>r?0:min(d2[l+r-i+1],r-i+1);while(i-k-1>=0&&i+k<n&&s[i-k-1]==s[i+k])k++;d2[i]=k;ans+=k;if(i+k-1>r){l=i-k;r=i+k-1;}}cout<<ans<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const n=s.length,d1=Array(n).fill(0),d2=Array(n).fill(0);let l=0,r=-1,ans=0;for(let i=0;i<n;i++){let k=i>r?1:Math.min(d1[l+r-i],r-i+1);while(i-k>=0&&i+k<n&&s[i-k]===s[i+k])k++;d1[i]=k;ans+=k;if(i+k-1>r){l=i-k+1;r=i+k-1;}}l=0;r=-1;for(let i=0;i<n;i++){let k=i>r?0:Math.min(d2[l+r-i+1],r-i+1);while(i-k-1>=0&&i+k<n&&s[i-k-1]===s[i+k])k++;d2[i]=k;ans+=k;if(i+k-1>r){l=i-k;r=i+k-1;}}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "aaa",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "ababa",
+          "output": "9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abba",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "strings",
+        "palindrome",
+        "manacher",
+        "substring-counting"
+      ]
+    },
+    {
+      "id": "CDA-STR-0034",
+      "slug": "shortest-period-of-a-string",
+      "title": "Shortest Repeating Period of a String",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "A positive integer p is a period of a string s when s[i] equals s[i-p] for every index i from p to the end. Find the smallest positive period length p. The final repetition may be incomplete; for example, the period length is 3 for the string abcab.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the smallest positive period length.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "ababab",
+          "output": "2",
+          "explanation": "The string repeats the block ab, so the shortest period length is 2."
+        },
+        {
+          "input": "abcab",
+          "output": "3",
+          "explanation": "The block abc generates abcab when its prefix ab is used for the final partial repetition."
+        }
+      ],
+      "hints": [
+        "Use the KMP prefix function to find the longest proper prefix that is also a suffix.",
+        "The candidate period is n minus the final prefix-function value; it is always a valid period, even if n is not divisible by it."
+      ],
+      "editorial": "Build the KMP prefix-function pi for s. Let b = pi[n-1], the length of the longest proper prefix that is also a suffix. Then p = n-b is the smallest period length. If the string has no non-empty border, b is zero and p=n. The definition permits an incomplete final repetition, so do not require n to be divisible by p. The prefix-function is computed in linear time.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static int shortestPeriodLength(String s) { /* implement */ return 0; }",
+        "python": "def shortest_period_length(s):\n    pass",
+        "cpp": "int shortestPeriodLength(const string& s) { /* implement */ return 0; }",
+        "javascript": "function shortestPeriodLength(s) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int[]pi=new int[s.length()];for(int i=1;i<s.length();i++){int j=pi[i-1];while(j>0&&s.charAt(i)!=s.charAt(j))j=pi[j-1];if(s.charAt(i)==s.charAt(j))j++;pi[i]=j;}System.out.println(s.length()-pi[s.length()-1]);}}",
+        "python": "s=input().strip();pi=[0]*len(s)\nfor i in range(1,len(s)):\n    j=pi[i-1]\n    while j>0 and s[i]!=s[j]:j=pi[j-1]\n    if s[i]==s[j]:j+=1\n    pi[i]=j\nprint(len(s)-pi[-1])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;vector<int>pi(s.size());for(int i=1;i<(int)s.size();i++){int j=pi[i-1];while(j>0&&s[i]!=s[j])j=pi[j-1];if(s[i]==s[j])j++;pi[i]=j;}cout<<s.size()-pi.back()<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const pi=Array(s.length).fill(0);for(let i=1;i<s.length;i++){let j=pi[i-1];while(j>0&&s[i]!==s[j])j=pi[j-1];if(s[i]===s[j])j++;pi[i]=j;}console.log(s.length-pi[pi.length-1]);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ababab",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abcab",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaaa",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcde",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "strings",
+        "kmp",
+        "prefix-function",
+        "periodicity"
+      ]
+    },
+    {
+      "id": "CDA-STR-0035",
+      "slug": "next-lexicographic-permutation-of-string",
+      "title": "Next Lexicographic Permutation of a String",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase English string s, find the lexicographically smallest string that is strictly greater than s and can be formed by rearranging exactly the same characters. If no greater permutation exists, print NONE.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the next lexicographic permutation, or NONE if s is already the greatest permutation.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "ab",
+          "output": "ba",
+          "explanation": "The only greater permutation is ba."
+        },
+        {
+          "input": "bb",
+          "output": "NONE",
+          "explanation": "There is no rearrangement strictly greater than bb."
+        }
+      ],
+      "hints": [
+        "Find the rightmost position that can be increased while keeping the suffix rearrangeable.",
+        "Swap it with the smallest greater character in the suffix, then sort the suffix into ascending order by reversing its non-increasing order."
+      ],
+      "editorial": "Find the largest index i such that s[i] < s[i+1]. If no such index exists, the string is in non-increasing order and no greater permutation exists. Otherwise, find the rightmost index j greater than i for which s[j] > s[i]; this is the smallest character greater than s[i] in the non-increasing suffix. Swap s[i] and s[j], then reverse the suffix after i to make it ascending. The result is the immediate next permutation.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for mutable character storage"
+      },
+      "starterCode": {
+        "java": "static String nextPermutation(String s) { /* implement */ return \"NONE\"; }",
+        "python": "def next_permutation(s):\n    pass",
+        "cpp": "string nextPermutation(string s) { /* implement */ return \"NONE\"; }",
+        "javascript": "function nextPermutation(s) { /* implement */ return 'NONE'; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);char[]a=sc.next().toCharArray();int i=a.length-2;while(i>=0&&a[i]>=a[i+1])i--;if(i<0){System.out.println(\"NONE\");return;}int j=a.length-1;while(a[j]<=a[i])j--;char c=a[i];a[i]=a[j];a[j]=c;for(int l=i+1,r=a.length-1;l<r;l++,r--){c=a[l];a[l]=a[r];a[r]=c;}System.out.println(new String(a));}}",
+        "python": "a=list(input().strip());i=len(a)-2\nwhile i>=0 and a[i]>=a[i+1]:i-=1\nif i<0: print('NONE')\nelse:\n    j=len(a)-1\n    while a[j]<=a[i]:j-=1\n    a[i],a[j]=a[j],a[i];a[i+1:]=reversed(a[i+1:])\n    print(''.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int i=(int)s.size()-2;while(i>=0&&s[i]>=s[i+1])i--;if(i<0){cout<<\"NONE\\n\";return 0;}int j=s.size()-1;while(s[j]<=s[i])j--;swap(s[i],s[j]);reverse(s.begin()+i+1,s.end());cout<<s<<'\\n';}",
+        "javascript": "const a=[...require('fs').readFileSync(0,'utf8').trim()];let i=a.length-2;while(i>=0&&a[i]>=a[i+1])i--;if(i<0)console.log('NONE');else{let j=a.length-1;while(a[j]<=a[i])j--;[a[i],a[j]]=[a[j],a[i]];for(let l=i+1,r=a.length-1;l<r;l++,r--)[a[l],a[r]]=[a[r],a[l]];console.log(a.join(''));}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ab",
+          "output": "ba"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "bb",
+          "output": "NONE"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "bca",
+          "output": "cab"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aab",
+          "output": "aba"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "cba",
+          "output": "NONE"
+        }
+      ],
+      "tags": [
+        "strings",
+        "permutations",
+        "greedy",
+        "lexicographic-order"
+      ]
+    },
+    {
+      "id": "CDA-STR-0036",
+      "slug": "lexicographically-smallest-subsequence-of-distinct-characters",
+      "title": "Lexicographically Smallest Subsequence of Distinct Characters",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given a lowercase English string s, remove zero or more characters without changing the order of the remaining characters so that every distinct character from s appears exactly once. Among all such subsequences, print the lexicographically smallest one.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the lexicographically smallest subsequence containing each distinct character exactly once.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "bcabc",
+          "output": "abc",
+          "explanation": "The subsequence abc contains each character once and is lexicographically smallest."
+        },
+        {
+          "input": "cbacdcbc",
+          "output": "acdb",
+          "explanation": "The smallest valid subsequence is acdb; each distinct character appears once."
+        }
+      ],
+      "hints": [
+        "Remember the last occurrence of each character so you know whether it can safely be removed from the current answer.",
+        "Maintain a monotonic stack; remove a larger top character when the current character is smaller and the top character appears again later."
+      ],
+      "editorial": "Count the remaining occurrences of every character and maintain a stack plus an inStack flag array. For each character c, decrement its remaining count. If c is already in the stack, skip it. Otherwise, while the stack top is lexicographically larger than c and appears again later, pop the top and clear its inStack flag. Then push c and mark it present. The result is the lexicographically smallest subsequence that includes each distinct character once.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(26) auxiliary plus output"
+      },
+      "starterCode": {
+        "java": "static String smallestDistinctSubsequence(String s) { /* implement */ return \"\"; }",
+        "python": "def smallest_distinct_subsequence(s):\n    pass",
+        "cpp": "string smallestDistinctSubsequence(const string& s) { /* implement */ return \"\"; }",
+        "javascript": "function smallestDistinctSubsequence(s) { /* implement */ return ''; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int[]rem=new int[26];boolean[]in=new boolean[26];for(char c:s.toCharArray())rem[c-'a']++;StringBuilder st=new StringBuilder();for(char c:s.toCharArray()){int x=c-'a';rem[x]--;if(in[x])continue;while(st.length()>0){int y=st.charAt(st.length()-1)-'a';if(y<=x||rem[y]==0)break;in[y]=false;st.deleteCharAt(st.length()-1);}st.append(c);in[x]=true;}System.out.println(st);}}",
+        "python": "s=input().strip();rem=[0]*26;inside=[False]*26\nfor c in s:rem[ord(c)-97]+=1\nst=[]\nfor c in s:\n    x=ord(c)-97;rem[x]-=1\n    if inside[x]:continue\n    while st and ord(st[-1])>ord(c) and rem[ord(st[-1])-97]>0:\n        inside[ord(st.pop())-97]=False\n    st.append(c);inside[x]=True\nprint(''.join(st))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int rem[26]={};bool in[26]={};for(char c:s)rem[c-'a']++;string st;for(char c:s){int x=c-'a';rem[x]--;if(in[x])continue;while(!st.empty()&&st.back()>c&&rem[st.back()-'a']>0){in[st.back()-'a']=false;st.pop_back();}st.push_back(c);in[x]=true;}cout<<st<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const rem=Array(26).fill(0),inside=Array(26).fill(false),st=[];for(const c of s)rem[c.charCodeAt(0)-97]++;for(const c of s){const x=c.charCodeAt(0)-97;rem[x]--;if(inside[x])continue;while(st.length){const y=st[st.length-1].charCodeAt(0)-97;if(st[st.length-1]<=c||rem[y]===0)break;inside[y]=false;st.pop();}st.push(c);inside[x]=true;}console.log(st.join(''));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "bcabc",
+          "output": "abc"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "cbacdcbc",
+          "output": "acdb"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaaa",
+          "output": "a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abacb",
+          "output": "abc"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "theskyisblue",
+          "output": "belhskyiu"
+        }
+      ],
+      "tags": [
+        "strings",
+        "monotonic-stack",
+        "greedy",
+        "subsequence"
+      ]
+    },
+    {
+      "id": "CDA-STR-0037",
+      "slug": "one-edit-distance",
+      "title": "Check Whether Two Strings Are Exactly One Edit Apart",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Two strings are exactly one edit apart if one insertion, one deletion, or one character replacement can transform one string into the other, and zero edits are not allowed. Given two lowercase strings, determine whether their edit distance is exactly one.",
+      "input": "One line contains two lowercase strings a and b separated by a space.",
+      "output": "Print YES if the edit distance is exactly one; otherwise print NO.",
+      "constraints": [
+        "1 <= |a|, |b| <= 200000",
+        "a and b contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "pale ple",
+          "output": "YES",
+          "explanation": "Deleting a from pale produces ple."
+        },
+        {
+          "input": "pale bake",
+          "output": "NO",
+          "explanation": "At least two replacements are needed, so the edit distance is greater than one."
+        }
+      ],
+      "hints": [
+        "If the length difference is greater than one, the strings cannot be one edit apart.",
+        "Scan both strings with two pointers and allow exactly one mismatch; a length difference determines which pointer advances at that mismatch."
+      ],
+      "editorial": "If the absolute length difference exceeds one, return NO. Scan both strings from left to right. Matching characters advance both pointers. At the first mismatch, increment the edit count. If lengths are equal, treat it as a replacement and advance both pointers. If one string is longer, treat it as an insertion or deletion and advance only the pointer in the longer string. A second mismatch makes the answer NO. If the scan finishes with no mismatch but lengths differ by one, the remaining extra final character is the one edit. Return YES only when exactly one edit has been accounted for.",
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static boolean exactlyOneEditApart(String a, String b) { /* implement */ return false; }",
+        "python": "def exactly_one_edit_apart(a, b):\n    pass",
+        "cpp": "bool exactlyOneEditApart(const string& a, const string& b) { /* implement */ return false; }",
+        "javascript": "function exactlyOneEditApart(a, b) { /* implement */ return false; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String a=sc.next(),b=sc.next();if(Math.abs(a.length()-b.length())>1){System.out.println(\"NO\");return;}int i=0,j=0,ed=0;while(i<a.length()&&j<b.length()){if(a.charAt(i)==b.charAt(j)){i++;j++;continue;}if(++ed>1)break;if(a.length()==b.length()){i++;j++;}else if(a.length()>b.length())i++;else j++;}if(i<a.length()||j<b.length())ed++;System.out.println(ed==1?\"YES\":\"NO\");}}",
+        "python": "a,b=input().split()\nif abs(len(a)-len(b))>1: print('NO')\nelse:\n    i=j=ed=0\n    while i<len(a) and j<len(b):\n        if a[i]==b[j]:i+=1;j+=1;continue\n        ed+=1\n        if len(a)==len(b):i+=1;j+=1\n        elif len(a)>len(b):i+=1\n        else:j+=1\n        if ed>1:break\n    if i<len(a) or j<len(b):ed+=1\n    print('YES' if ed==1 else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string a,b;cin>>a>>b;if(abs((int)a.size()-(int)b.size())>1){cout<<\"NO\\n\";return 0;}int i=0,j=0,ed=0;while(i<(int)a.size()&&j<(int)b.size()){if(a[i]==b[j]){i++;j++;continue;}ed++;if(a.size()==b.size())i++,j++;else if(a.size()>b.size())i++;else j++;if(ed>1)break;}if(i<(int)a.size()||j<(int)b.size())ed++;cout<<(ed==1?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);if(Math.abs(a.length-b.length)>1){console.log('NO');process.exit(0);}let i=0,j=0,ed=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}ed++;if(a.length===b.length){i++;j++;}else if(a.length>b.length)i++;else j++;if(ed>1)break;}if(i<a.length||j<b.length)ed++;console.log(ed===1?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "pale ple",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "pale bake",
+          "output": "NO"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "cat cut",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a ab",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "same same",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "strings",
+        "two-pointers",
+        "edit-distance",
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "CDA-STR-0038",
+      "slug": "minimum-arbitrary-swaps-to-group-a-character",
+      "title": "Minimum Arbitrary Swaps to Group a Character",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase string s and a target character c, you may swap any two positions in the string (the positions do not need to be adjacent). Find the minimum number of swaps needed to make all occurrences of c occupy one contiguous block. The relative order of other characters does not matter.",
+      "input": "One line contains a lowercase string s and a lowercase target character c separated by a space.",
+      "output": "Print the minimum number of arbitrary swaps required. Print 0 if c does not occur or occurs at most once.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s and c contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "ababa a",
+          "output": "1",
+          "explanation": "There are three a characters. In a window of length three, one position contains b; swapping that b with the a outside the window groups all a characters."
+        },
+        {
+          "input": "aaaa b",
+          "output": "0",
+          "explanation": "The target character does not occur, so no swap is needed."
+        }
+      ],
+      "hints": [
+        "The final contiguous block must have length equal to the total number of occurrences of c.",
+        "For each window of that length, count characters that are not c; each one can be fixed by one arbitrary swap with a c outside the window."
+      ],
+      "editorial": "Count the occurrences k of the target character. Any final block containing all k target characters has length k. For a candidate window of length k, every non-target character inside it must be replaced by a target character outside it, and one arbitrary swap fixes exactly one such position. Therefore the number of swaps for that window equals its count of non-target characters. Slide a length-k window across the string and minimize this count. If k is zero or one, the answer is zero.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int minimumSwapsToGroup(String s, char c) { /* implement */ return 0; }",
+        "python": "def minimum_swaps_to_group(s, c):\n    pass",
+        "cpp": "int minimumSwapsToGroup(const string& s, char c) { /* implement */ return 0; }",
+        "javascript": "function minimumSwapsToGroup(s, c) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();char c=sc.next().charAt(0);int k=0;for(char x:s.toCharArray())if(x==c)k++;if(k<=1){System.out.println(0);return;}int bad=0;for(int i=0;i<k;i++)if(s.charAt(i)!=c)bad++;int best=bad;for(int i=k;i<s.length();i++){if(s.charAt(i-k)!=c)bad--;if(s.charAt(i)!=c)bad++;best=Math.min(best,bad);}System.out.println(best);}}",
+        "python": "s,c=input().split();k=s.count(c)\nif k<=1: print(0)\nelse:\n    bad=sum(x!=c for x in s[:k]);best=bad\n    for i in range(k,len(s)):\n        bad-=s[i-k]!=c;bad+=s[i]!=c;best=min(best,bad)\n    print(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;char c;cin>>s>>c;int k=count(s.begin(),s.end(),c);if(k<=1){cout<<0<<'\\n';return 0;}int bad=0;for(int i=0;i<k;i++)bad+=s[i]!=c;int best=bad;for(int i=k;i<(int)s.size();i++){bad-=s[i-k]!=c;bad+=s[i]!=c;best=min(best,bad);}cout<<best<<'\\n';}",
+        "javascript": "const [s,c]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const k=[...s].filter(x=>x===c).length;if(k<=1){console.log(0);}else{let bad=0;for(let i=0;i<k;i++)if(s[i]!==c)bad++;let best=bad;for(let i=k;i<s.length;i++){if(s[i-k]!==c)bad--;if(s[i]!==c)bad++;best=Math.min(best,bad);}console.log(best);}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ababa a",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaaa b",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aabbba a",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcabc a",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "zzzzzz z",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "strings",
+        "sliding-window",
+        "greedy",
+        "minimum-swaps"
+      ]
+    },
+    {
+      "id": "CDA-STR-0039",
+      "slug": "longest-common-contiguous-substring",
+      "title": "Longest Common Contiguous Substring",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given two lowercase strings a and b, find the length of their longest common contiguous substring. A substring must occupy consecutive positions in both strings; the characters may not be skipped.",
+      "input": "One line contains two non-empty lowercase strings a and b separated by a space.",
+      "output": "Print the maximum length of a contiguous substring appearing in both strings.",
+      "constraints": [
+        "1 <= |a|, |b| <= 3000",
+        "a and b contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "abcdef zcdemf",
+          "output": "3",
+          "explanation": "The longest common contiguous substring is cde, of length 3."
+        },
+        {
+          "input": "abcd xyz",
+          "output": "0",
+          "explanation": "The strings share no character, so there is no non-empty common substring."
+        }
+      ],
+      "hints": [
+        "A matching pair of characters extends a common substring ending at those positions.",
+        "On a mismatch, the common contiguous suffix length must reset to zero; update the DP row from right to left."
+      ],
+      "editorial": "Let dp[j] be the length of the longest common suffix of the processed prefix of a and the prefix of b ending at position j-1. For each character a[i], scan j from |b| down to 1. If a[i] equals b[j-1], set dp[j]=dp[j-1]+1; otherwise set dp[j]=0. Descending order preserves the previous row's diagonal dp[j-1]. Track the maximum value over all states. This differs from longest common subsequence because a mismatch resets the contiguous length rather than taking a maximum of earlier states.",
+      "complexity": {
+        "time": "O(|a| * |b|)",
+        "space": "O(|b|)"
+      },
+      "starterCode": {
+        "java": "static int longestCommonSubstring(String a, String b) { /* implement */ return 0; }",
+        "python": "def longest_common_substring(a, b):\n    pass",
+        "cpp": "int longestCommonSubstring(const string& a, const string& b) { /* implement */ return 0; }",
+        "javascript": "function longestCommonSubstring(a, b) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String a=sc.next(),b=sc.next();int[]dp=new int[b.length()+1];int best=0;for(int i=0;i<a.length();i++)for(int j=b.length();j>=1;j--){dp[j]=a.charAt(i)==b.charAt(j-1)?dp[j-1]+1:0;best=Math.max(best,dp[j]);}System.out.println(best);}}",
+        "python": "a,b=input().split();dp=[0]*(len(b)+1);best=0\nfor x in a:\n    for j in range(len(b),0,-1):\n        dp[j]=dp[j-1]+1 if x==b[j-1] else 0\n        best=max(best,dp[j])\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string a,b;cin>>a>>b;vector<int>dp(b.size()+1);int best=0;for(char x:a)for(int j=(int)b.size();j>=1;j--){dp[j]=x==b[j-1]?dp[j-1]+1:0;best=max(best,dp[j]);}cout<<best<<'\\n';}",
+        "javascript": "const [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const dp=Array(b.length+1).fill(0);let best=0;for(const x of a){for(let j=b.length;j>=1;j--){dp[j]=x===b[j-1]?dp[j-1]+1:0;best=Math.max(best,dp[j]);}}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abcdef zcdemf",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abcd xyz",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc abc",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "xabcdz yabcdw",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaa baaa",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "strings",
+        "dynamic-programming",
+        "longest-common-substring",
+        "contiguous-match"
+      ]
+    },
+    {
+      "id": "CDA-STR-0040",
+      "slug": "remove-adjacent-equal-character-pairs",
+      "title": "Remove Adjacent Equal Character Pairs",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase English string s, repeatedly remove any adjacent pair of equal characters until no such pair remains. The final result is independent of the order in which valid pairs are removed. Print the remaining string, or EMPTY if every character is removed.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the reduced string. Print EMPTY if the result is empty.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "abbaca",
+          "output": "ca",
+          "explanation": "Removing bb gives aaca; removing aa then leaves ca."
+        },
+        {
+          "input": "azxxzy",
+          "output": "ay",
+          "explanation": "Remove xx to obtain azzy, then remove zz to obtain ay."
+        }
+      ],
+      "hints": [
+        "A character cancels with the most recent remaining character when they are equal.",
+        "Use a stack: pop when the current character equals the top; otherwise push it."
+      ],
+      "editorial": "Process the string from left to right using a stack. For each character c, if the stack is non-empty and its top equals c, pop the top; otherwise push c. The stack always represents the fully reduced result of the prefix already processed. When a pair is removed, any newly adjacent equal characters become adjacent at the stack top and are handled naturally by later input characters. At the end, print the stack from bottom to top, or EMPTY when it is empty.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static String removeAdjacentEqualPairs(String s) { /* implement */ return \"\"; }",
+        "python": "def remove_adjacent_equal_pairs(s):\n    pass",
+        "cpp": "string removeAdjacentEqualPairs(const string& s) { /* implement */ return \"\"; }",
+        "javascript": "function removeAdjacentEqualPairs(s) { /* implement */ return ''; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();StringBuilder st=new StringBuilder();for(char c:s.toCharArray()){int n=st.length();if(n>0&&st.charAt(n-1)==c)st.deleteCharAt(n-1);else st.append(c);}System.out.println(st.length()==0?\"EMPTY\":st.toString());}}",
+        "python": "s=input().strip();st=[]\nfor c in s:\n    if st and st[-1]==c:st.pop()\n    else:st.append(c)\nprint(''.join(st) if st else 'EMPTY')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s,st;cin>>s;for(char c:s){if(!st.empty()&&st.back()==c)st.pop_back();else st.push_back(c);}cout<<(st.empty()?\"EMPTY\":st)<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const st=[];for(const c of s){if(st.length&&st[st.length-1]===c)st.pop();else st.push(c);}console.log(st.length?st.join(''):'EMPTY');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abbaca",
+          "output": "ca"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "azxxzy",
+          "output": "ay"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aabbcc",
+          "output": "EMPTY"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abba",
+          "output": "EMPTY"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcddcba",
+          "output": "EMPTY"
+        }
+      ],
+      "tags": [
+        "strings",
+        "stack",
+        "adjacent-cancellation",
+        "linear-scan"
+      ]
+    }
+  ]
+}
