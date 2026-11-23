@@ -412,7 +412,7 @@
         {
           "kind": "PUBLIC",
           "input": "5 2\n-5 -2 -3 -4 -1",
-          "output": "-3"
+          "output": "-5"
         },
         {
           "kind": "HIDDEN",
