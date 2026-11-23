@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 8,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -848,6 +848,210 @@
         "sequencePriority": 2,
         "prerequisites": [],
         "note": "Applies tree recursion and breadth-first traversal to path, ancestor, and level-based problems."
+      }
+    },
+    {
+      "id": "CDA-TB-0039",
+      "slug": "count-nodes-at-odd-depth",
+      "title": "Count Nodes at Odd Depths",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Count nodes whose depth from the root is odd. The root has depth zero.",
+      "input": "A level-order tree serialization: n followed by n tokens; # denotes a missing child.",
+      "output": "Print the number of nodes at odd depth.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization includes n tokens including # markers and describes a valid tree.",
+        "Node values are signed 32-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "2",
+          "explanation": "Nodes at depth one are counted."
+        },
+        {
+          "input": "5\n1 2 3 # 4",
+          "output": "1",
+          "explanation": "Only node 2 is at an odd depth."
+        }
+      ],
+      "hints": [
+        "Use BFS with depth information, or a recursive traversal that carries the current depth.",
+        "The root is at depth zero."
+      ],
+      "editorial": "Count nodes whose depth from the root is odd. The root has depth zero. Traverse every real node once and apply the stated depth/shape condition. Missing child markers are not nodes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(w) or O(h), depending on traversal"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node r){if(r==null)return 0;Queue<Object[]>q=new ArrayDeque<>();q.add(new Object[]{r,0});int c=0;while(!q.isEmpty()){Object[]a=q.remove();Node n=(Node)a[0];int d=(int)a[1];if((d&1)==1)c++;if(n.left!=null)q.add(new Object[]{n.left,d+1});if(n.right!=null)q.add(new Object[]{n.right,d+1});}return c;}",
+        "python": "from collections import deque\ndef solve(r):\n if not r:return 0\n q=deque([(r,0)]);c=0\n while q:\n  n,d=q.popleft();c+=d%2\n  if n.left:q.append((n.left,d+1))\n  if n.right:q.append((n.right,d+1))\n return c",
+        "cpp": "int solve(Node*r){if(!r)return 0;queue<pair<Node*,int>>q;q.push({r,0});int c=0;while(!q.empty()){auto [n,d]=q.front();q.pop();c+=d%2;if(n->left)q.push({n->left,d+1});if(n->right)q.push({n->right,d+1});}return c;}",
+        "javascript": "function solve(r){if(!r)return 0;let q=[[r,0]],h=0,c=0;while(h<q.length){let [n,d]=q[h++];c+=d%2;if(n.left)q.push([n.left,d+1]);if(n.right)q.push([n.right,d+1])}return c}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 # 4",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "odd-depth-count"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "odd-depth-count",
+          "level-traversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Builds breadth-first traversal confidence through level and shape predicates."
+      }
+    },
+    {
+      "id": "CDA-TB-0040",
+      "slug": "check-perfect-binary-tree",
+      "title": "Check Whether a Binary Tree Is Perfect",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "A perfect binary tree has every internal node with exactly two children and all leaves at the same depth. Determine whether the given tree is perfect.",
+      "input": "A level-order tree serialization: n followed by n tokens; # denotes a missing child.",
+      "output": "Print YES or NO.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization includes n tokens including # markers and describes a valid tree.",
+        "Node values are signed 32-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "YES",
+          "explanation": "Every internal node has two children and all leaves share depth two."
+        },
+        {
+          "input": "5\n1 2 3 4 #",
+          "output": "NO",
+          "explanation": "A missing child makes the tree non-perfect."
+        }
+      ],
+      "hints": [
+        "Use BFS with depth information, or a recursive traversal that carries the current depth.",
+        "The root is at depth zero."
+      ],
+      "editorial": "A perfect binary tree has every internal node with exactly two children and all leaves at the same depth. Determine whether the given tree is perfect. Traverse every real node once and apply the stated depth/shape condition. Missing child markers are not nodes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(w) or O(h), depending on traversal"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int leafDepth=-1;static boolean dfs(Node n,int d){if(n==null)return true;if(n.left==null&&n.right==null){if(leafDepth<0)leafDepth=d;return leafDepth==d;}if(n.left==null||n.right==null)return false;return dfs(n.left,d+1)&&dfs(n.right,d+1);}static boolean solve(Node r){leafDepth=-1;return dfs(r,0);}",
+        "python": "def solve(r):\n target=[None]\n def dfs(n,d):\n  if not n:return True\n  if n.left is None and n.right is None:\n   if target[0] is None:target[0]=d\n   return target[0]==d\n  if n.left is None or n.right is None:return False\n  return dfs(n.left,d+1) and dfs(n.right,d+1)\n return dfs(r,0)",
+        "cpp": "bool solve(Node*r){int target=-1;function<bool(Node*,int)>dfs=[&](Node*n,int d){if(!n)return true;if(!n->left&&!n->right){if(target<0)target=d;return target==d;}if(!n->left||!n->right)return false;return dfs(n->left,d+1)&&dfs(n->right,d+1);};return dfs(r,0);}",
+        "javascript": "function solve(r){let target=-1;function dfs(n,d){if(!n)return true;if(!n.left&&!n.right){if(target<0)target=d;return target===d}if(!n.left||!n.right)return false;return dfs(n.left,d+1)&&dfs(n.right,d+1)}return dfs(r,0)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 #",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n8",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "tree",
+        "perfect-tree"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "perfect-tree",
+          "level-traversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Builds breadth-first traversal confidence through level and shape predicates."
       }
     }
   ]
