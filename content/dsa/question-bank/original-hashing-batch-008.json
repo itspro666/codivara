@@ -530,7 +530,7 @@
         {
           "kind": "HIDDEN",
           "input": "5 1\n3 2 3 4 4",
-          "output": "2 4"
+          "output": "2"
         }
       ],
       "tags": [
