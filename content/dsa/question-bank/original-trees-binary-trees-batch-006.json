@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 9,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -942,6 +942,109 @@
         "sequencePriority": 3,
         "prerequisites": [],
         "note": "Combines tree aggregation, graph-like parent traversal, and path reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0060",
+      "slug": "vertical-sum-binary-tree",
+      "title": "Vertical Sum of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "For each horizontal-distance column, compute the sum of all node values in that column. The root has horizontal distance zero; left edges decrease it and right edges increase it.",
+      "input": "A level-order serialization: n followed by n tokens; # denotes null.",
+      "output": "Print one sum per column from leftmost to rightmost.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "Node values are signed 32-bit integers; column sums fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 12 3 7",
+          "explanation": "Columns -2,-1,0,1,2 contain sums 4,2,1+5+6,3,7."
+        },
+        {
+          "input": "5\n1 2 3 # 4",
+          "output": "2 5 3",
+          "explanation": "The middle column contains root 1 and node 4."
+        }
+      ],
+      "hints": [
+        "Carry a horizontal distance with each node in BFS.",
+        "Accumulate node values in an ordered map keyed by column."
+      ],
+      "editorial": "Run BFS with (node,column) pairs. Add each node value to the sum for its column; enqueue the left child at column-1 and right child at column+1. Emit the map's values by ascending column.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static List<Long> solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // vector<long long> solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static List<Long> solve(Node r){TreeMap<Integer,Long>m=new TreeMap<>();if(r==null)return new ArrayList<>();Queue<Object[]>q=new ArrayDeque<>();q.add(new Object[]{r,0});while(!q.isEmpty()){Object[]a=q.remove();Node n=(Node)a[0];int c=(int)a[1];m.put(c,m.getOrDefault(c,0L)+n.val);if(n.left!=null)q.add(new Object[]{n.left,c-1});if(n.right!=null)q.add(new Object[]{n.right,c+1});}return new ArrayList<>(m.values());}",
+        "python": "from collections import deque,defaultdict\ndef solve(r):\n if not r:return []\n m=defaultdict(int);q=deque([(r,0)])\n while q:\n  n,c=q.popleft();m[c]+=n.val\n  if n.left:q.append((n.left,c-1))\n  if n.right:q.append((n.right,c+1))\n return [m[c] for c in sorted(m)]",
+        "cpp": "vector<long long> solve(Node*r){map<int,long long>m;if(!r)return {};queue<pair<Node*,int>>q;q.push({r,0});while(!q.empty()){auto [n,c]=q.front();q.pop();m[c]+=n->val;if(n->left)q.push({n->left,c-1});if(n->right)q.push({n->right,c+1});}vector<long long>o;for(auto e:m)o.push_back(e.second);return o;}",
+        "javascript": "function solve(r){if(!r)return [];let m=new Map(),q=[[r,0]],h=0;while(h<q.length){let [n,c]=q[h++];m.set(c,(m.get(c)||0)+n.val);if(n.left)q.push([n.left,c-1]);if(n.right)q.push([n.right,c+1])}return [...m.keys()].sort((a,b)=>a-b).map(c=>m.get(c))}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 12 3 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 # 4",
+          "output": "2 5 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-5",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 4 6",
+          "output": "4 2 6"
+        }
+      ],
+      "tags": [
+        "tree",
+        "vertical-sum",
+        "horizontal-distance"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "horizontal-distance",
+          "ordered-aggregation",
+          "bfs"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Extends horizontal-distance grouping from vertical traversal to ordered aggregation."
       }
     }
   ]
