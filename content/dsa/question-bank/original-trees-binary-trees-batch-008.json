@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 9,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -273,7 +273,7 @@
       },
       "referenceSolutions": {
         "java": "static long[] dp(Node n){if(n==null)return new long[]{0,0};long[]l=dp(n.left),r=dp(n.right);return new long[]{n.val+l[1]+r[1],Math.max(l[0],l[1])+Math.max(r[0],r[1])};}static long solve(Node r){long[]d=dp(r);return Math.max(0,Math.max(d[0],d[1]));}",
-        "python": "def solve(r):\n def dp(n):\n  if not n:return (0,0)\n  l=dp(n.left);rr=dp(n.right)\n  return n.val+l[1]+rr[1],max(l)*0+max(l)+max(rr)\n return max(0,*dp(r))",
+        "python": "def solve(r):\n def dp(n):\n  if not n:return (0,0)\n  l=dp(n.left);rr=dp(n.right)\n  return n.val+l[1]+rr[1],max(l)+max(rr)\n return max(0,*dp(r))",
         "cpp": "pair<long long,long long> dp(Node*n){if(!n)return {0,0};auto l=dp(n->left),r=dp(n->right);return {n->val+l.second+r.second,max(l.first,l.second)+max(r.first,r.second)};}long long solve(Node*r){auto d=dp(r);return max(0LL,max(d.first,d.second));}",
         "javascript": "function solve(r){function dp(n){if(!n)return [0,0];let l=dp(n.left),rr=dp(n.right);return [n.val+l[1]+rr[1],Math.max(...l)+Math.max(...rr)]}return Math.max(0,...dp(r))}"
       },
@@ -451,8 +451,8 @@
       "examples": [
         {
           "input": "7\n1 2 3 4 5 6 7\n2 2",
-          "output": "1 6 7",
-          "explanation": "From node 2, nodes 1, 6 and 7 are two edges away in this BFS neighbor order."
+          "output": "3",
+          "explanation": "At distance two from node 2, only node 3 is reachable: 2 -> 1 -> 3."
         },
         {
           "input": "7\n1 2 3 4 5 6 7\n1 1",
@@ -485,7 +485,7 @@
         {
           "kind": "PUBLIC",
           "input": "7\n1 2 3 4 5 6 7\n2 2",
-          "output": "1 6 7"
+          "output": "3"
         },
         {
           "kind": "PUBLIC",
@@ -859,8 +859,8 @@
       "examples": [
         {
           "input": "7\n1 2 3 4 5 6 7",
-          "output": "1 2 5",
-          "explanation": "The left branch sum ties the right branch here? The right branch 1+3+7=11; left 1+2+5=8, so right path should win."
+          "output": "1 3 7",
+          "explanation": "The best root-to-leaf route is 1 -> 3 -> 7 with sum 11, which exceeds the best left route sum 8."
         },
         {
           "input": "5\n-10 9 20 # # 15 7",
@@ -884,16 +884,16 @@
         "javascript": "// Node shape: { val, left, right }; function solve(root)"
       },
       "referenceSolutions": {
-        "java": "static long down(Node n){if(n.left==null&&n.right==null)return n.val;if(n.left==null)return n.val+down(n.right);if(n.right==null)return n.val+down(n.left);return n.val+Math.max(down(n.left),down(n.right));}static List<Integer> solve(Node r){List<Integer>o=new ArrayList<>();Node n=r;while(n!=null){o.add(n.val);if(n.left==null)n=n.right;else if(n.right==null)n=n.left;else n=down(n.left)>=down(n.right)?n.left:n.right;}return o;}",
-        "python": "def solve(r):\n def d(n):\n  if n.left is None and n.right is None:return n.val\n  if n.left is None:return n.val+d(n.right)\n  if n.right is None:return n.val+d(n.left)\n  return n.val+max(d(n.left),d(n.right))\n o=[];n=r\n while n:\n  o.append(n.val)\n  if n.left is None:n=n.right\n  elif n.right is None:n=n.left\n  else:n=n.left if d(n.left)>=d(n.right) else n.right\n return o",
-        "cpp": "vector<int> solve(Node*r){function<long long(Node*)>d=[&](Node*n){if(!n->left&&!n->right)return (long long)n->val;if(!n->left)return n->val+d(n->right);if(!n->right)return n->val+d(n->left);return n->val+max(d(n->left),d(n->right));};vector<int>o;for(Node*n=r;n;){o.push_back(n->val);if(!n->left)n=n->right;else if(!n->right)n=n->left;else n=d(n->left)>=d(n->right)?n->left:n->right;}return o;}",
-        "javascript": "function solve(r){function d(n){if(!n.left&&!n.right)return n.val;if(!n.left)return n.val+d(n.right);if(!n.right)return n.val+d(n.left);return n.val+Math.max(d(n.left),d(n.right))}let o=[],n=r;while(n){o.push(n.val);if(!n.left)n=n.right;else if(!n.right)n=n.left;else n=d(n.left)>=d(n.right)?n.left:n.right}return o}"
+        "java": "static List<Integer> solve(Node r){Map<Node,Long>m=new HashMap<>();down(r,m);List<Integer>o=new ArrayList<>();Node n=r;while(n!=null){o.add(n.val);if(n.left==null)n=n.right;else if(n.right==null)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right;}return o;}static long down(Node n,Map<Node,Long>m){if(n==null)return Long.MIN_VALUE/4;if(n.left==null&&n.right==null)return n.val;long z;if(n.left==null)z=n.val+down(n.right,m);else if(n.right==null)z=n.val+down(n.left,m);else z=n.val+Math.max(down(n.left,m),down(n.right,m));m.put(n,z);return z;}",
+        "python": "def solve(r):\n memo={}\n def down(n):\n  if n is None:return float('-inf')\n  if n.left is None and n.right is None:return n.val\n  if n.left is None:z=n.val+down(n.right)\n  elif n.right is None:z=n.val+down(n.left)\n  else:z=n.val+max(down(n.left),down(n.right))\n  memo[n]=z;return z\n down(r);o=[];n=r\n while n:\n  o.append(n.val)\n  if n.left is None:n=n.right\n  elif n.right is None:n=n.left\n  else:n=n.left if down_cached(n.left)>=down_cached(n.right) else n.right\n return o\ndef down_cached(n):\n if n is None:return float('-inf')\n if n.left is None and n.right is None:return n.val\n return memo[n]",
+        "cpp": "vector<int> solve(Node*r){unordered_map<Node*,long long>m;function<long long(Node*)>d=[&](Node*n){if(!n)return LLONG_MIN/4;if(!n->left&&!n->right)return (long long)n->val;long long z;if(!n->left)z=n->val+d(n->right);else if(!n->right)z=n->val+d(n->left);else z=n->val+max(d(n->left),d(n->right));m[n]=z;return z;};d(r);vector<int>o;for(Node*n=r;n;){o.push_back(n->val);if(!n->left)n=n->right;else if(!n->right)n=n->left;else n=m[n->left]>=m[n->right]?n->left:n->right;}return o;}",
+        "javascript": "function solve(r){let m=new Map();function d(n){if(!n)return -Infinity;if(!n.left&&!n.right)return n.val;let z=!n.left?n.val+d(n.right):!n.right?n.val+d(n.left):n.val+Math.max(d(n.left),d(n.right));m.set(n,z);return z}d(r);let o=[],n=r;while(n){o.push(n.val);if(!n.left)n=n.right;else if(!n.right)n=n.left;else n=m.get(n.left)>=m.get(n.right)?n.left:n.right}return o}"
       },
       "tests": [
         {
           "kind": "PUBLIC",
           "input": "7\n1 2 3 4 5 6 7",
-          "output": "1 2 5"
+          "output": "1 3 7"
         },
         {
           "kind": "PUBLIC",
@@ -942,6 +942,108 @@
         "sequencePriority": 2,
         "prerequisites": [],
         "note": "Introduces distance queries and advanced tree dynamic programming with explicit state definitions."
+      }
+    },
+    {
+      "id": "CDA-TB-0080",
+      "slug": "sum-nodes-at-depth-k",
+      "title": "Sum All Nodes at a Given Depth",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Compute the sum of all node values whose depth from the root equals k. The root has depth zero.",
+      "input": "A level-order serialization followed by non-negative integer k.",
+      "output": "Print the sum at depth k, or zero when the tree has no such level.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "Node values are signed 32-bit integers; the level sum fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n2",
+          "output": "22",
+          "explanation": "The deepest level values 4,5,6,7 sum to 22."
+        },
+        {
+          "input": "5\n1 2 3 # 4\n1",
+          "output": "5",
+          "explanation": "The nodes at depth one are 2 and 3; their sum is 5."
+        }
+      ],
+      "hints": [
+        "Run BFS by levels and stop once level k is reached.",
+        "Sum only the nodes present in the requested level."
+      ],
+      "editorial": "Use a queue and process a fixed number of nodes for each level. When the current zero-based level equals k, sum the queue's current nodes and return. If BFS finishes first, return zero.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(w)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static long solve(Node root, int k)",
+        "python": "class Node: val, left, right  # def solve(root,k)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // long long solve(Node*, int)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root,k)"
+      },
+      "referenceSolutions": {
+        "java": "static long solve(Node r,int k){if(r==null)return 0;Queue<Node>q=new ArrayDeque<>();q.add(r);for(int d=0;!q.isEmpty();d++){int z=q.size();long s=0;for(int i=0;i<z;i++){Node n=q.remove();if(d==k)s+=n.val;if(n.left!=null)q.add(n.left);if(n.right!=null)q.add(n.right);}if(d==k)return s;}return 0;}",
+        "python": "from collections import deque\ndef solve(r,k):\n if not r:return 0\n q=deque([r]);d=0\n while q:\n  z=len(q);s=0\n  for _ in range(z):\n   n=q.popleft()\n   if d==k:s+=n.val\n   if n.left:q.append(n.left)\n   if n.right:q.append(n.right)\n  if d==k:return s\n  d+=1\n return 0",
+        "cpp": "long long solve(Node*r,int k){if(!r)return 0;queue<Node*>q;q.push(r);for(int d=0;!q.empty();d++){int z=q.size();long long s=0;while(z--){auto n=q.front();q.pop();if(d==k)s+=n->val;if(n->left)q.push(n->left);if(n->right)q.push(n->right);}if(d==k)return s;}return 0;}",
+        "javascript": "function solve(r,k){if(!r)return 0;let q=[r],h=0,d=0;while(h<q.length){let z=q.length-h,s=0;for(let i=0;i<z;i++){let n=q[h++];if(d===k)s+=n.val;if(n.left)q.push(n.left);if(n.right)q.push(n.right)}if(d===k)return s;d++}return 0}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7\n2",
+          "output": "22"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 # 4\n1",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-5\n0",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3\n4",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "tree",
+        "level-sum",
+        "depth-query"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bfs-levels",
+          "depth-query"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Builds a simple level-scoped aggregate on top of breadth-first traversal."
       }
     }
   ]
