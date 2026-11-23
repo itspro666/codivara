@@ -457,9 +457,9 @@
           "explanation": "a can map to red and b can map to blue."
         },
         {
-          "input": "ab ab",
+          "input": "ab aa",
           "output": "NO",
-          "explanation": "Both pattern symbols would need to map to the same substring, which violates the distinct-mapping rule."
+          "explanation": "Each pattern symbol would need to map to the same one-character substring, but distinct pattern symbols must have distinct mappings."
         }
       ],
       "hints": [
@@ -491,7 +491,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "ab ab",
+          "input": "ab aa",
           "output": "NO"
         },
         {
@@ -611,7 +611,7 @@
         {
           "kind": "HIDDEN",
           "input": "2[a3[b2[c]]]",
-          "output": "abccbccbabccbccbc"
+          "output": "abccbccbccabccbccbcc"
         }
       ],
       "tags": [
