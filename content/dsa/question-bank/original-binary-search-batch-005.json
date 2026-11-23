@@ -480,7 +480,7 @@
         {
           "input": "4 2\n-5 -2 -3 -4",
           "output": "-2.50",
-          "explanation": "The best qualifying segment is the single? Length at least two; pair [-5,-2] averages -3.5, [-2,-3] -2.5, [-3,-4] -3.5, and longer averages are no better."
+          "explanation": "Among all contiguous subarrays of length at least two, [-2,-3] has the greatest average, -2.50."
         }
       ],
       "hints": [
