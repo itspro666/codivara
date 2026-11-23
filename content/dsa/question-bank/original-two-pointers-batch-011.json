@@ -112,7 +112,7 @@
         "strict-monotonicity"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -218,7 +218,7 @@
         "maximum-index-distance"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": "ADVANCED",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
