@@ -87,7 +87,7 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "3\n1 2 3\n2 3",
+          "input": "5\n1 2 3 4 #\n4 3",
           "output": "1"
         },
         {
@@ -396,8 +396,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "1\n9\n9",
-          "output": "0"
+          "input": "5\n1 2 3 # 4\n1",
+          "output": "2"
         },
         {
           "kind": "HIDDEN",
