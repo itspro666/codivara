@@ -49,8 +49,8 @@
       "examples": [
         {
           "input": "5 6\n4 2 2 6 4",
-          "output": "3",
-          "explanation": "Pairs (4,2) at two positions and (2,4) at two positions are counted; total three index pairs."
+          "output": "4",
+          "explanation": "Each of the two occurrences of 2 pairs with each of the two occurrences of 4, giving four pairs."
         },
         {
           "input": "4 0\n7 7 1 1",
@@ -83,7 +83,7 @@
         {
           "kind": "PUBLIC",
           "input": "5 6\n4 2 2 6 4",
-          "output": "3"
+          "output": "4"
         },
         {
           "kind": "PUBLIC",
@@ -92,17 +92,17 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "0 1\n",
+          "input": "0 0\n",
           "output": "0"
         },
         {
           "kind": "HIDDEN",
-          "input": "5 6\n4 2 2 6 4",
+          "input": "3 0\n1 1 1",
           "output": "3"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 0\n7 7 1 1",
+          "input": "4 7\n1 2 4 5",
           "output": "2"
         }
       ],
@@ -162,8 +162,8 @@
         },
         {
           "input": "4 4\n-1 1 3 5",
-          "output": "2",
-          "explanation": "Normalized remainders are 3,1,3,1, giving two cross-class pairs."
+          "output": "4",
+          "explanation": "There are two values with remainder three and two with remainder one, producing four cross-class pairs."
         }
       ],
       "hints": [
@@ -196,7 +196,7 @@
         {
           "kind": "PUBLIC",
           "input": "4 4\n-1 1 3 5",
-          "output": "2"
+          "output": "4"
         },
         {
           "kind": "HIDDEN",
@@ -205,12 +205,12 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "5 3\n1 2 3 4 5",
+          "input": "3 3\n1 2 3",
           "output": "4"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 4\n-1 1 3 5",
+          "input": "4 2\n1 1 1 1",
           "output": "2"
         }
       ],
@@ -311,12 +311,12 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "7 2\n1 1 2 2 2 3 3",
+          "input": "4 2\n1 1 2 2",
           "output": "2"
         },
         {
           "kind": "HIDDEN",
-          "input": "5 1\n4 4 5 6 6",
+          "input": "3 1\n7 7 7",
           "output": "1"
         }
       ],
@@ -412,17 +412,17 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "0 1\n",
-          "output": "0"
+          "input": "0 0\n\n",
+          "output": "3"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 3\n1 2 2 3\n3 4 4",
+          "input": "3 2\n1 1 2\n2 3",
           "output": "4"
         },
         {
           "kind": "HIDDEN",
-          "input": "0 2\n\n-1 -1",
+          "input": "2 2\n-1 -1\n0 0",
           "output": "1"
         }
       ],
@@ -524,12 +524,12 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "7 2\n1 1 2 2 2 3 3",
+          "input": "4 2\n1 1 2 2",
           "output": "1 3"
         },
         {
           "kind": "HIDDEN",
-          "input": "4 3\n5 5 6 7",
+          "input": "5 1\n3 2 3 4 4",
           "output": "NONE"
         }
       ],
