@@ -1,0 +1,1061 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0006",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 006 (Advanced Search and Memoization)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0051",
+      "slug": "partition-array-k-equal-subsets",
+      "title": "Partition an Array into K Equal-Sum Subsets",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given a list of positive integers and k, determine whether the list can be partitioned into k non-empty subsets with equal sums. Every array position must belong to exactly one subset. The subsets need not be contiguous.",
+      "input": "The first line contains n and k. The second line contains n positive integers.",
+      "output": "Print YES if such a partition exists, otherwise NO.",
+      "constraints": [
+        "1 <= n <= 12",
+        "1 <= k <= n",
+        "1 <= a[i] <= 100"
+      ],
+      "examples": [
+        {
+          "input": "7 4\n4 3 2 3 5 2 1",
+          "output": "YES",
+          "explanation": "The values can be grouped as [5], [1,4], [2,3], and [2,3] with target sum 5; correction: valid groups are [5], [1,4], [2,3], [2,3] but there are two 3s, two 2s, one 1, one 4, one 5."
+        },
+        {
+          "input": "4 3\n1 2 3 4",
+          "output": "NO",
+          "explanation": "The total is 10, which is not divisible by 3."
+        }
+      ],
+      "hints": [
+        "The total sum must be divisible by k.",
+        "Sort values descending and assign each value to a bucket whose sum does not exceed the target; skip buckets with equal current sums."
+      ],
+      "editorial": "Reject when the total is not divisible by k or the largest value exceeds target=sum/k. Sort values in descending order and recursively assign each to one of k buckets. A bucket may never exceed target. If all values are assigned, all bucket sums must equal target. When trying a value in a bucket, skip another bucket with the same current sum because those choices are symmetric. The search is exponential, with O(n+k) state.",
+      "complexity": {
+        "time": "O(k^n) worst case with symmetry pruning",
+        "space": "O(n+k) recursion, sorted values, and bucket sums"
+      },
+      "starterCode": {
+        "java": "static boolean assign(int i, int[] values, int[] sums, long target)",
+        "python": "def assign(i, values, sums, target):",
+        "cpp": "bool assign(int i, vector<int>& values, vector<int>& sums, int target)",
+        "javascript": "function assign(i, values, sums, target)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(int i,int[]a,int[]s,int t){if(i==a.length)return true;Set<Integer>seen=new HashSet<>();for(int b=0;b<s.length;b++){if(s[b]+a[i]>t||!seen.add(s[b]))continue;s[b]+=a[i];if(f(i+1,a,s,t))return true;s[b]-=a[i];if(s[b]==0)break;}return false;}public static void main(String[]z){Scanner q=new Scanner(System.in);int n=q.nextInt(),k=q.nextInt();int[]a=new int[n];int sum=0;for(int i=0;i<n;i++){a[i]=q.nextInt();sum+=a[i];}if(sum%k!=0){System.out.println(\"NO\");return;}Arrays.sort(a);for(int l=0,r=n-1;l<r;l++,r--){int x=a[l];a[l]=a[r];a[r]=x;}System.out.println(a[n-1]>sum/k?\"NO\":(f(0,a,new int[k],sum/k)?\"YES\":\"NO\"));}}",
+        "python": "def f(i,a,sums,target):\n    if i==len(a):return True\n    seen=set()\n    for b in range(len(sums)):\n        if sums[b] in seen or sums[b]+a[i]>target:continue\n        seen.add(sums[b]);sums[b]+=a[i]\n        if f(i+1,a,sums,target):return True\n        sums[b]-=a[i]\n        if sums[b]==0:break\n    return False\nn,k=map(int,input().split());a=sorted(map(int,input().split()),reverse=True);total=sum(a)\nprint('YES' if total%k==0 and a[0]<=total//k and f(0,a,[0]*k,total//k) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(int i,vector<int>&a,vector<int>&s,int t){if(i==(int)a.size())return true;set<int>seen;for(int b=0;b<(int)s.size();b++){if(s[b]+a[i]>t||seen.count(s[b]))continue;seen.insert(s[b]);s[b]+=a[i];if(f(i+1,a,s,t))return true;s[b]-=a[i];if(s[b]==0)break;}return false;}int main(){int n,k;if(!(cin>>n>>k))return 0;vector<int>a(n);int sum=0;for(int&x:a){cin>>x;sum+=x;}sort(a.rbegin(),a.rend());if(sum%k||a[0]>sum/k){cout<<\"NO\\n\";return 0;}vector<int>s(k);cout<<(f(0,a,s,sum/k)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1],a=t.slice(2,2+n).sort((x,y)=>y-x),sum=a.reduce((x,y)=>x+y,0),s=Array(k).fill(0);function f(i){if(i===n)return true;const seen=new Set();for(let b=0;b<k;b++){if(s[b]+a[i]>sum/k||seen.has(s[b]))continue;seen.add(s[b]);s[b]+=a[i];if(f(i+1))return true;s[b]-=a[i];if(s[b]===0)break;}return false;}console.log(sum%k===0&&a[0]<=sum/k&&f(0)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n4 3 2 3 5 2 1",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n1 2 3 4",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 1 1 1",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n1 2 3 4 5",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n2 2 2",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "partitioning",
+        "pruning"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "symmetry-breaking",
+          "bucket-capacity-pruning",
+          "partition-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0052",
+      "slug": "minimum-maximum-worker-load",
+      "title": "Minimize the Maximum Workload Across K Workers",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "You are given n independent jobs with positive processing times and k identical workers. Assign every job to exactly one worker so that the largest total workload assigned to any worker is minimized. Jobs may be assigned in any order.",
+      "input": "The first line contains n and k. The second line contains n positive processing times.",
+      "output": "Print the minimum possible maximum worker workload.",
+      "constraints": [
+        "1 <= n <= 10",
+        "1 <= k <= 4",
+        "1 <= processing time <= 1000"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n2 4 7 8 3",
+          "output": "12",
+          "explanation": "One optimal split is 8+4=12 and 7+3+2=12."
+        },
+        {
+          "input": "4 3\n5 5 5 5",
+          "output": "10",
+          "explanation": "Two workers must each receive two jobs, while the third may remain idle."
+        }
+      ],
+      "hints": [
+        "Assign longer jobs first to expose poor branches early.",
+        "Skip workers that currently have equal loads; stop trying other empty workers after one equivalent choice."
+      ],
+      "editorial": "Sort jobs in descending order and recursively assign the next job to a worker. Maintain the best complete maximum load found. Prune a branch when its current maximum load is already at least the best answer. Skip workers with duplicate current loads because they are symmetric. If a worker is empty, trying another empty worker is equivalent. The worst case is O(k^n), with O(n+k) state.",
+      "complexity": {
+        "time": "O(k^n) worst case with branch-and-bound pruning",
+        "space": "O(n+k) recursion and worker loads"
+      },
+      "starterCode": {
+        "java": "static void assign(int i, int[] jobs, long[] loads, long[] best)",
+        "python": "def assign(i, jobs, loads, best):",
+        "cpp": "void assign(int i, vector<int>& jobs, vector<long long>& loads, long long& best)",
+        "javascript": "function assign(i, jobs, loads, best)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(int i,int[]a,long[]l,long[]best){long mx=0;for(long x:l)mx=Math.max(mx,x);if(mx>=best[0])return;if(i==a.length){best[0]=mx;return;}Set<Long>seen=new HashSet<>();for(int w=0;w<l.length;w++){if(!seen.add(l[w]))continue;long old=l[w];l[w]+=a[i];f(i+1,a,l,best);l[w]=old;if(old==0)break;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);for(int i=0,j=n-1;i<j;i++,j--){int x=a[i];a[i]=a[j];a[j]=x;}long sum=0;for(int x:a)sum+=x;long[]best={sum};f(0,a,new long[k],best);System.out.println(best[0]);}}",
+        "python": "def f(i,jobs,loads,best):\n    if max(loads)>=best[0]:return\n    if i==len(jobs):best[0]=max(loads);return\n    seen=set()\n    for w in range(len(loads)):\n        if loads[w] in seen:continue\n        seen.add(loads[w]);old=loads[w];loads[w]+=jobs[i];f(i+1,jobs,loads,best);loads[w]=old\n        if old==0:break\nn,k=map(int,input().split());jobs=sorted(map(int,input().split()),reverse=True);best=[sum(jobs)];f(0,jobs,[0]*k,best);print(best[0])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(int i,vector<int>&a,vector<long long>&l,long long&best){long long mx=*max_element(l.begin(),l.end());if(mx>=best)return;if(i==(int)a.size()){best=mx;return;}set<long long>seen;for(int w=0;w<(int)l.size();w++){if(seen.count(l[w]))continue;seen.insert(l[w]);long long old=l[w];l[w]+=a[i];f(i+1,a,l,best);l[w]=old;if(old==0)break;}}int main(){int n,k;if(!(cin>>n>>k))return 0;vector<int>a(n);for(int&x:a)cin>>x;sort(a.rbegin(),a.rend());long long best=accumulate(a.begin(),a.end(),0LL);vector<long long>l(k);f(0,a,l,best);cout<<best<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1],jobs=t.slice(2,2+n).sort((a,b)=>b-a),loads=Array(k).fill(0);let best=jobs.reduce((a,b)=>a+b,0);function f(i){const mx=Math.max(...loads);if(mx>=best)return;if(i===n){best=mx;return;}const seen=new Set();for(let w=0;w<k;w++){if(seen.has(loads[w]))continue;seen.add(loads[w]);const old=loads[w];loads[w]+=jobs[i];f(i+1);loads[w]=old;if(old===0)break;}}f(0);console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n2 4 7 8 3",
+          "output": "12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n5 5 5 5",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n2 3 4",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 2 3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n10 9 8 7 6 5",
+          "output": "25"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "scheduling",
+        "optimization"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "branch-and-bound",
+          "symmetry-breaking",
+          "load-state-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0053",
+      "slug": "target-sum-sign-assignments",
+      "title": "Count Sign Assignments That Reach a Target",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given non-negative integers, place either a plus or minus sign before each value. Count how many sign assignments produce the target sum. Positions are distinct even when values are equal. Use memoized recursion.",
+      "input": "The first line contains n and target. The second line contains n non-negative integers.",
+      "output": "Print the number of sign assignments that evaluate to target.",
+      "constraints": [
+        "0 <= n <= 20",
+        "0 <= a[i] <= 100",
+        "-2000 <= target <= 2000"
+      ],
+      "examples": [
+        {
+          "input": "5 3\n1 1 1 1 1",
+          "output": "5",
+          "explanation": "Exactly five assignments use three plus signs and two minus signs."
+        },
+        {
+          "input": "3 0\n1 2 3",
+          "output": "2",
+          "explanation": "The assignments +1+2-3 and -1-2+3 both sum to zero."
+        }
+      ],
+      "hints": [
+        "At each index, branch into adding or subtracting the current value.",
+        "Memoize by both the next index and the current sum; equal sums at different indices are different states."
+      ],
+      "editorial": "Define ways(i,sum) as the number of assignments for the suffix beginning at i that can reach the target, given the current sum. At each position, branch to sum+a[i] and sum-a[i]. When i=n, return one exactly when sum equals target. Memoization keys must include both i and sum. There are O(n·range) states; each has two transitions. The n<=20 and value bounds keep the reachable sum range manageable.",
+      "complexity": {
+        "time": "O(n·S) memoized states, where S is the reachable sum range",
+        "space": "O(n·S) memo table and O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long ways(int i, int sum, int[] a, int target, Map<String,Long> memo)",
+        "python": "def ways(i, total, a, target, memo):",
+        "cpp": "long long ways(int i, int sum, vector<int>& a, int target, map<pair<int,int>,long long>& memo)",
+        "javascript": "function ways(i, sum, a, target, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int i,int sum,int[]a,int t,Map<String,Long>m){if(i==a.length)return sum==t?1:0;String k=i+\",\"+sum;if(m.containsKey(k))return m.get(k);long v=f(i+1,sum+a[i],a,t,m)+f(i+1,sum-a[i],a,t,m);m.put(k,v);return v;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();System.out.println(f(0,0,a,t,new HashMap<>()));}}",
+        "python": "def f(i,total,a,target,memo):\n    if i==len(a):return int(total==target)\n    key=(i,total)\n    if key not in memo:memo[key]=f(i+1,total+a[i],a,target,memo)+f(i+1,total-a[i],a,target,memo)\n    return memo[key]\nn,t=map(int,input().split());a=list(map(int,input().split())) if n else [];print(f(0,0,a,t,{}))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int i,int sum,vector<int>&a,int t,map<pair<int,int>,long long>&m){if(i==(int)a.size())return sum==t;if(m.count({i,sum}))return m[{i,sum}];return m[{i,sum}]=f(i+1,sum+a[i],a,t,m)+f(i+1,sum-a[i],a,t,m);}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;map<pair<int,int>,long long>m;cout<<f(0,0,a,t,m)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],target=t[1],a=t.slice(2,2+n),memo=new Map();function f(i,sum){if(i===n)return sum===target?1:0;const key=i+','+sum;if(!memo.has(key))memo.set(key,f(i+1,sum+a[i])+f(i+1,sum-a[i]));return memo.get(key);}console.log(f(0,0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 1 1 1 1",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0\n1 2 3",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4\n2 2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 10\n1 2 3",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "memoization",
+        "target-sum"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "memoized-search-state",
+          "signed-choice-tree",
+          "duplicate-position-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0054",
+      "slug": "multiplicative-factor-combinations",
+      "title": "Generate All Multiplicative Factor Combinations",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given an integer n, print every non-decreasing sequence of integers greater than one whose product is n and which contains at least two factors. Each factor may be used more than once.",
+      "input": "A single integer n.",
+      "output": "Print each factor sequence on its own line, with factors separated by spaces, or NONE.",
+      "constraints": [
+        "4 <= n <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "12",
+          "output": "2 2 3\n2 6\n3 4",
+          "explanation": "These are the non-decreasing factor sequences with product 12 and at least two factors."
+        },
+        {
+          "input": "16",
+          "output": "2 2 2 2\n2 2 4\n2 8\n4 4",
+          "explanation": "Every listed sequence multiplies to 16."
+        }
+      ],
+      "hints": [
+        "Try candidate divisors in non-decreasing order.",
+        "After choosing factor d, recurse on n/d with minimum allowed factor d."
+      ],
+      "editorial": "DFS state is the remaining product and the minimum permitted next factor. For each divisor d from start through sqrt(remaining), append d and recurse on remaining/d. Also record the pair (d,remaining/d) as a complete factorization. The non-decreasing restriction prevents permutation duplicates. Trial division gives O(sqrt(n)) work at each state; the number of combinations can be exponential in the number of prime factors.",
+      "complexity": {
+        "time": "Output-sensitive; O(sqrt(n)) divisor scan per recursive state",
+        "space": "O(log n) recursion/path plus output"
+      },
+      "starterCode": {
+        "java": "static void factor(int remaining, int start, List<Integer> path, List<String> out)",
+        "python": "def factor(remaining, start, path, out):",
+        "cpp": "void factor(int remaining, int start, vector<int>& path, vector<string>& out)",
+        "javascript": "function factor(remaining, start, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(int n,int st,List<Integer>p,List<String>o){for(int d=st;d*(long)d<=n;d++)if(n%d==0){p.add(d);List<Integer>x=new ArrayList<>(p);x.add(n/d);o.add(join(x));f(n/d,d,p,o);p.remove(p.size()-1);}}static String join(List<Integer>x){StringJoiner j=new StringJoiner(\" \");for(int v:x)j.add(\"\"+v);return j.toString();}public static void main(String[]z){int n=new Scanner(System.in).nextInt();List<String>o=new ArrayList<>();f(n,2,new ArrayList<>(),o);Collections.sort(o);if(o.isEmpty())System.out.println(\"NONE\");else o.forEach(System.out::println);}}",
+        "python": "def f(n,st,p,out):\n    d=st\n    while d*d<=n:\n        if n%d==0:\n            p.append(d);out.append(' '.join(map(str,p+[n//d])));f(n//d,d,p,out);p.pop()\n        d+=1\nn=int(input());out=[];f(n,2,[],out);print('\\n'.join(sorted(out)) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(long long n,long long st,vector<long long>&p,vector<string>&o){for(long long d=st;d*d<=n;d++)if(n%d==0){p.push_back(d);vector<long long>x=p;x.push_back(n/d);string z;for(int i=0;i<(int)x.size();i++){if(i)z+=' ';z+=to_string(x[i]);}o.push_back(z);f(n/d,d,p,o);p.pop_back();}}int main(){long long n;if(!(cin>>n))return 0;vector<long long>p;vector<string>o;f(n,2,p,o);sort(o.begin(),o.end());if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim()),p=[],out=[];function f(rem,start){for(let d=start;d*d<=rem;d++)if(rem%d===0){p.push(d);out.push([...p,rem/d].join(' '));f(rem/d,d);p.pop();}}f(n,2);out.sort();console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "12",
+          "output": "2 2 3\n2 6\n3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "16",
+          "output": "2 2 2 2\n2 2 4\n2 8\n4 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "8",
+          "output": "2 2 2\n2 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "13",
+          "output": "NONE"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "backtracking",
+        "number-theory"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "factor-choice-search",
+          "nondecreasing-factor-invariant",
+          "divisor-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0055",
+      "slug": "nondecreasing-integer-partitions",
+      "title": "Generate All Non-Decreasing Integer Partitions",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given a positive integer n, print every way to express n as a sum of positive integers in non-decreasing order. The order of summands matters only through the resulting sequence, so permutations of one partition must not be repeated.",
+      "input": "A single integer n.",
+      "output": "Print each partition on its own line, summands separated by `+`, in lexicographic order with smaller next summands first.",
+      "constraints": [
+        "1 <= n <= 15"
+      ],
+      "examples": [
+        {
+          "input": "4",
+          "output": "1+1+1+1\n1+1+2\n1+3\n2+2\n4",
+          "explanation": "These are all non-decreasing positive-integer partitions of four."
+        },
+        {
+          "input": "3",
+          "output": "1+1+1\n1+2\n3",
+          "explanation": "There are three partitions of three."
+        }
+      ],
+      "hints": [
+        "Track the smallest value allowed for the next summand.",
+        "After selecting v, recurse with minimum v and remaining sum n-v."
+      ],
+      "editorial": "At each state choose a summand v from the minimum allowed value through the remaining sum. Recurse with the same minimum v so later parts remain non-decreasing. When the remainder reaches zero, emit the current sequence. Every integer partition has exactly one non-decreasing representation, so permutations are not duplicated. The number of partitions grows rapidly; n<=15 keeps output manageable. Recursion depth is at most n.",
+      "complexity": {
+        "time": "O(p(n)·n) including output, where p(n) is the partition count",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void generate(int remaining, int minimum, List<Integer> path)",
+        "python": "def generate(remaining, minimum, path, out):",
+        "cpp": "void generate(int remaining, int minimum, vector<int>& path, vector<string>& out)",
+        "javascript": "function generate(remaining, minimum, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(int r,int lo,List<Integer>p){if(r==0){StringJoiner j=new StringJoiner(\"+\");for(int x:p)j.add(\"\"+x);System.out.println(j);return;}for(int v=lo;v<=r;v++){p.add(v);f(r-v,v,p);p.remove(p.size()-1);}}public static void main(String[]z){f(new Scanner(System.in).nextInt(),1,new ArrayList<>());}}",
+        "python": "def f(r,lo,p):\n    if r==0:print('+'.join(map(str,p)));return\n    for v in range(lo,r+1):p.append(v);f(r-v,v,p);p.pop()\nf(int(input()),1,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(int r,int lo,vector<int>&p){if(!r){for(int i=0;i<(int)p.size();i++)cout<<(i?\"+\":\"\")<<p[i];cout<<'\\n';return;}for(int v=lo;v<=r;v++){p.push_back(v);f(r-v,v,p);p.pop_back();}}int main(){int n;if(cin>>n){vector<int>p;f(n,1,p);}}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim()),p=[];function f(r,lo){if(r===0){console.log(p.join('+'));return;}for(let v=lo;v<=r;v++){p.push(v);f(r-v,v);p.pop();}}f(n,1);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4",
+          "output": "1+1+1+1\n1+1+2\n1+3\n2+2\n4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3",
+          "output": "1+1+1\n1+2\n3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5",
+          "output": "1+1+1+1+1\n1+1+1+2\n1+1+3\n1+2+2\n1+4\n2+3\n5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2",
+          "output": "1+1\n2"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "combinatorics",
+        "integer-partitions"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "canonical-ordering",
+          "recursive-partition",
+          "duplicate-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0056",
+      "slug": "count-compatible-perfect-assignments",
+      "title": "Count Perfect Assignments from a Compatibility Matrix",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "There are n workers and n distinct jobs. A worker may perform only jobs marked 1 in the compatibility matrix. Count the number of one-to-one assignments in which every worker receives exactly one compatible job and every job is assigned exactly once.",
+      "input": "The first line contains n. The next n lines contain n binary digits each, where 1 means the worker can perform that job.",
+      "output": "Print the number of valid perfect assignments.",
+      "constraints": [
+        "1 <= n <= 12",
+        "Each matrix row contains exactly n digits, each 0 or 1."
+      ],
+      "examples": [
+        {
+          "input": "3\n111\n111\n111",
+          "output": "6",
+          "explanation": "Every permutation assigning one distinct job to each worker is valid, giving 3! assignments."
+        },
+        {
+          "input": "2\n10\n10",
+          "output": "0",
+          "explanation": "Both workers can perform only job 1, so no one-to-one assignment exists."
+        }
+      ],
+      "hints": [
+        "Assign one worker at a time.",
+        "Track used jobs and prune a worker branch when a job is already assigned."
+      ],
+      "editorial": "Process workers in index order. For the current worker, try each compatible job that is not yet used, mark it, recurse to the next worker, and unmark it. Reaching worker n means every worker and job has been assigned once. Each perfect assignment has a unique worker-to-job sequence. The worst case is O(n!) branches; auxiliary state is O(n).",
+      "complexity": {
+        "time": "O(n!) worst case",
+        "space": "O(n) recursion and used-job flags"
+      },
+      "starterCode": {
+        "java": "static long count(int worker, int[][] compatible, boolean[] used)",
+        "python": "def count(worker, matrix, used):",
+        "cpp": "long long countWays(int worker, vector<vector<int>>& a, vector<int>& used)",
+        "javascript": "function countWays(worker, matrix, used)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int w,int[][]a,boolean[]u){if(w==a.length)return 1;long ans=0;for(int j=0;j<a.length;j++)if(a[w][j]==1&&!u[j]){u[j]=true;ans+=f(w+1,a,u);u[j]=false;}return ans;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[][]a=new int[n][n];for(int i=0;i<n;i++)for(int j=0;j<n;j++)a[i][j]=s.nextInt();System.out.println(f(0,a,new boolean[n]));}}",
+        "python": "def f(w,a,u):\n    if w==len(a):return 1\n    ans=0\n    for j,x in enumerate(a[w]):\n        if x and not u[j]:u[j]=True;ans+=f(w+1,a,u);u[j]=False\n    return ans\nn=int(input());a=[list(map(int,input().strip())) for _ in range(n)];print(f(0,a,[False]*n))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int w,vector<vector<int>>&a,vector<int>&u){int n=a.size();if(w==n)return 1;long long ans=0;for(int j=0;j<n;j++)if(a[w][j]&&!u[j]){u[j]=1;ans+=f(w+1,a,u);u[j]=0;}return ans;}int main(){int n;if(!(cin>>n))return 0;vector<vector<int>>a(n,vector<int>(n));for(auto&r:a)for(int&x:r)cin>>x;vector<int>u(n);cout<<f(0,a,u)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const n=+t[0],a=t.slice(1).map(x=>x.split('').map(Number)),u=Array(n).fill(false);function f(w){if(w===n)return 1;let ans=0;for(let j=0;j<n;j++)if(a[w][j]&&!u[j]){u[j]=true;ans+=f(w+1);u[j]=false;}return ans;}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n111\n111\n111",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n10\n10",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n01\n10",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n110\n101\n011",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "matching",
+        "assignment"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "one-to-one-invariant",
+          "resource-tracking",
+          "permutation-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0057",
+      "slug": "two-addend-alphametic",
+      "title": "Solve a Two-Addend Alphametic Equation",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Each uppercase letter represents a distinct decimal digit. Leading letters of multi-character words cannot be zero. Determine an assignment of digits that satisfies A+B=C for three given uppercase words. If several assignments exist, return the first found when letters are assigned in alphabetical order and digits are tried from 0 through 9.",
+      "input": "Three uppercase words A, B, and C on one line.",
+      "output": "Print one mapping in alphabetical letter order as `A=1 B=2 ...`, or NONE if no assignment exists.",
+      "constraints": [
+        "Each word has length from 1 through 8",
+        "At most 10 distinct letters occur across the three words."
+      ],
+      "examples": [
+        {
+          "input": "A B C",
+          "output": "A=1 B=2 C=3",
+          "explanation": "The smallest valid alphabetical assignment is A=1, B=2, C=3."
+        },
+        {
+          "input": "A A B",
+          "output": "A=1 B=2",
+          "explanation": "Assigning A=1 and B=2 satisfies 1+1=2."
+        }
+      ],
+      "hints": [
+        "Collect the distinct letters and sort them alphabetically.",
+        "Try unused digits in ascending order, disallowing zero for a leading letter; verify the sum when all letters are assigned."
+      ],
+      "editorial": "This reference solver uses direct recursive assignment over the at-most-ten distinct letters. Assign letters in alphabetical order and try unused digits from 0 through 9. A leading letter cannot be zero. When all letters have digits, convert the three words to integers and check A+B=C. The first successful assignment is deterministic. With L distinct letters, the worst-case search is 10! assignments; conversion is O(total word length).",
+      "complexity": {
+        "time": "O(10!·L) worst case",
+        "space": "O(L) recursion and digit mapping"
+      },
+      "starterCode": {
+        "java": "static boolean assign(int i, char[] letters, int[] digit, boolean[] used, String a, String b, String c)",
+        "python": "def assign(i, letters, mapping, used, words):",
+        "cpp": "bool assign(int i, vector<char>& letters, vector<int>& digit, vector<int>& used, const string& a, const string& b, const string& c)",
+        "javascript": "function assign(i, letters, digit, used, words)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static String A,B,C;static char[]L;static int[]d=new int[26];static boolean[]u=new boolean[10];static long val(String s){long x=0;for(char c:s.toCharArray())x=x*10+d[c-'A'];return x;}static boolean f(int i){if(i==L.length)return val(A)+val(B)==val(C);int x=L[i]-'A';for(int v=0;v<=9;v++)if(!u[v]&&!(v==0&&(A.charAt(0)==L[i]&&A.length()>1||B.charAt(0)==L[i]&&B.length()>1||C.charAt(0)==L[i]&&C.length()>1))){d[x]=v;u[v]=true;if(f(i+1))return true;u[v]=false;d[x]=-1;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);A=s.next();B=s.next();C=s.next();TreeSet<Character>set=new TreeSet<>();for(char x:(A+B+C).toCharArray())set.add(x);L=new char[set.size()];int k=0;for(char x:set)L[k++]=x;Arrays.fill(d,-1);if(!f(0)){System.out.println(\"NONE\");return;}StringJoiner out=new StringJoiner(\" \");for(char x:L)out.add(x+\"=\"+d[x-'A']);System.out.println(out);}}",
+        "python": "A,B,C=input().split();letters=sorted(set(A+B+C));mapping={};used=set()\ndef value(w):\n    x=0\n    for c in w:x=x*10+mapping[c]\n    return x\ndef f(i):\n    if i==len(letters):return value(A)+value(B)==value(C)\n    c=letters[i];leading={w[0] for w in (A,B,C) if len(w)>1}\n    for d in range(10):\n        if d in used or (d==0 and c in leading):continue\n        mapping[c]=d;used.add(d)\n        if f(i+1):return True\n        used.remove(d);del mapping[c]\n    return False\nif not f(0):print('NONE')\nelse:print(' '.join(f'{c}={mapping[c]}' for c in letters))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;string A,B,C;vector<char>L;int d[26],used[10];long long value(const string&s){long long x=0;for(char c:s)x=x*10+d[c-'A'];return x;}bool f(int i){if(i==(int)L.size())return value(A)+value(B)==value(C);char c=L[i];bool lead=(A.size()>1&&A[0]==c)||(B.size()>1&&B[0]==c)||(C.size()>1&&C[0]==c);for(int v=0;v<=9;v++)if(!used[v]&&!(v==0&&lead)){d[c-'A']=v;used[v]=1;if(f(i+1))return true;used[v]=0;d[c-'A']=-1;}return false;}int main(){if(!(cin>>A>>B>>C))return 0;set<char>s(A.begin(),A.end());s.insert(B.begin(),B.end());s.insert(C.begin(),C.end());L.assign(s.begin(),s.end());fill(d,d+26,-1);if(!f(0)){cout<<\"NONE\\n\";return 0;}for(int i=0;i<(int)L.size();i++)cout<<(i?\" \":\"\")<<L[i]<<\"=\"<<d[L[i]-'A'];cout<<'\\n';}",
+        "javascript": "const [A,B,C]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/),letters=[...new Set(A+B+C)].sort(),digit=Array(26).fill(-1),used=Array(10).fill(false),leading=new Set([A,B,C].filter(x=>x.length>1).map(x=>x[0]));function val(w){return [...w].reduce((x,c)=>x*10+digit[c.charCodeAt(0)-65],0);}function f(i){if(i===letters.length)return val(A)+val(B)===val(C);const c=letters[i],ix=c.charCodeAt(0)-65;for(let d=0;d<=9;d++)if(!used[d]&&!(d===0&&leading.has(c))){digit[ix]=d;used[d]=true;if(f(i+1))return true;used[d]=false;digit[ix]=-1;}return false;}if(!f(0))console.log('NONE');else console.log(letters.map(c=>c+'='+digit[c.charCodeAt(0)-65]).join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "A B C",
+          "output": "A=1 B=2 C=3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "A A B",
+          "output": "A=1 B=2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "A B A",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "I BB I",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "A A B",
+          "output": "A=1 B=2"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "alphametic",
+        "constraint-satisfaction"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "constraint-assignment",
+          "leading-zero-rule",
+          "recursive-permutation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0058",
+      "slug": "boolean-parenthesization-count",
+      "title": "Count Parenthesizations That Make a Boolean Expression True",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "A boolean expression contains T or F operands separated by binary operators &, |, and ^. Count the different full parenthesizations whose result is true. Operators retain their meaning and operand order. Return the count modulo 1,000,000,007.",
+      "input": "A valid expression token with alternating operands and operators.",
+      "output": "Print the number of parenthesizations that evaluate to true modulo 1,000,000,007.",
+      "constraints": [
+        "1 <= number of operands <= 30",
+        "The expression is valid and contains no spaces."
+      ],
+      "examples": [
+        {
+          "input": "T|F&T",
+          "output": "2",
+          "explanation": "Both (T|F)&T and T|(F&T) evaluate to true."
+        },
+        {
+          "input": "T^F|F",
+          "output": "2",
+          "explanation": "Both full parenthesizations evaluate to true."
+        }
+      ],
+      "hints": [
+        "For every interval, count true and false results separately.",
+        "Split at each operator and combine the left and right true/false counts according to the operator truth table."
+      ],
+      "editorial": "Memoize solve(l,r), which returns the pair (trueWays,falseWays) for operand interval [l,r]. A single operand contributes one way to its truth value. For each split operator, recursively obtain the two result pairs and combine them using the operator truth table. Sum the contributions modulo 1e9+7. Every full parenthesization has exactly one final split, so the recurrence counts each once. There are O(n²) intervals and O(n) split points per interval; each combination is constant work.",
+      "complexity": {
+        "time": "O(n^3)",
+        "space": "O(n^2) memo plus O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long[] solve(int l, int r, char[] values, char[] ops, long[][][] memo)",
+        "python": "def solve(l, r, values, ops, memo):",
+        "cpp": "pair<long long,long long> solve(int l, int r, vector<char>& v, vector<char>& op, vector<vector<pair<long long,long long>>>& memo)",
+        "javascript": "function solve(l, r, values, ops, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static final long M=1000000007L;static long[][][]dp;static char[]v,o;static long[]f(int l,int r){if(dp[l][r][0]!=-1)return dp[l][r];if(l==r){dp[l][r][v[l]=='T'?0:1]=1;return dp[l][r];}long t=0,ff=0;for(int k=l;k<r;k++){long[]a=f(l,k),b=f(k+1,r);long tt=a[0]*b[0]%M,tf=a[0]*b[1]%M,ft=a[1]*b[0]%M,ff0=a[1]*b[1]%M;if(o[k]=='&'){t=(t+tt)%M;ff=(ff+tf+ft+ff0)%M;}else if(o[k]=='|'){t=(t+tt+tf+ft)%M;ff=(ff+ff0)%M;}else{t=(t+tf+ft)%M;ff=(ff+tt+ff0)%M;}}dp[l][r][0]=t;dp[l][r][1]=ff;return dp[l][r];}public static void main(String[]z){String s=new Scanner(System.in).next();int n=(s.length()+1)/2;v=new char[n];o=new char[n-1];for(int i=0;i<n;i++)v[i]=s.charAt(2*i);for(int i=0;i<n-1;i++)o[i]=s.charAt(2*i+1);dp=new long[n][n][2];for(long[][]x:dp)for(long[]y:x)Arrays.fill(y,-1);System.out.println(f(0,n-1)[0]);}}",
+        "python": "MOD=10**9+7\ns=input().strip();v=s[::2];ops=s[1::2];memo={}\ndef f(l,r):\n    if (l,r) in memo:return memo[l,r]\n    if l==r:res=(1,0) if v[l]=='T' else (0,1)\n    else:\n        t=ff=0\n        for k in range(l,r):\n            a,b=f(l,k);c,d=f(k+1,r);tt=a*c%MOD;tf=a*d%MOD;ft=b*c%MOD;fd=b*d%MOD\n            if ops[k]=='&':t+=tt;ff+=tf+ft+fd\n            elif ops[k]=='|':t+=tt+tf+ft;ff+=fd\n            else:t+=tf+ft;ff+=tt+fd\n        res=(t%MOD,ff%MOD)\n    memo[l,r]=res;return res\nprint(f(0,len(v)-1)[0])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;const long long M=1000000007;vector<char>v,op;vector<vector<pair<long long,long long>>>dp;vector<vector<int>>seen;pair<long long,long long> f(int l,int r){if(seen[l][r])return dp[l][r];seen[l][r]=1;if(l==r)return dp[l][r]=v[l]=='T'?make_pair(1LL,0LL):make_pair(0LL,1LL);long long t=0,ff=0;for(int k=l;k<r;k++){auto a=f(l,k),b=f(k+1,r);long long tt=a.first*b.first%M,tf=a.first*b.second%M,ft=a.second*b.first%M,fd=a.second*b.second%M;if(op[k]=='&'){t=(t+tt)%M;ff=(ff+tf+ft+fd)%M;}else if(op[k]=='|'){t=(t+tt+tf+ft)%M;ff=(ff+fd)%M;}else{t=(t+tf+ft)%M;ff=(ff+tt+fd)%M;}}return dp[l][r]={t,ff};}int main(){string s;if(!(cin>>s))return 0;for(int i=0;i<(int)s.size();i+=2)v.push_back(s[i]);for(int i=1;i<(int)s.size();i+=2)op.push_back(s[i]);int n=v.size();dp.assign(n,vector<pair<long long,long long>>(n));seen.assign(n,vector<int>(n));cout<<f(0,n-1).first<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim(),v=s.split('').filter((_,i)=>i%2===0),op=s.split('').filter((_,i)=>i%2===1),M=1000000007,memo=Array.from({length:v.length},()=>Array(v.length));function f(l,r){if(memo[l][r])return memo[l][r];if(l===r)return memo[l][r]=v[l]==='T'?[1,0]:[0,1];let t=0,ff=0;for(let k=l;k<r;k++){const [a,b]=f(l,k),[c,d]=f(k+1,r),tt=a*c%M,tf=a*d%M,ft=b*c%M,fd=b*d%M;if(op[k]==='&'){t=(t+tt)%M;ff=(ff+tf+ft+fd)%M;}else if(op[k]==='|'){t=(t+tt+tf+ft)%M;ff=(ff+fd)%M;}else{t=(t+tf+ft)%M;ff=(ff+tt+fd)%M;}}return memo[l][r]=[t,ff];}console.log(f(0,v.length-1)[0]);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "T|F&T",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "T^F|F",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "T",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "F",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "T&F|T",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "dynamic-expression",
+        "boolean-parenthesization"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-recursion",
+          "truth-table-combination",
+          "memoization"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0059",
+      "slug": "twenty-four-game-search",
+      "title": "Determine Whether Four Numbers Can Make 24",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given four integers, determine whether they can be combined using +, -, *, and / to obtain exactly 24. Each number must be used exactly once. Division is allowed only when the divisor is non-zero. Parentheses may be placed arbitrarily. Use exact integer inputs and floating-point tolerance only for intermediate comparisons.",
+      "input": "Four integers on one line.",
+      "output": "Print YES if some expression evaluates to 24, otherwise NO.",
+      "constraints": [
+        "1 <= each input value <= 9"
+      ],
+      "examples": [
+        {
+          "input": "4 1 8 7",
+          "output": "YES",
+          "explanation": "One expression is (7-1)*(8-4)=24."
+        },
+        {
+          "input": "1 1 1 1",
+          "output": "NO",
+          "explanation": "No sequence of the four values and permitted operations can produce 24."
+        }
+      ],
+      "hints": [
+        "Choose any pair of current values and combine them with one permitted operation.",
+        "Recursively search the shorter list; try both operand orders for subtraction and division."
+      ],
+      "editorial": "At each state choose an unordered pair x,y, remove both, and insert one result from x+y, x-y, y-x, x*y, x/y, or y/x when division is defined. Recurse until one value remains and compare it to 24 using a small tolerance. Trying every pair and operation explores every binary expression tree up to commutative duplicates. The search is bounded because there are only four values. Space is O(1) beyond the recursion state.",
+      "complexity": {
+        "time": "O(1) for four inputs; bounded pair/operation branching",
+        "space": "O(1) recursion depth and value lists"
+      },
+      "starterCode": {
+        "java": "static boolean canMake24(List<Double> values)",
+        "python": "def can_make_24(values):",
+        "cpp": "bool canMake24(vector<double> values)",
+        "javascript": "function canMake24(values)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(List<Double>a){if(a.size()==1)return Math.abs(a.get(0)-24.0)<1e-8;for(int i=0;i<a.size();i++)for(int j=i+1;j<a.size();j++){double x=a.get(i),y=a.get(j);List<Double>r=new ArrayList<>();for(int k=0;k<a.size();k++)if(k!=i&&k!=j)r.add(a.get(k));double[]v={x+y,x-y,y-x,x*y};for(double z:v){r.add(z);if(f(r))return true;r.remove(r.size()-1);}if(Math.abs(y)>1e-9){r.add(x/y);if(f(r))return true;r.remove(r.size()-1);}if(Math.abs(x)>1e-9){r.add(y/x);if(f(r))return true;r.remove(r.size()-1);}}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);List<Double>a=new ArrayList<>();for(int i=0;i<4;i++)a.add((double)s.nextInt());System.out.println(f(a)?\"YES\":\"NO\");}}",
+        "python": "def f(a):\n    if len(a)==1:return abs(a[0]-24)<1e-8\n    for i in range(len(a)):\n        for j in range(i+1,len(a)):\n            x,y=a[i],a[j];rest=[a[k] for k in range(len(a)) if k not in (i,j)]\n            vals=[x+y,x-y,y-x,x*y]\n            if abs(y)>1e-9:vals.append(x/y)\n            if abs(x)>1e-9:vals.append(y/x)\n            for v in vals:\n                if f(rest+[v]):return True\n    return False\nprint('YES' if f(list(map(float,input().split()))) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(vector<double>a){if(a.size()==1)return abs(a[0]-24.0)<1e-8;for(int i=0;i<(int)a.size();i++)for(int j=i+1;j<(int)a.size();j++){double x=a[i],y=a[j];vector<double>r;for(int k=0;k<(int)a.size();k++)if(k!=i&&k!=j)r.push_back(a[k]);vector<double>v={x+y,x-y,y-x,x*y};if(abs(y)>1e-9)v.push_back(x/y);if(abs(x)>1e-9)v.push_back(y/x);for(double z:v){r.push_back(z);if(f(r))return true;r.pop_back();}}return false;}int main(){vector<double>a(4);for(double&x:a)if(!(cin>>x))return 0;cout<<(f(a)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const a=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);function f(v){if(v.length===1)return Math.abs(v[0]-24)<1e-8;for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const x=v[i],y=v[j],r=v.filter((_,k)=>k!==i&&k!==j),ops=[x+y,x-y,y-x,x*y];if(Math.abs(y)>1e-9)ops.push(x/y);if(Math.abs(x)>1e-9)ops.push(y/x);for(const z of ops)if(f([...r,z]))return true;}return false;}console.log(f(a)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 1 8 7",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 1 1 1",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 8 8",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 6 6 6",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 3 4",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "expression-search",
+        "combinatorial-optimization"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "pair-reduction-search",
+          "operator-enumeration",
+          "floating-tolerance"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    },
+    {
+      "id": "CDA-RB-0060",
+      "slug": "count-paths-in-dag-recursively",
+      "title": "Count Directed Acyclic Graph Paths with Memoized Recursion",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given a directed acyclic graph, count the number of distinct directed paths from source s to destination t. Parallel edges are not present. Use recursive DFS with memoization. Return the count modulo 1,000,000,007.",
+      "input": "The first line contains n and m. The next m lines contain directed edges u v. The last line contains source s and destination t. Vertices are numbered 1 through n.",
+      "output": "Print the number of directed paths from s to t modulo 1,000,000,007.",
+      "constraints": [
+        "1 <= n <= 1000",
+        "0 <= m <= 5000",
+        "The graph is guaranteed to be acyclic."
+      ],
+      "examples": [
+        {
+          "input": "4 4\n1 2\n1 3\n2 4\n3 4\n1 4",
+          "output": "2",
+          "explanation": "The two paths are 1→2→4 and 1→3→4."
+        },
+        {
+          "input": "3 1\n1 2\n1 3",
+          "output": "0",
+          "explanation": "There is no directed path from vertex 1 to vertex 3."
+        }
+      ],
+      "hints": [
+        "The destination contributes one path to itself.",
+        "For any other vertex, its path count is the sum of the path counts of its outgoing neighbours; memoize the result."
+      ],
+      "editorial": "Define ways(u) as the number of paths from u to t. The base case ways(t)=1 counts the empty continuation after reaching the destination. Every other vertex sums ways(v) over outgoing neighbours v. Since the graph is acyclic, recursive calls cannot revisit a vertex along a cycle. Memoization computes each vertex once and every edge is processed once. Time and space are O(n+m).",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m) adjacency, memo, and recursion in the worst case"
+      },
+      "starterCode": {
+        "java": "static long ways(int u, int target, List<Integer>[] graph, long[] memo)",
+        "python": "def ways(u, target, graph, memo):",
+        "cpp": "long long ways(int u, int target, vector<vector<int>>& graph, vector<long long>& memo)",
+        "javascript": "function ways(u, target, graph, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static final long M=1000000007L;static long f(int u,int t,List<Integer>[]g,long[]m){if(u==t)return 1;if(m[u]!=-1)return m[u];long x=0;for(int v:g[u])x=(x+f(v,t,g,m))%M;return m[u]=x;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),e=s.nextInt();List<Integer>[]g=new ArrayList[n];for(int i=0;i<n;i++)g[i]=new ArrayList<>();for(int i=0;i<e;i++)g[s.nextInt()-1].add(s.nextInt()-1);int a=s.nextInt()-1,b=s.nextInt()-1;long[]m=new long[n];Arrays.fill(m,-1);System.out.println(f(a,b,g,m));}}",
+        "python": "MOD=10**9+7\ndef f(u,t,g,m):\n    if u==t:return 1\n    if m[u] is not None:return m[u]\n    m[u]=sum(f(v,t,g,m) for v in g[u])%MOD\n    return m[u]\nn,e=map(int,input().split());g=[[] for _ in range(n)]\nfor _ in range(e):u,v=map(int,input().split());g[u-1].append(v-1)\ns,t=map(int,input().split());print(f(s-1,t-1,g,[None]*n))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;const long long M=1000000007;long long f(int u,int t,vector<vector<int>>&g,vector<long long>&m){if(u==t)return 1;if(m[u]!=-1)return m[u];long long x=0;for(int v:g[u])x=(x+f(v,t,g,m))%M;return m[u]=x;}int main(){int n,e;if(!(cin>>n>>e))return 0;vector<vector<int>>g(n);for(int i=0,u,v;i<e;i++){cin>>u>>v;g[u-1].push_back(v-1);}int s,t;cin>>s>>t;vector<long long>m(n,-1);cout<<f(s-1,t-1,g,m)<<'\\n';}",
+        "javascript": "const a=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let i=0,n=a[i++],e=a[i++],g=Array.from({length:n},()=>[]);for(let j=0;j<e;j++){const u=a[i++]-1,v=a[i++]-1;g[u].push(v);}const s=a[i++]-1,t=a[i++]-1,m=Array(n).fill(null),MOD=1000000007;function f(u){if(u===t)return 1;if(m[u]!==null)return m[u];let x=0;for(const v of g[u])x=(x+f(v))%MOD;return m[u]=x;}console.log(f(s));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n1 2\n1 3\n2 4\n3 4\n1 4",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n1 2\n1 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 2\n2 3\n3 4\n1 4",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 6\n1 2\n1 3\n2 4\n2 5\n3 4\n4 5\n1 5",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "graphs",
+        "recursion",
+        "memoization"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dag-recursion",
+          "memoization",
+          "edge-processing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "These advanced problems combine search-tree design, symmetry breaking, memoized recursion, or constraint-driven pruning."
+      }
+    }
+  ]
+}
