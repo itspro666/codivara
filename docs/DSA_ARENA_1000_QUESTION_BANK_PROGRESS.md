@@ -11,16 +11,17 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 180 |
+| Original question drafts authored | 230 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
 | Two Pointers drafts | 40 / 40 |
 | Sliding Window drafts | 40 / 40 |
+| Binary Search drafts | 50 / 50 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all thirty-three packs | 900 |
+| Defined test cases per language across all thirty-eight packs | 1,150 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -58,6 +59,11 @@
 - `content/dsa/question-bank/original-sliding-window-batch-006.json` — 5 Sliding Window drafts (25 testcase definitions per language).
 - `content/dsa/question-bank/original-sliding-window-batch-007.json` — 5 Sliding Window drafts (25 testcase definitions per language).
 - `content/dsa/question-bank/original-sliding-window-batch-008.json` — 5 Sliding Window drafts (25 testcase definitions per language).
+- `content/dsa/question-bank/original-binary-search-batch-001.json` — 10 Binary Search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-binary-search-batch-002.json` — 10 Binary Search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-binary-search-batch-003.json` — 10 Binary Search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-binary-search-batch-004.json` — 10 Binary Search drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-binary-search-batch-005.json` — 10 Binary Search drafts (50 testcase definitions per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -69,7 +75,7 @@ Per the user's current direction, structural validation, compilation, and testca
 
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
-3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 0 / 50; Sorting — 0 / 30.
+3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 0 / 30.
 4. Recursion and Backtracking — 0 / 60; Linked Lists — 0 / 45; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
@@ -205,3 +211,15 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Current overall total: 180 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40). Thirty-three packs contain 900 authored testcase definitions per language.
 - All Sliding Window packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcases are authored definitions, not verified results.
 - No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Binary Search (0/50).
+
+
+## Latest increment — Binary Search completed (2026-11-24)
+
+- Completed Binary Search at 50 / 50 original draft candidates, IDs CDA-BS-0001 through CDA-BS-0050, across `original-binary-search-batch-001.json` through `original-binary-search-batch-005.json`.
+- Coverage includes exact search and sorted-array boundaries, predecessor/successor queries, integer roots, rotated and bitonic arrays, exponential search, monotone predicates, missing-value ranks, matrix search and order statistics, two-array partition search, local extrema, answer-space feasibility, production timing, placement and matching, pair order statistics, and value-domain duplicate detection.
+- Every question includes two examples, hints, original editorial, complexity, starter-code contracts and reference solutions for Java/Python/C++/JavaScript, five testcase definitions, `learningPath`, and `interviewFocus`. The first two public testcase definitions align with the two examples.
+- Learning-stage distribution: 10 FOUNDATION, 27 INTERMEDIATE, 13 ADVANCED. Interview-priority distribution: 20 CORE, 23 COMMON, and 7 ADVANCED; this exceeds the required 30% CORE and 20% COMMON topic coverage floor.
+- Manually corrected sample/testcase expectations and explanations for matrix order statistics, shipping capacity, machine repair counts, pair products, matching distance, and increment budgets. Hardened integer-root and large-integer arithmetic in reference code; these edits were manually reviewed but not executed.
+- Current overall total: 230 / 1,030 (Arrays 10/100, Strings 40/70, Hashing 50/50, Two Pointers 40/40, Sliding Window 40/40, Binary Search 50/50). Thirty-eight packs contain 1,150 authored testcase definitions per language.
+- All Binary Search packs remain USER_OWNED, DRAFT, and NOT_PUBLISHED, with semantic duplicate, rights, editorial, reference-solution, and testcase execution review pending. Testcase definitions are authored content, not verified results.
+- No pack validator, compiler, or testcase runner was invoked. Per the user's instruction, validation and execution remain deferred until the full 1,000-question authoring phase is complete. Next topic: Sorting (0/30).
