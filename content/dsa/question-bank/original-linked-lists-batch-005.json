@@ -87,7 +87,7 @@
         {
           "kind": "HIDDEN",
           "input": "0\n\n",
-          "output": "\\n"
+          "output": "\n\n"
         },
         {
           "kind": "HIDDEN",
