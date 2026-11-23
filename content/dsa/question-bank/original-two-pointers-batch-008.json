@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0008",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 008",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 4,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0025",
+      "slug": "minimum-boats-two-person-limit",
+      "title": "Minimum Boats to Carry Everyone",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Each boat can carry at most two people and has a weight limit L. Given every person's weight, find the minimum number of boats needed. A person may travel alone; no pair may exceed L.",
+      "input": "n and L, followed by n weights.",
+      "output": "Print the minimum number of boats.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= L <= 10^9",
+        "1 <= weight[i] <= L"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n3 2 2 1",
+          "output": "3",
+          "explanation": "Pair the weight-one person with one weight-two person; the other weight-two and weight-three people travel separately."
+        },
+        {
+          "input": "2 3\n1 2",
+          "output": "1",
+          "explanation": "Both people fit together in one boat."
+        }
+      ],
+      "hints": [
+        "Sort the weights. Pair the lightest remaining person with the heaviest if they fit; otherwise send the heaviest alone.",
+        "Advance the interval that ends first; the sorted, internally disjoint precondition is essential to the proof."
+      ],
+      "editorial": "Sort weights and keep l at the lightest and r at the heaviest. Every boat carries the heaviest remaining person. If weights[l]+weights[r]<=L, pair them and increment l; otherwise the heaviest must travel alone. Decrement r and increment boat count. Greedy pairing is optimal because no person lighter than weights[l] could fit with the heaviest if the lightest cannot. O(n log n) time including sorting.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long lim=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);int l=0,r=n-1,ans=0;while(l<=r){if(l<r&&a[l]+a[r]<=lim)l++;r--;ans++;}System.out.println(ans);}}",
+        "python": "n,lim=map(int,input().split());a=sorted(map(int,input().split())) if n else [];l=0;r=n-1;ans=0\nwhile l<=r:\n if l<r and a[l]+a[r]<=lim:l+=1\n r-=1;ans+=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long lim;if(!(cin>>n>>lim))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());int l=0,r=n-1,ans=0;while(l<=r){if(l<r&&a[l]+a[r]<=lim)l++;r--;ans++;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,lim=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y);let l=0,r=n-1,ans=0;while(l<=r){if(l<r&&a[l]+a[r]<=lim)l++;r--;ans++;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n3 2 2 1",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3\n1 2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 5\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 6\n5 1 4 2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n3 3 3",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "greedy-pairing",
+        "sorting",
+        "capacity-constraint"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-pairing",
+          "sorting",
+          "capacity-constraint"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0006"
+        ],
+        "note": "Extends sorted two-pointer scanning from arrays to interval lists."
+      }
+    },
+    {
+      "id": "CDA-TP-0026",
+      "slug": "assign-cookies-two-pointers",
+      "title": "Assign Cookies to Maximize Satisfied Children",
+      "topic": "two-pointers",
+      "difficulty": "EASY",
+      "statement": "Each child i has a minimum cookie size g[i] needed to be satisfied, and each cookie j has size s[j]. A child can receive at most one cookie and a cookie can be assigned to at most one child. Find the maximum number of satisfied children.",
+      "input": "The first line contains n and m. The next two lines contain greed factors g and cookie sizes s.",
+      "output": "Print the maximum number of satisfied children.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "1 <= g[i],s[j] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3 2\n1 2 3\n1 1",
+          "output": "1",
+          "explanation": "Only one child can receive a cookie large enough for their greed factor."
+        },
+        {
+          "input": "2 3\n1 2\n1 2 3",
+          "output": "2",
+          "explanation": "Assign cookie sizes one and two to the two children."
+        }
+      ],
+      "hints": [
+        "Sort both lists. Match the smallest remaining cookie that can satisfy the least-demanding remaining child.",
+        "Advance the interval that ends first; the sorted, internally disjoint precondition is essential to the proof."
+      ],
+      "editorial": "Sort g and s. Use i for the next child and j for the next cookie. If s[j]>=g[i], assign it and advance i; always advance j because the cookie is used or too small. This greedy choice preserves larger cookies for children with larger requirements. O(n log n + m log m) time and O(1) extra space beyond sorting.",
+      "complexity": {
+        "time": "O(n log n + m log m)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]g=new long[n],c=new long[m];for(int i=0;i<n;i++)g[i]=s.nextLong();for(int j=0;j<m;j++)c[j]=s.nextLong();Arrays.sort(g);Arrays.sort(c);int i=0,j=0;while(i<n&&j<m){if(c[j]>=g[i])i++;j++;}System.out.println(i);}}",
+        "python": "n,m=map(int,input().split());g=sorted(map(int,input().split())) if n else [];s=sorted(map(int,input().split())) if m else [];i=j=0\nwhile i<n and j<m:\n if s[j]>=g[i]:i+=1\n j+=1\nprint(i)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>g(n),s(m);for(auto&x:g)cin>>x;for(auto&x:s)cin>>x;sort(g.begin(),g.end());sort(s.begin(),s.end());int i=0,j=0;while(i<n&&j<m){if(s[j]>=g[i])i++;j++;}cout<<i<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],g=t.slice(p,p+n).sort((a,b)=>a-b);p+=n;const s=t.slice(p,p+m).sort((a,b)=>a-b);let i=0,j=0;while(i<n&&j<m){if(s[j]>=g[i])i++;j++;}console.log(i);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n1 2 3\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3\n1 2\n1 2 3",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2\n\n1 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n2 3\n1 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 2 3\n2 2 3",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "greedy-matching",
+        "sorting",
+        "resource-allocation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-matching",
+          "sorting",
+          "resource-allocation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0025"
+        ],
+        "note": "Extends sorted two-pointer scanning from arrays to interval lists."
+      }
+    },
+    {
+      "id": "CDA-TP-0027",
+      "slug": "intersection-of-sorted-interval-lists",
+      "title": "Intersection of Two Sorted Interval Lists",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Each of two lists contains closed intervals sorted by start time, and intervals within the same list are pairwise disjoint. Output every non-empty intersection between an interval from the first list and one from the second, in increasing order.",
+      "input": "The first line contains n and m. The next n lines contain intervals [start,end] from A, followed by m lines for B.",
+      "output": "Print the number of intersections, then each intersection as start end on its own line.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "-10^9 <= start <= end <= 10^9",
+        "Intervals within each list are sorted and pairwise disjoint."
+      ],
+      "examples": [
+        {
+          "input": "4 4\n0 2\n5 10\n13 23\n24 25\n1 5\n8 12\n15 24\n25 26",
+          "output": "6\n1 2\n5 5\n8 10\n15 23\n24 24\n25 25",
+          "explanation": "Each reported closed interval is the overlap of one interval from A and one from B."
+        },
+        {
+          "input": "1 2\n1 2\n3 4\n5 6",
+          "output": "0",
+          "explanation": "The intervals do not overlap."
+        }
+      ],
+      "hints": [
+        "For current intervals, the intersection is [max(starts),min(ends)] when the first value does not exceed the second. Advance the interval that ends first.",
+        "Advance the interval that ends first; the sorted, internally disjoint precondition is essential to the proof."
+      ],
+      "editorial": "Use i=j=0. Compute lo=max(A[i].start,B[j].start) and hi=min(A[i].end,B[j].end); if lo<=hi, emit [lo,hi]. Then advance i if A[i].end<=B[j].end; otherwise advance j. Advancing the earlier-ending interval cannot miss a future intersection because it cannot overlap any later interval in the other list beyond its end. O(n+m) time.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(number of intersections) output"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[][]a=new long[n][2],b=new long[m][2];for(int i=0;i<n;i++){a[i][0]=s.nextLong();a[i][1]=s.nextLong();}for(int j=0;j<m;j++){b[j][0]=s.nextLong();b[j][1]=s.nextLong();}List<String>o=new ArrayList<>();int i=0,j=0;while(i<n&&j<m){long l=Math.max(a[i][0],b[j][0]),r=Math.min(a[i][1],b[j][1]);if(l<=r)o.add(l+\" \"+r);if(a[i][1]<=b[j][1])i++;else j++;}System.out.println(o.size());for(String x:o)System.out.println(x);}}",
+        "python": "n,m=map(int,input().split());a=[tuple(map(int,input().split())) for _ in range(n)];b=[tuple(map(int,input().split())) for _ in range(m)];i=j=0;o=[]\nwhile i<n and j<m:\n l=max(a[i][0],b[j][0]);r=min(a[i][1],b[j][1])\n if l<=r:o.append((l,r))\n if a[i][1]<=b[j][1]:i+=1\n else:j+=1\nprint(len(o))\nfor x in o:print(*x)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<pair<long long,long long>>a(n),b(m),o;for(auto&x:a)cin>>x.first>>x.second;for(auto&x:b)cin>>x.first>>x.second;int i=0,j=0;while(i<n&&j<m){long long l=max(a[i].first,b[j].first),r=min(a[i].second,b[j].second);if(l<=r)o.push_back({l,r});if(a[i].second<=b[j].second)i++;else j++;}cout<<o.size()<<'\\n';for(auto x:o)cout<<x.first<<' '<<x.second<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],a=[];for(let i=0;i<n;i++)a.push([t[p++],t[p++]]);const b=[];for(let j=0;j<m;j++)b.push([t[p++],t[p++]]);let i=0,j=0,o=[];while(i<n&&j<m){const l=Math.max(a[i][0],b[j][0]),r=Math.min(a[i][1],b[j][1]);if(l<=r)o.push([l,r]);if(a[i][1]<=b[j][1])i++;else j++;}console.log(o.length+'\\n'+o.map(x=>x.join(' ')).join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n0 2\n5 10\n13 23\n24 25\n1 5\n8 12\n15 24\n25 26",
+          "output": "6\n1 2\n5 5\n8 10\n15 23\n24 24\n25 25"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 2\n1 2\n3 4\n5 6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n\n0 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-2 4\n0 0",
+          "output": "1\n0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n1 3\n5 8\n2 6\n7 9",
+          "output": "3\n2 3\n5 6\n7 8"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "interval-intersection",
+        "sorted-intervals",
+        "merge-scan"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-intersection",
+          "sorted-intervals",
+          "merge-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0007"
+        ],
+        "note": "Extends sorted two-pointer scanning from arrays to interval lists."
+      }
+    },
+    {
+      "id": "CDA-TP-0028",
+      "slug": "count-overlapping-interval-pairs",
+      "title": "Count Overlapping Pairs From Two Disjoint Interval Lists",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Two lists contain closed intervals sorted by start time; intervals within each list are pairwise disjoint. Count how many cross-list interval pairs have a non-empty intersection. Each pair of intervals is counted once.",
+      "input": "The first line contains n and m. The next n lines contain intervals from A, followed by m lines containing intervals from B.",
+      "output": "Print the number of overlapping cross-list interval pairs.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "-10^9 <= start <= end <= 10^9",
+        "Intervals within each list are sorted and pairwise disjoint."
+      ],
+      "examples": [
+        {
+          "input": "2 3\n1 5\n10 14\n2 3\n4 12\n13 16",
+          "output": "4",
+          "explanation": "The first A interval overlaps the first two B intervals; the second A interval overlaps the last two."
+        },
+        {
+          "input": "1 2\n1 2\n3 4\n5 6",
+          "output": "0",
+          "explanation": "No cross-list interval pair overlaps."
+        }
+      ],
+      "hints": [
+        "For the current pair, count an overlap when max(starts)<=min(ends). Advance whichever interval ends first.",
+        "Advance the interval that ends first; the sorted, internally disjoint precondition is essential to the proof."
+      ],
+      "editorial": "Scan with i and j. If max(A[i].start,B[j].start)<=min(A[i].end,B[j].end), increment the pair count. Advance i when A[i].end<=B[j].end; otherwise advance j. Since each list is internally disjoint and sorted, an interval that ends first cannot overlap any later interval in the other list after the current interval. O(n+m) time.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[][]a=new long[n][2],b=new long[m][2];for(int i=0;i<n;i++){a[i][0]=s.nextLong();a[i][1]=s.nextLong();}for(int j=0;j<m;j++){b[j][0]=s.nextLong();b[j][1]=s.nextLong();}int i=0,j=0;long ans=0;while(i<n&&j<m){if(Math.max(a[i][0],b[j][0])<=Math.min(a[i][1],b[j][1]))ans++;if(a[i][1]<=b[j][1])i++;else j++;}System.out.println(ans);}}",
+        "python": "n,m=map(int,input().split());a=[tuple(map(int,input().split())) for _ in range(n)];b=[tuple(map(int,input().split())) for _ in range(m)];i=j=ans=0\nwhile i<n and j<m:\n if max(a[i][0],b[j][0])<=min(a[i][1],b[j][1]):ans+=1\n if a[i][1]<=b[j][1]:i+=1\n else:j+=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<pair<long long,long long>>a(n),b(m);for(auto&x:a)cin>>x.first>>x.second;for(auto&x:b)cin>>x.first>>x.second;int i=0,j=0;long long ans=0;while(i<n&&j<m){if(max(a[i].first,b[j].first)<=min(a[i].second,b[j].second))ans++;if(a[i].second<=b[j].second)i++;else j++;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],a=[];for(let i=0;i<n;i++)a.push([t[p++],t[p++]]);const b=[];for(let j=0;j<m;j++)b.push([t[p++],t[p++]]);let i=0,j=0,ans=0;while(i<n&&j<m){if(Math.max(a[i][0],b[j][0])<=Math.min(a[i][1],b[j][1]))ans++;if(a[i][1]<=b[j][1])i++;else j++;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 3\n1 5\n10 14\n2 3\n4 12\n13 16",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 2\n1 2\n3 4\n5 6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n\n0 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n0 10\n5 5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n1 4\n7 9\n3 8\n10 12",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "interval-overlap",
+        "sorted-intervals",
+        "pair-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-overlap",
+          "sorted-intervals",
+          "pair-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0027"
+        ],
+        "note": "Extends sorted two-pointer scanning from arrays to interval lists."
+      }
+    }
+  ]
+}
