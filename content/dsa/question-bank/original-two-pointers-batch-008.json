@@ -181,7 +181,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]g=new long[n],c=new long[m];for(int i=0;i<n;i++)g[i]=s.nextLong();for(int j=0;j<m;j++)c[j]=s.nextLong();Arrays.sort(g);Arrays.sort(c);int i=0,j=0;while(i<n&&j<m){if(c[j]>=g[i])i++;j++;}System.out.println(i);}}",
-        "python": "n,m=map(int,input().split());g=sorted(map(int,input().split())) if n else [];s=sorted(map(int,input().split())) if m else [];i=j=0\nwhile i<n and j<m:\n if s[j]>=g[i]:i+=1\n j+=1\nprint(i)",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split()));n=next(it);m=next(it);g=sorted(next(it) for _ in range(n));s=sorted(next(it) for _ in range(m));i=j=0\nwhile i<n and j<m:\n if s[j]>=g[i]:i+=1\n j+=1\nprint(i)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>g(n),s(m);for(auto&x:g)cin>>x;for(auto&x:s)cin>>x;sort(g.begin(),g.end());sort(s.begin(),s.end());int i=0,j=0;while(i<n&&j<m){if(s[j]>=g[i])i++;j++;}cout<<i<<'\\n';}",
         "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],g=t.slice(p,p+n).sort((a,b)=>a-b);p+=n;const s=t.slice(p,p+m).sort((a,b)=>a-b);let i=0,j=0;while(i<n&&j<m){if(s[j]>=g[i])i++;j++;}console.log(i);"
       },
