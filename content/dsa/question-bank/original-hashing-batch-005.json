@@ -477,8 +477,8 @@
       "examples": [
         {
           "input": "6 4\n1 5 2 6 3 7",
-          "output": "7",
-          "explanation": "Remainder one occurs four times and contributes six pairs; remainder two occurs twice and contributes one pair."
+          "output": "3",
+          "explanation": "Each of the three normalized remainder classes occurs twice, contributing one pair apiece."
         },
         {
           "input": "5 3\n-1 2 5 0 3",
@@ -511,7 +511,7 @@
         {
           "kind": "PUBLIC",
           "input": "6 4\n1 5 2 6 3 7",
-          "output": "7"
+          "output": "3"
         },
         {
           "kind": "PUBLIC",
