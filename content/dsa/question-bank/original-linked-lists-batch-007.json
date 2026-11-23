@@ -1,0 +1,344 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-linked-lists-0007",
+  "title": "Codivara Original DSA Questions — Linked Lists Batch 007 (Polynomials and List Partitioning)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored problem statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "linked-lists",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 3,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-LL-0043",
+      "slug": "add-polynomial-linked-lists",
+      "title": "Add Two Polynomials Represented by Linked Lists",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Each polynomial is represented by a linked list of terms in strictly decreasing exponent order. A term stores a non-zero integer coefficient and a non-negative exponent. Add two polynomials, combine equal exponents, and omit terms whose resulting coefficient is zero.",
+      "input": "The first line contains n and m. The next n lines contain coefficient and exponent pairs for the first polynomial; the next m lines contain pairs for the second.",
+      "output": "Print the resulting terms in decreasing exponent order, one coefficient-exponent pair per line. Print 0 0 for the zero polynomial.",
+      "constraints": [
+        "0 <= n,m <= 100000",
+        "-10^6 <= coefficient <= 10^6",
+        "0 <= exponent <= 10^9",
+        "Each input exponent sequence is strictly decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 2\n5 4\n2 2\n3 0\n-5 4\n7 1",
+          "output": "2 2\n7 1\n3 0",
+          "explanation": "The x^4 terms cancel; the other exponent terms remain."
+        },
+        {
+          "input": "1 1\n4 3\n-4 3",
+          "output": "0 0",
+          "explanation": "The only terms cancel, producing the zero polynomial."
+        }
+      ],
+      "hints": [
+        "Traverse both lists in decreasing exponent order.",
+        "When exponents match, add coefficients; otherwise append the term with the larger exponent."
+      ],
+      "editorial": "Merge the two exponent-sorted term lists. Append the term with the larger exponent; when exponents match, append the sum of coefficients unless it is zero. Once one list ends, append the remaining terms. Each exponent appears at most once in the result.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m) for the output list; O(1) auxiliary pointers"
+      },
+      "starterCode": {
+        "java": "static Term add(Term a, Term b)",
+        "python": "def add_polynomials(a, b):",
+        "cpp": "Term* addPolynomials(Term* a, Term* b)",
+        "javascript": "function addPolynomials(a, b)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{\n static class T{long c,e;T next;T(long c,long e){this.c=c;this.e=e;}}\n static T read(Scanner s,int n){T d=new T(0,0),t=d;for(int i=0;i<n;i++){t.next=new T(s.nextLong(),s.nextLong());t=t.next;}return d.next;}\n public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();T a=read(s,n),b=read(s,m),d=new T(0,0),t=d;\n  while(a!=null||b!=null){long c,e;\n   if(b==null||(a!=null&&a.e>b.e)){c=a.c;e=a.e;a=a.next;}\n   else if(a==null||b.e>a.e){c=b.c;e=b.e;b=b.next;}\n   else{c=a.c+b.c;e=a.e;a=a.next;b=b.next;}\n   if(c!=0){t.next=new T(c,e);t=t.next;}\n  }\n  if(d.next==null)System.out.println(\"0 0\");else for(T p=d.next;p!=null;p=p.next)System.out.println(p.c+\" \"+p.e);\n }\n}",
+        "python": "class Term:\n def __init__(self,c,e):self.c=c;self.e=e;self.next=None\ndef read(rows):\n d=Term(0,0);t=d\n for c,e in rows:t.next=Term(c,e);t=t.next\n return d.next\nn,m=map(int,input().split())\na=[tuple(map(int,input().split())) for _ in range(n)]\nb=[tuple(map(int,input().split())) for _ in range(m)]\nx,y=read(a),read(b);out=[]\nwhile x or y:\n if y is None or (x and x.e>y.e):c,e=x.c,x.e;x=x.next\n elif x is None or y.e>x.e:c,e=y.c,y.e;y=y.next\n else:c,e=x.c+y.c,x.e;x=x.next;y=y.next\n if c:out.append((c,e))\nprint('\\n'.join(f'{c} {e}' for c,e in out) if out else '0 0')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct T{long long c,e;T*next=nullptr;T(long long a,long long b):c(a),e(b){}};\nT* readTerms(int n){T d(0,0),*t=&d;for(int i=0;i<n;i++){long long c,e;cin>>c>>e;t->next=new T(c,e);t=t->next;}return d.next;}\nint main(){int n,m;if(!(cin>>n>>m))return 0;T*a=readTerms(n),*b=readTerms(m),d(0,0),*t=&d;\n while(a||b){long long c,e;if(!b||(a&&a->e>b->e)){c=a->c;e=a->e;a=a->next;}else if(!a||b->e>a->e){c=b->c;e=b->e;b=b->next;}else{c=a->c+b->c;e=a->e;a=a->next;b=b->next;}if(c){t->next=new T(c,e);t=t->next;}}\n if(!d.next)cout<<\"0 0\\n\";else for(T*p=d.next;p;p=p->next)cout<<p->c<<' '<<p->e<<'\\n';\n}",
+        "javascript": "class Term{constructor(c,e){this.c=c;this.e=e;this.next=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],m=t[z++];\nfunction read(k){const d=new Term(0,0);let p=d;for(let i=0;i<k;i++){p.next=new Term(t[z++],t[z++]);p=p.next;}return d.next;}\nlet a=read(n),b=read(m),out=[];\nwhile(a||b){let c,e;if(!b||(a&&a.e>b.e)){c=a.c;e=a.e;a=a.next;}else if(!a||b.e>a.e){c=b.c;e=b.e;b=b.next;}else{c=a.c+b.c;e=a.e;a=a.next;b=b.next;}if(c)out.push(c+' '+e);}\nconsole.log(out.length?out.join('\\n'):'0 0');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n5 4\n2 2\n3 0\n-5 4\n7 1",
+          "output": "2 2\n7 1\n3 0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 1\n4 3\n-4 3",
+          "output": "0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 1\n3 5\n2 2\n1 3",
+          "output": "3 5\n1 3\n2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2\n1 4\n-1 3\n4 2",
+          "output": "1 4\n-1 3\n4 2"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "polynomial",
+        "merge"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-term-merge",
+          "coefficient-cancellation",
+          "sparse-polynomial"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Apply linked representations to polynomial algebra and balanced structural partitioning."
+      }
+    },
+    {
+      "id": "CDA-LL-0044",
+      "slug": "multiply-polynomial-linked-lists",
+      "title": "Multiply Two Polynomials Represented by Linked Lists",
+      "topic": "linked-lists",
+      "difficulty": "HARD",
+      "statement": "Each polynomial is a linked list of non-zero terms ordered by strictly decreasing exponent. Multiply the two polynomials, combine all terms with equal exponents, omit zero coefficients, and print terms in strictly decreasing exponent order.",
+      "input": "The first line contains n and m. The next n lines contain coefficient-exponent pairs for polynomial A; the next m lines contain pairs for polynomial B.",
+      "output": "Print each non-zero result term as coefficient and exponent on its own line. Print 0 0 when the product is zero.",
+      "constraints": [
+        "0 <= n,m <= 1000",
+        "-1000 <= coefficient <= 1000",
+        "0 <= exponent <= 1000000",
+        "Each input exponent sequence is strictly decreasing."
+      ],
+      "examples": [
+        {
+          "input": "2 2\n2 2\n1 0\n3 1\n-1 0",
+          "output": "6 3\n-2 2\n3 1\n-1 0",
+          "explanation": "Multiply each term pair, then combine coefficients for equal summed exponents."
+        },
+        {
+          "input": "1 1\n5 4\n0 0",
+          "output": "0 0",
+          "explanation": "A zero polynomial multiplied by any polynomial is zero."
+        }
+      ],
+      "hints": [
+        "Multiply every term in the first polynomial by every term in the second.",
+        "Accumulate coefficients in a map keyed by the sum of exponents, then emit keys in descending order."
+      ],
+      "editorial": "For each pair of terms (c1,e1) and (c2,e2), add c1*c2 to the coefficient bucket for exponent e1+e2. Sort distinct exponent keys in decreasing order, omit zero coefficients, and emit the remaining terms. A map combines collisions between different term products.",
+      "complexity": {
+        "time": "O(n*m + r log r), where r is the number of distinct resulting exponents",
+        "space": "O(r) for coefficient aggregation and output"
+      },
+      "starterCode": {
+        "java": "static Term multiply(Term a, Term b)",
+        "python": "def multiply_polynomials(a, b):",
+        "cpp": "Term* multiplyPolynomials(Term* a, Term* b)",
+        "javascript": "function multiplyPolynomials(a, b)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{\n static class T{long c,e;T(long c,long e){this.c=c;this.e=e;}}\n public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();T[]a=new T[n],b=new T[m];\n  for(int i=0;i<n;i++)a[i]=new T(s.nextLong(),s.nextLong());\n  for(int i=0;i<m;i++)b[i]=new T(s.nextLong(),s.nextLong());\n  TreeMap<Long,Long>mp=new TreeMap<>(Collections.reverseOrder());\n  for(T x:a)for(T y:b)mp.merge(x.e+y.e,x.c*y.c,Long::sum);\n  boolean any=false;for(var e:mp.entrySet())if(e.getValue()!=0){System.out.println(e.getValue()+\" \"+e.getKey());any=true;}\n  if(!any)System.out.println(\"0 0\");\n }\n}",
+        "python": "from collections import defaultdict\nn,m=map(int,input().split())\na=[tuple(map(int,input().split())) for _ in range(n)]\nb=[tuple(map(int,input().split())) for _ in range(m)]\nmp=defaultdict(int)\nfor c,e in a:\n for d,f in b:mp[e+f]+=c*d\nout=[(coef,e) for e,coef in sorted(mp.items(),reverse=True) if coef]\nprint('\\n'.join(f'{c} {e}' for c,e in out) if out else '0 0')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct T{long long c,e;};\nint main(){int n,m;if(!(cin>>n>>m))return 0;vector<T>a(n),b(m);for(auto&x:a)cin>>x.c>>x.e;for(auto&x:b)cin>>x.c>>x.e;\n map<long long,long long,greater<long long>>mp;\n for(auto x:a)for(auto y:b)mp[x.e+y.e]+=x.c*y.c;\n bool any=false;for(auto [e,c]:mp)if(c){cout<<c<<' '<<e<<'\\n';any=true;}if(!any)cout<<\"0 0\\n\";\n}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],m=t[z++],a=[],b=[];\nfor(let i=0;i<n;i++)a.push([t[z++],t[z++]]);\nfor(let i=0;i<m;i++)b.push([t[z++],t[z++]]);\nconst mp=new Map();for(const [c,e] of a)for(const [d,f] of b){const k=e+f;mp.set(k,(mp.get(k)||0)+c*d);}\nconst out=[...mp.keys()].sort((x,y)=>y-x).filter(e=>mp.get(e)!==0).map(e=>mp.get(e)+' '+e);\nconsole.log(out.length?out.join('\\n'):'0 0');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 2\n2 2\n1 0\n3 1\n-1 0",
+          "output": "6 3\n-2 2\n3 1\n-1 0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 1\n5 4\n0 0",
+          "output": "0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2\n\n3 2\n1 0",
+          "output": "0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 1\n1 1\n-1 0\n1 0",
+          "output": "1 1\n-1 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n2 100\n3 200",
+          "output": "6 300"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "polynomial",
+        "multiplication"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "pairwise-term-products",
+          "exponent-aggregation",
+          "zero-term-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Apply linked representations to polynomial algebra and balanced structural partitioning."
+      }
+    },
+    {
+      "id": "CDA-LL-0045",
+      "slug": "split-linked-list-into-k-parts",
+      "title": "Split a Linked List into K Consecutive Parts",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list and an integer k, split the list into k consecutive parts whose sizes differ by at most one. Earlier parts must be at least as large as later parts. Include empty parts when k exceeds the number of nodes. Reuse the original nodes.",
+      "input": "The first line contains n and k. The second line contains n integer values when n is positive.",
+      "output": "Print exactly k lines. Each line contains one part's values separated by spaces; an empty part is an empty line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= k <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "10 3\n1 2 3 4 5 6 7 8 9 10",
+          "output": "1 2 3 4\n5 6 7\n8 9 10",
+          "explanation": "Part sizes are 4,3,3; earlier parts receive the extra nodes."
+        },
+        {
+          "input": "3 5\n7 8 9",
+          "output": "7\n8\n9\n\n",
+          "explanation": "Three single-node parts are followed by two empty parts."
+        }
+      ],
+      "hints": [
+        "Compute baseSize=n/k and extra=n%k.",
+        "For each part, take baseSize plus one for the first extra parts, then terminate its tail."
+      ],
+      "editorial": "Count nodes. Every part receives floor(n/k) nodes, and the first n mod k parts receive one additional node. For each part, retain its head, advance to the tail, save the next part's start, then set the tail.next to null. When a part size is zero, output an empty line.",
+      "complexity": {
+        "time": "O(n+k)",
+        "space": "O(1) auxiliary pointers; original nodes are reused"
+      },
+      "starterCode": {
+        "java": "static Node[] splitParts(Node head, int k)",
+        "python": "def split_parts(head, k):",
+        "cpp": "vector<Node*> splitParts(Node* head, int k)",
+        "javascript": "function splitParts(head, k)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{static class N{long v;N next;N(long v){this.v=v;}}\npublic static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}int base=n/k,extra=n%k;N p=d.next;\nfor(int i=0;i<k;i++){int size=base+(i<extra?1:0);N h=p,tail=null;for(int j=0;j<size;j++){tail=p;p=p.next;}if(tail!=null)tail.next=null;boolean f=true;for(N q=h;q!=null;q=q.next){if(!f)System.out.print(\" \");f=false;System.out.print(q.v);}System.out.println();}\n}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else []\nd=Node(0);t=d\nfor x in a:t.next=Node(x);t=t.next\nbase,extra=divmod(n,k);p=d.next\nfor i in range(k):\n size=base+(i<extra);h=p;tail=None\n for _ in range(size):tail=p;p=p.next\n if tail:tail.next=None\n out=[];q=h\n while q:out.append(str(q.v));q=q.next\n print(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr;N(long long x):v(x){}};\nint main(){int n,k;if(!(cin>>n>>k))return 0;N d(0),*t=&d;for(int i=0;i<n;i++){long long x;cin>>x;t->next=new N(x);t=t->next;}int base=n/k,extra=n%k;N*p=d.next;\nfor(int i=0;i<k;i++){int sz=base+(i<extra);N*h=p,*tail=nullptr;for(int j=0;j<sz;j++){tail=p;p=p->next;}if(tail)tail->next=nullptr;bool f=true;for(N*q=h;q;q=q->next){if(!f)cout<<' ';f=false;cout<<q->v;}cout<<'\\n';}\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1];let d=new Node(0),tail=d;for(const v of t.slice(2,2+n)){tail.next=new Node(v);tail=tail.next;}let p=d.next;const base=Math.floor(n/k),extra=n%k,out=[];\nfor(let i=0;i<k;i++){const size=base+(i<extra?1:0),h=p;let last=null;for(let j=0;j<size;j++){last=p;p=p.next;}if(last)last.next=null;const vals=[];for(let q=h;q;q=q.next)vals.push(q.v);out.push(vals.join(' '));}\nconsole.log(out.join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "10 3\n1 2 3 4 5 6 7 8 9 10",
+          "output": "1 2 3 4\n5 6 7\n8 9 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 5\n7 8 9",
+          "output": "7\n8\n9\n\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2\n",
+          "output": "\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7 4\n1 2 3 4 5 6 7",
+          "output": "1 2\n3 4\n5 6\n7"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "partition",
+        "split"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "balanced-part-size",
+          "node-severing",
+          "empty-part-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Apply linked representations to polynomial algebra and balanced structural partitioning."
+      }
+    }
+  ]
+}
