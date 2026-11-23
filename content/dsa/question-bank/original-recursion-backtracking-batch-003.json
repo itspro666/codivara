@@ -905,8 +905,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "2 3 8",
-          "output": "2 3\n3 3"
+          "input": "2 3 6",
+          "output": "3 3"
         },
         {
           "kind": "HIDDEN",
