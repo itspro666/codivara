@@ -69,7 +69,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static void g(int n,int k,int st,List<Integer>p){if(p.size()==k){System.out.println(p.isEmpty()?\"-\":String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int v=st;v<=n-(k-p.size())+1;v++){p.add(v);g(n,k,v+1,p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();g(n,k,1,new ArrayList<>());}}",
         "python": "def g(n,k,st,p):\n    if len(p)==k:\n        print(' '.join(map(str,p)) if p else '-')\n        return\n    for v in range(st,n-(k-len(p))+2):\n        p.append(v);g(n,k,v+1,p);p.pop()\nn,k=map(int,input().split());g(n,k,1,[])",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void g(int n,int k,int st,vector<int>&p){if((int)p.size()==k){if(p.empty())cout<<'-';else for(int i=0;i<k;i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int v=st;v<=n-(k-(int)p.size())+1;v++){p.push_back(v);g(n,k,v+1,p);p.pop_back();}}int main(){int n,k;if(cin>>n>>k){vector<int>p;g(n,k,1,p);}}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void g(int n,int k,int st,vector<int>&p){if((int)p.size()==k){if(p.empty())cout<<'-';else for(int i=0;i<k;i++)if(i)cout<<' ';cout<<p[i];cout<<'\\n';return;}for(int v=st;v<=n-(k-(int)p.size())+1;v++){p.push_back(v);g(n,k,v+1,p);p.pop_back();}}int main(){int n,k;if(cin>>n>>k){vector<int>p;g(n,k,1,p);}}",
         "javascript": "const [n,k]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),p=[];function g(st){if(p.length===k){console.log(p.length?p.join(' '):'-');return;}for(let v=st;v<=n-(k-p.length)+1;v++){p.push(v);g(v+1);p.pop();}}g(1);"
       },
       "tests": [
@@ -172,7 +172,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static void p(int[]a,boolean[]u,List<Integer>x){if(x.size()==a.length){System.out.println(x.isEmpty()?\"-\":String.join(\" \",x.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=0;i<a.length;i++)if(!u[i]){u[i]=true;x.add(a[i]);p(a,u,x);x.remove(x.size()-1);u[i]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);p(a,new boolean[n],new ArrayList<>());}}",
         "python": "def p(a,u,path):\n    if len(path)==len(a):\n        print(' '.join(map(str,path)) if path else '-');return\n    for i,x in enumerate(a):\n        if not u[i]:\n            u[i]=True;path.append(x);p(a,u,path);path.pop();u[i]=False\nn=int(input());a=sorted(map(int,input().split())) if n else [];p(a,[False]*n,[])",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)cout<<(i?' ':' ')<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++)if(!u[i]){u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)if(i)cout<<' ';cout<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++)if(!u[i]){u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
         "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y),u=Array(n).fill(false),p=[];function g(){if(p.length===n){console.log(p.length?p.join(' '):'-');return;}for(let i=0;i<n;i++)if(!u[i]){u[i]=true;p.push(a[i]);g();p.pop();u[i]=false;}}g();"
       },
       "tests": [
@@ -275,7 +275,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static void p(int[]a,boolean[]u,List<Integer>x){if(x.size()==a.length){System.out.println(x.isEmpty()?\"-\":String.join(\" \",x.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=0;i<a.length;i++){if(u[i]||(i>0&&a[i]==a[i-1]&&!u[i-1]))continue;u[i]=true;x.add(a[i]);p(a,u,x);x.remove(x.size()-1);u[i]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);p(a,new boolean[n],new ArrayList<>());}}",
         "python": "def p(a,u,x):\n    if len(x)==len(a):print(' '.join(map(str,x)) if x else '-');return\n    for i,v in enumerate(a):\n        if u[i] or (i>0 and a[i]==a[i-1] and not u[i-1]):continue\n        u[i]=True;x.append(v);p(a,u,x);x.pop();u[i]=False\nn=int(input());a=sorted(map(int,input().split())) if n else [];p(a,[False]*n,[])",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)cout<<(i?' ':' ')<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++){if(u[i]||(i&&a[i]==a[i-1]&&!u[i-1]))continue;u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)if(i)cout<<' ';cout<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++){if(u[i]||(i&&a[i]==a[i-1]&&!u[i-1]))continue;u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
         "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y),u=Array(n).fill(false),x=[];function g(){if(x.length===n){console.log(x.length?x.join(' '):'-');return;}for(let i=0;i<n;i++){if(u[i]||(i>0&&a[i]===a[i-1]&&!u[i-1]))continue;u[i]=true;x.push(a[i]);g();x.pop();u[i]=false;}}g();"
       },
       "tests": [
@@ -481,7 +481,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static boolean found=false;static void f(int[]a,int st,int r,List<Integer>p){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=st;i<a.length&&a[i]<=r;i++){p.add(a[i]);f(a,i,r-a[i],p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);f(a,0,t,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
         "python": "def f(a,st,r,p):\n    if r==0:print(' '.join(map(str,p)));return True\n    found=False\n    for i in range(st,len(a)):\n        if a[i]>r:break\n        p.append(a[i]);found=f(a,i,r-a[i],p) or found;p.pop()\n    return found\nn,t=map(int,input().split());a=sorted(map(int,input().split()));\nif not f(a,0,t,[]):print('NONE')",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size()&&a[i]<=r;i++){p.push_back(a[i]);f(a,i,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)if(i)cout<<' ';cout<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size()&&a[i]<=r;i++){p.push_back(a[i]);f(a,i,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
         "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],target=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y),p=[];let found=false;function f(st,r){if(r===0){found=true;console.log(p.join(' '));return;}for(let i=st;i<a.length&&a[i]<=r;i++){p.push(a[i]);f(i,r-a[i]);p.pop();}}f(0,target);if(!found)console.log('NONE');"
       },
       "tests": [
@@ -503,7 +503,7 @@
         {
           "kind": "HIDDEN",
           "input": "2 8\n2 4",
-          "output": ""
+          "output": "2 2 2 2\n2 2 4\n4 4"
         },
         {
           "kind": "HIDDEN",
@@ -585,7 +585,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static boolean found=false;static void f(int[]a,int st,int r,List<Integer>p){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=st;i<a.length;i++){if(i>st&&a[i]==a[i-1])continue;if(a[i]>r)break;p.add(a[i]);f(a,i+1,r-a[i],p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);f(a,0,t,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
         "python": "def f(a,st,r,p):\n    if r==0:print(' '.join(map(str,p)));return True\n    found=False\n    for i in range(st,len(a)):\n        if i>st and a[i]==a[i-1]:continue\n        if a[i]>r:break\n        p.append(a[i]);found=f(a,i+1,r-a[i],p) or found;p.pop()\n    return found\nn,t=map(int,input().split());a=sorted(map(int,input().split()));\nif not f(a,0,t,[]):print('NONE')",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size();i++){if(i>st&&a[i]==a[i-1])continue;if(a[i]>r)break;p.push_back(a[i]);f(a,i+1,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)if(i)cout<<' ';cout<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size();i++){if(i>st&&a[i]==a[i-1])continue;if(a[i]>r)break;p.push_back(a[i]);f(a,i+1,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
         "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],target=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y),p=[];let found=false;function f(st,r){if(r===0){found=true;console.log(p.join(' '));return;}for(let i=st;i<a.length;i++){if(i>st&&a[i]===a[i-1])continue;if(a[i]>r)break;p.push(a[i]);f(i+1,r-a[i]);p.pop();}}f(0,target);if(!found)console.log('NONE');"
       },
       "tests": [
@@ -713,8 +713,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "5",
-          "output": "(output-size-validated-after-authoring)"
+          "input": "2",
+          "output": "(())\n()()"
         }
       ],
       "interviewFocus": {
@@ -811,8 +811,8 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "123",
-          "output": "NONE"
+          "input": "1234",
+          "output": "1.2.3.4"
         }
       ],
       "tags": [
@@ -867,8 +867,8 @@
         },
         {
           "input": "2 3 2",
-          "output": "NONE",
-          "explanation": "The smallest possible sum of two values in [1,3] is 2, so the only feasible sequence would be 1 1; correction: output is 1 1."
+          "output": "1 1",
+          "explanation": "The smallest and only feasible non-decreasing sequence is 1 1."
         }
       ],
       "hints": [
@@ -889,7 +889,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{static boolean found=false;static void f(int k,int m,int r,int lo,List<Integer>p){if(p.size()==k){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));}return;}int left=k-p.size();for(int v=lo;v<=m;v++){int nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.add(v);f(k,m,nr,v,p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int k=s.nextInt(),m=s.nextInt(),t=s.nextInt();f(k,m,t,1,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
         "python": "def f(k,m,r,lo,p):\n    if len(p)==k:\n        if r==0:print(' '.join(map(str,p)));return r==0\n        return False\n    found=False;left=k-len(p)\n    for v in range(lo,m+1):\n        nr=r-v;after=left-1\n        if nr<after*v or nr>after*m:continue\n        p.append(v);found=f(k,m,nr,v,p) or found;p.pop()\n    return found\nk,m,t=map(int,input().split())\nif not f(k,m,t,1,[]):print('NONE')",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(int k,int m,int r,int lo,vector<int>&p){if((int)p.size()==k){if(r==0){found=true;for(int i=0;i<k;i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';}return;}int left=k-(int)p.size();for(int v=lo;v<=m;v++){int nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.push_back(v);f(k,m,nr,v,p);p.pop_back();}}int main(){int k,m,t;if(cin>>k>>m>>t){vector<int>p;f(k,m,t,1,p);if(!found)cout<<\"NONE\\n\";}}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(int k,int m,int r,int lo,vector<int>&p){if((int)p.size()==k){if(r==0){found=true;for(int i=0;i<k;i++)if(i)cout<<' ';cout<<p[i];cout<<'\\n';}return;}int left=k-(int)p.size();for(int v=lo;v<=m;v++){int nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.push_back(v);f(k,m,nr,v,p);p.pop_back();}}int main(){int k,m,t;if(cin>>k>>m>>t){vector<int>p;f(k,m,t,1,p);if(!found)cout<<\"NONE\\n\";}}",
         "javascript": "const [k,m,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),p=[];let found=false;function f(r,lo){if(p.length===k){if(r===0){found=true;console.log(p.join(' '));}return;}const left=k-p.length;for(let v=lo;v<=m;v++){const nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.push(v);f(nr,v);p.pop();}}f(t,1);if(!found)console.log('NONE');"
       },
       "tests": [
@@ -1012,13 +1012,13 @@
         },
         {
           "kind": "HIDDEN",
-          "input": "4",
-          "output": "(12 valid rows defined by the same recursive rule)"
+          "input": "2",
+          "output": "01\n02\n10\n12\n20\n21"
         },
         {
           "kind": "HIDDEN",
-          "input": "5",
-          "output": "(36 valid strings; output generated lexicographically)"
+          "input": "1",
+          "output": "0\n1\n2"
         }
       ],
       "tags": [
