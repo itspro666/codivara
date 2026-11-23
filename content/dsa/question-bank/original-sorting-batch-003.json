@@ -489,7 +489,7 @@
         "Let the ideal average gap be (max-min)/(n-1).",
         "Use buckets that record only their minimum and maximum; the maximum gap must occur between non-empty buckets."
       ],
-      "editorial": "Find min and max. If n<2 or min==max, return zero. Use n-1 buckets with width ceil((max-min)/(n-1)); map each value to a bucket index and store that bucket's minimum and maximum. At least one bucket is empty by the pigeonhole principle. The maximum adjacent sorted gap cannot occur inside a bucket; it must be the difference between the minimum of a non-empty bucket and the maximum of the previous non-empty bucket. Scan buckets in order to compute the answer. O(n) time and O(n) bucket space.",
+      "editorial": "Find min and max. If n<2 or min==max, return zero. Use n-1 buckets with width ceil((max-min)/(n-1)); map each value to a bucket index and store that bucket's minimum and maximum. The maximum adjacent gap is at least ceil((max-min)/(n-1)), which is the bucket width. An integer gap inside one bucket is strictly smaller than the bucket width, so a maximum gap must occur between consecutive non-empty buckets. It is the current bucket minimum minus the previous non-empty bucket maximum. Scan buckets in order to compute the answer. O(n) time and O(n) bucket space.",
       "complexity": {
         "time": "O(n)",
         "space": "O(n)"
@@ -558,12 +558,12 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "INTERMEDIATE",
-        "sequencePriority": 2,
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
         "prerequisites": [
           "CDA-SRT-0007"
         ],
-        "note": "A linear-time bucket-based ordering result, extending beyond comparison sorting by exploiting the value range."
+        "note": "Uses a bucket partition proof to obtain a linear-time result beyond comparison sorting."
       }
     },
     {
@@ -1036,7 +1036,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[i]=s.nextLong();Arrays.sort(a);Arrays.sort(b);long ans=0;for(int i=0;i<n;i++)ans+=Math.abs(a[i]-b[i]);System.out.println(ans);}}",
-        "python": "n=int(input());a=list(map(int,input().split()));b=list(map(int,input().split()));a.sort();b.sort();print(sum(abs(x-y) for x,y in zip(a,b)))",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];b=list(map(int,input().split())) if n else [];a.sort();b.sort();print(sum(abs(x-y) for x,y in zip(a,b)))",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());long long ans=0;for(int i=0;i<n;i++)ans+=llabs(a[i]-b[i]);cout<<ans<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1,1+n).sort((x,y)=>x-y),b=v.slice(1+n,1+2*n).sort((x,y)=>x-y);let ans=0;for(let i=0;i<n;i++)ans+=Math.abs(a[i]-b[i]);console.log(ans);"
       },
