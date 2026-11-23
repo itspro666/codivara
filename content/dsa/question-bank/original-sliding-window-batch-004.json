@@ -49,9 +49,9 @@
       ],
       "examples": [
         {
-          "input": "ADOBECODEBANC\nABC",
-          "output": "BANC",
-          "explanation": "BANC is the shortest substring containing A, B, and C."
+          "input": "adobecodebanc\nabc",
+          "output": "banc",
+          "explanation": "banc is the shortest substring containing a, b, and c."
         },
         {
           "input": "a\naa",
@@ -90,8 +90,8 @@
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "ADOBECODEBANC\nABC",
-          "output": "BANC"
+          "input": "adobecodebanc\nabc",
+          "output": "banc"
         },
         {
           "kind": "PUBLIC",
@@ -259,7 +259,7 @@
       ],
       "examples": [
         {
-          "input": "ab\n eidbaooo",
+          "input": "ab\neidbaooo",
           "output": "YES",
           "explanation": "The text contains 'ba', which is a permutation of 'ab'."
         },
@@ -300,7 +300,7 @@
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "ab\n eidbaooo",
+          "input": "ab\neidbaooo",
           "output": "YES"
         },
         {
