@@ -386,7 +386,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),q=sc.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(sc.nextLong(),1,Integer::sum);StringBuilder out=new StringBuilder();for(int i=0;i<q;i++)out.append(f.getOrDefault(sc.nextLong(),0)).append('\\n');System.out.print(out);}}",
-        "python": "from collections import Counter\nn,q=map(int,input().split()); a=list(map(int,input().split())) if n else []; f=Counter(a); queries=list(map(int,input().split())) if q else []; print('\\n'.join(str(f[x]) for x in queries))",
+        "python": "import sys\nfrom collections import Counter\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,q=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nf=Counter(a); queries=t[p:p+q]\nprint('\\n'.join(str(f[x]) for x in queries))",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,q;if(!(cin>>n>>q))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}for(int i=0;i<q;i++){long long x;cin>>x;auto it=f.find(x);cout<<(it==f.end()?0:it->second)<<'\\n';}}",
         "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),q=Number(t[p++]);const f=new Map();for(let i=0;i<n;i++){const x=Number(t[p++]);f.set(x,(f.get(x)||0)+1);}const out=[];for(let i=0;i<q;i++){const x=Number(t[p++]);out.push(String(f.get(x)||0));}console.log(out.join('\\n'));"
       },
@@ -490,7 +490,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),m=sc.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(sc.nextLong(),1,Integer::sum);boolean ok=n==m;for(int i=0;i<m;i++){long x=sc.nextLong();int c=f.getOrDefault(x,0);if(c==0)ok=false;else f.put(x,c-1);}System.out.println(ok?\"YES\":\"NO\");}}",
-        "python": "from collections import Counter\nn,m=map(int,input().split()); a=list(map(int,input().split())) if n else []; b=list(map(int,input().split())) if m else []; print('YES' if Counter(a)==Counter(b) else 'NO')",
+        "python": "import sys\nfrom collections import Counter\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,m=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nb=t[p:p+m]\nprint('YES' if Counter(a)==Counter(b) else 'NO')",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}bool ok=n==m;for(int i=0;i<m;i++){long long x;cin>>x;auto it=f.find(x);if(it==f.end()||it->second==0)ok=false;else --it->second;}cout<<(ok?\"YES\":\"NO\")<<'\\n';}",
         "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),m=Number(t[p++]);const f=new Map();for(let i=0;i<n;i++){const x=Number(t[p++]);f.set(x,(f.get(x)||0)+1);}let ok=n===m;for(let i=0;i<m;i++){const x=Number(t[p++]);const c=f.get(x)||0;if(c===0)ok=false;else f.set(x,c-1);}console.log(ok?'YES':'NO');"
       },
@@ -594,7 +594,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),m=sc.nextInt();Set<Long>s=new HashSet<>();for(int i=0;i<n;i++)s.add(sc.nextLong());int ans=0;for(int i=0;i<m;i++){long x=sc.nextLong();if(s.remove(x))ans++;}System.out.println(ans);}}",
-        "python": "n,m=map(int,input().split()); a=list(map(int,input().split())) if n else []; b=list(map(int,input().split())) if m else []; s=set(a); ans=0\nfor x in b:\n    if x in s: ans+=1; s.remove(x)\nprint(ans)",
+        "python": "import sys\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,m=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nb=t[p:p+m]; s=set(a); ans=0\nfor x in b:\n    if x in s:\n        ans+=1\n        s.remove(x)\nprint(ans)",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_set<long long>s;for(int i=0;i<n;i++){long long x;cin>>x;s.insert(x);}int ans=0;for(int i=0;i<m;i++){long long x;cin>>x;if(s.erase(x))++ans;}cout<<ans<<'\\n';}",
         "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),m=Number(t[p++]);const s=new Set();for(let i=0;i<n;i++)s.add(Number(t[p++]));let ans=0;for(let i=0;i<m;i++){const x=Number(t[p++]);if(s.delete(x))ans++;}console.log(ans);"
       },
