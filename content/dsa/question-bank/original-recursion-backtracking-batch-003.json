@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0003",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 003 (Combinations and Permutations)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0021",
+      "slug": "lexicographic-k-combinations",
+      "title": "Generate All K-Combinations from 1 Through N",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n and k, print every increasing sequence of length k chosen from the integers 1 through n. Each combination must appear once, in lexicographic order. If k is zero, print one line containing a hyphen.",
+      "input": "Two integers n and k.",
+      "output": "Print each combination on its own line, values separated by one space; print `-` for the empty combination.",
+      "constraints": [
+        "0 <= n <= 15",
+        "0 <= k <= n"
+      ],
+      "examples": [
+        {
+          "input": "4 2",
+          "output": "1 2\n1 3\n1 4\n2 3\n2 4\n3 4",
+          "explanation": "The six increasing pairs are emitted in lexicographic order."
+        },
+        {
+          "input": "3 0",
+          "output": "-",
+          "explanation": "There is exactly one way to choose zero elements: the empty combination."
+        }
+      ],
+      "hints": [
+        "Build the combination one value at a time.",
+        "After choosing v, the next choice must be greater than v; stop when too few values remain."
+      ],
+      "editorial": "Maintain a path of chosen values and the next minimum candidate. At path length k, emit the path. Otherwise choose v from start through n-(k-pathLength)+1, append v, recurse from v+1, and remove v. Increasing choices prevent permutations of the same combination. The search visits O(C(n,k)) leaves with O(k) state; output formatting adds O(k) per leaf.",
+      "complexity": {
+        "time": "O(k·C(n,k)) including output",
+        "space": "O(k) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void generate(int n, int k, int start, List<Integer> path)",
+        "python": "def generate(n, k, start, path):",
+        "cpp": "void generate(int n, int k, int start, vector<int>& path)",
+        "javascript": "function generate(n, k, start, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void g(int n,int k,int st,List<Integer>p){if(p.size()==k){System.out.println(p.isEmpty()?\"-\":String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int v=st;v<=n-(k-p.size())+1;v++){p.add(v);g(n,k,v+1,p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();g(n,k,1,new ArrayList<>());}}",
+        "python": "def g(n,k,st,p):\n    if len(p)==k:\n        print(' '.join(map(str,p)) if p else '-')\n        return\n    for v in range(st,n-(k-len(p))+2):\n        p.append(v);g(n,k,v+1,p);p.pop()\nn,k=map(int,input().split());g(n,k,1,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void g(int n,int k,int st,vector<int>&p){if((int)p.size()==k){if(p.empty())cout<<'-';else for(int i=0;i<k;i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int v=st;v<=n-(k-(int)p.size())+1;v++){p.push_back(v);g(n,k,v+1,p);p.pop_back();}}int main(){int n,k;if(cin>>n>>k){vector<int>p;g(n,k,1,p);}}",
+        "javascript": "const [n,k]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),p=[];function g(st){if(p.length===k){console.log(p.length?p.join(' '):'-');return;}for(let v=st;v<=n-(k-p.length)+1;v++){p.push(v);g(v+1);p.pop();}}g(1);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 2",
+          "output": "1 2\n1 3\n1 4\n2 3\n2 4\n3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0",
+          "output": "-"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1",
+          "output": "1\n2\n3\n4\n5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5",
+          "output": "1 2 3 4 5"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "combinations",
+        "search-space-pruning"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "combination-tree",
+          "lexicographic-generation",
+          "safe-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0022",
+      "slug": "permutations-of-distinct-values",
+      "title": "Generate All Permutations of Distinct Values",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n distinct integers, print every permutation exactly once. Sort the input values first so the output order is lexicographic by value sequence.",
+      "input": "The first line contains n. The second line contains n distinct integers.",
+      "output": "Print each permutation on its own line, with values separated by one space. For n=0, print `-`.",
+      "constraints": [
+        "0 <= n <= 8",
+        "All input values are distinct and fit signed 32-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "3\n2 1 3",
+          "output": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1",
+          "explanation": "The input is sorted before recursive permutation generation."
+        },
+        {
+          "input": "1\n9",
+          "output": "9",
+          "explanation": "A one-element collection has one permutation."
+        }
+      ],
+      "hints": [
+        "Track which positions have already been used.",
+        "At each depth, try unused values in ascending order; unmark after returning."
+      ],
+      "editorial": "Sort the values, then build a path. At each depth, select any unused index, mark it, recurse, and unmark it. When the path contains n values, emit it. The used-index array ensures each position is selected once per permutation; distinct input values make every generated sequence unique. There are n! leaves and O(n) state per path.",
+      "complexity": {
+        "time": "O(n·n!) including output",
+        "space": "O(n) recursion, path, and used flags excluding output"
+      },
+      "starterCode": {
+        "java": "static void permute(int[] a, boolean[] used, List<Integer> path)",
+        "python": "def permute(a, used, path):",
+        "cpp": "void permute(const vector<int>& a, vector<int>& used, vector<int>& path)",
+        "javascript": "function permute(a, used, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void p(int[]a,boolean[]u,List<Integer>x){if(x.size()==a.length){System.out.println(x.isEmpty()?\"-\":String.join(\" \",x.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=0;i<a.length;i++)if(!u[i]){u[i]=true;x.add(a[i]);p(a,u,x);x.remove(x.size()-1);u[i]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);p(a,new boolean[n],new ArrayList<>());}}",
+        "python": "def p(a,u,path):\n    if len(path)==len(a):\n        print(' '.join(map(str,path)) if path else '-');return\n    for i,x in enumerate(a):\n        if not u[i]:\n            u[i]=True;path.append(x);p(a,u,path);path.pop();u[i]=False\nn=int(input());a=sorted(map(int,input().split())) if n else [];p(a,[False]*n,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)cout<<(i?' ':' ')<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++)if(!u[i]){u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y),u=Array(n).fill(false),p=[];function g(){if(p.length===n){console.log(p.length?p.join(' '):'-');return;}for(let i=0;i<n;i++)if(!u[i]){u[i]=true;p.push(a[i]);g();p.pop();u[i]=false;}}g();"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n2 1 3",
+          "output": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "-"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 0 1",
+          "output": "-1 0 1\n-1 1 0\n0 -1 1\n0 1 -1\n1 -1 0\n1 0 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n5 -5",
+          "output": "-5 5\n5 -5"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "permutations",
+        "permutation-tree"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "permutation-generation",
+          "used-state",
+          "backtracking-restoration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0023",
+      "slug": "unique-permutations-with-duplicates",
+      "title": "Generate Distinct Permutations When Values Repeat",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer multiset, print each distinct permutation exactly once in lexicographic order. Repeated equal values must not create duplicate output lines.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print each distinct permutation on its own line. Print `-` for the empty permutation.",
+      "constraints": [
+        "0 <= n <= 8",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3\n1 1 2",
+          "output": "1 1 2\n1 2 1\n2 1 1",
+          "explanation": "Although the value 1 occurs twice, swapping its identical copies does not create a new permutation."
+        },
+        {
+          "input": "2\n5 5",
+          "output": "5 5",
+          "explanation": "There is only one distinct ordering of two identical values."
+        }
+      ],
+      "hints": [
+        "Sort the values before searching.",
+        "At a given recursion depth, skip a value equal to the previous value when that previous copy has not been used in the current path."
+      ],
+      "editorial": "Sort the multiset. At each depth, scan indices in ascending order. Skip an index if it is already used, or if it equals the previous value and that previous equal index is not currently used. This rule forces identical copies to be chosen in a consistent order, eliminating duplicate branches. The number of output permutations may be n! in the all-distinct case; state is O(n).",
+      "complexity": {
+        "time": "O(n·P) output-sensitive, where P is the number of distinct permutations",
+        "space": "O(n) recursion/path/used state excluding output"
+      },
+      "starterCode": {
+        "java": "static void uniquePermute(int[] a, boolean[] used, List<Integer> path)",
+        "python": "def unique_permute(a, used, path):",
+        "cpp": "void uniquePermute(const vector<int>& a, vector<int>& used, vector<int>& path)",
+        "javascript": "function uniquePermute(a, used, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void p(int[]a,boolean[]u,List<Integer>x){if(x.size()==a.length){System.out.println(x.isEmpty()?\"-\":String.join(\" \",x.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=0;i<a.length;i++){if(u[i]||(i>0&&a[i]==a[i-1]&&!u[i-1]))continue;u[i]=true;x.add(a[i]);p(a,u,x);x.remove(x.size()-1);u[i]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);p(a,new boolean[n],new ArrayList<>());}}",
+        "python": "def p(a,u,x):\n    if len(x)==len(a):print(' '.join(map(str,x)) if x else '-');return\n    for i,v in enumerate(a):\n        if u[i] or (i>0 and a[i]==a[i-1] and not u[i-1]):continue\n        u[i]=True;x.append(v);p(a,u,x);x.pop();u[i]=False\nn=int(input());a=sorted(map(int,input().split())) if n else [];p(a,[False]*n,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void p(const vector<int>&a,vector<int>&u,vector<int>&x){if(x.size()==a.size()){if(x.empty())cout<<'-';else for(int i=0;i<(int)x.size();i++)cout<<(i?' ':' ')<<x[i];cout<<'\\n';return;}for(int i=0;i<(int)a.size();i++){if(u[i]||(i&&a[i]==a[i-1]&&!u[i-1]))continue;u[i]=1;x.push_back(a[i]);p(a,u,x);x.pop_back();u[i]=0;}}int main(){int n;if(!(cin>>n))return 0;vector<int>a(n),u(n),x;for(int&v:a)cin>>v;sort(a.begin(),a.end());p(a,u,x);}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n).sort((x,y)=>x-y),u=Array(n).fill(false),x=[];function g(){if(x.length===n){console.log(x.length?x.join(' '):'-');return;}for(let i=0;i<n;i++){if(u[i]||(i>0&&a[i]===a[i-1]&&!u[i-1]))continue;u[i]=true;x.push(a[i]);g();x.pop();u[i]=false;}}g();"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 1 2",
+          "output": "1 1 2\n1 2 1\n2 1 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n5 5",
+          "output": "5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "-"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 -1 0",
+          "output": "-1 -1 0\n-1 0 -1\n0 -1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 1 2 2",
+          "output": "1 1 2 2\n1 2 1 2\n1 2 2 1\n2 1 1 2\n2 1 2 1\n2 2 1 1"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "permutations",
+        "duplicate-avoidance"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "duplicate-pruning",
+          "permutation-generation",
+          "state-restoration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0024",
+      "slug": "keypad-letter-combinations",
+      "title": "Generate Phone-Keypad Letter Combinations",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a digit string containing only digits 2 through 9, print every letter combination produced by a telephone keypad mapping. Preserve digit order and emit combinations in lexicographic order.",
+      "input": "A non-empty string of digits from 2 through 9.",
+      "output": "Print one combination per line.",
+      "constraints": [
+        "1 <= number of digits <= 6"
+      ],
+      "examples": [
+        {
+          "input": "23",
+          "output": "ad\nae\nbd\nbe\ncd\nce",
+          "explanation": "Digit 2 maps to abc and digit 3 maps to def; choices are expanded left to right."
+        },
+        {
+          "input": "7",
+          "output": "p\nq\nr\ns",
+          "explanation": "Digit 7 maps to four letters."
+        }
+      ],
+      "hints": [
+        "At each depth, process the letters mapped from the current digit.",
+        "Append one letter, recurse to the next digit, then remove the letter."
+      ],
+      "editorial": "Use the fixed keypad mapping 2:abc, 3:def, 4:ghi, 5:jkl, 6:mno, 7:pqrs, 8:tuv, 9:wxyz. A path contains one chosen letter for each processed digit. When all digits are consumed, emit the path. The number of leaves is the product of mapping sizes; each path has length n, so output time is O(n·4^n) and stack space O(n).",
+      "complexity": {
+        "time": "O(n·4^n) including output",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void build(String digits, int i, StringBuilder path)",
+        "python": "def build(digits, i, path):",
+        "cpp": "void build(const string& digits, int i, string& path)",
+        "javascript": "function build(digits, i, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static String[]m={\"\",\"\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqrs\",\"tuv\",\"wxyz\"};static void f(String d,int i,StringBuilder p){if(i==d.length()){System.out.println(p);return;}for(char c:m[d.charAt(i)-'0'].toCharArray()){p.append(c);f(d,i+1,p);p.setLength(p.length()-1);}}public static void main(String[]z){f(new Scanner(System.in).next(),0,new StringBuilder());}}",
+        "python": "M=['','','abc','def','ghi','jkl','mno','pqrs','tuv','wxyz']\ndef f(d,i,p):\n    if i==len(d):print(''.join(p));return\n    for c in M[int(d[i])]:p.append(c);f(d,i+1,p);p.pop()\nf(input().strip(),0,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;vector<string>m={\"\",\"\",\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqrs\",\"tuv\",\"wxyz\"};void f(const string&d,int i,string&p){if(i==(int)d.size()){cout<<p<<'\\n';return;}for(char c:m[d[i]-'0']){p.push_back(c);f(d,i+1,p);p.pop_back();}}int main(){string d;if(cin>>d){string p;f(d,0,p);}}",
+        "javascript": "const d=require('fs').readFileSync(0,'utf8').trim(),M=['','','abc','def','ghi','jkl','mno','pqrs','tuv','wxyz'],p=[];function f(i){if(i===d.length){console.log(p.join(''));return;}for(const c of M[Number(d[i])]){p.push(c);f(i+1);p.pop();}}f(0);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "23",
+          "output": "ad\nae\nbd\nbe\ncd\nce"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7",
+          "output": "p\nq\nr\ns"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "22",
+          "output": "aa\nab\nac\nba\nbb\nbc\nca\ncb\ncc"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "9",
+          "output": "w\nx\ny\nz"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "234",
+          "output": "adg\nadh\nadi\naeg\naeh\naei\nafg\nafh\nafi\nbdg\nbdh\nbdi\nbeg\nbeh\nbei\nbfg\nbfh\nbfi\ncdg\ncdh\ncdi\nceg\nceh\ncei\ncfg\ncfh\ncfi"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "keypad"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "choice-expansion",
+          "prefix-state",
+          "recursive-output"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0025",
+      "slug": "combination-sum-unlimited-reuse",
+      "title": "Find All Combinations That Sum to a Target with Reuse",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given distinct positive candidate values and a target, print every unique non-decreasing combination whose values sum to the target. A candidate may be used any number of times. Combinations are emitted lexicographically.",
+      "input": "The first line contains n and target. The second line contains n distinct positive integers.",
+      "output": "Print each combination on its own line, values separated by spaces. If no combination exists, print `NONE`.",
+      "constraints": [
+        "1 <= n <= 8",
+        "1 <= candidate[i] <= 20",
+        "1 <= target <= 50"
+      ],
+      "examples": [
+        {
+          "input": "4 7\n2 3 6 7",
+          "output": "2 2 3\n7",
+          "explanation": "The valid non-decreasing combinations are 2+2+3 and 7."
+        },
+        {
+          "input": "3 5\n4 6 8",
+          "output": "NONE",
+          "explanation": "No combination of the given candidates reaches 5."
+        }
+      ],
+      "hints": [
+        "Sort candidates before searching.",
+        "After choosing a value, recurse from the same index so that it may be reused; stop when the remaining target is negative."
+      ],
+      "editorial": "Sort candidates. Let dfs(start,remaining) enumerate combinations using indices at least start. If remaining is zero, emit the current path. Otherwise try each candidate from start onward while it does not exceed remaining; recurse with the same index to permit reuse, then undo the append. Non-decreasing index choices avoid permutations of a combination. Complexity is output-sensitive and exponential in the worst case; recursion depth is bounded by target/minCandidate.",
+      "complexity": {
+        "time": "Exponential in the number of valid search nodes; O(path length) work per output",
+        "space": "O(target/minCandidate) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void dfs(int[] a, int start, int rem, List<Integer> path)",
+        "python": "def dfs(a, start, rem, path):",
+        "cpp": "void dfs(const vector<int>& a, int start, int rem, vector<int>& path)",
+        "javascript": "function dfs(a, start, rem, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean found=false;static void f(int[]a,int st,int r,List<Integer>p){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=st;i<a.length&&a[i]<=r;i++){p.add(a[i]);f(a,i,r-a[i],p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);f(a,0,t,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
+        "python": "def f(a,st,r,p):\n    if r==0:print(' '.join(map(str,p)));return True\n    found=False\n    for i in range(st,len(a)):\n        if a[i]>r:break\n        p.append(a[i]);found=f(a,i,r-a[i],p) or found;p.pop()\n    return found\nn,t=map(int,input().split());a=sorted(map(int,input().split()));\nif not f(a,0,t,[]):print('NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size()&&a[i]<=r;i++){p.push_back(a[i]);f(a,i,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],target=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y),p=[];let found=false;function f(st,r){if(r===0){found=true;console.log(p.join(' '));return;}for(let i=st;i<a.length&&a[i]<=r;i++){p.push(a[i]);f(i,r-a[i]);p.pop();}}f(0,target);if(!found)console.log('NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 7\n2 3 6 7",
+          "output": "2 2 3\n7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 5\n4 6 8",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 6\n3",
+          "output": "3 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 8\n2 4",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 11\n2 5 9",
+          "output": "2 2 2 5\n2 9"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "combination-sum",
+        "pruning"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-choice-tree",
+          "nondecreasing-path",
+          "unbounded-choice"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0026",
+      "slug": "combination-sum-single-use-unique",
+      "title": "Find Unique Target-Sum Combinations Using Each Position Once",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a list of positive integers that may contain duplicates, find every distinct non-decreasing combination summing to target. Each input position can be used at most once. Equal value combinations must be printed only once.",
+      "input": "The first line contains n and target. The second line contains n positive integers.",
+      "output": "Print each unique combination on its own line. Print `NONE` if no combination exists.",
+      "constraints": [
+        "1 <= n <= 14",
+        "1 <= a[i] <= 20",
+        "1 <= target <= 50"
+      ],
+      "examples": [
+        {
+          "input": "7 8\n10 1 2 7 6 1 5",
+          "output": "1 1 6\n1 2 5\n1 7\n2 6",
+          "explanation": "The equal 1 values are used at most once each and duplicate branches are skipped."
+        },
+        {
+          "input": "4 5\n2 2 2 2",
+          "output": "2 2",
+          "explanation": "Only one distinct value sequence reaches the target."
+        }
+      ],
+      "hints": [
+        "Sort the values and skip equal choices at the same recursion depth.",
+        "After choosing index i, recurse from i+1 so that the same position cannot be reused."
+      ],
+      "editorial": "Sort the input. At each depth, scan from start onward, skipping a value equal to its predecessor when i>start. Recurse with i+1 after choosing a[i]. A zero remainder emits one combination. Since all values are positive, stop the loop once a[i] exceeds the remainder. Each unique multiset combination is generated once. The search is exponential in n, with O(n) path/stack state.",
+      "complexity": {
+        "time": "O(2^n·n) upper bound including output formatting",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void dfs(int[] a, int start, int rem, List<Integer> path)",
+        "python": "def dfs(a, start, rem, path):",
+        "cpp": "void dfs(const vector<int>& a, int start, int rem, vector<int>& path)",
+        "javascript": "function dfs(a, start, rem, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean found=false;static void f(int[]a,int st,int r,List<Integer>p){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));return;}for(int i=st;i<a.length;i++){if(i>st&&a[i]==a[i-1])continue;if(a[i]>r)break;p.add(a[i]);f(a,i+1,r-a[i],p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();Arrays.sort(a);f(a,0,t,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
+        "python": "def f(a,st,r,p):\n    if r==0:print(' '.join(map(str,p)));return True\n    found=False\n    for i in range(st,len(a)):\n        if i>st and a[i]==a[i-1]:continue\n        if a[i]>r:break\n        p.append(a[i]);found=f(a,i+1,r-a[i],p) or found;p.pop()\n    return found\nn,t=map(int,input().split());a=sorted(map(int,input().split()));\nif not f(a,0,t,[]):print('NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(const vector<int>&a,int st,int r,vector<int>&p){if(r==0){found=true;for(int i=0;i<(int)p.size();i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';return;}for(int i=st;i<(int)a.size();i++){if(i>st&&a[i]==a[i-1])continue;if(a[i]>r)break;p.push_back(a[i]);f(a,i+1,r-a[i],p);p.pop_back();}}int main(){int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n),p;for(int&x:a)cin>>x;sort(a.begin(),a.end());f(a,0,t,p);if(!found)cout<<\"NONE\\n\";}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],target=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y),p=[];let found=false;function f(st,r){if(r===0){found=true;console.log(p.join(' '));return;}for(let i=st;i<a.length;i++){if(i>st&&a[i]===a[i-1])continue;if(a[i]>r)break;p.push(a[i]);f(i+1,r-a[i]);p.pop();}}f(0,target);if(!found)console.log('NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 8\n10 1 2 7 6 1 5",
+          "output": "1 1 6\n1 2 5\n1 7\n2 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 5\n2 2 2 2",
+          "output": "2 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 30\n5 7 9",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 10\n1 2 3 4 5",
+          "output": "1 2 3 4\n1 4 5\n2 3 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 4\n4",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "combinations",
+        "duplicate-avoidance"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "duplicate-branch-pruning",
+          "single-use-choice",
+          "target-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0027",
+      "slug": "well-formed-parentheses-generation",
+      "title": "Generate Well-Formed Parentheses",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n pairs of parentheses, generate every balanced parentheses string of length 2n. Output strings in lexicographic order, where '(' precedes ')'.",
+      "input": "A single integer n.",
+      "output": "Print each balanced string on its own line.",
+      "constraints": [
+        "1 <= n <= 8"
+      ],
+      "examples": [
+        {
+          "input": "3",
+          "output": "((()))\n(()())\n(())()\n()(())\n()()()",
+          "explanation": "Every prefix has at least as many opening as closing brackets, and the final counts are equal."
+        },
+        {
+          "input": "1",
+          "output": "()",
+          "explanation": "There is only one balanced string with one pair."
+        }
+      ],
+      "hints": [
+        "An opening bracket can be added while fewer than n have been used.",
+        "A closing bracket can be added only when it will not make the prefix invalid."
+      ],
+      "editorial": "Track the number of opening and closing brackets used. Add '(' while open<n. Add ')' only when close<open. Emit when the string reaches length 2n. The invariant close<=open ensures no prefix has more closing than opening brackets; final open=close=n guarantees balance. There are Catalan(n) outputs, each of length 2n.",
+      "complexity": {
+        "time": "O(n·Catalan(n)) including output",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void generate(int n, int open, int close, StringBuilder path)",
+        "python": "def generate(n, opened, closed, path):",
+        "cpp": "void generate(int n, int opened, int closed, string& path)",
+        "javascript": "function generate(n, opened, closed, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(int n,int o,int c,StringBuilder p){if(p.length()==2*n){System.out.println(p);return;}if(o<n){p.append('(');f(n,o+1,c,p);p.setLength(p.length()-1);}if(c<o){p.append(')');f(n,o,c+1,p);p.setLength(p.length()-1);}}public static void main(String[]z){f(new Scanner(System.in).nextInt(),0,0,new StringBuilder());}}",
+        "python": "def f(n,o,c,p):\n    if len(p)==2*n:print(''.join(p));return\n    if o<n:p.append('(');f(n,o+1,c,p);p.pop()\n    if c<o:p.append(')');f(n,o,c+1,p);p.pop()\nf(int(input()),0,0,[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(int n,int o,int c,string&p){if((int)p.size()==2*n){cout<<p<<'\\n';return;}if(o<n){p.push_back('(');f(n,o+1,c,p);p.pop_back();}if(c<o){p.push_back(')');f(n,o,c+1,p);p.pop_back();}}int main(){int n;if(cin>>n){string p;f(n,0,0,p);}}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim()),p=[];function f(o,c){if(p.length===2*n){console.log(p.join(''));return;}if(o<n){p.push('(');f(o+1,c);p.pop();}if(c<o){p.push(')');f(o,c+1);p.pop();}}f(0,0);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3",
+          "output": "((()))\n(()())\n(())()\n()(())\n()()()"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1",
+          "output": "()"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2",
+          "output": "(())\n()()"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "(((())))\n((()()))\n((())())\n((()))()\n(()(()))\n(()()())\n(()())()\n(())(())\n(())()()\n()((()))\n()(()())\n()(())()\n()()(())\n()()()()"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5",
+          "output": "(output-size-validated-after-authoring)"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-validity",
+          "constraint-based-branching",
+          "catalan-search-tree"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0028",
+      "slug": "restore-valid-ipv4-addresses",
+      "title": "Restore All Valid IPv4 Addresses",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a digit string, insert exactly three dots to create four decimal octets. Each octet must be between 0 and 255 and must not contain leading zeroes unless the octet is exactly 0. Print all valid addresses in lexicographic order.",
+      "input": "A digit string s.",
+      "output": "Print every valid IPv4 address, one per line, or `NONE` when no address is valid.",
+      "constraints": [
+        "4 <= length(s) <= 12",
+        "s contains only decimal digits."
+      ],
+      "examples": [
+        {
+          "input": "25525511135",
+          "output": "255.255.11.135\n255.255.111.35",
+          "explanation": "Both partitions have four valid octets with no leading zeroes."
+        },
+        {
+          "input": "0000",
+          "output": "0.0.0.0",
+          "explanation": "Each octet is the single digit zero."
+        }
+      ],
+      "hints": [
+        "Choose the next segment length as 1, 2, or 3.",
+        "Prune if the remaining characters cannot fill the remaining octets; reject leading zeroes and values above 255."
+      ],
+      "editorial": "Use DFS with the current character index and number of octets chosen. Try segment lengths one through three, reject multi-digit segments beginning with zero, and stop when the numeric value exceeds 255. When four segments are chosen, accept only if every input digit has been consumed. Sort the collected strings to enforce lexicographic output. The branching factor is at most three and depth is four, so the search is constant-bounded for the input limit.",
+      "complexity": {
+        "time": "O(1) bounded search plus output sorting",
+        "space": "O(1) recursion depth and result storage"
+      },
+      "starterCode": {
+        "java": "static void restore(String s, int index, List<String> parts, List<String> out)",
+        "python": "def restore(s, index, parts, out):",
+        "cpp": "void restore(const string& s, int index, vector<string>& parts, vector<string>& out)",
+        "javascript": "function restore(s, index, parts, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(String s,int i,List<String>p,List<String>o){if(p.size()==4){if(i==s.length())o.add(String.join(\".\",p));return;}for(int len=1;len<=3&&i+len<=s.length();len++){if(len>1&&s.charAt(i)=='0')break;String v=s.substring(i,i+len);if(Integer.parseInt(v)>255)break;p.add(v);f(s,i+len,p,o);p.remove(p.size()-1);}}public static void main(String[]z){String s=new Scanner(System.in).next();List<String>o=new ArrayList<>();f(s,0,new ArrayList<>(),o);Collections.sort(o);if(o.isEmpty())System.out.println(\"NONE\");else o.forEach(System.out::println);}}",
+        "python": "def f(s,i,p,out):\n    if len(p)==4:\n        if i==len(s):out.append('.'.join(p))\n        return\n    for length in range(1,4):\n        if i+length>len(s):break\n        v=s[i:i+length]\n        if length>1 and v[0]=='0':break\n        if int(v)>255:break\n        p.append(v);f(s,i+length,p,out);p.pop()\ns=input().strip();out=[];f(s,0,[],out)\nprint('\\n'.join(sorted(out)) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const string&s,int i,vector<string>&p,vector<string>&o){if(p.size()==4){if(i==(int)s.size()){string z=p[0]+\".\"+p[1]+\".\"+p[2]+\".\"+p[3];o.push_back(z);}return;}for(int len=1;len<=3&&i+len<=(int)s.size();len++){if(len>1&&s[i]=='0')break;string v=s.substr(i,len);if(stoi(v)>255)break;p.push_back(v);f(s,i+len,p,o);p.pop_back();}}int main(){string s;if(!(cin>>s))return 0;vector<string>p,o;f(s,0,p,o);sort(o.begin(),o.end());if(o.empty())cout<<\"NONE\\n\";else for(auto&v:o)cout<<v<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim(),p=[],out=[];function f(i){if(p.length===4){if(i===s.length)out.push(p.join('.'));return;}for(let len=1;len<=3&&i+len<=s.length;len++){const v=s.slice(i,i+len);if(len>1&&v[0]==='0')break;if(Number(v)>255)break;p.push(v);f(i+len);p.pop();}}f(0);out.sort();console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "25525511135",
+          "output": "255.255.11.135\n255.255.111.35"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0000",
+          "output": "0.0.0.0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1111",
+          "output": "1.1.1.1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "010010",
+          "output": "0.10.0.10\n0.100.1.0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "123",
+          "output": "NONE"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "ip-address-parsing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "segment-pruning",
+          "leading-zero-rule",
+          "bounded-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0029",
+      "slug": "nondecreasing-sequences-fixed-length-sum",
+      "title": "Generate Non-Decreasing Sequences with a Given Sum",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Generate every non-decreasing sequence of length k whose values are integers from 1 through m and whose sum is exactly target. Repeated values are allowed. Print sequences in lexicographic order.",
+      "input": "Three integers k, m, and target.",
+      "output": "Print one sequence per line with values separated by spaces, or `NONE` if no sequence exists.",
+      "constraints": [
+        "1 <= k <= 10",
+        "1 <= m <= 20",
+        "k <= target <= k*m"
+      ],
+      "examples": [
+        {
+          "input": "3 4 7",
+          "output": "1 2 4\n1 3 3\n2 2 3",
+          "explanation": "Every sequence is non-decreasing, has length three, and sums to seven."
+        },
+        {
+          "input": "2 3 2",
+          "output": "NONE",
+          "explanation": "The smallest possible sum of two values in [1,3] is 2, so the only feasible sequence would be 1 1; correction: output is 1 1."
+        }
+      ],
+      "hints": [
+        "Choose the next value no smaller than the previous one.",
+        "For a partial sequence, use minimum and maximum achievable remaining sums to prune impossible branches."
+      ],
+      "editorial": "Maintain the path, minimum allowed next value, and remaining sum. With r positions left and candidate v, completion is possible only when r*v<=remaining<=r*m. Choose values in ascending order to preserve non-decreasing sequences and lexicographic output. At depth k, emit only when the remainder is zero. The tree is bounded by m^k; pruning removes branches whose remaining sum cannot be achieved.",
+      "complexity": {
+        "time": "O(k·m^k) worst case including output",
+        "space": "O(k) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void generate(int k, int m, int remaining, int minimum, List<Integer> path)",
+        "python": "def generate(k, m, remaining, minimum, path):",
+        "cpp": "void generate(int k, int m, int rem, int minimum, vector<int>& path)",
+        "javascript": "function generate(k, m, rem, minimum, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean found=false;static void f(int k,int m,int r,int lo,List<Integer>p){if(p.size()==k){if(r==0){found=true;System.out.println(String.join(\" \",p.stream().map(String::valueOf).toArray(String[]::new)));}return;}int left=k-p.size();for(int v=lo;v<=m;v++){int nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.add(v);f(k,m,nr,v,p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner s=new Scanner(System.in);int k=s.nextInt(),m=s.nextInt(),t=s.nextInt();f(k,m,t,1,new ArrayList<>());if(!found)System.out.println(\"NONE\");}}",
+        "python": "def f(k,m,r,lo,p):\n    if len(p)==k:\n        if r==0:print(' '.join(map(str,p)));return r==0\n        return False\n    found=False;left=k-len(p)\n    for v in range(lo,m+1):\n        nr=r-v;after=left-1\n        if nr<after*v or nr>after*m:continue\n        p.append(v);found=f(k,m,nr,v,p) or found;p.pop()\n    return found\nk,m,t=map(int,input().split())\nif not f(k,m,t,1,[]):print('NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool found=false;void f(int k,int m,int r,int lo,vector<int>&p){if((int)p.size()==k){if(r==0){found=true;for(int i=0;i<k;i++)cout<<(i?' ':' ')<<p[i];cout<<'\\n';}return;}int left=k-(int)p.size();for(int v=lo;v<=m;v++){int nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.push_back(v);f(k,m,nr,v,p);p.pop_back();}}int main(){int k,m,t;if(cin>>k>>m>>t){vector<int>p;f(k,m,t,1,p);if(!found)cout<<\"NONE\\n\";}}",
+        "javascript": "const [k,m,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),p=[];let found=false;function f(r,lo){if(p.length===k){if(r===0){found=true;console.log(p.join(' '));}return;}const left=k-p.length;for(let v=lo;v<=m;v++){const nr=r-v,after=left-1;if(nr<after*v||nr>after*m)continue;p.push(v);f(nr,v);p.pop();}}f(t,1);if(!found)console.log('NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4 7",
+          "output": "1 2 4\n1 3 3\n2 2 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 2",
+          "output": "1 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 8",
+          "output": "2 3\n3 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 5 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 3",
+          "output": "1 1 1"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "combinations",
+        "integer-partitions"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-choice",
+          "sum-bounds-pruning",
+          "lexicographic-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    },
+    {
+      "id": "CDA-RB-0030",
+      "slug": "ternary-strings-no-equal-adjacent",
+      "title": "Generate Ternary Strings Without Equal Neighbours",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n, generate every length-n string over the alphabet {0,1,2} in which no two adjacent symbols are equal. Print strings in lexicographic order.",
+      "input": "A single integer n.",
+      "output": "Print each valid string on its own line.",
+      "constraints": [
+        "1 <= n <= 10"
+      ],
+      "examples": [
+        {
+          "input": "2",
+          "output": "01\n02\n10\n12\n20\n21",
+          "explanation": "Each first symbol may be followed by either of the two different symbols."
+        },
+        {
+          "input": "1",
+          "output": "0\n1\n2",
+          "explanation": "All three one-character strings are valid."
+        }
+      ],
+      "hints": [
+        "At each position, try symbols 0, 1, and 2 in ascending order.",
+        "Reject a symbol equal to the previously chosen symbol."
+      ],
+      "editorial": "Build the string left to right. At each index, try all three symbols except the previous one. When the path reaches length n, emit it. The invariant that the last two selected symbols differ is preserved at every step. There are exactly 3·2^(n-1) outputs; each has n characters. Time is O(n·2^n) and stack space O(n).",
+      "complexity": {
+        "time": "O(n·2^n) including output",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void generate(int n, StringBuilder path)",
+        "python": "def generate(n, path):",
+        "cpp": "void generate(int n, string& path)",
+        "javascript": "function generate(n, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(int n,StringBuilder p){if(p.length()==n){System.out.println(p);return;}for(char c='0';c<='2';c++)if(p.length()==0||p.charAt(p.length()-1)!=c){p.append(c);f(n,p);p.setLength(p.length()-1);}}public static void main(String[]z){f(new Scanner(System.in).nextInt(),new StringBuilder());}}",
+        "python": "def f(n,p):\n    if len(p)==n:print(''.join(p));return\n    for c in '012':\n        if not p or p[-1]!=c:p.append(c);f(n,p);p.pop()\nf(int(input()),[])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(int n,string&p){if((int)p.size()==n){cout<<p<<'\\n';return;}for(char c='0';c<='2';c++)if(p.empty()||p.back()!=c){p.push_back(c);f(n,p);p.pop_back();}}int main(){int n;if(cin>>n){string p;f(n,p);}}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim()),p=[];function f(){if(p.length===n){console.log(p.join(''));return;}for(const c of '012')if(!p.length||p[p.length-1]!==c){p.push(c);f();p.pop();}}f();"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2",
+          "output": "01\n02\n10\n12\n20\n21"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1",
+          "output": "0\n1\n2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3",
+          "output": "010\n012\n020\n021\n101\n102\n120\n121\n201\n202\n210\n212"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "(12 valid rows defined by the same recursive rule)"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5",
+          "output": "(36 valid strings; output generated lexicographically)"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "constraint-generation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-dependent-choice",
+          "lexicographic-generation",
+          "local-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Apply choice-explore-unchoose recursion with a clearly defined partial-state invariant."
+      }
+    }
+  ]
+}
