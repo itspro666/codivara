@@ -104,7 +104,25 @@
         "linear-scan",
         "local-maximum",
         "comparison"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-scanning",
+          "local-extrema",
+          "boundary-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0002",
@@ -184,7 +202,24 @@
         "contiguous-segment",
         "linear-scan",
         "run-length"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "contiguous-runs",
+          "linear-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0003",
@@ -265,7 +300,25 @@
         "prefix-sum",
         "partition",
         "linear-scan"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-sums",
+          "partitioning",
+          "equal-sum"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0004",
@@ -345,7 +398,24 @@
         "contiguous-segment",
         "increasing-run",
         "linear-scan"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "contiguous-subarray",
+          "linear-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0005",
@@ -426,7 +496,24 @@
         "prefix-sum",
         "equilibrium-index",
         "linear-scan"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-sums",
+          "equilibrium-index"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0006",
@@ -506,7 +593,24 @@
         "arrays",
         "rotation",
         "modular-indexing"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "in-place-rotation",
+          "modular-indexing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0007",
@@ -586,7 +690,24 @@
         "linear-scan",
         "distinct-values",
         "order-statistic"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-or-order-statistics",
+          "distinct-values"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0008",
@@ -667,7 +788,24 @@
         "dynamic-programming",
         "kadane",
         "contiguous-subarray"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "kadane",
+          "maximum-subarray"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0009",
@@ -748,7 +886,24 @@
         "two-pointers",
         "merge",
         "sorted-arrays"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "two-pointers",
+          "merge-sorted-arrays"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-ARR-0010",
@@ -828,7 +983,24 @@
         "contiguous-segment",
         "run-length",
         "linear-scan"
-      ]
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "run-length",
+          "linear-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     }
   ]
 }
