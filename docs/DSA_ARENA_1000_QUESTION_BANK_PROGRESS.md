@@ -45,6 +45,15 @@ Per the user's current direction, structural validation, compilation, and testca
 
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
 
+
+## Company-agnostic interview coverage
+
+The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
+
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. The first 50 drafts (10 Arrays and 40 Strings) now carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+
+Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
+
 ## Existing inventory and review gates
 
 The existing DSA learning platform already contains 36 roadmap topics, 72 exercise drafts, 36 interview prompts, 144 implementation examples, and 70 executable judge candidates. These are not automatically counted as accepted questions. Existing exercises, staging records, authoring drafts, published records, and all previous packs must be included in semantic duplicate review; different titles or topic tags do not establish uniqueness.
