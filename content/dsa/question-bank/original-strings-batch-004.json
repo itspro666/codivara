@@ -129,6 +129,11 @@
           "substring-counting"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -228,6 +233,11 @@
           "minimum-window"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -326,6 +336,11 @@
           "substring-counting"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -423,6 +438,11 @@
           "periodicity"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -521,6 +541,11 @@
           "lexicographic-order"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -619,6 +644,11 @@
           "subsequence"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -716,6 +746,11 @@
           "edit-distance"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -813,6 +848,11 @@
           "minimum-swaps"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -910,6 +950,11 @@
           "longest-common-substring"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     },
     {
@@ -1007,6 +1052,11 @@
           "adjacent-cancellation"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic."
       }
     }
   ]
