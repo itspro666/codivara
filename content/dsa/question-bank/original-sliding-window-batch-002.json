@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sliding-window-batch-002",
+  "title": "Codivara Original Sliding Window Questions — Batch 002",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored content."
+  },
+  "scope": {
+    "topic": "sliding-window",
+    "firstId": "CDA-SW-0006",
+    "lastId": "CDA-SW-0010",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 5,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SW-0006",
+      "slug": "maximum-of-every-fixed-window",
+      "title": "Maximum Value in Every Fixed-Width Window",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array and a window width k, output the maximum value in every contiguous window of exactly k elements, in left-to-right order.",
+      "input": "n k followed by n integers.",
+      "output": "Print n-k+1 window maxima separated by spaces.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8 3\n1 3 -1 -3 5 3 6 7",
+          "output": "3 3 5 5 6 7",
+          "explanation": "Each output is the maximum among the three values in the corresponding window."
+        },
+        {
+          "input": "4 1\n-4 0 8 2",
+          "output": "-4 0 8 2",
+          "explanation": "A width-one window contains only its single element."
+        }
+      ],
+      "hints": [
+        "Keep candidate indices in a deque ordered by decreasing values.",
+        "Remove expired indices from the front before reporting each full window."
+      ],
+      "editorial": "Maintain a deque of indices with strictly decreasing array values. For each right index r, remove back indices whose values are <= A[r], because they can never be a maximum while r remains in a future window. Append r, then remove front indices smaller than r-k+1. For r>=k-1, the front is the maximum index. Every index is inserted and removed at most once, giving O(n) time and O(k) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the window invariant */ }",
+        "javascript": "function solve() { /* implement the window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();ArrayDeque<Integer>q=new ArrayDeque<>();StringBuilder b=new StringBuilder();for(int r=0;r<n;r++){while(!q.isEmpty()&&a[q.peekLast()]<=a[r])q.pollLast();q.add(r);while(q.peekFirst()<=r-k)q.pollFirst();if(r>=k-1){if(b.length()>0)b.append(' ');b.append(a[q.peekFirst()]);}}System.out.println(b);}}",
+        "python": "from collections import deque\nn,k=map(int,input().split());a=list(map(int,input().split()));q=deque();out=[]\nfor r,x in enumerate(a):\n while q and a[q[-1]]<=x:q.pop()\n q.append(r)\n while q[0]<=r-k:q.popleft()\n if r>=k-1:out.append(str(a[q[0]]))\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;deque<int>q;for(int r=0;r<n;r++){while(!q.empty()&&a[q.back()]<=a[r])q.pop_back();q.push_back(r);while(q.front()<=r-k)q.pop_front();if(r>=k-1)cout<<(r==k-1?\"\":\" \")<<a[q.front()];}cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),q=[],h=0,out=[];for(let r=0;r<n;r++){while(q.length>h&&a[q[q.length-1]]<=a[r])q.pop();q.push(r);while(q[h]<=r-k)h++;if(r>=k-1)out.push(String(a[q[h]]));}console.log(out.join(' '));"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "monotonic-deque",
+        "range-query",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 3\n1 3 -1 -3 5 3 6 7",
+          "output": "3 3 5 5 6 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n-4 0 8 2",
+          "output": "-4 0 8 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n-8 -7 -6 -5 -4",
+          "output": "-4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n5 5 5 5 5 5",
+          "output": "5 5 5 5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n-9 -2 -7 -1 -8",
+          "output": "-2 -1 -1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotonic-decreasing-deque",
+          "amortized-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Extends fixed-window queues to a monotonic deque that discards dominated candidates."
+      }
+    },
+    {
+      "id": "CDA-SW-0007",
+      "slug": "minimum-of-every-fixed-window",
+      "title": "Minimum Value in Every Fixed-Width Window",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array and a window width k, output the minimum value in every contiguous window of exactly k elements.",
+      "input": "n k followed by n integers.",
+      "output": "Print n-k+1 window minima separated by spaces.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n4 2 12 3 5 1 6",
+          "output": "2 2 3 1 1",
+          "explanation": "The deque front tracks the smallest value in each three-element window."
+        },
+        {
+          "input": "3 2\n-1 -5 -2",
+          "output": "-5 -5",
+          "explanation": "The minimum of each overlapping pair is -5."
+        }
+      ],
+      "hints": [
+        "Use an increasing deque of candidate indices.",
+        "A newer value no larger than an older candidate makes that older candidate unnecessary."
+      ],
+      "editorial": "Maintain indices in increasing order of their values. Before appending r, remove back indices with values >= A[r], then append r. Remove expired front indices with index <= r-k. For each complete window, the front index identifies its minimum. Each index is inserted once and removed at most once, so O(n) time and O(k) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the window invariant */ }",
+        "javascript": "function solve() { /* implement the window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();ArrayDeque<Integer>q=new ArrayDeque<>();StringBuilder b=new StringBuilder();for(int r=0;r<n;r++){while(!q.isEmpty()&&a[q.peekLast()]>=a[r])q.pollLast();q.add(r);while(q.peekFirst()<=r-k)q.pollFirst();if(r>=k-1){if(b.length()>0)b.append(' ');b.append(a[q.peekFirst()]);}}System.out.println(b);}}",
+        "python": "from collections import deque\nn,k=map(int,input().split());a=list(map(int,input().split()));q=deque();out=[]\nfor r,x in enumerate(a):\n while q and a[q[-1]]>=x:q.pop()\n q.append(r)\n while q[0]<=r-k:q.popleft()\n if r>=k-1:out.append(str(a[q[0]]))\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;deque<int>q;for(int r=0;r<n;r++){while(!q.empty()&&a[q.back()]>=a[r])q.pop_back();q.push_back(r);while(q.front()<=r-k)q.pop_front();if(r>=k-1)cout<<(r==k-1?\"\":\" \")<<a[q.front()];}cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),q=[],h=0,out=[];for(let r=0;r<n;r++){while(q.length>h&&a[q[q.length-1]]>=a[r])q.pop();q.push(r);while(q[h]<=r-k)h++;if(r>=k-1)out.push(String(a[q[h]]));}console.log(out.join(' '));"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "monotonic-deque",
+        "minimum",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3\n4 2 12 3 5 1 6",
+          "output": "2 2 3 1 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n-1 -5 -2",
+          "output": "-5 -5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n9 8 7 6 5",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n0 0 -1 -1 3 2",
+          "output": "0 -1 -1 -1 2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotonic-increasing-deque",
+          "amortized-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Complements the maximum deque by reversing the monotonic invariant."
+      }
+    },
+    {
+      "id": "CDA-SW-0008",
+      "slug": "shortest-positive-array-window-reaching-target",
+      "title": "Shortest Subarray With Sum at Least Target (Positive Values)",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array of strictly positive integers and a positive target, find the minimum length of a non-empty contiguous subarray whose sum is at least target. Print 0 if no such subarray exists.",
+      "input": "n target followed by n positive integers.",
+      "output": "Print the minimum qualifying subarray length, or 0 if none exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= target <= 10^18",
+        "1 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 7\n2 3 1 2 4 3",
+          "output": "2",
+          "explanation": "The subarray [4,3] has sum 7 and is the shortest qualifying segment."
+        },
+        {
+          "input": "4 20\n1 2 3 4",
+          "output": "0",
+          "explanation": "The sum of the entire array is below the target."
+        }
+      ],
+      "hints": [
+        "Expand right until the sum reaches the target.",
+        "Once valid, shrink from the left while the sum remains large enough."
+      ],
+      "editorial": "Because every value is positive, extending right only increases the sum and removing from left only decreases it. Add each right value, then while sum>=target update the best length and remove A[left] before advancing left. Any shorter qualifying window ending at this right endpoint would have been encountered during shrinking. If best remains n+1, print zero. O(n) time, O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the window invariant */ }",
+        "javascript": "function solve() { /* implement the window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long t=s.nextLong(),sum=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,b=n+1;for(int r=0;r<n;r++){sum+=a[r];while(sum>=t){b=Math.min(b,r-l+1);sum-=a[l++];}}System.out.println(b==n+1?0:b);}}",
+        "python": "n,target=map(int,input().split());a=list(map(int,input().split()));l=s=0;b=n+1\nfor r,x in enumerate(a):\n s+=x\n while s>=target:b=min(b,r-l+1);s-=a[l];l+=1\nprint(0 if b==n+1 else b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long t;if(!(cin>>n>>t))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,b=n+1;long long s=0;for(int r=0;r<n;r++){s+=a[r];while(s>=t){b=min(b,r-l+1);s-=a[l++];}}cout<<(b==n+1?0:b)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],t=v[1],a=v.slice(2),l=0,s=0,b=n+1;for(let r=0;r<n;r++){s+=a[r];while(s>=t){b=Math.min(b,r-l+1);s-=a[l++];}}console.log(b===n+1?0:b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "minimum-length",
+        "positive-array",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 7\n2 3 1 2 4 3",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 20\n1 2 3 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n1 1 1 1 1",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n9 1 1 1 1",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "shrink-while-valid",
+          "positivity-precondition"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces the minimum-length variable window and makes explicit why strictly positive values are required."
+      }
+    },
+    {
+      "id": "CDA-SW-0009",
+      "slug": "longest-substring-with-at-most-k-distinct-codepoints",
+      "title": "Longest Substring With at Most K Distinct Characters",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given a UTF-8 text line and a non-negative integer k, find the length in Unicode code points of its longest substring containing at most k distinct code points. Spaces are ordinary characters and must be preserved.",
+      "input": "First line: k. Second line: one UTF-8 text line (which may be empty).",
+      "output": "Print the maximum substring length measured in Unicode code points.",
+      "constraints": [
+        "0 <= k <= 200000",
+        "The text contains at most 200000 Unicode code points."
+      ],
+      "examples": [
+        {
+          "input": "2\naraaci",
+          "output": "4",
+          "explanation": "The substring 'araa' contains only 'a' and 'r'."
+        },
+        {
+          "input": "1\neceba",
+          "output": "1",
+          "explanation": "The longest substring with one distinct character is a single repeated run of length one."
+        }
+      ],
+      "hints": [
+        "Track the frequency of each code point in the current window.",
+        "Shrink until the number of keys with positive frequency is at most k."
+      ],
+      "editorial": "Convert the input line to a sequence of Unicode code points. Expand right and increment the current code point's frequency; when a new key appears, increase distinct. While distinct>k, decrement the left code point and remove its key when the count becomes zero. The current window is the longest valid suffix ending at right. Track its length in code points. O(n) expected time and O(min(n, alphabet)) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(min(n, alphabet))"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the window invariant */ }",
+        "javascript": "function solve() { /* implement the window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int k=Integer.parseInt(s.nextLine());int[]a=s.nextLine().codePoints().toArray();Map<Integer,Integer>m=new HashMap<>();int l=0,d=0,b=0;for(int r=0;r<a.length;r++){m.put(a[r],m.getOrDefault(a[r],0)+1);if(m.get(a[r])==1)d++;while(d>k){int x=a[l++],c=m.get(x)-1;if(c==0){m.remove(x);d--;}else m.put(x,c);}b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "from collections import defaultdict\nk=int(input());a=list(input());m=defaultdict(int);l=d=b=0\nfor r,x in enumerate(a):\n m[x]+=1\n if m[x]==1:d+=1\n while d>k:\n  y=a[l];m[y]-=1;l+=1\n  if m[y]==0:d-=1;del m[y]\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;string line;if(!(cin>>k))return 0;getline(cin,line);getline(cin,line);unordered_map<char32_t,int>m;vector<char32_t>a;for(size_t i=0;i<line.size();){unsigned char c=line[i];int len=c<128?1:(c<224?2:(c<240?3:4));char32_t cp=c&((1<<(7-len))-1);if(len==1)cp=c;else for(int j=1;j<len;j++)cp=(cp<<6)|(static_cast<unsigned char>(line[i+j])&63);a.push_back(cp);i+=len;}int l=0,d=0,b=0;for(int r=0;r<(int)a.size();r++){if(++m[a[r]]==1)d++;while(d>k){if(--m[a[l++]]==0)d--;}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),lines=fs.readFileSync(0,'utf8').split(/\\r?\\n/),k=Number(lines[0]),a=Array.from(lines[1]||''),m=new Map();let l=0,b=0;for(let r=0;r<a.length;r++){m.set(a[r],(m.get(a[r])||0)+1);while(m.size>k){let x=a[l++],c=m.get(x)-1;if(c)m.set(x,c);else m.delete(x);}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "frequency-map",
+        "distinct-count",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2\naraaci",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\neceba",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\nabc",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\naabbcc",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map-window",
+          "distinct-counter",
+          "unicode-codepoints"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Builds a variable window around a distinct-count constraint; uses code-point semantics rather than bytes or UTF-16 units."
+      }
+    },
+    {
+      "id": "CDA-SW-0010",
+      "slug": "longest-substring-with-exactly-k-distinct-characters",
+      "title": "Longest Substring With Exactly K Distinct Characters",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase English string and positive integer k, find the length of its longest substring containing exactly k distinct letters. Print 0 if no such substring exists.",
+      "input": "First line: lowercase string s. Second line: integer k.",
+      "output": "Print the maximum length of a substring with exactly k distinct letters, or 0.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "1 <= k <= 26",
+        "s contains only a-z"
+      ],
+      "examples": [
+        {
+          "input": "aabacbebebe\n3",
+          "output": "7",
+          "explanation": "The substring 'cbebebe' has exactly three distinct letters and length seven."
+        },
+        {
+          "input": "aaaa\n2",
+          "output": "0",
+          "explanation": "No substring contains two distinct letters."
+        }
+      ],
+      "hints": [
+        "Use a frequency map and shrink when the distinct count exceeds k.",
+        "A valid window of exactly k distinct values is one to record."
+      ],
+      "editorial": "Maintain a variable window and 26 frequencies. Add the right letter, increasing distinct when its count changes from zero. Shrink from the left while distinct>k. Whenever distinct==k, update the maximum length. Since the window only shrinks when invalid, every valid suffix ending at r is represented by the current window; it is the longest valid one ending there. O(n) time and O(1) space for the fixed alphabet.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the window invariant */ }",
+        "javascript": "function solve() { /* implement the window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);String a=s.nextLine();int k=Integer.parseInt(s.nextLine()),l=0,d=0,b=0;int[]f=new int[26];for(int r=0;r<a.length();r++){if(f[a.charAt(r)-'a']++==0)d++;while(d>k){if(--f[a.charAt(l++)-'a']==0)d--;}if(d==k)b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "s=input().strip();k=int(input());f=[0]*26;l=d=b=0\nfor r,ch in enumerate(s):\n x=ord(ch)-97;f[x]+=1\n if f[x]==1:d+=1\n while d>k:\n  y=ord(s[l])-97;f[y]-=1;l+=1\n  if f[y]==0:d-=1\n if d==k:b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;int k;if(!getline(cin,s)||!(cin>>k))return 0;int f[26]={},l=0,d=0,b=0;for(int r=0;r<(int)s.size();r++){if(f[s[r]-'a']++==0)d++;while(d>k)if(--f[s[l++]-'a']==0)d--;if(d==k)b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').split(/\\r?\\n/),s=v[0]||'',k=Number(v[1]),f=Array(26).fill(0);let l=0,d=0,b=0;for(let r=0;r<s.length;r++){let x=s.charCodeAt(r)-97;if(f[x]++===0)d++;while(d>k){let y=s.charCodeAt(l++)-97;if(--f[y]===0)d--;}if(d===k)b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "exactly-k",
+        "frequency-array",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "aabacbebebe\n3",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaaa\n2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc\n3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abaccc\n2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a\n1",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "exact-distinct-window",
+          "frequency-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Adds exact-K distinctness after the at-most-K invariant has been introduced."
+      }
+    }
+  ]
+}
