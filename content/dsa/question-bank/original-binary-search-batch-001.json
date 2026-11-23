@@ -391,7 +391,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x){b=a[m];found=true;l=m+1;}else r=m-1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
         "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]<=x:b=a[m];l=m+1\n else:r=m-1\nprint('NONE' if b is None else b)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x)b=a[m],found=true,l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x)b=a[m],found=true,l=m+1;else r=m-1;}if(found)cout<<b;else cout<<\"NONE\";cout<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]<=x){b=a[m];l=m+1;}else r=m-1;}console.log(b===null?'NONE':b);"
       },
       "tags": [
@@ -495,7 +495,7 @@
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x){b=a[m];found=true;r=m-1;}else l=m+1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
         "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]>=x:b=a[m];r=m-1\n else:l=m+1\nprint('NONE' if b is None else b)",
-        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x)b=a[m],found=true,r=m-1;else l=m+1;}cout<<b<<'\\n';}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x)b=a[m],found=true,r=m-1;else l=m+1;}if(found)cout<<b;else cout<<\"NONE\";cout<<'\\n';}",
         "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]>=x){b=a[m];r=m-1;}else l=m+1;}console.log(b===null?'NONE':b);"
       },
       "tags": [
