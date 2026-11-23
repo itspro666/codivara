@@ -58,6 +58,9 @@ Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADV
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
+## Future-agent execution standard
+
+The governing policy now contains a specific future-agent execution standard: continue from the current branch and progress ledger, inspect existing DSA content before authoring, fill prerequisite gaps first, create complete original drafts, preserve review gates, respect the deferred-validation instruction, and update the ledger/PR after meaningful increments. Future agents are expected to execute the next safe authoring increment rather than stop at a plan or ask for settled requirements again.
 ## Existing inventory and review gates
 
 The existing DSA learning platform already contains 36 roadmap topics, 72 exercise drafts, 36 interview prompts, 144 implementation examples, and 70 executable judge candidates. These are not automatically counted as accepted questions. Existing exercises, staging records, authoring drafts, published records, and all previous packs must be included in semantic duplicate review; different titles or topic tags do not establish uniqueness.
