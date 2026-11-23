@@ -111,7 +111,24 @@
         "substring-counting",
         "combinatorics"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-counting",
+          "substring-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0002",
@@ -192,7 +209,25 @@
         "prefix-function",
         "pattern-matching"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "kmp",
+          "prefix-function",
+          "string-borders"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0003",
@@ -273,7 +308,24 @@
         "runs",
         "linear-scan"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy",
+          "run-processing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0004",
@@ -354,7 +406,24 @@
         "booth-algorithm",
         "lexicographic-order"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "minimum-rotation",
+          "booth-algorithm"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0005",
@@ -436,7 +505,24 @@
         "circular-string",
         "pattern-matching"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "kmp",
+          "circular-matching"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0006",
@@ -517,7 +603,24 @@
         "frequency-counting",
         "two-pointers"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sliding-window",
+          "frequency-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0007",
@@ -598,7 +701,24 @@
         "frequency-counting",
         "hash-set"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy",
+          "frequency-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0008",
@@ -679,7 +799,24 @@
         "manacher",
         "linear-time-algorithm"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "palindrome",
+          "manacher"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0009",
@@ -760,7 +897,24 @@
         "interval-dp",
         "palindrome"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-dp",
+          "palindrome"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     },
     {
       "id": "CDA-STR-0010",
@@ -841,7 +995,24 @@
         "two-pointers",
         "frequency-counting"
       ],
-      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW"
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sliding-window",
+          "frequency-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      }
     }
   ]
 }
