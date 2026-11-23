@@ -292,12 +292,12 @@
         {
           "kind": "PUBLIC",
           "input": "3 5\n7 8 9",
-          "output": "7\n8\n9\n\n"
+          "output": "7\n8\n9\n\n\n"
         },
         {
           "kind": "HIDDEN",
           "input": "0 2\n",
-          "output": "\n"
+          "output": "\n\n"
         },
         {
           "kind": "HIDDEN",
@@ -316,7 +316,7 @@
         "split"
       ],
       "interviewFocus": {
-        "tier": "ADVANCED",
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -334,10 +334,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "ADVANCED",
-        "sequencePriority": 3,
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Apply linked representations to polynomial algebra and balanced structural partitioning."
+        "note": "Build on list traversal and pointer severing to partition a chain into balanced consecutive parts."
       }
     }
   ]
