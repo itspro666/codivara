@@ -113,7 +113,7 @@
         "capacity-constraint"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -219,7 +219,7 @@
         "resource-allocation"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": "CORE",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
