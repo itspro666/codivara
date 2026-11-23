@@ -455,9 +455,9 @@
           "explanation": "Cutting the edge above node 2 separates sums 2 and 4; product 8. Cutting above node 3 gives 3 and 3; product 9."
         },
         {
-          "input": "5\n1 2 3 4 5",
+          "input": "3\n10 5 #",
           "output": "50",
-          "explanation": "Cutting the root-left edge yields a product of 5 and 10."
+          "explanation": "Cutting the edge between 10 and 5 creates sums 10 and 5, whose product is 50."
         }
       ],
       "hints": [
@@ -489,7 +489,7 @@
         },
         {
           "kind": "PUBLIC",
-          "input": "5\n1 2 3 4 5",
+          "input": "3\n10 5 #",
           "output": "50"
         },
         {
@@ -505,7 +505,7 @@
         {
           "kind": "HIDDEN",
           "input": "5\n1 2 3 4 5",
-          "output": "54"
+          "output": "44"
         }
       ],
       "tags": [
@@ -553,13 +553,13 @@
       "examples": [
         {
           "input": "3\n1 2 3",
-          "output": "3 2 3",
-          "explanation": "The root has distance sum 2; each leaf has distance sum 3."
+          "output": "2 3 3",
+          "explanation": "The root is distance one from each leaf; each leaf has distances one and two, giving sums 2, 3 and 3."
         },
         {
           "input": "5\n1 2 3 4 5",
-          "output": "6 9 9 12 12",
-          "explanation": "The answer for each node is summed across all other nodes."
+          "output": "6 5 9 8 8",
+          "explanation": "The level-order nodes 1,2,3,4,5 have total-distance sums 6,5,9,8,8."
         }
       ],
       "hints": [
@@ -587,12 +587,12 @@
         {
           "kind": "PUBLIC",
           "input": "3\n1 2 3",
-          "output": "3 2 3"
+          "output": "2 3 3"
         },
         {
           "kind": "PUBLIC",
           "input": "5\n1 2 3 4 5",
-          "output": "6 9 9 12 12"
+          "output": "6 5 9 8 8"
         },
         {
           "kind": "HIDDEN",
@@ -602,12 +602,12 @@
         {
           "kind": "HIDDEN",
           "input": "3\n1 2 3",
-          "output": "3 2 3"
+          "output": "2 3 3"
         },
         {
           "kind": "HIDDEN",
           "input": "5\n1 2 3 # 4",
-          "output": "6 6 9 9"
+          "output": "4 4 6 6"
         }
       ],
       "tags": [
