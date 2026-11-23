@@ -15,7 +15,7 @@
     "existingInventoryMustBeDeduplicated": true
   },
   "count": {
-    "draftProblems": 9,
+    "draftProblems": 10,
     "acceptedProblems": 0,
     "publishedProblems": 0
   },
@@ -942,6 +942,112 @@
         "sequencePriority": 2,
         "prerequisites": [],
         "note": "Applies traversal invariants to ordering, path, and subtree-aggregation problems."
+      }
+    },
+    {
+      "id": "CDA-TB-0030",
+      "slug": "maximum-subtree-sum",
+      "title": "Maximum Subtree Sum",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Find the maximum sum of values among all subtrees rooted at any node. The input tree is non-empty and values may be negative.",
+      "input": "A level-order serialization: n followed by n tokens; # denotes a missing child.",
+      "output": "Print the largest sum of a subtree, using signed 64-bit arithmetic.",
+      "constraints": [
+        "1 <= number of real nodes <= 100000.",
+        "Node values are signed 32-bit integers.",
+        "Subtree sums fit in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "28",
+          "explanation": "The subtree rooted at the root contains all values and has sum 28."
+        },
+        {
+          "input": "3\n-5 -2 -9",
+          "output": "-2",
+          "explanation": "When every value is negative, the best subtree may be a single node."
+        }
+      ],
+      "hints": [
+        "Return each subtree's total while updating a global best.",
+        "Initialize the best value below every possible node value; do not start it at zero."
+      ],
+      "editorial": "Use postorder. For each node, compute its subtree sum as its value plus the left and right subtree sums. Update a global maximum with this sum. A non-empty tree is guaranteed, and the maximum must be initialized to a sufficiently small value so all-negative trees are handled.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static long solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // long long solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long best;static long sum(Node n){if(n==null)return 0;long s=n.val+sum(n.left)+sum(n.right);best=Math.max(best,s);return s;}static long solve(Node r){best=Long.MIN_VALUE;sum(r);return best;}",
+        "python": "def solve(r):\n best=[float('-inf')]\n def total(n):\n  if n is None:return 0\n  s=n.val+total(n.left)+total(n.right);best[0]=max(best[0],s);return s\n total(r);return best[0]",
+        "cpp": "long long solve(Node*r){long long best=LLONG_MIN;function<long long(Node*)>sum=[&](Node*n)->long long{if(!n)return 0;long long s=n->val+sum(n->left)+sum(n->right);best=max(best,s);return s;};sum(r);return best;}",
+        "javascript": "function solve(r){let best=Number.NEGATIVE_INFINITY;function total(n){if(!n)return 0;let s=n.val+total(n.left)+total(n.right);best=Math.max(best,s);return s}total(r);return best}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "28"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n-5 -2 -9",
+          "output": "-2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n# ",
+          "output": "INVALID"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n8",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-1 -2 -3 -4 -5",
+          "output": "-1"
+        }
+      ],
+      "tags": [
+        "tree",
+        "subtree-aggregation",
+        "postorder"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "postorder",
+          "subtree-sum",
+          "all-negative-input"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TB-0005"
+        ],
+        "note": "Uses postorder subtree aggregation to optimize over all rooted subtrees."
       }
     }
   ]
