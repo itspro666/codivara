@@ -502,7 +502,7 @@
       },
       "referenceSolutions": {
         "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1,Integer::sum);List<Long>r=new ArrayList<>();for(var e:f.entrySet())if(e.getValue()==k)r.add(e.getKey());Collections.sort(r);if(r.isEmpty())System.out.println(\"NONE\");else for(int i=0;i<r.size();i++)System.out.print((i>0?\" \":\"\")+r.get(i));}}",
-        "python": "from collections import Counter\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else [];r=sorted(x for x,c in Counter(a).items() if c==k);print(*r if r else ['NONE'])",
+        "python": "from collections import Counter\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else [];r=sorted(x for x,c in Counter(a).items() if c==k);print(*(r if r else ['NONE']))",
         "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;f[x]++;}vector<long long>r;for(auto [x,c]:f)if(c==k)r.push_back(x);sort(r.begin(),r.end());if(r.empty())cout<<\"NONE\";else for(int i=0;i<(int)r.size();i++)cout<<(i?\" \":\"\")<<r[i];cout<<'\\n';}",
         "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,k=t[1],f=new Map();for(let i=0;i<n;i++)f.set(t[i+2],(f.get(t[i+2])||0)+1);const r=[...f].filter(([x,c])=>c===k).map(([x])=>x).sort((a,b)=>a-b);console.log(r.length?r.join(' '):'NONE');"
       },
