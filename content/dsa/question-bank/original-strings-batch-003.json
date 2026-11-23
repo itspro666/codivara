@@ -456,9 +456,9 @@
           "explanation": "The target can be formed by taking a, then d, b, e, c, and f while preserving the order within both source strings."
         },
         {
-          "input": "aab ccac",
+          "input": "abc def abdfec",
           "output": "NO",
-          "explanation": "The target cannot consume the source characters in order while using both strings completely."
+          "explanation": "The target would need to take f before e from the second source string, but the order in that source is d, e, f."
         }
       ],
       "hints": [
