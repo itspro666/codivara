@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 865 |
+| Structured candidate records authored | 890 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -25,8 +25,9 @@
 | Published questions | 0 |
 | Bit Manipulation drafts | 30 / 30 |
 | Intervals drafts | 20 / 20 |
+| Math and Number Theory drafts | 25 / 25 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred six packs | 4,325 |
+| Defined test cases per language across all one hundred nine packs | 4,450 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -402,5 +403,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Stage allocation: 6 FOUNDATION, 10 INTERMEDIATE, 4 ADVANCED. Interview focus allocation: 7 CORE, 9 COMMON, 4 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
 - Current inventory: **865 / 1,030 candidate records** across **106 packs**. Five testcase-definition placeholders per candidate yield **4,325 declared slots per language**, not concrete executable or verified tests.
 - **Not acceptance-ready:** These are structured authoring placeholders. Exact interval endpoint/input-output contracts, concrete examples and constraints, proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Endpoint-touching semantics, coordinate compression, overflow, and event ordering need particular scrutiny.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Math and Number Theory candidate inventory — 2026-11-25
+
+- Added 25 structured mathematics/number-theory candidate placeholders, IDs `CDA-MATH-0001`–`CDA-MATH-0025`, across three packs: `original-math-number-theory-batch-001.json` through `batch-003.json`.
+- Candidate coverage includes GCD/LCM, fraction reduction, primality, prime factorization and sieving, divisor functions, modular exponentiation/inverses/congruences, range GCD, factorial valuations, binomial coefficients, integer roots, lattice paths, linear recurrences, and composite-modulus combinatorics.
+- The branch contains no dedicated Math/Number Theory lesson or exercise files and no existing math/number-theory-named question-bank packs. The algorithm-analysis exercises were reviewed for arithmetic examples; they cover asymptotic loop counting rather than these candidate problem contracts. Global semantic duplicate review remains pending, including overlap with Dynamic Programming and Bit Manipulation.
+- Stage allocation: 8 FOUNDATION, 11 INTERMEDIATE, 6 ADVANCED. Interview focus allocation: 8 CORE, 12 COMMON, 5 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
+- Current inventory: **890 / 1,030 candidate records** across **109 packs**. Five testcase-definition placeholders per candidate yield **4,450 declared slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured authoring placeholders. Exact mathematical input/output contracts, concrete examples and constraints, proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Overflow, arbitrary precision, modular preconditions, and existence/uniqueness cases need particular scrutiny.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
