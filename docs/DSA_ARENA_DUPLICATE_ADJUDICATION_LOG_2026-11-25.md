@@ -457,3 +457,22 @@ Earlier Two Pointers comparisons (TP-0016/ARR-0021, TP-0019/ARR-0045, TP-0023/HE
 ### Next continuation
 
 Continue the remaining Two Pointers clusters and compare them with Sliding Window, Hashing, and Sorting records where the objective/output contracts are genuinely close. Preserve all earlier decisions.
+
+
+## Duplicate adjudication pass 17 — Two Pointers and Strings / Arrays overlap (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0062` vs `TP-0033` | **DUPLICATE candidate** | Both find the length of the longest contiguous strict mountain: a segment of at least three values that strictly increases to one peak and then strictly decreases. TP-0033 states the minimum length and no-result output explicitly and supplies concrete examples; ARR-0062's generic wording describes the same predicate but leaves its contract unfinished. Recommend TP-0033 canonical. |
+| `TP-0031` vs `STR-0042` | **DUPLICATE candidate / Strings blocked** | Both reverse word order while preserving each word's characters. TP-0031 specifies exactly one space between words and no leading/trailing spaces, with concrete I/O and examples. STR-0042 describes the same transformation but has no finalized whitespace/character contract or concrete examples. Recommend TP-0031 canonical if STR-0042 does not introduce a materially different whitespace policy. |
+| `TP-0032` vs `STR-0043` | **DUPLICATE candidate / Strings blocked** | Both reverse the characters inside every word while retaining word order. TP-0032 specifies a single-space sentence contract and concrete examples; STR-0043 describes the same operation but leaves separator and character semantics unfinished. Recommend TP-0032 canonical unless STR-0043 is intentionally designed with a distinct separator/Unicode contract. |
+| `TP-0040` vs `BS-0047` | **GENERALIZATION / specialization overlap** | Both minimize the maximum absolute difference in a one-to-one matching. TP-0040 requires equal-length arrays and pairs every element; BS-0047 allows |A|<=|B| and matches every A element to a distinct B element, so it generalizes the equal-size case. The equal-length specialization may be useful as a two-pointer lesson, but the objective is shared. |
+| `TP-0034` vs `ARR-0047` | **DISTINCT objective** | TP-0034 maximizes the index gap j-i subject to A[i]<=A[j]. ARR-0047 maximizes the value difference A[j]-A[i] with i<j. Maximizing positional distance and maximizing numeric gain are different objectives. |
+
+### Review boundary
+
+Previously logged TP-0002/ARR-0019, TP-0007/HSH-0026, TP-0016/ARR-0021, TP-0023/HEAP-0019, TP-0024/ARR-0045, TP-0029/HSH-0022, and TP-0018/HSH-0020 were not repeated. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue any remaining Two Pointers overlaps against the Strings, Sliding Window, Hashing, and Sorting inventories, then proceed to another topic cluster. Preserve all earlier dispositions.
