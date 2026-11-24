@@ -501,3 +501,28 @@ Previously adjudicated SW-0005/0006/0007 and ARR-0095/0096/0097, SW-0015/ARR-006
 ### Next continuation
 
 Continue the remaining Sliding Window candidates against Arrays, Strings, Hashing, and Two Pointers, prioritizing SW-0024, SW-0026–0030, and SW-0036–0037 where no exact comparison has yet been logged. Preserve prior decisions.
+
+
+## Duplicate adjudication pass 19 — remaining Sliding Window clusters (2026-11-25)
+
+| Candidate / comparator | Disposition | Evidence / rationale |
+|---|---|---|
+| `SW-0024` | **No direct duplicate found in inspected TP/Arrays candidates** | Maximum score by taking a fixed number of values from either end is a prefix/suffix selection problem. The reviewed two-pointer pair, interval, and contiguous-window objectives do not select from opposite array ends under the same contract. |
+| `SW-0026` vs `SW-0034` | **DISTINCT output objective** | SW-0026 finds the maximum length of one positive-array window whose sum is <=K. SW-0034 counts every non-empty subarray of a non-negative array whose sum is <=K. Same monotone-window predicate family, but optimization of one longest window versus counting all qualifying windows. |
+| `SW-0027` vs `HSH-0017` / `ARR-0084` | **SPECIALIZATION / likely duplicate overlap** | All seek the maximum length of a contiguous subarray with exact sum K. SW-0027 restricts values to strictly positive integers; HSH-0017 and ARR-0084 describe signed/general arrays. The positive-only record is a narrower domain and admits a sliding-window solution, while the general case needs prefix-sum indexing. Recommend one generalized canonical problem with positive-only as a technique-specific variant if the curriculum needs both methods. |
+| `SW-0028` vs `SW-0013` / `SW-0014` | **DISTINCT objective** | SW-0028 returns the minimum length of one window containing at least K distinct values. SW-0013 and SW-0014 count all subarrays with at most/exactly K distinct values. The distinct-count predicate is related, but shortest-window optimization is not the same output task. |
+| `SW-0029` vs `SW-0030` | **DISTINCT constraints** | SW-0029 limits occurrences of one designated letter in a string; SW-0030 limits the frequency of every distinct integer value in an array window. The symbol domain and universal-versus-single-target constraint differ. |
+| `SW-0036` vs `STR-0010` | **DISTINCT objective** | SW-0036 maximizes the number of vowels in any fixed-length substring. STR-0010 finds the shortest substring containing all five vowels. Fixed-width maximization and all-vowel coverage are different predicates. |
+| `SW-0037` | **No exact comparator identified** | It finds the shortest array window containing at least K occurrences of one target value. The inspected fixed-window, distinct-count, and global-frequency tasks have different output or scope; no same-contract duplicate was established. |
+
+### Additional evidence note
+
+HSH-0017's first example input is `8 5 / 1 -1 5 -2 3 0 -3 2`. Its explanation says the first six elements sum to 6, which is arithmetically true but does not explain the target-5 result. The final six elements `[5,-2,3,0,-3,2]` sum to 5 and have length six. This is a documentation/example-explanation inconsistency only; no test was executed and no record was edited. Keep it in the content QA queue for a separate approved correction.
+
+### Review boundary
+
+Earlier SW comparisons recorded in passes 3, 4, and 18 were not repeated. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+The listed unreviewed Sliding Window candidates have now been inspected. Continue with remaining Hashing cross-topic clusters, especially pair/subarray frequency problems versus Two Pointers and Binary Search, while preserving earlier adjudications.
