@@ -499,3 +499,12 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - `ARR-0098` remains BLOCKED because its target predicate and swap semantics are unspecified. HEAP-0015 is algorithm-specific restatement of fixed-window maximum with non-executable solution notes and placeholder hidden tests.
 - No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database, or judge changes.
 - **Next start point:** inspect `SW-0023`, `SW-0032`, `TP-0025`, and `TP-0026` against `ARR-0098` for target predicates, swap semantics, and required output. Do not repeat `ARR-0099` / `SRT-0015`.
+
+
+## Duplicate adjudication pass 5 — minimum-swaps grouping (2026-11-25)
+
+- Inspected full records for ARR-0098, SW-0023, SW-0032, TP-0025, and TP-0026.
+- SW-0023 (minimum arbitrary swaps to group values <= k) and SW-0032 (minimum arbitrary swaps to group binary ones) share the same fixed-window invariant; logged SW-0032 as a duplicate candidate/specialization of generalized SW-0023, recommended SW-0023 as canonical, pending human approval.
+- ARR-0098 remains BLOCKED because its predicate, swap semantics, and output contract are placeholders. TP-0025 (two-person boat capacity) and TP-0026 (child-cookie matching) are distinct objectives, not grouping/swap duplicates.
+- Noted incongruous generic editorial hint wording in TP-0025/TP-0026 for later editorial review. No candidate changes/deletions/merges/acceptance/publication; no validators, compilers, testcase runners, migrations, DB, or judge changes.
+- See docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md Section 10. Next: ARR-0011/0012 vs BS-0001/0002, then absolute-difference/order-statistic clusters. GitLab remains authoritative; GitHub is staging only; PR #3 remains draft/open/unmerged.
