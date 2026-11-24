@@ -463,3 +463,11 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - The sampled first record from each newest pack has expected top-level fields but generic/pending contract, examples, tests, editorial, complexity, and four-language solutions. Five test entries per candidate remain placeholder slots.
 - Older topic packs still require full record-by-record schema/content inspection. Existing known quality caveats remain. No validators, compilers, or testcase runners were invoked.
 - All 1,030 candidates remain USER_OWNED / DRAFT / NOT_PUBLISHED. GitLab remains authoritative; PR #3 remains draft and unmerged.
+
+## Duplicate adjudication handoff — 2026-11-25
+
+- Started first full-content comparison pass for selected Arrays, Hashing, Sorting, Strings, Two Pointers, Stacks/Queues, Recursion/Backtracking, and Greedy candidate pairs.
+- Added `docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md` with high-confidence duplicate candidates, unresolved possible overlaps, one concrete testcase/contract mismatch (`CDA-GRD-0017`), and mandatory continuation instructions for the next AI agent.
+- High-confidence duplicate candidates include ARR-0044/HSH-0005, ARR-0041/HSH-0026, ARR-0045/SRT-0007, STR-0068/GRD-0014, STR-0042/TP-0031, STR-0043/TP-0032, STR-0054/SQ-0023/RB-0046, STR-0065/RB-0049, and STR-0066/SQ-0021. See log for rationale and canonical recommendations.
+- No candidate was deleted, merged, or accepted. Generic placeholder contracts block definitive adjudication for many new records. No validators, compilers, or testcase runners were invoked.
+- **Next agent must resume from Section 6 of the adjudication log**, beginning with ARR-0035/HSH-0012, ARR-0038/HSH-0008, ARR-0040/HSH-0006, ARR-0054/HEAP-0012, and ARR-0055/SRT-0012. Do not repeat the initial inventory or the comparisons already logged.
