@@ -776,8 +776,8 @@
       "examples": [
         {
           "input": "][][[]]",
-          "output": "1",
-          "explanation": "Swap the first closing bracket with a later opening bracket to obtain a valid prefix balance."
+          "output": "2",
+          "explanation": "The first closing bracket must be exchanged with a later opening bracket; a second prefix violation then requires one more swap."
         },
         {
           "input": "[]][][",
@@ -791,8 +791,8 @@
       ],
       "editorial": "Scan the string while tracking balance and the next available opening bracket. Whenever a prefix balance becomes negative, swap the current closing bracket with the next opening bracket to its right; count the swaps and update the balance.",
       "complexity": {
-        "time": "O",
-        "space": "("
+        "time": "O(n)",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -840,7 +840,7 @@
         "o(n)"
       ],
       "interviewFocus": {
-        "tier": 2,
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -859,10 +859,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "O(n)",
-        "sequencePriority": "INTERMEDIATE",
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
       }
     },
     {
