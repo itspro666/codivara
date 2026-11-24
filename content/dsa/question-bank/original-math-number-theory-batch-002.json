@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-math-number-theory-0002",
+  "title": "Codivara Original DSA Questions — Math and Number Theory Batch 002",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored mathematics and number-theory candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "math-and-number-theory",
+    "targetInPolicy": 25,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-MATH-0011",
+      "slug": "find-the-smallest-prime-factor-for-each-value",
+      "title": "Find the Smallest Prime Factor for Each Value",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Find the Smallest Prime Factor for Each Value**. Define the mathematical domain and exact objective. Define divisibility, factorization multiplicity, and whether the requested output is ordered. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Smallest Prime Factor for Each Value pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Find the Smallest Prime Factor for Each Value, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Find the Smallest Prime Factor for Each Value. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0012",
+      "slug": "answer-gcd-queries-on-subarrays",
+      "title": "Answer GCD Queries on Subarrays",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Answer GCD Queries on Subarrays**. Define the mathematical domain and exact objective. State the modulus conditions explicitly; do not assume a modular inverse exists for every pair. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer GCD Queries on Subarrays pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Answer GCD Queries on Subarrays, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Answer GCD Queries on Subarrays. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0013",
+      "slug": "compute-a-modular-inverse-when-it-exists",
+      "title": "Compute a Modular Inverse When It Exists",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Compute a Modular Inverse When It Exists**. Define the mathematical domain and exact objective. State whether zero, one, and negative integers are permitted and define the result for each. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Compute a Modular Inverse When It Exists pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Compute a Modular Inverse When It Exists, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Compute a Modular Inverse When It Exists. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0014",
+      "slug": "solve-a-linear-congruence",
+      "title": "Solve a Linear Congruence",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Solve a Linear Congruence**. Define the mathematical domain and exact objective. Specify numeric bounds, exactness requirements, and whether intermediate products may exceed a machine integer. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Solve a Linear Congruence pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Solve a Linear Congruence, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Solve a Linear Congruence. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0015",
+      "slug": "count-solutions-to-a-bounded-divisibility-equation",
+      "title": "Count Solutions to a Bounded Divisibility Equation",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Count Solutions to a Bounded Divisibility Equation**. Define the mathematical domain and exact objective. Define divisibility, factorization multiplicity, and whether the requested output is ordered. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Solutions to a Bounded Divisibility Equation pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Count Solutions to a Bounded Divisibility Equation, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Count Solutions to a Bounded Divisibility Equation. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0016",
+      "slug": "find-the-number-of-trailing-zeros-in-a-factorial-base",
+      "title": "Find the Number of Trailing Zeros in a Factorial Base",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Find the Number of Trailing Zeros in a Factorial Base**. Define the mathematical domain and exact objective. State the modulus conditions explicitly; do not assume a modular inverse exists for every pair. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Number of Trailing Zeros in a Factorial Base pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Find the Number of Trailing Zeros in a Factorial Base, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Find the Number of Trailing Zeros in a Factorial Base. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0017",
+      "slug": "compute-binomial-coefficients-modulo-a-prime",
+      "title": "Compute Binomial Coefficients Modulo a Prime",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Compute Binomial Coefficients Modulo a Prime**. Define the mathematical domain and exact objective. State whether zero, one, and negative integers are permitted and define the result for each. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Compute Binomial Coefficients Modulo a Prime pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Compute Binomial Coefficients Modulo a Prime, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Compute Binomial Coefficients Modulo a Prime. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0018",
+      "slug": "find-the-integer-square-root-without-floating-point",
+      "title": "Find the Integer Square Root Without Floating Point",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Find the Integer Square Root Without Floating Point**. Define the mathematical domain and exact objective. Specify numeric bounds, exactness requirements, and whether intermediate products may exceed a machine integer. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Integer Square Root Without Floating Point pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Find the Integer Square Root Without Floating Point, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Find the Integer Square Root Without Floating Point. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0019",
+      "slug": "count-numbers-with-exactly-k-divisors",
+      "title": "Count Numbers with Exactly K Divisors",
+      "topic": "math-and-number-theory",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Count Numbers with Exactly K Divisors**. Define the mathematical domain and exact objective. Define divisibility, factorization multiplicity, and whether the requested output is ordered. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Numbers with Exactly K Divisors pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Count Numbers with Exactly K Divisors, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Count Numbers with Exactly K Divisors. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "intermediate",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-MATH-0020",
+      "slug": "determine-whether-a-number-is-a-perfect-power",
+      "title": "Determine Whether a Number Is a Perfect Power",
+      "topic": "math-and-number-theory",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Determine Whether a Number Is a Perfect Power**. Define the mathematical domain and exact objective. State the modulus conditions explicitly; do not assume a modular inverse exists for every pair. The final statement must specify all input guarantees and must not rely on an unstated number-theory identity.",
+      "input": "Problem-specific input grammar pending full authoring. Define test/query counts, integer ranges, modulus values where relevant, and whether inputs may include zero or negative values.",
+      "output": "Exact output grammar pending finalization, including ordering, reduced-form requirements, and behavior when no solution exists.",
+      "constraints": [
+        "Give explicit upper bounds on numeric magnitude and query count; distinguish bounds on value from bounds on its digit count.",
+        "Specify signedness, overflow requirements, and whether arbitrary-precision arithmetic is expected.",
+        "For modular tasks, state whether the modulus is prime, composite, or pairwise coprime with other moduli; define impossible-case output."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Determine Whether a Number Is a Perfect Power pending finalized mathematical contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the arithmetic or number-theoretic reasoning needed for Determine Whether a Number Is a Perfect Power, including any relevant preconditions."
+        },
+        {
+          "input": "Concrete example B covering zero, one, a repeated factor, a boundary value, or a non-coprime case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the edge condition and why the result follows from the stated mathematical assumptions."
+        }
+      ],
+      "hints": [
+        "Write down the relevant definition or invariant before choosing an algorithm.",
+        "Check small values by hand, then identify where overflow, non-existence, or non-unique solutions can occur."
+      ],
+      "editorial": "Editorial placeholder for Determine Whether a Number Is a Perfect Power. State the mathematical identity and its preconditions, derive the algorithm, prove correctness, cover degenerate and boundary cases, and analyze time/space in terms of input count, numeric magnitude, bit length, and modulus size as appropriate.",
+      "complexity": {
+        "time": "Pending final algorithm; express in terms of n, numeric magnitude/value bound, bit length, and query count as appropriate.",
+        "space": "Pending final data structures and arithmetic representation."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method contract and numeric-width policy */ }",
+        "python": "def solve(data):\n    # finalize mathematical input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method contract and integer-width policy */ };",
+        "javascript": "function solve(data) { /* define Number versus BigInt requirements */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline mathematical testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted value, zero/one, or no-solution case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary, repeated-prime-factor, or modulus-precondition case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-bound or large-bit-length stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "math-and-number-theory",
+        "advanced",
+        "number-theory",
+        "mathematical-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "number-theory",
+          "mathematical-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    }
+  ]
+}
