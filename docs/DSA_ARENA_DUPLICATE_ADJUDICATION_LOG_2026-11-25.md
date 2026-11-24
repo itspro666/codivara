@@ -159,3 +159,28 @@ Inspected full records for Arrays `CDA-ARR-0095`–`0099`, Sliding Window `CDA-S
 ### Next continuation point
 
 Continue swap/grouping adjudication by locating and comparing the full records for `CDA-SW-0023`, `CDA-SW-0032`, `CDA-TP-0025`, and `CDA-TP-0026` against `CDA-ARR-0098`; include `CDA-ARR-0099` / `CDA-SRT-0015` only as a recorded duplicate already adjudicated here (do not repeat it). Distinguish target predicate (ones vs values <= K), arbitrary vs adjacent swaps, whether a minimum swap count or resulting arrangement is requested, and any distinct-value preconditions. Then continue the other clusters in the parent audit. Preserve all no-runner and non-destructive constraints.
+
+
+## Duplicate adjudication pass 5 — minimum-swaps grouping (2026-11-25)
+
+### Records inspected
+Full records were inspected for CDA-ARR-0098, CDA-SW-0023, CDA-SW-0032, CDA-TP-0025, and CDA-TP-0026, including statement, input/output, constraints, examples, hints, editorial, complexity, starter contracts, all four reference-solution fields, and all five testcase entries.
+
+### Findings
+
+| Pair / cluster | Disposition | Evidence and rationale |
+|---|---|---|
+| ARR-0098 vs SW-0023 | **BLOCKED / likely same family** | ARR-0098 is an unfinalized generic placeholder: its predicate, window width, output, tie behavior, and swap semantics are not specified. SW-0023 concretely asks for minimum arbitrary swaps to group all values <= k, with a fixed window whose width is the global qualifying count. No definitive duplicate decision can be made until ARR-0098 receives a concrete contract. |
+| ARR-0098 vs SW-0032 | **BLOCKED / likely same family** | ARR-0098 does not specify a predicate or swap semantics. SW-0032 concretely asks for minimum arbitrary swaps to group all ones in a binary array, minimizing zeroes in a window of width equal to the number of ones. |
+| SW-0023 vs SW-0032 | **DUPLICATE candidate / specialization** | Both ask for the minimum number of arbitrary swaps to group qualifying values in one contiguous segment. Both use the same global qualifying-count window width and minimize the number of non-qualifying elements inside. SW-0032's binary-one predicate is a specialized instance of the more general predicate in SW-0023. Recommend retaining SW-0023 as the generalized canonical candidate and referring SW-0032 for human content-owner review; do not delete, merge, or reclassify either automatically. |
+| TP-0025 vs ARR-0098 / grouping cluster | **DISTINCT** | TP-0025 minimizes boats under a two-person capacity constraint using sorted greedy pairing. It does not arrange qualifying values into a contiguous segment and does not minimize arbitrary swaps. |
+| TP-0026 vs ARR-0098 / grouping cluster | **DISTINCT** | TP-0026 maximizes one-to-one child/cookie assignments under a size threshold after sorting two independent lists. It is a matching/resource-allocation objective, not contiguous grouping or swap minimization. |
+
+### Quality and review status
+- SW-0023 and SW-0032 have concrete statements, I/O, examples, O(n) editorials, four-language reference implementations, and five concrete testcase entries each. Their semantic overlap is based on full task contracts and the shared invariant, not title similarity alone.
+- ARR-0098 remains generic/pending in the statement, I/O, examples, editorial, complexity, starter signatures, all four reference implementations, and testcase payloads. It is not acceptance-ready and cannot serve as a definitive comparator.
+- TP-0025 and TP-0026 have concrete, distinct contracts and implementations. Their editorial hints contain a copied generic phrase about an interval that is incongruous with the stated resource-allocation tasks; this is a documentation-quality defect to log for later editorial review, not evidence of duplicate problem contracts.
+- No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. No candidate was modified, deleted, merged, accepted, or published. All remain USER_OWNED / DRAFT / NOT_PUBLISHED.
+
+### Next start point
+Continue the global cross-topic audit with the next not-yet-adjudicated clusters from the global audit and original log: first/last target occurrence (ARR-0011/0012 vs BS-0001/0002), then closest/smallest absolute difference (ARR-0045/0046 vs SRT-0007/0008, BS-0006, TP-0019/0024). Inspect full records before disposition. Do not repeat passes 1–5.
