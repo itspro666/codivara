@@ -454,3 +454,12 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - **Not acceptance-ready:** These are structured candidate placeholders. Task-specific parsing contracts, concrete examples and expected outputs, formal proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain incomplete. Unicode semantics, malformed-input behavior, overflow, and output tie-breaking require review.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Global candidate inventory audit — 2026-11-25
+
+- Added `docs/DSA_ARENA_GLOBAL_CANDIDATE_AUDIT_2026-11-25.md` covering a title-level scan of all 1,030 candidate titles across 123 packs, cross-topic possible duplicate/semantic-overlap clusters, and a structural/contract spot-check of the 14 newest packs (140 records).
+- Potential overlap clusters are explicitly review-required, not confirmed duplicates. No candidate was automatically removed, merged, accepted, or published.
+- The sampled first record from each newest pack has expected top-level fields but generic/pending contract, examples, tests, editorial, complexity, and four-language solutions. Five test entries per candidate remain placeholder slots.
+- Older topic packs still require full record-by-record schema/content inspection. Existing known quality caveats remain. No validators, compilers, or testcase runners were invoked.
+- All 1,030 candidates remain USER_OWNED / DRAFT / NOT_PUBLISHED. GitLab remains authoritative; PR #3 remains draft and unmerged.
