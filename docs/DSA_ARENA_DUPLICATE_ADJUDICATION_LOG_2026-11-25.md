@@ -285,3 +285,46 @@ All Arrays records referenced above remain generic/pending in their problem-spec
 ### Next continuation
 
 Continue with the next unreviewed Arrays clusters, prioritizing run-length encoding/compression (`ARR-0057`–`0059`) against Strings and existing encoding exercises, then inspect `ARR-0061`–`0069` against relevant Arrays, Binary Search, Sorting, and related topic records. Preserve all earlier dispositions and do not repeat passes 1–9.
+
+
+## Duplicate adjudication pass 10 — run-length encoding and decoding (2026-11-25)
+
+### Records reviewed
+
+Inspected Arrays `CDA-ARR-0057`–`0059` and the relevant Strings records `CDA-STR-0014` and `CDA-STR-0054`.
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0057` vs `ARR-0058` | **DUPLICATE candidate** | Both describe the same operation: scan an integer array and encode each maximal contiguous run as a value/count (or value/length) pair. No difference in predicate, run boundaries, or output objective is specified. ARR-0057's “Merge Overlapping Value Runs” title does not establish a distinct merge operation; its actual statement is run-length encoding. Recommend retaining ARR-0058 as the clearer canonical title and treating ARR-0057 as a duplicate candidate, subject to content-owner approval. |
+| `ARR-0058` vs `STR-0014` | **CROSS-TOPIC specialization / semantic overlap** | Both perform run-length encoding of consecutive equal symbols. STR-0014 is limited to lowercase English characters and emits compact character-plus-decimal-count text (including count 1); ARR-0058 targets signed integer values and proposes value/count pairs. This is the same core algorithm in different input/output domains, not an identical I/O contract. Flag for curriculum-owner decision on whether a topic-specific string exercise is worth retaining alongside the generalized integer-array version. |
+| `ARR-0059` vs `STR-0054` | **RELATED pattern, distinct encoding contract** | Both decode repetition/run-length data, but STR-0054 describes a count-character grammar while ARR-0059 describes validated integer value-count pairs and an output-size limit. The serialized grammar, data domain, malformed-input rules, and output contract differ. Do not merge based on the shared decoding pattern alone; ARR-0059's pair grammar and overflow/expansion limits must first be finalized. |
+
+All three ARR records remain generic placeholders: their I/O grammar, examples, editorial, complexity, starter/reference implementations, and concrete tests are not acceptance-ready. No candidate content was changed.
+
+### Review boundary
+
+No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. No records were deleted, merged, accepted, or published.
+
+## Duplicate adjudication pass 11 — contiguous segments, local extrema, peaks, and rank compression (2026-11-25)
+
+### ARR-0061–0069 comparisons
+
+| Candidate / comparator | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0061` vs `ARR-0004` | **DISTINCT** | ARR-0061 seeks a longest contiguous arithmetic-progression segment (equal adjacent differences); ARR-0004 seeks a strictly increasing contiguous run. An arithmetic segment may be constant or decreasing, and an increasing run need not have a constant difference. |
+| `ARR-0062` vs `BS-0013` | **DISTINCT objective and input contract** | ARR-0062 asks for the length of a longest strictly rising-then-falling contiguous segment inside an arbitrary array. BS-0013 assumes the entire input is already strictly bitonic and returns its peak index. |
+| `ARR-0063` vs `ARR-0004` | **DISTINCT** | Longest strictly decreasing contiguous run versus longest strictly increasing contiguous run; opposite predicates. |
+| `ARR-0064` vs `ARR-0065` | **RELATED / BLOCKED overlap** | ARR-0064 counts strict interior valleys. ARR-0065 returns positions of strict local maxima or minima and mentions an endpoint policy. A count of valleys could be derived from the positions only if ARR-0065 includes interior minima under exactly the same strict-neighbour rule; its endpoint and output contract is not finalized. Keep blocked pending those details; the output shapes also differ (count vs index list). |
+| `ARR-0064` vs `ARR-0001` | **DISTINCT predicate** | ARR-0001 counts strict interior peaks; ARR-0064 counts strict interior valleys. |
+| `ARR-0065` vs `ARR-0001` | **RELATED, not duplicate** | ARR-0065 includes local maxima as well as minima and returns positions; ARR-0001 counts only strict interior peaks. ARR-0001 is a narrower predicate and different output contract. |
+| `ARR-0066` vs `BS-0013` | **DISTINCT** | ARR-0066 validates whether an arbitrary array has a non-empty strict rise followed by a strict fall. BS-0013 has a strict-bitonic input guarantee and returns the peak index; it does not validate arbitrary input. |
+| `ARR-0067` vs `BS-0013` | **DISTINCT** | ARR-0067 locates both boundaries of an equal-valued maximum plateau under a unimodality guarantee. BS-0013 requires a strictly bitonic array with a single peak index; equal-valued peak plateaus are excluded by its strictness contract. |
+| `ARR-0068` vs `SRT-0006` | **DISTINCT ranking semantics** | ARR-0068 proposes one-based dense ranks of sorted distinct values, preserving original positions (equal values share a rank and the next distinct value receives the next integer). SRT-0006 assigns competition ranks to scores (ties share a rank and the next rank skips the size of the tie group). |
+| `ARR-0069` vs `ARR-0068` | **RELATED / output-extension overlap** | Both appear to produce dense rank representations. ARR-0069 additionally returns the sorted unique dictionary, while ARR-0068 describes only the per-position rank mapping. The extra dictionary is a meaningful output difference, but both contracts are placeholders; confirm whether the dictionary is required and whether ranks use identical one-based semantics before final adjudication. |
+| `ARR-0069` vs `SRT-0006` | **DISTINCT ranking semantics** | Coordinate compression uses dense ranks and a sorted unique dictionary; competition ranking has gaps after ties and operates on scores. |
+
+No additional exact duplicate was established in ARR-0061–0069 from the inspected comparators. These ARR records remain generic placeholders; do not treat them as accepted content.
+
+### Next continuation
+
+Continue with ARR-0070 onward and inspect the next unreviewed Arrays clusters against the relevant topic records. Preserve the pass 1–11 decisions and do not repeat the completed run-length, parity, frequency, order-statistic, or segment/rank comparisons.
