@@ -553,36 +553,36 @@
     },
     {
       "id": "CDA-GRD-0033",
-      "slug": "minimum-number-of-replacement-operations-for-monotone-array",
-      "title": "Minimum Number of Replacement Operations for Monotone Array",
+      "slug": "minimize-height-range-after-uniform-adjustment",
+      "title": "Minimize Height Range after Uniform Adjustment",
       "topic": "greedy-algorithms",
       "difficulty": "MEDIUM",
-      "statement": "You may replace an element by any positive divisor of itself. Find the minimum replacements needed to make the array nondecreasing, or -1.",
-      "input": "n then positive integers.",
-      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "statement": "Each array value may independently be increased or decreased by exactly K. Choose the signs to minimize the difference between the maximum and minimum resulting values.",
+      "input": "n K then n non-negative heights.",
+      "output": "Print the result in the exact format defined by the contract.",
       "constraints": [
         "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
       ],
       "examples": [
         {
-          "input": "4\\n3 16 7 ಾಗ",
-          "output": "-1",
-          "explanation": "Scan right to left; if a value exceeds the allowed next value, reduce it to the largest divisor not exceeding that bound, counting the operation; fail if no positive divisor works."
+          "input": "4 2\\n1 5 8 10",
+          "output": "5",
+          "explanation": "Sorting and checking every split gives a minimum range of 5."
         },
         {
-          "input": "3\\n10 6 3",
+          "input": "3 3\\n1 2 3",
           "output": "2",
-          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+          "explanation": "The minimum possible range is 2; the adjustment cannot make all three values coincide."
         }
       ],
       "hints": [
         "Write down the feasibility invariant after each committed choice.",
         "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
       ],
-      "editorial": "Scan right to left; if a value exceeds the allowed next value, reduce it to the largest divisor not exceeding that bound, counting the operation; fail if no positive divisor works.",
+      "editorial": "Sort the values. Initially the range is max-min. For each split after index i, raise the lower prefix by K and lower the upper suffix by K; update the new minimum and maximum and retain the smallest range.",
       "complexity": {
-        "time": "O(n sqrt(maxA))",
-        "space": "O(1)"
+        "time": "O",
+        "space": "("
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -625,13 +625,12 @@
       ],
       "tags": [
         "greedy",
-        "exchange-argument",
-        "feasibility",
-        "intermediate",
-        "medium"
+        "optimization",
+        "proof",
+        "o(n)"
       ],
       "interviewFocus": {
-        "tier": "ADVANCED",
+        "tier": 2,
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -650,10 +649,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "INTERMEDIATE",
-        "sequencePriority": 2,
+        "stage": "O(n)",
+        "sequencePriority": "INTERMEDIATE",
         "prerequisites": [],
-        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
       }
     },
     {
@@ -671,8 +670,8 @@
       "examples": [
         {
           "input": "4 2\\n4 3 2 1",
-          "output": "8",
-          "explanation": "Sort durations ascending and distribute in round-robin order across identical servers; sum each server's cumulative completion times."
+          "output": "13",
+          "explanation": "Assign durations 1 and 3 to one server (completion times 1,4) and 2 and 4 to the other (2,6); total completion time is 13."
         },
         {
           "input": "3 1\\n1 2 3",
