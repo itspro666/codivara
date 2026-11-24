@@ -791,8 +791,8 @@
       ],
       "editorial": "Sort by value and choose the first value whose cumulative weight reaches at least half the total weight (lower weighted median under ties). The weighted median minimizes the convex sum of weighted absolute deviations.",
       "complexity": {
-        "time": "O",
-        "space": "("
+        "time": "O(n log n)",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -840,7 +840,7 @@
         "o(n)"
       ],
       "interviewFocus": {
-        "tier": 3,
+        "tier": "ADVANCED",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -859,10 +859,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "O(n)",
-        "sequencePriority": "ADVANCED",
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
         "prerequisites": [],
-        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
       }
     },
     {
@@ -895,8 +895,8 @@
       ],
       "editorial": "Count closing brackets in the prefix that should contain all opening brackets. Each such misplaced close can be paired with one misplaced open from the suffix; the count is the minimum swaps.",
       "complexity": {
-        "time": "O",
-        "space": "("
+        "time": "O(n)",
+        "space": "O(1)"
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -944,7 +944,7 @@
         "o(1)"
       ],
       "interviewFocus": {
-        "tier": 1,
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -963,10 +963,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "O(1)",
-        "sequencePriority": "FOUNDATION",
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
         "prerequisites": [],
-        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
       }
     }
   ]
