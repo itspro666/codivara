@@ -104,3 +104,32 @@ Inspected the complete JSON records for the first five continuation clusters acr
 ### Next continuation point
 
 Continue with the remaining subarray/prefix-sum and sliding-window clusters from Section 2 of the parent global audit. Start with `CDA-ARR-0082`–`0087` against `CDA-HSH-0016`–`0018`, `CDA-HSH-0023`, and `CDA-SW-0025`; then compare fixed-width/bounded windows (`ARR-0095`–`0097`, `SW-0005`–`0008`, `HEAP-0015`) and swap/grouping clusters. Do not repeat the five comparisons in this section. Continue marking generic contracts BLOCKED and preserve the no-runner deferral.
+
+
+## 8. Adjudication pass 3 — subarray / prefix-sum / sliding-window (2026-11-25)
+
+Inspected the full records for Arrays `CDA-ARR-0082`–`0087`, Hashing `CDA-HSH-0016`–`0018` and `0023`, and Sliding Window `CDA-SW-0005`–`0008` and `0025`. Compared contracts, constraints, examples, editorials, complexity, all four reference-solution fields, and test definitions. No validators, compilers, or testcase runners were invoked.
+
+| Cluster | Disposition | Finding |
+|---|---|---|
+| `CDA-ARR-0082` vs `CDA-HSH-0016` | **DUPLICATE candidate** | Both count non-empty contiguous subarrays with sum exactly a target, including signed values. Hashing supplies the complete target input, output, signed-value constraints, examples, prefix-frequency editorial, four implementations, and concrete tests. Arrays is generic/pending. Recommend `HSH-0016` canonical, subject to content-owner approval. |
+| `CDA-ARR-0083` vs `CDA-HSH-0016` / `0017` | **BLOCKED / related contracts** | Arrays says return one matching subarray; HSH-0016 counts all matches and HSH-0017 returns the longest matching length. The Arrays record lacks target placement, output range format, and tie rule. It may be a distinct witness-output task, but cannot be finalized until the contract is written. |
+| `CDA-ARR-0084` vs `CDA-HSH-0017` | **DUPLICATE candidate** | Both seek the maximum length of a contiguous subarray with sum exactly K and support signed values. HSH-0017 has a concrete complete contract and first-occurrence prefix-sum implementation; Arrays is generic/pending. Recommend `HSH-0017` canonical, subject to approval. |
+| `CDA-ARR-0085` vs `CDA-SW-0008` | **DISTINCT if Arrays signed-value support is retained; Arrays still blocked for acceptance** | Arrays title/statement and signed-value constraints allow negative values; SW-0008 explicitly requires strictly positive values and a positive target, enabling the standard two-pointer window. Signed-value support changes the valid algorithmic domain. Arrays still lacks target I/O, result details, examples, tests, and solutions. |
+| `CDA-ARR-0086` vs `CDA-HSH-0018` | **DUPLICATE candidate** | Both count non-empty contiguous subarrays whose sum is divisible by positive K, including negative array values and normalized remainders. HSH-0018 provides the concrete contract, implementations, and tests. Recommend `HSH-0018` canonical, subject to approval. |
+| `CDA-ARR-0087` vs `CDA-HSH-0023` | **DUPLICATE candidate** | Both find the maximum length of a contiguous binary subarray with equal zero and one counts. HSH-0023 provides a complete binary input contract and four implementations/tests; Arrays is generic/pending. Recommend `HSH-0023` canonical, subject to approval. |
+| `CDA-ARR-0087` vs `CDA-SW-0025` | **DISTINCT** | SW-0025 counts binary subarrays with an exact sum target; ARR-0087/HSH-0023 maximize the length under equal zero/one counts. These have different objectives and output contracts. |
+| `CDA-ARR-0086` vs `CDA-SW-0025` | **DISTINCT** | Divisibility by arbitrary positive K is not the same contract as exact sum on a binary array. Their prefix/window counting techniques do not make them duplicates. |
+| `CDA-ARR-0085` vs `CDA-SW-0005` | **DISTINCT** | Minimum-length threshold-sum range and longest range with max-minus-min bounded are different objectives and predicates. |
+
+### Additional Sliding Window pack observations
+
+- `CDA-SW-0005` defines the longest window with max-minus-min <= k, with monotonic deques and concrete four-language implementations/tests. Its first public example's prose is internally inconsistent: the stated output is 3, while the explanation concludes 2 and mislabels ranges. Treat that explanation as a content defect; do not change the record in this adjudication pass.
+- `CDA-SW-0006` and `CDA-SW-0007` are distinct contracts: maximum per fixed-width window vs minimum per fixed-width window. Each has concrete implementations and testcases.
+- `CDA-SW-0008` is specifically positive-only shortest-subarray-at-least-target, not a general signed-value version.
+- `CDA-SW-0025` is exact-sum counting for binary arrays, distinct from equal-zero/one maximum-length and arbitrary-K divisible-sum tasks.
+- The six inspected Arrays records `ARR-0082`–`0087` remain generic/pending across I/O, examples, editorials, complexity, reference solutions, and concrete tests. These placeholders are not valid examples/tests or executable solutions.
+
+### Next continuation point
+
+Continue with the fixed-width/bounded-window group: compare `CDA-ARR-0095` against `CDA-SW-0005`, `ARR-0096` against `SW-0006` and `HEAP-0015`, and `ARR-0097` against `SW-0007` and `HEAP-0015`. Then review swap/grouping clusters `ARR-0098`–`0099` vs `SW-0023`, `SW-0032`, `SRT-0015`, and `TP-0025`–`0026`. Do not repeat the comparisons in this section; preserve the no-runner deferral and non-destructive policy.
