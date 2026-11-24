@@ -678,3 +678,23 @@ Next: SW-0024, SW-0026–0030, SW-0036–0037 against remaining topic records.
 - Earlier SW comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: Hashing cross-topic clusters against Two Pointers and Binary Search.
+
+
+## Duplicate adjudication pass 20 — Hashing cross-topic audit (2026-11-25)
+
+- HSH-0005/ARR-0044: duplicate candidate (same multiset equality predicate); recommend HSH-0005 canonical.
+- HSH-0006/ARR-0040: related output variant (count distinct common values vs return values).
+- HSH-0008/ARR-0038: blocked/likely duplicate pending ARR tie and empty-array contract.
+- HSH-0012/ARR-0035: duplicate candidate (majority value); recommend HSH-0012 canonical.
+- HSH-0019/HSH-0017: zero-target specialization of general longest target-sum subarray.
+- HSH-0030/ARR-0033: duplicate candidate (smallest missing non-negative); recommend HSH-0030 canonical.
+- HSH-0032/STR-0011: integer-sequence vs string isomorphism, cross-domain generalization overlap.
+- HSH-0043/HSH-0007: K-th running frequency event generalizes second occurrence; HSH-0043 example is inconsistent and needs content QA.
+- HSH-0044 differs from ARR-0003 (equal distinct counts vs equal sums).
+- HSH-0046/BIT-0018: blocked/likely duplicate pending BIT integer-width/domain/output contract.
+- HSH-0048/HSH-0050 and HSH-0049/ARR-0042: related count-versus-list output variants.
+- HSH-0035 differs from TP-0009 (index-triplet count vs unique value-triplet list); HSH-0037 differs from TP-0017 (closed sum range vs strict below-target count).
+- HSH-0031 and HSH-0017 example explanations have manual QA issues; details in pass 20 and pass 19. No tests run or edits made.
+- Earlier HSH comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: continue remaining Hashing comparisons against Arrays/Two Pointers/Strings/Bit Manipulation.
