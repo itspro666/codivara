@@ -407,3 +407,32 @@ Other heap/sorting comparisons previously adjudicated (HEAP-0008/ARR-0051, HEAP-
 ### Next continuation
 
 Continue the global audit with remaining Sorting/Heap/Binary Search clusters not covered above. Keep algorithm-only alternatives under one canonical problem where input/output semantics match; preserve generalizations and topic-specific specializations as blocked owner decisions when their educational value is not yet settled.
+
+
+## Duplicate adjudication pass 15 — Binary Search internal generalizations and array overlaps (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `BS-0001` vs `BS-0016` | **DUPLICATE candidate** | Both accept a fully supplied, strictly increasing integer array and target, and return the same zero-based index or -1. BS-0016 differs only by requiring exponential probing followed by binary search. Because the entire array and its length are already supplied, its stated “unknown interface” motivation is not reflected in the input contract. Recommend BS-0001 canonical and retain exponential search as an alternative method or a future genuinely unknown-bound API task. |
+| `BS-0007` / `BS-0008` vs `BS-0030` | **GENERALIZATION overlap** | BS-0030 defines floor p-th root for arbitrary positive p; p=2 and p=3 specialize to the square-root and cube-root records. The generalized contract can cover both, but the simpler records may have foundational teaching value. Content owners should decide whether to retain them as staged specializations or consolidate. |
+| `BS-0023` vs `BS-0024` | **GENERALIZATION / specialization overlap** | For an odd total number of entries, the matrix median is exactly rank k=(rows*cols+1)/2 in the same row-wise sorted matrix. BS-0023 accepts any valid k; BS-0024 fixes k to the median rank. The latter is a specialization of the former, not a different selection domain. |
+| `BS-0026` vs `BS-0027` | **GENERALIZATION / specialization overlap** | The median of two sorted arrays is obtained from the middle rank (odd total) or the two middle ranks (even total) of the same combined multiset. BS-0026 selects one arbitrary k-th element; BS-0027 fixes the rank(s) to compute the median and averages the two middle values for even length. Closely related, with a meaningful median-specific output contract. |
+| `BS-0039` vs `BS-0043` | **GENERALIZATION / specialization overlap** | A multiplication table is the Cartesian product of the sorted positive arrays [1..m] and [1..n]. BS-0043 selects the k-th product from arbitrary positive sorted arrays; BS-0039 is the consecutive-integer special case. |
+| `BS-0048` vs `BS-0011` | **GENERALIZATION / specialization overlap** | Both return the minimum of a rotated non-decreasing array. BS-0011 requires distinct values and supports logarithmic search; BS-0048 permits duplicates and explicitly acknowledges O(n) worst case. The duplicate-capable record subsumes the distinct-value domain, but the simpler distinct case may be useful as a staged lesson. |
+| `BS-0050` vs `ARR-0031` | **BLOCKED / likely overlap** | Both are titled as finding a repeated value under restricted integer-array guarantees. BS-0050 fully specifies n+1 values in [1,n], exactly one distinct repeated value, no mutation, and O(1) auxiliary space. ARR-0031 has no finalized range/multiplicity contract, I/O, examples, or algorithm. Do not confirm equivalence until ARR-0031 is specified; if it adopts the same guarantee and output, recommend BS-0050 canonical. |
+| `BS-0018` vs `ARR-0034` | **RELATED, not duplicate** | ARR-0034 asks for the smallest missing positive in an unsorted array. BS-0018 asks for the k-th missing positive in a strictly increasing array. The sorted input and arbitrary k make BS-0018 a different selection contract; k=1 is a related special case. |
+| `BS-0028` vs `ARR-0064` / `ARR-0065` | **RELATED / endpoint-contract difference** | BS-0028 returns any local-minimum index and treats array endpoints as valid by using positive infinity for missing neighbours. ARR-0064 counts only interior strict valleys; ARR-0065's endpoint policy remains unspecified and returns all extrema positions. Do not mark duplicates without matching endpoint, output, and tie contracts. |
+| `BS-0029` vs `ARR-0001` / `ARR-0065` | **RELATED / endpoint and output difference** | BS-0029 returns any local-maximum index in an arbitrary array and permits endpoints. ARR-0001 counts strict interior peaks; ARR-0065 proposes all local maxima/minima positions. Their selection/count/list outputs and endpoint policies differ. |
+| `BS-0041` vs `BS-0040` | **DISTINCT optimization** | BS-0041 forms p disjoint pairs and minimizes the largest chosen pair difference; BS-0040 selects the k-th smallest distance over all index pairs. Disjointness and minimax objective differ from rank selection. |
+| `BS-0046` vs `SRT-0025` | **DISTINCT operation** | SRT-0025 measures the existing maximum adjacent gap after sorting. BS-0046 minimizes the maximum gap by inserting at most K new integer points. |
+| `BS-0047` vs `SRT-0030` | **DISTINCT objective** | BS-0047 minimizes the maximum absolute difference in an injective assignment from A into B. SRT-0030 minimizes the sum of absolute differences in a full equal-size pairing. Minimax versus sum objective and different cardinality constraints. |
+| `BS-0038` vs `BS-0033` | **RELATED, distinct production model** | Both find a minimum time to reach a target quantity with parallel workers/machines, but BS-0033 machines produce periodically at fixed intervals while BS-0038 workers complete sequential items with increasing per-item time (rank, 2*rank, 3*rank, ...). Their production functions differ. |
+| `BS-0049` vs `BS-0044` | **DISTINCT statistic** | BS-0049 maximizes the minimum array value under increments; BS-0044 maximizes the median under increments. These optimize different order statistics. |
+
+### Review boundary
+
+No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. Previously adjudicated BS-0025/HEAP-0018 and BS-0040/HEAP-0034 were not repeated.
+
+### Next continuation
+
+Continue with Two Pointers cross-topic overlaps not yet recorded, especially stable zero movement and sorted/unsorted multiset intersections. Preserve prior decisions and avoid re-reviewing the completed Arrays and Heap/Sorting clusters.
