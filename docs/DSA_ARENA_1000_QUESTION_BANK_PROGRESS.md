@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 570 |
+| Original question draft candidates recorded | 615 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,7 +24,7 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all seventy-six packs | 2,850 |
+| Defined test cases per language across all eighty-one packs | 3,075 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -98,7 +98,7 @@ Per the user's current direction, structural validation, compilation, and testca
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
 3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
-4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 45 / 45; Trees and Binary Trees — 90 / 90; Binary Search Trees — 35 / 35; Heaps and Priority Queues — 35 / 35; Greedy Algorithms — 0 / 45.
+4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 45 / 45; Trees and Binary Trees — 90 / 90; Binary Search Trees — 35 / 35; Heaps and Priority Queues — 35 / 35; Greedy Algorithms — 45 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
@@ -339,3 +339,12 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Overall authoring total: **570 / 1,030** across **76 packs**, with **2,850 authored testcase-definition slots per language**. Heaps and Priority Queues is now 35/35 drafted.
 - All remain USER_OWNED, DRAFT, NOT_PUBLISHED; no semantic duplicate, rights, editorial, reference-solution, or execution approval is implied. The referenceSolutions fields in this increment are algorithmic review notes rather than executable implementations, and starterCode entries are contracts; these must be replaced/completed before acceptance. Some testcase entries are boundary-test specifications rather than concrete serialized inputs, so they also require completion before validator execution.
 - No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction. Authored testcase definitions are not verified executions. PR remains draft and unmerged; GitHub is temporary staging and GitLab remains authoritative until reconciliation.
+
+
+## Latest increment — Greedy Algorithms candidate bank (2026-11-25)
+
+- Added 45 candidate records, IDs `CDA-GRD-0001`–`CDA-GRD-0045`, across five packs. The set covers feasibility scans, pairing, fuel routing, jump reachability, scheduling, interval decisions, deadline ordering, fractional selection, task sequencing, spanning trees, exchange arguments, weighted medians, and greedy string/array transformations.
+- Greedy topic allocation now has 45/45 candidate records. Overall tracker: **615 / 1,030 candidate records** across **81 packs**; 3,075 testcase slots are declared per language.
+- The CORE interview tier currently has 15/45 records and COMMON has 23/45, meeting the topic coverage floors; 7 are ADVANCED.
+- **Not acceptance-ready:** these Greedy packs still contain algorithm-outline labels instead of executable four-language reference solutions, and three hidden testcase slots per problem contain review instructions rather than concrete input/output pairs. Some statements, sample expectations, and greedy proofs also need human editorial review. These are candidate records only; do not treat this increment as 45 fully completed/verified questions, do not run the deferred validators, and do not publish.
+- All remain USER_OWNED, DRAFT, NOT_PUBLISHED. No validator, compiler, or testcase runner was invoked. GitHub is temporary staging; GitLab remains authoritative until reconciliation.
