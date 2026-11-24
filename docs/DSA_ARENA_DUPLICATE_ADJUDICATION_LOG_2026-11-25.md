@@ -526,3 +526,39 @@ Earlier SW comparisons recorded in passes 3, 4, and 18 were not repeated. No can
 ### Next continuation
 
 The listed unreviewed Sliding Window candidates have now been inspected. Continue with remaining Hashing cross-topic clusters, especially pair/subarray frequency problems versus Two Pointers and Binary Search, while preserving earlier adjudications.
+
+
+## Duplicate adjudication pass 20 — Hashing cross-topic clusters (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `HSH-0005` vs `ARR-0044` | **DUPLICATE candidate** | Both decide whether two integer arrays have identical value multiplicities, ignoring order. HSH-0005 has a complete frequency-equality contract; ARR-0044 is a generic placeholder. Recommend HSH-0005 canonical. |
+| `HSH-0006` vs `ARR-0040` | **RELATED output variant** | Both concern distinct values common to two arrays. HSH-0006 returns only the number of common distinct values; ARR-0040 proposes returning the values themselves. Count is derivable from the set/list, but output contracts differ. |
+| `HSH-0008` vs `ARR-0038` | **BLOCKED / likely duplicate** | Both select a most-frequent value with deterministic tie-breaking. HSH-0008 specifies smallest numeric value on ties and NONE for empty input; ARR-0038 has no finalized tie or empty-array contract. If ARR adopts the same rule, recommend HSH-0008 canonical. |
+| `HSH-0012` vs `ARR-0035` | **DUPLICATE candidate** | Both return a value occurring strictly more than floor(n/2), or NONE. HSH-0012 has a complete majority definition and output; ARR-0035 is a placeholder. Recommend HSH-0012 canonical. |
+| `HSH-0019` vs `HSH-0017` | **SPECIALIZATION overlap** | HSH-0019 is the target-sum longest-subarray problem with K fixed to zero; HSH-0017 accepts arbitrary K. The zero-sum record may be retained as a foundational special case, but the objective is the same generalized family. |
+| `HSH-0030` vs `ARR-0033` | **DUPLICATE candidate** | Both find the smallest missing non-negative integer in an unsorted array. HSH-0030 has a complete contract; ARR-0033 is a placeholder. Recommend HSH-0030 canonical. |
+| `HSH-0032` vs `STR-0011` | **CROSS-DOMAIN generalization overlap** | Both test whether two equal-length sequences admit a consistent one-to-one mapping preserving every position. HSH-0032 uses arbitrary integer sequences; STR-0011 uses lowercase strings. The string task is a character-domain specialization of the same isomorphism predicate; owner decision on whether both are needed for topic-specific instruction. |
+| `HSH-0043` vs `HSH-0007` | **GENERALIZATION / specialization overlap** | HSH-0043 returns the value whose running frequency first reaches K; HSH-0007 fixes the threshold at the second occurrence (K=2). HSH-0043 generalizes the running-count event. However, HSH-0043's first public example is invalid (input contains no 3, yet output says 3); keep a separate content-QA item. |
+| `HSH-0044` vs `ARR-0003` | **DISTINCT predicate** | HSH-0044 seeks a split where prefix and suffix have equal numbers of distinct values. ARR-0003 seeks a split where prefix and suffix sums are equal. |
+| `HSH-0046` vs `BIT-0018` | **BLOCKED / likely duplicate** | Both are named as counting index pairs with target XOR. HSH-0046 specifies non-negative values, target K, and counts i<j. BIT-0018 is still an unfinished bit-manipulation placeholder with no finalized width, signedness, input domain, or output contract. If it adopts the same pair-count predicate and compatible integer domain, recommend HSH-0046 canonical or keep BIT-0018 as an alternative bitwise solution. |
+| `HSH-0048` vs `HSH-0050` | **RELATED output variant** | Both select distinct values whose total frequency equals K. HSH-0048 returns only the number of qualifying values; HSH-0050 lists them in ascending order. One output is derivable from the other, but the list task provides additional witness data. |
+| `HSH-0049` vs `ARR-0042` | **RELATED output variant** | Both concern the distinct union of two arrays. HSH-0049 returns the number of distinct union values; ARR-0042 proposes returning the values. Count versus collection output differs. |
+| `HSH-0035` vs `TP-0009` | **DISTINCT counting semantics** | HSH-0035 counts all index triples i<j<k with sum zero, including different index triples that share the same values. TP-0009 returns unique value triplets once, lexicographically ordered. |
+| `HSH-0037` vs `TP-0017` | **DISTINCT sum predicate** | HSH-0037 counts pair sums in a closed interval [L,R]; TP-0017 counts pair sums strictly below a target. The range endpoints and strict threshold predicate differ. |
+
+### Additional content-QA observations (not duplicate decisions)
+
+- HSH-0031's first example explanation says both 1 and 2 exceed floor(8/3), but the input has two occurrences of 1 and four of 2; only 2 qualifies, consistent with the printed output.
+- HSH-0043's first example uses K=3 and values `4 2 4 2 4 2 9`, but prints `3` even though 3 does not occur; the explanation is unrelated to the input. This example needs owner review.
+- HSH-0017's first example explanation mismatch was recorded in pass 19.
+
+These are manual source-level observations only. No tests or validators were run and no problem record was edited.
+
+### Review boundary
+
+Earlier HSH comparisons from passes 3, 7, 9, 16, 18, and 19 were not repeated. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue the remaining Hashing clusters against Arrays, Two Pointers, Strings, and Bit Manipulation, especially distinctness/union/intersection, pair counting, and frequency-threshold variants. Preserve all prior adjudications.
