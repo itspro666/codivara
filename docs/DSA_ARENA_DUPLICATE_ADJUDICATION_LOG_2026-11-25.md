@@ -184,3 +184,35 @@ Full records were inspected for CDA-ARR-0098, CDA-SW-0023, CDA-SW-0032, CDA-TP-0
 
 ### Next start point
 Continue the global cross-topic audit with the next not-yet-adjudicated clusters from the global audit and original log: first/last target occurrence (ARR-0011/0012 vs BS-0001/0002), then closest/smallest absolute difference (ARR-0045/0046 vs SRT-0007/0008, BS-0006, TP-0019/0024). Inspect full records before disposition. Do not repeat passes 1–5.
+
+
+## Duplicate adjudication pass 6 — target occurrence and absolute-difference clusters (2026-11-25)
+
+### First/last target occurrence
+Full records inspected: ARR-0011, ARR-0012, BS-0001, and BS-0002.
+
+| Pair | Disposition | Rationale |
+|---|---|---|
+| ARR-0011 vs BS-0001 | **BLOCKED / related but not equivalent as specified** | ARR-0011 describes a first-occurrence linear scan on a general array; BS-0001 requires a strictly increasing array and returns the unique exact-match index by binary search. The ARR record's input/output remain generic placeholders and it has no explicit target token in its input grammar. A concrete finalized ARR contract is needed before adjudication. |
+| ARR-0012 vs BS-0002 | **BLOCKED / likely overlap** | Both name the last index containing target and return -1 when absent. BS-0002 requires non-decreasing order and uses binary search; ARR-0012 says scan the full array and has no sorted precondition. The generic ARR input/output/test placeholders prevent deciding whether the intended general-array contract is materially distinct or merely a redundant linear version. |
+
+ARR-0011 and ARR-0012 remain non-acceptance-ready: their examples, output grammar, editorial, complexity, starter signatures, four reference solutions, and testcase payloads are generic/pending.
+
+### Closest / smallest absolute difference
+Full records inspected: ARR-0045, ARR-0046, SRT-0007, SRT-0008, BS-0006, and TP-0024. TP-0019 was not located in the inspected two-pointer packs and is explicitly left unreviewed; no conclusion is made about it.
+
+| Pair / cluster | Disposition | Rationale |
+|---|---|---|
+| ARR-0045 vs SRT-0007 | **DUPLICATE candidate** | Both seek two elements from one array minimizing absolute difference. SRT-0007 specifies ascending pair output, lexicographically smallest tie, NONE for n<2, and a sort-plus-adjacent scan. ARR-0045 is a generic placeholder with no finalized pair/output/tie contract. Recommend SRT-0007 as canonical; ARR-0045 is a likely duplicate candidate subject to human review. |
+| ARR-0046 vs BS-0006 | **BLOCKED / likely overlap** | Both seek the array value closest to a target, with BS-0006 explicitly breaking equal-distance ties toward the smaller value. ARR-0046's title and summary imply the same objective, but its target input position, sortedness precondition, tie rule, and output contract are unresolved placeholders. Do not claim equivalence until ARR-0046 is finalized. |
+| ARR-0045 vs TP-0024 | **DISTINCT** | ARR-0045 concerns a pair within one array; TP-0024 selects one value from each of two sorted arrays and uses a two-pointer scan with lexicographic pair tie-breaking. |
+| SRT-0007 vs TP-0024 | **DISTINCT** | Both minimize an absolute difference, but SRT-0007 chooses two distinct elements from one array and outputs the value pair; TP-0024 chooses across two independent sorted arrays. The domains, preconditions, and output pair semantics differ. |
+| ARR-0046 vs SRT-0008 | **DISTINCT objective** | ARR-0046 seeks one closest value to a target; SRT-0008 sorts and returns the entire input sequence by distance from a target, preserving duplicates. |
+| BS-0006 vs SRT-0008 | **DISTINCT objective** | BS-0006 returns one nearest value from a sorted array; SRT-0008 orders every value by distance and a numeric tie-break. |
+
+SRT-0007, SRT-0008, BS-0006, and TP-0024 have concrete contracts and four-language reference implementations/test definitions. ARR-0045 and ARR-0046 remain generic/pending across statement details, I/O, examples, editorial, complexity, implementations, and tests. No correctness execution was performed.
+
+### Review boundary and next start point
+- No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. No candidates were modified, deleted, merged, accepted, or published; all remain USER_OWNED / DRAFT / NOT_PUBLISHED.
+- TP-0019 remains uninspected; locate its exact pack and inspect it before closing the absolute-difference family.
+- Next continue with Kth selection / Top-K clusters (ARR-0051–0054 against Heap, Sorting, and Binary Search records), then parity/sign partition and duplicate/missing/frequency clusters. Do not repeat passes 1–6.
