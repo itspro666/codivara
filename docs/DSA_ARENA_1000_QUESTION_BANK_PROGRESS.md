@@ -590,3 +590,16 @@ Next: ARR-0081 and ARR-0088–0094, then ARR-0100, skipping previously reviewed 
 - No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: continue global audit with the next unreviewed topic cluster, preserving the existing ledger and blocked decisions.
+
+
+## Duplicate adjudication pass 14 — Heap/Sorting/Binary Search/Two Pointers (2026-11-25)
+
+- SRT-0017/HEAP-0009: duplicate candidate; same k-nearly-sorted array sorting task. Recommend SRT-0017 canonical.
+- BS-0025/HEAP-0018: duplicate candidate; same k-th smallest in row-and-column sorted matrix. Recommend BS-0025 canonical; heap is an alternative algorithm.
+- BS-0040/HEAP-0034: duplicate candidate; same k-th smallest pair distance. Recommend BS-0040 canonical.
+- HEAP-0010/HEAP-0030: d-ary file merge generalizes binary rope merging; owner decision whether to retain foundational specialization.
+- HEAP-0019/TP-0023: related smallest-range objective across sorted sources, but k-source vs three-source, endpoint vs triple output, and tie differences require owner adjudication.
+- HEAP-0028/HEAP-0035: same k-way merge pattern but distinct value-run vs timestamp/payload event contracts.
+- Previously logged heap/sorting comparisons were not repeated. No candidate records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: continue remaining unreviewed Sorting/Heap/Binary Search clusters without repeating prior adjudications.
