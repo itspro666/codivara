@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 795 |
+| Structured candidate records authored | 815 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,7 +24,7 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all ninety-nine packs | 3,975 |
+| Defined test cases per language across all one hundred one packs | 4,075 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -367,3 +367,14 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - **Not acceptance-ready:** Graphs records are structured authoring placeholders. Precise input/output contracts, concrete examples and constraints, algorithm-specific proofs and complexity, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Candidate labels are not finalized questions.
 - All eight packs remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub is temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Latest increment — Tries candidate inventory (2026-11-25)
+
+- Added 20 original trie-topic candidate records, IDs `CDA-TRIE-0001`–`CDA-TRIE-0020`, across two packs: `original-tries-batch-001.json` and `original-tries-batch-002.json`.
+- Coverage includes trie insertion/search semantics, terminal markers, safe deletion, prefix counts, autocomplete/enumeration, wildcard search, radix compression, suffix-trie exploration, and bitwise tries for XOR queries.
+- Inspected the existing trie lesson and both trie exercises. Existing prefix-existence and insert/exact-search/prefix-search contracts were treated as overlap risks; the new candidates use distinct objectives, but global semantic duplicate review remains pending.
+- Current inventory: **815 / 1,030 candidate records** across **101 packs**. Five testcase-definition placeholders per candidate yield **4,075 declared slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured authoring placeholders. Final input/output contracts, concrete examples/constraints, complete algorithm proofs and complexity, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
