@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question draft candidates recorded | 615 |
+| Structured candidate records authored | 715 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,7 +24,7 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all eighty-one packs | 3,075 |
+| Defined test cases per language across all ninety-one packs | 3,575 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -99,7 +99,7 @@ Per the user's current direction, structural validation, compilation, and testca
 2. Strings — 40 / 70 drafted.
 3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
 4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 45 / 45; Trees and Binary Trees — 90 / 90; Binary Search Trees — 35 / 35; Heaps and Priority Queues — 35 / 35; Greedy Algorithms — 45 / 45.
-5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
+5. Dynamic Programming — 100 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
@@ -348,3 +348,11 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - The CORE interview tier currently has 15/45 records and COMMON has 23/45, meeting the topic coverage floors; 7 are ADVANCED.
 - **Not acceptance-ready:** these Greedy packs still contain algorithm-outline labels instead of executable four-language reference solutions, and three hidden testcase slots per problem contain review instructions rather than concrete input/output pairs. Some statements, sample expectations, and greedy proofs also need human editorial review. These are candidate records only; do not treat this increment as 45 fully completed/verified questions, do not run the deferred validators, and do not publish.
 - All remain USER_OWNED, DRAFT, NOT_PUBLISHED. No validator, compiler, or testcase runner was invoked. GitHub is temporary staging; GitLab remains authoritative until reconciliation.
+
+
+## Latest increment — Dynamic Programming candidate inventory (2026-11-25)
+
+- Added 100 structured candidate records, IDs `CDA-DP-0001`–`CDA-DP-0100`, across ten packs. Coverage map includes one-dimensional and grid DP, knapsack/subset states, subsequences, string DP, interval DP, finite-state trading, DAG/limited-resource states, digit DP and bitmask DP.
+- Candidate inventory count is now **715 / 1,030** across **91 packs**; Dynamic Programming has 100/100 candidate slots. Five testcase-definition slots per record are present as placeholders, so the tracker total is 3,575 declared slots per language, not 3,575 executable or verified tests.
+- **This is not 100 finalized questions.** These are explicitly marked structured authoring placeholders: concrete input/output contracts, meaningful examples, constraints, recurrence details, executable Java/Python/C++/JavaScript reference solutions, and concrete testcase input/output pairs remain to be authored and reviewed. Existing DP exercises for minimum coins and LCS were inspected and those exact tasks were excluded from the new candidate titles, but global semantic deduplication is still pending.
+- All records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No structural validators, compilers, or testcase runners were invoked, per the deferred-validation instruction. No correctness or execution claims are made. GitHub is temporary staging; GitLab remains authoritative until reconciliation.
