@@ -357,3 +357,31 @@ No candidate content was changed, deleted, merged, accepted, or published. No va
 ### Next continuation
 
 Continue with the not-yet-adjudicated Arrays records after ARR-0080, skipping clusters already covered in earlier passes (ARR-0082–0087 and ARR-0095–0099). In particular inspect ARR-0081 and ARR-0088–0094, then ARR-0100, against the relevant Hashing, Sliding Window, Sorting, and Two Pointers candidates. Preserve all prior decisions and avoid repeating passes 1–12.
+
+
+## Duplicate adjudication pass 13 — remaining Arrays candidates (2026-11-25)
+
+### ARR-0081, ARR-0088–0094, ARR-0100
+
+| Candidate / comparator | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0081` vs `SW-0001` | **DISTINCT objective** | ARR-0081 minimizes the sum of a fixed-width contiguous window; SW-0001 counts windows whose sum equals a supplied target. |
+| `ARR-0088` vs `HSH-0039` | **DISTINCT predicate** | ARR-0088 counts subarrays with equal occurrences of two designated values. HSH-0039 counts subarrays in a restricted {0,1,2} array where all three symbol counts are equal. The number of tracked symbols and equality condition differ. |
+| `ARR-0089` vs `ARR-0008` | **DISTINCT domain** | ARR-0089 maximizes a non-empty circular subarray sum, allowing wraparound; ARR-0008 is the ordinary non-circular maximum contiguous-subarray-sum problem. |
+| `ARR-0090` vs `ARR-0089` | **DISTINCT opposite objectives** | Maximum versus minimum circular contiguous-subarray sum. |
+| `ARR-0091` vs `ARR-0008` | **DISTINCT operation allowance** | ARR-0091 permits deleting at most one element from the chosen non-empty segment; ARR-0008 selects an ordinary contiguous segment without deletion. |
+| `ARR-0092` vs `ARR-0008` | **DISTINCT selection structure** | ARR-0092 selects two non-empty non-overlapping contiguous segments and maximizes their combined sum; ARR-0008 selects one segment. |
+| `ARR-0093` | **BLOCKED — objective unspecified** | The record says to optimize an objective over three non-empty parts but never states what is optimized (for example, sum balance, minimum part sum, or another function). No meaningful duplicate adjudication is possible until the objective, required output, and tie rules are specified. |
+| `ARR-0094` vs `SW-0004` | **DISTINCT objective** | ARR-0094 counts every subarray in which positive entries outnumber negative entries, ignoring zeroes. SW-0004 finds the maximum length of a subarray containing at most K negative values. A count over a sign-balance predicate is not a maximum-length bound. |
+| `ARR-0094` vs `HSH-0039` | **DISTINCT predicate** | ARR-0094 compares counts of positive and negative values; HSH-0039 requires equal counts of three designated non-negative symbols. |
+| `ARR-0100` vs `TP-0015` | **DISTINCT / ARR contract blocked** | TP-0015 sorts a three-value domain (0,1,2) into non-decreasing order. ARR-0100 describes an alternating low/high arrangement and may have a feasibility/tie contract; it does not state the pattern precisely enough to adjudicate more narrowly. Do not infer a wiggle-sort contract from the title alone. |
+
+### Review boundary and completion status
+
+Pass 13 completes the review of the remaining previously unadjudicated Arrays candidates. Earlier reviewed clusters ARR-0082–0087 and ARR-0095–0099 retain their prior pass-3/pass-4 dispositions and were not re-adjudicated here. The Arrays 1–100 inventory has now been traversed across passes 1–13, with blocked items explicitly preserved rather than guessed.
+
+No candidate content was changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next global-audit continuation
+
+The Arrays inventory is exhausted for this 100-record batch. Continue the global audit by selecting the next unreviewed topic cluster with meaningful cross-topic overlap, using the existing question-bank directory inventory and the adjudication log to avoid repeating prior comparisons. Keep all unresolved content-owner decisions blocked.
