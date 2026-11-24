@@ -646,3 +646,20 @@ Next: continue remaining Two Pointers vs Sliding Window/Hashing/Sorting clusters
 - Earlier Two Pointers comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: continue remaining Two Pointers/Strings/Sliding Window overlaps, then select another topic cluster.
+
+
+## Duplicate adjudication pass 18 — Sliding Window cross-topic overlap (2026-11-25)
+
+- SW-0011/STR-0022: duplicate candidate; longest uniform substring after at most K replacements (uppercase vs lowercase alphabet).
+- SW-0016/STR-0019: duplicate candidate; shortest window containing pattern multiset. Recommend STR-0019 canonical if one record.
+- SW-0017/STR-0012: related output variant (indices vs count); SW-0018/STR-0012 is a boolean specialization of the count.
+- SW-0025/HSH-0016: binary-array exact-sum subarray counting is a specialization of general signed exact-sum counting; owner decision on technique-specific retention.
+- SW-0023/SW-0040: inclusive-range grouping generalizes threshold <=K grouping.
+- SW-0032/SW-0040: all-ones grouping in binary arrays is the [1,1] range special case.
+- SW-0034/SW-0035: sum-in-range counting generalizes sum-at-most-K counting on non-negative arrays.
+- SW-0021/SW-0039 are complementary <K vs >=K predicates, not duplicates.
+- SW-0020/SW-0038 differ by all widths vs fixed-width windows.
+- SW-0019/STR-0021 are related array/string at-most-two/K-distinct variants.
+- No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: SW-0024, SW-0026–0030, SW-0036–0037 against remaining topic records.
