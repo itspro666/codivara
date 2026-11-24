@@ -575,3 +575,18 @@ Next: continue at ARR-0070 onward, comparing only new clusters and preserving al
 - No exact duplicate found among ARR-0070–0080 in the inspected comparators. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: ARR-0081 and ARR-0088–0094, then ARR-0100, skipping previously reviewed clusters.
+
+
+## Duplicate adjudication pass 13 — remaining Arrays candidates (2026-11-25)
+
+- ARR-0081 is distinct from SW-0001 (minimum fixed-window sum vs count of target-sum windows).
+- ARR-0088 is distinct from HSH-0039 (equal counts of two designated values vs three-symbol equality).
+- ARR-0089 is distinct from ARR-0008 because it permits circular wraparound; ARR-0090 is its opposite minimum objective.
+- ARR-0091 is distinct from ARR-0008 because it permits one deletion; ARR-0092 selects two non-overlapping segments rather than one.
+- ARR-0093 remains blocked because its three-part optimization objective is not stated.
+- ARR-0094 is distinct from SW-0004 and HSH-0039 (positive-vs-negative count predicate differs from at-most-K negatives and three-symbol equal counts).
+- ARR-0100 vs TP-0015 is distinct at the described level (alternating low/high arrangement vs sorting a 0/1/2 domain); ARR-0100's exact pattern/feasibility contract remains blocked.
+- Pass 13 completes traversal of the remaining unreviewed Arrays records. Previously adjudicated ARR-0082–0087 and ARR-0095–0099 were not repeated.
+- No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: continue global audit with the next unreviewed topic cluster, preserving the existing ledger and blocked decisions.
