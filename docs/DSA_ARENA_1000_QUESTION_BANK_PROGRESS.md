@@ -490,3 +490,12 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Found an explanation inconsistency in the first public example of `SW-0005` (output 3, explanation says 2); logged it without modifying content.
 - Arrays `ARR-0082`–`0087` are still generic placeholders. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, DB, or judge changes.
 - **Next start point:** fixed-width/bounded-window comparisons: `ARR-0095` vs `SW-0005`; `ARR-0096` vs `SW-0006` / `HEAP-0015`; `ARR-0097` vs `SW-0007` / `HEAP-0015`. Then swap/grouping cluster.
+
+
+## Duplicate adjudication pass 4 — fixed-window / sorting / grouping (2026-11-25)
+
+- Completed full-record comparison of Arrays `ARR-0095`–`0099` against Sliding Window, Heap, and Sorting comparators.
+- Duplicate candidates: `ARR-0095` / `SW-0005`; `ARR-0096` / `SW-0006` and `HEAP-0015`; `ARR-0097` / `SW-0007`; `ARR-0099` / `SRT-0015`.
+- `ARR-0098` remains BLOCKED because its target predicate and swap semantics are unspecified. HEAP-0015 is algorithm-specific restatement of fixed-window maximum with non-executable solution notes and placeholder hidden tests.
+- No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database, or judge changes.
+- **Next start point:** inspect `SW-0023`, `SW-0032`, `TP-0025`, and `TP-0026` against `ARR-0098` for target predicates, swap semantics, and required output. Do not repeat `ARR-0099` / `SRT-0015`.
