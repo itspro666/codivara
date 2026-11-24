@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 845 |
+| Structured candidate records authored | 865 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,8 +24,9 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Bit Manipulation drafts | 30 / 30 |
+| Intervals drafts | 20 / 20 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred four packs | 4,225 |
+| Defined test cases per language across all one hundred six packs | 4,325 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -389,5 +390,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Stage allocation: 8 FOUNDATION, 15 INTERMEDIATE, 7 ADVANCED. Interview focus allocation: 10 CORE, 14 COMMON, 6 ADVANCED. Each candidate uses learningPath sequencePriority 1/2/3 according to FOUNDATION/INTERMEDIATE/ADVANCED.
 - Current inventory: **845 / 1,030 candidate records** across **104 packs**. Five testcase-definition placeholders per candidate yield **4,225 declared slots per language**, not concrete executable or verified tests.
 - **Not acceptance-ready:** These are structured authoring placeholders. Exact contracts, concrete examples and constraints, complete proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Integer width, signedness, shift behavior, and language-specific semantics require particular care.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Intervals candidate inventory — 2026-11-25
+
+- Added 20 structured interval-topic candidate placeholders, IDs `CDA-INT-0001`–`CDA-INT-0020`, across two packs: `original-intervals-batch-001.json` and `original-intervals-batch-002.json`.
+- Candidate coverage spans endpoint conventions, sorting and overlap detection, merging/insertion/intersection, resource allocation, shared availability, coverage measurement, overlap connectivity, sweep-line concurrency, weighted compatibility, offline coverage queries, and dynamic range maintenance.
+- Searched the branch for the expected interval lesson/exercise files; those paths are absent, and the question-bank directory contains no existing interval-named packs. Therefore no direct interval exercise contracts could be compared in this pass; global semantic duplicate review remains pending, including overlaps with Greedy and Sorting candidates.
+- Stage allocation: 6 FOUNDATION, 10 INTERMEDIATE, 4 ADVANCED. Interview focus allocation: 7 CORE, 9 COMMON, 4 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
+- Current inventory: **865 / 1,030 candidate records** across **106 packs**. Five testcase-definition placeholders per candidate yield **4,325 declared slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured authoring placeholders. Exact interval endpoint/input-output contracts, concrete examples and constraints, proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Endpoint-touching semantics, coordinate compression, overflow, and event ordering need particular scrutiny.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
