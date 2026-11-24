@@ -436,3 +436,24 @@ No candidate records were changed, deleted, merged, accepted, or published. No v
 ### Next continuation
 
 Continue with Two Pointers cross-topic overlaps not yet recorded, especially stable zero movement and sorted/unsorted multiset intersections. Preserve prior decisions and avoid re-reviewing the completed Arrays and Heap/Sorting clusters.
+
+
+## Duplicate adjudication pass 16 — Two Pointers cross-topic overlap (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0019` vs `TP-0002` | **DUPLICATE candidate** | Both move every zero to the end while preserving the relative order of all non-zero values. TP-0002 explicitly requires in-place rearrangement and O(1) auxiliary space; ARR-0019's statement describes the same stable output but remains a placeholder. Recommend TP-0002 canonical, subject to human approval. |
+| `ARR-0041` vs `HSH-0026` | **DUPLICATE candidate / ARR blocked** | Both describe multiset intersection of two integer arrays with multiplicity equal to the minimum frequency. HSH-0026 fully specifies ascending output; ARR-0041 is an unfinished placeholder. Recommend HSH-0026 canonical if ARR-0041 does not add a distinct contract. |
+| `TP-0007` vs `HSH-0026` | **SPECIALIZATION / duplicate candidate** | Both compute the same two-array multiset intersection and output sorted common values with minimum multiplicities. TP-0007 requires both arrays already sorted and uses a linear two-pointer scan; HSH-0026 accepts arbitrary arrays and sorts the result. Sorted input is a restricted domain of HSH-0026; the two-pointer approach can be retained as an alternative solution or a deliberate topic-specific specialization, but algorithm choice alone does not establish a different problem. |
+| `TP-0030` vs `TP-0007` / `HSH-0026` | **DISTINCT extension** | TP-0030 computes multiset intersection across three sorted arrays, taking the minimum of three frequencies. The number of input collections and multiplicity condition differ from the two-array tasks. |
+| `TP-0024` vs `ARR-0045` / `SRT-0007` | **DISTINCT domain** | TP-0024 chooses one value from each of two sorted arrays to minimize cross-array absolute difference. ARR-0045/SRT-0007 choose two values from a single array. |
+| `TP-0029` vs `HSH-0022` | **DISTINCT input/output contract** | TP-0029 returns YES/NO for existence of a target-sum pair in a sorted rotated array. HSH-0022 counts all target-sum index pairs in an arbitrary array. Existence versus count and rotated-sorted versus unrestricted input differ. |
+| `TP-0018` vs `HSH-0020` | **DISTINCT predicate** | TP-0018 counts pairs with absolute difference at most K in a sorted array; HSH-0020 counts pairs with absolute difference exactly K in an arbitrary array. Inequality versus equality changes the set being counted. |
+
+### Review boundary
+
+Earlier Two Pointers comparisons (TP-0016/ARR-0021, TP-0019/ARR-0045, TP-0023/HEAP-0019) were not repeated. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue the remaining Two Pointers clusters and compare them with Sliding Window, Hashing, and Sorting records where the objective/output contracts are genuinely close. Preserve all earlier decisions.
