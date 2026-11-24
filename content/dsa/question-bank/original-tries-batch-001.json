@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-tries-0001",
+  "title": "Codivara Original DSA Questions — Tries Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored trie candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "tries",
+    "targetInPolicy": 20,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-TRIE-0001",
+      "slug": "insert-and-search-words-with-a-trie",
+      "title": "Insert and Search Words with a Trie",
+      "topic": "tries",
+      "difficulty": "EASY",
+      "statement": "Develop an original problem for **Insert and Search Words with a Trie**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central insert and search words with a trie operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Insert and Search Words with a Trie. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "foundation",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0002",
+      "slug": "mark-complete-words-and-shared-prefixes",
+      "title": "Mark Complete Words and Shared Prefixes",
+      "topic": "tries",
+      "difficulty": "EASY",
+      "statement": "Develop an original problem for **Mark Complete Words and Shared Prefixes**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central mark complete words and shared prefixes operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Mark Complete Words and Shared Prefixes. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "foundation",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0003",
+      "slug": "delete-a-word-without-breaking-shared-prefixes",
+      "title": "Delete a Word without Breaking Shared Prefixes",
+      "topic": "tries",
+      "difficulty": "EASY",
+      "statement": "Develop an original problem for **Delete a Word without Breaking Shared Prefixes**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central delete a word without breaking shared prefixes operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Delete a Word without Breaking Shared Prefixes. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "foundation",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0004",
+      "slug": "count-words-passing-through-each-trie-node",
+      "title": "Count Words Passing Through Each Trie Node",
+      "topic": "tries",
+      "difficulty": "EASY",
+      "statement": "Develop an original problem for **Count Words Passing Through Each Trie Node**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central count words passing through each trie node operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Count Words Passing Through Each Trie Node. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "foundation",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0005",
+      "slug": "find-the-longest-stored-word-built-one-character-at-a-time",
+      "title": "Find the Longest Stored Word Built One Character at a Time",
+      "topic": "tries",
+      "difficulty": "EASY",
+      "statement": "Develop an original problem for **Find the Longest Stored Word Built One Character at a Time**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central find the longest stored word built one character at a time operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Find the Longest Stored Word Built One Character at a Time. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "foundation",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0006",
+      "slug": "list-all-dictionary-words-with-a-given-prefix",
+      "title": "List All Dictionary Words with a Given Prefix",
+      "topic": "tries",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original problem for **List All Dictionary Words with a Given Prefix**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central list all dictionary words with a given prefix operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for List All Dictionary Words with a Given Prefix. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "intermediate",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0007",
+      "slug": "return-the-top-k-frequent-words-with-a-shared-prefix",
+      "title": "Return the Top K Frequent Words with a Shared Prefix",
+      "topic": "tries",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original problem for **Return the Top K Frequent Words with a Shared Prefix**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central return the top k frequent words with a shared prefix operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Return the Top K Frequent Words with a Shared Prefix. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "intermediate",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0008",
+      "slug": "implement-wildcard-character-search-in-a-trie",
+      "title": "Implement Wildcard Character Search in a Trie",
+      "topic": "tries",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original problem for **Implement Wildcard Character Search in a Trie**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central implement wildcard character search in a trie operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Implement Wildcard Character Search in a Trie. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "intermediate",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0009",
+      "slug": "support-word-search-with-one-editable-character",
+      "title": "Support Word Search with One Editable Character",
+      "topic": "tries",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original problem for **Support Word Search with One Editable Character**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central support word search with one editable character operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Support Word Search with One Editable Character. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "intermediate",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    },
+    {
+      "id": "CDA-TRIE-0010",
+      "slug": "find-the-longest-common-prefix-across-a-word-set",
+      "title": "Find the Longest Common Prefix across a Word Set",
+      "topic": "tries",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original problem for **Find the Longest Common Prefix across a Word Set**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
+      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
+      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "constraints": [
+        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
+        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending finalized operation contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the central find the longest common prefix across a word set operation and show how trie paths or terminal/count metadata encode the answer."
+        },
+        {
+          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+        }
+      ],
+      "hints": [
+        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
+        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+      ],
+      "editorial": "Editorial placeholder for Find the Longest Common Prefix across a Word Set. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "complexity": {
+        "time": "Pending final trie variant and key/operation bounds.",
+        "space": "Pending node layout, branching factor, and stored-key limits."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and trie node representation */ }",
+        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
+        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public trie testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete shared-prefix or boundary testcase pending statement.",
+          "output": "Expected output pending reference solution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum key length / operation count / bit-width stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "tries",
+        "prefix-tree",
+        "intermediate",
+        "string-or-bitwise-indexing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "trie-invariants",
+          "prefix-or-bitwise-search",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+      }
+    }
+  ]
+}
