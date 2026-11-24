@@ -607,7 +607,7 @@
         {
           "kind": "HIDDEN",
           "input": "3 1 2\n3 1 2",
-          "output": "2"
+          "output": "1"
         }
       ],
       "tags": [
