@@ -385,3 +385,25 @@ No candidate content was changed, deleted, merged, accepted, or published. No va
 ### Next global-audit continuation
 
 The Arrays inventory is exhausted for this 100-record batch. Continue the global audit by selecting the next unreviewed topic cluster with meaningful cross-topic overlap, using the existing question-bank directory inventory and the adjudication log to avoid repeating prior comparisons. Keep all unresolved content-owner decisions blocked.
+
+
+## Duplicate adjudication pass 14 — Heap, Sorting, Binary Search, and Two Pointers (2026-11-25)
+
+### Full-contract comparisons
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `SRT-0017` vs `HEAP-0009` | **DUPLICATE candidate** | Both sort a k-nearly-sorted array under the same displacement guarantee, return the fully sorted sequence, and use a min-heap of at most k+1 values. No material difference in input domain, objective, or output. Recommend SRT-0017 canonical because it has the more complete input/output contract, examples, and correctness explanation; retain one implementation strategy with the canonical record. |
+| `BS-0025` vs `HEAP-0018` | **DUPLICATE candidate** | Both select the k-th smallest entry, counting duplicates, from a matrix whose rows and columns are non-decreasing. The heap and value-binary-search methods are alternative algorithms for the same input/output contract, not separate questions. Recommend BS-0025 canonical because its contract and complexity analysis are more fully specified; consider documenting the heap method as an alternative solution rather than a second problem. |
+| `BS-0040` vs `HEAP-0034` | **DUPLICATE candidate** | Both ask for the k-th smallest absolute difference among all index pairs i<j, counting equal pair distances separately. The records even describe the same sort + binary-search + two-pointer counting method. Recommend BS-0040 canonical; HEAP-0034's heap-topic placement does not create a different problem. |
+| `HEAP-0010` vs `HEAP-0030` | **GENERALIZATION / specialization overlap** | HEAP-0010 merges two shortest ropes at each step; HEAP-0030 merges exactly d files at a time and explicitly includes d=2. The latter generalizes the binary-arity case, with extra d-ary padding rules. Content owners should decide whether to retain the binary classic as a foundational specialization or retain only the generalized d-ary problem with a d=2 example. |
+| `HEAP-0019` vs `TP-0023` | **RELATED / likely generalization overlap** | Both minimize the value range covering one selected value from each sorted source. HEAP-0019 handles k sorted lists and outputs range endpoints, tie-breaking by smaller left endpoint. TP-0023 is fixed to three arrays and outputs the selected triple, tie-breaking lexicographically. The objective is closely related and one is a k-source generalization, but output and tie contracts are not identical; owner review is required before classifying as duplicate. |
+| `HEAP-0028` vs `HEAP-0035` | **RELATED pattern, distinct record contract** | Both perform k-way merging of sorted sources with one current item per source in a min-heap. HEAP-0028 merges sorted value runs; HEAP-0035 merges timestamp/payload events and defines deterministic source/position tie-breaking. This is a shared algorithmic pattern with different record domains and ordering semantics, not an exact duplicate. |
+
+### Review boundary
+
+Other heap/sorting comparisons previously adjudicated (HEAP-0008/ARR-0051, HEAP-0012/ARR-0054, HEAP-0015/SW-0006, HEAP-0023/ARR-0055, SRT-0012/ARR-0055, SRT-0015/ARR-0099, SRT-0016/ARR-0052) were not repeated. No candidate content was changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue the global audit with remaining Sorting/Heap/Binary Search clusters not covered above. Keep algorithm-only alternatives under one canonical problem where input/output semantics match; preserve generalizations and topic-specific specializations as blocked owner decisions when their educational value is not yet settled.
