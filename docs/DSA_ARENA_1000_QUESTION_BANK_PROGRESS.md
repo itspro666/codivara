@@ -309,3 +309,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - All 90 remain `USER_OWNED`, `DRAFT`, and `NOT_PUBLISHED`. Semantic duplicate, rights, editorial, reference-solution, and testcase execution review remain pending.
 - No pack validator, compiler, or testcase runner was invoked, per the user's instruction. Do not treat these drafts as accepted or publishable until the outstanding human review and execution gates are completed.
 - Next topic: **Binary Search Trees (0/35)**.
+
+
+## Latest increment — Binary Search Trees authored (2026-11-24)
+
+- Completed the Binary Search Trees allocation with **35 original draft candidates**, IDs `CDA-BST-0001`–`CDA-BST-0035`, across four packs: `original-binary-search-trees-batch-001.json` through `batch-004.json`.
+- Reviewed the existing BST exercises (strict validation and kth-smallest), lesson, interview notes, and Java/Python/C++/JavaScript operation examples before authoring. The existing validate-BST and kth-smallest exercises were intentionally not duplicated as new question-bank items.
+- Coverage includes strict search and insertion, minimum/maximum, floor/ceiling, predecessor/successor, BST LCA, pruned range sum/count/report, closest key, deletion, second-largest, lazy inorder iterator, two-sum and difference queries, minimum key gap, subtree-size rank, comparing key sets, preorder/postorder construction and preorder validation, balanced construction and rebalancing, range trimming, swapped-key recovery, greater-sum transformation, sorted-list construction, Catalan counting/generation, split/join, merging, cross-tree pair search, k-closest keys, and set intersection.
+- Learning-stage distribution: **6 FOUNDATION, 22 INTERMEDIATE, 7 ADVANCED**. Interview priority: **15 CORE, 17 COMMON, 3 ADVANCED**. CORE and COMMON exceed the separate topic coverage floors.
+- All 35 records have two examples, five testcase-definition slots, constraints, hints, editorial, complexity, starter-code contracts, Java/Python/C++/JavaScript reference-code fields, `learningPath`, and `interviewFocus`. Examples and testcase expectations received manual authoring corrections during review, including BST LCA, swapped-key recovery, greater-sum output, and unique-tree encodings.
+- Explicit assumptions are documented for strict distinct-key BSTs, augmented subtree sizes in rank queries, the disjoint key-range precondition for join, and the small n limit for generating all unique BSTs. Some references remain method-level snippets rather than complete judge programs and still require full editorial review.
+- Current overall draft total: **535 / 1,030** across **72 packs**, with **2,675 authored testcase-definition slots per language**. These are authored draft definitions, not verified execution results.
+- All 35 remain `USER_OWNED`, `DRAFT`, and `NOT_PUBLISHED`. Semantic duplicate, rights, editorial, reference-solution, and testcase execution review remain pending.
+- No structural validators, compilers, or testcase runners were invoked, per the user's instruction. Do not treat these drafts as accepted or publication-ready.
+- Next topic: **Heaps and Priority Queues (0/35)**.
