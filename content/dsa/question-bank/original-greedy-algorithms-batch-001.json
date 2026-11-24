@@ -56,8 +56,8 @@
       ],
       "editorial": "Sort jobs by nondecreasing deadline (earliest-deadline-first). For any schedule with an inversion, swapping adjacent jobs whose deadlines are reversed cannot increase the maximum lateness; repeatedly removing inversions yields deadline order.",
       "complexity": {
-        "time": "O",
-        "space": "("
+        "time": "O(n log n)",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -105,7 +105,7 @@
         "o(n)"
       ],
       "interviewFocus": {
-        "tier": 2,
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -124,10 +124,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "O(n)",
-        "sequencePriority": "INTERMEDIATE",
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
       }
     },
     {
