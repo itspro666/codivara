@@ -471,3 +471,12 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - High-confidence duplicate candidates include ARR-0044/HSH-0005, ARR-0041/HSH-0026, ARR-0045/SRT-0007, STR-0068/GRD-0014, STR-0042/TP-0031, STR-0043/TP-0032, STR-0054/SQ-0023/RB-0046, STR-0065/RB-0049, and STR-0066/SQ-0021. See log for rationale and canonical recommendations.
 - No candidate was deleted, merged, or accepted. Generic placeholder contracts block definitive adjudication for many new records. No validators, compilers, or testcase runners were invoked.
 - **Next agent must resume from Section 6 of the adjudication log**, beginning with ARR-0035/HSH-0012, ARR-0038/HSH-0008, ARR-0040/HSH-0006, ARR-0054/HEAP-0012, and ARR-0055/SRT-0012. Do not repeat the initial inventory or the comparisons already logged.
+
+
+## Duplicate adjudication pass 2 — Arrays / Hashing / Heap / Sorting (2026-11-25)
+
+- Completed full-record comparison for the first five continuation clusters: majority value, most-frequent value, distinct intersection, Top-K frequent values, and frequency ordering.
+- Dispositions: one duplicate candidate (`ARR-0035` / `HSH-0012`); one blocked tie-contract comparison (`ARR-0038` / `HSH-0008`); one distinct output contract (`ARR-0040` returns values vs `HSH-0006` returns a count); and two blocked/likely overlaps (`ARR-0054` / `HEAP-0012`, `ARR-0055` / `SRT-0012`). Full rationale is in `docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md` Section 7.
+- The inspected Arrays candidates are generic placeholders; Heap Top-K has non-executable solution notes and placeholder hidden tests. Hashing and Sorting comparators have concrete contracts and implementation/test definitions.
+- No candidates were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, or database changes were performed.
+- **Next start point:** continue with subarray/prefix-sum and sliding-window clusters (`ARR-0082`–`0087` vs the Hashing/Sliding Window IDs recorded in the duplicate-adjudication log and parent audit). Do not repeat the five completed comparisons or regenerate/recount the 1,030-candidate inventory.
