@@ -328,3 +328,32 @@ No additional exact duplicate was established in ARR-0061–0069 from the inspec
 ### Next continuation
 
 Continue with ARR-0070 onward and inspect the next unreviewed Arrays clusters against the relevant topic records. Preserve the pass 1–11 decisions and do not repeat the completed run-length, parity, frequency, order-statistic, or segment/rank comparisons.
+
+
+## Duplicate adjudication pass 12 — updates, difference transforms, aggregates, products, and fixed windows (2026-11-25)
+
+### ARR-0070–0080 review
+
+| Candidate / comparator | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0070` vs `HSH-0028` | **DISTINCT** | ARR-0070 applies indexed point assignments to an array and returns the final array. HSH-0028 updates a multiset's value frequencies and supports COUNT/DISTINCT queries; its state and output contract are different. |
+| `ARR-0070` vs `ARR-0071` | **DISTINCT operations** | Point assignment replaces one indexed value; ARR-0071 applies offline inclusive range increments. Their update semantics and required processing structures differ. |
+| `ARR-0071` vs `ARR-0072` / `ARR-0073` | **DISTINCT transforms** | ARR-0071 applies range-add operations and reconstructs the final values; ARR-0072 reconstructs a sequence from its first value and adjacent differences; ARR-0073 computes adjacent differences from an existing sequence. The latter two are inverse transforms, while ARR-0071 is an offline range-update task. |
+| `ARR-0072` vs `ARR-0073` | **INVERSE / RELATED, not duplicate** | One reconstructs values from a starting value and differences; the other computes next-minus-current differences. Their input and output are inverse representations. |
+| `ARR-0074` vs `BIT-0019` | **DISTINCT output contract** | ARR-0074 returns every prefix XOR value. BIT-0019 answers requested range-XOR queries; a prefix-XOR array may support that task, but the query processing/output objective is different. |
+| `ARR-0074` vs `HSH-0024` / `HSH-0046` | **DISTINCT** | HSH-0024 counts subarrays with a target XOR; HSH-0046 counts index pairs with a target XOR. ARR-0074 emits prefix aggregates rather than counting qualifying ranges or pairs. |
+| `ARR-0075` vs `ARR-0076` | **DISTINCT directional aggregates** | ARR-0075 emits suffix minimums (minimum at or after each index); ARR-0076 emits prefix maximums (maximum up to and including each index). They differ in both direction and aggregate. |
+| `ARR-0077` vs `ARR-0078` / `ARR-0079` | **DISTINCT** | ARR-0077 returns one product per position, excluding that position's value. ARR-0078 and ARR-0079 optimize the product of a contiguous subarray; their outputs and optimization domains differ. |
+| `ARR-0078` vs `ARR-0079` | **DISTINCT opposite objectives** | Maximum contiguous-subarray product versus minimum contiguous-subarray product. |
+| `ARR-0080` vs `SW-0001` | **DISTINCT objective** | ARR-0080 asks for the maximum sum among fixed-width contiguous windows; SW-0001 counts fixed-width windows whose sum equals a supplied target. |
+| `ARR-0080` vs `SW-0031` | **DISTINCT domain** | ARR-0080 describes ordinary linear windows; SW-0031 explicitly uses circular windows that may wrap around the array. |
+
+No exact duplicate was identified among ARR-0070–0080 in the inspected update, transform, bitwise, hashing, and sliding-window comparators. The ARR candidates remain generic placeholders and are not acceptance-ready.
+
+### Review boundary
+
+No candidate content was changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue with the not-yet-adjudicated Arrays records after ARR-0080, skipping clusters already covered in earlier passes (ARR-0082–0087 and ARR-0095–0099). In particular inspect ARR-0081 and ARR-0088–0094, then ARR-0100, against the relevant Hashing, Sliding Window, Sorting, and Two Pointers candidates. Preserve all prior decisions and avoid repeating passes 1–12.
