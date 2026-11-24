@@ -480,3 +480,13 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - The inspected Arrays candidates are generic placeholders; Heap Top-K has non-executable solution notes and placeholder hidden tests. Hashing and Sorting comparators have concrete contracts and implementation/test definitions.
 - No candidates were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, or database changes were performed.
 - **Next start point:** continue with subarray/prefix-sum and sliding-window clusters (`ARR-0082`–`0087` vs the Hashing/Sliding Window IDs recorded in the duplicate-adjudication log and parent audit). Do not repeat the five completed comparisons or regenerate/recount the 1,030-candidate inventory.
+
+
+## Duplicate adjudication pass 3 — subarray / prefix-sum / sliding-window (2026-11-25)
+
+- Completed full-record review of Arrays `ARR-0082`–`0087` against Hashing and Sliding Window comparators.
+- Four duplicate candidates: `ARR-0082` / `HSH-0016`; `ARR-0084` / `HSH-0017`; `ARR-0086` / `HSH-0018`; `ARR-0087` / `HSH-0023`.
+- `ARR-0083` remains blocked pending a witness-output contract; `ARR-0085` is distinct from positive-only `SW-0008` if its signed-value scope is retained. Exact-sum binary counting and equal-zero/one maximum-length are distinct objectives.
+- Found an explanation inconsistency in the first public example of `SW-0005` (output 3, explanation says 2); logged it without modifying content.
+- Arrays `ARR-0082`–`0087` are still generic placeholders. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, DB, or judge changes.
+- **Next start point:** fixed-width/bounded-window comparisons: `ARR-0095` vs `SW-0005`; `ARR-0096` vs `SW-0006` / `HEAP-0015`; `ARR-0097` vs `SW-0007` / `HEAP-0015`. Then swap/grouping cluster.
