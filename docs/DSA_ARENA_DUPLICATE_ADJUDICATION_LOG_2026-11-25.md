@@ -248,3 +248,40 @@ The row-wise sorted matrix (`BS-0023`), row-and-column sorted matrix (`BS-0025`)
 ### Next continuation
 
 Continue with parity/sign partition and frequency clusters, starting with ARR-0020/0021 and ARR-0060 against TP-0016 and the Sliding Window parity records; then ARR-0014/0037/0039 and ARR-0054/0055 against Hashing/Heap/Sorting. Do not repeat TP-0019 or the order-statistic comparisons above.
+
+
+## Duplicate adjudication pass 8 — parity and sign partition (2026-11-25)
+
+### Records compared
+
+Inspected Arrays `CDA-ARR-0020`, `CDA-ARR-0021`, and `CDA-ARR-0060`, Two Pointers `CDA-TP-0016`, and Sliding Window `CDA-SW-0015`, `CDA-SW-0020`, and `CDA-SW-0038`.
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0020` vs `TP-0016` | **DISTINCT predicate** | ARR-0020 partitions negative values before non-negative values; TP-0016 partitions even values before odd values. Sign and parity are independent classifications, including for negative even/odd integers. |
+| `ARR-0021` vs `TP-0016` | **BLOCKED / likely duplicate** | Both partition one integer array into even values followed by odd values. TP-0016 explicitly allows any relative order within each group and has a complete in-place two-pointer contract. ARR-0021 leaves stability unspecified and otherwise has generic I/O/examples/solutions/tests. If ARR-0021 does not define a materially stronger stable-partition requirement, it is a duplicate candidate; if it requires stable order, content owners must decide whether that is a distinct contract or a stricter variant. |
+| `ARR-0060` vs `SW-0015` | **DISTINCT objective** | ARR-0060 asks for the longest contiguous segment whose adjacent values alternate parity. SW-0015 maximizes window length subject to at most K odd values; it does not require adjacent parity alternation. |
+| `ARR-0060` vs `SW-0020` / `SW-0038` | **DISTINCT objective/output** | SW-0020 counts all subarrays containing exactly K odd values; SW-0038 counts fixed-width windows containing exactly K odd values. ARR-0060 returns a maximum alternating-parity segment, not a count of windows/subarrays by odd-count threshold. |
+
+No direct same-contract comparator was found for ARR-0020 among the inspected Two Pointers and Sliding Window candidates. ARR-0020, ARR-0021, and ARR-0060 remain generic placeholders; no candidate changes or acceptance decisions were made.
+
+## Duplicate adjudication pass 9 — frequency and ordering clusters (2026-11-25)
+
+### Findings
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0014` vs `HSH-0011` | **BLOCKED / possible overlap** | Both concern a value-frequency table. HSH-0011 prints only observed distinct values in ascending numeric order. ARR-0014 says the domain is explicitly bounded, which could require a row for every domain value including zero-frequency values. ARR-0014's input/output and examples are placeholders, so the inclusion of absent domain values cannot be determined. |
+| `ARR-0037` vs `HSH-0031` | **BLOCKED / generalization overlap** | ARR-0037 describes values with frequency greater than n/k for a specified fractional threshold; HSH-0031 returns values occurring more than n/3. If ARR-0037's k is a parameter and k=3 is allowed, HSH-0031 is a specialization. The ARR parameter grammar, strict threshold formula, output ordering, and examples remain undefined; finalize these before deciding whether to retain a generalized version or treat it as duplicate. |
+| `ARR-0039` vs `HSH-0008` | **DISTINCT objective** | ARR-0039 selects the least-frequent value; HSH-0008 selects the most-frequent value. Opposite optimization objectives are not duplicates. |
+| `ARR-0039` vs `HEAP-0023` / `SRT-0012` | **DISTINCT output contract** | HEAP-0023 and SRT-0012 order all values / distinct frequency rows; ARR-0039 selects one least-frequent value. |
+| `ARR-0054` vs `HEAP-0012` | **DUPLICATE candidate (reaffirmed)** | Top-K frequent values with smaller numeric value as frequency tie-break; adjudicated in pass 7. No new decision or repeated record inspection is implied here. |
+| `ARR-0055` vs `HEAP-0023` / `SRT-0012` | **BLOCKED** | Frequency direction, tie direction, whether output expands duplicates, and whether counts are printed remain unspecified; pass 7 records the full comparison. Do not repeat or infer a disposition. |
+
+### Review boundary
+
+All Arrays records referenced above remain generic/pending in their problem-specific I/O, examples, editorial, complexity, executable solutions, and concrete testcase payloads. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. No candidates were changed, deleted, merged, accepted, or published.
+
+### Next continuation
+
+Continue with the next unreviewed Arrays clusters, prioritizing run-length encoding/compression (`ARR-0057`–`0059`) against Strings and existing encoding exercises, then inspect `ARR-0061`–`0069` against relevant Arrays, Binary Search, Sorting, and related topic records. Preserve all earlier dispositions and do not repeat passes 1–9.
