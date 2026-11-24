@@ -46,8 +46,8 @@
         },
         {
           "input": "5\\n3 2 1 0 0",
-          "output": "YES",
-          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+          "output": "NO",
+          "explanation": "The first jump reaches index 3, but index 3 has no outgoing jump and the final index cannot be reached."
         }
       ],
       "hints": [
@@ -763,36 +763,36 @@
     },
     {
       "id": "CDA-GRD-0017",
-      "slug": "erase-minimum-overlapping-bookings",
-      "title": "Erase Minimum Overlapping Bookings",
+      "slug": "minimize-adjacent-swaps-to-balance-brackets",
+      "title": "Minimize Adjacent Swaps to Balance Brackets",
       "topic": "greedy-algorithms",
       "difficulty": "MEDIUM",
-      "statement": "Remove the fewest intervals so the remaining intervals are pairwise non-overlapping. Intervals are half-open [start,end), so touching endpoints are compatible.",
-      "input": "n then n start end pairs.",
-      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "statement": "A string contains equal numbers of '[' and ']'. One operation swaps any two positions. Find the minimum swaps needed to make every prefix contain at least as many '[' as ']' .",
+      "input": "A bracket string s.",
+      "output": "Print the result in the exact format defined by the contract.",
       "constraints": [
         "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
       ],
       "examples": [
         {
-          "input": "4\\n1 2\\n2 3\\n1 3\\n3 4",
+          "input": "][][[]]",
           "output": "1",
-          "explanation": "The complement is maximum-cardinality interval scheduling: keep earliest-finishing compatible intervals and count the rest as removals."
+          "explanation": "Swap the first closing bracket with a later opening bracket to obtain a valid prefix balance."
         },
         {
-          "input": "3\\n1 4\\n2 3\\n3 5",
+          "input": "[]][][",
           "output": "1",
-          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+          "explanation": "A single swap of the first offending close with a later open restores non-negative prefix balance."
         }
       ],
       "hints": [
         "Write down the feasibility invariant after each committed choice.",
         "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
       ],
-      "editorial": "The complement is maximum-cardinality interval scheduling: keep earliest-finishing compatible intervals and count the rest as removals.",
+      "editorial": "Scan the string while tracking balance and the next available opening bracket. Whenever a prefix balance becomes negative, swap the current closing bracket with the next opening bracket to its right; count the swaps and update the balance.",
       "complexity": {
-        "time": "O(n log n)",
-        "space": "O(n)"
+        "time": "O",
+        "space": "("
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -835,13 +835,12 @@
       ],
       "tags": [
         "greedy",
-        "exchange-argument",
-        "feasibility",
-        "intermediate",
-        "medium"
+        "optimization",
+        "proof",
+        "o(n)"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": 2,
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -860,10 +859,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "INTERMEDIATE",
-        "sequencePriority": 2,
+        "stage": "O(n)",
+        "sequencePriority": "INTERMEDIATE",
         "prerequisites": [],
-        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
       }
     },
     {
