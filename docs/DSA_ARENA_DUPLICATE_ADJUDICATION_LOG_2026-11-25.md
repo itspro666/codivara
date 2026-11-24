@@ -476,3 +476,28 @@ Previously logged TP-0002/ARR-0019, TP-0007/HSH-0026, TP-0016/ARR-0021, TP-0023/
 ### Next continuation
 
 Continue any remaining Two Pointers overlaps against the Strings, Sliding Window, Hashing, and Sorting inventories, then proceed to another topic cluster. Preserve all earlier dispositions.
+
+
+## Duplicate adjudication pass 18 — Sliding Window and Strings / Hashing overlap (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `SW-0011` vs `STR-0022` | **DUPLICATE candidate** | Both maximize the length of a contiguous string segment that can be made uniform using at most K replacements. SW-0011 uses uppercase English letters; STR-0022 uses lowercase English letters. The character-case restriction does not change the core task. Recommend retaining one canonical record and using a single explicit character model. |
+| `SW-0016` vs `STR-0019` | **DUPLICATE candidate** | Both return the shortest substring containing every pattern character with required multiplicity, choosing the leftmost among equal-length windows and returning -1 if impossible. The source/pattern names and topic placement differ, but the contracts are semantically the same. Recommend STR-0019 canonical due its complete pattern-focused statement and concrete examples; SW-0016 can be an alternate topic placement/solution if approved. |
+| `SW-0017` vs `STR-0012` | **RELATED output variant** | Both identify all fixed-length windows that are anagrams of a pattern. SW-0017 returns every matching start index; STR-0012 returns only the count. The count is derivable from the index list, but the output contract differs. Decide whether to keep both as index-reporting versus counting variants. |
+| `SW-0018` vs `STR-0012` | **RELATED boolean specialization** | SW-0018 asks only whether at least one anagram window exists; STR-0012 counts all matching windows. YES/NO is derivable from whether the count is positive, so this is a narrower output variant rather than a distinct matching predicate. |
+| `SW-0025` vs `HSH-0016` | **SPECIALIZATION / likely duplicate overlap** | Both count non-empty contiguous subarrays with a specified exact sum. SW-0025 restricts values to {0,1} and non-negative target; HSH-0016 supports arbitrary signed values. The binary case is a strict input-domain specialization and enables a sliding-window method, while the general task uses prefix-sum frequency counting. Owner decision: retain as a technique-specific specialization or consolidate as one problem with multiple solution approaches. |
+| `SW-0023` vs `SW-0040` | **GENERALIZATION / specialization overlap** | Both minimize arbitrary swaps to group a predicate-defined set into one contiguous block. SW-0023 groups values <=K; SW-0040 groups values in [L,R]. For a given array, the <=K predicate is the [min(array),K] special case of the range predicate. Recommend SW-0040 as the more general contract if a single record is preferred; preserve SW-0023 only if the simpler threshold exercise is intentionally staged. |
+| `SW-0032` vs `SW-0040` | **SPECIALIZATION overlap** | Grouping all ones in a binary array is the [1,1] value-range special case of grouping all values in an inclusive range. SW-0040 generalizes the predicate; SW-0032 may be retained as a simpler binary-array lesson. |
+| `SW-0034` vs `SW-0035` | **GENERALIZATION / specialization overlap** | SW-0034 counts non-negative-array subarrays with sum <=K. SW-0035 counts sums in [L,R]. For non-negative values and L=0, SW-0035 reduces to SW-0034; more generally the range count can be expressed as F(R)-F(L-1). Recommend SW-0035 as the generalized contract if consolidation is desired. |
+| `SW-0021` vs `SW-0039` | **DISTINCT complementary predicates** | One counts positive-product subarrays with product <K; the other counts those with product >=K. These complementary partitions have different output predicates and threshold boundary semantics; do not call them duplicates. |
+| `SW-0020` vs `SW-0038` | **DISTINCT window domain** | SW-0020 counts all non-empty subarrays with exactly K odd values; SW-0038 counts only windows of one fixed width. |
+| `SW-0019` vs `STR-0021` | **RELATED domain specialization** | Both maximize a contiguous sequence with at most two/K distinct symbols. SW-0019 uses integer-array values and fixes K=2; STR-0021 uses lowercase characters and takes K as input. Related sliding-window pattern, but array/string domains and parameter/output contexts differ. |
+
+### Review boundary
+
+Previously adjudicated SW-0005/0006/0007 and ARR-0095/0096/0097, SW-0015/ARR-0060, SW-0020/ARR-related odd-count records, and SW-0031/ARR-0080 were not repeated. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Continue the remaining Sliding Window candidates against Arrays, Strings, Hashing, and Two Pointers, prioritizing SW-0024, SW-0026–0030, and SW-0036–0037 where no exact comparison has yet been logged. Preserve prior decisions.
