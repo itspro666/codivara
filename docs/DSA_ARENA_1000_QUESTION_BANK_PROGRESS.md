@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 715 |
+| Structured candidate records authored | 795 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,7 +24,7 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all ninety-one packs | 3,575 |
+| Defined test cases per language across all ninety-nine packs | 3,975 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -356,3 +356,14 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Candidate inventory count is now **715 / 1,030** across **91 packs**; Dynamic Programming has 100/100 candidate slots. Five testcase-definition slots per record are present as placeholders, so the tracker total is 3,575 declared slots per language, not 3,575 executable or verified tests.
 - **This is not 100 finalized questions.** These are explicitly marked structured authoring placeholders: concrete input/output contracts, meaningful examples, constraints, recurrence details, executable Java/Python/C++/JavaScript reference solutions, and concrete testcase input/output pairs remain to be authored and reviewed. Existing DP exercises for minimum coins and LCS were inspected and those exact tasks were excluded from the new candidate titles, but global semantic deduplication is still pending.
 - All records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No structural validators, compilers, or testcase runners were invoked, per the deferred-validation instruction. No correctness or execution claims are made. GitHub is temporary staging; GitLab remains authoritative until reconciliation.
+
+
+## Latest increment — Graphs candidate inventory (2026-11-25)
+
+- Added 80 original graph-topic candidate records, IDs `CDA-GRAPH-0001`–`CDA-GRAPH-0080`, across eight packs: `original-graphs-batch-001.json` through `original-graphs-batch-008.json`.
+- Candidate coverage spans graph representations, multi-source and grid traversal, bipartite checks, articulation points and bridges, strongly connected components, DAG path tasks, reachability, edge-reversal and constrained shortest paths, 0-1 BFS, connectivity, spanning trees, cuts/flows, matching, Euler/Hamiltonian tasks, tree queries, and offline connectivity.
+- Inspected the existing graph representation, BFS, DFS, shortest-path, topological-sort, and union-find lessons/exercises. The candidate set intentionally avoids directly restating the existing unweighted shortest-path, knight-move, component-count, directed-cycle, adjacency-list construction, Dijkstra, Bellman-Ford, course-schedule/topological-order, dynamic-connectivity, and redundant-connection exercise contracts. Global semantic duplicate review remains required.
+- Current inventory: **795 / 1,030 candidate records** across **99 packs**. Five testcase-definition placeholders per candidate increase the declared total to **3,975 slots per language**; these are not concrete executable tests or verified results.
+- **Not acceptance-ready:** Graphs records are structured authoring placeholders. Precise input/output contracts, concrete examples and constraints, algorithm-specific proofs and complexity, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Candidate labels are not finalized questions.
+- All eight packs remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub is temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
