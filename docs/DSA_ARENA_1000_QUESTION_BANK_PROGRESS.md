@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 890 |
+| Structured candidate records authored | 910 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -26,8 +26,9 @@
 | Bit Manipulation drafts | 30 / 30 |
 | Intervals drafts | 20 / 20 |
 | Math and Number Theory drafts | 25 / 25 |
+| Advanced Algorithms drafts | 20 / 20 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred nine packs | 4,450 |
+| Defined test cases per language across all one hundred eleven packs | 4,550 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -415,5 +416,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Stage allocation: 8 FOUNDATION, 11 INTERMEDIATE, 6 ADVANCED. Interview focus allocation: 8 CORE, 12 COMMON, 5 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
 - Current inventory: **890 / 1,030 candidate records** across **109 packs**. Five testcase-definition placeholders per candidate yield **4,450 declared slots per language**, not concrete executable or verified tests.
 - **Not acceptance-ready:** These are structured authoring placeholders. Exact mathematical input/output contracts, concrete examples and constraints, proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Overflow, arbitrary precision, modular preconditions, and existence/uniqueness cases need particular scrutiny.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Advanced Algorithms candidate inventory — 2026-11-25
+
+- Added 20 structured advanced-algorithm candidate placeholders, IDs `CDA-ADV-0001`–`CDA-ADV-0020`, across two packs: `original-advanced-algorithms-batch-001.json` and `original-advanced-algorithms-batch-002.json`.
+- Candidate coverage spans Fenwick and segment trees, Z-function and prefix automata, suffix automata/arrays, Mo's ordering, persistent range queries, lazy propagation, Li Chao trees, divide-and-conquer DP optimization, convex hull trick, implicit treaps, Aho-Corasick, heavy-light decomposition, centroid decomposition, NTT convolution, randomized treaps, and CDQ divide and conquer.
+- No dedicated advanced-algorithms lesson/exercise files or existing advanced-algorithms-named question-bank packs were present. Existing graph, trie, string, sorting, DP, and range-query-adjacent material creates potential overlap; global semantic deduplication remains pending and must compare against those topics before acceptance.
+- Stage allocation: 4 FOUNDATION, 10 INTERMEDIATE, 6 ADVANCED. Interview focus allocation: 7 CORE, 9 COMMON, 4 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
+- Current inventory: **910 / 1,030 candidate records** across **111 packs**. Five testcase-definition placeholders per candidate yield **4,550 declared slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured authoring placeholders. Exact task contracts, concrete examples and constraints, formal proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Algebraic assumptions, randomized guarantees, persistence semantics, numeric bounds, and complexity claims require careful scrutiny.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
