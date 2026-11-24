@@ -634,3 +634,15 @@ Next: Two Pointers cross-topic overlaps, starting with stable zero movement and 
 - Earlier TP comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: continue remaining Two Pointers vs Sliding Window/Hashing/Sorting clusters without repeating prior decisions.
+
+
+## Duplicate adjudication pass 17 — Two Pointers / Strings / Arrays (2026-11-25)
+
+- ARR-0062/TP-0033: duplicate candidate; both longest strict contiguous mountain. Recommend TP-0033 canonical.
+- TP-0031/STR-0042: duplicate candidate; reverse word order while preserving characters. STR whitespace contract remains unfinished; TP-0031 is the complete canonical candidate.
+- TP-0032/STR-0043: duplicate candidate; reverse characters within each word. STR separator/character contract remains unfinished; TP-0032 is the complete canonical candidate.
+- TP-0040/BS-0047: generalization overlap; BS-0047 allows unequal arrays and generalizes TP-0040's equal-length matching.
+- TP-0034/ARR-0047 are distinct (maximize index gap vs maximize value difference).
+- Earlier Two Pointers comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: continue remaining Two Pointers/Strings/Sliding Window overlaps, then select another topic cluster.
