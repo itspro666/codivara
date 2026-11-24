@@ -516,3 +516,16 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Inspected ARR-0045/0046, SRT-0007/0008, BS-0006, and TP-0024. ARR-0045/SRT-0007 is a duplicate candidate (recommend SRT-0007); ARR-0046/BS-0006 is a likely overlap blocked by ARR-0046's missing contract. TP-0024 is distinct (cross-array pair); SRT-0008 is distinct (sort all values by distance). TP-0019 was not located/inspected and remains open.
 - Full evidence and next steps are in Section 11 of docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md. Next: ARR-0051–0054 vs Heap/Sorting/Binary Search selection clusters.
 - No candidates changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, DB, or judge changes. GitLab authoritative; GitHub staging only; PR #3 stays draft/open/unmerged.
+
+
+## Duplicate adjudication pass 7 — selection and frequency candidates (2026-11-25)
+
+- Located and inspected TP-0019. Its minimum-absolute-pair-sum objective is distinct from ARR-0045/SRT-0007's minimum-absolute-pair-difference objective.
+- ARR-0051/HEAP-0008: blocked / likely duplicate (kth smallest; ARR rank and duplicate contract incomplete).
+- ARR-0052/SRT-0016: blocked / likely duplicate (kth largest; ARR rank and duplicate contract incomplete).
+- ARR-0053: distinct from streaming median HEAP-0016, row-wise matrix median BS-0024, and two-sorted-array median BS-0027.
+- ARR-0054/HEAP-0012: duplicate candidate (Top-K frequent values, same smaller-value tie-break); SRT-0012 is distinct because it emits all distinct frequency rows.
+- ARR-0055 vs HEAP-0023/SRT-0012: blocked until frequency direction, tie direction, and expanded-vs-distinct output are specified.
+- ARR-0056/SRT-0008: duplicate candidate (sort all values by absolute distance, then numeric value).
+- No records changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
