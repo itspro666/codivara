@@ -542,3 +542,22 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - ARR-0054/HEAP-0012 and ARR-0055/HEAP-0023/SRT-0012 retain pass-7 dispositions; no repeated decision.
 - No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
+
+
+## Duplicate adjudication passes 10–11 — run-length and array segment/rank clusters (2026-11-25)
+
+- ARR-0057/ARR-0058: duplicate candidate; same integer-array run-length encoding operation. ARR-0058 is the clearer proposed canonical title, pending human approval.
+- ARR-0058/STR-0014: cross-topic RLE specialization/semantic overlap; string characters with compact char-count output versus signed integer values with value-count pairs. Owner decision required; not identical I/O.
+- ARR-0059/STR-0054: related decoding pattern but distinct count-character versus integer value-count grammars; keep separate pending finalized validation/output contracts.
+- ARR-0061 differs from ARR-0004 (arithmetic progression segment vs strictly increasing run).
+- ARR-0062 differs from BS-0013 (longest bitonic segment vs peak index under whole-array strict-bitonic guarantee).
+- ARR-0063 differs from ARR-0004 (decreasing vs increasing run).
+- ARR-0064/ARR-0065: related/blocked pending endpoint policy and exact local-minimum predicate; count vs positions output.
+- ARR-0064 differs from ARR-0001 (valleys vs peaks); ARR-0065 is broader than ARR-0001 and returns indices rather than a count.
+- ARR-0066 differs from BS-0013 (validate arbitrary array vs guaranteed bitonic input).
+- ARR-0067 differs from BS-0013 (peak plateau boundaries vs strict peak index).
+- ARR-0068 differs from SRT-0006 (dense ranking vs competition ranking with gaps).
+- ARR-0069/ARR-0068 are related; coordinate compression adds the sorted unique dictionary to the rank representation. Confirm output contract before final decision.
+- No candidate records changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were run.
+
+Next: continue at ARR-0070 onward, comparing only new clusters and preserving all prior decisions.
