@@ -620,3 +620,17 @@ Next: continue remaining unreviewed Sorting/Heap/Binary Search clusters without 
 - No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: Two Pointers cross-topic overlaps, starting with stable zero movement and multiset intersections.
+
+
+## Duplicate adjudication pass 16 — Two Pointers cross-topic overlap (2026-11-25)
+
+- ARR-0019/TP-0002: duplicate candidate; stable move-zeroes-to-end contract. Recommend TP-0002 canonical.
+- ARR-0041/HSH-0026: duplicate candidate; same two-array multiset intersection; HSH-0026 has complete ascending output contract.
+- TP-0007/HSH-0026: same multiset-intersection objective; TP-0007 is sorted-input/two-pointer specialization, HSH-0026 handles arbitrary arrays. Consider retaining two-pointer as an alternative method or intentional specialization.
+- TP-0030 is a distinct three-array multiset intersection.
+- TP-0024 differs from ARR-0045/SRT-0007 because it selects across two arrays, not within one.
+- TP-0029 differs from HSH-0022 (existence in rotated-sorted array vs count in arbitrary array).
+- TP-0018 differs from HSH-0020 (absolute difference <=K vs exactly K).
+- Earlier TP comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: continue remaining Two Pointers vs Sliding Window/Hashing/Sorting clusters without repeating prior decisions.
