@@ -79,3 +79,28 @@ These records appear to express the same core problem, not merely the same algor
 6. Only after the overlap ledger is adjudicated should content-owner-approved duplicate retirement/merging and complete problem authoring begin. Keep changes additive and non-destructive unless separately authorized.
 
 **Next agent's first action:** inspect the six pack files needed for the first five clusters above, then append dispositions to this log. Do not regenerate the inventory table, recount the 1,030 candidates, or rerun already documented comparisons.
+
+
+## 7. Adjudication pass 2 — Arrays / Hashing / Heap / Sorting (2026-11-25)
+
+Inspected the complete JSON records for the first five continuation clusters across the relevant Arrays, Hashing, Heap, and Sorting packs. Compared statement, I/O, constraints, examples, editorial, complexity, language solution fields, and testcase definitions. No validators, compilers, or testcase runners were invoked.
+
+| Cluster | Disposition | Finding |
+|---|---|---|
+| `CDA-ARR-0035` vs `CDA-HSH-0012` | **DUPLICATE candidate** | Both seek a value occurring strictly more than half the array positions, or report none. The Arrays record is a generic placeholder; Hashing provides the concrete contract. Recommend `CDA-HSH-0012` as canonical, subject to content-owner approval. |
+| `CDA-ARR-0038` vs `CDA-HSH-0008` | **BLOCKED** | Both seek the most frequent value, but the Arrays record does not specify its tie rule or empty-input behavior. Hashing specifies smallest numeric value on ties and `NONE` for empty input. Finalize the Arrays contract before deciding whether it is identical or a deliberate variant. |
+| `CDA-ARR-0040` vs `CDA-HSH-0006` | **DISTINCT as currently scoped; Arrays remains blocked for acceptance** | Arrays says to return the common distinct values; Hashing asks only for the count of distinct common values. Different required outputs make these different problem contracts, even though the underlying set-intersection computation is related. Arrays output ordering and full I/O still need authoring. |
+| `CDA-ARR-0054` vs `CDA-HEAP-0012` | **BLOCKED / likely overlap** | Both are Top-K frequent values. Heap specifies k, descending frequency, ascending numeric tie-break, and an ordered result; Arrays has no finalized k input, output, tie rule, examples, or implementations. No evidence of a distinct contract yet. |
+| `CDA-ARR-0055` vs `CDA-SRT-0012` | **BLOCKED / related frequency-ordering tasks** | Both sort/order values by frequency with a value tie-break. Sorting explicitly emits each distinct value once with its frequency; Arrays does not define whether it emits all occurrences or distinct-value/count records. Resolve this output distinction before final disposition. |
+
+### Pack-quality observations from this pass
+
+- Arrays candidates `CDA-ARR-0035`, `0038`, `0040`, `0054`, and `0055` contain generic/pending contract fields, placeholder examples and testcase inputs/outputs, pending editorials/complexity, and pending four-language implementations. These are not usable tests or executable solutions.
+- `CDA-HSH-0012`, `CDA-HSH-0008`, and `CDA-HSH-0006` have concrete contracts, examples, four language implementations, and concrete test definitions.
+- `CDA-HEAP-0012` has a partially specified Top-K contract and examples, but its reference-solution fields are algorithm notes rather than executable implementations and its hidden tests are descriptive placeholders. It is not acceptance-ready.
+- `CDA-SRT-0012` has a concrete frequency-reporting contract, examples, four implementations, and concrete test definitions.
+- No candidate was deleted, rewritten, merged, accepted, or published. No database, migration, learner-visible table, judge, or runner setting was changed.
+
+### Next continuation point
+
+Continue with the remaining subarray/prefix-sum and sliding-window clusters from Section 2 of the parent global audit. Start with `CDA-ARR-0082`–`0087` against `CDA-HSH-0016`–`0018`, `CDA-HSH-0023`, and `CDA-SW-0025`; then compare fixed-width/bounded windows (`ARR-0095`–`0097`, `SW-0005`–`0008`, `HEAP-0015`) and swap/grouping clusters. Do not repeat the five comparisons in this section. Continue marking generic contracts BLOCKED and preserve the no-runner deferral.
