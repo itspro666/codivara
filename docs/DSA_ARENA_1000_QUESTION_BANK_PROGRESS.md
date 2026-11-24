@@ -11,8 +11,8 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 910 |
-| Arrays drafts | 10 / 100 |
+| Structured candidate records authored | 1,000 |
+| Arrays drafts | 100 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
 | Two Pointers drafts | 40 / 40 |
@@ -28,7 +28,7 @@
 | Math and Number Theory drafts | 25 / 25 |
 | Advanced Algorithms drafts | 20 / 20 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred eleven packs | 4,550 |
+| Defined test cases per language across all one hundred twenty packs | 5,000 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -428,5 +428,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Stage allocation: 4 FOUNDATION, 10 INTERMEDIATE, 6 ADVANCED. Interview focus allocation: 7 CORE, 9 COMMON, 4 ADVANCED. Every candidate uses learningPath sequencePriority 1/2/3 according to its stage.
 - Current inventory: **910 / 1,030 candidate records** across **111 packs**. Five testcase-definition placeholders per candidate yield **4,550 declared slots per language**, not concrete executable or verified tests.
 - **Not acceptance-ready:** These are structured authoring placeholders. Exact task contracts, concrete examples and constraints, formal proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Algebraic assumptions, randomized guarantees, persistence semantics, numeric bounds, and complexity claims require careful scrutiny.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Arrays candidate inventory completion — 2026-11-25
+
+- Added 90 additional structured candidate records, IDs `CDA-ARR-0011`–`CDA-ARR-0100`, across nine packs: `original-arrays-batch-002.json` through `original-arrays-batch-010.json`.
+- Candidate concepts span elementary traversal and transformations, in-place compaction/partitioning, frequency and set/multiset operations, order statistics, inversions, coordinate compression, difference arrays, prefix/suffix aggregates, subarray sums/products, circular segments, window extrema, swaps, and permutations.
+- Reviewed the Arrays lesson and both Arrays exercise files. The existing exercise contracts include finding a maximum and removing duplicates from sorted data; the first ten bank candidates were also reviewed. Direct repeats of those two exercise contracts and the ten existing bank titles were not intentionally added. However, many candidate concepts intentionally sit near other topic families (Prefix Sums, Sliding Window, Two Pointers, Sorting, Hashing, Binary Search); global semantic duplicate review remains mandatory.
+- Stage allocation for the 90 additions: 40 FOUNDATION, 35 INTERMEDIATE, 15 ADVANCED. Interview focus: 30 CORE, 42 COMMON, 18 ADVANCED. Learning sequence priorities use FOUNDATION=1, INTERMEDIATE=2, ADVANCED=3.
+- Arrays allocation is now **100 / 100**. Overall inventory: **1,000 / 1,030 candidate records** across **120 packs**. Five declared testcase slots per candidate yield **5,000 placeholder slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured candidate placeholders. Many task-specific input/output contracts, concrete examples and expected outputs, proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain incomplete. Candidate concepts must be refined and globally deduplicated before acceptance.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
