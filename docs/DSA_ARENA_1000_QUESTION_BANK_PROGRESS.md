@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Original question drafts authored | 365 |
+| Original question drafts authored | 535 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -24,7 +24,7 @@
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all fifty-four packs | 1,825 |
+| Defined test cases per language across all seventy-two packs | 2,675 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -83,6 +83,9 @@
 - `content/dsa/question-bank/original-recursion-backtracking-batch-004.json` — 10 grid and graph-search drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-recursion-backtracking-batch-005.json` — 10 recursive string-search and parsing drafts (50 testcase definitions per language).
 - `content/dsa/question-bank/original-recursion-backtracking-batch-006.json` — 10 advanced search and memoization drafts (50 testcase definitions per language).
+- `content/dsa/question-bank/original-stacks-queues-batch-001.json` through `original-stacks-queues-batch-005.json` — 45 Stacks and Queues drafts (225 testcase-definition slots per language).
+- `content/dsa/question-bank/original-trees-binary-trees-batch-001.json` through `original-trees-binary-trees-batch-009.json` — 90 Trees and Binary Trees drafts (450 testcase-definition slots per language).
+- `content/dsa/question-bank/original-binary-search-trees-batch-001.json` through `original-binary-search-trees-batch-004.json` — 35 Binary Search Trees drafts (175 testcase-definition slots per language).
 
 The Strings topic has 40 authored draft candidates against its 70-question planning allocation. Batch 004 adds questions on exact-K distinct substrings, minimum window subsequence, palindromic substring counting, string periods, next permutation, lexicographically smallest distinct-character subsequence, one-edit distance, arbitrary swaps to group a character, longest common contiguous substring, and adjacent-pair cancellation. Hashing batch 001 adds seven foundation problems covering distinct-value counting, duplicate detection, singleton-frequency counting, independent frequency queries, multiset equality, distinct set intersection, and first repeated value in scan order. Hashing batch 002 adds seven further foundation problems covering most-frequent value with a deterministic tie-break, equal-value pair counting, frequency thresholds, sorted frequency reporting, majority detection, distinct frequency validation, and even-frequency validation.
 
@@ -95,22 +98,26 @@ Per the user's current direction, structural validation, compilation, and testca
 1. Arrays — 10 / 100 drafted.
 2. Strings — 40 / 70 drafted.
 3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
-4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 0 / 45; Trees and Binary Trees — 0 / 90; Binary Search Trees — 0 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
+4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 45 / 45; Trees and Binary Trees — 90 / 90; Binary Search Trees — 35 / 35; Heaps and Priority Queues — 0 / 35; Greedy Algorithms — 0 / 45.
 5. Dynamic Programming — 0 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
 6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
 
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
 
 
+## Reconciled authoring checkpoint — 2026-11-25
+
+The tracker previously lagged behind the active authoring checkpoint. It is now reconciled to the existing 72-pack inventory and the latest draft counts: **535 / 1,030**. Completed topics include Stacks and Queues (45/45), Trees and Binary Trees (90/90), and Binary Search Trees (35/35). The next topic remains Heaps and Priority Queues (0/35). This reconciliation changes documentation only; it does not mark any question accepted, rights-cleared, test-verified, or published. The GitHub branch is being used as a temporary authoring/staging checkpoint at the user's explicit direction; GitLab remains the authoritative repository until the two are reconciled.
+
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 365 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 535 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 365 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 535 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
