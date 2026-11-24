@@ -1,0 +1,984 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-heaps-priority-queues-0003",
+  "title": "Codivara Original DSA Questions — Heaps and Priority Queues Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored draft candidates created for this question bank; no third-party statement text intentionally reproduced.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "heaps-and-priority-queues",
+    "targetInPolicy": 35,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 9,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-HEAP-0019",
+      "slug": "smallest-range-across-sorted-lists",
+      "title": "Smallest Range Across Sorted Lists",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Given k non-empty sorted lists, find the shortest inclusive value range containing at least one value from every list. Tie-break by smaller left endpoint.",
+      "input": "Read k, then each list length and values. Output L R.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= k <= 10000; total values <= 200000; each list sorted."
+      ],
+      "examples": [
+        {
+          "input": "[[4,10,15,24,26],[0,9,12,20],[5,18,22,30]]",
+          "output": "20 24",
+          "explanation": "Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends."
+        },
+        {
+          "input": "[[1,5],[2,6]]",
+          "output": "1 2",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends.",
+      "complexity": {
+        "time": "O(N log k)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Smallest Range Across Sorted Lists\n// Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Smallest Range Across Sorted Lists\n# Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Smallest Range Across Sorted Lists\n// Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Smallest Range Across Sorted Lists\n// Keep one current value per list in a min-heap and track the current maximum; advance the list that supplied the minimum until it ends.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "[[4,10,15,24,26],[0,9,12,20],[5,18,22,30]]",
+          "output": "20 24"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "[[1,5],[2,6]]",
+          "output": "1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0020",
+      "slug": "allocate-most-used-room",
+      "title": "Allocate Most-Used Room",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Assign meetings to numbered rooms. If all rooms are busy, delay a meeting until the earliest room frees; ties choose the smallest room. Return the room used most often, tie-breaking by smallest index.",
+      "input": "Read room count r, meeting count n, then start/end pairs. Output room index.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= r <= 100000; meetings <= 200000; start < end."
+      ],
+      "examples": [
+        {
+          "input": "r=2; meetings [(0,10),(1,5),(2,7),(3,4)]",
+          "output": "0",
+          "explanation": "Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms."
+        },
+        {
+          "input": "r=1; meetings [(1,3),(2,4)]",
+          "output": "0",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms.",
+      "complexity": {
+        "time": "O(n log n + n log r)",
+        "space": "O(n+r)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Allocate Most-Used Room\n// Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Allocate Most-Used Room\n# Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Allocate Most-Used Room\n// Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Allocate Most-Used Room\n// Sort meetings by start; use a min-heap of available room ids and a min-heap of (finishTime,roomId) busy rooms.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "r=2; meetings [(0,10),(1,5),(2,7),(3,4)]",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "r=1; meetings [(1,3),(2,4)]",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0021",
+      "slug": "minimum-cost-to-hire-workers",
+      "title": "Minimum Cost to Hire Workers",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "HARD",
+      "statement": "Choose exactly k workers. Each worker has quality q and minimum wage w; payment must be proportional to quality and at least each worker's minimum. Minimize total paid amount.",
+      "input": "Read n, k and n pairs q,w. Output minimum cost to 5 decimal places.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= k <= n <= 100000; q,w positive."
+      ],
+      "examples": [
+        {
+          "input": "q=[10,20,5], w=[70,50,30], k=2",
+          "output": "105.00000",
+          "explanation": "Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum."
+        },
+        {
+          "input": "q=[3,1,10], w=[4,8,2], k=2",
+          "output": "30.00000",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Minimum Cost to Hire Workers\n// Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Minimum Cost to Hire Workers\n# Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Minimum Cost to Hire Workers\n// Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Minimum Cost to Hire Workers\n// Sort workers by wage-to-quality ratio. Sweep increasing ratio while keeping the k smallest qualities in a max-heap; cost is ratio times quality sum.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "q=[10,20,5], w=[70,50,30], k=2",
+          "output": "105.00000"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "q=[3,1,10], w=[4,8,2], k=2",
+          "output": "30.00000"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0022",
+      "slug": "maximize-capital-from-projects",
+      "title": "Maximize Capital from Projects",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Starting with capital w, select at most k projects. A project can start when its required capital is <= current capital and adds its profit. Maximize final capital.",
+      "input": "Read n, k, w then n (requiredCapital,profit) pairs. Output final capital.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= n <= 200000; profits and capital non-negative; sums fit signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "w=0,k=2; [(0,1),(1,2),(1,3)]",
+          "output": "4",
+          "explanation": "Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times."
+        },
+        {
+          "input": "w=2,k=1; [(3,5),(1,2)]",
+          "output": "4",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Maximize Capital from Projects\n// Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Maximize Capital from Projects\n# Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Maximize Capital from Projects\n// Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Maximize Capital from Projects\n// Sort projects by required capital; as capital grows, move feasible projects into a max-heap by profit and choose the best up to k times.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "w=0,k=2; [(0,1),(1,2),(1,3)]",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "w=2,k=1; [(3,5),(1,2)]",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0023",
+      "slug": "sort-integers-by-frequency",
+      "title": "Sort Integers by Frequency",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Sort values by increasing frequency; values with equal frequency appear in decreasing numeric order.",
+      "input": "Read n and n integers. Output sorted values.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "0 <= n <= 200000."
+      ],
+      "examples": [
+        {
+          "input": "[4,4,1,2,2,2,3]",
+          "output": "[3,1,4,4,2,2,2]",
+          "explanation": "Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count."
+        },
+        {
+          "input": "[5,5,-1,-1,0]",
+          "output": "[0,5,5,-1,-1]",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count.",
+      "complexity": {
+        "time": "O(n + u log u)",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Sort Integers by Frequency\n// Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Sort Integers by Frequency\n# Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Sort Integers by Frequency\n// Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Sort Integers by Frequency\n// Count values and order distinct keys by (frequency ascending, value descending); expand each key by its count.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "[4,4,1,2,2,2,3]",
+          "output": "[3,1,4,4,2,2,2]"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "[5,5,-1,-1,0]",
+          "output": "[0,5,5,-1,-1]"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0024",
+      "slug": "minimum-refueling-stops",
+      "title": "Minimum Refueling Stops",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "HARD",
+      "statement": "A vehicle starts with fuel F and must reach distance T. Stations are given by position and fuel amount. Find the minimum number of stops, or -1 if unreachable.",
+      "input": "Read T, F, n and n station pairs (position,fuel), sorted by position. Output minimum stops.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "0 <= F,T <= 10^12; n <= 200000; station fuel non-negative."
+      ],
+      "examples": [
+        {
+          "input": "T=100,F=10; [(10,60),(20,30),(30,30),(60,40)]",
+          "output": "2",
+          "explanation": "As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount."
+        },
+        {
+          "input": "T=50,F=10; [(20,10)]",
+          "output": "-1",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Minimum Refueling Stops\n// As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Minimum Refueling Stops\n# As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Minimum Refueling Stops\n// As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Minimum Refueling Stops\n// As the reachable frontier advances, add passed stations' fuel to a max-heap; whenever short of the target, refuel with the largest available amount.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "T=100,F=10; [(10,60),(20,30),(30,30),(60,40)]",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "T=50,F=10; [(20,10)]",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0025",
+      "slug": "assign-tasks-to-servers",
+      "title": "Assign Tasks to Servers",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "HARD",
+      "statement": "Servers have weights and indices. Tasks arrive one per time unit; assign each to the available server with smallest weight then index. If none is free, wait until the earliest server frees; ties use weight then index.",
+      "input": "Read n servers, m tasks, server weights then task durations. Output assigned server index per task.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= n,m <= 200000; weights and durations positive."
+      ],
+      "examples": [
+        {
+          "input": "weights=[3,3,2], tasks=[1,2,3,2,1,2]",
+          "output": "[2,2,0,2,1,2]",
+          "explanation": "Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free."
+        },
+        {
+          "input": "weights=[5], tasks=[2,1]",
+          "output": "[0,0]",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free.",
+      "complexity": {
+        "time": "O((n+m) log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Assign Tasks to Servers\n// Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Assign Tasks to Servers\n# Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Assign Tasks to Servers\n// Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Assign Tasks to Servers\n// Use an available min-heap keyed by (weight,index) and a busy min-heap keyed by (finishTime,weight,index); advance time when no server is free.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "weights=[3,3,2], tasks=[1,2,3,2,1,2]",
+          "output": "[2,2,0,2,1,2]"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "weights=[5], tasks=[2,1]",
+          "output": "[0,0]"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0026",
+      "slug": "maximum-pair-sum-combinations",
+      "title": "Maximum Pair-Sum Combinations",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Given two arrays, output the k largest sums formed by choosing one value from each array. A pair may be used only once; ties may be output in any order.",
+      "input": "Read n,m,k and both arrays. Output k sums descending.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= n,m <= 100000; k <= min(200000,n*m)."
+      ],
+      "examples": [
+        {
+          "input": "A=[1,4,2], B=[3,5,1], k=4",
+          "output": "[9,7,7,6]",
+          "explanation": "Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition."
+        },
+        {
+          "input": "A=[-1], B=[-2], k=1",
+          "output": "[-3]",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition.",
+      "complexity": {
+        "time": "O(k log k + n log n + m log m)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Maximum Pair-Sum Combinations\n// Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Maximum Pair-Sum Combinations\n# Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Maximum Pair-Sum Combinations\n// Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Maximum Pair-Sum Combinations\n// Sort both arrays descending; start at (0,0) in a max-heap and use a visited set to expand neighboring index pairs without repetition.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "A=[1,4,2], B=[3,5,1], k=4",
+          "output": "[9,7,7,6]"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "A=[-1], B=[-2], k=1",
+          "output": "[-3]"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    },
+    {
+      "id": "CDA-HEAP-0027",
+      "slug": "kth-largest-in-a-live-stream",
+      "title": "Kth Largest in a Live Stream",
+      "topic": "heaps-and-priority-queues",
+      "difficulty": "MEDIUM",
+      "statement": "Process a stream of insertions and queries. After each insertion, output the kth largest value among all values inserted so far, or NONE if fewer than k values exist.",
+      "input": "Read k, q, then q operations: ADD x or QUERY. Output one line for each QUERY.",
+      "output": "Print the result specified by the task. Use the exact ordering and tie-break rules in the statement.",
+      "constraints": [
+        "1 <= k <= 100000; q <= 200000."
+      ],
+      "examples": [
+        {
+          "input": "k=3; ADD 4, ADD 5, ADD 8, QUERY, ADD 2, QUERY",
+          "output": "4\\n5",
+          "explanation": "Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k."
+        },
+        {
+          "input": "k=2; ADD 7, QUERY",
+          "output": "NONE",
+          "explanation": "This boundary case checks the same invariant when the input is minimal, tied, empty where allowed, or otherwise structurally different."
+        }
+      ],
+      "hints": [
+        "Identify the heap ordering and the invariant the root must represent.",
+        "Choose the heap direction and tie-break comparator that make the next required candidate available at the root."
+      ],
+      "editorial": "Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k.",
+      "complexity": {
+        "time": "O(log k) per insertion",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement the required method described by the problem contract */ }",
+        "python": "def solve(data):\n    # implement the required method described by the problem contract\n    pass",
+        "cpp": "class Solution { public: /* implement the required method described by the problem contract */ };",
+        "javascript": "function solve(data) { // implement the required method described by the problem contract\n}"
+      },
+      "referenceSolutions": {
+        "java": "// Draft reference algorithm for: Kth Largest in a Live Stream\n// Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k.\n// Implement with PriorityQueue using a comparator matching the stated tie-breaks.",
+        "python": "# Draft reference algorithm for: Kth Largest in a Live Stream\n# Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k.\n# Implement with heapq; negate keys for max-priority behavior.",
+        "cpp": "// Draft reference algorithm for: Kth Largest in a Live Stream\n// Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k.\n// Implement with std::priority_queue and explicit tuple comparators.",
+        "javascript": "// Draft reference algorithm for: Kth Largest in a Live Stream\n// Maintain a min-heap of at most k values; its root is the kth largest once the heap reaches size k.\n// Implement a binary heap with the stated comparator; JS has no built-in priority queue."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "k=3; ADD 4, ADD 5, ADD 8, QUERY, ADD 2, QUERY",
+          "output": "4\\n5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "k=2; ADD 7, QUERY",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: smallest legal input and repeated values where permitted.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: monotone or reverse-ordered data with legal maximum size shape.",
+          "output": "Expected result follows the stated contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Boundary case: equal-priority ties and duplicate keys where applicable.",
+          "output": "Expected result follows the stated tie-break."
+        }
+      ],
+      "tags": [
+        "heap",
+        "priority-queue",
+        "intermediate",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "heap-invariant",
+          "priority-ordering",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "binary-heap-invariant",
+          "priority-queue-operations"
+        ],
+        "note": "Follow the topic sequence from foundational heap invariants to composite priority-queue patterns; validate prerequisites before moving to this problem."
+      }
+    }
+  ]
+}
