@@ -146,8 +146,8 @@
       "examples": [
         {
           "input": "5\\n1 2 9 10 11",
-          "output": "17 9",
-          "explanation": "Any median minimizes sum of absolute deviations; sort and choose the lower median for deterministic output."
+          "output": "18 9",
+          "explanation": "The median is 9; absolute deviations sum to 8+7+0+1+2=18."
         },
         {
           "input": "4\\n1 2 3 4",
@@ -763,36 +763,36 @@
     },
     {
       "id": "CDA-GRD-0044",
-      "slug": "maximum-sum-after-replacing-elements-with-their-running-maximum",
-      "title": "Maximum Sum after Replacing Elements with Their Running Maximum",
+      "slug": "minimize-weighted-cost-to-equalize-values",
+      "title": "Minimize Weighted Cost to Equalize Values",
       "topic": "greedy-algorithms",
       "difficulty": "MEDIUM",
-      "statement": "You may replace each element by any value not greater than it. Maximize the sum subject to the resulting array being nondecreasing.",
-      "input": "n then n integers.",
-      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "statement": "Each position i has value a[i] and positive adjustment weight w[i]. Changing a[i] to target x costs w[i]*abs(a[i]-x). Choose integer x minimizing total cost and output the minimum cost and an optimal x.",
+      "input": "n then n pairs value weight.",
+      "output": "Print the result in the exact format defined by the contract.",
       "constraints": [
         "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
       ],
       "examples": [
         {
-          "input": "4\\n3 1 2 5",
-          "output": "-1",
-          "explanation": "Scan from right to left, capping each value by the next chosen value; if negative values are allowed the objective and lower bound must be explicitly handled."
+          "input": "3\\n1 1\\n5 2\\n9 1",
+          "output": "8 5",
+          "explanation": "The weighted median is 5; cost is 1*4 + 2*0 + 1*4 = 8."
         },
         {
-          "input": "3\\n1 2 3",
-          "output": "6",
-          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+          "input": "2\\n0 1\\n10 1",
+          "output": "10 0",
+          "explanation": "Every target from 0 through 10 has cost 10; choose the lower weighted median, 0."
         }
       ],
       "hints": [
         "Write down the feasibility invariant after each committed choice.",
         "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
       ],
-      "editorial": "Scan from right to left, capping each value by the next chosen value; if negative values are allowed the objective and lower bound must be explicitly handled.",
+      "editorial": "Sort by value and choose the first value whose cumulative weight reaches at least half the total weight (lower weighted median under ties). The weighted median minimizes the convex sum of weighted absolute deviations.",
       "complexity": {
-        "time": "O(n)",
-        "space": "O(1)"
+        "time": "O",
+        "space": "("
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -835,13 +835,12 @@
       ],
       "tags": [
         "greedy",
-        "exchange-argument",
-        "feasibility",
-        "advanced",
-        "medium"
+        "optimization",
+        "proof",
+        "o(n)"
       ],
       "interviewFocus": {
-        "tier": "ADVANCED",
+        "tier": 3,
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -860,44 +859,44 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "ADVANCED",
-        "sequencePriority": 3,
+        "stage": "O(n)",
+        "sequencePriority": "ADVANCED",
         "prerequisites": [],
-        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
       }
     },
     {
       "id": "CDA-GRD-0045",
-      "slug": "minimum-number-of-platforms-with-explicit-events",
-      "title": "Minimum Number of Platforms with Explicit Events",
+      "slug": "minimum-swaps-to-group-all-opening-brackets-first",
+      "title": "Minimum Swaps to Group All Opening Brackets First",
       "topic": "greedy-algorithms",
       "difficulty": "MEDIUM",
-      "statement": "Given train arrival and departure timestamps, compute peak simultaneous occupancy. A departure at t frees its platform before arrivals at t. Times are minutes from midnight and all trains finish the same day.",
-      "input": "n then n arrival/departure pairs.",
-      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "statement": "A string contains equal numbers of '[' and ']'. In one operation, swap any two characters. Find the minimum swaps needed to place all opening brackets before all closing brackets.",
+      "input": "A bracket string s with equal counts.",
+      "output": "Print the result in the exact format defined by the contract.",
       "constraints": [
         "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
       ],
       "examples": [
         {
-          "input": "3\\n10 20\\n20 30\\n15 25",
+          "input": "][]][[",
           "output": "2",
-          "explanation": "Sort events with departures ordered before arrivals at equal timestamps; sweep active count and track its maximum."
+          "explanation": "There are two closing brackets in positions that must be occupied by opening brackets; two swaps suffice."
         },
         {
-          "input": "2\\n5 10\\n10 15",
-          "output": "1",
-          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+          "input": "[[]]",
+          "output": "0",
+          "explanation": "All opening brackets already precede the closing brackets."
         }
       ],
       "hints": [
         "Write down the feasibility invariant after each committed choice.",
         "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
       ],
-      "editorial": "Sort events with departures ordered before arrivals at equal timestamps; sweep active count and track its maximum.",
+      "editorial": "Count closing brackets in the prefix that should contain all opening brackets. Each such misplaced close can be paired with one misplaced open from the suffix; the count is the minimum swaps.",
       "complexity": {
-        "time": "O(n log n)",
-        "space": "O(n)"
+        "time": "O",
+        "space": "("
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -940,13 +939,12 @@
       ],
       "tags": [
         "greedy",
-        "exchange-argument",
-        "feasibility",
-        "advanced",
-        "medium"
+        "optimization",
+        "proof",
+        "o(1)"
       ],
       "interviewFocus": {
-        "tier": "COMMON",
+        "tier": 1,
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -965,10 +963,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "ADVANCED",
-        "sequencePriority": 3,
+        "stage": "O(1)",
+        "sequencePriority": "FOUNDATION",
         "prerequisites": [],
-        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
       }
     }
   ]
