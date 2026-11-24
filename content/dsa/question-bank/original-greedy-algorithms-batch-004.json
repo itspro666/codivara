@@ -581,8 +581,8 @@
       ],
       "editorial": "Sort the values. Initially the range is max-min. For each split after index i, raise the lower prefix by K and lower the upper suffix by K; update the new minimum and maximum and retain the smallest range.",
       "complexity": {
-        "time": "O",
-        "space": "("
+        "time": "O(n log n)",
+        "space": "O(n)"
       },
       "starterCode": {
         "java": "class Solution { /* implement according to the problem's input/output contract */ }",
@@ -630,7 +630,7 @@
         "o(n)"
       ],
       "interviewFocus": {
-        "tier": 2,
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -649,10 +649,10 @@
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
-        "stage": "O(n)",
-        "sequencePriority": "INTERMEDIATE",
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
         "prerequisites": [],
-        "note": "Place after the topic's foundational feasibility and exchange-argument exercises."
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
       }
     },
     {
