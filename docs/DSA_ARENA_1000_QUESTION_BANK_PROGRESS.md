@@ -508,3 +508,11 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - ARR-0098 remains BLOCKED because its predicate, swap semantics, and output contract are placeholders. TP-0025 (two-person boat capacity) and TP-0026 (child-cookie matching) are distinct objectives, not grouping/swap duplicates.
 - Noted incongruous generic editorial hint wording in TP-0025/TP-0026 for later editorial review. No candidate changes/deletions/merges/acceptance/publication; no validators, compilers, testcase runners, migrations, DB, or judge changes.
 - See docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md Section 10. Next: ARR-0011/0012 vs BS-0001/0002, then absolute-difference/order-statistic clusters. GitLab remains authoritative; GitHub is staging only; PR #3 remains draft/open/unmerged.
+
+
+## Duplicate adjudication pass 6 — target occurrence and absolute-difference clusters (2026-11-25)
+
+- Inspected ARR-0011/0012 against BS-0001/0002. Both Arrays candidates remain blocked by generic contracts; ARR-0012 is a likely overlap with BS-0002 but differs on stated sortedness/algorithm assumptions pending finalization.
+- Inspected ARR-0045/0046, SRT-0007/0008, BS-0006, and TP-0024. ARR-0045/SRT-0007 is a duplicate candidate (recommend SRT-0007); ARR-0046/BS-0006 is a likely overlap blocked by ARR-0046's missing contract. TP-0024 is distinct (cross-array pair); SRT-0008 is distinct (sort all values by distance). TP-0019 was not located/inspected and remains open.
+- Full evidence and next steps are in Section 11 of docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md. Next: ARR-0051–0054 vs Heap/Sorting/Binary Search selection clusters.
+- No candidates changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, DB, or judge changes. GitLab authoritative; GitHub staging only; PR #3 stays draft/open/unmerged.
