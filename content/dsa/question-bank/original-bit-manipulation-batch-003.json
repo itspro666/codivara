@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-bit-manipulation-0003",
+  "title": "Codivara Original DSA Questions — Bit Manipulation Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored bit-manipulation candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "bit-manipulation",
+    "targetInPolicy": 30,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-BIT-0021",
+      "slug": "find-the-k-th-number-with-a-given-popcount",
+      "title": "Find the K-th Number With a Given Popcount",
+      "topic": "bit-manipulation",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Find the K-th Number With a Given Popcount**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Define the integer width, signedness, bit numbering, and exact query/update semantics before finalizing this candidate. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the K-th Number With a Given Popcount pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves find the k-th number with a given popcount."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Find the K-th Number With a Given Popcount. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "intermediate",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0022",
+      "slug": "minimize-xor-under-a-fixed-popcount",
+      "title": "Minimize XOR Under a Fixed Popcount",
+      "topic": "bit-manipulation",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Minimize XOR Under a Fixed Popcount**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Specify whether the domain is unsigned, whether values are fixed-width, and how boundary shifts and overflow are handled. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Minimize XOR Under a Fixed Popcount pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves minimize xor under a fixed popcount."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Minimize XOR Under a Fixed Popcount. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "intermediate",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0023",
+      "slug": "count-integers-with-a-restricted-bit-pattern",
+      "title": "Count Integers With a Restricted Bit Pattern",
+      "topic": "bit-manipulation",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Count Integers With a Restricted Bit Pattern**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. State the required output ordering, tie-breaking, and behavior for empty or duplicate inputs. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Integers With a Restricted Bit Pattern pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves count integers with a restricted bit pattern."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Count Integers With a Restricted Bit Pattern. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "intermediate",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0024",
+      "slug": "find-the-maximum-xor-under-a-range-constraint",
+      "title": "Find the Maximum XOR Under a Range Constraint",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Find the Maximum XOR Under a Range Constraint**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Choose constraints that make the intended bitwise technique necessary and prove its invariant. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Maximum XOR Under a Range Constraint pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves find the maximum xor under a range constraint."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Find the Maximum XOR Under a Range Constraint. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0025",
+      "slug": "build-a-minimum-xor-spanning-tree",
+      "title": "Build a Minimum-XOR Spanning Tree",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Build a Minimum-XOR Spanning Tree**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Define the integer width, signedness, bit numbering, and exact query/update semantics before finalizing this candidate. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Build a Minimum-XOR Spanning Tree pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves build a minimum-xor spanning tree."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Build a Minimum-XOR Spanning Tree. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0026",
+      "slug": "answer-dynamic-maximum-xor-queries",
+      "title": "Answer Dynamic Maximum-XOR Queries",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Answer Dynamic Maximum-XOR Queries**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Specify whether the domain is unsigned, whether values are fixed-width, and how boundary shifts and overflow are handled. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer Dynamic Maximum-XOR Queries pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves answer dynamic maximum-xor queries."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Answer Dynamic Maximum-XOR Queries. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0027",
+      "slug": "count-subarrays-with-xor-below-a-bound",
+      "title": "Count Subarrays With XOR Below a Bound",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Count Subarrays With XOR Below a Bound**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. State the required output ordering, tie-breaking, and behavior for empty or duplicate inputs. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Subarrays With XOR Below a Bound pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves count subarrays with xor below a bound."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Count Subarrays With XOR Below a Bound. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0028",
+      "slug": "find-the-closest-bitmask-under-hamming-distance",
+      "title": "Find the Closest Bitmask Under Hamming Distance",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Find the Closest Bitmask Under Hamming Distance**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Choose constraints that make the intended bitwise technique necessary and prove its invariant. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Closest Bitmask Under Hamming Distance pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves find the closest bitmask under hamming distance."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Find the Closest Bitmask Under Hamming Distance. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0029",
+      "slug": "optimize-a-state-transition-using-submask-enumeration",
+      "title": "Optimize a State Transition Using Submask Enumeration",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Optimize a State Transition Using Submask Enumeration**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Define the integer width, signedness, bit numbering, and exact query/update semantics before finalizing this candidate. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Optimize a State Transition Using Submask Enumeration pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves optimize a state transition using submask enumeration."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Optimize a State Transition Using Submask Enumeration. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-BIT-0030",
+      "slug": "partition-items-by-disjoint-bitmask-compatibility",
+      "title": "Partition Items by Disjoint Bitmask Compatibility",
+      "topic": "bit-manipulation",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Partition Items by Disjoint Bitmask Compatibility**. Finalize a self-contained task with a precise fixed-width or arbitrary-precision integer model. Specify whether the domain is unsigned, whether values are fixed-width, and how boundary shifts and overflow are handled. Do not assume machine-width behavior without stating it; make the objective and any validity guarantees explicit.",
+      "input": "Problem-specific input grammar pending full authoring. Define the number of values/operations, integer encoding, bit width, signedness, and all query formats.",
+      "output": "Exact output grammar pending full authoring, including ordering, formatting, and behavior for invalid or absent results if permitted.",
+      "constraints": [
+        "Provide numeric bounds, bit width, operation count, and memory limits; state whether values are signed or unsigned.",
+        "Specify shift-count bounds and language-neutral semantics; avoid undefined or implementation-dependent operations.",
+        "Document any input promise needed for XOR cancellation, mask enumeration, or greedy bit decisions."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Partition Items by Disjoint Bitmask Compatibility pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the bit representation and show how the intended invariant solves partition items by disjoint bitmask compatibility."
+        },
+        {
+          "input": "Concrete example B covering a boundary, repeated value, sign-bit, or tie case as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain why the result is correct and how the stated width and signedness affect the operation."
+        }
+      ],
+      "hints": [
+        "Write the value as a sequence of explicitly numbered bits and identify the invariant maintained by each operation.",
+        "Check zero, a single set bit, all allowed bits set, duplicate values, and the highest permitted bit position."
+      ],
+      "editorial": "Editorial placeholder for Partition Items by Disjoint Bitmask Compatibility. Define the bit-level invariant, derive the algorithm step by step, prove correctness, and analyze time and auxiliary space in terms of n, the declared width w, and any query count. Discuss zero, sign/high-bit handling, shift boundaries, overflow, and language-specific integer semantics.",
+      "complexity": {
+        "time": "Pending finalized algorithm and constraints (express in n and bit width w).",
+        "space": "Pending finalized representation and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and integer-width contract */ }",
+        "python": "def solve(data):\n    # finalize input contract and bit-width semantics\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and unsigned-width contract */ };",
+        "javascript": "function solve(data) { /* specify Number versus BigInt semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete example or ordinary multi-value testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Zero / empty / smallest permitted domain case, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Highest bit, sign boundary, duplicate parity, or shift boundary case as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial bit-pattern stress case.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "bit-manipulation",
+        "advanced",
+        "bitwise-invariant",
+        "integer-representation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bitwise-operations",
+          "integer-representation",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    }
+  ]
+}
