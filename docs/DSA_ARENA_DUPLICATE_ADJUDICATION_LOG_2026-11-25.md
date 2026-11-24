@@ -216,3 +216,35 @@ SRT-0007, SRT-0008, BS-0006, and TP-0024 have concrete contracts and four-langua
 - No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. No candidates were modified, deleted, merged, accepted, or published; all remain USER_OWNED / DRAFT / NOT_PUBLISHED.
 - TP-0019 remains uninspected; locate its exact pack and inspect it before closing the absolute-difference family.
 - Next continue with Kth selection / Top-K clusters (ARR-0051–0054 against Heap, Sorting, and Binary Search records), then parity/sign partition and duplicate/missing/frequency clusters. Do not repeat passes 1–6.
+
+
+## Duplicate adjudication pass 7 — order statistics, medians, frequency selection, and distance ordering (2026-11-25)
+
+### TP-0019 completion — closest pair sum vs closest pair difference
+
+Inspected the complete `CDA-TP-0019` record in `original-two-pointers-batch-004.json`. It selects two distinct positions minimizing `|A[i]+A[j]|`, with ascending-value lexicographic tie-breaking. This is **DISTINCT** from `CDA-ARR-0045` / `CDA-SRT-0007`, which minimize `|A[i]-A[j]|`. The objective functions differ; a pair summing closest to zero need not have the smallest pairwise difference. TP-0019 has concrete input/output, examples, O(n log n) sorting plus two-pointer editorial, four reference implementations, and concrete test definitions. No execution was performed.
+
+### ARR-0051–0054 selection and frequency candidates
+
+Inspected the full candidate records in `original-arrays-batch-006.json` and the relevant Heap, Sorting, and Binary Search comparators.
+
+| Cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `ARR-0051` vs `HEAP-0008` | **BLOCKED / likely duplicate** | Both intend the k-th smallest value in an unsorted array. HEAP-0008 explicitly counts duplicate occurrences and supplies n,k input, examples, and a bounded max-heap solution. ARR-0051 still has no finalized k input grammar, duplicate/rank semantics, examples, executable solutions, or concrete tests. If ARR-0051 does not introduce a materially different rank contract, recommend HEAP-0008 canonical. |
+| `ARR-0052` vs `SRT-0016` | **BLOCKED / likely duplicate** | Both intend the k-th largest value in an unsorted array. SRT-0016 explicitly counts duplicate occurrences and uses three-way Quickselect. ARR-0052's rank/duplicate/output contract remains generic. A finalized contract is required before confirming equivalence; if it retains the same multiset-rank semantics, recommend SRT-0016 canonical. |
+| `ARR-0053` vs `HEAP-0016` | **DISTINCT** | ARR-0053 asks for one median of a static unsorted array. HEAP-0016 emits a median after every stream insertion. The output cardinality and processing model differ. |
+| `ARR-0053` vs `BS-0024` / `BS-0027` | **DISTINCT** | BS-0024 is a row-wise sorted matrix with odd total size; BS-0027 combines two already-sorted arrays and defines the even-length arithmetic mean. Neither is the same static unsorted-array contract. |
+| `ARR-0054` vs `HEAP-0012` | **DUPLICATE candidate** | Both select the k highest-frequency values and break frequency ties by smaller numeric value. HEAP-0012 has concrete examples and a heap/frequency-map approach; ARR-0054 is a generic placeholder. Recommend HEAP-0012 canonical, subject to human approval. |
+| `ARR-0054` vs `SRT-0012` | **DISTINCT output contract** | SRT-0012 emits every distinct value with its frequency in descending-frequency / ascending-value order; it does not select only the top k values. |
+| `ARR-0055` vs `HEAP-0023` / `SRT-0012` | **BLOCKED / likely frequency-order overlap** | ARR-0055 does not specify ascending vs descending frequency, value tie direction, whether duplicates are expanded, or whether frequencies are printed. HEAP-0023 expands all values by ascending frequency then descending value; SRT-0012 emits distinct value-frequency rows by descending frequency then ascending value. Finalize ARR-0055's output and comparator before deciding whether it is a duplicate or a distinct ordering task. |
+| `ARR-0056` vs `SRT-0008` | **DUPLICATE candidate** | Both sort all input values by increasing absolute distance from a pivot/target and use smaller numeric value first for equal distances; duplicates are preserved. SRT-0008 has the complete contract and concrete tests. Recommend SRT-0008 canonical, subject to human approval. |
+
+ARR-0051–0056 remain generic placeholders; their placeholder examples/tests and pending reference-solution strings are not acceptance-ready material. No records were changed, deleted, merged, accepted, or published.
+
+### Binary-search selection comparators reviewed
+
+The row-wise sorted matrix (`BS-0023`), row-and-column sorted matrix (`BS-0025`), two-sorted-array kth element (`BS-0026`), median of two sorted arrays (`BS-0027`), multiplication-table kth value (`BS-0039`), pair-distance selection (`BS-0040`), pair-sum selection (`BS-0042`), and pair-product selection (`BS-0043`) have distinct input domains or selection objects from ARR-0051–0053. No additional same-contract duplicate was identified in these comparators.
+
+### Next continuation
+
+Continue with parity/sign partition and frequency clusters, starting with ARR-0020/0021 and ARR-0060 against TP-0016 and the Sliding Window parity records; then ARR-0014/0037/0039 and ARR-0054/0055 against Hashing/Heap/Sorting. Do not repeat TP-0019 or the order-statistic comparisons above.
