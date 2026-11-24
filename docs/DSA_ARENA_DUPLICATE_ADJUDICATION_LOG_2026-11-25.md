@@ -133,3 +133,29 @@ Inspected the full records for Arrays `CDA-ARR-0082`–`0087`, Hashing `CDA-HSH-
 ### Next continuation point
 
 Continue with the fixed-width/bounded-window group: compare `CDA-ARR-0095` against `CDA-SW-0005`, `ARR-0096` against `SW-0006` and `HEAP-0015`, and `ARR-0097` against `SW-0007` and `HEAP-0015`. Then review swap/grouping clusters `ARR-0098`–`0099` vs `SW-0023`, `SW-0032`, `SRT-0015`, and `TP-0025`–`0026`. Do not repeat the comparisons in this section; preserve the no-runner deferral and non-destructive policy.
+
+
+## 9. Adjudication pass 4 — fixed-window and sorting/grouping (2026-11-25)
+
+Inspected full records for Arrays `CDA-ARR-0095`–`0099`, Sliding Window `CDA-SW-0005`–`0007`, Heap `CDA-HEAP-0015`, and Sorting `CDA-SRT-0015`. Compared statement, input/output, constraints, examples, editorial, complexity, four solution fields, and tests. No validators, compilers, or testcase runners were invoked.
+
+| Cluster | Disposition | Finding |
+|---|---|---|
+| `CDA-ARR-0095` vs `CDA-SW-0005` | **DUPLICATE candidate** | Both ask for the longest contiguous window whose maximum minus minimum is at most k. SW-0005 has the concrete n/k input, max/min deque contract, implementations, and tests. Arrays is generic/pending. Recommend SW-0005 canonical, subject to approval. |
+| `CDA-ARR-0096` vs `CDA-SW-0006` | **DUPLICATE candidate** | Both output the maximum of every contiguous fixed-width window in left-to-right order. SW-0006 provides the complete contract and concrete implementations/tests. |
+| `CDA-ARR-0096` vs `CDA-HEAP-0015` | **DUPLICATE candidate** | Same fixed-window maximum output contract; the heap approach is an algorithmic alternative, not a distinct problem statement. HEAP-0015 is weaker: reference solutions are pseudocode notes and hidden tests are generic placeholders. Prefer SW-0006 as canonical because its deque solution is concrete and O(n). |
+| `CDA-ARR-0097` vs `CDA-SW-0007` | **DUPLICATE candidate** | Both output the minimum of every contiguous fixed-width window. SW-0007 provides a concrete contract, implementations, and tests. |
+| `CDA-ARR-0098` vs swap/grouping family | **BLOCKED** | Arrays only says group values satisfying an unspecified predicate. Without predicate, swap operation (arbitrary vs adjacent), target block semantics, and input/output contract, it cannot be compared reliably with one-count, <=K grouping, or other swap tasks. |
+| `CDA-ARR-0099` vs `CDA-SRT-0015` | **DUPLICATE candidate** | Both require the minimum number of arbitrary swaps to sort an array of distinct integers. SRT-0015 specifies distinctness and arbitrary swaps and has concrete cycle-decomposition solutions/tests; ARR-0099 is generic/pending. Recommend SRT-0015 canonical, subject to approval. |
+
+### Quality notes
+
+- `CDA-ARR-0095`–`0099` remain generic/pending in input/output, examples, editorials, complexity, reference solutions, and testcase values. Their placeholder slots are not tests.
+- `CDA-HEAP-0015` is a technique-specific restatement of fixed-window maximum, not a separate objective; its four language solution fields contain implementation notes rather than executable programs, and its hidden tests are descriptive placeholders.
+- `CDA-SW-0005` has a first PUBLIC example explanation inconsistent with its stated output, as already noted in Section 8; no change was made.
+- `CDA-SW-0006`, `CDA-SW-0007`, and `CDA-SRT-0015` have concrete contracts, reference implementations, and test values. No correctness execution was performed.
+- No candidate was changed, deleted, merged, accepted, or published.
+
+### Next continuation point
+
+Continue swap/grouping adjudication by locating and comparing the full records for `CDA-SW-0023`, `CDA-SW-0032`, `CDA-TP-0025`, and `CDA-TP-0026` against `CDA-ARR-0098`; include `CDA-ARR-0099` / `CDA-SRT-0015` only as a recorded duplicate already adjudicated here (do not repeat it). Distinguish target predicate (ones vs values <= K), arbitrary vs adjacent swaps, whether a minimum swap count or resulting arrangement is requested, and any distinct-value preconditions. Then continue the other clusters in the parent audit. Preserve all no-runner and non-destructive constraints.
