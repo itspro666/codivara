@@ -603,3 +603,20 @@ Next: continue global audit with the next unreviewed topic cluster, preserving t
 - Previously logged heap/sorting comparisons were not repeated. No candidate records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: continue remaining unreviewed Sorting/Heap/Binary Search clusters without repeating prior adjudications.
+
+
+## Duplicate adjudication pass 15 — Binary Search generalizations (2026-11-25)
+
+- BS-0001/BS-0016: duplicate candidate; same fully supplied sorted-array search contract, exponential probing is only an algorithm variant under current input model.
+- BS-0007/0008 vs BS-0030: p-th root generalization includes square/cube roots; owner decision on foundational specializations.
+- BS-0023/0024: arbitrary kth selection vs odd-size median specialization in row-wise sorted matrix.
+- BS-0026/0027: arbitrary kth element vs median specialization for two sorted arrays.
+- BS-0039/0043: multiplication-table kth value is the consecutive-positive-array special case of kth product.
+- BS-0048/0011: duplicate-capable rotated-array minimum generalizes distinct-value case; owner decision on staged lesson.
+- BS-0050/ARR-0031: blocked/likely duplicate until ARR-0031's range and multiplicity guarantees are finalized.
+- BS-0018/ARR-0034 are related but distinct (kth missing in sorted array vs smallest missing in unsorted array).
+- BS-0028/ARR-0064/0065 and BS-0029/ARR-0001/0065 have endpoint/output differences; no duplicate confirmed.
+- BS-0041/0040, BS-0046/SRT-0025, BS-0047/SRT-0030, BS-0038/0033, and BS-0049/0044 have distinct objectives/constraints.
+- No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: Two Pointers cross-topic overlaps, starting with stable zero movement and multiset intersections.
