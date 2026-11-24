@@ -11,7 +11,7 @@
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 815 |
+| Structured candidate records authored | 845 |
 | Arrays drafts | 10 / 100 |
 | Strings drafts | 40 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -23,8 +23,9 @@
 | Linked Lists drafts | 45 / 45 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
+| Bit Manipulation drafts | 30 / 30 |
 | Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred one packs | 4,075 |
+| Defined test cases per language across all one hundred four packs | 4,225 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -376,5 +377,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - Inspected the existing trie lesson and both trie exercises. Existing prefix-existence and insert/exact-search/prefix-search contracts were treated as overlap risks; the new candidates use distinct objectives, but global semantic duplicate review remains pending.
 - Current inventory: **815 / 1,030 candidate records** across **101 packs**. Five testcase-definition placeholders per candidate yield **4,075 declared slots per language**, not concrete executable or verified tests.
 - **Not acceptance-ready:** These are structured authoring placeholders. Final input/output contracts, concrete examples/constraints, complete algorithm proofs and complexity, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed.
+- All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
+- GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
+
+
+## Bit Manipulation candidate inventory — 2026-11-25
+
+- Added 30 structured bit-manipulation candidate placeholders, IDs `CDA-BIT-0001`–`CDA-BIT-0030`, across three packs: `original-bit-manipulation-batch-001.json` through `batch-003.json`.
+- Candidate coverage spans flag-mask operations, bit counting and clearing, power-of-two checks, fixed-width rotations/reversal, packed-field extraction and updates, popcount constraints, subset enumeration, XOR pair/range queries, maximum-XOR structures, submask DP, and bitmask compatibility.
+- Inspected the existing bit-manipulation lesson and exercises. Existing count-set-bits and single-number-among-pairs contracts were treated as direct overlap risks and excluded as new standalone restatements; global semantic deduplication remains pending.
+- Stage allocation: 8 FOUNDATION, 15 INTERMEDIATE, 7 ADVANCED. Interview focus allocation: 10 CORE, 14 COMMON, 6 ADVANCED. Each candidate uses learningPath sequencePriority 1/2/3 according to FOUNDATION/INTERMEDIATE/ADVANCED.
+- Current inventory: **845 / 1,030 candidate records** across **104 packs**. Five testcase-definition placeholders per candidate yield **4,225 declared slots per language**, not concrete executable or verified tests.
+- **Not acceptance-ready:** These are structured authoring placeholders. Exact contracts, concrete examples and constraints, complete proofs/editorials, executable Java/Python/C++/JavaScript solutions, and concrete public/hidden testcase payloads remain to be authored and reviewed. Integer width, signedness, shift behavior, and language-specific semantics require particular care.
 - All new records remain USER_OWNED, DRAFT, NOT_PUBLISHED. No candidates have been accepted or published. No validators, compilers, or testcase runners were invoked, per the deferred-validation instruction.
 - GitHub remains temporary staging; GitLab remains authoritative until reconciliation. PR #3 remains draft and unmerged.
