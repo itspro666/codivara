@@ -561,3 +561,17 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - No candidate records changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were run.
 
 Next: continue at ARR-0070 onward, comparing only new clusters and preserving all prior decisions.
+
+
+## Duplicate adjudication pass 12 — ARR-0070–0080 (2026-11-25)
+
+- ARR-0070 point assignments are distinct from HSH-0028 multiset-frequency updates and ARR-0071 range increments.
+- ARR-0071 range additions are distinct from ARR-0072/0073 adjacent-difference encoding/decoding transforms.
+- ARR-0072 and ARR-0073 are inverse transforms, not duplicate tasks.
+- ARR-0074 prefix XOR output is distinct from BIT-0019 range-XOR query answering and HSH-0024/HSH-0046 counting objectives.
+- ARR-0075 suffix minimums and ARR-0076 prefix maximums are distinct directional aggregates.
+- ARR-0077 per-index product-except-self is distinct from ARR-0078/0079 contiguous-subarray product extrema; ARR-0078 and ARR-0079 optimize opposite objectives.
+- ARR-0080 linear fixed-window maximum sum is distinct from SW-0001 target-sum window counting and SW-0031 circular fixed-window maximum sum.
+- No exact duplicate found among ARR-0070–0080 in the inspected comparators. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: ARR-0081 and ARR-0088–0094, then ARR-0100, skipping previously reviewed clusters.
