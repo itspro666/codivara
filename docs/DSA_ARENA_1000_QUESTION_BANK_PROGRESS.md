@@ -529,3 +529,16 @@ All Two Pointers candidates remain USER_OWNED, DRAFT, NOT_PUBLISHED, and pending
 - ARR-0056/SRT-0008: duplicate candidate (sort all values by absolute distance, then numeric value).
 - No records changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
+
+
+## Duplicate adjudication passes 8–9 — parity/sign and frequency (2026-11-25)
+
+- ARR-0020 (negative/non-negative partition) is distinct from TP-0016 (even/odd partition).
+- ARR-0021 vs TP-0016 is blocked / likely duplicate; stability must be explicitly specified to decide whether it is a stricter variant or the same partition task.
+- ARR-0060 (longest alternating-parity segment) is distinct from SW-0015 (at most K odd values), SW-0020 (count exactly-K-odd subarrays), and SW-0038 (count fixed-width windows with exactly K odd values).
+- ARR-0014 vs HSH-0011 is blocked pending whether the bounded-domain table includes zero-frequency values.
+- ARR-0037 vs HSH-0031 is blocked / generalization overlap (parameterized > n/k vs fixed > n/3).
+- ARR-0039 (least frequent value) is distinct from HSH-0008 (most frequent) and full-frequency-ordering outputs.
+- ARR-0054/HEAP-0012 and ARR-0055/HEAP-0023/SRT-0012 retain pass-7 dispositions; no repeated decision.
+- No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
