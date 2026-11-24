@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-intervals-0002",
+  "title": "Codivara Original DSA Questions — Intervals Batch 002",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored interval candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "intervals",
+    "targetInPolicy": 20,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-INT-0011",
+      "slug": "measure-the-total-length-covered-by-ranges",
+      "title": "Measure the Total Length Covered by Ranges",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Measure the Total Length Covered by Ranges**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Specify whether coordinates are integers or real values and whether arithmetic may overflow. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Measure the Total Length Covered by Ranges pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Measure the Total Length Covered by Ranges, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Measure the Total Length Covered by Ranges. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0012",
+      "slug": "count-integer-points-covered-by-a-range-set",
+      "title": "Count Integer Points Covered by a Range Set",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Count Integer Points Covered by a Range Set**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Give an invariant for the maintained disjoint representation and prove that no covered point is lost or added. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Integer Points Covered by a Range Set pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Count Integer Points Covered by a Range Set, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Count Integer Points Covered by a Range Set. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0013",
+      "slug": "group-ranges-by-overlap-connectivity",
+      "title": "Group Ranges by Overlap Connectivity",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Group Ranges by Overlap Connectivity**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. State clearly whether intervals are closed, open, or half-open and how touching endpoints are treated. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Group Ranges by Overlap Connectivity pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Group Ranges by Overlap Connectivity, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Group Ranges by Overlap Connectivity. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0014",
+      "slug": "track-peak-concurrent-reservations-with-a-sweep-line",
+      "title": "Track Peak Concurrent Reservations with a Sweep Line",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Track Peak Concurrent Reservations with a Sweep Line**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Define sorting stability, duplicate ranges, empty ranges, and endpoint equality behavior. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Track Peak Concurrent Reservations with a Sweep Line pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Track Peak Concurrent Reservations with a Sweep Line, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Track Peak Concurrent Reservations with a Sweep Line. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0015",
+      "slug": "find-the-smallest-range-covering-selected-lists",
+      "title": "Find the Smallest Range Covering Selected Lists",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Find the Smallest Range Covering Selected Lists**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Specify whether coordinates are integers or real values and whether arithmetic may overflow. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Smallest Range Covering Selected Lists pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Find the Smallest Range Covering Selected Lists, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Find the Smallest Range Covering Selected Lists. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0016",
+      "slug": "schedule-weighted-reservations-with-compatibility",
+      "title": "Schedule Weighted Reservations with Compatibility",
+      "topic": "intervals",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original Codivara problem for **Schedule Weighted Reservations with Compatibility**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Give an invariant for the maintained disjoint representation and prove that no covered point is lost or added. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Schedule Weighted Reservations with Compatibility pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Schedule Weighted Reservations with Compatibility, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Schedule Weighted Reservations with Compatibility. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "intermediate",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0017",
+      "slug": "answer-offline-range-coverage-queries",
+      "title": "Answer Offline Range-Coverage Queries",
+      "topic": "intervals",
+      "difficulty": "HARD",
+      "statement": "Create an original Codivara problem for **Answer Offline Range-Coverage Queries**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. State clearly whether intervals are closed, open, or half-open and how touching endpoints are treated. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer Offline Range-Coverage Queries pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Answer Offline Range-Coverage Queries, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Answer Offline Range-Coverage Queries. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "advanced",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0018",
+      "slug": "maintain-a-dynamic-set-of-disjoint-ranges",
+      "title": "Maintain a Dynamic Set of Disjoint Ranges",
+      "topic": "intervals",
+      "difficulty": "HARD",
+      "statement": "Create an original Codivara problem for **Maintain a Dynamic Set of Disjoint Ranges**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Define sorting stability, duplicate ranges, empty ranges, and endpoint equality behavior. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Maintain a Dynamic Set of Disjoint Ranges pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Maintain a Dynamic Set of Disjoint Ranges, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Maintain a Dynamic Set of Disjoint Ranges. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "advanced",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0019",
+      "slug": "process-range-additions-and-removals-with-coordinate-compression",
+      "title": "Process Range Additions and Removals with Coordinate Compression",
+      "topic": "intervals",
+      "difficulty": "HARD",
+      "statement": "Create an original Codivara problem for **Process Range Additions and Removals with Coordinate Compression**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Specify whether coordinates are integers or real values and whether arithmetic may overflow. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Process Range Additions and Removals with Coordinate Compression pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Process Range Additions and Removals with Coordinate Compression, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Process Range Additions and Removals with Coordinate Compression. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "advanced",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-INT-0020",
+      "slug": "find-the-maximum-weight-segment-under-interval-contributions",
+      "title": "Find the Maximum-Weight Segment Under Interval Contributions",
+      "topic": "intervals",
+      "difficulty": "HARD",
+      "statement": "Create an original Codivara problem for **Find the Maximum-Weight Segment Under Interval Contributions**. The final task must define interval endpoint semantics, the coordinate domain, and the exact requested result. Give an invariant for the maintained disjoint representation and prove that no covered point is lost or added. Supply a distinct task contract rather than relying on an unnamed standard interval exercise.",
+      "input": "Problem-specific input grammar pending full authoring. Define n, endpoint encoding, query/update formats, coordinate bounds, and whether intervals may be empty, duplicated, nested, or unsorted.",
+      "output": "Exact output grammar pending finalization. Define ordering, tie-breaking, precision if coordinates are non-integral, and behavior for an empty result.",
+      "constraints": [
+        "State interval endpoint convention (closed/open/half-open) and whether touching ranges overlap.",
+        "Specify coordinate type and bounds, number of intervals/queries, and whether endpoints may be equal or negative.",
+        "Define required output order and tie-breaking; justify the intended time and memory limits."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find the Maximum-Weight Segment Under Interval Contributions pending finalized input contract.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Illustrate the interval relationships relevant to Find the Maximum-Weight Segment Under Interval Contributions, including endpoint behavior."
+        },
+        {
+          "input": "Concrete example B with touching, nested, duplicate, empty, or disjoint ranges as permitted.",
+          "output": "Expected result pending independent derivation.",
+          "explanation": "Explain how the boundary convention changes the result and why the selected invariant is maintained."
+        }
+      ],
+      "hints": [
+        "Draw the ranges on a number line and decide explicitly whether shared endpoints count as overlap.",
+        "For sorted or sweep-line approaches, state what the active set represents immediately before and after each endpoint event."
+      ],
+      "editorial": "Editorial placeholder for Find the Maximum-Weight Segment Under Interval Contributions. Finalize the algorithm from the endpoint convention and input guarantees. State the sorting/sweep-line/data-structure invariant, prove correctness, handle equal endpoints and empty/disjoint/nested cases, and analyze time and auxiliary space in terms of n, q, and the number of distinct coordinates.",
+      "complexity": {
+        "time": "Pending final algorithm and bounds; express in terms of interval count n, query count q, and/or distinct endpoints m.",
+        "space": "Pending active-set, output, and coordinate-storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize interval model and method contract */ }",
+        "python": "def solve(data):\n    # define endpoint convention and interval contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize interval model and method contract */ };",
+        "javascript": "function solve(data) { /* define endpoint and numeric semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline interval testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete overlap/touching/disjoint testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton interval collection, where allowed.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Equal endpoints, nested ranges, duplicates, or negative coordinates as applicable.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or high-overlap adversarial interval set.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "intervals",
+        "advanced",
+        "range-processing",
+        "endpoint-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "interval-modeling",
+          "sorting-or-sweep-line",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    }
+  ]
+}
