@@ -663,3 +663,18 @@ Next: continue remaining Two Pointers/Strings/Sliding Window overlaps, then sele
 - No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: SW-0024, SW-0026–0030, SW-0036–0037 against remaining topic records.
+
+
+## Duplicate adjudication pass 19 — remaining Sliding Window clusters (2026-11-25)
+
+- SW-0024: no direct duplicate found in inspected Arrays/Two Pointers candidates.
+- SW-0026 and SW-0034 share a <=K sum window predicate but differ in output objective (longest one window vs count all subarrays).
+- SW-0027 is a positive-only specialization of HSH-0017/ARR-0084 (longest exact-sum subarray); consider one generalized canonical contract plus a positive-only technique variant.
+- SW-0028 is shortest-window optimization, distinct from at-most/exactly-K distinct subarray counting.
+- SW-0029 (one target letter frequency) differs from SW-0030 (every value frequency in an integer window).
+- SW-0036 differs from STR-0010 (maximum fixed-window vowel count vs shortest all-five-vowel coverage).
+- SW-0037 had no exact comparator among inspected records.
+- HSH-0017 first-example explanation is inconsistent with its target-5 output; actual length-six target window is [5,-2,3,0,-3,2]. Logged as separate content QA evidence; no test or edit.
+- Earlier SW comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
+
+Next: Hashing cross-topic clusters against Two Pointers and Binary Search.
