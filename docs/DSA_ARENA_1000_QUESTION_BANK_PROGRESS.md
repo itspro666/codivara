@@ -698,3 +698,15 @@ Next: Hashing cross-topic clusters against Two Pointers and Binary Search.
 - Earlier HSH comparisons were not repeated. No records changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes.
 
 Next: continue remaining Hashing comparisons against Arrays/Two Pointers/Strings/Bit Manipulation.
+
+
+## Global duplicate audit — pass 21 (2026-11-25)
+- Reviewed the remaining Hashing distinctness, static/dynamic frequency, equal-value pair/triplet, modular pair, XOR-subarray, binary-array balance, four-array sum, and frequency-classification clusters against the Arrays, Two Pointers, Strings, Sliding Window, Binary Search, and Bit Manipulation inventories.
+- HSH-0001/HSH-0049 are related one-array vs two-array union scope; HSH-0002 vs BS-0050 is boolean vs constrained witness, with ARR-0031 still blocked. HSH-0003/HSH-0027 are aggregate vs first-witness outputs; HSH-0004/HSH-0028 are static vs dynamic queries; HSH-0009/HSH-0029 differ by index-pair vs index-triplet cardinality.
+- HSH-0010, HSH-0038, HSH-0041, and HSH-0048 use different frequency predicates. HSH-0013/HSH-0045 are a related derived boolean/count pair. HSH-0014 is a distinct even-frequency property. No exact duplicate was found for HSH-0015.
+- HSH-0021 fixed-window distinct counts differ from all-subarray distinct-count totals. HSH-0024 exact-XOR subarray counting differs from BIT-0027's unfinished below-bound XOR placeholder and ARR-0074 prefix-XOR output. HSH-0025 uses aligned two-array equal-sum spans, related to but distinct from ARR-0087's one-array equal-zero/one span.
+- HSH-0033 same-remainder pairs differ from HSH-0047 sum-divisible pairs. HSH-0034 exact-product pair counting differs from BS-0043 kth-product selection. HSH-0036 four-array index quadruple counting differs from TP-0020 unique value quadruplets from one array. HSH-0040 minimum repetition gap differs from HSH-0007 first second-occurrence event; HSH-0042 power-of-two pair sums differ from fixed-target/below-threshold pair sums.
+- Logged two manual editorial issues: HSH-0013's self-correcting first-example explanation and HSH-0047's confusing divisibility sentence. No problem content was edited.
+- Full evidence is in pass 21 of the duplicate adjudication log. No candidates changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+
+Next: continue any remaining Hashing candidates not yet adjudicated, then proceed to the next unreviewed topic cluster without repeating completed passes.
