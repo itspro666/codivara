@@ -114,3 +114,8 @@ The latest progress ledger and duplicate-adjudication log are authoritative for 
 ## Trie candidate disposition and authoring update — 2026-11-26
 
 The Trie candidate inventory remains 20. A candidate-by-candidate disposition was added to the duplicate adjudication log. One candidate, CDA-TRIE-0003, has now been fully authored as a draft multiset problem with multiplicity-aware add/remove/exact/prefix operations, concrete examples, testcase pairs and four-language reference solutions. It remains DRAFT / NOT_PUBLISHED; this does not increase accepted or published counts. The other 19 Trie candidates remain unchanged and subject to the documented overlap/contract blockers. No validation, compilation, testcase execution, rights clearance, acceptance, publication or judge activation is claimed.
+
+
+## Trie candidate contract update — 2026-11-26
+
+CDA-TRIE-0005 has been fully drafted as a static dictionary query: select the longest word for which every non-empty prefix is present as a complete dictionary word, with lexicographically smallest tie-break and `-1` if none. The full statement, bounds, examples, five concrete input/output testcase definitions, hints, editorial, complexity and four-language reference solutions are present. Statement-level comparison against the 20 authored String candidates and the known legacy Trie exercises found no same-contract task; this is a preliminary distinctness disposition only. TRIE-0003 and TRIE-0005 are the two complete authored records in the current Trie increment; all remain draft/unpublished and acceptance count remains zero. No validation, compilation, execution, rights clearance, publication or judge activation was performed.
