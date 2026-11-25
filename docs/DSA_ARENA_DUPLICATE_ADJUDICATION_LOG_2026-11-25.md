@@ -1340,3 +1340,8 @@ The second example and its matching public testcase were manually corrected so P
 ### Review boundary
 
 Only CDA-TRIE-0003 was authored in this increment. It remains DRAFT / NOT_PUBLISHED and is not accepted or rights-cleared. All other 19 candidates remain untouched. No records were deleted or merged. No validators, compilers, testcase runners, migrations, database operations or judge changes were performed.
+
+
+## Trie candidate disposition update — 2026-11-26 (TRIE-0005)
+
+**CDA-TRIE-0005 — Find the Longest Stored Word Built One Character at a Time: AUTHORING DISTINCT / DRAFT.** Compared against both authored String packs (CDA-STR-0001 through CDA-STR-0020) and the inspected legacy Trie exercises. No String candidate asks for the longest dictionary entry whose every non-empty prefix is itself a complete dictionary entry. Legacy `tries-1.md` answers independent prefix-existence YES/NO queries; `tries-2.md` exposes mutable INSERT/exact SEARCH/PREFIX operations. This candidate instead performs a static dictionary optimization with a prefix-closure condition and deterministic longest/lexicographic selection. This is a preliminary contract-level distinctness finding, not final human duplicate approval. Rights, editorial and technical review remain pending; no execution or validation performed.
