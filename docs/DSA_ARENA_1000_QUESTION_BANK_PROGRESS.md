@@ -821,3 +821,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Internal groups reviewed: flag register operations; first enabled bit vs clearing least significant set bit; fixed-width rotate/reverse; packed-field read/write; run-length/popcount objectives; static/dynamic/range-constrained XOR; subset enumeration and disjoint-mask partitioning. All remain blocked pending contracts.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Intervals (20 records), then Math and Number Theory and Advanced Algorithms.
+
+
+## Global duplicate audit — pass 34 (2026-11-25)
+- Inspected all 20 Interval candidates (CDA-INT-0001–CDA-INT-0020) across two packs.
+- **Record-level semantic audit remains blocked:** 20/20 statements are generic instructions; 20/20 input/output fields are empty; 20/20 examples are pending; 20/20 four-language reference solutions are PENDING. Endpoint inclusion, touching, coordinate domain, and event ordering are undefined.
+- Logged likely overlaps: INT-0008/INT-0014 (minimum rooms vs peak concurrency), INT-0015/HEAP-0019/TP-0023 (smallest range covering sorted lists), and INT-0007/GRD-0002 (remove fewest overlaps vs maximum compatible intervals). INT-0004/0005/0013 form a related merge/insert/overlap-connectivity family; INT-0016 is a weighted interval-scheduling candidate pending DP contract completion.
+- Distinct output models include interval-set intersection, continuous covered length vs integer-point count, resource assignment vs room count, offline coverage queries vs dynamic range updates, and maximum weighted segment.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Math and Number Theory (25 records), then Advanced Algorithms (20 records).
