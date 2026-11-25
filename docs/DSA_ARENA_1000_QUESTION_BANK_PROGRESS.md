@@ -803,3 +803,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Tracker inconsistency: topic allocation still reports Graphs 0/80 although eight graph packs and 80 candidate IDs are present; no count was silently changed.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Tries topic inventory (20 records), without repeating the Graphs placeholder findings.
+
+
+## Global duplicate audit — pass 32 (2026-11-25)
+- Inspected all 20 Trie candidates (CDA-TRIE-0001–CDA-TRIE-0020) across two packs.
+- **Record-level semantic audit remains blocked:** 20/20 statements are generic authoring instructions; 20/20 input/output fields are empty; 20/20 examples are pending; 20/20 four-language reference solutions are PENDING.
+- Logged overlap risks: TRIE-0001 vs existing insert/exact-search/prefix-search exercises; TRIE-0006 vs existing prefix lookup; TRIE-0010/STR-0013 longest common prefix; TRIE-0016/BIT-0020 maximum XOR pair; TRIE-0018/BIT-0026 dynamic maximum XOR queries; TRIE-0020/BIT-0025 minimum-XOR spanning tree. All require finalized contracts before definitive consolidation.
+- Related trie family: word terminal markers vs prefix counts, deletion/pruning, prefix enumeration vs lexicographic enumeration, wildcard search vs full pattern matching, one-edit dictionary lookup vs string edit distance, radix compression vs edge splitting, distinct-substring count vs longest repeated substring, max-XOR subarray vs pair, and deletable multiset vs mutable hashing.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Bit Manipulation topic audit (30 records), including the previously blocked Hashing/Bit comparison.
