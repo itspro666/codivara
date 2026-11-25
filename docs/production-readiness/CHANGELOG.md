@@ -23,3 +23,10 @@
 - Hosted Codivara CI run #1158 and supply-chain run #962 on the test commit both failed before any steps: runner names were blank, step arrays empty and jobs completed in about two seconds. The focused and full test suites therefore remain unverified; this is not evidence that the new code failed.
 - Inspected public learning-content queries: the reviewed list/detail SQL paths include `status='PUBLISHED'` filters. Keep this filter covered by tests.
 - No production deployment, database operation, migration, judge activation, content publication, secret access, merge or main-branch change occurred.
+
+
+## 2026-11-26 — Latest candidate CI recheck
+
+- Rechecked final documentation checkpoint head `2ead9c8db422f6c5bf8869843203d857506f2c9b`.
+- Codivara CI run #1161 (ID `45684344218`) and supply-chain run #965 (ID `45684344242`) again failed before executing any steps: runner name blank, zero steps, completion within about one second. No source/test or Trivy scan result was produced.
+- The next session must investigate GitHub Actions runner availability/account restrictions and then execute the auth regression tests; do not weaken workflow gates.
