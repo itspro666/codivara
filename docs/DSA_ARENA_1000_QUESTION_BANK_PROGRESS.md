@@ -773,3 +773,13 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Reviewed dynamic median vs streaming median, static kth selection vs live-stream kth, room allocation vs server scheduling, capital selection vs fixed-order initial capital, and three different fuel/refueling models; these remain distinct contracts.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Greedy Algorithms topic audit (45 records), avoiding previously completed pair decisions.
+
+
+## Global duplicate audit — pass 29 (2026-11-25)
+- Reviewed all 45 Greedy Algorithms records (CDA-GRD-0001–CDA-GRD-0045) across five packs.
+- New duplicate candidates: GRD-0012/SQ-0026 (circular fuel route), GRD-0015/SQ-0029 (remove k digits), GRD-0039/BS-0034 (maximize minimum separation; recommend BS-0034), GRD-0041/SQ-0041 (minimum parentheses insertions), and GRD-0043/STR-0007 (unique character frequencies; recommend STR-0007). Existing GRD-0018/HEAP-0031 unit-time deadline scheduling candidate is preserved from pass 28.
+- Blocked likely overlap: GRD-0011/DP-0040 (minimum jumps). Related-but-distinct: contiguous ordered partition vs unrestricted worker assignment; minimum initial energy vs initial capital in fixed order; bridge selection vs LIS; weighted vs unweighted equalization; and interval stabbing vs continuous garden coverage.
+- Confirmed distinct: applicant-role maximum-cardinality matching vs minimum-maximum-difference full matching; partition-labels vs unique-character segments; adjacent vs arbitrary swaps; fixed-range linear refills vs variable-fuel stops; and one-server vs multi-server scheduling.
+- Manual QA: 38/45 Greedy second-example explanations use generic filler text rather than explaining their sample. No content edits made.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Dynamic Programming topic audit (100 records); treat generic DP prompt placeholders as blocked comparisons until contracts are finalized.
