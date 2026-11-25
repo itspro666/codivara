@@ -259,7 +259,7 @@
         },
         {
           "input": "9\nPREFIX a\nADD apple\nADD app\nADD apple\nEXACT apple\nPREFIX app\nREMOVE apple\nEXACT apple\nPREFIX apple",
-          "output": "0\n1\n2\n3\n2\n1\n1",
+          "output": "0\n1\n1\n2\n2\n3\n1\n1\n1",
           "explanation": "The first prefix query finds nothing. Two apple occurrences and one app occurrence are then stored. Removing one apple leaves one exact apple and two total words with prefix app; prefix apple counts only the remaining apple."
         }
       ],
@@ -293,7 +293,7 @@
         {
           "kind": "PUBLIC",
           "input": "9\nPREFIX a\nADD apple\nADD app\nADD apple\nEXACT apple\nPREFIX app\nREMOVE apple\nEXACT apple\nPREFIX apple",
-          "output": "0\n1\n1\n2\n2\n2\n1\n1\n1"
+          "output": "0\n1\n1\n2\n2\n3\n1\n1\n1"
         },
         {
           "kind": "HIDDEN",
