@@ -683,3 +683,55 @@ The remaining RB records were inspected and no same-contract duplicate was estab
 All 60 Recursion and Backtracking records were inspected. The most concrete internal duplicate candidate is RB-0037/RB-0056. RB-0049/STR-0065 and the RB/DP pairs above remain candidates or blocked comparisons because the corresponding Strings/DP contracts are placeholders. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: proceed to the next unreviewed topic cluster in the tracker (Linked Lists), comparing all 45 Linked Lists drafts against the completed Arrays / Strings / Hashing / Two Pointers / Sliding Window / Binary Search / Sorting / Heap / Recursion and Backtracking decisions. Do not repeat any completed pair. Preserve blocked comparisons until their counterpart contracts are finalized.
+
+
+## Duplicate adjudication pass 24 — Linked Lists topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 45 Linked Lists records CDA-LL-0001 through CDA-LL-0045 across seven packs. Compared their stated data-structure operations and contracts with the completed Arrays, Strings, Hashing, Two Pointers, Sliding Window, Binary Search, Sorting, Heap, and Recursion/Backtracking reviews. This pass records within-topic generalizations and cross-topic specializations without treating a shared pointer technique or operation name as proof of duplication.
+
+### Related variants and specialization clusters
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-LL-0005` / `LL-0006` vs `LL-0007` | **RELATED endpoint specializations of positional insertion** | LL-0007 inserts at any valid position 0..n; position 0 is head insertion (LL-0005) and position n is tail append (LL-0006). The generalized operation subsumes both endpoint cases. Keep endpoint exercises only if they are deliberate FOUNDATION pointer-manipulation lessons; otherwise one positional-insertion problem can teach both. |
+| `CDA-LL-0008` / `LL-0009` vs `LL-0014` | **RELATED endpoint specializations of positional deletion** | LL-0014 deletes a node at any valid zero-based position. Deleting position 0 is LL-0008; deleting n−1 is LL-0009. Same node-removal effect with narrower endpoint inputs; curriculum-owner decision required. |
+| `CDA-LL-0015` vs `CDA-RB-0008` | **RELATED same counting predicate, different underlying structure** | Both recursively count occurrences of a target value, but RB-0008 traverses an array by index while LL-0015 traverses next references. This is a clear data-structure/recursion specialization, not a different counting objective. Retain both only if the linked-list traversal lesson is intentional. |
+| `CDA-LL-0016` vs `CDA-RB-0005` | **RELATED reverse-output pattern, distinct input model** | Both produce reverse order recursively without needing to mutate the source sequence; LL-0016 emits linked-list values tail-to-head, while RB-0005 reverses a printable-ASCII string. Similar recursion pattern, but different data representation and output unit. |
+| `CDA-LL-0019` vs `LL-0020` | **RELATED middle-node specialization** | LL-0019 returns the second middle node for even-length lists. LL-0020 returns the k-th node from the end. For a computed k based on length, the middle node can be expressed as a special k-from-end query; the contracts teach different fast/slow and two-pointer use cases, so retain only with deliberate pedagogical distinction. |
+| `CDA-LL-0021` vs `LL-0014` | **RELATED index-direction variant** | Both remove exactly one node. LL-0014 receives a zero-based index from the head; LL-0021 receives a positive rank from the tail and uses the n-th-from-end convention. The latter is a useful two-pointer specialization, but not a new removal objective. |
+| `CDA-LL-0022` vs `LL-0023` | **RELATED cycle-analysis outputs, not duplicates** | LL-0022 identifies the cycle-entry node/index; LL-0023 returns the cycle length. Both can use Floyd's tortoise-and-hare technique, but the required result is different and neither is derivable from the other without additional traversal. |
+| `CDA-LL-0029` vs `LL-0030` | **RELATED segment-reversal generalization** | LL-0029 reverses one caller-specified inclusive interval; LL-0030 reverses complete consecutive groups of size k and leaves an undersized final group unchanged. The latter repeatedly applies a fixed-size block policy; preserve both only as distinct interval vs repeated-group contracts. |
+| `CDA-LL-0035` vs `LL-0036` | **DISTINCT digit representation** | LL-0035 stores least-significant digit first and supports carry propagation in forward traversal; LL-0036 stores most-significant digit first and requires a different carry strategy (e.g. recursion/stack). They represent the same arithmetic operation but have materially different list order and algorithmic constraints. |
+| `CDA-LL-0039` vs `LL-0042` | **DISTINCT sorted-list structures** | LL-0039 inserts into a sorted doubly linked list with prev/next links. LL-0042 inserts into a sorted circular singly linked list and defines the printed head as the minimum. Boundary and traversal invariants differ. |
+| `CDA-LL-0043` vs `LL-0044` | **DISTINCT polynomial operations** | Both use linked-list term representations, but LL-0043 adds two polynomials and merges matching exponents, while LL-0044 multiplies terms pairwise and aggregates resulting exponents. Different arithmetic objectives and complexity. |
+
+### Cross-topic comparisons — distinct contracts
+
+- LL-0003 (first matching node) and LL-0004 (read at index) are linked-list traversals, not duplicates of array search/index access: pointer-based node traversal and empty/out-of-range handling are central to the lessons.
+- LL-0007/0014 (positional insertion/deletion) are linked-list rewiring tasks, not exact duplicates of array insertion/deletion because arrays shift contiguous elements rather than relink nodes.
+- LL-0017 (structural sequence equality) is distinct from multiset equality and array-set intersection; order and length both matter.
+- LL-0018 (split nodes by original even/odd positions, reusing nodes) differs from parity-value partition and stable array partition tasks.
+- LL-0024 defines intersection by shared node identity, not equal values; it is not a value-set intersection or common-suffix-by-value task.
+- LL-0025 merges two sorted linked lists by reusing nodes. It shares the merge pattern with sorting/array tasks but has different node ownership and relinking constraints.
+- LL-0026 tests palindrome order in a linked list and requires restoration of the original links; it is not the string-palindrome or one-deletion-palindrome contract.
+- LL-0027 rotates node links to the right; array rotation changes positions in contiguous storage and is not an exact data-structure duplicate.
+- LL-0028 swaps node links in adjacent pairs; it is not the same as swapping array values or moving zeroes.
+- LL-0031 interleaves first/last nodes in one list; it is not the same as a stable low/high or parity partition.
+- LL-0032 is a stable value-pivot partition of nodes; the previously reviewed array sign/parity partitions use different predicates and storage semantics.
+- LL-0033 removes repeated values from an already sorted list while preserving the first node; it shares a deduplication goal with array/string tasks but has distinct linked-node mutation constraints.
+- LL-0034 sorts a linked list by merge sort and relinks nodes rather than copying values into an array. Same named algorithm family as array merge sort, but not the same input/implementation contract.
+- LL-0037 clones next/random pointer object relationships and requires distinct copied nodes; no same-contract candidate was identified in the reviewed packs.
+- LL-0038 reverses a doubly linked list by swapping next/prev; it is structurally distinct from singly linked-list reversal and from string reversal.
+- LL-0040 deletes by index in a doubly linked list and can traverse from the nearer end; the prev-link capability distinguishes it from LL-0014's singly linked list.
+- LL-0041 splits a circular list into two circular halves, preserving circularity and an extra node in the first half when odd; it differs from LL-0018's alternating-position split into linear lists.
+- LL-0045 splits into k consecutive size-balanced parts and includes empty parts when k exceeds n; it is not an alternating split or equal-sum subset partition.
+
+### Internal review boundary
+
+All 45 Linked Lists records were inspected. No exact duplicate pair was established within this topic or against the previously reviewed topic packs. The endpoint insertion/deletion variants and recursive target-count/reverse-output pairs are related curriculum specializations; they require owner decisions if the question bank intends to minimize repeated logical objectives. This scoped pass does not certify uniqueness against unreviewed legacy exercises, unpublished judge candidates, or future Graphs/Greedy content.
+
+No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: proceed to Stacks and Queues (45 records), compare against linked-list, string parsing, recursion, and prior sliding-window/hash/heap material, and avoid repeating completed pair decisions.
