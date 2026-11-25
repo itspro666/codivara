@@ -6,7 +6,7 @@
   "publicationStatus": "NOT_PUBLISHED",
   "rights": {
     "status": "USER_OWNED",
-    "provenance": "Original Codivara-authored trie candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "provenance": "Original Codivara-authored trie candidate archetypes. Individual finalized content remains subject to independent rights review.",
     "reviewRequired": true
   },
   "scope": {
@@ -240,78 +240,84 @@
       "title": "Delete a Word without Breaking Shared Prefixes",
       "topic": "tries",
       "difficulty": "EASY",
-      "statement": "Develop an original problem for **Delete a Word without Breaking Shared Prefixes**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
-      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
-      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "statement": "Maintain a mutable multiset of lowercase words using a trie. Process Q operations. ADD word inserts one occurrence, even when the word is already present. REMOVE word removes exactly one occurrence if present and otherwise changes nothing. EXACT word reports the number of stored occurrences equal to word. PREFIX prefix reports the total number of stored occurrences of all words beginning with prefix. A word may be both a complete stored word and a prefix of longer stored words. Removing a word must not remove nodes still needed by another stored word. The operation set is intentionally a multiset-maintenance contract with multiplicity-aware deletion and prefix occurrence counts; it is not a replacement for the existing basic INSERT/SEARCH/PREFIX exercise.",
+      "input": "The first line contains an integer Q, the number of operations. Each of the next Q lines contains an operation token and one non-empty lowercase English word: ADD word, REMOVE word, EXACT word, or PREFIX prefix.",
+      "output": "For every operation, print one integer on its own line. ADD prints the new exact multiplicity of that word. REMOVE prints 1 if one occurrence was removed and 0 otherwise. EXACT prints the current exact multiplicity. PREFIX prints the total multiplicity of all stored words beginning with the given prefix.",
       "constraints": [
-        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
-        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+        "1 <= Q <= 200000.",
+        "Each word contains only characters 'a' through 'z'.",
+        "1 <= word length <= 1000.",
+        "The sum of lengths of all words appearing in the input is at most 2000000.",
+        "The multiset is initially empty. Duplicate insertions are allowed. REMOVE deletes one occurrence, not every occurrence.",
+        "All answers fit in a signed 32-bit integer."
       ],
       "examples": [
         {
-          "input": "Concrete example A pending finalized operation contract.",
-          "output": "Expected result pending independent derivation.",
-          "explanation": "Illustrate the central delete a word without breaking shared prefixes operation and show how trie paths or terminal/count metadata encode the answer."
+          "input": "8\nADD car\nADD cart\nADD car\nPREFIX car\nREMOVE car\nEXACT car\nPREFIX car\nREMOVE cat",
+          "output": "1\n1\n2\n3\n1\n1\n2\n0",
+          "explanation": "The trie stores two occurrences of car and one of cart. PREFIX car counts all three occurrences. Removing car deletes one terminal occurrence but keeps the shared c-a-r path because car and cart are still represented."
         },
         {
-          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
-          "output": "Expected result pending independent derivation.",
-          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+          "input": "9\nPREFIX a\nADD apple\nADD app\nADD apple\nEXACT apple\nPREFIX app\nREMOVE apple\nEXACT apple\nPREFIX apple",
+          "output": "0\n1\n2\n3\n2\n1\n1",
+          "explanation": "The first prefix query finds nothing. Two apple occurrences and one app occurrence are then stored. Removing one apple leaves one exact apple and two total words with prefix app; prefix apple counts only the remaining apple."
         }
       ],
       "hints": [
-        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
-        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+        "At each node, maintain the number of stored word occurrences whose paths pass through that node; at terminal nodes, separately maintain the exact-word multiplicity.",
+        "During REMOVE, first verify that the terminal multiplicity is positive. Only then decrement the terminal count and every path count; prune a child only when its path count becomes zero."
       ],
-      "editorial": "Editorial placeholder for Delete a Word without Breaking Shared Prefixes. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "editorial": "Use a 26-way trie. Each node stores passCount, the total number of stored occurrences whose words pass through that node, and endCount, the number of occurrences ending exactly there. For ADD, create missing nodes, increment passCount at the root and every visited node, then increment endCount at the terminal node; output endCount. For REMOVE, record the path and edge indices while traversing. If a node is missing or the terminal endCount is zero, output 0 and make no changes. Otherwise decrement endCount and passCount along the complete path, output 1, and walk upward pruning child links whose passCount has become zero. EXACT traverses the word and returns endCount, or zero if a path is missing. PREFIX traverses the prefix and returns that node's passCount, or zero if missing. Correctness follows from the invariant that passCount equals the number of multiset occurrences sharing that prefix and endCount equals the multiplicity of the exact word. ADD preserves both counts by adding one occurrence along exactly its path. A successful REMOVE subtracts one from precisely those counts; an unsuccessful REMOVE changes none. Pruning a zero-count subtree is safe because no stored word uses it. EXACT and PREFIX therefore return their specified multiplicities. Each operation visits at most the characters in its word, so time is O(L) per operation; total time is O(sum of input word lengths). Space is O(26V) for V allocated trie nodes, with V bounded by one plus the total number of input characters.",
       "complexity": {
-        "time": "Pending final trie variant and key/operation bounds.",
-        "space": "Pending node layout, branching factor, and stored-key limits."
+        "time": "O(L) per operation, where L is the operation word length; O(S) total over all input characters.",
+        "space": "O(26V), where V is the number of trie nodes allocated; V <= 1 + S."
       },
       "starterCode": {
-        "java": "class Solution { /* finalize API and trie node representation */ }",
-        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
-        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
-        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+        "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n  static class Node { Node[] next = new Node[26]; int pass, end; }\n  static Node root = new Node();\n  static int index(char c) { return c - 'a'; }\n  static int add(String s) { Node u=root; u.pass++; for(char c:s.toCharArray()){int k=index(c); if(u.next[k]==null)u.next[k]=new Node(); u=u.next[k]; u.pass++;} return ++u.end; }\n  static int exact(String s) { Node u=root; for(char c:s.toCharArray()){u=u.next[index(c)]; if(u==null)return 0;} return u.end; }\n  static int prefix(String s) { Node u=root; for(char c:s.toCharArray()){u=u.next[index(c)]; if(u==null)return 0;} return u.pass; }\n  static int remove(String s) { Node[] path=new Node[s.length()+1]; int[] edge=new int[s.length()]; Node u=root; path[0]=u; for(int i=0;i<s.length();i++){edge[i]=index(s.charAt(i)); u=u.next[edge[i]]; if(u==null)return 0; path[i+1]=u;} if(u.end==0)return 0; u.end--; for(Node n:path)n.pass--; for(int i=s.length()-1;i>=0;i--)if(path[i+1].pass==0)path[i].next[edge[i]]=null; else break; return 1; }\n  public static void main(String[] args)throws Exception { Scanner sc=new Scanner(System.in); int q=sc.nextInt(); StringBuilder out=new StringBuilder(); while(q-->0){String op=sc.next(),s=sc.next(); int ans=op.equals(\"ADD\")?add(s):op.equals(\"REMOVE\")?remove(s):op.equals(\"EXACT\")?exact(s):prefix(s); out.append(ans).append('\\n');} System.out.print(out); }\n}",
+        "python": "import sys\n\nclass Node:\n    __slots__ = ('children', 'pass_count', 'end_count')\n    def __init__(self):\n        self.children = [None] * 26\n        self.pass_count = 0\n        self.end_count = 0\n\nclass Trie:\n    def __init__(self): self.root = Node()\n    def add(self, word):\n        node = self.root\n        node.pass_count += 1\n        for ch in word:\n            i = ord(ch) - 97\n            if node.children[i] is None: node.children[i] = Node()\n            node = node.children[i]\n            node.pass_count += 1\n        node.end_count += 1\n        return node.end_count\n    def exact(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children[ord(ch) - 97]\n            if node is None: return 0\n        return node.end_count\n    def prefix(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children[ord(ch) - 97]\n            if node is None: return 0\n        return node.pass_count\n    def remove(self, word):\n        node = self.root\n        path = [node]\n        edges = []\n        for ch in word:\n            i = ord(ch) - 97\n            edges.append(i)\n            node = node.children[i]\n            if node is None: return 0\n            path.append(node)\n        if node.end_count == 0: return 0\n        node.end_count -= 1\n        for item in path: item.pass_count -= 1\n        for i in range(len(word) - 1, -1, -1):\n            if path[i + 1].pass_count == 0: path[i].children[edges[i]] = None\n            else: break\n        return 1\n\ndef solve(data):\n    tokens = data.split()\n    q = int(tokens[0]); pos = 1\n    trie = Trie(); out = []\n    for _ in range(q):\n        op, word = tokens[pos], tokens[pos + 1]; pos += 2\n        if op == 'ADD': out.append(str(trie.add(word)))\n        elif op == 'REMOVE': out.append(str(trie.remove(word)))\n        elif op == 'EXACT': out.append(str(trie.exact(word)))\n        else: out.append(str(trie.prefix(word)))\n    return '\\n'.join(out)\n\nif __name__ == '__main__':\n    print(solve(sys.stdin.read()))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node { array<Node*,26> next{}; int pass=0, end=0; };\nstruct Trie {\n Node* root=new Node();\n int add(const string& s){Node* u=root; ++u->pass; for(char c:s){int k=c-'a'; if(!u->next[k])u->next[k]=new Node(); u=u->next[k]; ++u->pass;} return ++u->end;}\n int exact(const string& s){Node* u=root; for(char c:s){u=u->next[c-'a']; if(!u)return 0;} return u->end;}\n int prefix(const string& s){Node* u=root; for(char c:s){u=u->next[c-'a']; if(!u)return 0;} return u->pass;}\n int remove(const string& s){vector<Node*> path{root}; vector<int> edge; Node* u=root; for(char c:s){int k=c-'a'; edge.push_back(k); u=u->next[k]; if(!u)return 0; path.push_back(u);} if(u->end==0)return 0; --u->end; for(Node* n:path)--n->pass; for(int i=(int)s.size()-1;i>=0;--i){if(path[i+1]->pass==0)path[i]->next[edge[i]]=nullptr; else break;} return 1;}\n};\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int q;if(!(cin>>q))return 0;Trie t;while(q--){string op,w;cin>>op>>w;int ans=op==\"ADD\"?t.add(w):op==\"REMOVE\"?t.remove(w):op==\"EXACT\"?t.exact(w):t.prefix(w);cout<<ans<<'\\n';}}",
+        "javascript": "const fs = require('fs');\nclass Node { constructor(){ this.next = Array(26).fill(null); this.pass = 0; this.end = 0; } }\nclass Trie {\n constructor(){ this.root = new Node(); }\n add(s){let u=this.root; u.pass++; for(const c of s){const k=c.charCodeAt(0)-97; if(!u.next[k])u.next[k]=new Node(); u=u.next[k]; u.pass++;} return ++u.end;}\n exact(s){let u=this.root; for(const c of s){u=u.next[c.charCodeAt(0)-97]; if(!u)return 0;} return u.end;}\n prefix(s){let u=this.root; for(const c of s){u=u.next[c.charCodeAt(0)-97]; if(!u)return 0;} return u.pass;}\n remove(s){let u=this.root; const path=[u], edges=[]; for(const c of s){const k=c.charCodeAt(0)-97; edges.push(k); u=u.next[k]; if(!u)return 0; path.push(u);} if(u.end===0)return 0; u.end--; for(const n of path)n.pass--; for(let i=s.length-1;i>=0;i--){if(path[i+1].pass===0)path[i].next[edges[i]]=null; else break;} return 1;}\n}\nconst tokens=fs.readFileSync(0,'utf8').trim().split(/\\s+/); let p=0; const q=Number(tokens[p++]); const trie=new Trie(), out=[];\nfor(let i=0;i<q;i++){const op=tokens[p++],w=tokens[p++]; out.push(String(op==='ADD'?trie.add(w):op==='REMOVE'?trie.remove(w):op==='EXACT'?trie.exact(w):trie.prefix(w)));}\nprocess.stdout.write(out.join('\\n'));"
       },
       "referenceSolutions": {
-        "java": "PENDING — executable Java reference solution.",
-        "python": "PENDING — executable Python reference solution.",
-        "cpp": "PENDING — executable C++ reference solution.",
-        "javascript": "PENDING — executable JavaScript reference solution."
+        "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n static class Node { Node[] next=new Node[26]; int pass,end; }\n static final Node root=new Node();\n static int add(String s){Node u=root;u.pass++;for(int i=0;i<s.length();i++){int k=s.charAt(i)-'a';if(u.next[k]==null)u.next[k]=new Node();u=u.next[k];u.pass++;}return ++u.end;}\n static int exact(String s){Node u=root;for(int i=0;i<s.length();i++){u=u.next[s.charAt(i)-'a'];if(u==null)return 0;}return u.end;}\n static int prefix(String s){Node u=root;for(int i=0;i<s.length();i++){u=u.next[s.charAt(i)-'a'];if(u==null)return 0;}return u.pass;}\n static int remove(String s){Node[] path=new Node[s.length()+1];int[] edge=new int[s.length()];Node u=root;path[0]=u;for(int i=0;i<s.length();i++){int k=s.charAt(i)-'a';edge[i]=k;u=u.next[k];if(u==null)return 0;path[i+1]=u;}if(u.end==0)return 0;u.end--;for(Node n:path)n.pass--;for(int i=s.length()-1;i>=0;i--){if(path[i+1].pass==0)path[i].next[edge[i]]=null;else break;}return 1;}\n public static void main(String[]z){Scanner sc=new Scanner(System.in);int q=sc.nextInt();StringBuilder b=new StringBuilder();while(q-->0){String op=sc.next(),s=sc.next();int a=op.equals(\"ADD\")?add(s):op.equals(\"REMOVE\")?remove(s):op.equals(\"EXACT\")?exact(s):prefix(s);b.append(a).append('\\n');}System.out.print(b);}\n}",
+        "python": "import sys\nclass Node:\n    __slots__=('children','passed','ended')\n    def __init__(self): self.children=[None]*26; self.passed=0; self.ended=0\nclass Trie:\n    def __init__(self): self.root=Node()\n    def add(self,s):\n        u=self.root; u.passed+=1\n        for c in s:\n            k=ord(c)-97\n            if u.children[k] is None: u.children[k]=Node()\n            u=u.children[k]; u.passed+=1\n        u.ended+=1; return u.ended\n    def query(self,s,field):\n        u=self.root\n        for c in s:\n            u=u.children[ord(c)-97]\n            if u is None:return 0\n        return u.ended if field=='end' else u.passed\n    def remove(self,s):\n        u=self.root; path=[u]; edges=[]\n        for c in s:\n            k=ord(c)-97; edges.append(k); u=u.children[k]\n            if u is None:return 0\n            path.append(u)\n        if u.ended==0:return 0\n        u.ended-=1\n        for v in path:v.passed-=1\n        for i in range(len(s)-1,-1,-1):\n            if path[i+1].passed==0:path[i].children[edges[i]]=None\n            else:break\n        return 1\ndef solve(data):\n    a=data.split(); q=int(a[0]); j=1; t=Trie(); out=[]\n    for _ in range(q):\n        op,s=a[j],a[j+1];j+=2\n        if op=='ADD':v=t.add(s)\n        elif op=='REMOVE':v=t.remove(s)\n        else:v=t.query(s,'end' if op=='EXACT' else 'pass')\n        out.append(str(v))\n    return '\\n'.join(out)\nif __name__=='__main__':print(solve(sys.stdin.read()))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nstruct Node{array<Node*,26> ch{};int passed=0,ended=0;};\nstruct Trie{Node* root=new Node();int add(const string&s){Node*u=root;++u->passed;for(char c:s){int k=c-'a';if(!u->ch[k])u->ch[k]=new Node();u=u->ch[k];++u->passed;}return ++u->ended;}int query(const string&s,bool exact){Node*u=root;for(char c:s){u=u->ch[c-'a'];if(!u)return 0;}return exact?u->ended:u->passed;}int remove(const string&s){vector<Node*>p{root};vector<int>e;Node*u=root;for(char c:s){int k=c-'a';e.push_back(k);u=u->ch[k];if(!u)return 0;p.push_back(u);}if(!u->ended)return 0;--u->ended;for(auto*v:p)--v->passed;for(int i=(int)s.size()-1;i>=0;--i){if(p[i+1]->passed==0)p[i]->ch[e[i]]=nullptr;else break;}return 1;}};\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int q;cin>>q;Trie t;while(q--){string op,s;cin>>op>>s;int v=op==\"ADD\"?t.add(s):op==\"REMOVE\"?t.remove(s):t.query(s,op==\"EXACT\");cout<<v<<'\\n';}}",
+        "javascript": "const fs=require('fs');\nclass Node{constructor(){this.ch=Array(26).fill(null);this.passed=0;this.ended=0;}}\nclass Trie{constructor(){this.root=new Node();} add(s){let u=this.root;u.passed++;for(const c of s){const k=c.charCodeAt(0)-97;if(!u.ch[k])u.ch[k]=new Node();u=u.ch[k];u.passed++;}return ++u.ended;} query(s,exact){let u=this.root;for(const c of s){u=u.ch[c.charCodeAt(0)-97];if(!u)return 0;}return exact?u.ended:u.passed;} remove(s){let u=this.root;const path=[u],edges=[];for(const c of s){const k=c.charCodeAt(0)-97;edges.push(k);u=u.ch[k];if(!u)return 0;path.push(u);}if(!u.ended)return 0;u.ended--;for(const v of path)v.passed--;for(let i=s.length-1;i>=0;i--){if(path[i+1].passed===0)path[i].ch[edges[i]]=null;else break;}return 1;}}\nconst a=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,q=Number(a[i++]);const t=new Trie(),out=[];while(q--){const op=a[i++],s=a[i++];const v=op==='ADD'?t.add(s):op==='REMOVE'?t.remove(s):t.query(s,op==='EXACT');out.push(v);}process.stdout.write(out.join('\\n'));"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "Concrete public trie testcase pending statement.",
-          "output": "Expected output pending reference solution."
+          "input": "8\nADD car\nADD cart\nADD car\nPREFIX car\nREMOVE car\nEXACT car\nPREFIX car\nREMOVE cat",
+          "output": "1\n1\n2\n3\n1\n1\n2\n0"
         },
         {
           "kind": "PUBLIC",
-          "input": "Concrete shared-prefix or boundary testcase pending statement.",
-          "output": "Expected output pending reference solution."
+          "input": "9\nPREFIX a\nADD apple\nADD app\nADD apple\nEXACT apple\nPREFIX app\nREMOVE apple\nEXACT apple\nPREFIX apple",
+          "output": "0\n1\n1\n2\n2\n2\n1\n1\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
-          "output": "Pending independently derived result."
+          "input": "6\nREMOVE dog\nEXACT dog\nPREFIX d\nADD dog\nREMOVE dog\nEXACT dog",
+          "output": "0\n0\n0\n1\n1\n0"
         },
         {
           "kind": "HIDDEN",
-          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
-          "output": "Pending independently derived result."
+          "input": "10\nADD a\nADD ab\nADD abc\nPREFIX a\nREMOVE a\nEXACT a\nPREFIX a\nREMOVE ab\nPREFIX a\nEXACT abc",
+          "output": "1\n1\n1\n3\n1\n0\n2\n1\n1\n1"
         },
         {
           "kind": "HIDDEN",
-          "input": "Maximum key length / operation count / bit-width stress case.",
-          "output": "Pending independently derived result."
+          "input": "8\nADD z\nADD z\nADD zebra\nREMOVE z\nEXACT z\nPREFIX z\nREMOVE z\nPREFIX z",
+          "output": "1\n2\n1\n1\n1\n2\n1\n1"
         }
       ],
       "tags": [
         "tries",
-        "prefix-tree",
-        "foundation",
-        "string-or-bitwise-indexing"
+        "multiset",
+        "deletion",
+        "prefix-count",
+        "terminal-count",
+        "pruning"
       ],
       "interviewFocus": {
         "tier": "CORE",
@@ -333,9 +339,9 @@
       },
       "learningPath": {
         "stage": "FOUNDATION",
-        "sequencePriority": 1,
+        "sequencePriority": 3,
         "prerequisites": [],
-        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+        "note": "Follows basic Trie node and terminal-marker concepts; sequence after the foundational insert/search lesson once its legacy overlap is resolved."
       }
     },
     {
