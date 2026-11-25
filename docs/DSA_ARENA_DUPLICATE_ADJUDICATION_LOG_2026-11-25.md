@@ -783,3 +783,63 @@ Reviewed all 45 Stacks and Queues records CDA-SQ-0001 through CDA-SQ-0045 across
 All 45 Stacks and Queues records were inspected. Duplicate candidates are SQ-0017/SW-0003, SQ-0027/SW-0006, SQ-0013/STR-0040, SQ-0023/RB-0046, and SQ-0003/SQ-0039. Related implementation variants include SQ-0007/RB-0005, SQ-0002/STR-0029, SQ-0009/SQ-0040, SQ-0042/RB-0018, and SQ-0045/LL-0030. Human owner decisions are required before consolidation. No records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Trees and Binary Trees (90 records), comparing traversals, path/ancestor queries, serialization, construction, and tree-DP patterns against the completed recursion, linked-list, stack/queue, binary-search, and dynamic-programming inventories. Do not repeat completed decisions.
+
+
+## Duplicate adjudication pass 26 — Trees and Binary Trees topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 90 Trees and Binary Trees records CDA-TB-0001 through CDA-TB-0090 across nine packs. Compared their contracts within the topic and against the completed Recursion/Backtracking, Linked Lists, Stacks/Queues, Binary Search, Sorting, Arrays, and Dynamic Programming inventories. The review distinguishes same-result traversal variants from different tree properties, path definitions, and aggregate objectives.
+
+### Duplicate candidates / same logical traversal objective
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-TB-0002` vs `CDA-TB-0048` | **DUPLICATE CANDIDATE — same inorder output, recursive vs iterative method** | Both return the inorder traversal of a general binary tree in left-node-right order. TB-0048 adds an explicit-stack/no-recursion implementation constraint, while TB-0002 does not specify a method. Unless the curriculum explicitly requires an iterative-stack variant as a separate assessment, treat these as one problem with alternative solution methods. |
+| `CDA-TB-0003` vs `CDA-TB-0050` | **DUPLICATE CANDIDATE — same postorder output, recursive vs iterative method** | Both return left-right-node postorder. TB-0050 adds a one-stack/no-recursion constraint; the logical traversal output is unchanged. Consolidate as one postorder task with recursive and iterative method variants unless a technique-specific exercise is deliberately retained. |
+
+### Related variants and generalizations
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-TB-0001` / `0002` / `0003` vs `TB-0047` | **RELATED aggregate vs individual traversal outputs** | TB-0047 returns preorder, inorder, and postorder together without recursion; the first three records ask for one traversal each. The aggregate task includes all three results but adds the iterative constraint. Retain individual foundation exercises only if staged traversal learning is intentional. |
+| `CDA-TB-0027` vs `TB-0079` | **RELATED scalar vs witness output for the same optimization** | Both maximize the sum on a root-to-leaf path. TB-0027 returns only the maximum sum; TB-0079 returns one maximum-sum path with a deterministic left-first tie-break. The witness contains the scalar objective but adds reconstruction/tie semantics. |
+| `CDA-TB-0021` vs `TB-0060` | **RELATED vertical grouping vs column aggregation** | TB-0021 emits nodes grouped by horizontal-distance column in BFS order; TB-0060 emits the sum of values per column. The latter is an aggregate over the same column partition, not the same output contract. |
+| `CDA-TB-0012` vs `TB-0036` | **RELATED all-leaf vs left-leaf specialization** | TB-0036 sums only leaves that are left children; these are a subset of all leaves summed by TB-0012. Preserve both only if the left-child predicate is an intentional foundation exercise. |
+| `CDA-TB-0016` vs `TB-0038` / `TB-0080` | **RELATED all-level report vs selected-level aggregate** | TB-0016 returns sums for every depth; TB-0038 selects the maximum-sum level (with a tie rule); TB-0080 returns the sum for one requested depth. The latter outputs can be derived from the all-level vector, but the query objectives differ. |
+| `CDA-TB-0028` vs `TB-0052` | **RELATED root-to-leaf vs any-start downward path counting** | TB-0028 counts target-sum paths that start at the root and end at a leaf. TB-0052 counts downward ancestor-to-descendant paths starting at any node. TB-0052 generalizes start/end placement and is not an exact duplicate. |
+| `CDA-TB-0027` vs `TB-0053` / `TB-0054` | **DISTINCT path endpoint constraints** | TB-0027 requires root-to-leaf endpoints; TB-0053 permits any two nodes; TB-0054 requires two distinct leaves. The maximum-path-sum family shares a recurrence pattern, but the legal path sets differ. |
+| `CDA-TB-0056` vs `TB-0013` | **DISTINCT width definitions** | TB-0013 counts real nodes on each level and takes the maximum. TB-0056 uses complete-tree positional indices and counts the span between the first and last real node, including missing positions. Sparse levels can produce very different answers. |
+| `CDA-TB-0057` vs `TB-0040` | **RELATED complete vs perfect property** | Every perfect binary tree is complete, but a complete tree may have a partially filled final level and is not perfect. The predicates are not interchangeable. |
+| `CDA-TB-0058` vs `TB-0018` | **RELATED subtree containment vs whole-tree equality** | TB-0018 compares two complete trees; TB-0058 asks whether B occurs as a subtree rooted anywhere in A. Equality is the local matching predicate, but the search scope differs. |
+| `CDA-TB-0060` vs `TB-0021` | **RELATED column sum vs ordered column listing** | See vertical grouping above; value aggregation loses node order and multiplicity detail, so it is not a duplicate output. |
+| `CDA-TB-0063` vs `TB-0017` / `TB-0019` | **DISTINCT structure-only foldability vs value-sensitive mirror equality** | Foldability compares left/right subtree shape while ignoring values. Symmetry/mirror comparison requires corresponding values and missing-child positions to match. |
+| `CDA-TB-0064` vs `TB-0070` | **RELATED ancestor constraints, different objective** | TB-0064 maximizes ancestor.value − descendant.value over all proper pairs. TB-0070 counts nodes whose value is at least every ancestor value. Pairwise maximum difference and prefix-maximum qualification are different computations. |
+| `CDA-TB-0071` vs `TB-0073` | **RELATED graph duality, weighted vs unweighted objective** | TB-0071 computes a minimum vertex cover on parent-child edges. TB-0073 computes a maximum-weight independent set using node values. In an unweighted graph the complement duality relates these problems, but arbitrary node weights and the distinct requested objective prevent treating them as duplicates. |
+| `CDA-TB-0073` vs `CDA-DP-0004` | **DISTINCT adjacency model** | DP-0004 is maximum non-adjacent sum on a linear array, where only consecutive indices conflict. TB-0073 uses tree parent-child adjacency; the topology and recurrence differ. |
+| `CDA-TB-0075` vs `TB-0059` | **DISTINCT target-distance query** | TB-0075 lists all nodes exactly k edges from a target in BFS order; TB-0059 returns the closest leaf to a target. One is a fixed-radius set query, the other a nearest-leaf optimization. |
+| `CDA-TB-0076` vs `TB-0008` | **DISTINCT minimum vs maximum root-leaf depth** | Height is the maximum node count on a root-to-leaf path; minimum depth selects the shortest root-to-leaf path. The objectives are opposite. |
+| `CDA-TB-0078` vs `TB-0013` / `TB-0016` / `TB-0080` | **RELATED one-level count vs level-wide aggregates** | TB-0078 counts nodes at a specified depth; TB-0013 selects the maximum count over all depths; TB-0016/0080 aggregate values rather than node counts. Query and aggregate outputs differ. |
+| `CDA-TB-0080` vs `TB-0016` | **RELATED one-depth query vs all-depth vector** | TB-0080 returns the sum at one given depth; TB-0016 returns sums for all levels. One can be answered from the other, but they have different input and output contracts. |
+| `CDA-TB-0081` vs `TB-0019` | **DISTINCT arbitrary local flips vs global mirror relation** | Flip-equivalence allows independently swapping children at any number of nodes; mirror comparison requires a fixed left/right reflection. A pair can be flip-equivalent without being mirror images. |
+| `CDA-TB-0083` vs `CDA-LL-0038` | **DISTINCT conversion vs reversal** | TB-0083 converts a binary tree to a linear inorder doubly linked list by reusing left/right pointers. LL-0038 reverses an already-formed doubly linked list. Different source structure and operation. |
+| `CDA-TB-0088` vs `CDA-BST-0017` | **DISTINCT order-statistic outputs and guarantees** | TB-0088 selects the k-th inorder value from an arbitrary binary tree by traversal order; BST-0017 counts keys strictly smaller than x using correct subtree sizes in a strict BST. General-tree selection vs BST rank query are different contracts. |
+| `CDA-TB-0043` vs `TB-0089` | **INVERSE serialization operations, not duplicates** | TB-0043 serializes a tree to preorder with null markers; TB-0089 deserializes that encoding. They are complementary encode/decode operations and should remain paired, not merged. |
+
+### BST cross-topic distinctions
+
+- TB-0031 is lowest common ancestor in an arbitrary binary tree with distinct values; BST-0006 uses the strict BST ordering property. The result concept is related, but the search/pruning contract differs. Keep both only if the general-tree vs BST-specific technique distinction is intentional.
+- TB-0002/TB-0048 inorder traversal is not the same as BST-0012's stateful iterator API, nor BST-0017's rank query.
+- TB-0041/0042 reconstruct arbitrary binary trees from traversal pairs; BST-0019/0020 reconstruct a strict BST from one traversal by using its ordering invariant. Different guarantees and reconstruction information.
+- TB-0058 subtree matching is not BST-0018 same-key-set comparison: one asks for structural/value subtree containment; the other ignores shape and compares whole-tree key sets.
+- TB-0088 k-th inorder selection in a general binary tree differs from BST-0017 rank-by-subtree-size; neither can be assumed to provide the other's input guarantee or output.
+
+### Other reviewed records
+
+The remaining records were reviewed without establishing an exact duplicate in the inspected packs: TB-0004–0011 (except the separately noted aggregates), TB-0014–0015, TB-0017–0026, TB-0029–0030, TB-0032–0035, TB-0037–0039, TB-0041–0046, TB-0049–0055, TB-0057, TB-0059, TB-0061–0062, TB-0065–0070, TB-0072, TB-0074, TB-0077, TB-0079, TB-0082, TB-0084–0087, TB-0089–0090. These have distinct traversal order, property, endpoint, transformation, path, or optimization contracts at the level inspected.
+
+### Review boundary and next continuation
+
+All 90 Trees and Binary Trees records were inspected. Two same-output traversal duplicates are candidates (TB-0002/TB-0048 and TB-0003/TB-0050); several aggregate/witness/specialization relationships need curriculum-owner decisions. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: review the 35 Binary Search Trees records as a separate cluster, comparing their strict-ordering operations against the 90 general-tree records and existing Binary Search/Sorting/Arrays tasks. Do not repeat completed general-tree comparisons.
