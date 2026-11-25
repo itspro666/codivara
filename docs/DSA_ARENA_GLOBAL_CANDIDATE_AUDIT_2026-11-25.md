@@ -96,3 +96,12 @@ The title-level scan surfaced the following clusters for human adjudication. A c
 - GitHub is temporary staging only. GitLab remains authoritative; PR #3 remains open, draft, and unmerged.
 
 **Audit conclusion:** The 1,030-record planning inventory exists, but the bank must not be represented as 1,030 unique, complete, accepted, or judge-ready questions. The immediate next task is statement-level adjudication of the listed overlap clusters, followed by full per-record contract and four-language solution/test completion.
+
+
+## Follow-up inventory and audit reconciliation — 2026-11-25
+
+The progress tracker was reconciled against the repository's 123 question-bank JSON pack paths and the 21-topic allocation table. The topic allocations sum to 1,030 candidate records: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20. All allocations now show their current candidate inventory rather than stale pre-authoring counts.
+
+The duplicate-audit ledger has since advanced through pass 36. Passes 23–36 covered 650 candidate records: 355 across seven authored topics received contract-level comparisons, while 295 across seven later topics are placeholder-only and remain blocked from definitive semantic adjudication. The earlier global scan remains title-level evidence for all 1,030 candidates; it must not be mistaken for completed statement-level adjudication.
+
+The tracker now distinguishes 5,150 declared testcase slots per language (five per candidate; 20,600 across four languages) from verified execution. Reference-solution executions remain zero. All candidates remain draft/unpublished; no automatic merges/deletions, acceptance, rights clearance, publication, or validation runs were performed. GitHub PR #3 remains temporary staging, open/draft/unmerged; GitLab remains authoritative.
