@@ -1101,3 +1101,41 @@ The progress tracker's topic allocation table still says Graphs 0/80 despite eig
 The title inventory of all 80 Graphs records is inspected, but **the record-level semantic duplicate audit is NOT COMPLETE** because all 80 are placeholders with no input/output contracts, concrete examples, or executable solutions. The candidate relationships above remain blocked, and the legacy overlap risks require exact comparison with the existing lesson/exercise inventory. No graph records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: continue with the Tries inventory (20 records) and preserve the Graphs blocker list until the graph contracts and legacy comparisons are completed.
+
+
+## Duplicate adjudication pass 32 — Tries title/placeholder audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 20 Trie candidates CDA-TRIE-0001 through CDA-TRIE-0020 across two packs. All 20 are unfinished authoring placeholders: generic “Develop an original problem” statements, empty inputFormat/outputFormat, pending examples, and four-language solutions marked PENDING. The records do not define alphabet/bit width, case/Unicode behavior, duplicate semantics, operation sequences, deletion rules, query results, or complexity constraints. Therefore the Trie semantic duplicate audit is **not complete**; findings below are blocked title-level overlap risks only.
+
+### High-priority blocked overlaps
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-TRIE-0001` vs existing trie insert/search exercises | **LEGACY INVENTORY OVERLAP RISK** | The progress note says existing exercises already cover insert, exact search, and prefix search. The candidate title is “Insert and Search Words with a Trie.” It must demonstrate a genuinely new operation/output or be removed as a restatement; title-level distinction is not established. |
+| `CDA-TRIE-0006` vs existing prefix lookup exercise | **RELATED / possible output generalization** | Existing prefix lookup returns existence or prefix match; TRIE-0006 proposes enumerating all words with a given prefix. Enumeration is a broader output, but the exact ordering, limits, and whether existing exercise already lists words must be compared. |
+| `CDA-TRIE-0010` vs `CDA-STR-0013` | **LIKELY SAME LOGICAL OBJECTIVE; algorithm-specific specialization** | Both titles ask for the longest common prefix across a set of words/strings. STR-0013 has a complete contract for many lowercase strings. A trie implementation changes the method, not the requested result; retain only as an intentional trie-technique exercise. |
+| `CDA-TRIE-0016` vs `CDA-BIT-0020` | **LIKELY SAME MAXIMUM-XOR-PAIR OBJECTIVE** | Both titles ask for the maximum XOR pair; TRIE-0016 specifies a bitwise trie technique, while BIT-0020 is a bit-manipulation candidate. Input width, signedness, pair output, tie-break, and duplicates remain unspecified on both sides, so final adjudication is blocked. |
+| `CDA-TRIE-0018` vs `CDA-BIT-0026` | **LIKELY SAME DYNAMIC MAXIMUM-XOR QUERY FAMILY** | Both titles describe dynamic maximum-XOR queries. The trie candidate's limit/filter and update semantics are not finalized; the BIT candidate is also a placeholder. Compare exact operation sets and whether queries restrict values by threshold. |
+| `CDA-TRIE-0020` vs `CDA-BIT-0025` | **LIKELY SAME MINIMUM-XOR SPANNING-TREE OBJECTIVE** | Both titles ask for a minimum-XOR spanning tree. The intended vertex/edge metric, connectivity, duplicate integer values, and output (weight vs edge set) must be specified before deciding whether these are duplicates or a specialized trie construction. |
+
+### Related trie-family candidates
+
+- TRIE-0002 (mark complete words/shared prefixes) and TRIE-0004 (count words passing through trie nodes) are different terminal-marker vs subtree/prefix-frequency outputs, but need exact operation/query contracts.
+- TRIE-0003 (delete a word without breaking shared prefixes) is a distinct mutation objective from insert/search, though deletion semantics must define duplicate words and pruning.
+- TRIE-0005 (longest stored word built one character at a time) is a word-chain/prefix closure objective, not simply longest common prefix.
+- TRIE-0007 (Top-K frequent words with a shared prefix) is a combined prefix-filter/frequency-ranking query; it overlaps in technique with heap frequency tasks but adds a prefix restriction.
+- TRIE-0008 wildcard trie search is a dictionary membership query under a wildcard grammar, not automatically the same as DP/Strings whole-pattern matching.
+- TRIE-0009 one-editable-character search is a dictionary query with a bounded substitution condition, related to STR-0037's exactly-one-edit string comparison but not the same input/output model.
+- TRIE-0011 radix path compression and TRIE-0012 compressed-edge insertion/splitting are related radix-trie construction/update tasks, not established duplicates.
+- TRIE-0013 lexicographic enumeration is an ordered dictionary traversal; exact output may overlap TRIE-0006 when prefix is empty or absent, but the prefix filter differs.
+- TRIE-0014 distinct-substring counting and TRIE-0015 longest repeated substring are suffix-trie objectives; they are different count vs maximum-length queries and require explicit substring indexing/termination rules.
+- TRIE-0017 maximum-XOR subarray via prefix trie is distinct from maximum-XOR pair (TRIE-0016) and from HSH-0024 exact-XOR subarray counting: maximum vs exact-target count.
+- TRIE-0019 deletable bitwise-trie multiset may overlap HSH-0028's mutable multiset at the operation level, but a trie-specific XOR/order query must be specified to justify the extra structure.
+
+### Review boundary and next continuation
+
+All 20 Trie titles and generic prompt templates were inspected. The global semantic duplicate audit is **NOT COMPLETE** because all 20 records lack actual contracts, examples, and executable solutions. The strongest title-level overlap risks are TRIE-0010/STR-0013 and the bitwise-trie/bit-manipulation pairs TRIE-0016/BIT-0020, TRIE-0018/BIT-0026, and TRIE-0020/BIT-0025; existing insert/search/prefix exercises also require exact legacy comparison. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Bit Manipulation (30 records), preserving the above Trie overlap risks and the previously blocked HSH-0046/BIT-0018 comparison.
