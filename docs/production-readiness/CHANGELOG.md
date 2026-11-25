@@ -14,6 +14,12 @@
 
 - Inspected the production Compose overlay, Nginx example, production security guard, application configuration, Spring Security, auth service/controller, React route guards, auth context and shared API client.
 - Recorded source-level observations and targeted next checks in `IMPLEMENTATION_STATUS.md` and `NEXT_AGENT_HANDOFF.md`; no code defect was asserted without runtime or test evidence.
-- Confirmed the working branch's latest recorded Codivara CI run #1153 and supply-chain run #957 were failed. All four CI jobs returned empty step lists; log download attempts returned BlobNotFound. The cause remains UNKNOWN and requires a fresh inspectable run or GitHub Actions UI review.
-- Confirmed GitHub API reports `main` and the working branch are not protected in this snapshot. No settings were changed.
-- No app tests were run; no application source, migrations, database, secrets, production infrastructure, publication state or judge configuration was modified.
+- Confirmed the working branch's latest recorded Codivara CI run #1153 and supply-chain run #957 were failed. All four CI jobs returned empty step lists; log download attempts returned BlobNotFound. The cause was initially unknown.
+
+## 2026-11-26 — Authentication boundary hardening
+
+- Fixed a concrete BCrypt input-boundary inconsistency: registration rejected passwords over 72 UTF-8 bytes, but login did not. Login now applies the same limit before database lookup.
+- Added regression tests for over-limit multibyte login rejection and acceptance at exactly 72 UTF-8 bytes.
+- Hosted Codivara CI run #1158 and supply-chain run #962 on the test commit both failed before any steps: runner names were blank, step arrays empty and jobs completed in about two seconds. The focused and full test suites therefore remain unverified; this is not evidence that the new code failed.
+- Inspected public learning-content queries: the reviewed list/detail SQL paths include `status='PUBLISHED'` filters. Keep this filter covered by tests.
+- No production deployment, database operation, migration, judge activation, content publication, secret access, merge or main-branch change occurred.
