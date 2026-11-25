@@ -2,7 +2,8 @@
 
 **Last reconciled:** 2026-11-26  
 **Working branch:** `production/readiness-hardening`  
-**Latest implementation commit at review:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
+**Latest branch head at review:** `2ead9c8db422f6c5bf8869843203d857506f2c9b`  
+**Latest code change:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
 This ledger is intentionally conservative. It distinguishes repository assets, source-level observations, automated test evidence and live-environment evidence.
@@ -59,8 +60,8 @@ These assets are not evidence of successful live production deployment, recovery
 
 | Evidence | Result | Interpretation |
 |---|---|---|
-| Candidate Codivara CI run #1158 / ID `45684223164`, head `492f9cb8f9053be18efeed7aebd7f67839580145` | FAILURE; four jobs failed, Docker integration skipped | All four jobs had empty step lists, blank runner names and completed in about two seconds. Job-log download returned BlobNotFound. No test step is shown as executed; root cause is runner allocation/startup until GitHub provides further evidence |
-| Candidate supply-chain run #962 / ID `45684223145`, same head | FAILURE | Security job also had empty steps and blank runner name; no Trivy scan result was produced |
+| Latest observed Codivara CI run #1161 / ID `45684344218`, head `2ead9c8db422f6c5bf8869843203d857506f2c9b` | FAILURE; four jobs failed, Docker integration skipped | All four jobs had empty step lists, blank runner names and completed in about two seconds. Job-log download returned BlobNotFound. No test step is shown as executed; root cause is runner allocation/startup until GitHub provides further evidence |
+| Latest observed supply-chain run #965 / ID `45684344242`, same head | FAILURE | Security job also had empty steps and blank runner name; no Trivy scan result was produced |
 | Earlier candidate CI run #1153 / ID `45683905100` | FAILURE | Same pre-step/empty-log behavior |
 | `main` run #138 / ID `44602987782`, commit `de7da43d51219d5f337024708b81e3234edda464` | FAILURE (previous snapshot) | Must inspect current status; do not confuse dynamic Dependabot Graph Update success with application CI |
 | `ci/fix-first-run-failures` run #56 / ID `44068135113`, commit `24e0bf0445823d9b100177ae2dd94bb8df7ed84c` | SUCCESS | Historical evidence only |
