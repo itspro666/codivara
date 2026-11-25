@@ -839,3 +839,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Internal families reviewed: primality vs prime enumeration; full factorization vs smallest prime factor; divisor count vs divisor sum vs counting numbers with K divisors; GCD vs LCM; modular inverse vs congruence vs CRT; prime-modulus binomial vs composite-modulus combinatorics.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Advanced Algorithms (20 records), then final documentation/status reconciliation.
+
+
+## Global duplicate audit — pass 36 (2026-11-25)
+- Inspected all 20 Advanced Algorithms candidates (CDA-ADV-0001–CDA-ADV-0020) across two packs.
+- **Record-level semantic audit remains blocked:** 20/20 statements are generic instructions; 20/20 input/output fields are empty; 20/20 examples are pending; 20/20 four-language reference solutions are PENDING.
+- High-priority overlap risks: ADV-0005/TRIE-0014 (distinct-substring count, suffix automaton vs suffix trie), ADV-0006/TRIE-0015 (longest repeated substring, suffix array/LCP vs suffix trie), ADV-0004 vs existing KMP/prefix-function lesson, ADV-0003 vs pattern-search methods, ADV-0011/0013 line-query optimization, ADV-0002/0009/0010 range-query structures, ADV-0016/GRAPH-0071 tree path queries, and ADV-0017/GRAPH-0073 centroid/decomposition.
+- Technical blocker: ADV-0010 is titled “Dynamic Range Minimum Queries with a Sparse Table Variant”; standard sparse tables are static and do not support arbitrary updates. Contract/structure must be corrected before acceptance.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: final documentation/status reconciliation; keep all placeholder comparisons blocked and do not run deferred validators.
