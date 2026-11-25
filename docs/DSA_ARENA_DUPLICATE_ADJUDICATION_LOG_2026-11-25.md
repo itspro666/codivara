@@ -735,3 +735,51 @@ All 45 Linked Lists records were inspected. No exact duplicate pair was establis
 No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: proceed to Stacks and Queues (45 records), compare against linked-list, string parsing, recursion, and prior sliding-window/hash/heap material, and avoid repeating completed pair decisions.
+
+
+## Duplicate adjudication pass 25 — Stacks and Queues topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 45 Stacks and Queues records CDA-SQ-0001 through CDA-SQ-0045 across five packs. Compared against the previously audited Sliding Window, Strings, Recursion/Backtracking, Linked Lists, Hashing, Arrays, and related records. Full statements and selected examples were inspected for the high-confidence overlap clusters.
+
+### Duplicate candidates / same logical task with technique variants
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-SQ-0017` vs `CDA-SW-0003` | **DUPLICATE CANDIDATE — recommend SW-0003 canonical** | Both report the first negative value in every fixed-width array window, in left-to-right order, using 0 when none exists. Same predicate, window width, and output sequence. SQ-0017 is a queue/monotonic-queue technique presentation; SW-0003 already supplies the complete canonical contract. SQ-0017's first sample is also wrong: its final window [30,16,28] has no negative value but the sample prints -1; SW-0003 correctly prints 0. |
+| `CDA-SQ-0027` vs `CDA-SW-0006` | **DUPLICATE CANDIDATE — recommend SW-0006 canonical** | Both output the maximum of every contiguous fixed-width window in the same order. The example input and output are identical (including [1,3,-1,-3,5,3,6,7], k=3 → 3 3 5 5 6 7). Deque implementation is an algorithmic method, not a distinct problem contract. |
+| `CDA-SQ-0013` vs `CDA-STR-0040` | **DUPLICATE CANDIDATE — recommend STR-0040 canonical** | Both repeatedly remove adjacent equal character pairs until no such pair remains and return the final string. STR-0040 has a complete lowercase domain and explicit EMPTY output when all characters disappear. SQ-0013 is the same stack-based technique variant. |
+| `CDA-SQ-0023` vs `CDA-RB-0046` | **DUPLICATE CANDIDATE — recommend RB-0046 canonical** | Both decode nested positive-integer repetition groups using the exact k[substring] grammar. Both use the sample 3[a2[c]] → accaccacc. The recursive vs explicit-stack implementation is an algorithm choice, not a different input/output task. |
+| `CDA-SQ-0003` vs `CDA-SQ-0039` | **DUPLICATE CANDIDATE — consolidate as one queue-reversal problem with method variants** | Both reverse the complete FIFO sequence. SQ-0003 explicitly uses a stack; SQ-0039 requires recursion and forbids an explicit auxiliary stack or array. Same input/output objective; retain the two approaches as editorial methods or separately labeled technique variants, not separate logical questions. |
+| `CDA-SQ-0007` vs `CDA-RB-0005` | **RELATED / likely same reversal objective** | Both reverse a string. RB-0005 accepts a non-empty printable-ASCII token and specifies recursion; SQ-0007 accepts a complete input line and preserves spaces/punctuation while specifying a stack. The latter's input domain is broader, but the output transformation is identical. Consider one canonical reversal prompt with separate stack/recursion methods and an explicit line/token contract. |
+| `CDA-SQ-0002` vs `CDA-STR-0029` | **RELATED / possible generalized duplicate** | Both validate correctly nested (), [], {} using LIFO matching. SQ-0002 ignores all non-bracket characters; STR-0029 requires the input to consist only of the six bracket characters. SQ-0002 generalizes the accepted input alphabet while preserving the same bracket-validity predicate. Consider one generalized canonical task or retain the pure-token version as a foundation specialization. |
+| `CDA-SQ-0021` vs `CDA-STR-0066` / `CDA-RB-0047` | **BLOCKED / likely overlap** | SQ-0021 evaluates infix expressions with non-negative integers, parentheses, and +, −, *, / under standard precedence and left associativity. STR-0066 proposes the same four operators but remains a placeholder for parsing/division details. RB-0047 is a narrower +, −, * expression grammar with no unary operator. Finalize STR-0066's division, whitespace, malformed-input, and numeric rules before consolidating; RB-0047 may be retained only as an intentional restricted grammar/recursion lesson. |
+
+### Related but distinct contracts
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-SQ-0009` vs `CDA-SQ-0040` | **RELATED implementation variants** | Both implement the same LIFO stack API using FIFO queue storage. SQ-0009 uses two queues; SQ-0040 requires exactly one queue. This is a meaningful resource/algorithm comparison but not a distinct abstract stack problem. Prefer one problem with two implementation variants if the curriculum goal is ADT simulation. |
+| `CDA-SQ-0004` vs `CDA-SQ-0005` | **RELATED generic queue vs fixed-capacity circular implementation** | SQ-0004 processes ordinary FIFO operations; SQ-0005 imposes a fixed-capacity ring buffer and must define full/empty behavior. Retain the circular queue as an implementation-focused extension, not a second generic queue command exercise. |
+| `CDA-SQ-0010` vs `CDA-SQ-0011` / `SQ-0019` | **DISTINCT monotonic-stack queries** | Next-greater-to-right, stock-span count of consecutive prior prices <= current, and previous-strictly-smaller-to-left use related monotonic-stack machinery but have different direction, comparator, and output semantics. |
+| `CDA-SQ-0020` vs `CDA-SQ-0030` | **DISTINCT monotonic-stack objectives** | Largest histogram rectangle maximizes one contiguous rectangle over bar heights; sum of subarray minimums aggregates the minimum of every subarray. Shared boundary-contribution technique does not make them duplicates. |
+| `CDA-SQ-0012` vs `SQ-0021` / `RB-0047` | **DISTINCT expression notation** | Postfix evaluation consumes an already ordered postfix token stream; infix evaluation must parse precedence and parentheses. They are different parsing/evaluation contracts. |
+| `CDA-SQ-0042` vs `CDA-RB-0018` | **RELATED Josephus output variants** | SQ-0042 prints the full elimination order; RB-0018 returns only the final survivor. The survivor is the final member of the order, but the output requirements and algorithmic focus differ. Retain both only as a deliberate full-sequence vs recurrence specialization. |
+| `CDA-SQ-0045` vs `CDA-LL-0030` | **RELATED group-reversal operation, different structures** | Both reverse complete consecutive groups of k and leave an undersized final group unchanged. SQ-0045 operates on a FIFO queue; LL-0030 relinks singly linked nodes and explicitly swaps links rather than values. Consider a cross-structure lesson pair, not duplicate publication without a stated data-structure objective. |
+| `CDA-SQ-0041` vs `CDA-RB-0049` / `STR-0065` | **DISTINCT repair operation** | SQ-0041 inserts the minimum number of parentheses to balance an input consisting of parentheses. RB-0049/STR-0065 remove a minimum number of existing parentheses and enumerate all valid results. Insertion vs deletion and count vs all-string output differ. |
+| `CDA-SQ-0031` vs `CDA-STR-0064` | **DISTINCT interval objective** | SQ-0031 finds the longest contiguous substring that is a valid parentheses sequence. STR-0064 finds the longest prefix that is a valid complete bracket sequence. Arbitrary substring vs prefix and parentheses-only vs bracket-type scope differ. |
+| `CDA-SQ-0034` vs `CDA-SW-0006` | **DISTINCT window scope** | SQ-0034 reports the maximum among all values currently in a growing queue after ENQ/MAX operations. SW-0006 reports maxima for fixed-width windows that advance one position at a time. The maintained set of active elements differs. |
+| `CDA-SQ-0038` vs fixed-window aggregates | **RELATED streaming/window pattern** | SQ-0038 maintains the average of the most recent at most k values as values arrive. Fixed-width window aggregate tasks emit one result per complete window and may have different warm-up/stream semantics; do not treat them as exact duplicates without matching the full I/O contract. |
+
+### Manual content-QA findings
+
+- SQ-0002, SQ-0003, SQ-0007, SQ-0013, SQ-0017, SQ-0021, SQ-0023, SQ-0027, SQ-0039, SQ-0040, SQ-0042, and SQ-0045 each have a second public example that exactly repeats the first example's input and output. This is a systematic editorial defect in the inspected packs; replace with distinct edge/boundary examples in a separately approved content-edit pass.
+- SQ-0017's first example has an incorrect final output, as noted above: the final window contains no negative value and should produce 0, not -1.
+- No example or problem record was edited during this audit.
+
+### Review boundary and next continuation
+
+All 45 Stacks and Queues records were inspected. Duplicate candidates are SQ-0017/SW-0003, SQ-0027/SW-0006, SQ-0013/STR-0040, SQ-0023/RB-0046, and SQ-0003/SQ-0039. Related implementation variants include SQ-0007/RB-0005, SQ-0002/STR-0029, SQ-0009/SQ-0040, SQ-0042/RB-0018, and SQ-0045/LL-0030. Human owner decisions are required before consolidation. No records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Trees and Binary Trees (90 records), comparing traversals, path/ancestor queries, serialization, construction, and tree-DP patterns against the completed recursion, linked-list, stack/queue, binary-search, and dynamic-programming inventories. Do not repeat completed decisions.
