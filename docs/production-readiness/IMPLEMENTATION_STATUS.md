@@ -34,9 +34,9 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 These are static observations from the current working branch, not runtime test results:
 
 - `application.yml`: Flyway is enabled; Hibernate schema mode is `validate`; JPA open-in-view is disabled; graceful shutdown is enabled; Actuator exposes health/info/metrics and health probes are enabled.
-- `ProductionSecurityGuard`: production profile rejects weak/known-local JWT, admin and database credentials, rejects local admin email, and requires explicit HTTPS CORS origins. A dedicated unit-test class covers representative rejection cases.
+- `ProductionSecurityGuard`: production profile rejects weak/known-local JWT, admin and database credentials, rejects local admin email, and requires explicit HTTPS CORS origins. A dedicated unit-test class covers representative rejection cases. The latest local Windows verification run passed all 7 `ProductionSecurityGuardTest` tests.
 - `SecurityConfig`: stateless bearer-token authentication; CSRF is disabled consistently with the non-cookie API contract; CORS credentials are disabled; API auth failures return 401 and authorization failures 403; admin APIs require ROLE_ADMIN; info/metrics require ROLE_ADMIN.
-- `AuthService`: registration creates a user and returns an access token immediately; password length is bounded to BCrypt's 72 UTF-8 byte limit. A gap was found: login did not apply the same byte bound. Login now rejects passwords over 72 UTF-8 bytes before database lookup, and tests cover over-limit rejection plus exact-limit acceptance. These tests remain unexecuted until CI runners are available.
+- `AuthService`: registration creates a user and returns an access token immediately; password length is bounded to BCrypt's 72 UTF-8 byte limit. A gap was found: login did not apply the same byte bound. Login now rejects passwords over 72 UTF-8 bytes before database lookup, and tests cover over-limit rejection plus exact-limit acceptance. Local Windows verification on 2026-11-26 passed all 5 `AuthServiceTest` tests, including the new login byte-limit regressions. The full backend suite passed: 113 tests, 0 failures, 0 errors, 0 skipped. Hosted CI remains separately blocked before job steps start.
 - `AuthContext` / `lib/api.ts`: access token and cached identity are stored in browser localStorage and sent as a Bearer header. This is an explicit XSS-sensitive design choice; do not casually migrate to cookies because that changes the CSRF/session architecture. Verify CSP, output encoding, token expiry and unauthorized-session behavior.
 - `App.tsx`: protected routes and client-side admin route guards exist. These are UX guards only; backend authorization remains the security boundary.
 - `/api/learning-content/**` is permitted anonymously by the security matcher. The inspected public list/detail SQL queries for language curricula, topics, reference articles, tutorials and interviews explicitly filter records to `PUBLISHED`. Preserve and test this server-side filter; DRAFT and IN_REVIEW content must never be exposed.
@@ -86,6 +86,24 @@ These assets are not evidence of successful live production deployment, recovery
 5. Validate production Compose rendering and startup guard contracts without reading any `.env` file.
 6. Add a backup/restore rehearsal only against an isolated disposable database.
 7. Update this ledger with exact commits, commands, run IDs, test counts and honest results.
+
+## Local verification evidence — 2026-11-26
+
+The user ran the local readiness workflow on Windows 11 from `D:\\codivar-github`.
+
+| Area | Result | Evidence |
+|---|---|---|
+| Backend Maven verification | PASS | 113 tests; 0 failures, 0 errors, 0 skipped; Maven BUILD SUCCESS. Includes 5 AuthServiceTest and 7 ProductionSecurityGuardTest cases. |
+| Frontend dependency installation | PASS | Node v24.21.0; npm 11.19.0; npm install exit code 0. |
+| Frontend TypeScript | PASS | `npm run typecheck` exit code 0. |
+| Frontend production build | PASS | `npm run build` exit code 0; Vite transformed 1,629 modules. |
+| Frontend tests | PASS | 13 tests; 0 failures, 0 skipped. |
+
+The first frontend readiness attempt failed only because dependencies were not installed in the local clone; after `npm install`, all frontend checks passed. npm emitted an install-script approval warning for `esbuild@0.28.2`; the successful typecheck/build/test results do not by themselves resolve that package-manager warning. Review it before changing npm's install-script policy.
+
+The local install generated an untracked `frontend/package-lock.json`. It has not yet been reviewed or committed. The GitHub workflow currently uses `npm install --no-audit --no-fund`, followed by `npm audit --audit-level=high`, so the absence of a committed lockfile is not the cause of the previously observed hosted-runner failures. A lockfile should be reviewed and committed only after its exact contents are available.
+
+These local results do not establish a successful hosted GitHub Actions run, Docker integration/browser acceptance, production deployment, or external security certification.
 
 ## Not completed
 
