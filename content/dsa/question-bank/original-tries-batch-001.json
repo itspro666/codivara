@@ -247,7 +247,7 @@
         "1 <= Q <= 200000.",
         "Each word contains only characters 'a' through 'z'.",
         "1 <= word length <= 1000.",
-        "The sum of lengths of all words appearing in the input is at most 2000000.",
+        "The sum of lengths of all words appearing in the input is at most 100000.",
         "The multiset is initially empty. Duplicate insertions are allowed. REMOVE deletes one occurrence, not every occurrence.",
         "All answers fit in a signed 32-bit integer."
       ],
