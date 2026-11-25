@@ -6,12 +6,12 @@
 **Publication state:** All new content remains DRAFT / NOT_PUBLISHED.  
 **Judge state:** Disabled pending isolated-runner security acceptance.
 
-## Authoring progress
+## Authoring progress — reconciled 2026-11-25
 
 | Measure | Count |
 |---|---:|
 | Policy planning target | 1,030 |
-| Structured candidate records authored | 1,030 |
+| Structured candidate records present in 123 packs | 1,030 / 1,030 |
 | Arrays drafts | 100 / 100 |
 | Strings drafts | 70 / 70 |
 | Hashing drafts | 50 / 50 |
@@ -21,14 +21,22 @@
 | Sorting drafts | 30 / 30 |
 | Recursion and Backtracking drafts | 60 / 60 |
 | Linked Lists drafts | 45 / 45 |
-| Accepted / rights-reviewed / editorial-approved questions | 0 |
-| Published questions | 0 |
+| Stacks and Queues drafts | 45 / 45 |
+| Trees and Binary Trees drafts | 90 / 90 |
+| Binary Search Trees drafts | 35 / 35 |
+| Heaps and Priority Queues drafts | 35 / 35 |
+| Greedy Algorithms drafts | 45 / 45 |
+| Dynamic Programming drafts | 100 / 100 |
+| Graphs drafts | 80 / 80 |
+| Tries drafts | 20 / 20 |
 | Bit Manipulation drafts | 30 / 30 |
 | Intervals drafts | 20 / 20 |
 | Math and Number Theory drafts | 25 / 25 |
 | Advanced Algorithms drafts | 20 / 20 |
-| Reference-solution languages per draft | 4 |
-| Defined test cases per language across all one hundred twenty-three packs | 5,150 |
+| Accepted / rights-reviewed / editorial-approved questions | 0 |
+| Published questions | 0 |
+| Declared testcase slots (5 per candidate, per language) | 5,150 |
+| Reference-solution languages per candidate | 4 |
 | Reference-solution executions completed | 0 |
 
 ## Current original-content packs
@@ -97,31 +105,62 @@ Each pack includes original problem statements, input/output contracts, constrai
 
 Per the user's current direction, structural validation, compilation, and testcase execution are deliberately deferred until the full 1,000-question authoring phase is complete. Testcase definitions are authored content, not verified execution results. No test pass or runtime correctness is claimed.
 
-## Topic allocation and sequence
+## Topic allocation and sequence — reconciled 2026-11-25
 
-1. Arrays — 10 / 100 drafted.
-2. Strings — 40 / 70 drafted.
-3. Hashing — 50 / 50 drafted; Two Pointers — 40 / 40; Sliding Window — 40 / 40; Binary Search — 50 / 50; Sorting — 30 / 30.
-4. Recursion and Backtracking — 60 / 60 drafted; Linked Lists — 45 / 45 drafted; Stacks and Queues — 45 / 45; Trees and Binary Trees — 90 / 90; Binary Search Trees — 35 / 35; Heaps and Priority Queues — 35 / 35; Greedy Algorithms — 45 / 45.
-5. Dynamic Programming — 100 / 100; Graphs — 0 / 80; Tries — 0 / 20; Bit Manipulation — 0 / 30; Intervals — 0 / 20; Math and Number Theory — 0 / 25; Advanced Algorithms — 0 / 20.
-6. Once all planned authoring batches are complete, conduct global semantic duplicate review, rights and editorial review, structural validation, four-language execution, and then move eligible questions through approval and publication.
+| # | Topic | Drafts | Pack files |
+|---:|---|---:|---:|
+| 1 | Arrays | 100 / 100 | 10 |
+| 2 | Strings | 70 / 70 | 7 |
+| 3 | Hashing | 50 / 50 | 8 |
+| 4 | Two Pointers | 40 / 40 | 12 |
+| 5 | Sliding Window | 40 / 40 | 8 |
+| 6 | Binary Search | 50 / 50 | 5 |
+| 7 | Sorting | 30 / 30 | 3 |
+| 8 | Recursion and Backtracking | 60 / 60 | 6 |
+| 9 | Linked Lists | 45 / 45 | 7 |
+| 10 | Stacks and Queues | 45 / 45 | 5 |
+| 11 | Trees and Binary Trees | 90 / 90 | 9 |
+| 12 | Binary Search Trees | 35 / 35 | 4 |
+| 13 | Heaps and Priority Queues | 35 / 35 | 4 |
+| 14 | Greedy Algorithms | 45 / 45 | 5 |
+| 15 | Dynamic Programming | 100 / 100 | 10 |
+| 16 | Graphs | 80 / 80 | 8 |
+| 17 | Tries | 20 / 20 | 2 |
+| 18 | Bit Manipulation | 30 / 30 | 3 |
+| 19 | Intervals | 20 / 20 | 2 |
+| 20 | Math and Number Theory | 25 / 25 | 3 |
+| 21 | Advanced Algorithms | 20 / 20 | 2 |
+| **Total** | **21 topics** | **1,030 / 1,030** | **123** |
+
+All 21 topic allocations are numerically populated in the repository's candidate inventory. This is an authoring-inventory count only; it does not mean the records are complete, unique, rights-cleared, accepted, validated, or published.
+
+The next workflow gates remain global semantic adjudication, completion of placeholder contracts, human rights/editorial review, structural validation, four-language execution, approval, and separate publication. Validation/execution remain deferred under the user's standing instruction.
 
 The policy allocation totals 1,030: Arrays 100; Strings 70; Hashing 50; Two Pointers 40; Sliding Window 40; Binary Search 50; Sorting 30; Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20.
 
 
-## Reconciled authoring checkpoint — 2026-11-25
+## Historical authoring checkpoint — 2026-11-25 (superseded)
 
-The tracker previously lagged behind the active authoring checkpoint. It is now reconciled to the existing 72-pack inventory and the latest draft counts: **535 / 1,030**. Completed topics include Stacks and Queues (45/45), Trees and Binary Trees (90/90), and Binary Search Trees (35/35). The next topic remains Heaps and Priority Queues (0/35). This reconciliation changes documentation only; it does not mark any question accepted, rights-cleared, test-verified, or published. The GitHub branch is being used as a temporary authoring/staging checkpoint at the user's explicit direction; GitLab remains the authoritative repository until the two are reconciled.
+An earlier checkpoint recorded 535 / 1,030 drafts across 72 packs, before the remaining topic allocations were populated. That historical snapshot is superseded by the current 1,030 / 1,030 inventory reconciliation above. GitHub remains temporary authoring/staging; GitLab remains authoritative until the two repositories are reconciled.
+
+
+## Inventory and audit-state reconciliation — 2026-11-25
+
+- The 21 topic allocations sum to 1,030 exactly; the repository tree contains 123 JSON candidate packs across those topics. The topic-by-topic allocation table above now replaces the stale partial sequence that showed Arrays 10/100, Strings 40/70, and Graphs through Advanced Algorithms as 0 drafted.
+- The 5,150 figure is **declared testcase slots** (1,030 candidates × five slots × five? No: five testcase slots per candidate per language, with four languages = 20,600 total language-specific slots). The tracker reports 5,150 per language, not 5,150 verified tests. All executions remain 0.
+- Duplicate-audit passes 23–36 inspected 650 records. Of these, 355 records across Recursion/Backtracking, Linked Lists, Stacks/Queues, Trees/Binary Trees, BST, Heaps, and Greedy received contract-level comparisons. The other 295 records across DP, Graphs, Tries, Bit Manipulation, Intervals, Math/Number Theory, and Advanced Algorithms are placeholders; definitive semantic adjudication remains blocked until their contracts are authored.
+- This 650-record session scope is not a claim that all 1,030 candidates have completed statement-level adjudication. The earlier global title scan covered all 1,030 titles; the full semantic, rights, editorial, solution, and execution gates remain open.
+- No records were accepted or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 ## Foundation-first curriculum rule
 
-The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. All 535 current drafts carry `learningPath` metadata; future batches must preserve the same structure. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
+The governing question-bank policy now requires a deliberate FOUNDATION → INTERMEDIATE → ADVANCED sequence inside each topic. Learning stage is independent from interview priority: a problem may be both FOUNDATION and CORE. Every new problem must include `learningPath.stage`, `sequencePriority`, `prerequisites`, and a sequencing note. At the historical 535-draft checkpoint, all then-existing drafts carried `learningPath` metadata. The same required metadata applies to all later candidate packs and must be verified during the completion audit. Foundation coverage takes priority when filling topic gaps, and interview-focused variants must build on the concepts introduced earlier in the pathway.
 
 ## Company-agnostic interview coverage
 
 The authoring contract now also includes `docs/DSA_ARENA_INTERVIEW_CORE_COVERAGE.md`. It maps interview-relevant patterns and original problem archetypes across all 21 planned topics. This is intended to prepare learners for a broad range of fresher/new-graduate and early-career software engineering interviews, rather than claim that an exact question appears at every company.
 
-Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. All 535 current drafts carry this metadata, including candidate bands, online-assessment/coding-interview round types, and skill tags. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
+Question-level `interviewFocus` metadata uses three tiers: CORE, COMMON, and ADVANCED. At the historical 535-draft checkpoint, all then-existing drafts carried this metadata. Current 1,030-record coverage must be confirmed by the final metadata-completeness review. The planning floor is at least 30% CORE and a further 20% COMMON interview-focused content within every topic allocation. These are internal coverage targets, not claimed employer-frequency statistics.
 
 Company-specific patterns will only be attributed when supported by dated public evidence. Employer processes differ; for example, official Meta guidance emphasizes communication, problem-solving, coding, verification, and core data structures, and says its own coding interviews do not ask dynamic programming questions. Do not assume one employer's practice applies to all employers.
 
