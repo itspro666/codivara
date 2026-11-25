@@ -830,3 +830,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Distinct output models include interval-set intersection, continuous covered length vs integer-point count, resource assignment vs room count, offline coverage queries vs dynamic range updates, and maximum weighted segment.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Math and Number Theory (25 records), then Advanced Algorithms (20 records).
+
+
+## Global duplicate audit — pass 35 (2026-11-25)
+- Inspected all 25 Math and Number Theory candidates (CDA-MATH-0001–CDA-MATH-0025) across three packs.
+- **Record-level semantic audit remains blocked:** 25/25 statements are generic authoring instructions; 25/25 input/output fields are empty; 25/25 examples are pending; 25/25 four-language reference solutions are PENDING.
+- High-priority overlap risks: MATH-0018/BS-0007 (integer square root; likely same objective), MATH-0008/RB-0016 (modular exponentiation; blocked pending exponent/modulus contract), MATH-0001/RB-0002 (many-value vs pair GCD), MATH-0021/DP-0011 (lattice paths around forbidden cells vs grid paths with obstacles), and MATH-0023/DP-0009 (general recurrence vs Fibonacci specialization). MATH-0017/RB-0017 is distinct exact vs prime-modular binomial arithmetic.
+- Internal families reviewed: primality vs prime enumeration; full factorization vs smallest prime factor; divisor count vs divisor sum vs counting numbers with K divisors; GCD vs LCM; modular inverse vs congruence vs CRT; prime-modulus binomial vs composite-modulus combinatorics.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Advanced Algorithms (20 records), then final documentation/status reconciliation.
