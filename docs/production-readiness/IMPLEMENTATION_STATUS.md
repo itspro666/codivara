@@ -18,11 +18,11 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 | Supply-chain pipeline | BLOCKED_RUNNER | Candidate run #962 failed before job steps; runner name empty and steps empty; scan result is not available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior run #86 passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Controllers/services/routes exist; route-to-service-to-repository integration and real user journeys still need systematic verification |
-| Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT bearer API, database-backed enabled/role lookup and USER/ADMIN boundaries exist; login now enforces the same BCrypt 72 UTF-8 byte limit as registration, with regression tests added; CI could not execute them yet |
+| Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT bearer API, database-backed enabled/role lookup and USER/ADMIN boundaries exist; login now enforces the same BCrypt 72 UTF-8 byte limit as registration, with regression tests added; login/register rate limiting was not found in the inspected auth controller/service/security configuration and remains a high-priority abuse-control gap |
 | Database migrations | IMPLEMENTED_UNVERIFIED | Flyway enabled, Hibernate schema mode is validate and migrations are additive by policy; clean-install and upgrade-path verification against isolated MySQL required |
 | Backup/restore | NOT_STARTED | No successful isolated restore evidence in this working audit |
 | Observability/logging | IN_PROGRESS_AUDIT | Actuator health probes and metrics are configured; log redaction, actionable alerting and operations evidence need review |
-| Dependency/container security | BLOCKED_RUNNER | Trivy dependency/image/config workflow exists; latest run did not reach a scan step |
+| Dependency/container security | IN_PROGRESS_AUDIT | Local npm audit reports zero vulnerabilities; hosted Trivy workflow did not reach a scan step in the latest observed run |
 | Content publication safety | IMPLEMENTED_UNVERIFIED | Public learning-content list/detail queries inspected in the service filter records to PUBLISHED; all 540 initial learning records remain DRAFT/NOT_PUBLISHED and editorial/licensing review is incomplete |
 | Public coding judge | EXTERNAL_BLOCKED | Must remain disabled until live gVisor/CNI/cluster hostile-workload certification and approval |
 | Production hosting | EXTERNAL_BLOCKED | Requires approved host, DNS, TLS, secret manager, firewall and operator verification |
@@ -37,6 +37,8 @@ These are static observations from the current working branch, not runtime test 
 - `ProductionSecurityGuard`: production profile rejects weak/known-local JWT, admin and database credentials, rejects local admin email, and requires explicit HTTPS CORS origins. A dedicated unit-test class covers representative rejection cases. The latest local Windows verification run passed all 7 `ProductionSecurityGuardTest` tests.
 - `SecurityConfig`: stateless bearer-token authentication; CSRF is disabled consistently with the non-cookie API contract; CORS credentials are disabled; API auth failures return 401 and authorization failures 403; admin APIs require ROLE_ADMIN; info/metrics require ROLE_ADMIN.
 - `AuthService`: registration creates a user and returns an access token immediately; password length is bounded to BCrypt's 72 UTF-8 byte limit. A gap was found: login did not apply the same byte bound. Login now rejects passwords over 72 UTF-8 bytes before database lookup, and tests cover over-limit rejection plus exact-limit acceptance. Local Windows verification on 2026-11-26 passed all 5 `AuthServiceTest` tests, including the new login byte-limit regressions. The full backend suite passed: 113 tests, 0 failures, 0 errors, 0 skipped. Hosted CI remains separately blocked before job steps start.
+- `AuthController` maps register and login directly to `AuthService`; no rate-limiting mechanism was found in the inspected controller, service or `SecurityConfig`. This is a source-review finding, not proof that no upstream proxy/WAF limit exists. Add application-level, shared-store throttling for authentication attempts (with safe account/IP controls, retry behavior and tests) before exposing public registration/login to untrusted traffic. Avoid account-lockout designs that let attackers deny service to known users.
+- `JwtService` issues HS256 access tokens, requires a secret of at least 32 UTF-8 bytes, caps token lifetime at 24 hours and validates signature, algorithm, timestamps, subject, user ID and role-claim shape. The configured default is 720 minutes (12 hours). The authentication filter resolves enabled state and role from MySQL on every request rather than trusting the token role. Review refresh/revocation/session policy and operational key rotation before production.
 - `AuthContext` / `lib/api.ts`: access token and cached identity are stored in browser localStorage and sent as a Bearer header. This is an explicit XSS-sensitive design choice; do not casually migrate to cookies because that changes the CSRF/session architecture. Verify CSP, output encoding, token expiry and unauthorized-session behavior.
 - `App.tsx`: protected routes and client-side admin route guards exist. These are UX guards only; backend authorization remains the security boundary.
 - `/api/learning-content/**` is permitted anonymously by the security matcher. The inspected public list/detail SQL queries for language curricula, topics, reference articles, tutorials and interviews explicitly filter records to `PUBLISHED`. Preserve and test this server-side filter; DRAFT and IN_REVIEW content must never be exposed.
@@ -80,16 +82,16 @@ These assets are not evidence of successful live production deployment, recovery
 ## Immediate next actions
 
 1. Resolve hosted-runner availability with GitHub Actions account/repository settings or wait for GitHub runner service recovery; then run the candidate checks once and inspect actual step logs.
-2. Run `AuthServiceTest` on an available local/CI environment; verify the new login byte-limit tests and full backend suite.
-3. Audit critical learner/admin journeys route → API → controller → service → repository → migration → tests; fix the highest-impact integration gaps.
-4. Review auth rate limiting and token expiry/session behavior.
+2. Add and test shared-store authentication rate limiting for login and registration before public exposure; ensure the design does not enable trivial account lockout.
+3. Run a focused auth integration test for token expiry, disabled accounts, role changes and unauthorized-session behavior.
+4. Audit critical learner/admin journeys route → API → controller → service → repository → migration → tests; fix the highest-impact integration gaps.
 5. Validate production Compose rendering and startup guard contracts without reading any `.env` file.
 6. Add a backup/restore rehearsal only against an isolated disposable database.
 7. Update this ledger with exact commits, commands, run IDs, test counts and honest results.
 
 ## Local verification evidence — 2026-11-26
 
-The user ran the local readiness workflow on Windows 11 from `D:\\codivar-github`.
+The user ran local verification on Windows 11 from `D:\\codivar-github`.
 
 | Area | Result | Evidence |
 |---|---|---|
@@ -98,10 +100,12 @@ The user ran the local readiness workflow on Windows 11 from `D:\\codivar-github
 | Frontend TypeScript | PASS | `npm run typecheck` exit code 0. |
 | Frontend production build | PASS | `npm run build` exit code 0; Vite transformed 1,629 modules. |
 | Frontend tests | PASS | 13 tests; 0 failures, 0 skipped. |
+| Frontend dependency audit | PASS | `npm audit --audit-level=high` reported 0 vulnerabilities. |
+| esbuild install-script review | REVIEWED — NO POLICY CHANGE | `vite@7.3.8` resolves `esbuild@0.28.2`; npm 11 warns its install script is not yet explicitly approved. No script approval or security-policy weakening was performed. |
 
-The first frontend readiness attempt failed only because dependencies were not installed in the local clone; after `npm install`, all frontend checks passed. npm emitted an install-script approval warning for `esbuild@0.28.2`; the successful typecheck/build/test results do not by themselves resolve that package-manager warning. Review it before changing npm's install-script policy.
+The first frontend readiness attempt failed only because dependencies were not installed in the local clone; after `npm install`, all frontend checks passed. The install-script warning remains documented for review.
 
-The local install generated an untracked `frontend/package-lock.json`. It has not yet been reviewed or committed. The GitHub workflow currently uses `npm install --no-audit --no-fund`, followed by `npm audit --audit-level=high`, so the absence of a committed lockfile is not the cause of the previously observed hosted-runner failures. A lockfile should be reviewed and committed only after its exact contents are available.
+The local install generated an untracked `frontend/package-lock.json`. The user supplied lockfile metadata showing lockfile version 3 and esbuild 0.28.2 with an integrity hash; the full lockfile itself has not been made available for inspection, so it has not been reviewed or committed. The GitHub workflow currently uses `npm install --no-audit --no-fund`, followed by `npm audit --audit-level=high`, so the absence of a committed lockfile is not the cause of the previously observed hosted-runner failures. Review the complete lockfile before committing it.
 
 These local results do not establish a successful hosted GitHub Actions run, Docker integration/browser acceptance, production deployment, or external security certification.
 
