@@ -848,3 +848,17 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Technical blocker: ADV-0010 is titled “Dynamic Range Minimum Queries with a Sparse Table Variant”; standard sparse tables are static and do not support arbitrary updates. Contract/structure must be corrected before acceptance.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: final documentation/status reconciliation; keep all placeholder comparisons blocked and do not run deferred validators.
+
+
+## Duplicate-audit session wrap-up — 2026-11-25
+
+- Extended the existing global duplicate audit from pass 22 through pass 36 (14 additional passes).
+- Topic inventories reviewed in this session: Recursion and Backtracking 60; Linked Lists 45; Stacks and Queues 45; Trees and Binary Trees 90; Binary Search Trees 35; Heaps and Priority Queues 35; Greedy Algorithms 45; Dynamic Programming 100; Graphs 80; Tries 20; Bit Manipulation 30; Intervals 20; Math and Number Theory 25; Advanced Algorithms 20. Total records inspected in passes 23–36: **650**.
+- The first seven topics (355 records) received contract-level duplicate review, with prior decisions preserved and no candidate records modified. The later seven topic inventories (295 records) are placeholder-only; their semantic audits remain blocked because they lack complete input/output contracts, concrete examples, and executable reference solutions.
+- Important new duplicate candidates and likely overlaps are detailed in passes 23–29 of docs/DSA_ARENA_DUPLICATE_ADJUDICATION_LOG_2026-11-25.md. Placeholder blockers and title-level overlap risks are detailed in passes 30–36. Do not merge or delete candidates without the user's explicit approval.
+- Manual QA issues recorded: SQ-0017 incorrect final-window sample output; 12 Stacks/Queues records repeat their first example verbatim as their second; 38/45 Greedy second-example explanations use generic filler; RB-0051 has an editorial self-correction. No content edits were made.
+- Only the two audit documentation files were modified in this session. No question-bank candidate records, solutions, examples, tests, schemas, migrations, databases, or judge behavior were changed.
+- No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. Validation remains intentionally deferred until the full authoring phase is complete.
+- PR #3 remains OPEN / DRAFT / UNMERGED on feature/dsa-original-question-bank-batch-001; GitLab remains authoritative. The branch head at the start of this wrap-up was 8c963d637f7a2a9275729fc52144a713ddbd0835; the final docs-only commit will advance it.
+- No complete cumulative checkpoint ZIP was produced: the connected GitHub interface used here cannot download a private repository archive as binary content. No partial ZIP is being represented as a full project checkpoint.
+- Next: resolve tracker allocation/count inconsistencies, obtain/author complete contracts for the 295 placeholder records, and resume blocked comparisons only when counterpart contracts are finalized. Do not run deferred validators until the user changes that instruction.
