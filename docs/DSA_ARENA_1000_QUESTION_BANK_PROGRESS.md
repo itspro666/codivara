@@ -912,3 +912,13 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 **Immediate next action:** fetch the two Trie candidate JSON packs from the current branch, confirm their schemas/current blob SHAs, map every candidate to the legacy Trie material and cross-topic overlap risks, then author only clearly distinct candidates with complete contracts. Do not author TRIE-0001 as currently scoped because it overlaps the existing insert/exact-search/prefix-search exercise. TRIE-0006 requires a distinct enumeration/output contract to avoid duplicating the existing prefix-lookup exercise. Keep overlap-sensitive candidates blocked pending contract and owner review.
 
 **No false completion claims:** accepted 0; published 0; reference-solution executions 0. No validators, compilers, testcase runners, migrations, database operations, or judge changes were run. No candidate records were changed, deleted, merged, accepted, or published in this documentation/handoff increment. No ZIP was produced because the connected GitHub interface cannot export the private repository archive as binary content; do not represent a partial archive as a full checkpoint.
+
+## Trie authoring increment — 2026-11-26
+
+- Retrieved both current Trie packs and confirmed all 20 candidate IDs/titles against the existing schema.
+- Authored CDA-TRIE-0003 — “Delete a Word without Breaking Shared Prefixes” — as a complete draft in content/dsa/question-bank/original-tries-batch-001.json.
+- The contract defines a lowercase-word multiset with ADD, REMOVE, EXACT and PREFIX operations; duplicate multiplicity; one-occurrence deletion; prefix occurrence counts; missing-word behavior; path-count invariants; and safe pruning.
+- Added concrete examples, five public/hidden testcase pairs, editorial, complexity analysis, starter code, and Java, Python, C++ and JavaScript reference implementations. A manual arithmetic review caught and corrected the second sample's prefix count before finalizing the file.
+- Trie candidate inventory remains 20. Complete authored draft records: 1/20 Trie; 1/1,030 overall. Accepted: 0. Published: 0. Rights review, editorial review, compilation, testcase execution and formal validation remain outstanding.
+- No other candidate was changed, deleted, merged, accepted, rights-cleared or published. No validator, compiler, testcase runner, database, migration or judge operation was run.
+- Next: continue candidate-by-candidate Trie disposition and author the next clearly distinct foundation candidate; preserve all unresolved overlap blockers.
