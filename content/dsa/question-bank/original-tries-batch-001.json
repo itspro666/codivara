@@ -454,81 +454,87 @@
       "title": "Find the Longest Stored Word Built One Character at a Time",
       "topic": "tries",
       "difficulty": "EASY",
-      "statement": "Develop an original problem for **Find the Longest Stored Word Built One Character at a Time**. Define the stored key domain (text alphabet or fixed-width integer bit patterns), operation semantics, duplicate behavior, and exact objective. This candidate must be materially distinct from the existing trie exercises for prefix lookup and insert/exact-search/prefix-search.",
-      "input": "Problem-specific input contract pending full statement authoring. Define operation tokens, key encoding, bounds, and whether empty keys/integers or repeated values are allowed.",
-      "output": "Exact output grammar, ordering, missing-key behavior, and tie-breaking rules pending contract finalization.",
+      "statement": "You are given a dictionary of lowercase English words. A word is buildable if every non-empty prefix of that word is also present as a complete word in the dictionary. Find a buildable word with the greatest length. If multiple buildable words have the same maximum length, choose the lexicographically smallest. Duplicate dictionary entries do not change the result. Print -1 if no buildable word exists.",
+      "input": "The first line contains an integer N. Each of the next N lines contains one non-empty lowercase English word.",
+      "output": "Print the longest buildable word. If several buildable words have the same maximum length, print the lexicographically smallest one. Print -1 if no word is buildable.",
       "constraints": [
-        "Exact operation counts, key lengths, alphabet/bit width, and numeric limits must be supplied before acceptance.",
-        "State whether the trie is mutable, persistent, compressed, character-based, or bitwise, and justify resource bounds."
+        "1 <= N <= 100000.",
+        "1 <= length of each word <= 1000.",
+        "Every word contains only lowercase English letters a through z.",
+        "The sum of lengths of all input words does not exceed 200000.",
+        "Duplicate input words are allowed and are treated as one dictionary entry."
       ],
       "examples": [
         {
-          "input": "Concrete example A pending finalized operation contract.",
-          "output": "Expected result pending independent derivation.",
-          "explanation": "Illustrate the central find the longest stored word built one character at a time operation and show how trie paths or terminal/count metadata encode the answer."
+          "input": "6\nw\nwo\nwor\nworl\nworld\nbanana",
+          "output": "world",
+          "explanation": "Every prefix of world (w, wo, wor, worl, world) is a dictionary word. banana is not buildable because b is absent."
         },
         {
-          "input": "Concrete example B — shared-prefix, duplicate, deletion, or boundary case pending contract.",
-          "output": "Expected result pending independent derivation.",
-          "explanation": "Demonstrate a case that distinguishes the required semantics from a naive trie implementation."
+          "input": "5\na\nap\napp\napple\napply",
+          "output": "apple",
+          "explanation": "Both apple and apply are buildable and have length five. The lexicographically smaller word, apple, is selected."
         }
       ],
       "hints": [
-        "Define exactly what each node, edge, terminal flag, count, or bit position represents.",
-        "For mutable operations, identify how insertion and deletion preserve all other stored keys and metadata."
+        "A trie node should distinguish a path that exists from a path that ends a complete dictionary word.",
+        "Starting from the root, only continue through a child whose node is terminal; then every prefix along the path is known to be a dictionary word.",
+        "Visit child edges in alphabetical order and update the best word by length, then lexicographical order."
       ],
-      "editorial": "Editorial placeholder for Find the Longest Stored Word Built One Character at a Time. Finalize the node invariant and algorithm, prove that the trie representation answers the requested operation, cover empty keys, duplicates, shared prefixes, deletion/pruning and alphabet/bit-width assumptions as applicable, and derive time/space in terms of total key length, alphabet size, and node count.",
+      "editorial": "Insert every input word into a 26-child trie and mark its terminal node. Repeated words simply set the same terminal flag again. Then traverse from the root, but enter a child only when that child is terminal. A reached node represents a word for which every prefix is also terminal: this is true for a one-character word, and extending a reached terminal node by a terminal child preserves the property. Conversely, any buildable word has a chain of terminal nodes for all its prefixes, so this traversal reaches it. Keep the longest reached word; on equal lengths, keep the lexicographically smaller one. Because children are considered from 'a' through 'z', the traversal encounters equal-length words in lexicographical order, though the explicit tie comparison keeps the rule clear. If no root child is terminal, no buildable word exists and print -1. Insertion takes O(S) time for total input length S. The trie has at most 1+S nodes. The traversal visits only reachable terminal nodes and scans at most 26 child slots per visited node, so total time is O(S + 26V) and space is O(26V), where V is the number of trie nodes.",
       "complexity": {
-        "time": "Pending final trie variant and key/operation bounds.",
-        "space": "Pending node layout, branching factor, and stored-key limits."
+        "time": "O(S + 26V), where S is the sum of input word lengths and V is the number of trie nodes; since V <= S + 1 and the alphabet is fixed, this is O(S).",
+        "space": "O(26V) for the trie, where V <= S + 1."
       },
       "starterCode": {
-        "java": "class Solution { /* finalize API and trie node representation */ }",
-        "python": "def solve(data):\n    # finalize key encoding and operation contract\n    raise NotImplementedError",
-        "cpp": "class Solution { public: /* finalize API and trie node representation */ };",
-        "javascript": "function solve(data) { /* finalize key encoding and operation contract */ }"
+        "java": "static String longestBuildableWord(String[] words) { /* implement trie insertion and terminal-only traversal */ return \"-1\"; }",
+        "python": "def longest_buildable_word(words):\n    # Build a trie and traverse only terminal children.\n    pass",
+        "cpp": "string longestBuildableWord(const vector<string>& words) { /* implement */ return \"-1\"; }",
+        "javascript": "function longestBuildableWord(words) { /* implement */ return '-1'; }"
       },
       "referenceSolutions": {
-        "java": "PENDING — executable Java reference solution.",
-        "python": "PENDING — executable Python reference solution.",
-        "cpp": "PENDING — executable C++ reference solution.",
-        "javascript": "PENDING — executable JavaScript reference solution."
+        "java": "import java.io.*;\\nimport java.util.*;\\npublic class Main {\\n static class Node { Node[] next=new Node[26]; boolean end; }\\n static Node root=new Node(); static String best=\\\"\\\";\\n static void insert(String s){Node u=root;for(int i=0;i<s.length();i++){int k=s.charAt(i)-'a';if(u.next[k]==null)u.next[k]=new Node();u=u.next[k];}u.end=true;}\\n static void walk(Node u,StringBuilder path){for(int k=0;k<26;k++){Node v=u.next[k];if(v!=null&&v.end){path.append((char)('a'+k));String w=path.toString();if(w.length()>best.length()||(w.length()==best.length()&&w.compareTo(best)<0))best=w;walk(v,path);path.setLength(path.length()-1);}}}\\n public static void main(String[]z){Scanner sc=new Scanner(System.in);int n=sc.nextInt();for(int i=0;i<n;i++)insert(sc.next());walk(root,new StringBuilder());System.out.println(best.isEmpty()?\\\"-1\\\":best);}\\n}",
+        "python": "import sys\\nclass Node:\\n    __slots__ = ('children', 'end')\\n    def __init__(self):\\n        self.children = [None] * 26\\n        self.end = False\\n\\ndef solve(data):\\n    tokens = data.split()\\n    n = int(tokens[0])\\n    root = Node()\\n    for word in tokens[1:n+1]:\\n        node = root\\n        for ch in word:\\n            k = ord(ch) - 97\\n            if node.children[k] is None:\\n                node.children[k] = Node()\\n            node = node.children[k]\\n        node.end = True\\n    best = ''\\n    def dfs(node, path):\\n        nonlocal best\\n        for k, child in enumerate(node.children):\\n            if child is not None and child.end:\\n                path.append(chr(97 + k))\\n                word = ''.join(path)\\n                if len(word) > len(best) or (len(word) == len(best) and word < best):\\n                    best = word\\n                dfs(child, path)\\n                path.pop()\\n    dfs(root, [])\\n    return best if best else '-1'\\n\\nif __name__ == '__main__':\\n    print(solve(sys.stdin.read()))",
+        "cpp": "#include <bits/stdc++.h>\\nusing namespace std;\\nstruct Node{array<Node*,26> next{};bool end=false;};\\nNode* root=new Node();string bestWord;\\nvoid insertWord(const string&s){Node*u=root;for(char c:s){int k=c-'a';if(!u->next[k])u->next[k]=new Node();u=u->next[k];}u->end=true;}\\nvoid dfs(Node*u,string&path){for(int k=0;k<26;k++){Node*v=u->next[k];if(v&&v->end){path.push_back(char('a'+k));if(path.size()>bestWord.size()||(path.size()==bestWord.size()&&path<bestWord))bestWord=path;dfs(v,path);path.pop_back();}}}\\nint main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;while(n--){string s;cin>>s;insertWord(s);}string path;dfs(root,path);cout<<(bestWord.empty()?\\\"-1\\\":bestWord)<<'\\\\n';}",
+        "javascript": "const fs = require('fs');\\nclass Node { constructor(){ this.next = Array(26).fill(null); this.end = false; } }\\nconst tokens = fs.readFileSync(0, 'utf8').trim().split(/\\\\s+/);\\nconst n = Number(tokens[0]); const root = new Node();\\nfor (let i=1;i<=n;i++){let u=root;for(const ch of tokens[i]){const k=ch.charCodeAt(0)-97;if(!u.next[k])u.next[k]=new Node();u=u.next[k];}u.end=true;}\\nlet best='';\\nfunction dfs(u,path){for(let k=0;k<26;k++){const v=u.next[k];if(v && v.end){const w=path+String.fromCharCode(97+k);if(w.length>best.length||(w.length===best.length&&w<best))best=w;dfs(v,w);}}}\\ndfs(root,'');console.log(best || '-1');"
       },
       "tests": [
         {
           "kind": "PUBLIC",
-          "input": "Concrete public trie testcase pending statement.",
-          "output": "Expected output pending reference solution."
+          "input": "6\nw\nwo\nwor\nworl\nworld\nbanana",
+          "output": "world"
         },
         {
           "kind": "PUBLIC",
-          "input": "Concrete shared-prefix or boundary testcase pending statement.",
-          "output": "Expected output pending reference solution."
+          "input": "5\na\nap\napp\napple\napply",
+          "output": "apple"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\na\nab\nabc\nb",
+          "output": "abc"
         },
         {
           "kind": "HIDDEN",
-          "input": "Empty structure / smallest key / missing-key case as allowed by contract.",
-          "output": "Pending independently derived result."
+          "input": "3\ndog\ndove\ndo",
+          "output": "do"
         },
         {
           "kind": "HIDDEN",
-          "input": "Duplicate insertion, deletion, or overlapping-prefix case as applicable.",
-          "output": "Pending independently derived result."
-        },
-        {
-          "kind": "HIDDEN",
-          "input": "Maximum key length / operation count / bit-width stress case.",
-          "output": "Pending independently derived result."
+          "input": "1\nz",
+          "output": "z"
         }
       ],
       "tags": [
         "tries",
-        "prefix-tree",
-        "foundation",
-        "string-or-bitwise-indexing"
+        "terminal-marker",
+        "prefix-closure",
+        "lexicographical-order",
+        "dictionary"
       ],
+      "duplicateReview": "PENDING_HUMAN_SEMANTIC_REVIEW",
       "interviewFocus": {
-        "tier": "CORE",
+        "tier": "COMMON",
         "candidateBand": [
           "INTERNSHIP",
           "NEW_GRADUATE",
@@ -539,17 +545,17 @@
           "CODING_INTERVIEW"
         ],
         "skills": [
-          "trie-invariants",
-          "prefix-or-bitwise-search",
-          "complexity-analysis"
+          "trie-terminal-markers",
+          "prefix-closure",
+          "lexicographical-order"
         ],
         "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
       },
       "learningPath": {
         "stage": "FOUNDATION",
-        "sequencePriority": 1,
-        "prerequisites": [],
-        "note": "Stage placement is provisional; link stable prerequisite IDs after trie curriculum review."
+        "sequencePriority": 4,
+        "note": "Builds on trie insertion and terminal-word markers; learners must distinguish a path existing from every prefix being a complete stored word.",
+        "prerequisites": []
       }
     },
     {
