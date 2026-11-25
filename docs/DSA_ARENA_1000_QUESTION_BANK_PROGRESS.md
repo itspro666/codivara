@@ -756,3 +756,11 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Compared general-tree LCA/reconstruction/order-statistics with strict BST counterparts; BST ordering guarantees change the contract/algorithm. Serialization and deserialization remain inverse operations, not duplicates.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Binary Search Trees topic audit (35 records), avoiding repeated general-tree decisions.
+
+
+## Global duplicate audit — pass 27 (2026-11-25)
+- Reviewed all 35 Binary Search Trees records (CDA-BST-0001–CDA-BST-0035) across four packs and compared them with general binary trees, Binary Search, Sorting, Arrays, Hashing, Linked Lists, and Two Pointers.
+- No unconditional exact duplicate was established. Strongest overlap: BST-0016/SRT-0007 share the minimum absolute pair-difference objective; BST uses distinct strict keys and returns the scalar gap, while SRT handles arbitrary arrays/duplicates and returns a deterministic pair. Related clusters include inclusive BST range sum/count/list outputs; balanced-BST construction from array/existing BST/sorted linked list; nearest key vs k-nearest keys; same-key-set boolean vs common-key list; and Catalan count vs unique-tree enumeration.
+- General-tree LCA/reconstruction/order-statistic tasks remain distinct from BST-specific versions because ordering guarantees and input information differ. Floor/ceiling inclusive boundaries differ from strict predecessor/successor; split and join are complementary operations.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Heaps and Priority Queues topic audit (35 records); consult and preserve earlier Heap decisions without repeating them.
