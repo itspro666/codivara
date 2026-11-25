@@ -843,3 +843,50 @@ The remaining records were reviewed without establishing an exact duplicate in t
 All 90 Trees and Binary Trees records were inspected. Two same-output traversal duplicates are candidates (TB-0002/TB-0048 and TB-0003/TB-0050); several aggregate/witness/specialization relationships need curriculum-owner decisions. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: review the 35 Binary Search Trees records as a separate cluster, comparing their strict-ordering operations against the 90 general-tree records and existing Binary Search/Sorting/Arrays tasks. Do not repeat completed general-tree comparisons.
+
+
+## Duplicate adjudication pass 27 — Binary Search Trees topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 35 Binary Search Trees records CDA-BST-0001 through CDA-BST-0035 across four packs. Compared internal range-query, order-statistic, traversal, construction, balancing, and two-tree operations against the 90 general Trees/Binary Trees records and the previously reviewed Binary Search, Sorting, Arrays, Hashing, Linked Lists, and Two Pointers candidates.
+
+### Related clusters and possible consolidation
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-BST-0007` / `BST-0008` / `BST-0015` | **RELATED range-query output family** | All query the inclusive key interval [low, high] using BST pruning. They return respectively the sum, count, or sorted list of qualifying keys. These are different output objectives over the same traversal predicate; consider one range-query lesson with sum/count/list variants if reducing near-duplicate content is a priority. |
+| `CDA-BST-0022` / `BST-0023` / `BST-0027` | **RELATED balanced-BST construction family** | All build a height-balanced strict BST with the lower-middle choice for even-sized ranges. Inputs differ: a sorted array, an existing BST whose keys are first extracted in inorder, or a sorted singly linked list consumed in inorder without array copying. The resulting shape can be identical for the same keys, but source representation and allowed memory strategy differ. Keep only as deliberate data-source/technique variants. |
+| `CDA-BST-0009` vs `BST-0034` | **RELATED k=1 specialization** | BST-0009 returns the single closest key to a real target, with smaller-key tie-break. BST-0034 returns k closest keys under the same distance/tie ordering. The latter generalizes the former; preserve both only if the one-nearest foundation task is pedagogically intentional. |
+| `CDA-BST-0018` vs `BST-0035` | **RELATED set comparison vs intersection output** | BST-0018 asks whether two strict BSTs contain the same distinct key set; BST-0035 returns the sorted common-key set. The boolean can be derived by checking whether the intersection contains all keys of both trees, but the outputs and question objectives differ. |
+| `CDA-BST-0028` vs `BST-0029` | **RELATED count vs enumeration** | Both concern all structurally unique strict BSTs over keys 1..n. BST-0028 returns the Catalan count; BST-0029 constructs and serializes every tree. Keep both only if count-before-generation is an intentional staged lesson. |
+| `CDA-BST-0016` vs `CDA-SRT-0007` | **RELATED same minimum-gap objective, structure/output specialization** | Both minimize the absolute difference between two distinct stored values. SRT-0007 accepts an arbitrary array (including duplicates) and returns the lexicographically smallest minimizing pair; BST-0016 accepts strict distinct keys and returns only the minimum gap. The inorder sequence reduces the BST task to the same adjacent-sorted-value property. Strong logical overlap; retain BST-0016 only as an intentional BST-specific application or change its output/constraint to add a distinct objective. |
+| `CDA-BST-0013` vs sorted-array pair-sum tasks | **RELATED data-structure specialization** | Both determine whether two distinct values sum to a target. BST-0013 searches one strict BST; Two Pointers tasks operate on one or more sorted arrays and have their own index/source composition. The sum predicate is shared, but BST ordering and traversal methods make this a structure-specific variant. |
+| `CDA-BST-0033` vs cross-array pair-sum tasks | **RELATED source-structure specialization** | BST-0033 requires one key from each of two BSTs; TP cross-array pair tasks require one element from each sorted array. The source composition and tree traversal constraints differ, though the pair-sum predicate is common. |
+| `CDA-BST-0032` vs `BST-0035` | **DISTINCT union/multiset merge vs set intersection** | BST-0032 merges all keys from both trees in ascending order and preserves duplicates across sources; BST-0035 returns only common keys, once each. These are complementary union and intersection operations. |
+| `CDA-BST-0030` vs `BST-0031` | **RELATED split vs join operations** | BST-0030 splits one tree by pivot x into <=x and >x trees; BST-0031 joins two trees under a disjoint ordered-range guarantee. They are complementary structural operations, not duplicates. |
+
+### General binary-tree comparisons
+
+- BST-0006 is LCA in a strict BST and uses key ordering to identify the split point; TB-0031 is LCA in an arbitrary binary tree with no BST-ordering guarantee. Same abstract ancestor query, but distinct algorithmic/input contracts.
+- BST-0019/0020 reconstruct a strict BST from one traversal by relying on its ordering invariant. TB-0041/0042 reconstruct arbitrary binary trees from paired traversals (preorder+inorder or inorder+postorder); distinct guarantees and information requirements.
+- BST-0012's stateful NEXT/HAS_NEXT iterator is not the same as a one-shot inorder traversal (TB-0002/TB-0048).
+- BST-0017 returns the count of keys strictly smaller than x using correct subtree sizes; TB-0088 selects the k-th inorder value in a general tree. Rank vs selection and augmented-BST vs arbitrary-tree contracts differ.
+- BST-0018 compares whole-tree key sets irrespective of shape; TB-0018 compares structure and corresponding values, while TB-0058 checks structural subtree containment. These are not duplicates.
+- BST-0027 consumes a sorted linked list to build a BST; LL operations are not themselves tree construction tasks.
+
+### Boundary and objective distinctions
+
+- BST-0004 floor/ceiling use inclusive <= and >= boundaries; BST-0005 predecessor/successor are strictly less/greater. Exact-target presence therefore changes the results.
+- BST-0003 min/max and BST-0011 second-largest are different order statistics.
+- BST-0014 asks whether an exact positive absolute difference exists; BST-0016 minimizes the difference over all distinct pairs.
+- BST-0024 trims all keys outside an inclusive interval; BST-0030 splits by one pivot into two output trees. Retention vs partition outputs differ.
+- BST-0025 repairs exactly two swapped keys while preserving structure; BST-0021 validates a preorder sequence without constructing or repairing a tree.
+- BST-0026 transforms each key to the sum of original keys >= it; TB-0062's sum-tree transformation uses all values in descendant subtrees, a different relation.
+- BST-0028 count and BST-0029 generate all unique BSTs; no exact same-output duplicate was found in the reviewed DP/tree packs.
+
+### Review boundary and next continuation
+
+All 35 Binary Search Trees records were inspected. No unconditional exact duplicate was established. The strongest overlap is BST-0016/SRT-0007 (same minimum pair-gap objective with BST-specific input/output restrictions); the range-query family and balanced-construction family contain related output/source variants. Human owner decisions are required before consolidation. No records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: review Heaps and Priority Queues (35 records) as a complete topic cluster, using the previously logged Heap comparisons as established decisions rather than repeating them.
