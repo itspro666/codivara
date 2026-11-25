@@ -1,6 +1,7 @@
 package com.backendatlas.auth;
 
 import com.backendatlas.common.ApiDtos.AuthResponse;
+import com.backendatlas.common.ApiDtos.LoginRequest;
 import com.backendatlas.common.ApiDtos.RegisterRequest;
 import com.backendatlas.security.JwtService;
 import org.springframework.http.HttpStatus;
@@ -70,5 +71,35 @@ class AuthServiceTest {
                 new RegisterRequest("Ada", "ada@example.com", oversizedMultibytePassword)));
         verifyNoInteractions(users);
         verifyNoInteractions(passwordEncoder);
+    }
+
+    @Test
+    void loginRejectsPasswordWhoseUtf8EncodingWouldExceedBcryptLimitBeforeDatabaseLookup() {
+        String oversizedMultibytePassword = "😀".repeat(19); // 76 UTF-8 bytes.
+        assertThrows(IllegalArgumentException.class, () -> service.login(
+                new LoginRequest("ada@example.com", oversizedMultibytePassword)));
+        verifyNoInteractions(users);
+        verifyNoInteractions(passwordEncoder);
+    }
+
+    @Test
+    void loginAcceptsPasswordAtExactBcryptByteLimit() {
+        String passwordAtByteLimit = "😀".repeat(18); // 72 UTF-8 bytes.
+        AppUser user = mock(AppUser.class);
+        when(users.findByEmailIgnoreCase("ada@example.com")).thenReturn(java.util.Optional.of(user));
+        when(user.isEnabled()).thenReturn(true);
+        when(user.getPasswordHash()).thenReturn("encoded-password");
+        when(passwordEncoder.matches(passwordAtByteLimit, "encoded-password")).thenReturn(true);
+        when(user.getId()).thenReturn(17L);
+        when(user.getEmail()).thenReturn("ada@example.com");
+        when(user.getDisplayName()).thenReturn("Ada");
+        when(user.getRole()).thenReturn("USER");
+        when(jwtService.createToken(17L, "ada@example.com", "USER")).thenReturn("test-token");
+        when(jwtService.getExpirationSeconds()).thenReturn(900L);
+
+        AuthResponse response = service.login(new LoginRequest("ADA@example.com", passwordAtByteLimit));
+
+        assertEquals("test-token", response.accessToken());
+        verify(passwordEncoder).matches(passwordAtByteLimit, "encoded-password");
     }
 }
