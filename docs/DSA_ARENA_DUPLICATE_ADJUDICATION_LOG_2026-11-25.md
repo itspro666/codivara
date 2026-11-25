@@ -1253,3 +1253,40 @@ Inspected all 25 Math and Number Theory candidates CDA-MATH-0001 through CDA-MAT
 All 25 Math and Number Theory titles and generic prompts were inspected. The semantic duplicate audit is **NOT COMPLETE** because all 25 records lack complete input/output contracts, concrete examples, and executable solutions. MATH-0018/BS-0007 is a high-confidence title-level overlap; MATH-0008/RB-0016 and MATH-0021/DP-0011 remain blocked. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Advanced Algorithms (20 records), then perform a final documentation/status reconciliation without running deferred validators.
+
+
+## Duplicate adjudication pass 36 — Advanced Algorithms title/placeholder audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 20 Advanced Algorithms candidates CDA-ADV-0001 through CDA-ADV-0020 across two packs. All 20 are unfinished authoring placeholders: generic “Develop an original Codivara problem” statements, empty inputFormat/outputFormat, pending examples, and four-language reference solutions marked PENDING. Operation sets, static/dynamic semantics, coordinate/index conventions, algebraic requirements, complexity bounds, tie rules, and exact outputs remain unspecified. Therefore the semantic duplicate audit is **not complete**; the findings below are title-level risks or blocked comparisons.
+
+### High-priority overlap risks
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-ADV-0005` vs `CDA-TRIE-0014` | **LIKELY SAME DISTINCT-SUBSTRING COUNT OBJECTIVE** | Both titles count distinct substrings, with suffix automaton vs suffix trie as the named technique. If both return the number of distinct non-empty substrings of one text, they are one logical problem with alternative data structures. The alphabet, substring convention, and output modulus must be finalized. |
+| `CDA-ADV-0006` vs `CDA-TRIE-0015` | **LIKELY SAME LONGEST-REPEATED-SUBSTRING OBJECTIVE** | Both seek the longest repeated substring, using suffix array/LCP vs suffix trie. The minimum occurrence count, overlapping occurrence policy, tie-break, and output (length vs substring) must be specified. |
+| `CDA-ADV-0004` vs existing KMP/prefix-function lesson/exercise | **LEGACY INVENTORY OVERLAP RISK** | “Match a Pattern Using a Prefix Automaton” is a KMP/prefix-function pattern-matching task. Verify the existing string lesson's exact match-output contract and whether this candidate adds multi-query/streaming semantics. |
+| `CDA-ADV-0003` vs existing string pattern-search tasks | **RELATED pattern-matching method variant** | Z-function pattern occurrences and KMP/prefix-automaton matching return pattern positions under similar text/pattern contracts. They are algorithm alternatives unless the output/stream model differs. Compare against STR search tasks when ADV-0003 is finalized. |
+| `CDA-ADV-0011` vs `ADV-0013` | **RELATED line-query optimization family** | Li Chao tree supports line insertion/query over a coordinate domain; convex hull trick supports line optimization under monotone or otherwise constrained insertion/query order. These are method variants for a shared min/max line-query objective unless their operation guarantees differ materially. |
+| `CDA-ADV-0002` / `ADV-0009` / `ADV-0010` | **RELATED range-query structures; one internal technical contradiction** | Segment tree, lazy segment tree, and sparse-table variants all answer range aggregates/minimums, but support different updates and algebraic assumptions. ADV-0010 says “Dynamic Range Minimum Queries with a Sparse Table Variant”; standard sparse tables are static and do not support arbitrary point updates. The final task must clarify whether updates are absent, restricted, or the structure is not actually a sparse table. |
+| `CDA-ADV-0016` vs `CDA-GRAPH-0071` | **RELATED tree-path query structures** | Heavy-light decomposition supports path aggregates (often with updates); GRAPH-0071 uses binary lifting for path-minimum queries. If both are static path-minimum queries on a tree, they overlap in objective but differ in query complexity/aggregation method; if HLD supports updates or arbitrary aggregates, that must be explicit. |
+| `CDA-ADV-0017` vs `CDA-GRAPH-0073` | **RELATED centroid objective vs decomposition procedure** | GRAPH-0073 finds tree centroid(s); ADV-0017 finds a centroid and recursively decomposes the tree. Centroid decomposition is a larger algorithm using centroids recursively, not merely returning one centroid. Keep only with explicit decomposition/query objective. |
+
+### Other structure and technique comparisons
+
+- ADV-0001 Fenwick prefix aggregates, ADV-0002 segment-tree range aggregates, ADV-0009 lazy range updates, and ADV-0008 persistent range-kth queries are related range-data-structure techniques. Their update/query APIs, aggregate operations, version semantics, and output contracts must distinguish them.
+- ADV-0007 Mo's ordering is an offline query-order optimization; INT-0017 offline range-coverage queries may use offline processing but the aggregate and query semantics are not specified. Technique overlap alone is not duplication.
+- ADV-0010's sparse-table claim is incompatible with arbitrary dynamic updates under the standard data structure; treat as a technical authoring blocker until corrected.
+- ADV-0012 divide-and-conquer DP optimization and ADV-0013 convex hull trick optimize DP transitions under different mathematical conditions. They may be used on similar recurrences but are not the same task by title alone.
+- ADV-0014 implicit treap dynamic string indexing and ADV-0019 randomized treap dynamic set both use treap structures but have different sequence-vs-key ordering, operation APIs, and aggregates.
+- ADV-0015 Aho-Corasick counts many pattern matches across texts; trie prefix enumeration and wildcard search do not establish the same multi-pattern occurrence-count contract.
+- ADV-0018 NTT convolution is a polynomial/convolution arithmetic objective; modular combinatorics and general multiplication tasks are not exact duplicates without a specified coefficient/modulus contract.
+- ADV-0020 CDQ divide-and-conquer dominance queries is an offline multidimensional dominance-count/optimization family; INT-0017 offline range coverage and DP range queries do not establish the same predicate.
+
+### Review boundary and next continuation
+
+All 20 Advanced Algorithms candidate titles and generic templates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 20 records lack finalized input/output contracts, examples, and executable solutions. The strongest title-level overlaps are ADV-0005/TRIE-0014 and ADV-0006/TRIE-0015; legacy pattern-search comparison and ADV-0010's dynamic sparse-table inconsistency require follow-up. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: final documentation/status reconciliation for this audit session. Preserve all blocked candidates until their contracts and legacy exercise comparisons are completed; do not run deferred validators.
