@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sorting-batch-003",
+  "title": "Codivara Original Sorting Questions — Batch 003 (Intermediate and Advanced)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content; no third-party platform wording, examples, editorials, solutions, or testcases copied."
+  },
+  "scope": {
+    "topic": "sorting",
+    "firstId": "CDA-SRT-0021",
+    "lastId": "CDA-SRT-0030",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SRT-0021",
+      "slug": "minimize-maximum-job-lateness-using-due-date-order",
+      "title": "Minimize the Maximum Lateness of Scheduled Jobs",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "A single machine processes all jobs one at a time, without preemption or idle time. Job i has a positive processing time p[i] and a due date d[i]. The lateness of a job is its completion time minus its due date. Choose an order that minimizes the maximum lateness across all jobs. Lateness may be negative when every job finishes before its due date.",
+      "input": "Read n followed by n pairs processingTime dueDate.",
+      "output": "Print the minimum achievable maximum lateness. Print 0 when there are no jobs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= processingTime[i] <= 10^9",
+        "-10^9 <= dueDate[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3\n3 4\n2 2\n1 6",
+          "output": "1",
+          "explanation": "Ordering by due date gives completion times 2, 5, and 6, with lateness 0, 1, and 0. The maximum is 1."
+        },
+        {
+          "input": "2\n1 10\n2 3",
+          "output": "-1",
+          "explanation": "Process the job due at 3 first: its completion time is 2 (lateness -1), and the next job completes at 3 (lateness -7)."
+        }
+      ],
+      "hints": [
+        "Sort jobs by increasing due date.",
+        "After sorting, compute cumulative completion times and the largest completion-minus-due-date value."
+      ],
+      "editorial": "Use earliest-due-date (EDD) order: sort jobs by due date ascending, breaking ties by original input index for deterministic output. Starting at time zero, add each processing time to the cumulative completion time and update maxLateness=max(maxLateness,completion-dueDate). EDD minimizes maximum lateness on a single machine with all jobs available at time zero and no idle time. If no jobs exist, define the result as zero. O(n log n) time and O(n) storage.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* sort by due date and scan completion-time lateness */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* sort by due date and scan completion-time lateness */ }",
+        "javascript": "function solve() { /* sort by due date and scan completion-time lateness */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class J{long p,d;int i;J(long p,long d,int i){this.p=p;this.d=d;this.i=i;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();J[]a=new J[n];for(int i=0;i<n;i++)a[i]=new J(s.nextLong(),s.nextLong(),i);Arrays.sort(a,(x,y)->{int c=Long.compare(x.d,y.d);return c!=0?c:Integer.compare(x.i,y.i);});long t=0,ans=Long.MIN_VALUE;for(J j:a){t+=j.p;ans=Math.max(ans,t-j.d);}System.out.println(n==0?0:ans);}}",
+        "python": "n=int(input());jobs=[tuple(map(int,input().split()))+(i,) for i in range(n)];jobs.sort(key=lambda x:(x[1],x[2]));t=0;ans=None\nfor p,d,_ in jobs:\n t+=p;late=t-d;ans=late if ans is None else max(ans,late)\nprint(0 if ans is None else ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct J{long long p,d;int i;};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<J>a(n);for(int i=0;i<n;i++){cin>>a[i].p>>a[i].d;a[i].i=i;}sort(a.begin(),a.end(),[](J x,J y){return x.d!=y.d?x.d<y.d:x.i<y.i;});long long t=0,ans=LLONG_MIN;for(auto j:a){t+=j.p;ans=max(ans,t-j.d);}cout<<(n?ans:0)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]||0),a=[];for(let i=0;i<n;i++)a.push({p:v[1+2*i],d:v[2+2*i],i});a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.i-y.i);let t=0n,ans=null;for(const j of a){t+=j.p;let late=t-j.d;if(ans===null||late>ans)ans=late;}console.log((ans===null?0n:ans).toString());"
+      },
+      "tags": [
+        "deadline-ordering",
+        "edd-scheduling",
+        "maximum-lateness"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n3 4\n2 2\n1 6",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n1 10\n2 3",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5 3",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 100\n1 100\n1 100",
+          "output": "-97"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "earliest-due-date-order",
+          "completion-time-scan",
+          "greedy-sorting-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0005"
+        ],
+        "note": "Introduces earliest-due-date ordering and evaluates a schedule with a cumulative completion-time scan."
+      }
+    },
+    {
+      "id": "CDA-SRT-0022",
+      "slug": "sort-matrix-rows-by-sum-and-lexicographic-order",
+      "title": "Sort Matrix Rows by Sum, Then Lexicographically",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given a matrix with a fixed number of columns, reorder its rows by increasing row sum. If two rows have the same sum, compare their elements from left to right and place the lexicographically smaller row first. Keep duplicate rows.",
+      "input": "Read rows cols followed by all matrix values in row-major order.",
+      "output": "Print the reordered matrix, one row per line.",
+      "constraints": [
+        "0 <= rows <= 100000",
+        "1 <= cols <= 100 when rows > 0",
+        "rows*cols <= 200000",
+        "-10^9 <= A[i][j] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n2 1 3\n0 4 2\n1 1 4\n3 0 3",
+          "output": "0 4 2\n1 1 4\n2 1 3\n3 0 3",
+          "explanation": "The row sums are 6, 6, 6, and 6; lexicographical row order resolves all ties."
+        },
+        {
+          "input": "3 2\n5 5\n-1 0\n2 1",
+          "output": "-1 0\n2 1\n5 5",
+          "explanation": "The row sums are 10, -1, and 3, so increasing sum order is [-1,0], [2,1], [5,5]."
+        }
+      ],
+      "hints": [
+        "Calculate each row sum once.",
+        "Compare sums first; only when sums tie should the row contents be compared lexicographically."
+      ],
+      "editorial": "Compute the sum of each row using a 64-bit accumulator. Sort row records by sum ascending. If sums are equal, compare corresponding columns from left to right and decide at the first differing element. The row data must move as a unit. O(rows log rows * cols) comparator work, O(rows*cols) storage for the matrix.",
+      "complexity": {
+        "time": "O(rows log rows * cols)",
+        "space": "O(rows*cols)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class R{long sum;long[]a;R(long[]x){a=x;for(long v:x)sum+=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();R[]a=new R[n];for(int i=0;i<n;i++){long[]r=new long[m];for(int j=0;j<m;j++)r[j]=s.nextLong();a[i]=new R(r);}Arrays.sort(a,(x,y)->{int c=Long.compare(x.sum,y.sum);if(c!=0)return c;for(int i=0;i<x.a.length;i++){c=Long.compare(x.a[i],y.a[i]);if(c!=0)return c;}return 0;});for(R r:a){for(int j=0;j<m;j++)System.out.print((j==0?\"\":\" \")+r.a[j]);System.out.println();}}}",
+        "python": "R,C=map(int,input().split());rows=[list(map(int,input().split())) for _ in range(R)];rows.sort(key=lambda row:(sum(row),row));print('\\n'.join(' '.join(map(str,row)) for row in rows))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct R{long long sum;vector<long long>a;};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<R>a(n);for(auto&row:a){row.sum=0;row.a.resize(m);for(auto&x:row.a){cin>>x;row.sum+=x;}}sort(a.begin(),a.end(),[](const R&x,const R&y){if(x.sum!=y.sum)return x.sum<y.sum;return x.a<y.a;});for(auto&r:a){for(int j=0;j<m;j++)cout<<(j?\" \":\"\")<<r.a[j];cout<<'\\n';}}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0]||0,C=v[1]||0,p=2,a=[];for(let i=0;i<R;i++){let row=v.slice(p,p+C);p+=C;let sum=row.reduce((x,y)=>x+y,0);a.push({row,sum});}a.sort((x,y)=>x.sum-y.sum||(()=>{for(let i=0;i<C;i++)if(x.row[i]!==y.row[i])return x.row[i]-y.row[i];return 0;})());console.log(a.map(x=>x.row.join(' ')).join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "matrix-row-sorting",
+        "aggregate-key",
+        "lexicographic-tie-break",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n2 1 3\n0 4 2\n1 1 4\n3 0 3",
+          "output": "0 4 2\n1 1 4\n2 1 3\n3 0 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n5 5\n-1 0\n2 1",
+          "output": "-1 0\n2 1\n5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n0 0\n-1 1\n1 -1",
+          "output": "-1 1\n1 -1\n0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n5\n-2\n5",
+          "output": "-2\n5\n5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "precomputed-sort-key",
+          "nested-record-comparison"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0004"
+        ],
+        "note": "Combines a derived numeric key (row sum) with a deterministic lexicographic secondary comparator."
+      }
+    },
+    {
+      "id": "CDA-SRT-0023",
+      "slug": "sort-nonnegative-integers-by-set-bit-count",
+      "title": "Sort Integers by Number of Set Bits",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given non-negative integers, sort them by increasing number of set bits in their binary representation. When two values have the same number of set bits, place the smaller numeric value first.",
+      "input": "Read n followed by n non-negative integers.",
+      "output": "Print the sorted values on one line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n5 3 7 8 6 1 4",
+          "output": "1 4 8 3 5 6 7",
+          "explanation": "Values with one set bit come first, then two set bits, then three; numeric order resolves ties."
+        },
+        {
+          "input": "5\n0 2 1 3 4",
+          "output": "0 1 2 4 3",
+          "explanation": "Zero has no set bits; 1, 2, and 4 have one set bit and are ordered numerically."
+        }
+      ],
+      "hints": [
+        "Count the set bits for each value.",
+        "Use the bit count as the primary sort key and the numeric value as the tie-breaker."
+      ],
+      "editorial": "Sort by (popcount(value), value). Every value's population count is independent of its position, so compute it during comparison or decorate records with the count once. The tie-breaker ensures deterministic output. O(n log n) comparisons with O(1) bit counting for the fixed bounded integer domain, and O(n) storage for the input.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int bits(long x){return Long.bitCount(x);}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Long[]a=new Long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a,(x,y)->{int c=Integer.compare(bits(x),bits(y));return c!=0?c:Long.compare(x,y);});for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];a.sort(key=lambda x:(x.bit_count(),x));print(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<unsigned long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[](auto x,auto y){int a=__builtin_popcountll(x),b=__builtin_popcountll(y);return a!=b?a<b:x<y;});for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);function pc(x){let c=0;while(x){c+=x%2;x=Math.floor(x/2);}return c;}a.sort((x,y)=>pc(x)-pc(y)||x-y);console.log(a.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "custom-integer-sort",
+        "bit-count-key",
+        "comparator-tie-break",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n5 3 7 8 6 1 4",
+          "output": "1 4 8 3 5 6 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n0 2 1 3 4",
+          "output": "0 1 2 4 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n8 4 2 1",
+          "output": "1 2 4 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n7 7 3 3 0",
+          "output": "0 3 3 7 7"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "population-count",
+          "decorated-sorting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0008"
+        ],
+        "note": "Connects bit manipulation to sorting through a derived key and deterministic tie handling."
+      }
+    },
+    {
+      "id": "CDA-SRT-0024",
+      "slug": "sort-nonnegative-integers-by-digit-sum",
+      "title": "Sort Integers by Digit Sum",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given non-negative integers, sort them by increasing sum of their decimal digits. When digit sums tie, sort by numeric value ascending.",
+      "input": "Read n followed by n non-negative integers.",
+      "output": "Print the sorted integers on one line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= A[i] <= 10^12"
+      ],
+      "examples": [
+        {
+          "input": "7\n21 13 100 9 32 4 11",
+          "output": "100 11 21 4 13 32 9",
+          "explanation": "Digit sums are 1, 2, 4, 4, 3, 4, and 9; values with equal digit sums are numerically ordered."
+        },
+        {
+          "input": "5\n0 10 1 100 2",
+          "output": "0 1 10 100 2",
+          "explanation": "Zero and one have digit sums zero and one; values 1, 10, and 100 all have digit sum one and are sorted numerically."
+        }
+      ],
+      "hints": [
+        "Define a helper that adds the decimal digits of a value.",
+        "Sort by digit sum first and numeric value second."
+      ],
+      "editorial": "Compute digitSum(x) by repeatedly taking x%10 and dividing by 10. Sort values by (digitSum(x),x). The second key resolves all equal digit-sum groups. For non-negative values, zero has digit sum zero. O(n log n * D) time if the digit sum is calculated in each comparison, where D is at most 13 here; decorating each number with its digit sum gives O(nD+n log n).",
+      "complexity": {
+        "time": "O(n log n * D)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int ds(long x){int s=0;while(x>0){s+=(int)(x%10);x/=10;}return s;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Long[]a=new Long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a,(x,y)->{int c=Integer.compare(ds(x),ds(y));return c!=0?c:Long.compare(x,y);});for(int i=0;i<n;i++)System.out.print((i==0?\"\":\" \")+a[i]);System.out.println();}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];ds=lambda x:sum(map(int,str(x)));a.sort(key=lambda x:(ds(x),x));print(*a)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int ds(long long x){int s=0;while(x){s+=x%10;x/=10;}return s;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end(),[](long long x,long long y){int a=ds(x),b=ds(y);return a!=b?a<b:x<y;});for(int i=0;i<n;i++)cout<<(i?\" \":\"\")<<a[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1),ds=x=>String(x).split('').reduce((s,c)=>s+Number(c),0);a.sort((x,y)=>ds(x)-ds(y)||x-y);console.log(a.join(' '));"
+      },
+      "tags": [
+        "sorting",
+        "custom-numeric-sort",
+        "digit-sum-key",
+        "multi-key-order",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n21 13 100 9 32 4 11",
+          "output": "100 11 21 4 13 32 9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n0 10 1 100 2",
+          "output": "0 1 10 100 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n0 0 0 0",
+          "output": "0 0 0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n19 91 28 82 10",
+          "output": "10 19 28 82 91"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "derived-comparator-key",
+          "numeric-tie-break"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0008"
+        ],
+        "note": "Practices a domain-specific numeric comparator using a computed property rather than the raw value alone."
+      }
+    },
+    {
+      "id": "CDA-SRT-0025",
+      "slug": "maximum-gap-between-adjacent-sorted-values",
+      "title": "Find the Maximum Gap Between Adjacent Sorted Values",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, consider the values in non-decreasing sorted order. Return the maximum difference between adjacent values. Use a linear-time bucket strategy rather than fully sorting the array. If fewer than two values are present or all values are equal, return zero.",
+      "input": "Read n followed by n integers.",
+      "output": "Print the maximum adjacent gap.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n3 6 9 1 12 15",
+          "output": "3",
+          "explanation": "The sorted sequence is 1,3,6,9,12,15; every adjacent gap is three."
+        },
+        {
+          "input": "5\n-10 -3 0 8 20",
+          "output": "12",
+          "explanation": "The sorted gap between 8 and 20 is the largest, equal to 12."
+        }
+      ],
+      "hints": [
+        "Let the ideal average gap be (max-min)/(n-1).",
+        "Use buckets that record only their minimum and maximum; the maximum gap must occur between non-empty buckets."
+      ],
+      "editorial": "Find min and max. If n<2 or min==max, return zero. Use n-1 buckets with width ceil((max-min)/(n-1)); map each value to a bucket index and store that bucket's minimum and maximum. The maximum adjacent gap is at least ceil((max-min)/(n-1)), which is the bucket width. An integer gap inside one bucket is strictly smaller than the bucket width, so a maximum gap must occur between consecutive non-empty buckets. It is the current bucket minimum minus the previous non-empty bucket maximum. Scan buckets in order to compute the answer. O(n) time and O(n) bucket space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];if(n==0){System.out.println(0);return;}long mn=Long.MAX_VALUE,mx=Long.MIN_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);mx=Math.max(mx,a[i]);}if(n<2||mn==mx){System.out.println(0);return;}long width=(mx-mn+n-2)/(n-1);int b=(int)((mx-mn)/width)+1;long[]lo=new long[b],hi=new long[b];boolean[]used=new boolean[b];for(long x:a){int id=(int)((x-mn)/width);if(!used[id]){used[id]=true;lo[id]=hi[id]=x;}else{lo[id]=Math.min(lo[id],x);hi[id]=Math.max(hi[id],x);}}long best=0,prev=mn;for(int i=0;i<b;i++)if(used[i]){best=Math.max(best,lo[i]-prev);prev=hi[i];}System.out.println(best);}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else []\nif n<2 or min(a)==max(a):print(0)\nelse:\n mn=min(a);mx=max(a);w=(mx-mn+n-2)//(n-1);b=(mx-mn)//w+1;lo=[None]*b;hi=[None]*b\n for x in a:\n  i=(x-mn)//w;lo[i]=x if lo[i] is None else min(lo[i],x);hi[i]=x if hi[i] is None else max(hi[i],x)\n best=0;prev=mn\n for i in range(b):\n  if lo[i] is not None:best=max(best,lo[i]-prev);prev=hi[i]\n print(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);if(n<2){for(auto&x:a)cin>>x;cout<<0<<'\\n';return 0;}long long mn=LLONG_MAX,mx=LLONG_MIN;for(auto&x:a){cin>>x;mn=min(mn,x);mx=max(mx,x);}if(mn==mx){cout<<0<<'\\n';return 0;}long long w=(mx-mn+n-2)/(n-1);int b=(int)((mx-mn)/w)+1;vector<long long>lo(b),hi(b);vector<char>used(b);for(long long x:a){int i=(int)((x-mn)/w);if(!used[i])used[i]=1,lo[i]=hi[i]=x;else lo[i]=min(lo[i],x),hi[i]=max(hi[i],x);}long long ans=0,prev=mn;for(int i=0;i<b;i++)if(used[i])ans=max(ans,lo[i]-prev),prev=hi[i];cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1);if(n<2){console.log(0);}else{let mn=a.reduce((x,y)=>Math.min(x,y),Infinity),mx=a.reduce((x,y)=>Math.max(x,y),-Infinity);if(mn===mx){console.log(0);}else{let w=Math.ceil((mx-mn)/(n-1)),b=Math.floor((mx-mn)/w)+1,lo=Array(b).fill(Infinity),hi=Array(b).fill(-Infinity),used=Array(b).fill(false);for(const x of a){let i=Math.floor((x-mn)/w);used[i]=true;lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x);}let best=0,prev=mn;for(let i=0;i<b;i++)if(used[i]){best=Math.max(best,lo[i]-prev);prev=hi[i];}console.log(best);}}"
+      },
+      "tags": [
+        "sorting",
+        "bucket-sort",
+        "maximum-adjacent-gap",
+        "pigeonhole-principle",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n3 6 9 1 12 15",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-10 -3 0 8 20",
+          "output": "12"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n5 5 5 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 100 101 102 1000",
+          "output": "898"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "range-partitioning",
+          "bucket-boundary-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-SRT-0007"
+        ],
+        "note": "Uses a bucket partition proof to obtain a linear-time result beyond comparison sorting."
+      }
+    },
+    {
+      "id": "CDA-SRT-0026",
+      "slug": "sort-fractions-by-exact-numeric-value",
+      "title": "Sort Fractions by Exact Numeric Value",
+      "topic": "sorting",
+      "difficulty": "HARD",
+      "statement": "Given rational numbers represented by numerator and positive denominator, sort them by increasing mathematical value. If two fractions represent the same value, order them by numerator ascending, then denominator ascending. Print each fraction in its original representation.",
+      "input": "Read n followed by n pairs numerator denominator.",
+      "output": "Print the sorted numerator denominator pairs, one per line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= numerator <= 10^9",
+        "1 <= denominator <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2\n2 3\n3 4\n-1 2\n2 4",
+          "output": "-1 2\n1 2\n2 4\n2 3\n3 4",
+          "explanation": "The two representations of one-half are equal; numerator order places 1/2 before 2/4."
+        },
+        {
+          "input": "4\n-2 3\n-1 3\n1 6\n0 5",
+          "output": "-2 3\n-1 3\n0 5\n1 6",
+          "explanation": "Negative fractions come first, then zero, then positive values."
+        }
+      ],
+      "hints": [
+        "Compare a/b and c/d by comparing a*d with c*b.",
+        "Use exact integer cross-products; do not convert fractions to floating point."
+      ],
+      "editorial": "For fractions a/b and c/d with positive denominators, a/b<c/d exactly when a*d<c*b. Compare cross-products using a type wide enough for products up to 10^18. If cross-products tie, compare numerator ascending, then denominator ascending. This gives deterministic exact ordering without reducing fractions or introducing floating-point rounding errors. O(n log n) comparisons and O(n) storage.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class F{long a,b;F(long x,long y){a=x;b=y;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();F[]f=new F[n];for(int i=0;i<n;i++)f[i]=new F(s.nextLong(),s.nextLong());Arrays.sort(f,(x,y)->{int c=Long.compare(x.a*y.b,y.a*x.b);if(c!=0)return c;c=Long.compare(x.a,y.a);return c!=0?c:Long.compare(x.b,y.b);});for(F x:f)System.out.println(x.a+\" \"+x.b);}}",
+        "python": "from functools import cmp_to_key\nn=int(input());a=[tuple(map(int,input().split())) for _ in range(n)]\ndef cmp(x,y):\n c=x[0]*y[1]-y[0]*x[1]\n return (c>0)-(c<0) or (x[0]>y[0])-(x[0]<y[0]) or (x[1]>y[1])-(x[1]<y[1])\na.sort(key=cmp_to_key(cmp));print('\\n'.join(f'{x} {y}' for x,y in a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct F{long long a,b;};int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<F>f(n);for(auto&x:f)cin>>x.a>>x.b;sort(f.begin(),f.end(),[](F x,F y){__int128 l=(__int128)x.a*y.b,r=(__int128)y.a*x.b;if(l!=r)return l<r;if(x.a!=y.a)return x.a<y.a;return x.b<y.b;});for(auto x:f)cout<<x.a<<' '<<x.b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/),n=Number(v[0]||0),a=[];for(let i=0;i<n;i++)a.push([BigInt(v[1+2*i]),BigInt(v[2+2*i])]);a.sort((x,y)=>{let l=x[0]*y[1],r=y[0]*x[1];if(l!==r)return l<r?-1:1;if(x[0]!==y[0])return x[0]<y[0]?-1:1;return x[1]<y[1]?-1:x[1]>y[1]?1:0;});console.log(a.map(x=>x[0]+' '+x[1]).join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "exact-fraction-comparator",
+        "cross-multiplication",
+        "rational-order",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2\n2 3\n3 4\n-1 2\n2 4",
+          "output": "-1 2\n1 2\n2 4\n2 3\n3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-2 3\n-1 3\n1 6\n0 5",
+          "output": "-2 3\n-1 3\n0 5\n1 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 3\n2 6\n-1 2",
+          "output": "-1 2\n1 3\n2 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1000000000 999999999\n999999999 1000000000\n-1000000000 1\n0 3",
+          "output": "-1000000000 1\n0 3\n999999999 1000000000\n1000000000 999999999"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "overflow-aware-comparison",
+          "exact-ordering"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Advanced comparator correctness: exact rational ordering requires cross multiplication, positive denominators, and sufficient integer width."
+      }
+    },
+    {
+      "id": "CDA-SRT-0027",
+      "slug": "sort-points-by-polar-angle-around-origin",
+      "title": "Sort Points by Polar Angle Around the Origin",
+      "topic": "sorting",
+      "difficulty": "HARD",
+      "statement": "Given distinct integer points other than the origin, sort them by counter-clockwise polar angle measured from the positive x-axis in the range [0,2π). Points on the same ray are ordered by increasing squared distance from the origin. If distance also ties, order by x then y.",
+      "input": "Read n followed by n coordinate pairs x y.",
+      "output": "Print the sorted points, one pair per line.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^6 <= x,y <= 10^6",
+        "No point is (0,0); all points are distinct."
+      ],
+      "examples": [
+        {
+          "input": "6\n0 1\n-1 0\n1 0\n0 -1\n1 1\n-1 -1",
+          "output": "1 0\n1 1\n0 1\n-1 0\n-1 -1\n0 -1",
+          "explanation": "The order proceeds counter-clockwise from the positive x-axis through the upper half-plane, then the lower half-plane."
+        },
+        {
+          "input": "4\n2 2\n1 1\n-1 1\n-2 -2",
+          "output": "1 1\n2 2\n-1 1\n-2 -2",
+          "explanation": "Points on the same ray are ordered from nearest to farthest."
+        }
+      ],
+      "hints": [
+        "Split the plane into two half-planes so that angles in each half are ordered within a span of π.",
+        "Within one half-plane, use the sign of the cross product to determine counter-clockwise order."
+      ],
+      "editorial": "Define half(p)=0 for y>0 or y==0 and x>0; otherwise half(p)=1. Compare half values first. Within the same half, compute cross=ax*by-ay*bx. A positive cross means a precedes b counter-clockwise. If cross is zero, the points lie on the same ray under this half-plane partition; compare squared distances, then x and y for a total order. With coordinate magnitudes at most 10^6, cross products and squared distances fit in signed 64-bit arithmetic. O(n log n) time and O(n) storage.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class P{long x,y;P(long x,long y){this.x=x;this.y=y;}}static int half(P p){return p.y>0||(p.y==0&&p.x>0)?0:1;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();P[]a=new P[n];for(int i=0;i<n;i++)a[i]=new P(s.nextLong(),s.nextLong());Arrays.sort(a,(p,q)->{int h=Integer.compare(half(p),half(q));if(h!=0)return h;long cr=p.x*q.y-p.y*q.x;if(cr!=0)return cr>0?-1:1;long dp=p.x*p.x+p.y*p.y,dq=q.x*q.x+q.y*q.y;int c=Long.compare(dp,dq);if(c!=0)return c;c=Long.compare(p.x,q.x);return c!=0?c:Long.compare(p.y,q.y);});for(P p:a)System.out.println(p.x+\" \"+p.y);}}",
+        "python": "from functools import cmp_to_key\nn=int(input());pts=[tuple(map(int,input().split())) for _ in range(n)]\ndef half(p):x,y=p;return 0 if y>0 or (y==0 and x>0) else 1\ndef cmp(a,b):\n ha,hb=half(a),half(b)\n if ha!=hb:return ha-hb\n cross=a[0]*b[1]-a[1]*b[0]\n if cross:return -1 if cross>0 else 1\n da=a[0]*a[0]+a[1]*a[1];db=b[0]*b[0]+b[1]*b[1]\n return (da>db)-(da<db) or (a[0]>b[0])-(a[0]<b[0]) or (a[1]>b[1])-(a[1]<b[1])\npts.sort(key=cmp_to_key(cmp));print('\\n'.join(f'{x} {y}' for x,y in pts))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct P{long long x,y;};int half(P p){return p.y>0||(p.y==0&&p.x>0)?0:1;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<P>a(n);for(auto&p:a)cin>>p.x>>p.y;sort(a.begin(),a.end(),[](P p,P q){int h=half(p)-half(q);if(h)return h<0;long long cr=p.x*q.y-p.y*q.x;if(cr)return cr>0;long long dp=p.x*p.x+p.y*p.y,dq=q.x*q.x+q.y*q.y;if(dp!=dq)return dp<dq;if(p.x!=q.x)return p.x<q.x;return p.y<q.y;});for(auto p:a)cout<<p.x<<' '<<p.y<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=[];for(let i=0;i<n;i++)a.push([v[1+2*i],v[2+2*i]]);const half=p=>p[1]>0||(p[1]===0&&p[0]>0)?0:1;a.sort((p,q)=>{let h=half(p)-half(q);if(h)return h;let cr=p[0]*q[1]-p[1]*q[0];if(cr)return cr>0?-1:1;let dp=p[0]*p[0]+p[1]*p[1],dq=q[0]*q[0]+q[1]*q[1];return dp-dq||p[0]-q[0]||p[1]-q[1];});console.log(a.map(p=>p.join(' ')).join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "polar-angle-sort",
+        "cross-product-comparator",
+        "geometry-sorting",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n0 1\n-1 0\n1 0\n0 -1\n1 1\n-1 -1",
+          "output": "1 0\n1 1\n0 1\n-1 0\n-1 -1\n0 -1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n2 2\n1 1\n-1 1\n-2 -2",
+          "output": "1 1\n2 2\n-1 1\n-2 -2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 0\n2 0\n-1 0\n0 -1",
+          "output": "1 0\n2 0\n-1 0\n0 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-1 1\n-1 -1\n1 -1\n1 1\n2 0",
+          "output": "2 0\n1 1\n-1 1\n-1 -1\n1 -1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "quadrant-partition",
+          "exact-angular-order"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-SRT-0004"
+        ],
+        "note": "Advanced geometric comparator design using half-plane classification and cross products instead of floating-point angles."
+      }
+    },
+    {
+      "id": "CDA-SRT-0028",
+      "slug": "minimum-weighted-completion-time-order",
+      "title": "Order Jobs to Minimize Weighted Completion Time",
+      "topic": "sorting",
+      "difficulty": "HARD",
+      "statement": "A single machine processes jobs one at a time without preemption or idle time. Job i has positive processing time p[i] and positive weight w[i]. Choose the job order that minimizes the sum of w[i] multiplied by that job's completion time. Print the minimum possible sum.",
+      "input": "Read n followed by n pairs processingTime weight.",
+      "output": "Print the exact minimum weighted completion-time sum as an integer.",
+      "constraints": [
+        "0 <= n <= 100000",
+        "1 <= processingTime[i], weight[i] <= 100000"
+      ],
+      "examples": [
+        {
+          "input": "3\n3 1\n1 3\n2 2",
+          "output": "15",
+          "explanation": "The order (1,3), (2,2), (3,1) gives completion times 1, 3, and 6, for weighted sum 3+6+6=15."
+        },
+        {
+          "input": "2\n5 1\n1 10",
+          "output": "16",
+          "explanation": "Process the short high-weight job first: 10*1 + 1*6 = 16."
+        }
+      ],
+      "hints": [
+        "For two jobs i and j, compare the cost of i before j with j before i.",
+        "An optimal order sorts by increasing processingTime/weight ratio; compare ratios by cross multiplication."
+      ],
+      "editorial": "Smith's rule states that an optimal single-machine order for minimizing weighted completion time sorts jobs by non-decreasing p[i]/w[i]. Avoid floating-point ratios: compare i and j using p[i]*w[j] versus p[j]*w[i]. If equal, use input index for deterministic output; the objective is unchanged by swapping equal-ratio jobs. Compute completion times and the weighted sum with an integer type wide enough for the total (use arbitrary precision in Java/Python/JavaScript and 128-bit in C++). O(n log n) time and O(n) space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;import java.math.*;public class Main{static class J{long p,w;int i;J(long p,long w,int i){this.p=p;this.w=w;this.i=i;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();J[]a=new J[n];for(int i=0;i<n;i++)a[i]=new J(s.nextLong(),s.nextLong(),i);Arrays.sort(a,(x,y)->{int c=Long.compare(x.p*y.w,y.p*x.w);return c!=0?c:Integer.compare(x.i,y.i);});BigInteger t=BigInteger.ZERO,ans=BigInteger.ZERO;for(J j:a){t=t.add(BigInteger.valueOf(j.p));ans=ans.add(t.multiply(BigInteger.valueOf(j.w)));}System.out.println(ans);}}",
+        "python": "n=int(input());jobs=[tuple(map(int,input().split()))+(i,) for i in range(n)];from functools import cmp_to_key\ndef cmp(a,b):\n x=a[0]*b[1]-b[0]*a[1]\n return (x>0)-(x<0) or (a[2]>b[2])-(a[2]<b[2])\njobs.sort(key=cmp_to_key(cmp));t=ans=0\nfor p,w,_ in jobs:t+=p;ans+=w*t\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct J{long long p,w;int i;};string out128(__int128 x){if(!x)return \"0\";string s;while(x){s.push_back('0'+x%10);x/=10;}reverse(s.begin(),s.end());return s;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<J>a(n);for(int i=0;i<n;i++){cin>>a[i].p>>a[i].w;a[i].i=i;}sort(a.begin(),a.end(),[](J x,J y){__int128 l=(__int128)x.p*y.w,r=(__int128)y.p*x.w;if(l!=r)return l<r;return x.i<y.i;});__int128 t=0,ans=0;for(auto j:a){t+=j.p;ans+=t*j.w;}cout<<out128(ans)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/),n=Number(v[0]||0),a=[];for(let i=0;i<n;i++)a.push({p:BigInt(v[1+2*i]),w:BigInt(v[2+2*i]),i});a.sort((x,y)=>{let l=x.p*y.w,r=y.p*x.w;return l<r?-1:l>r?1:x.i-y.i;});let t=0n,ans=0n;for(const j of a){t+=j.p;ans+=t*j.w;}console.log(ans.toString());"
+      },
+      "tags": [
+        "sorting",
+        "smith-rule",
+        "ratio-sort",
+        "weighted-scheduling",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n3 1\n1 3\n2 2",
+          "output": "15"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n5 1\n1 10",
+          "output": "16"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n7 9",
+          "output": "63"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1\n1 1\n1 1",
+          "output": "6"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "exchange-argument",
+          "cross-product-ratio-comparison",
+          "wide-accumulator"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-SRT-0005"
+        ],
+        "note": "Advanced scheduling optimization where the correct comparator is derived by an exchange argument rather than an ordinary key."
+      }
+    },
+    {
+      "id": "CDA-SRT-0029",
+      "slug": "sort-words-by-custom-alphabet",
+      "title": "Sort Words by a Custom Alphabet",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "You are given a permutation of the 26 lowercase English letters that defines a custom alphabet order. Sort the given words lexicographically according to this alphabet. When one word is a prefix of another, the shorter word comes first. Keep duplicate words.",
+      "input": "Read the 26-character alphabet order, then n, then n lowercase words.",
+      "output": "Print the words in custom lexicographical order, one per line.",
+      "constraints": [
+        "The alphabet string contains every lowercase English letter exactly once.",
+        "0 <= n <= 100000",
+        "1 <= word length <= 100",
+        "Words contain only a-z."
+      ],
+      "examples": [
+        {
+          "input": "zyxwvutsrqponmlkjihgfedcba\n5\napple\nbanana\ncherry\napp\nzoo",
+          "output": "zoo\ncherry\nbanana\napp\napple",
+          "explanation": "The custom alphabet begins with z, then y, and proceeds in reverse order; a word that is a prefix comes before its extension."
+        },
+        {
+          "input": "bacdefghijklmnopqrstuvwxyz\n4\nab\nba\naa\na",
+          "output": "ba\na\nab\naa",
+          "explanation": "Under the custom order b precedes a; among a-prefixed words, the shorter word comes first."
+        }
+      ],
+      "hints": [
+        "Build a rank table mapping each character to its custom alphabet position.",
+        "Compare words at the first position where their characters differ."
+      ],
+      "editorial": "Build rank[c] from the supplied alphabet. Compare two words character by character using rank values. At the first differing position, the lower-ranked character determines the order. If all shared positions are equal, the shorter word comes first. Use a stable sort so identical words retain their original order; duplicates remain separate. O(total characters * log n) comparison work and O(1) rank storage.",
+      "complexity": {
+        "time": "O(totalCharacters * log n)",
+        "space": "O(totalCharacters + 26)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int[]rank=new int[26];static int cmp(String a,String b){int n=Math.min(a.length(),b.length());for(int i=0;i<n;i++){int x=rank[a.charAt(i)-'a'],y=rank[b.charAt(i)-'a'];if(x!=y)return Integer.compare(x,y);}return Integer.compare(a.length(),b.length());}public static void main(String[]z){Scanner s=new Scanner(System.in);String order=s.next();for(int i=0;i<26;i++)rank[order.charAt(i)-'a']=i;int n=s.nextInt();String[]a=new String[n];for(int i=0;i<n;i++)a[i]=s.next();Arrays.sort(a,(x,y)->cmp(x,y));for(String x:a)System.out.println(x);}}",
+        "python": "order=input().strip();rank={c:i for i,c in enumerate(order)};n=int(input());a=[input().strip() for _ in range(n)];a.sort(key=lambda w:tuple(rank[c] for c in w));print('\\n'.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string ord;if(!(cin>>ord))return 0;int rank[26];for(int i=0;i<26;i++)rank[ord[i]-'a']=i;int n;cin>>n;vector<string>a(n);for(auto&x:a)cin>>x;stable_sort(a.begin(),a.end(),[&](const string&x,const string&y){int m=min(x.size(),y.size());for(int i=0;i<m;i++)if(x[i]!=y[i])return rank[x[i]-'a']<rank[y[i]-'a'];return x.size()<y.size();});for(auto&x:a)cout<<x<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\r?\\n/),order=v[0]||'',rank=Array(26);for(let i=0;i<26;i++)rank[order.charCodeAt(i)-97]=i;let n=Number(v[1]||0),a=v.slice(2,2+n);function cmp(x,y){let m=Math.min(x.length,y.length);for(let i=0;i<m;i++){let c=rank[x.charCodeAt(i)-97]-rank[y.charCodeAt(i)-97];if(c)return c;}return x.length-y.length;}a.sort(cmp);console.log(a.join('\\n'));"
+      },
+      "tags": [
+        "sorting",
+        "custom-alphabet",
+        "lexicographic-comparator",
+        "stable-string-sort",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "zyxwvutsrqponmlkjihgfedcba\n5\napple\nbanana\ncherry\napp\nzoo",
+          "output": "zoo\ncherry\nbanana\napp\napple"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "bacdefghijklmnopqrstuvwxyz\n4\nab\nba\naa\na",
+          "output": "ba\na\nab\naa"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcdefghijklmnopqrstuvwxyz\n0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcdefghijklmnopqrstuvwxyz\n4\ncat\ncat\ncar\ncab",
+          "output": "cab\ncar\ncat\ncat"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "zyxwvutsrqponmlkjihgfedcba\n3\na\nb\nc",
+          "output": "c\nb\na"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "rank-table",
+          "prefix-rule",
+          "custom-ordering"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0003"
+        ],
+        "note": "A custom lexicographical comparator generalizes ordinary string sorting and is useful in language-specific ordering tasks."
+      }
+    },
+    {
+      "id": "CDA-SRT-0030",
+      "slug": "minimum-sum-absolute-difference-pairing",
+      "title": "Minimize the Sum of Absolute Differences in Pairing",
+      "topic": "sorting",
+      "difficulty": "MEDIUM",
+      "statement": "Two arrays A and B have equal length. Pair every element of A with exactly one element of B so that the sum of absolute pair differences is minimized. The pairing may match elements in any order.",
+      "input": "Read n, then n values of A, then n values of B.",
+      "output": "Print the minimum possible sum of absolute differences.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i],B[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4\n4 1 8 7\n2 3 6 9",
+          "output": "4",
+          "explanation": "Sorted pairings are (1,2), (4,3), (7,6), and (8,9), each with absolute difference 1, for a total of 4."
+        },
+        {
+          "input": "3\n-5 0 10\n8 -2 4",
+          "output": "9",
+          "explanation": "Sorted pairings are (-5,-2), (0,4), and (10,8), with total cost 3+4+2=9."
+        }
+      ],
+      "hints": [
+        "Sort both arrays independently.",
+        "Pair the smallest A with the smallest B, the second smallest with the second smallest, and so on."
+      ],
+      "editorial": "Sort A and B independently in non-decreasing order, then sum |A[i]-B[i]|. An exchange argument proves optimality: if a<=b and x<=y, pairing a with x and b with y costs no more than crossing them, because |a-x|+|b-y|<=|a-y|+|b-x|. Repeatedly removing crossings yields the sorted pairing. Use 64-bit accumulation. O(n log n) time and O(n) space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the sorting comparator or greedy order */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the sorting comparator or greedy order */ }",
+        "javascript": "function solve() { /* implement the sorting comparator or greedy order */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[i]=s.nextLong();Arrays.sort(a);Arrays.sort(b);long ans=0;for(int i=0;i<n;i++)ans+=Math.abs(a[i]-b[i]);System.out.println(ans);}}",
+        "python": "n=int(input());a=list(map(int,input().split())) if n else [];b=list(map(int,input().split())) if n else [];a.sort();b.sort();print(sum(abs(x-y) for x,y in zip(a,b)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());long long ans=0;for(int i=0;i<n;i++)ans+=llabs(a[i]-b[i]);cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0]||0,a=v.slice(1,1+n).sort((x,y)=>x-y),b=v.slice(1+n,1+2*n).sort((x,y)=>x-y);let ans=0;for(let i=0;i<n;i++)ans+=Math.abs(a[i]-b[i]);console.log(ans);"
+      },
+      "tags": [
+        "sorting",
+        "rearrangement-inequality",
+        "sorted-pairing",
+        "absolute-difference",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\n4 1 8 7\n2 3 6 9",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n-5 0 10\n8 -2 4",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-1000000000\n1000000000",
+          "output": "2000000000"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 1 1 1 1\n2 2 2 2 2",
+          "output": "5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "exchange-argument",
+          "sort-before-match"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-SRT-0007"
+        ],
+        "note": "A useful two-array optimization where sorting converts an arbitrary matching into a simple optimal aligned pairing."
+      }
+    }
+  ]
+}

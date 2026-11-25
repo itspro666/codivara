@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0007",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 007",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 2,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0023",
+      "slug": "smallest-range-three-sorted-arrays",
+      "title": "Smallest Range Covering Three Sorted Arrays",
+      "topic": "two-pointers",
+      "difficulty": "HARD",
+      "statement": "Given three non-empty non-decreasing integer arrays, choose one value from each so that the range (maximum chosen value minus minimum chosen value) is minimized. If ranges tie, choose the lexicographically smallest triple (a,b,c).",
+      "input": "The first line contains n, m, and p. The next three lines contain sorted arrays A, B, and C.",
+      "output": "Print the selected values a b c in that order.",
+      "constraints": [
+        "1 <= n,m,p <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "2 2 2\n1 10\n4 12\n7 15",
+          "output": "10 12 7",
+          "explanation": "The minimum range is five; the lexicographically smaller of the tied triples is selected."
+        },
+        {
+          "input": "2 2 2\n1 10\n2 11\n3 12",
+          "output": "1 2 3",
+          "explanation": "The first elements produce the smallest range of two."
+        }
+      ],
+      "hints": [
+        "Track one current value from each array. Record the current range, then advance the pointer belonging to the smallest current value.",
+        "Maintain the current candidate invariant; tie-breaking is part of the output contract."
+      ],
+      "editorial": "Initialize i=j=k=0. At each step let mn and mx be the minimum and maximum among A[i],B[j],C[k]. Update the best triple if mx-mn is smaller, or if tied and lexicographically smaller. Advance only the pointer whose current value equals mn; replacing the minimum is necessary to possibly shrink the range. Stop when any array is exhausted. O(n+m+p) time and O(1) extra space.",
+      "complexity": {
+        "time": "O(n+m+p)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean less(long[]x,long[]y){for(int i=0;i<3;i++)if(x[i]!=y[i])return x[i]<y[i];return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt(),p=s.nextInt();long[][]a={new long[n],new long[m],new long[p]};for(int r=0;r<3;r++)for(int i=0;i<a[r].length;i++)a[r][i]=s.nextLong();int i=0,j=0,k=0;long[]best={a[0][0],a[1][0],a[2][0]};long width=Long.MAX_VALUE;while(i<n&&j<m&&k<p){long x=a[0][i],y=a[1][j],v=a[2][k],mn=Math.min(x,Math.min(y,v)),mx=Math.max(x,Math.max(y,v));long[]cur={x,y,v};if(mx-mn<width||(mx-mn==width&&less(cur,best))){width=mx-mn;best=cur;}if(mn==x)i++;else if(mn==y)j++;else k++;}System.out.println(best[0]+\" \"+best[1]+\" \"+best[2]);}}",
+        "python": "n,m,p=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()));c=list(map(int,input().split()));i=j=k=0;best=(a[0],b[0],c[0]);width=float('inf')\nwhile i<n and j<m and k<p:\n cur=(a[i],b[j],c[k]);w=max(cur)-min(cur)\n if w<width or (w==width and cur<best):width=w;best=cur\n mn=min(cur)\n if a[i]==mn:i+=1\n elif b[j]==mn:j+=1\n else:k+=1\nprint(*best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m,p;if(!(cin>>n>>m>>p))return 0;vector<long long>a(n),b(m),c(p);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;for(auto&x:c)cin>>x;int i=0,j=0,k=0;array<long long,3>best={a[0],b[0],c[0]};long long w=LLONG_MAX;while(i<n&&j<m&&k<p){array<long long,3>q={a[i],b[j],c[k]};long long mn=min({q[0],q[1],q[2]}),mx=max({q[0],q[1],q[2]});if(mx-mn<w||(mx-mn==w&&q<best))w=mx-mn,best=q;if(mn==q[0])i++;else if(mn==q[1])j++;else k++;}cout<<best[0]<<' '<<best[1]<<' '<<best[2]<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let q=0,n=t[q++],m=t[q++],p=t[q++],a=t.slice(q,q+n);q+=n;const b=t.slice(q,q+m);q+=m;const c=t.slice(q,q+p);let i=0,j=0,k=0,best=[a[0],b[0],c[0]],w=Infinity;while(i<n&&j<m&&k<p){const cur=[a[i],b[j],c[k]],mn=Math.min(...cur),mx=Math.max(...cur),d=mx-mn;if(d<w||(d===w&&(cur[0]<best[0]||(cur[0]===best[0]&&(cur[1]<best[1]||(cur[1]===best[1]&&cur[2]<best[2])))))){w=d;best=cur;}if(a[i]===mn)i++;else if(b[j]===mn)j++;else k++;}console.log(best.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 2\n1 10\n4 12\n7 15",
+          "output": "10 12 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 2\n1 10\n2 11\n3 12",
+          "output": "1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n-5\n0\n5",
+          "output": "-5 0 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 2\n1 5\n2 6\n3 7",
+          "output": "1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 2\n1 4 8\n2 5\n3 9",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-arrays",
+        "minimum-range",
+        "greedy-elimination"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-arrays",
+          "minimum-range",
+          "greedy-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-TP-0022"
+        ],
+        "note": "Builds on sorted-array pointer movement and monotonic elimination."
+      }
+    },
+    {
+      "id": "CDA-TP-0024",
+      "slug": "minimum-absolute-difference-two-sorted-arrays",
+      "title": "Minimum Absolute Difference Across Two Sorted Arrays",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given two non-empty non-decreasing integer arrays A and B, find a pair (A[i],B[j]) with minimum absolute difference. If several pairs tie, choose the pair with the smaller A value, then the smaller B value.",
+      "input": "The first line contains n and m. The next two lines contain sorted arrays A and B.",
+      "output": "Print the selected A value and B value.",
+      "constraints": [
+        "1 <= n,m <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3 4\n1 4 10\n2 15 20 21",
+          "output": "1 2",
+          "explanation": "The minimum difference is one."
+        },
+        {
+          "input": "2 2\n-5 5\n-3 7",
+          "output": "-5 -3",
+          "explanation": "Both closest pairs have difference two; lexicographic tie-breaking selects (-5,-3)."
+        }
+      ],
+      "hints": [
+        "Start at the smallest values. When A[i] is smaller, advance i; otherwise advance j, because only the smaller side can move closer to the other array.",
+        "Maintain the current candidate invariant; tie-breaking is part of the output contract."
+      ],
+      "editorial": "Use i=0,j=0. At each pair, compute |A[i]-B[j]| and update the best pair using the lexicographic tie-break. If A[i]<B[j], increment i; otherwise increment j. The smaller value is the only side whose next element can reduce the gap. O(n+m) time and O(1) space.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int j=0;j<m;j++)b[j]=s.nextLong();int i=0,j=0;long x=a[0],y=b[0],best=Math.abs(x-y);while(i<n&&j<m){long d=Math.abs(a[i]-b[j]);if(d<best||(d==best&&(a[i]<x||(a[i]==x&&b[j]<y)))){best=d;x=a[i];y=b[j];}if(a[i]<b[j])i++;else j++;}System.out.println(x+\" \"+y);}}",
+        "python": "n,m=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()));i=j=0;best=None;ans=None\nwhile i<n and j<m:\n x,y=a[i],b[j];key=(abs(x-y),x,y)\n if best is None or key<best:best=key;ans=(x,y)\n if x<y:i+=1\n else:j+=1\nprint(*ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;int i=0,j=0;long long x=a[0],y=b[0],best=llabs(x-y);while(i<n&&j<m){long long d=llabs(a[i]-b[j]);if(d<best||(d==best&&(a[i]<x||(a[i]==x&&b[j]<y))))best=d,x=a[i],y=b[j];if(a[i]<b[j])i++;else j++;}cout<<x<<' '<<y<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let p=0,n=t[p++],m=t[p++],a=t.slice(p,p+n);p+=n;const b=t.slice(p,p+m);let i=0,j=0,best=Infinity,ans=null;while(i<n&&j<m){const x=a[i],y=b[j],d=Math.abs(x-y);if(d<best||(d===best&&(ans===null||x<ans[0]||(x===ans[0]&&y<ans[1])))){best=d;ans=[x,y];}if(x<y)i++;else j++;}console.log(ans.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4\n1 4 10\n2 15 20 21",
+          "output": "1 2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2\n-5 5\n-3 7",
+          "output": "-5 -3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-4\n8",
+          "output": "-4 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 5 9\n2 6 10",
+          "output": "1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3\n0 10\n-2 5 12",
+          "output": "0 -2"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "sorted-arrays",
+        "minimum-difference",
+        "merge-scan"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-arrays",
+          "minimum-difference",
+          "merge-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0006"
+        ],
+        "note": "Builds on sorted-array pointer movement and monotonic elimination."
+      }
+    }
+  ]
+}

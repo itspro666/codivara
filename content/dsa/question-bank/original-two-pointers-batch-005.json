@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0005",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 005",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 1,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0020",
+      "slug": "unique-four-sum-target",
+      "title": "Unique Quadruplets With a Target Sum",
+      "topic": "two-pointers",
+      "difficulty": "HARD",
+      "statement": "Given an integer array and target K, output all unique value quadruplets whose four values sum to K. Each quadruplet must use four distinct positions and be printed in non-decreasing order. Output quadruplets in lexicographic order.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of unique quadruplets, then one quadruplet per line. Print 0 when none exist.",
+      "constraints": [
+        "4 <= n <= 1200",
+        "-10^9 <= A[i],K <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 0\n1 0 -1 0 -2 2",
+          "output": "3\n-2 -1 1 2\n-2 0 0 2\n-1 0 0 1",
+          "explanation": "There are three distinct value quadruplets summing to zero."
+        },
+        {
+          "input": "4 10\n1 2 3 4",
+          "output": "1\n1 2 3 4",
+          "explanation": "The only four values sum to ten."
+        }
+      ],
+      "hints": [
+        "Sort, fix two positions with nested loops, then solve the remaining pair with two pointers.",
+        "Skip duplicate fixed values and duplicate endpoints after recording a match."
+      ],
+      "editorial": "Sort A. Choose i<j while skipping duplicate values at each level. For the remaining suffix, use l=j+1 and r=n-1. Compare the four-value sum with K and move the appropriate endpoint. On equality, record the quadruplet and skip repeated endpoint values. Lexicographic order follows from sorted iteration. O(n³) time.",
+      "complexity": {
+        "time": "O(n³)",
+        "space": "O(1) auxiliary excluding sorting/output"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);List<String>o=new ArrayList<>();for(int i=0;i<n-3;i++){if(i>0&&a[i]==a[i-1])continue;for(int j=i+1;j<n-2;j++){if(j>i+1&&a[j]==a[j-1])continue;int l=j+1,r=n-1;while(l<r){long sum=a[i]+a[j]+a[l]+a[r];if(sum<k)l++;else if(sum>k)r--;else{o.add(a[i]+\" \"+a[j]+\" \"+a[l]+\" \"+a[r]);long x=a[l],y=a[r];while(l<r&&a[l]==x)l++;while(l<r&&a[r]==y)r--;}}}}System.out.println(o.size());for(String x:o)System.out.println(x);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));o=[]\nfor i in range(n-3):\n if i and a[i]==a[i-1]:continue\n for j in range(i+1,n-2):\n  if j>i+1 and a[j]==a[j-1]:continue\n  l,r=j+1,n-1\n  while l<r:\n   s=a[i]+a[j]+a[l]+a[r]\n   if s<k:l+=1\n   elif s>k:r-=1\n   else:\n    o.append((a[i],a[j],a[l],a[r]));x,y=a[l],a[r]\n    while l<r and a[l]==x:l+=1\n    while l<r and a[r]==y:r-=1\nprint(len(o))\nfor q in o:print(*q)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());vector<array<long long,4>>o;for(int i=0;i<n-3;i++){if(i&&a[i]==a[i-1])continue;for(int j=i+1;j<n-2;j++){if(j>i+1&&a[j]==a[j-1])continue;int l=j+1,r=n-1;while(l<r){long long v=a[i]+a[j]+a[l]+a[r];if(v<k)l++;else if(v>k)r--;else{o.push_back({a[i],a[j],a[l],a[r]});long long x=a[l],y=a[r];while(l<r&&a[l]==x)l++;while(l<r&&a[r]==y)r--;}}}}cout<<o.size()<<'\\n';for(auto q:o)cout<<q[0]<<' '<<q[1]<<' '<<q[2]<<' '<<q[3]<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1],a=t.slice(2,2+n).sort((x,y)=>x-y),o=[];for(let i=0;i<n-3;i++){if(i&&a[i]===a[i-1])continue;for(let j=i+1;j<n-2;j++){if(j>i+1&&a[j]===a[j-1])continue;let l=j+1,r=n-1;while(l<r){const v=a[i]+a[j]+a[l]+a[r];if(v<k)l++;else if(v>k)r--;else{o.push([a[i],a[j],a[l],a[r]]);const x=a[l],y=a[r];while(l<r&&a[l]===x)l++;while(l<r&&a[r]===y)r--;}}}}console.log(o.length+'\\n'+o.map(x=>x.join(' ')).join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 0\n1 0 -1 0 -2 2",
+          "output": "3\n-2 -1 1 2\n-2 0 0 2\n-1 0 0 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 10\n1 2 3 4",
+          "output": "1\n1 2 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 0\n0 0 0 0",
+          "output": "1\n0 0 0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 100\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 5\n-1 0 1 2 3",
+          "output": "1\n-1 1 2 3"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "four-sum",
+        "nested-fixing",
+        "duplicate-elimination"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "four-sum",
+          "nested-fixing",
+          "duplicate-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-TP-0009"
+        ],
+        "note": "Combines fixed-prefix enumeration, sorted two-pointer elimination, and duplicate control."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-binary-search-batch-005",
+  "title": "Codivara Original Binary Search Advanced Optimization Questions — Batch 005",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content."
+  },
+  "scope": {
+    "topic": "binary-search",
+    "firstId": "CDA-BS-0041",
+    "lastId": "CDA-BS-0050",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-BS-0041",
+      "slug": "minimum-maximum-difference-for-p-disjoint-pairs",
+      "title": "Minimize the Maximum Difference Among P Disjoint Pairs",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given an integer array and positive integer p, form p disjoint pairs of elements. Minimize the maximum absolute difference among the chosen pairs. Every array position may be used in at most one pair.",
+      "input": "Read n p followed by n integers.",
+      "output": "Print the minimum achievable maximum pair difference.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "1 <= p <= floor(n/2)",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n10 1 2 7 3",
+          "output": "3",
+          "explanation": "After sorting, pairs (1,2) and (7,10) have differences 1 and 3; no pairing can make the maximum smaller than 3."
+        },
+        {
+          "input": "4 1\n-5 9 2 3",
+          "output": "1",
+          "explanation": "The closest pair is 2 and 3."
+        }
+      ],
+      "hints": [
+        "Sort the array; close values are the best candidates for a small-difference pair.",
+        "For a candidate maximum difference, greedily pair adjacent values when their difference fits."
+      ],
+      "editorial": "Sort the array and binary-search maximum difference d. For feasibility, scan left to right. If A[i+1]-A[i]<=d, pair these adjacent values and skip both; otherwise skip A[i]. This greedy strategy maximizes the number of disjoint pairs with difference<=d: pairing the earliest feasible adjacent pair cannot reduce the number of remaining positions available for later pairs. The candidate is feasible if at least p pairs are formed. O(n log n+n log range) time and O(1) extra space beyond sorting.",
+      "complexity": {
+        "time": "O(n log n + n log range)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),p=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long l=0,r=a[n-1]-a[0];while(l<r){long d=l+(r-l)/2;int pairs=0;for(int i=0;i+1<n;){if(a[i+1]-a[i]<=d){pairs++;i+=2;}else i++;}if(pairs>=p)r=d;else l=d+1;}System.out.println(l);}}",
+        "python": "n,p=map(int,input().split());a=sorted(map(int,input().split()));l=0;r=a[-1]-a[0]\nwhile l<r:\n d=l+(r-l)//2;i=pairs=0\n while i+1<n:\n  if a[i+1]-a[i]<=d:pairs+=1;i+=2\n  else:i+=1\n if pairs>=p:r=d\n else:l=d+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,p;if(!(cin>>n>>p))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long l=0,r=a.back()-a.front();while(l<r){long long d=l+(r-l)/2;int pairs=0;for(int i=0;i+1<n;){if(a[i+1]-a[i]<=d)pairs++,i+=2;else i++;}if(pairs>=p)r=d;else l=d+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],p=v[1],a=v.slice(2).sort((x,y)=>x-y);let l=0,r=a[n-1]-a[0];while(l<r){let d=l+Math.floor((r-l)/2),pairs=0;for(let i=0;i+1<n;){if(a[i+1]-a[i]<=d){pairs++;i+=2;}else i++;}if(pairs>=p)r=d;else l=d+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "greedy-pairing",
+        "minimize-maximum",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n10 1 2 7 3",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1\n-5 9 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 1\n-10 10",
+          "output": "20"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 3\n1 2 3 4 5 6",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2\n1 1 9 9 20",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "threshold-feasibility",
+          "exchange-argument"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A matching-style answer search with a greedy maximum-cardinality feasibility check."
+      }
+    },
+    {
+      "id": "CDA-BS-0042",
+      "slug": "kth-smallest-pair-sum-from-two-sorted-arrays",
+      "title": "Find the K-th Smallest Pair Sum From Two Sorted Arrays",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given two non-decreasing integer arrays A and B, consider every pair sum A[i]+B[j]. Find the k-th smallest pair sum, counting each index pair separately.",
+      "input": "Read n m k, followed by n values of A and m values of B.",
+      "output": "Print the k-th smallest pair sum.",
+      "constraints": [
+        "1 <= n,m <= 200000",
+        "1 <= k <= n*m",
+        "n+m <= 200000",
+        "-10^9 <= A[i],B[j] <= 10^9",
+        "Both arrays are non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 3 5\n1 4 7\n2 3 8",
+          "output": "9",
+          "explanation": "The nine pair sums sort to 3,4,6,7,9,9,10,12,15."
+        },
+        {
+          "input": "2 2 1\n-5 2\n-3 4",
+          "output": "-8",
+          "explanation": "The smallest pair sum is -5+(-3)=-8."
+        }
+      ],
+      "hints": [
+        "Binary-search the sum value between the smallest and largest possible pair sums.",
+        "Count sums <=x by scanning A from left to right while moving one pointer through B only leftward."
+      ],
+      "editorial": "For candidate x, count pairs with A[i]+B[j]<=x. Start j=m-1; for each i from 0 to n-1, while j>=0 and A[i]+B[j]>x, decrement j. Then j+1 pairs in that row are valid. Since A is non-decreasing, j never needs to move right. The count is monotone in x. Binary-search the smallest x with count>=k. O((n+m)log valueRange) time and O(1) extra space.",
+      "complexity": {
+        "time": "O((n+m) log valueRange)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long[]a,long[]b,long x){int j=b.length-1;long z=0;for(long v:a){while(j>=0&&v+b[j]>x)j--;z+=j+1;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long k=s.nextLong();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();long l=a[0]+b[0],r=a[n-1]+b[m-1];while(l<r){long x=l+(r-l)/2;if(count(a,b,x)>=k)r=x;else l=x+1;}System.out.println(l);}}",
+        "python": "n,m,k=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()));l=a[0]+b[0];r=a[-1]+b[-1]\ndef count(x):\n j=m-1;z=0\n for v in a:\n  while j>=0 and v+b[j]>x:j-=1\n  z+=j+1\n return z\nwhile l<r:\n x=l+(r-l)//2\n if count(x)>=k:r=x\n else:l=x+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;long long k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;auto cnt=[&](long long x){int j=m-1;long long z=0;for(long long v:a){while(j>=0&&v+b[j]>x)j--;z+=j+1;}return z;};long long l=a[0]+b[0],r=a.back()+b.back();while(l<r){long long x=l+(r-l)/2;if(cnt(x)>=k)r=x;else l=x+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],m=v[1],k=v[2],a=v.slice(3,3+n),b=v.slice(3+n);let l=a[0]+b[0],r=a[n-1]+b[m-1];function count(x){let j=m-1,z=0;for(const y of a){while(j>=0&&y+b[j]>x)j--;z+=j+1;}return z;}while(l<r){let x=l+Math.floor((r-l)/2);if(count(x)>=k)r=x;else l=x+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "two-array-order-statistic",
+        "pair-sum",
+        "value-space-search",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 5\n1 4 7\n2 3 8",
+          "output": "9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 1\n-5 2\n-3 4",
+          "output": "-8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n-9\n8",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 6\n1 2\n3 4 5",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 4\n1 1\n1 1",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "two-pointer-feasibility-count",
+          "kth-order-statistic"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A pair-sum order statistic using a monotone value search and linear two-pointer counting."
+      }
+    },
+    {
+      "id": "CDA-BS-0043",
+      "slug": "kth-smallest-product-of-two-positive-sorted-arrays",
+      "title": "Find the K-th Smallest Product From Two Positive Sorted Arrays",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given two non-decreasing arrays of strictly positive integers, consider all products A[i]*B[j]. Find the k-th smallest product, counting every index pair separately.",
+      "input": "Read n m k, followed by n values of A and m values of B.",
+      "output": "Print the k-th smallest product.",
+      "constraints": [
+        "1 <= n,m <= 200000",
+        "1 <= k <= n*m",
+        "n+m <= 200000",
+        "1 <= A[i],B[j] <= 10^9",
+        "Both arrays are non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "2 3 4\n1 3\n2 4 5",
+          "output": "6",
+          "explanation": "The six products are 2, 4, 5, 6, 12, and 15; the fourth is 6."
+        },
+        {
+          "input": "2 2 1\n2 5\n3 7",
+          "output": "6",
+          "explanation": "The smallest product is 2*3=6."
+        }
+      ],
+      "hints": [
+        "Search the product value, not the row or column index.",
+        "For each A[i], the number of B values whose product fits can be counted with a pointer that only moves left."
+      ],
+      "editorial": "For candidate x, count pairs with A[i]*B[j]<=x. Since all values are positive and A is sorted, start j=m-1 and for each A[i] move j left while A[i]*B[j]>x; add j+1. The pointer never needs to move right as A increases. Binary-search the smallest x whose count reaches k. Products are at most 10^18 under the constraints. O((n+m)log valueRange) time and O(1) extra space.",
+      "complexity": {
+        "time": "O((n+m) log valueRange)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long[]a,long[]b,long x){int j=b.length-1;long z=0;for(long v:a){while(j>=0&&v*b[j]>x)j--;z+=j+1;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long k=s.nextLong();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();long l=a[0]*b[0],r=a[n-1]*b[m-1];while(l<r){long x=l+(r-l)/2;if(count(a,b,x)>=k)r=x;else l=x+1;}System.out.println(l);}}",
+        "python": "n,m,k=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()));l=a[0]*b[0];r=a[-1]*b[-1]\ndef count(x):\n j=m-1;z=0\n for v in a:\n  while j>=0 and v*b[j]>x:j-=1\n  z+=j+1\n return z\nwhile l<r:\n x=l+(r-l)//2\n if count(x)>=k:r=x\n else:l=x+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;long long k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;auto cnt=[&](long long x){int j=m-1;long long z=0;for(long long v:a){while(j>=0&&v*b[j]>x)j--;z+=j+1;}return z;};long long l=a[0]*b[0],r=a.back()*b.back();while(l<r){long long x=l+(r-l)/2;if(cnt(x)>=k)r=x;else l=x+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),m=Number(v[1]),k=v[2],a=v.slice(3,3+n),b=v.slice(3+n);let l=a[0]*b[0],r=a[n-1]*b[m-1];function count(x){let j=m-1,z=0n;for(const y of a){while(j>=0&&y*b[j]>x)j--;z+=BigInt(j+1);}return z;}while(l<r){let x=l+(r-l)/2n;if(count(x)>=k)r=x;else l=x+1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "two-array-order-statistic",
+        "pair-product",
+        "value-space-search",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 4\n1 3\n2 4 5",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 1\n2 5\n3 7",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n1000000000\n1000000000",
+          "output": "1000000000000000000"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 4\n1 1\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 6\n1 2\n3 4 5",
+          "output": "10"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "positive-product-counting",
+          "kth-order-statistic"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "An advanced product-order statistic requiring positive-value monotonicity and 64-bit product arithmetic."
+      }
+    },
+    {
+      "id": "CDA-BS-0044",
+      "slug": "maximize-median-with-limited-increments",
+      "title": "Maximize the Median With a Limited Increment Budget",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "The array length is odd. In one operation, you may increase any one array element by exactly one. Given a budget of at most K operations, find the largest median value achievable. You may reorder the array when determining its median.",
+      "input": "Read odd n K followed by n integers.",
+      "output": "Print the maximum achievable median.",
+      "constraints": [
+        "1 <= n <= 200000 and n is odd",
+        "0 <= K <= 10^18",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 5\n1 2 3 4 5",
+          "output": "5",
+          "explanation": "Raising the middle value to 5 costs 2 operations and raising the next value to 5 costs 1; a median of 6 would cost 6."
+        },
+        {
+          "input": "3 0\n-5 0 7",
+          "output": "0",
+          "explanation": "With no operations, the median remains zero."
+        }
+      ],
+      "hints": [
+        "Sort the array; only the middle element and elements to its right need to be raised.",
+        "For a target median x, sum the increments needed to bring every element in the upper half to at least x."
+      ],
+      "editorial": "Sort A and let mid=n/2. A target x is feasible when sum(max(0,x-A[i])) for i>=mid is at most K. Increasing only the upper half is sufficient; the lower half cannot help raise the median. The cost is monotone in x, so binary-search the largest feasible x in [A[mid],A[mid]+K]. Use 64-bit arithmetic and stop summing once cost exceeds K. O(n log K+n log n) time and O(1) auxiliary space beyond sorting.",
+      "complexity": {
+        "time": "O(n log n + n log K)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long K=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);int mid=n/2;long l=a[mid],r=a[mid]+K;while(l<r){long x=l+(r-l+1)/2,cost=0;for(int i=mid;i<n;i++){if(a[i]<x){cost+=x-a[i];if(cost>K)break;}}if(cost<=K)l=x;else r=x-1;}System.out.println(l);}}",
+        "python": "n,K=map(int,input().split());a=sorted(map(int,input().split()));mid=n//2;l=a[mid];r=l+K\nwhile l<r:\n x=l+(r-l+1)//2;cost=0\n for y in a[mid:]:\n  if y<x:cost+=x-y\n  if cost>K:break\n if cost<=K:l=x\n else:r=x-1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long K;if(!(cin>>n>>K))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());int mid=n/2;long long l=a[mid],r=l+K;while(l<r){long long x=l+(r-l+1)/2,cost=0;for(int i=mid;i<n;i++)if(a[i]<x){cost+=x-a[i];if(cost>K)break;}if(cost<=K)l=x;else r=x-1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),K=v[1],a=v.slice(2).sort((x,y)=>x<y?-1:x>y?1:0),mid=Math.floor(n/2);let l=a[mid],r=l+K;while(l<r){let x=l+(r-l+1n)/2n,cost=0n;for(let i=mid;i<n;i++){if(a[i]<x)cost+=x-a[i];if(cost>K)break;}if(cost<=K)l=x;else r=x-1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "order-statistic",
+        "increment-budget",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 5\n1 2 3 4 5",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0\n-5 0 7",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 10\n-4",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n1 1 1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 100\n1 10 10",
+          "output": "60"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "maximize-feasible-value",
+          "cost-function-monotonicity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Applies binary search to an order statistic with a monotone operation-cost function."
+      }
+    },
+    {
+      "id": "CDA-BS-0045",
+      "slug": "maximum-average-subarray-with-minimum-length",
+      "title": "Find the Maximum Average of a Subarray of Length at Least K",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given an integer array and positive integer k, find the maximum average value among all contiguous subarrays whose length is at least k. Print the answer rounded to exactly two digits after the decimal point.",
+      "input": "Read n k followed by n integers.",
+      "output": "Print the maximum average rounded to two decimal places.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "-10^6 <= A[i] <= 10^6"
+      ],
+      "examples": [
+        {
+          "input": "6 4\n1 12 -5 -6 50 3",
+          "output": "12.75",
+          "explanation": "The length-four segment [12,-5,-6,50] has average 12.75, which is the maximum among segments of length at least four."
+        },
+        {
+          "input": "4 2\n-5 -2 -3 -4",
+          "output": "-2.50",
+          "explanation": "Among all contiguous subarrays of length at least two, [-2,-3] has the greatest average, -2.50."
+        }
+      ],
+      "hints": [
+        "Binary-search a candidate average x.",
+        "Subtract x from each element; a qualifying average exists when a transformed subarray of length at least k has non-negative sum."
+      ],
+      "editorial": "For a candidate average x, build transformed prefix sums P[i]=sum(A[j]-x). A subarray [l,r) with length>=k has average>=x exactly when P[r]-P[l]>=0 for some l<=r-k. Scan r from k to n while maintaining the minimum prefix P[l] over all eligible l; if P[r]>=minPrefix, x is feasible. Binary-search x between min(A) and max(A) for 70 iterations, then print to two decimals. O(70n) time and O(n) space.",
+      "complexity": {
+        "time": "O(70n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean ok(long[]a,int k,double x){double[]p=new double[a.length+1];for(int i=0;i<a.length;i++)p[i+1]=p[i]+a[i]-x;double mn=0;for(int r=k;r<=a.length;r++){mn=Math.min(mn,p[r-k]);if(p[r]-mn>=-1e-10)return true;}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];long mn=Long.MAX_VALUE,mx=Long.MIN_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);mx=Math.max(mx,a[i]);}double l=mn,r=mx;for(int it=0;it<70;it++){double m=(l+r)/2;if(ok(a,k,m))l=m;else r=m;}System.out.printf(Locale.US,\"%.2f%n\",l);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));lo=float(min(a));hi=float(max(a))\ndef ok(x):\n p=[0.0]\n for v in a:p.append(p[-1]+v-x)\n mn=0.0\n for r in range(k,n+1):\n  mn=min(mn,p[r-k])\n  if p[r]-mn>=-1e-10:return True\n return False\nfor _ in range(70):\n m=(lo+hi)/2\n if ok(m):lo=m\n else:hi=m\nprint(f'{lo:.2f}')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);long long mn=LLONG_MAX,mx=LLONG_MIN;for(auto&x:a){cin>>x;mn=min(mn,x);mx=max(mx,x);}auto ok=[&](double x){vector<double>p(n+1);for(int i=0;i<n;i++)p[i+1]=p[i]+a[i]-x;double best=0;for(int r=k;r<=n;r++){best=min(best,p[r-k]);if(p[r]-best>=-1e-10)return true;}return false;};double l=mn,r=mx;for(int i=0;i<70;i++){double m=(l+r)/2;if(ok(m))l=m;else r=m;}cout<<fixed<<setprecision(2)<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);let lo=a.reduce((x,y)=>Math.min(x,y),Infinity),hi=a.reduce((x,y)=>Math.max(x,y),-Infinity);function ok(x){let p=new Array(n+1).fill(0);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i]-x;let mn=0;for(let r=k;r<=n;r++){mn=Math.min(mn,p[r-k]);if(p[r]-mn>=-1e-10)return true;}return false;}for(let it=0;it<70;it++){let m=(lo+hi)/2;if(ok(m))lo=m;else hi=m;}console.log(lo.toFixed(2));"
+      },
+      "tags": [
+        "binary-search",
+        "continuous-answer-search",
+        "prefix-sum-feasibility",
+        "maximum-average",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 4\n1 12 -5 -6 50 3",
+          "output": "12.75"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\n-5 -2 -3 -4",
+          "output": "-2.50"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-7",
+          "output": "-7.00"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 2 3",
+          "output": "2.00"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2\n5 5 -100 5 5",
+          "output": "5.00"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "parametric-search",
+          "transformed-prefix-sums"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "An advanced continuous binary search whose feasibility check reduces average constraints to a prefix-sum inequality."
+      }
+    },
+    {
+      "id": "CDA-BS-0046",
+      "slug": "minimize-maximum-gap-with-integer-insertions",
+      "title": "Minimize the Maximum Gap by Adding At Most K Points",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given sorted distinct integer positions on a line, you may add at most K new points at integer coordinates strictly between existing consecutive positions. Find the smallest possible maximum gap between consecutive points after insertion.",
+      "input": "Read n K followed by n distinct coordinates in arbitrary order.",
+      "output": "Print the minimum achievable maximum gap as an integer.",
+      "constraints": [
+        "2 <= n <= 200000",
+        "0 <= K <= 10^9",
+        "-10^9 <= coordinate[i] <= 10^9",
+        "Coordinates are distinct integers."
+      ],
+      "examples": [
+        {
+          "input": "2 2\n1 10",
+          "output": "3",
+          "explanation": "Adding points at 4 and 7 splits the gap into lengths 3, 3, and 3."
+        },
+        {
+          "input": "4 0\n1 3 8 10",
+          "output": "5",
+          "explanation": "No points can be added, so the largest existing gap is 5."
+        }
+      ],
+      "hints": [
+        "For a candidate maximum gap d, compute how many integer points are needed inside each existing gap.",
+        "A gap of length g needs floor((g-1)/d) inserted points."
+      ],
+      "editorial": "Sort the coordinates and binary-search integer maximum gap d in [1,maxGap]. For each adjacent gap g, the minimum number of inserted integer points required so every resulting piece has length<=d is floor((g-1)/d). Sum these requirements, stopping once the budget K is exceeded. The required count is non-increasing as d increases, so binary-search the smallest feasible d. O(n log maxGap) time and O(1) extra space beyond sorting.",
+      "complexity": {
+        "time": "O(n log maxGap + n log n)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long K=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long l=1,r=a[n-1]-a[0];while(l<r){long d=l+(r-l)/2,need=0;for(int i=1;i<n;i++){need+=(a[i]-a[i-1]-1)/d;if(need>K)break;}if(need<=K)r=d;else l=d+1;}System.out.println(l);}}",
+        "python": "n,K=map(int,input().split());a=sorted(map(int,input().split()));l=1;r=a[-1]-a[0]\nwhile l<r:\n d=l+(r-l)//2;need=0\n for i in range(1,n):\n  need+=(a[i]-a[i-1]-1)//d\n  if need>K:break\n if need<=K:r=d\n else:l=d+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long K;if(!(cin>>n>>K))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long l=1,r=a.back()-a.front();while(l<r){long long d=l+(r-l)/2,need=0;for(int i=1;i<n;i++){need+=(a[i]-a[i-1]-1)/d;if(need>K)break;}if(need<=K)r=d;else l=d+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],K=v[1],a=v.slice(2).sort((x,y)=>x-y);let l=1,r=a[n-1]-a[0];while(l<r){let d=l+Math.floor((r-l)/2),need=0;for(let i=1;i<n;i++){need+=Math.floor((a[i]-a[i-1]-1)/d);if(need>K)break;}if(need<=K)r=d;else l=d+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "gap-insertion",
+        "minimize-maximum",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 2\n1 10",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n1 3 8 10",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 0\n-5 5",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 10\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1\n0 4 8 12",
+          "output": "4"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "integer-gap-feasibility",
+          "monotone-count"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "A discrete gap-splitting optimization with an exact insertion-count feasibility formula."
+      }
+    },
+    {
+      "id": "CDA-BS-0047",
+      "slug": "minimum-maximum-distance-in-injective-matching",
+      "title": "Minimize the Maximum Distance in a One-to-One Matching",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given two arrays A and B with |A|<=|B|, assign every element of A to a distinct element of B. Minimize the maximum absolute difference between each matched pair. Each value may be used at most once.",
+      "input": "Read n m, followed by n values of A and m values of B.",
+      "output": "Print the smallest achievable maximum absolute difference.",
+      "constraints": [
+        "1 <= n <= m <= 200000",
+        "-10^9 <= A[i],B[j] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "3 4\n1 5 9\n2 4 8 10",
+          "output": "1",
+          "explanation": "The matching 1->2, 5->4, and 9->8 has maximum distance 1."
+        },
+        {
+          "input": "2 3\n-5 5\n0 10 20",
+          "output": "5",
+          "explanation": "Matching -5 to 0 and 5 to 10 gives maximum distance 5."
+        }
+      ],
+      "hints": [
+        "Sort both arrays.",
+        "For a candidate distance d, process A in order and match each value to the earliest unused B value in its allowed interval."
+      ],
+      "editorial": "Sort A and B. For candidate distance d, scan A from left to right while maintaining a pointer into B. Skip B values smaller than A[i]-d. If the first remaining B exceeds A[i]+d, the candidate is infeasible; otherwise match A[i] to that earliest available B and advance. For sorted interval endpoints, earliest-feasible matching preserves all later options. Binary-search the smallest feasible d in [0,2*10^9]. O((n+m)log range+n log n+m log m) time and O(1) auxiliary space beyond sorting.",
+      "complexity": {
+        "time": "O((n+m) log range + n log n + m log m)",
+        "space": "O(1) auxiliary beyond sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean ok(long[]a,long[]b,long d){int j=0;for(long x:a){while(j<b.length&&b[j]<x-d)j++;if(j==b.length||b[j]>x+d)return false;j++;}return true;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();Arrays.sort(a);Arrays.sort(b);long l=0,r=2000000000L;while(l<r){long d=l+(r-l)/2;if(ok(a,b,d))r=d;else l=d+1;}System.out.println(l);}}",
+        "python": "n,m=map(int,input().split());a=sorted(map(int,input().split()));b=sorted(map(int,input().split()))\ndef ok(d):\n j=0\n for x in a:\n  while j<m and b[j]<x-d:j+=1\n  if j==m or b[j]>x+d:return False\n  j+=1\n return True\nl=0;r=2_000_000_000\nwhile l<r:\n d=l+(r-l)//2\n if ok(d):r=d\n else:l=d+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;sort(a.begin(),a.end());sort(b.begin(),b.end());auto ok=[&](long long d){int j=0;for(long long x:a){while(j<m&&b[j]<x-d)j++;if(j==m||b[j]>x+d)return false;j++;}return true;};long long l=0,r=2000000000LL;while(l<r){long long d=l+(r-l)/2;if(ok(d))r=d;else l=d+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],m=v[1],a=v.slice(2,2+n).sort((x,y)=>x-y),b=v.slice(2+n).sort((x,y)=>x-y);function ok(d){let j=0;for(const x of a){while(j<m&&b[j]<x-d)j++;if(j===m||b[j]>x+d)return false;j++;}return true;}let l=0,r=2000000000;while(l<r){let d=l+Math.floor((r-l)/2);if(ok(d))r=d;else l=d+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "injective-matching",
+        "greedy-feasibility",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4\n1 5 9\n2 4 8 10",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3\n-5 5\n0 10 20",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n7\n7",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n-10 10\n-5 5",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3\n1 100\n50 51 100",
+          "output": "49"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-interval-matching",
+          "minimum-maximum-cost"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Uses a sorted greedy matching oracle inside a binary search over the maximum permitted pair distance."
+      }
+    },
+    {
+      "id": "CDA-BS-0048",
+      "slug": "minimum-in-rotated-nondecreasing-array-with-duplicates",
+      "title": "Find the Minimum in a Rotated Sorted Array With Duplicates",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A non-decreasing array was rotated an unknown number of positions and may contain duplicates. Return its minimum value. The array is non-empty.",
+      "input": "Read n followed by n integers forming a rotation of a non-decreasing array.",
+      "output": "Print the minimum value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "The array is a rotation of a non-decreasing sequence."
+      ],
+      "examples": [
+        {
+          "input": "7\n2 2 2 0 1 2 2",
+          "output": "0",
+          "explanation": "The minimum value is zero."
+        },
+        {
+          "input": "5\n3 3 3 3 3",
+          "output": "3",
+          "explanation": "All values are equal, so the minimum is three."
+        }
+      ],
+      "hints": [
+        "Compare the midpoint with the rightmost value.",
+        "When they are equal, the right endpoint can be discarded without losing a smaller value, but progress may be only one position."
+      ],
+      "editorial": "Maintain [low,high]. If A[mid]<A[high], the minimum is at mid or left, so high=mid. If A[mid]>A[high], the minimum lies strictly right, so low=mid+1. If they are equal, decrement high: A[high] cannot be the unique evidence for a smaller value because it equals A[mid], and removing it preserves at least one minimum. Duplicates can cause O(n) worst-case time; otherwise the search is logarithmic. O(1) space.",
+      "complexity": {
+        "time": "O(log n) average; O(n) worst case",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[r])r=m;else if(a[m]>a[r])l=m+1;else r--;}System.out.println(a[l]);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]<a[r]:r=m\n elif a[m]>a[r]:l=m+1\n else:r-=1\nprint(a[l])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[r])r=m;else if(a[m]>a[r])l=m+1;else r--;}cout<<a[l]<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<a[r])r=m;else if(a[m]>a[r])l=m+1;else r--;}console.log(a[l]);"
+      },
+      "tags": [
+        "binary-search",
+        "rotated-array",
+        "duplicates",
+        "minimum-value",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n2 2 2 0 1 2 2",
+          "output": "0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n3 3 3 3 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-8",
+          "output": "-8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n4 5 1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 1 1 1 0 1",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "ambiguous-pivot",
+          "duplicate-degeneration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Adds duplicate handling to rotated minimum search, including the unavoidable linear worst case."
+      }
+    },
+    {
+      "id": "CDA-BS-0049",
+      "slug": "maximize-minimum-array-value-with-increments",
+      "title": "Maximize the Minimum Array Value With Limited Increments",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "You may increase any array element by one per operation. Given a budget K, find the largest possible value of the minimum array element after at most K operations. Elements cannot be decreased.",
+      "input": "Read n K followed by n integers.",
+      "output": "Print the maximum achievable minimum array value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= K <= 10^18",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 8\n1 2 4 4",
+          "output": "4",
+          "explanation": "Raising the first two values to 4 costs 3+2=5 operations. Raising every value to 5 costs 9, so the best minimum is 4."
+        },
+        {
+          "input": "3 0\n-5 0 7",
+          "output": "-5",
+          "explanation": "Without operations, the minimum remains -5."
+        }
+      ],
+      "hints": [
+        "For a candidate minimum x, only values below x need increments.",
+        "The total required increments are monotone as x increases."
+      ],
+      "editorial": "For candidate x, compute cost=sum(max(0,x-A[i])). If cost<=K, every element can be raised to at least x, so x is feasible. The cost is monotone non-decreasing in x. Binary-search the largest feasible integer in [min(A),min(A)+K], stopping cost accumulation once it exceeds K. O(n log K) time and O(1) space.",
+      "complexity": {
+        "time": "O(n log K)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long K=s.nextLong(),a[]=new long[n],mn=Long.MAX_VALUE;for(int i=0;i<n;i++){a[i]=s.nextLong();mn=Math.min(mn,a[i]);}long l=mn,r=mn+K;while(l<r){long x=l+(r-l+1)/2,c=0;for(long v:a)if(v<x){c+=x-v;if(c>K)break;}if(c<=K)l=x;else r=x-1;}System.out.println(l);}}",
+        "python": "n,K=map(int,input().split());a=list(map(int,input().split()));l=min(a);r=l+K\nwhile l<r:\n x=l+(r-l+1)//2;cost=0\n for v in a:\n  if v<x:cost+=x-v\n  if cost>K:break\n if cost<=K:l=x\n else:r=x-1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long K;if(!(cin>>n>>K))return 0;vector<long long>a(n);long long mn=LLONG_MAX;for(auto&x:a){cin>>x;mn=min(mn,x);}long long l=mn,r=mn+K;while(l<r){long long x=l+(r-l+1)/2,c=0;for(long long v:a)if(v<x){c+=x-v;if(c>K)break;}if(c<=K)l=x;else r=x-1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(v[0]),K=v[1],a=v.slice(2),mn=a.reduce((x,y)=>x<y?x:y);let l=mn,r=mn+K;while(l<r){let x=l+(r-l+1n)/2n,c=0n;for(const y of a){if(y<x)c+=x-y;if(c>K)break;}if(c<=K)l=x;else r=x-1n;}console.log(l.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "answer-space-search",
+        "increment-budget",
+        "maximize-minimum",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 8\n1 2 4 4",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 0\n-5 0 7",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 10\n-4",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 100\n0 50 50",
+          "output": "40"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-cost-function",
+          "maximize-feasible-value"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A simpler maximization counterpart to order-statistic increment problems, targeting the minimum of the entire array."
+      }
+    },
+    {
+      "id": "CDA-BS-0050",
+      "slug": "find-duplicate-value-by-binary-search-on-value-range",
+      "title": "Find the Duplicate Value Without Modifying the Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "An array contains n+1 integers, each in the range [1,n]. Exactly one distinct value is repeated at least twice; every other value appears once. Return the repeated value without modifying the array and using constant auxiliary space.",
+      "input": "Read n followed by n+1 integers.",
+      "output": "Print the repeated value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "The array contains n+1 values, each between 1 and n inclusive.",
+        "Exactly one distinct value occurs more than once."
+      ],
+      "examples": [
+        {
+          "input": "4\n1 3 4 2 2",
+          "output": "2",
+          "explanation": "The value 2 is the only repeated value."
+        },
+        {
+          "input": "3\n3 1 3 2",
+          "output": "3",
+          "explanation": "The value 3 appears twice."
+        }
+      ],
+      "hints": [
+        "Binary-search a candidate value range [1,n], not an array index.",
+        "For a midpoint x, count array elements <=x; if the count exceeds x, the duplicate must lie at or below x."
+      ],
+      "editorial": "Maintain a candidate value interval [low,high]. For mid, count array values<=mid. There are only mid distinct integers in [1,mid]; if the count exceeds mid, the repeated value must be in that lower range, so high=mid. Otherwise low=mid+1. The unique-duplicate guarantee ensures the invariant. The array is never modified and only a counter is used. O(n log n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* define a monotone feasibility predicate and search its boundary */ }",
+        "javascript": "function solve() { /* define a monotone feasibility predicate and search its boundary */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n+1];for(int i=0;i<=n;i++)a[i]=s.nextInt();int l=1,r=n;while(l<r){int m=l+(r-l)/2,c=0;for(int x:a)if(x<=m)c++;if(c>m)r=m;else l=m+1;}System.out.println(l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=1;r=n\nwhile l<r:\n m=l+(r-l)//2\n if sum(x<=m for x in a)>m:r=m\n else:l=m+1\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n+1);for(int&x:a)cin>>x;int l=1,r=n;while(l<r){int m=l+(r-l)/2,c=0;for(int x:a)c+=(x<=m);if(c>m)r=m;else l=m+1;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=1,r=n;while(l<r){let m=l+Math.floor((r-l)/2),c=0;for(const x of a)if(x<=m)c++;if(c>m)r=m;else l=m+1;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "value-domain-search",
+        "pigeonhole-principle",
+        "duplicate-detection",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 3 4 2 2",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n3 1 3 2",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n5 4 3 2 2 1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 6 4 3 5 2 6",
+          "output": "6"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-values",
+          "counting-pigeonhole"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A classic value-domain binary search that uses the pigeonhole principle instead of indexing the array by the candidate."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-strings-0006",
+  "title": "Codivara Original DSA Questions — Strings Batch 006",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara candidate concepts. Structured draft records; wording, contracts, examples, solutions, and tests require independent completion and review.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "strings",
+    "targetInPolicy": 70,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-STR-0051",
+      "slug": "find-the-longest-word-in-a-line",
+      "title": "Find the Longest Word in a Line",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Return the longest token under a stated tokenization and tie policy. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Find the Longest Word in a Line. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0052",
+      "slug": "count-words-under-a-delimiter-policy",
+      "title": "Count Words Under a Delimiter Policy",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Count tokens using a specified whitespace or delimiter definition. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Count Words Under a Delimiter Policy. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0053",
+      "slug": "validate-nested-delimiters-in-source-text",
+      "title": "Validate Nested Delimiters in Source Text",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Check matching bracket types while ignoring delimiters inside explicitly modeled quoted regions. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Validate Nested Delimiters in Source Text. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0054",
+      "slug": "expand-a-simple-repetition-encoding",
+      "title": "Expand a Simple Repetition Encoding",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Decode a defined count-character grammar while validating malformed and oversized inputs. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Expand a Simple Repetition Encoding. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0055",
+      "slug": "compare-version-strings",
+      "title": "Compare Version Strings",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Compare dot-separated non-negative integer components while ignoring leading zeroes. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Compare Version Strings. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0056",
+      "slug": "add-two-non-negative-decimal-strings",
+      "title": "Add Two Non-Negative Decimal Strings",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Compute a decimal sum without converting the complete operands to fixed-width integers. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Add Two Non-Negative Decimal Strings. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0057",
+      "slug": "multiply-two-non-negative-decimal-strings",
+      "title": "Multiply Two Non-Negative Decimal Strings",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Multiply decimal digit strings and return the normalized decimal product. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Multiply Two Non-Negative Decimal Strings. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0058",
+      "slug": "convert-between-roman-numerals-and-integers",
+      "title": "Convert Between Roman Numerals and Integers",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Validate and convert using a fixed canonical Roman numeral grammar. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Convert Between Roman Numerals and Integers. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0059",
+      "slug": "find-the-longest-common-suffix",
+      "title": "Find the Longest Common Suffix",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Return the longest suffix shared by every string in a non-empty collection. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Find the Longest Common Suffix. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0060",
+      "slug": "find-the-shortest-unique-prefix-for-every-word",
+      "title": "Find the Shortest Unique Prefix for Every Word",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Return a shortest prefix distinguishing each word from all other words, or flag duplicates. State the character model (ASCII, bytes, Unicode code points, or grapheme clusters), case sensitivity, normalization behavior, and all tie-breaking rules needed for a deterministic solution.",
+      "input": "Read the required string or collection of strings using a line-safe format. Finalize the exact number of lines, escaping rules, and whether empty strings are representable.",
+      "output": "Problem-specific output grammar pending final contract; define behavior for empty, invalid, or impossible inputs.",
+      "constraints": [
+        "1 <= total input length <= 200000 unless the final contract explicitly permits empty input.",
+        "State the permitted character repertoire and whether matching uses bytes, code points, or grapheme clusters.",
+        "Specify output-size limits and malformed-input behavior where relevant."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending finalized character and parsing contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Trace the character/token handling and explain the result."
+        },
+        {
+          "input": "Boundary-focused sample input pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain empty, repeated, malformed, or tie behavior as applicable."
+        }
+      ],
+      "hints": [
+        "Choose the text unit and normalization policy before selecting data structures.",
+        "Define how duplicates, separators, and ties are handled; avoid repeated immutable concatenation in loops."
+      ],
+      "editorial": "Editorial placeholder for Find the Shortest Unique Prefix for Every Word. Derive the algorithm from the finalized character and parsing contract, state invariants, prove correctness, discuss malformed and Unicode edge cases, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized algorithm and character model.",
+        "space": "Pending finalized algorithm and output requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API and Unicode/text-unit contract */ }",
+        "python": "def solve(text):\n    # finalize parsing and text-unit contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API and text-unit contract */ };",
+        "javascript": "function solve(text) { /* finalize parsing and text-unit contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Empty or singleton input if allowed; otherwise smallest valid input.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Repeated characters, separator boundaries, or tie case.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-length, malformed, or Unicode edge case as applicable.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "strings",
+        "intermediate",
+        "text-processing",
+        "character-semantics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-processing",
+          "frequency-analysis",
+          "edge-case-design"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Foundation-first string progression; validate prerequisites and semantic overlap before acceptance.",
+        "prerequisites": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-binary-search-batch-003",
+  "title": "Codivara Original Binary Search Matrix and Order-Statistic Questions — Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content."
+  },
+  "scope": {
+    "topic": "binary-search",
+    "firstId": "CDA-BS-0021",
+    "lastId": "CDA-BS-0030",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-BS-0021",
+      "slug": "search-target-in-row-major-sorted-matrix",
+      "title": "Search a Row-Major Sorted Matrix",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A matrix has rows and columns, and each row is sorted; additionally, the first value of every row is greater than the last value of the previous row. Search for target and return its row and column, or -1 -1 if absent.",
+      "input": "Read rows cols target followed by the matrix in row-major order. If rows or cols is zero, the matrix is empty.",
+      "output": "Print row and column indexes, or -1 -1.",
+      "constraints": [
+        "0 <= rows, cols <= 100000",
+        "rows*cols <= 200000",
+        "-10^9 <= matrix values, target <= 10^9",
+        "The matrix is globally sorted in row-major order."
+      ],
+      "examples": [
+        {
+          "input": "3 4 11\n1 3 5 7\n9 11 13 15\n17 19 21 23",
+          "output": "1 1",
+          "explanation": "The target 11 is at row 1, column 1."
+        },
+        {
+          "input": "2 3 8\n1 2 3\n9 10 11",
+          "output": "-1 -1",
+          "explanation": "The sorted matrix has no value equal to 8."
+        }
+      ],
+      "hints": [
+        "The matrix can be viewed as one sorted array of rows*cols values.",
+        "Convert a one-dimensional midpoint back to row and column."
+      ],
+      "editorial": "Binary-search the virtual index range [0, rows*cols). Map index mid to row=mid/cols and col=mid%cols. Compare that element with target and shrink the range as in ordinary ascending binary search. This requires no extra flattened array. Handle an empty dimension before division. O(log(rows*cols)) time and O(1) space.",
+      "complexity": {
+        "time": "O(log(rows*cols))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt(),x=s.nextInt();int[][]a=new int[R][C];for(int i=0;i<R;i++)for(int j=0;j<C;j++)a[i][j]=s.nextInt();if(R==0||C==0){System.out.println(\"-1 -1\");return;}int l=0,r=R*C-1;while(l<=r){int m=l+(r-l)/2,v=a[m/C][m%C];if(v==x){System.out.println((m/C)+\" \"+(m%C));return;}if(v<x)l=m+1;else r=m-1;}System.out.println(\"-1 -1\");}}",
+        "python": "R,C,x=map(int,input().split());a=[list(map(int,input().split())) for _ in range(R)]\nif R==0 or C==0:print(-1,-1)\nelse:\n l=0;r=R*C-1;ans=(-1,-1)\n while l<=r:\n  m=l+(r-l)//2;v=a[m//C][m%C]\n  if v==x:ans=(m//C,m%C);break\n  if v<x:l=m+1\n  else:r=m-1\n print(*ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C,x;if(!(cin>>R>>C>>x))return 0;vector<vector<int>>a(R,vector<int>(C));for(auto&row:a)for(int&v:row)cin>>v;if(!R||!C){cout<<\"-1 -1\\n\";return 0;}int l=0,r=R*C-1;while(l<=r){int m=l+(r-l)/2,v=a[m/C][m%C];if(v==x){cout<<m/C<<' '<<m%C<<'\\n';return 0;}if(v<x)l=m+1;else r=m-1;}cout<<\"-1 -1\\n\";}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],x=v[2],a=[],p=3;for(let i=0;i<R;i++){a.push(v.slice(p,p+C));p+=C;}if(!R||!C){console.log('-1 -1');}else{let l=0,r=R*C-1,out='-1 -1';while(l<=r){let m=l+Math.floor((r-l)/2),val=a[Math.floor(m/C)][m%C];if(val===x){out=Math.floor(m/C)+' '+(m%C);break;}if(val<x)l=m+1;else r=m-1;}console.log(out);}"
+      },
+      "tags": [
+        "binary-search",
+        "matrix-search",
+        "row-major-order",
+        "virtual-flattening",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4 11\n1 3 5 7\n9 11 13 15\n17 19 21 23",
+          "output": "1 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 8\n1 2 3\n9 10 11",
+          "output": "-1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 -5\n-5",
+          "output": "0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3 2\n",
+          "output": "-1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 9\n1 3\n5 7",
+          "output": "-1 -1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "index-mapping",
+          "binary-search-in-2d"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces a virtual flattened search while preserving constant auxiliary memory."
+      }
+    },
+    {
+      "id": "CDA-BS-0022",
+      "slug": "row-with-maximum-ones-in-sorted-binary-matrix",
+      "title": "Find the Row With the Most Ones",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Every row of a binary matrix is sorted in non-decreasing order, so each row contains zeroes followed by ones. Return the index of the row with the greatest number of ones. If several rows tie, return the smallest row index; return -1 when the matrix has no ones.",
+      "input": "Read rows cols followed by the matrix. If rows or cols is zero, it is empty.",
+      "output": "Print the required row index, or -1.",
+      "constraints": [
+        "0 <= rows, cols <= 100000",
+        "rows*cols <= 200000",
+        "Each entry is 0 or 1; every row is sorted."
+      ],
+      "examples": [
+        {
+          "input": "3 5\n0 0 1 1 1\n0 1 1 1 1\n0 0 0 1 1",
+          "output": "1",
+          "explanation": "Row 1 contains four ones, more than either other row."
+        },
+        {
+          "input": "2 4\n0 0 0 0\n0 0 1 1",
+          "output": "1",
+          "explanation": "The second row contains two ones, while the first contains none."
+        }
+      ],
+      "hints": [
+        "For each row, binary-search the first 1.",
+        "The count of ones is cols minus that first-1 index."
+      ],
+      "editorial": "For every row, find its lower bound for value 1 in [0,cols). Its one-count is cols-position. Update the answer only when the count is strictly greater than the best seen; this preserves the earliest row on ties. Return -1 if the best count remains zero. O(rows log cols) time and O(1) extra space.",
+      "complexity": {
+        "time": "O(rows log cols)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt(),best=0,ans=-1;for(int i=0;i<R;i++){int[]a=new int[C];for(int j=0;j<C;j++)a[j]=s.nextInt();int l=0,r=C;while(l<r){int m=l+(r-l)/2;if(a[m]==1)r=m;else l=m+1;}int ones=C-l;if(ones>best){best=ones;ans=i;}}System.out.println(ans);}}",
+        "python": "R,C=map(int,input().split());best=0;ans=-1\nfor i in range(R):\n a=list(map(int,input().split()));l=0;r=C\n while l<r:\n  m=l+(r-l)//2\n  if a[m]==1:r=m\n  else:l=m+1\n if C-l>best:best=C-l;ans=i\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C;if(!(cin>>R>>C))return 0;int best=0,ans=-1;for(int i=0;i<R;i++){vector<int>a(C);for(int&x:a)cin>>x;int l=0,r=C;while(l<r){int m=l+(r-l)/2;if(a[m])r=m;else l=m+1;}if(C-l>best)best=C-l,ans=i;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],p=2,best=0,ans=-1;for(let i=0;i<R;i++){let a=v.slice(p,p+C);p+=C;let l=0,r=C;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]===1)r=m;else l=m+1;}if(C-l>best){best=C-l;ans=i;}}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "binary-matrix",
+        "row-frequency",
+        "lower-bound",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 5\n0 0 1 1 1\n0 1 1 1 1\n0 0 0 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 4\n0 0 0 0\n0 0 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3\n0 0 0\n0 0 0",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n1\n0\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 4\n",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "per-row-boundary-search",
+          "tie-breaking"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Applies lower-bound search repeatedly to measure a row property and choose the earliest maximum."
+      }
+    },
+    {
+      "id": "CDA-BS-0023",
+      "slug": "kth-smallest-in-row-wise-sorted-matrix",
+      "title": "Find the K-th Smallest Value in a Row-Wise Sorted Matrix",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Each row of an integer matrix is sorted in non-decreasing order, but there is no ordering guarantee between rows. Find the k-th smallest value across all matrix entries, counting duplicates separately.",
+      "input": "Read rows cols k followed by the matrix in row-major order.",
+      "output": "Print the k-th smallest value.",
+      "constraints": [
+        "1 <= rows, cols <= 1000",
+        "rows*cols <= 200000",
+        "1 <= k <= rows*cols",
+        "-10^9 <= matrix values <= 10^9",
+        "Each row is non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 3 5\n1 5 9\n10 11 13\n12 13 15",
+          "output": "11",
+          "explanation": "The sorted values are 1, 5, 9, 10, 11, 12, 13, 13, 15."
+        },
+        {
+          "input": "2 3 2\n-4 -1 7\n-3 0 8",
+          "output": "-3",
+          "explanation": "The second smallest value is -3."
+        }
+      ],
+      "hints": [
+        "Binary-search the answer value between the matrix minimum and maximum.",
+        "For a candidate value, count values not greater than it using upper-bound in each row."
+      ],
+      "editorial": "Let feasible(x) mean at least k entries are <=x. The count is monotone in x. Binary-search the smallest x with count>=k. For each row, use upper_bound to count elements <=x and sum those counts. Since the answer is an input value, the smallest feasible integer is exactly the k-th smallest entry. O(rows log cols log V) time, where V is the value range, and O(1) auxiliary space beyond input.",
+      "complexity": {
+        "time": "O(rows log cols log V)",
+        "space": "O(1) auxiliary"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long[][]a,long x){long c=0;for(long[]row:a){int l=0,r=row.length;while(l<r){int m=l+(r-l)/2;if(row[m]<=x)l=m+1;else r=m;}c+=l;}return c;}public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt();long k=s.nextLong();long[][]a=new long[R][C];long lo=Long.MAX_VALUE,hi=Long.MIN_VALUE;for(int i=0;i<R;i++)for(int j=0;j<C;j++){a[i][j]=s.nextLong();lo=Math.min(lo,a[i][j]);hi=Math.max(hi,a[i][j]);}while(lo<hi){long m=lo+(hi-lo)/2;if(count(a,m)>=k)hi=m;else lo=m+1;}System.out.println(lo);}}",
+        "python": "R,C,k=map(int,input().split());a=[list(map(int,input().split())) for _ in range(R)];lo=min(row[0] for row in a);hi=max(row[-1] for row in a)\ndef count(x):\n z=0\n for row in a:\n  l=0;r=C\n  while l<r:\n   m=l+(r-l)//2\n   if row[m]<=x:l=m+1\n   else:r=m\n  z+=l\n return z\nwhile lo<hi:\n m=lo+(hi-lo)//2\n if count(m)>=k:hi=m\n else:lo=m+1\nprint(lo)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C;long long k;if(!(cin>>R>>C>>k))return 0;vector<vector<long long>>a(R,vector<long long>(C));long long lo=LLONG_MAX,hi=LLONG_MIN;for(auto&row:a)for(auto&x:row){cin>>x;lo=min(lo,x);hi=max(hi,x);}auto cnt=[&](long long x){long long z=0;for(auto&row:a)z+=upper_bound(row.begin(),row.end(),x)-row.begin();return z;};while(lo<hi){long long m=lo+(hi-lo)/2;if(cnt(m)>=k)hi=m;else lo=m+1;}cout<<lo<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],k=v[2],p=3,a=[],lo=Infinity,hi=-Infinity;for(let i=0;i<R;i++){let row=v.slice(p,p+C);p+=C;a.push(row);lo=Math.min(lo,row[0]);hi=Math.max(hi,row[C-1]);}function cnt(x){let z=0;for(const row of a){let l=0,r=C;while(l<r){let m=l+Math.floor((r-l)/2);if(row[m]<=x)l=m+1;else r=m;}z+=l;}return z;}while(lo<hi){let m=lo+Math.floor((hi-lo)/2);if(cnt(m)>=k)hi=m;else lo=m+1;}console.log(lo);"
+      },
+      "tags": [
+        "binary-search",
+        "matrix-order-statistic",
+        "value-space-search",
+        "upper-bound",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 5\n1 5 9\n10 11 13\n12 13 15",
+          "output": "11"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 2\n-4 -1 7\n-3 0 8",
+          "output": "-3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n-9",
+          "output": "-9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 4\n1 2\n3 4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 3\n1 1 1\n1 2 2",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-answer",
+          "counting-feasibility"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces value-space search over independent sorted rows, counting multiplicity without sorting all entries."
+      }
+    },
+    {
+      "id": "CDA-BS-0024",
+      "slug": "median-of-row-wise-sorted-matrix",
+      "title": "Find the Median of a Row-Wise Sorted Matrix",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Every matrix row is sorted in non-decreasing order and the total number of elements is odd. Return the middle value when all entries are sorted together, counting duplicates.",
+      "input": "Read rows cols followed by the matrix. The product rows*cols is odd.",
+      "output": "Print the median value.",
+      "constraints": [
+        "1 <= rows, cols <= 1000",
+        "rows*cols <= 200000 and is odd",
+        "-10^9 <= matrix values <= 10^9",
+        "Each row is non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 3\n1 5 9\n2 6 10\n3 7 11",
+          "output": "6",
+          "explanation": "The sorted values are 1,2,3,5,6,7,9,10,11, so the median is 6."
+        },
+        {
+          "input": "1 5\n-4 -1 0 3 9",
+          "output": "0",
+          "explanation": "The middle of the already sorted row is zero."
+        }
+      ],
+      "hints": [
+        "The median is the smallest value with at least (total+1)/2 entries not greater than it.",
+        "Count values <= a candidate using upper-bound on each row."
+      ],
+      "editorial": "Let need=(rows*cols+1)/2. For candidate x, sum the upper-bound positions across all rows to count entries<=x. This count is monotone. Binary-search the smallest x for which the count is at least need. Because the total number of values is odd, this is the matrix median. O(rows log cols log V) time and O(1) extra space beyond the matrix.",
+      "complexity": {
+        "time": "O(rows log cols log V)",
+        "space": "O(1) auxiliary"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt();long[][]a=new long[R][C];long lo=Long.MAX_VALUE,hi=Long.MIN_VALUE;for(int i=0;i<R;i++)for(int j=0;j<C;j++){a[i][j]=s.nextLong();lo=Math.min(lo,a[i][j]);hi=Math.max(hi,a[i][j]);}long need=((long)R*C+1)/2;while(lo<hi){long x=lo+(hi-lo)/2,c=0;for(long[]row:a){int l=0,r=C;while(l<r){int m=l+(r-l)/2;if(row[m]<=x)l=m+1;else r=m;}c+=l;}if(c>=need)hi=x;else lo=x+1;}System.out.println(lo);}}",
+        "python": "R,C=map(int,input().split());a=[list(map(int,input().split())) for _ in range(R)];lo=min(x[0] for x in a);hi=max(x[-1] for x in a);need=(R*C+1)//2\nwhile lo<hi:\n x=lo+(hi-lo)//2;c=0\n for row in a:\n  l=0;r=C\n  while l<r:\n   m=l+(r-l)//2\n   if row[m]<=x:l=m+1\n   else:r=m\n  c+=l\n if c>=need:hi=x\n else:lo=x+1\nprint(lo)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C;if(!(cin>>R>>C))return 0;vector<vector<long long>>a(R,vector<long long>(C));long long lo=LLONG_MAX,hi=LLONG_MIN;for(auto&row:a)for(auto&x:row){cin>>x;lo=min(lo,x);hi=max(hi,x);}long long need=(1LL*R*C+1)/2;while(lo<hi){long long x=lo+(hi-lo)/2,c=0;for(auto&row:a)c+=upper_bound(row.begin(),row.end(),x)-row.begin();if(c>=need)hi=x;else lo=x+1;}cout<<lo<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],p=2,a=[],lo=Infinity,hi=-Infinity;for(let i=0;i<R;i++){let row=v.slice(p,p+C);p+=C;a.push(row);lo=Math.min(lo,row[0]);hi=Math.max(hi,row[C-1]);}let need=Math.floor((R*C+1)/2);while(lo<hi){let x=lo+Math.floor((hi-lo)/2),c=0;for(const row of a){let l=0,r=C;while(l<r){let m=l+Math.floor((r-l)/2);if(row[m]<=x)l=m+1;else r=m;}c+=l;}if(c>=need)hi=x;else lo=x+1;}console.log(lo);"
+      },
+      "tags": [
+        "binary-search",
+        "matrix-median",
+        "value-space-search",
+        "upper-bound",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3\n1 5 9\n2 6 10\n3 7 11",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 5\n-4 -1 0 3 9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-7",
+          "output": "-7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n2\n2\n9",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n2\n2\n9",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "order-statistic",
+          "monotone-count"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "A median-specific use of value-space binary search and row-wise upper bounds."
+      }
+    },
+    {
+      "id": "CDA-BS-0025",
+      "slug": "kth-smallest-in-row-and-column-sorted-matrix",
+      "title": "Find the K-th Smallest Value in a Row-and-Column Sorted Matrix",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "A rectangular matrix has rows and columns sorted in non-decreasing order. Find the k-th smallest value among all entries, counting duplicates separately.",
+      "input": "Read rows cols k followed by the matrix.",
+      "output": "Print the k-th smallest value.",
+      "constraints": [
+        "1 <= rows, cols <= 1000",
+        "rows*cols <= 200000",
+        "1 <= k <= rows*cols",
+        "-10^9 <= matrix values <= 10^9",
+        "Rows and columns are non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 3 6\n1 5 9\n10 11 13\n12 13 15",
+          "output": "12",
+          "explanation": "The sorted values are 1,5,9,10,11,12,13,13,15."
+        },
+        {
+          "input": "2 2 2\n-3 1\n0 4",
+          "output": "0",
+          "explanation": "The sorted values are -3, 0, 1, and 4, so the second smallest is 0."
+        }
+      ],
+      "hints": [
+        "Binary-search a candidate value between the smallest and largest matrix entries.",
+        "Count entries <= candidate by walking from the bottom-left corner."
+      ],
+      "editorial": "For a candidate x, count entries<=x in O(rows+cols) using the sorted rows and columns: start at bottom-left. If the current value<=x, every element above it in that column is also <=x, so add row+1 and move right; otherwise move up. The count is monotone in x. Binary-search the smallest value whose count>=k. O((rows+cols)log V) time and O(1) extra space.",
+      "complexity": {
+        "time": "O((rows+cols) log V)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long count(long[][]a,long x){int r=a.length-1,c=0;long z=0;while(r>=0&&c<a[0].length){if(a[r][c]<=x){z+=r+1;c++;}else r--;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt();long k=s.nextLong();long[][]a=new long[R][C];long lo=Long.MAX_VALUE,hi=Long.MIN_VALUE;for(int i=0;i<R;i++)for(int j=0;j<C;j++){a[i][j]=s.nextLong();lo=Math.min(lo,a[i][j]);hi=Math.max(hi,a[i][j]);}while(lo<hi){long m=lo+(hi-lo)/2;if(count(a,m)>=k)hi=m;else lo=m+1;}System.out.println(lo);}}",
+        "python": "R,C,k=map(int,input().split());a=[list(map(int,input().split())) for _ in range(R)];lo=a[0][0];hi=a[-1][-1]\ndef cnt(x):\n r=R-1;c=0;z=0\n while r>=0 and c<C:\n  if a[r][c]<=x:z+=r+1;c+=1\n  else:r-=1\n return z\nwhile lo<hi:\n m=lo+(hi-lo)//2\n if cnt(m)>=k:hi=m\n else:lo=m+1\nprint(lo)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C;long long k;if(!(cin>>R>>C>>k))return 0;vector<vector<long long>>a(R,vector<long long>(C));for(auto&row:a)for(auto&x:row)cin>>x;long long lo=a[0][0],hi=a[R-1][C-1];auto cnt=[&](long long x){int r=R-1,c=0;long long z=0;while(r>=0&&c<C){if(a[r][c]<=x)z+=r+1,c++;else r--;}return z;};while(lo<hi){long long m=lo+(hi-lo)/2;if(cnt(m)>=k)hi=m;else lo=m+1;}cout<<lo<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],k=v[2],p=3,a=[];for(let i=0;i<R;i++){a.push(v.slice(p,p+C));p+=C;}let lo=a[0][0],hi=a[R-1][C-1];function cnt(x){let r=R-1,c=0,z=0;while(r>=0&&c<C){if(a[r][c]<=x){z+=r+1;c++;}else r--;}return z;}while(lo<hi){let m=lo+Math.floor((hi-lo)/2);if(cnt(m)>=k)hi=m;else lo=m+1;}console.log(lo);"
+      },
+      "tags": [
+        "binary-search",
+        "matrix-order-statistic",
+        "staircase-count",
+        "value-space-search",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 6\n1 5 9\n10 11 13\n12 13 15",
+          "output": "12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 2\n-3 1\n0 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 6\n1 2 3\n4 5 6",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 3\n1 1 2\n1 2 3\n2 3 4",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "staircase-counting",
+          "binary-search-on-answer"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combines matrix monotonicity with value-space binary search; counting uses the row-and-column ordering invariant."
+      }
+    },
+    {
+      "id": "CDA-BS-0026",
+      "slug": "kth-smallest-element-from-two-sorted-arrays",
+      "title": "Find the K-th Smallest Element in Two Sorted Arrays",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given two non-decreasing integer arrays and a valid one-based rank k, return the k-th smallest value in their combined multiset. Duplicate values are counted separately. The arrays may be empty individually, but not both.",
+      "input": "Read n m k, followed by n values of A and m values of B.",
+      "output": "Print the k-th smallest value.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "1 <= k <= n+m",
+        "n+m <= 200000",
+        "Both arrays are non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 4 4\n1 3 8\n2 4 9 10",
+          "output": "4",
+          "explanation": "The combined sorted sequence is 1,2,3,4,8,9,10."
+        },
+        {
+          "input": "2 2 1\n-5 7\n-2 9",
+          "output": "-5",
+          "explanation": "The smallest value across both arrays is -5."
+        }
+      ],
+      "hints": [
+        "Partition the arrays so exactly k elements lie on the left side.",
+        "Binary-search the partition in the shorter array and check the four boundary values."
+      ],
+      "editorial": "Ensure A is the shorter array. Binary-search i in [max(0,k-m), min(k,n)] and set j=k-i. The partition is valid when A[i-1]<=B[j] and B[j-1]<=A[i], with missing boundaries treated as negative or positive infinity. The answer is max(A[i-1],B[j-1]). Adjust i left or right according to which cross-boundary inequality fails. O(log min(n,m)) time and O(1) space.",
+      "complexity": {
+        "time": "O(log min(n,m))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt(),k=s.nextInt();int[]a=new int[n],b=new int[m];for(int i=0;i<n;i++)a[i]=s.nextInt();for(int i=0;i<m;i++)b[i]=s.nextInt();if(n>m){int[]t=a;a=b;b=t;int q=n;n=m;m=q;}int lo=Math.max(0,k-m),hi=Math.min(k,n);while(lo<=hi){int i=lo+(hi-lo)/2,j=k-i;long al=i==0?Long.MIN_VALUE:a[i-1],ar=i==n?Long.MAX_VALUE:a[i],bl=j==0?Long.MIN_VALUE:b[j-1],br=j==m?Long.MAX_VALUE:b[j];if(al<=br&&bl<=ar){System.out.println(Math.max(al,bl));return;}if(al>br)hi=i-1;else lo=i+1;}}}",
+        "python": "n,m,k=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()))\nif len(a)>len(b):a,b=b,a\nn=len(a);m=len(b);lo=max(0,k-m);hi=min(k,n)\nwhile lo<=hi:\n i=lo+(hi-lo)//2;j=k-i;al=a[i-1] if i else float('-inf');ar=a[i] if i<n else float('inf');bl=b[j-1] if j else float('-inf');br=b[j] if j<m else float('inf')\n if al<=br and bl<=ar:print(max(al,bl));break\n if al>br:hi=i-1\n else:lo=i+1",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m,k;if(!(cin>>n>>m>>k))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;if(n>m){swap(a,b);swap(n,m);}int lo=max(0,k-m),hi=min(k,n);while(lo<=hi){int i=lo+(hi-lo)/2,j=k-i;long long al=i? a[i-1]:LLONG_MIN,ar=i<n?a[i]:LLONG_MAX,bl=j?b[j-1]:LLONG_MIN,br=j<m?b[j]:LLONG_MAX;if(al<=br&&bl<=ar){cout<<max(al,bl)<<'\\n';return 0;}if(al>br)hi=i-1;else lo=i+1;}}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],m=v[1],k=v[2],a=v.slice(3,3+n),b=v.slice(3+n);if(a.length>b.length)[a,b]=[b,a];n=a.length;m=b.length;let lo=Math.max(0,k-m),hi=Math.min(k,n),ans;while(lo<=hi){let i=lo+Math.floor((hi-lo)/2),j=k-i,al=i?a[i-1]:-Infinity,ar=i<n?a[i]:Infinity,bl=j?b[j-1]:-Infinity,br=j<m?b[j]:Infinity;if(al<=br&&bl<=ar){ans=Math.max(al,bl);break;}if(al>br)hi=i-1;else lo=i+1;}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "two-sorted-arrays",
+        "kth-order-statistic",
+        "partition-search",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4 4\n1 3 8\n2 4 9 10",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 1\n-5 7\n-2 9",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3 2\n\n1 5 9",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 6\n1 2 3\n4 5 6",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3 3\n1 1\n1 2 2",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "partition-invariant",
+          "sentinel-boundaries"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Advanced partition-based binary search that generalizes median-of-two-arrays to any valid rank."
+      }
+    },
+    {
+      "id": "CDA-BS-0027",
+      "slug": "median-of-two-sorted-arrays",
+      "title": "Find the Median of Two Sorted Arrays",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given two non-decreasing integer arrays whose combined length is positive, return the median of the combined multiset. If the total length is even, return the arithmetic mean of the two middle values.",
+      "input": "Read n m followed by n values of A and m values of B.",
+      "output": "Print the median as an integer or .5 decimal when needed.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "1 <= n+m <= 200000",
+        "Both arrays are non-decreasing.",
+        "-10^9 <= A[i],B[j] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "2 1\n1 3\n2",
+          "output": "2",
+          "explanation": "The combined sorted sequence is [1,2,3]."
+        },
+        {
+          "input": "2 2\n1 2\n3 4",
+          "output": "2.5",
+          "explanation": "The middle values are 2 and 3, whose mean is 2.5."
+        }
+      ],
+      "hints": [
+        "Partition both arrays so the left side contains half the total elements.",
+        "Search the partition position in the shorter array."
+      ],
+      "editorial": "Binary-search a partition i in the shorter array, with j=(n+m+1)/2-i. A valid partition has A[i-1]<=B[j] and B[j-1]<=A[i]. Once found, the left maximum is max(A[i-1],B[j-1]). For odd total length it is the median; for even length the median is the mean of that value and min(A[i],B[j]). Use long/double for the final calculation. O(log min(n,m)) time and O(1) space.",
+      "complexity": {
+        "time": "O(log min(n,m))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();long[]a=new long[n],b=new long[m];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();if(n>m){long[]t=a;a=b;b=t;int q=n;n=m;m=q;}int total=n+m,half=(total+1)/2,l=0,r=n;while(l<=r){int i=l+(r-l)/2,j=half-i;long al=i==0?Long.MIN_VALUE:a[i-1],ar=i==n?Long.MAX_VALUE:a[i],bl=j==0?Long.MIN_VALUE:b[j-1],br=j==m?Long.MAX_VALUE:b[j];if(al<=br&&bl<=ar){long left=Math.max(al,bl);if(total%2==1)System.out.println(left);else System.out.println((left+Math.min(ar,br))/2.0);return;}if(al>br)r=i-1;else l=i+1;}}}",
+        "python": "n,m=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()))\nif len(a)>len(b):a,b=b,a\nn=len(a);m=len(b);half=(n+m+1)//2;l=0;r=n\nwhile l<=r:\n i=l+(r-l)//2;j=half-i;al=a[i-1] if i else float('-inf');ar=a[i] if i<n else float('inf');bl=b[j-1] if j else float('-inf');br=b[j] if j<m else float('inf')\n if al<=br and bl<=ar:\n  left=max(al,bl)\n  if (n+m)%2:print(left)\n  else:print((left+min(ar,br))/2)\n  break\n if al>br:r=i-1\n else:l=i+1",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;vector<long long>a(n),b(m);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;if(n>m){swap(a,b);swap(n,m);}int total=n+m,half=(total+1)/2,l=0,r=n;while(l<=r){int i=l+(r-l)/2,j=half-i;long long al=i?a[i-1]:LLONG_MIN,ar=i<n?a[i]:LLONG_MAX,bl=j?b[j-1]:LLONG_MIN,br=j<m?b[j]:LLONG_MAX;if(al<=br&&bl<=ar){long long x=max(al,bl);if(total%2)cout<<x;else cout<<fixed<<setprecision(1)<<(x+min(ar,br))/2.0;cout<<'\\n';return 0;}if(al>br)r=i-1;else l=i+1;}}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],m=v[1],a=v.slice(2,2+n),b=v.slice(2+n);if(a.length>b.length)[a,b]=[b,a];n=a.length;m=b.length;let total=n+m,half=Math.floor((total+1)/2),l=0,r=n,ans;while(l<=r){let i=l+Math.floor((r-l)/2),j=half-i,al=i?a[i-1]:-Infinity,ar=i<n?a[i]:Infinity,bl=j?b[j-1]:-Infinity,br=j<m?b[j]:Infinity;if(al<=br&&bl<=ar){let x=Math.max(al,bl);ans=total%2?String(x):((x+Math.min(ar,br))/2).toFixed(1);break;}if(al>br)r=i-1;else l=i+1;}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "two-sorted-arrays",
+        "median",
+        "partition-search",
+        "advanced"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 1\n1 3\n2",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2\n1 2\n3 4",
+          "output": "2.5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n\n-7",
+          "output": "-7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 3\n10\n1 2 3",
+          "output": "2.5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n-5 -1\n-4 0",
+          "output": "-2.5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "partition-invariant",
+          "even-odd-median"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "The canonical median specialization of partition search over two sorted arrays."
+      }
+    },
+    {
+      "id": "CDA-BS-0028",
+      "slug": "find-local-minimum-in-array",
+      "title": "Find a Local Minimum in an Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-empty array in which adjacent elements are always different, return any index i whose value is strictly smaller than each existing neighbor. Treat a missing neighbor beyond either end as positive infinity, so an endpoint can be a local minimum.",
+      "input": "Read n followed by n integers with no equal adjacent values.",
+      "output": "Print any local-minimum index.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "A[i] != A[i+1] for all valid adjacent indexes."
+      ],
+      "examples": [
+        {
+          "input": "5\n9 7 8 5 6",
+          "output": "3",
+          "explanation": "Index 3 has value 5, smaller than both neighbors 8 and 6."
+        },
+        {
+          "input": "4\n1 3 5 7",
+          "output": "0",
+          "explanation": "The first value is smaller than its only neighbor."
+        }
+      ],
+      "hints": [
+        "Compare a midpoint with its right neighbor.",
+        "If the slope descends to the right, a local minimum must exist on that side or at the final endpoint."
+      ],
+      "editorial": "Maintain [low,high]. If A[mid]>A[mid+1], the slope descends to the right, and because the right endpoint is treated as bounded by positive infinity, a local minimum exists in [mid+1,high]; set low=mid+1. Otherwise A[mid]<A[mid+1], so a local minimum exists in [low,mid]; set high=mid. When the interval collapses, its index is a local minimum. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[m+1])l=m+1;else r=m;}System.out.println(l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]>a[m+1]:l=m+1\n else:r=m\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[m+1])l=m+1;else r=m;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]>a[m+1])l=m+1;else r=m;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "local-minimum",
+        "slope-search",
+        "adjacent-distinct",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n9 7 8 5 6",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 3 5 7",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n9 8 7 6 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n1 5 2 8 3 9",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-slope",
+          "existence-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses a slope argument to guarantee a local minimum without requiring the whole array to be unimodal."
+      }
+    },
+    {
+      "id": "CDA-BS-0029",
+      "slug": "find-a-peak-in-an-arbitrary-adjacent-distinct-array",
+      "title": "Find a Peak in an Unimodal-Free Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-empty array with no equal adjacent values, return any index i whose value is strictly greater than each existing neighbor. Treat missing neighbors beyond the ends as negative infinity. The array is not guaranteed to be globally unimodal.",
+      "input": "Read n followed by n integers with unequal adjacent values.",
+      "output": "Print any peak index.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "A[i] != A[i+1] for all valid adjacent indexes."
+      ],
+      "examples": [
+        {
+          "input": "6\n1 3 2 5 4 1",
+          "output": "3",
+          "explanation": "Index 3 contains 5, greater than neighbors 2 and 4."
+        },
+        {
+          "input": "4\n9 7 5 3",
+          "output": "0",
+          "explanation": "The first element is greater than its only neighbor."
+        }
+      ],
+      "hints": [
+        "Compare the midpoint with its right neighbor.",
+        "If the slope rises to the right, a peak must exist on that side; otherwise one exists on the left."
+      ],
+      "editorial": "Maintain [low,high]. If A[mid]<A[mid+1], move low=mid+1 because the rising slope guarantees a peak at or to the right. Otherwise move high=mid because a peak exists at mid or to the left. The no-equal-adjacent condition ensures a strict direction. At convergence, the selected index is a peak even if the array contains multiple peaks. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}System.out.println(l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]<a[m+1]:l=m+1\n else:r=m\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<a[m+1])l=m+1;else r=m;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "peak-search",
+        "arbitrary-array",
+        "slope-invariant",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1 3 2 5 4 1",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n9 7 5 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n6 1 5 2 4 3",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "local-extremum-search",
+          "logarithmic-existence-proof"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Extends the bitonic peak idea to arbitrary arrays with adjacent-distinct values, where multiple peaks may exist."
+      }
+    },
+    {
+      "id": "CDA-BS-0030",
+      "slug": "integer-pth-root-floor",
+      "title": "Compute the Floor of the P-th Root",
+      "topic": "binary-search",
+      "difficulty": "HARD",
+      "statement": "Given non-negative integer x and positive integer p, return the greatest integer r such that r^p <= x. The result is the floor of the real p-th root.",
+      "input": "Read x p on one line.",
+      "output": "Print floor(x^(1/p)).",
+      "constraints": [
+        "0 <= x <= 10^18",
+        "1 <= p <= 60"
+      ],
+      "examples": [
+        {
+          "input": "1000 3",
+          "output": "10",
+          "explanation": "10 cubed equals 1000."
+        },
+        {
+          "input": "80 2",
+          "output": "8",
+          "explanation": "8 squared is 64 and 9 squared is 81."
+        }
+      ],
+      "hints": [
+        "The predicate r^p<=x changes from true to false only once.",
+        "Stop multiplying as soon as the partial product exceeds x."
+      ],
+      "editorial": "Binary-search r in [0,10^9] for p>=2; for p=1, the answer is x. Evaluate r^p<=x with a guarded multiplication loop: before multiplying product by r, check whether product>x/r. This avoids overflow and also allows early rejection. Save feasible midpoints and search right to maximize r. O(p log x) time and O(1) space.",
+      "complexity": {
+        "time": "O(p log x)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* maintain the value-search or partition invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* maintain the value-search or partition invariant */ }",
+        "javascript": "function solve() { /* maintain the value-search or partition invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean ok(long a,int p,long x){long v=1;for(int i=0;i<p;i++){if(a!=0&&v>x/a)return false;v*=a;}return true;}public static void main(String[]z){Scanner s=new Scanner(System.in);long x=s.nextLong();int p=s.nextInt();if(p==1){System.out.println(x);return;}long l=0,r=1000000000L,b=0;while(l<=r){long m=l+(r-l)/2;if(ok(m,p,x)){b=m;l=m+1;}else r=m-1;}System.out.println(b);}}",
+        "python": "x,p=map(int,input().split())\ndef ok(a):\n v=1\n for _ in range(p):\n  v*=a\n  if v>x:return False\n return True\nif p==1:print(x)\nelse:\n l=0;r=10**9;b=0\n while l<=r:\n  m=l+(r-l)//2\n  if ok(m):b=m;l=m+1\n  else:r=m-1\n print(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool ok(long long a,int p,long long x){long long v=1;for(int i=0;i<p;i++){if(a&&v>x/a)return false;v*=a;}return true;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);long long x;int p;if(!(cin>>x>>p))return 0;if(p==1){cout<<x<<'\\n';return 0;}long long l=0,r=1000000000LL,b=0;while(l<=r){long long m=l+(r-l)/2;if(ok(m,p,x))b=m,l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const [xs,ps]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const x=BigInt(xs),p=Number(ps);function ok(a){let v=1n;for(let i=0;i<p;i++){v*=a;if(v>x)return false;}return true;}if(p===1)console.log(x.toString());else{let l=0n,r=1000000000n,b=0n;while(l<=r){let m=l+(r-l)/2n;if(ok(m)){b=m;l=m+1n;}else r=m-1n;}console.log(b.toString());}"
+      },
+      "tags": [
+        "binary-search",
+        "integer-root",
+        "power-predicate",
+        "overflow-safe",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1000 3",
+          "output": "10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "80 2",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 7",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "999999999999999999 2",
+          "output": "999999999"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "37 1",
+          "output": "37"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotone-predicate",
+          "guarded-multiplication"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Generalizes square and cube root to a configurable exponent with safe monotone predicate evaluation."
+      }
+    }
+  ]
+}

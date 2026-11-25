@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-trees-binary-trees-0001",
+  "title": "Codivara Original DSA Questions — Trees and Binary Trees Batch 001 (Traversal and Fundamental Properties)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored tree questions, examples, editorials, reference-code snippets and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "trees-and-binary-trees",
+    "targetInPolicy": 90,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-TB-0001",
+      "slug": "preorder-tree-traversal",
+      "title": "Preorder Traversal of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Given a binary tree, return its preorder traversal: visit the current node, then its left subtree, then its right subtree.",
+      "input": "A level-order serialization: first n, then n tokens; # denotes a missing child. Trailing null slots may be omitted.",
+      "output": "Print node values in preorder, separated by spaces; an empty tree produces an empty line.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "1 2 4 5 3 6 7",
+          "explanation": "Visit the root before either subtree."
+        },
+        {
+          "input": "5\n8 3 10 1 6",
+          "output": "8 3 1 6 10",
+          "explanation": "A missing right child of node 3 does not change preorder."
+        }
+      ],
+      "hints": [
+        "Visit the node before recursively visiting left and right.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Preorder is node-left-right. If the current node is null, return. Otherwise append its value, recurse into the left child, then the right child.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static void walk(Node n,List<Integer> out){if(n==null)return;out.add(n.val);walk(n.left,out);walk(n.right,out);}",
+        "python": "def walk(n,out):\n if n:\n  out.append(n.val);walk(n.left,out);walk(n.right,out)",
+        "cpp": "void walk(Node*n,vector<int>&o){if(!n)return;o.push_back(n->val);walk(n->left,o);walk(n->right,o);}",
+        "javascript": "function walk(n,o){if(!n)return;o.push(n.val);walk(n.left,o);walk(n.right,o)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "1 2 4 5 3 6 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 3 10 1 6",
+          "output": "8 3 1 6 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n42",
+          "output": "42"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "tree",
+        "preorder",
+        "depth-first-traversal"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "preorder",
+          "depth-first-traversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0002",
+      "slug": "inorder-tree-traversal",
+      "title": "Inorder Traversal of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Given a binary tree, return its inorder traversal: visit the left subtree, then the current node, then the right subtree. The tree is not assumed to be a search tree.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print inorder values separated by spaces; print an empty line for an empty tree.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 5 1 6 3 7",
+          "explanation": "Inorder places each node between its left and right subtrees."
+        },
+        {
+          "input": "5\n8 3 10 1 6",
+          "output": "1 3 6 8 10",
+          "explanation": "This particular tree happens to produce sorted order, but arbitrary trees need not."
+        }
+      ],
+      "hints": [
+        "Recurse left, append the node, then recurse right.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "For every non-null node, recursively process its left subtree, append the node's value, and process the right subtree. The traversal visits every node exactly once. Sorted output is guaranteed only when the input also satisfies the BST ordering invariant.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static void walk(Node n,List<Integer>o){if(n==null)return;walk(n.left,o);o.add(n.val);walk(n.right,o);}",
+        "python": "def walk(n,o):\n if n:walk(n.left,o);o.append(n.val);walk(n.right,o)",
+        "cpp": "void walk(Node*n,vector<int>&o){if(!n)return;walk(n->left,o);o.push_back(n->val);walk(n->right,o);}",
+        "javascript": "function walk(n,o){if(!n)return;walk(n.left,o);o.push(n.val);walk(n.right,o)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 5 1 6 3 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 3 10 1 6",
+          "output": "1 3 6 8 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-4",
+          "output": "-4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 1 3",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "tree",
+        "inorder",
+        "depth-first-traversal"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "inorder",
+          "depth-first-traversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0003",
+      "slug": "postorder-tree-traversal",
+      "title": "Postorder Traversal of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Given a binary tree, return its postorder traversal: visit the left subtree, then the right subtree, then the current node.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print postorder values separated by spaces; the empty tree produces an empty line.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 5 2 6 7 3 1",
+          "explanation": "The root is emitted after both subtrees."
+        },
+        {
+          "input": "5\n8 3 10 1 6",
+          "output": "1 6 3 10 8",
+          "explanation": "The root is the final value in postorder."
+        }
+      ],
+      "hints": [
+        "Append the node only after both child traversals finish.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Postorder is left-right-node. Recursively process both children before appending the current value. This ordering is useful when a parent result depends on completed child results.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static void walk(Node n,List<Integer>o){if(n==null)return;walk(n.left,o);walk(n.right,o);o.add(n.val);}",
+        "python": "def walk(n,o):\n if n:walk(n.left,o);walk(n.right,o);o.append(n.val)",
+        "cpp": "void walk(Node*n,vector<int>&o){if(!n)return;walk(n->left,o);walk(n->right,o);o.push_back(n->val);}",
+        "javascript": "function walk(n,o){if(!n)return;walk(n.left,o);walk(n.right,o);o.push(n.val)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 5 2 6 7 3 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 3 10 1 6",
+          "output": "1 6 3 10 8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 1 3",
+          "output": "1 3 2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "postorder",
+        "depth-first-traversal"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "postorder",
+          "depth-first-traversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0004",
+      "slug": "count-binary-tree-nodes",
+      "title": "Count All Nodes in a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Count every non-null node in a binary tree. Nodes with equal values are still separate nodes.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print the number of non-null nodes.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "7",
+          "explanation": "A complete seven-node tree contains seven nodes."
+        },
+        {
+          "input": "5\n4 2 6 # 3",
+          "output": "4",
+          "explanation": "The null marker is not a node."
+        }
+      ],
+      "hints": [
+        "A null subtree contributes zero; a node contributes one plus both child counts.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Use the recurrence count(null)=0 and count(node)=1+count(left)+count(right). Every real node contributes exactly one, and null serialization markers do not contribute.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n){return n==null?0:1+solve(n.left)+solve(n.right);}",
+        "python": "def solve(n):return 0 if n is None else 1+solve(n.left)+solve(n.right)",
+        "cpp": "int solve(Node*n){return n?1+solve(n->left)+solve(n->right):0;}",
+        "javascript": "function solve(n){return n?1+solve(n.left)+solve(n.right):0}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n4 2 6 # 3",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n1 2 3 # # 6 7",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "tree",
+        "node-count",
+        "recursion"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "node-count",
+          "recursion"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0005",
+      "slug": "sum-binary-tree-values",
+      "title": "Sum the Values of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Compute the sum of all node values in a binary tree. The sum may be negative; an empty tree has sum zero.",
+      "input": "A level-order serialization with integer values and # null markers.",
+      "output": "Print the sum using signed 64-bit arithmetic.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "28",
+          "explanation": "All seven values contribute once."
+        },
+        {
+          "input": "5\n-4 2 -6 # 3",
+          "output": "-5",
+          "explanation": "Negative and positive values are both included."
+        }
+      ],
+      "hints": [
+        "Add the current value to the sums returned by both children.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Return zero for a null child. For a real node, return its value plus the left and right subtree sums. Use a 64-bit accumulator because many node values may contribute.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long solve(Node n){return n==null?0L:(long)n.val+solve(n.left)+solve(n.right);}",
+        "python": "def solve(n):return 0 if n is None else n.val+solve(n.left)+solve(n.right)",
+        "cpp": "long long solve(Node*n){return n?1LL*n->val+solve(n->left)+solve(n->right):0LL;}",
+        "javascript": "function solve(n){return n?BigInt(n.val)+solve(n.left)+solve(n.right):0n}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "28"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-4 2 -6 # 3",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-99",
+          "output": "-99"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n0 0 0",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "tree",
+        "subtree-aggregation",
+        "sum"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "subtree-aggregation",
+          "sum"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0006",
+      "slug": "maximum-binary-tree-value",
+      "title": "Find the Maximum Value in a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Find the maximum integer stored in a non-empty binary tree. Do not assume the tree is a binary search tree.",
+      "input": "A level-order serialization with n tokens and # null markers. The tree is guaranteed non-empty.",
+      "output": "Print the largest node value.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n4 9 2 -3 5 8 1",
+          "output": "9",
+          "explanation": "The largest value may be below the root."
+        },
+        {
+          "input": "3\n-8 -2 -11",
+          "output": "-2",
+          "explanation": "All values may be negative."
+        }
+      ],
+      "hints": [
+        "Take the maximum of the node value and the two subtree maxima.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "For a non-null node, compute the maximum in each child subtree and combine them with the current value. The non-empty guarantee means a node always supplies a valid candidate.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n){if(n==null)return Integer.MIN_VALUE;return Math.max(n.val,Math.max(solve(n.left),solve(n.right)));}",
+        "python": "def solve(n):\n if n is None:return float('-inf')\n return max(n.val,solve(n.left),solve(n.right))",
+        "cpp": "int solve(Node*n){if(!n)return INT_MIN;return max(n->val,max(solve(n->left),solve(n->right)));}",
+        "javascript": "function solve(n){if(!n)return -Infinity;return Math.max(n.val,solve(n.left),solve(n.right))}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n4 9 2 -3 5 8 1",
+          "output": "9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n-8 -2 -11",
+          "output": "-2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-100",
+          "output": "-100"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n7 7 7 7 7",
+          "output": "7"
+        }
+      ],
+      "tags": [
+        "tree",
+        "tree-maximum",
+        "recursion"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "tree-maximum",
+          "recursion"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0007",
+      "slug": "count-leaf-nodes",
+      "title": "Count the Leaf Nodes",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Count the leaves of a binary tree. A leaf is a non-null node with neither a left nor a right child.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print the number of leaves.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4",
+          "explanation": "The four bottom nodes are leaves."
+        },
+        {
+          "input": "5\n8 3 10 1 6",
+          "output": "3",
+          "explanation": "Nodes 1, 6 and 10 are leaves."
+        }
+      ],
+      "hints": [
+        "A node is a leaf exactly when both child references are null.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Return zero for null. Return one when both children are absent. Otherwise sum the leaf counts of the left and right subtrees.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n){if(n==null)return 0;if(n.left==null&&n.right==null)return 1;return solve(n.left)+solve(n.right);}",
+        "python": "def solve(n):\n if n is None:return 0\n if n.left is None and n.right is None:return 1\n return solve(n.left)+solve(n.right)",
+        "cpp": "int solve(Node*n){if(!n)return 0;if(!n->left&&!n->right)return 1;return solve(n->left)+solve(n->right);}",
+        "javascript": "function solve(n){if(!n)return 0;if(!n.left&&!n.right)return 1;return solve(n.left)+solve(n.right)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 3 10 1 6",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n17",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 #",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "leaf-count",
+        "tree-properties"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "leaf-count",
+          "tree-properties"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0008",
+      "slug": "binary-tree-height-nodes",
+      "title": "Find the Height of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Find the height of a binary tree measured in nodes on the longest root-to-leaf path. The empty tree has height zero.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print the height in nodes.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "3",
+          "explanation": "A root-to-leaf path contains three nodes."
+        },
+        {
+          "input": "5\n1 2 # 3 #",
+          "output": "3",
+          "explanation": "A skewed tree has height equal to its node count."
+        }
+      ],
+      "hints": [
+        "Height is one plus the larger child height, with empty height zero.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "Define height(null)=0. For a node, return 1+max(height(left),height(right)). The result counts nodes rather than edges. Iterative traversal may be preferable for extremely skewed trees to avoid recursion-stack limits.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n){return n==null?0:1+Math.max(solve(n.left),solve(n.right));}",
+        "python": "def solve(n):return 0 if n is None else 1+max(solve(n.left),solve(n.right))",
+        "cpp": "int solve(Node*n){return n?1+max(solve(n->left),solve(n->right)):0;}",
+        "javascript": "function solve(n){return n?1+Math.max(solve(n.left),solve(n.right)):0}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 # 3 #",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 # 2",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "height",
+        "tree-recursion"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "height",
+          "tree-recursion"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0009",
+      "slug": "count-nodes-with-one-child",
+      "title": "Count Nodes with Exactly One Child",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Count nodes that have exactly one non-null child. Nodes with zero or two children do not qualify.",
+      "input": "A level-order serialization with n tokens and # null markers.",
+      "output": "Print the number of nodes with exactly one child.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 # # 7",
+          "output": "2",
+          "explanation": "Nodes 2 and 3 each have exactly one child."
+        },
+        {
+          "input": "5\n1 2 # 3 #",
+          "output": "2",
+          "explanation": "Both non-leaf nodes in the chain have one child."
+        }
+      ],
+      "hints": [
+        "XOR of the child-presence checks is true exactly when one child exists.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "For each node, add one when exactly one of left and right is non-null, then recursively count both subtrees. The predicate is `(left is null) != (right is null)`.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n){if(n==null)return 0;int here=(n.left==null)^(n.right==null)?1:0;return here+solve(n.left)+solve(n.right);}",
+        "python": "def solve(n):\n if n is None:return 0\n return int((n.left is None) != (n.right is None))+solve(n.left)+solve(n.right)",
+        "cpp": "int solve(Node*n){if(!n)return 0;return ((!n->left)!=( !n->right))+solve(n->left)+solve(n->right);}",
+        "javascript": "function solve(n){if(!n)return 0;return Number((!n.left)!==(!n.right))+solve(n.left)+solve(n.right)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 # # 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 # 3 #",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "tree",
+        "child-count",
+        "tree-properties"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "child-count",
+          "tree-properties"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    },
+    {
+      "id": "CDA-TB-0010",
+      "slug": "search-value-binary-tree",
+      "title": "Search for a Value in a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "EASY",
+      "statement": "Determine whether a target integer occurs anywhere in a binary tree. No ordering property may be assumed.",
+      "input": "A level-order tree serialization, followed by target integer x on the next line.",
+      "output": "Print YES if any node equals x; otherwise print NO.",
+      "constraints": [
+        "0 <= number of non-null nodes <= 100000.",
+        "Serialization contains n tokens including # markers; all node values are signed 32-bit integers.",
+        "The input serialization describes a valid binary tree."
+      ],
+      "examples": [
+        {
+          "input": "7\n8 3 10 1 6 9 14\n6",
+          "output": "YES",
+          "explanation": "The target occurs in the left subtree."
+        },
+        {
+          "input": "3\n8 3 10\n5",
+          "output": "NO",
+          "explanation": "The target is absent and the tree is not ordered for this task."
+        }
+      ],
+      "hints": [
+        "Check the current node, then search the left or right subtree.",
+        "Handle the empty tree explicitly and visit each real node at most once."
+      ],
+      "editorial": "A binary tree has no general key ordering. Check the current node and recursively search both children until a match is found. Short-circuit when a match is found.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) auxiliary recursion"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static boolean solve(Node n,int x){return n!=null&&(n.val==x||solve(n.left,x)||solve(n.right,x));}",
+        "python": "def solve(n,x):return n is not None and (n.val==x or solve(n.left,x) or solve(n.right,x))",
+        "cpp": "bool solve(Node*n,int x){return n&&(n->val==x||solve(n->left,x)||solve(n->right,x));}",
+        "javascript": "function solve(n,x){return !!n&&(n.val===x||solve(n.left,x)||solve(n.right,x))}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n8 3 10 1 6 9 14\n6",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n8 3 10\n5",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#\n2",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-4\n-4",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 5\n9",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "tree",
+        "tree-search",
+        "dfs"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "tree-search",
+          "dfs"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes the binary-tree traversal and structural-property foundations before multi-step tree patterns."
+      }
+    }
+  ]
+}

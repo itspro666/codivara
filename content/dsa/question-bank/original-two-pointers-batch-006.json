@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0006",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 006",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 2,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0021",
+      "slug": "count-triplets-exact-target-sum",
+      "title": "Count Triplets With an Exact Target Sum",
+      "topic": "two-pointers",
+      "difficulty": "HARD",
+      "statement": "Given an integer array and target K, count index triplets i<j<k whose values sum exactly to K. Different index triplets are counted separately even when their values are equal.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of qualifying index triplets.",
+      "constraints": [
+        "0 <= n <= 5000",
+        "-10^9 <= A[i],K <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "5 0\n-1 0 1 2 -1",
+          "output": "2",
+          "explanation": "The index triplets with values (-1,0,1) and (-1,-1,2) are counted."
+        },
+        {
+          "input": "4 6\n1 1 2 3",
+          "output": "2",
+          "explanation": "Each of the two positions containing 1 can be paired with 2 and 3."
+        }
+      ],
+      "hints": [
+        "Sort and fix the first index. On a matching pair sum, count duplicate runs on both ends as a product, or choose two positions from one run.",
+        "Use sorted order to justify every pointer elimination and define how duplicate positions are counted."
+      ],
+      "editorial": "Sort A. For each i, set l=i+1,r=n-1. Move l or r according to the sum. On equality, if A[l]==A[r], all values between are equal and contribute C(r-l+1,2). Otherwise count the run length at l and at r and add their product. Then move beyond both runs. This counts index combinations, not unique value triples. O(n²) time.",
+      "complexity": {
+        "time": "O(n²)",
+        "space": "O(1) auxiliary excluding sorting"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();Arrays.sort(a);long ans=0;for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){long sum=a[i]+a[l]+a[r];if(sum<k)l++;else if(sum>k)r--;else if(a[l]==a[r]){long c=r-l+1;ans+=c*(c-1)/2;break;}else{long x=a[l],y=a[r],c1=0,c2=0;while(l<r&&a[l]==x){c1++;l++;}while(l<r&&a[r]==y){c2++;r--;}ans+=c1*c2;}}}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=sorted(map(int,input().split()));ans=0\nfor i in range(n-2):\n l,r=i+1,n-1\n while l<r:\n  s=a[i]+a[l]+a[r]\n  if s<k:l+=1\n  elif s>k:r-=1\n  elif a[l]==a[r]:\n   c=r-l+1;ans+=c*(c-1)//2;break\n  else:\n   x,y=a[l],a[r];c1=c2=0\n   while l<r and a[l]==x:c1+=1;l+=1\n   while l<r and a[r]==y:c2+=1;r-=1\n   ans+=c1*c2\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;sort(a.begin(),a.end());long long ans=0;for(int i=0;i<n-2;i++){int l=i+1,r=n-1;while(l<r){long long v=a[i]+a[l]+a[r];if(v<k)l++;else if(v>k)r--;else if(a[l]==a[r]){long long c=r-l+1;ans+=c*(c-1)/2;break;}else{long long x=a[l],y=a[r],c1=0,c2=0;while(l<r&&a[l]==x)c1++,l++;while(l<r&&a[r]==y)c2++,r--;ans+=c1*c2;}}}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]),k=t[1],a=t.slice(2,2+n).sort((x,y)=>x<y?-1:x>y?1:0);let ans=0n;for(let i=0;i<n-2;i++){let l=i+1,r=n-1;while(l<r){const v=a[i]+a[l]+a[r];if(v<k)l++;else if(v>k)r--;else if(a[l]===a[r]){const c=BigInt(r-l+1);ans+=c*(c-1n)/2n;break;}else{const x=a[l],y=a[r];let c1=0n,c2=0n;while(l<r&&a[l]===x){c1++;l++;}while(l<r&&a[r]===y){c2++;r--;}ans+=c1*c2;}}}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n-1 0 1 2 -1",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 6\n1 1 2 3",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 6\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 0\n0 0 0 0",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 100\n1 2 3 4 5",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-sum-count",
+        "duplicate-combinatorics",
+        "index-counting"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-sum-count",
+          "duplicate-combinatorics",
+          "index-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-TP-0009",
+          "CDA-TP-0011"
+        ],
+        "note": "Builds on sorted-array two-pointer search and fixed-prefix enumeration."
+      }
+    },
+    {
+      "id": "CDA-TP-0022",
+      "slug": "target-sum-triplet-three-sorted-arrays",
+      "title": "Find a Target-Sum Triplet Across Three Sorted Arrays",
+      "topic": "two-pointers",
+      "difficulty": "MEDIUM",
+      "statement": "Given three non-decreasing integer arrays A, B, and C and target K, determine whether there is one element from each array whose sum equals K.",
+      "input": "The first line contains n, m, p, and K. The next three lines contain sorted arrays A, B, and C.",
+      "output": "Print YES if such a triplet exists; otherwise print NO.",
+      "constraints": [
+        "0 <= n,m,p <= 2000",
+        "-10^9 <= values,K <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "2 3 3 10\n1 4\n2 3 5\n1 2 4",
+          "output": "YES",
+          "explanation": "The values 4, 2, and 4 sum to ten."
+        },
+        {
+          "input": "2 2 2 0\n1 2\n3 4\n5 6",
+          "output": "NO",
+          "explanation": "All possible sums are positive."
+        }
+      ],
+      "hints": [
+        "Fix one element from A, then use opposite-direction pointers in B and C to search for the remaining sum.",
+        "Use sorted order to justify every pointer elimination and define how duplicate positions are counted."
+      ],
+      "editorial": "For each x in A, set j=0 and k=p-1. Compare x+B[j]+C[k] with target. If too small, increment j; if too large, decrement k; if equal, return YES. The two-pointer scan for each A element is O(m+p), giving O(n(m+p)) total. Constraints keep this direct approach bounded.",
+      "complexity": {
+        "time": "O(n(m+p))",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt(),p=s.nextInt();long t=s.nextLong();long[]a=new long[n],b=new long[m],c=new long[p];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<m;i++)b[i]=s.nextLong();for(int i=0;i<p;i++)c[i]=s.nextLong();for(long x:a){int j=0,k=p-1;while(j<m&&k>=0){long v=x+b[j]+c[k];if(v==t){System.out.println(\"YES\");return;}if(v<t)j++;else k--;}}System.out.println(\"NO\");}}",
+        "python": "import sys\nit=iter(map(int,sys.stdin.buffer.read().split()));n=next(it);m=next(it);p=next(it);target=next(it);a=[next(it) for _ in range(n)];b=[next(it) for _ in range(m)];c=[next(it) for _ in range(p)];ok=False\nfor x in a:\n j=0;k=p-1\n while j<m and k>=0:\n  v=x+b[j]+c[k]\n  if v==target:ok=True;break\n  if v<target:j+=1\n  else:k-=1\n if ok:break\nprint('YES' if ok else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m,p;long long t;if(!(cin>>n>>m>>p>>t))return 0;vector<long long>a(n),b(m),c(p);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;for(auto&x:c)cin>>x;for(long long x:a){int j=0,k=p-1;while(j<m&&k>=0){long long v=x+b[j]+c[k];if(v==t){cout<<\"YES\\n\";return 0;}if(v<t)j++;else k--;}}cout<<\"NO\\n\";}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let q=0,n=t[q++],m=t[q++],p=t[q++],target=t[q++],a=t.slice(q,q+n);q+=n;const b=t.slice(q,q+m);q+=m;const c=t.slice(q,q+p);let ok=false;for(const x of a){let j=0,k=p-1;while(j<m&&k>=0){const v=x+b[j]+c[k];if(v===target){ok=true;break;}if(v<target)j++;else k--;}if(ok)break;}console.log(ok?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 3 10\n1 4\n2 3 5\n1 2 4",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 2 2 0\n1 2\n3 4\n5 6",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1 1 0\n\n0\n0",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1 6\n2\n2\n2",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 2 100\n1 2\n3 4\n5 6",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "three-sorted-arrays",
+        "triplet-search",
+        "fixed-element"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "three-sorted-arrays",
+          "triplet-search",
+          "fixed-element"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-TP-0005",
+          "CDA-TP-0006"
+        ],
+        "note": "Builds on sorted-array two-pointer search and fixed-prefix enumeration."
+      }
+    }
+  ]
+}

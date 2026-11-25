@@ -1,0 +1,571 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-hashing-0008",
+  "title": "Codivara Original DSA Questions — Hashing Batch 008",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "hashing",
+    "targetInPolicy": 50,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 5,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-HSH-0046",
+      "slug": "count-index-pairs-target-xor",
+      "title": "Count Index Pairs With Target XOR",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array of non-negative values and target K, count index pairs i<j whose bitwise XOR equals K.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of qualifying index pairs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "0 <= A[i], K <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "5 6\n4 2 2 6 4",
+          "output": "4",
+          "explanation": "Each of the two occurrences of 2 pairs with each of the two occurrences of 4, giving four pairs."
+        },
+        {
+          "input": "4 0\n7 7 1 1",
+          "output": "2",
+          "explanation": "Equal-valued pairs (7,7) and (1,1) have XOR zero."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies of values already processed or present in the full array, according to the required counting semantics.",
+        "Use a deterministic output rule whenever multiple values qualify."
+      ],
+      "editorial": "Scan left to right with a frequency map of earlier values. For current x, add the frequency of x XOR K, then insert x. Since x XOR K is the unique complement, lookup-before-insert counts only i<j. Expected O(n) time.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),a=0;Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++){long x=s.nextLong();a+=f.getOrDefault(x^k,0L);f.merge(x,1L,Long::sum);}System.out.println(a);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split())) if n else [];f={};ans=0\nfor x in a:ans+=f.get(x^k,0);f[x]=f.get(x,0)+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;long long a=0;for(int i=0;i<n;i++){long long x;cin>>x;a+=f[x^k];++f[x];}cout<<a<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),k=t[1],f=new Map();let a=0n;for(let i=0;i<n;i++){const x=t[i+2];a+=f.get((x^k).toString())||0n;const q=x.toString();f.set(q,(f.get(q)||0n)+1n);}console.log(a.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 6\n4 2 2 6 4",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n7 7 1 1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n1 1 1",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 7\n1 2 4 5",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "prefix-xor",
+        "complement-frequency",
+        "pair-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-xor",
+          "complement-frequency",
+          "pair-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0024"
+        ],
+        "note": "Builds on prior Hashing foundations and extends map/set frequency reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0047",
+      "slug": "count-pairs-sum-divisible-by-k",
+      "title": "Count Index Pairs Whose Sum Is Divisible by K",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and positive K, count index pairs i<j whose sum is divisible by K. Normalize negative remainders into [0,K-1].",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of qualifying index pairs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= K <= 10^9",
+        "-10^9 <= A[i] <= 10^9",
+        "Answer fits signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "5 3\n1 2 3 4 5",
+          "output": "4",
+          "explanation": "Remainder classes 1 and 2 pair to make multiples of three; the two values divisible by three pair with each other only when there are two."
+        },
+        {
+          "input": "4 4\n-1 1 3 5",
+          "output": "4",
+          "explanation": "There are two values with remainder three and two with remainder one, producing four cross-class pairs."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies of values already processed or present in the full array, according to the required counting semantics.",
+        "Use a deterministic output rule whenever multiple values qualify."
+      ],
+      "editorial": "For each normalized remainder r, the required earlier remainder is (K-r)%K. Scan left to right: add the frequency of the complement, then increment r. This handles r=0 and the even-K midpoint automatically. Expected O(n) time.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(min(n,K))"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),a=0;Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++){long x=s.nextLong(),r=((x%k)+k)%k;a+=f.getOrDefault((k-r)%k,0L);f.merge(r,1L,Long::sum);}System.out.println(a);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split())) if n else [];f={};ans=0\nfor x in a:\n r=x%k;ans+=f.get((k-r)%k,0);f[r]=f.get(r,0)+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;long long a=0;for(int i=0;i<n;i++){long long x;cin>>x;long long r=(x%k+k)%k;a+=f[(k-r)%k];++f[r];}cout<<a<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),k=t[1],f=new Map();let a=0n;for(let i=0;i<n;i++){const x=t[i+2],r=((x%k)+k)%k,q=((k-r)%k).toString();a+=f.get(q)||0n;const key=r.toString();f.set(key,(f.get(key)||0n)+1n);}console.log(a.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 2 3 4 5",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n-1 1 3 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 1 1 1",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "remainder-frequency",
+        "complement-counting",
+        "pair-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "remainder-frequency",
+          "complement-counting",
+          "pair-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0033"
+        ],
+        "note": "Builds on prior Hashing foundations and extends map/set frequency reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0048",
+      "slug": "count-values-frequency-exactly-k",
+      "title": "Count Values With Frequency Exactly K",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and positive K, count the distinct values that occur exactly K times.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print the number of distinct values occurring exactly K times.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= K <= 200001"
+      ],
+      "examples": [
+        {
+          "input": "7 2\n1 1 2 2 2 3 3",
+          "output": "2",
+          "explanation": "Values 1 and 3 each occur exactly twice."
+        },
+        {
+          "input": "5 1\n4 4 5 6 6",
+          "output": "1",
+          "explanation": "Only value 5 occurs exactly once."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies of values already processed or present in the full array, according to the required counting semantics.",
+        "Use a deterministic output rule whenever multiple values qualify."
+      ],
+      "editorial": "Build a frequency map and count entries whose frequency equals K. Expected O(n) time and O(u) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1,Integer::sum);int a=0;for(int c:f.values())if(c==k)a++;System.out.println(a);}}",
+        "python": "from collections import Counter\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else [];print(sum(c==k for c in Counter(a).values()))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;f[x]++;}int a=0;for(auto [x,c]:f)a+=c==k;cout<<a<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,k=t[1],f=new Map();for(let i=0;i<n;i++)f.set(t[i+2],(f.get(t[i+2])||0)+1);console.log([...f.values()].filter(c=>c===k).length);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 2\n1 1 2 2 2 3 3",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 1\n4 4 5 6 6",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 1 2 2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1\n7 7 7",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-map",
+        "exact-frequency",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "exact-frequency",
+          "foundation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-HSH-0003"
+        ],
+        "note": "Builds on prior Hashing foundations and extends map/set frequency reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0049",
+      "slug": "count-distinct-values-two-arrays",
+      "title": "Count Distinct Values Across Two Arrays",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given two integer arrays, count the distinct values that appear in at least one of the arrays. A value appearing in both arrays is counted once.",
+      "input": "The first line contains n and m. The next two lines contain n and m integers.",
+      "output": "Print the number of distinct values in the union of the arrays.",
+      "constraints": [
+        "0 <= n,m <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 3\n1 2 2 3\n3 4 4",
+          "output": "4",
+          "explanation": "The union is {1,2,3,4}."
+        },
+        {
+          "input": "0 2\n\n-1 -1",
+          "output": "1",
+          "explanation": "Only -1 is present."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies of values already processed or present in the full array, according to the required counting semantics.",
+        "Use a deterministic output rule whenever multiple values qualify."
+      ],
+      "editorial": "Insert every value from both arrays into one hash set. The set removes duplicates both within and across arrays. Its size is the union cardinality. Expected O(n+m) time.",
+      "complexity": {
+        "time": "O(n+m) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();Set<Long>h=new HashSet<>();for(int i=0;i<n+m;i++)h.add(s.nextLong());System.out.println(h.size());}}",
+        "python": "n,m=map(int,input().split());a=list(map(int,input().split())) if n else [];b=list(map(int,input().split())) if m else [];print(len(set(a)|set(b)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_set<long long>h;for(int i=0;i<n+m;i++){long long x;cin>>x;h.insert(x);}cout<<h.size()<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,m=t[1]||0,h=new Set(t.slice(2,2+n+m));console.log(h.size);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n1 2 2 3\n3 4 4",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0 2\n\n-1 -1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n1 1 2\n2 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n-1 -1\n0 0",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "set-union",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "set-union",
+          "foundation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-HSH-0001"
+        ],
+        "note": "Builds on prior Hashing foundations and extends map/set frequency reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0050",
+      "slug": "list-values-occurring-exactly-k-times",
+      "title": "List Values Occurring Exactly K Times",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and positive K, list all distinct values that occur exactly K times, in ascending numeric order. Print NONE if no value qualifies.",
+      "input": "n and K, followed by n integers.",
+      "output": "Print qualifying values in ascending order separated by spaces, or NONE.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= K <= 200001",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 2\n1 1 2 2 2 3 3",
+          "output": "1 3",
+          "explanation": "Values 1 and 3 occur exactly twice and are printed in ascending order."
+        },
+        {
+          "input": "4 3\n5 5 6 7",
+          "output": "NONE",
+          "explanation": "No value occurs exactly three times."
+        }
+      ],
+      "hints": [
+        "Maintain frequencies of values already processed or present in the full array, according to the required counting semantics.",
+        "Use a deterministic output rule whenever multiple values qualify."
+      ],
+      "editorial": "Count frequencies in a map. Collect keys whose frequency equals K, sort them numerically, and print them. Sorting is required because hash-map iteration order is not defined. Expected O(n+u log u) time.",
+      "complexity": {
+        "time": "O(n+u log u)",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1,Integer::sum);List<Long>r=new ArrayList<>();for(var e:f.entrySet())if(e.getValue()==k)r.add(e.getKey());Collections.sort(r);if(r.isEmpty())System.out.println(\"NONE\");else for(int i=0;i<r.size();i++)System.out.print((i>0?\" \":\"\")+r.get(i));}}",
+        "python": "from collections import Counter\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else [];r=sorted(x for x,c in Counter(a).items() if c==k);print(*(r if r else ['NONE']))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;f[x]++;}vector<long long>r;for(auto [x,c]:f)if(c==k)r.push_back(x);sort(r.begin(),r.end());if(r.empty())cout<<\"NONE\";else for(int i=0;i<(int)r.size();i++)cout<<(i?\" \":\"\")<<r[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,k=t[1],f=new Map();for(let i=0;i<n;i++)f.set(t[i+2],(f.get(t[i+2])||0)+1);const r=[...f].filter(([x,c])=>c===k).map(([x])=>x).sort((a,b)=>a-b);console.log(r.length?r.join(' '):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 2\n1 1 2 2 2 3 3",
+          "output": "1 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 3\n5 5 6 7",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 1 2 2",
+          "output": "1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n3 2 3 4 4",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-map",
+        "sorted-reporting",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "sorted-reporting",
+          "foundation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-HSH-0003",
+          "CDA-HSH-0011"
+        ],
+        "note": "Builds on prior Hashing foundations and extends map/set frequency reasoning."
+      }
+    }
+  ]
+}

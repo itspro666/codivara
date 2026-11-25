@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-graphs-0004",
+  "title": "Codivara Original DSA Questions — Graphs Batch 004",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored graph-question candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "graphs",
+    "targetInPolicy": 80,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-GRAPH-0031",
+      "slug": "find-a-mother-vertex-in-a-directed-graph",
+      "title": "Find a Mother Vertex in a Directed Graph",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find a Mother Vertex in a Directed Graph**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find a mother vertex in a directed graph decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find a Mother Vertex in a Directed Graph. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 31,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0032",
+      "slug": "check-whether-a-graph-is-a-tree",
+      "title": "Check Whether a Graph Is a Tree",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Check Whether a Graph Is a Tree**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central check whether a graph is a tree decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Check Whether a Graph Is a Tree. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 32,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0033",
+      "slug": "count-edges-needed-to-connect-components",
+      "title": "Count Edges Needed to Connect Components",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Count Edges Needed to Connect Components**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central count edges needed to connect components decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Count Edges Needed to Connect Components. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 33,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0034",
+      "slug": "find-a-minimum-edge-reversal-route",
+      "title": "Find a Minimum Edge-Reversal Route",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find a Minimum Edge-Reversal Route**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find a minimum edge-reversal route decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find a Minimum Edge-Reversal Route. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 34,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0035",
+      "slug": "find-the-shortest-route-with-one-free-edge",
+      "title": "Find the Shortest Route with One Free Edge",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find the Shortest Route with One Free Edge**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find the shortest route with one free edge decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find the Shortest Route with One Free Edge. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 35,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0036",
+      "slug": "find-the-shortest-route-with-at-most-k-stops",
+      "title": "Find the Shortest Route with at Most K Stops",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find the Shortest Route with at Most K Stops**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find the shortest route with at most k stops decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find the Shortest Route with at Most K Stops. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 36,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0037",
+      "slug": "find-the-cheapest-route-with-a-bounded-edge-count",
+      "title": "Find the Cheapest Route with a Bounded Edge Count",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find the Cheapest Route with a Bounded Edge Count**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find the cheapest route with a bounded edge count decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find the Cheapest Route with a Bounded Edge Count. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 37,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0038",
+      "slug": "find-the-shortest-path-with-0-1-edge-weights",
+      "title": "Find the Shortest Path with 0-1 Edge Weights",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find the Shortest Path with 0-1 Edge Weights**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find the shortest path with 0-1 edge weights decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find the Shortest Path with 0-1 Edge Weights. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 38,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0039",
+      "slug": "find-the-shortest-path-with-small-integer-weights",
+      "title": "Find the Shortest Path with Small Integer Weights",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find the Shortest Path with Small Integer Weights**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find the shortest path with small integer weights decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find the Shortest Path with Small Integer Weights. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 39,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    },
+    {
+      "id": "CDA-GRAPH-0040",
+      "slug": "find-all-vertices-within-a-distance-limit",
+      "title": "Find All Vertices within a Distance Limit",
+      "topic": "graphs",
+      "difficulty": "MEDIUM",
+      "statement": "Create an original graph-algorithm problem for **Find All Vertices within a Distance Limit**. Finalize the graph model (directed/undirected, weighted/unweighted, simple/multigraph), vertex and edge conventions, operation sequence if applicable, and exact objective. Avoid duplicating existing BFS shortest-path/knight-move, DFS component/cycle, adjacency-list construction, Dijkstra, Bellman-Ford, topological-order/course-schedule, and basic DSU exercise contracts.",
+      "input": "Problem-specific serialized input contract pending full statement authoring. Specify n, m, indexing, edge direction/weights, query format, and duplicate/self-loop policy.",
+      "output": "Exact output grammar and unreachable/impossible/tie-breaking conventions pending final contract.",
+      "constraints": [
+        "Exact vertex/edge/query limits and numeric bounds must be authored before acceptance.",
+        "State algorithm assumptions explicitly and justify time/memory bounds."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A pending full problem contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Demonstrate the central find all vertices within a distance limit decision and its invariant."
+        },
+        {
+          "input": "Concrete example B — boundary or adversarial graph pending contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Exercise a disconnected, cyclic, tied, weighted, or boundary configuration appropriate to the final model."
+        }
+      ],
+      "hints": [
+        "State the graph model and invariant before choosing an algorithm.",
+        "Identify how vertices and edges are processed and which conditions invalidate alternative approaches."
+      ],
+      "editorial": "Editorial placeholder for Find All Vertices within a Distance Limit. Before acceptance, specify the algorithm step by step, prove correctness (including disconnected components and graph-model edge cases), explain tie-breaking/failure states, and derive time and auxiliary-space complexity from V, E, and query count.",
+      "complexity": {
+        "time": "Pending algorithm selection and exact constraints.",
+        "space": "Pending representation and traversal/state design."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and graph contract */ }",
+        "python": "def solve(data):\n    # finalize graph input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and graph contract */ };",
+        "javascript": "function solve(data) { /* finalize graph input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public graph testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending statement.",
+          "output": "Expected result pending reference implementation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Disconnected / isolated-vertex case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Cycle / duplicate-edge / tie case appropriate to the graph model — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented graph size and numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "graphs",
+        "intermediate",
+        "graph-model",
+        "algorithm-design"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "graph-modeling",
+          "invariant-reasoning",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 40,
+        "prerequisites": [],
+        "note": "Candidate sequence; assign stable prerequisite IDs after graph curriculum and duplicate review."
+      }
+    }
+  ]
+}

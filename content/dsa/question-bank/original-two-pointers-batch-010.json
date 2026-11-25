@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-two-pointers-0010",
+  "title": "Codivara Original DSA Questions — Two Pointers Batch 010",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "two-pointers",
+    "targetInPolicy": 40,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 2,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-TP-0031",
+      "slug": "reverse-word-order-two-pointers",
+      "title": "Reverse the Order of Words in a Sentence",
+      "topic": "two-pointers",
+      "difficulty": "EASY",
+      "statement": "Given a sentence whose words are separated by exactly one space with no leading or trailing spaces, reverse the order of the words. Keep each word's characters unchanged.",
+      "input": "One line containing the sentence. The line may contain one word.",
+      "output": "Print the words in reverse order, separated by one space.",
+      "constraints": [
+        "1 <= sentence length <= 200000",
+        "Words contain printable non-space ASCII characters."
+      ],
+      "examples": [
+        {
+          "input": "codivara makes practice better",
+          "output": "better practice makes codivara",
+          "explanation": "The word order is reversed while each word remains unchanged."
+        },
+        {
+          "input": "hello",
+          "output": "hello",
+          "explanation": "A one-word sentence is unchanged."
+        }
+      ],
+      "hints": [
+        "Reverse the entire character sequence, then reverse each individual word to restore its internal character order.",
+        "Use half-open or inclusive segment bounds consistently to avoid reversing a space or skipping a character."
+      ],
+      "editorial": "Convert the sentence to a mutable character array. Reverse the whole array using inward pointers. Then scan word boundaries; for each maximal non-space segment, reverse that segment with two pointers. Reversing twice restores every word while leaving the words in reverse order. O(n) time and O(n) mutable storage for immutable string inputs.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for mutable output"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void rev(char[]a,int l,int r){while(l<r){char t=a[l];a[l++]=a[r];a[r--]=t;}}public static void main(String[]z){Scanner s=new Scanner(System.in);String line=s.nextLine();char[]a=line.toCharArray();rev(a,0,a.length-1);int i=0;while(i<a.length){if(a[i]==' '){i++;continue;}int j=i;while(j<a.length&&a[j]!=' ')j++;rev(a,i,j-1);i=j;}System.out.println(new String(a));}}",
+        "python": "s=input();a=list(s[::-1]);i=0\nwhile i<len(a):\n if a[i]==' ':i+=1;continue\n j=i\n while j<len(a) and a[j]!=' ':j+=1\n a[i:j]=reversed(a[i:j]);i=j\nprint(''.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);reverse(s.begin(),s.end());int i=0;while(i<(int)s.size()){if(s[i]==' '){i++;continue;}int j=i;while(j<(int)s.size()&&s[j]!=' ')j++;reverse(s.begin()+i,s.begin()+j);i=j;}cout<<s<<'\\n';}",
+        "javascript": "const fs=require('fs'),s=fs.readFileSync(0,'utf8').replace(/\\r?\\n$/,'');let a=[...s].reverse(),i=0;while(i<a.length){if(a[i]===' '){i++;continue;}let j=i;while(j<a.length&&a[j]!==' ')j++;for(let l=i,r=j-1;l<r;l++,r--)[a[l],a[r]]=[a[r],a[l]];i=j;}console.log(a.join(''));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "codivara makes practice better",
+          "output": "better practice makes codivara"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "hello",
+          "output": "hello"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "two pointers",
+          "output": "pointers two"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a b c d",
+          "output": "d c b a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "learn code daily",
+          "output": "daily code learn"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "string-reversal",
+        "word-order",
+        "in-place-transformation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-reversal",
+          "word-order",
+          "in-place-transformation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-TP-0001"
+        ],
+        "note": "Introduces word-boundary scanning and segment reversal before more complex string pointer patterns."
+      }
+    },
+    {
+      "id": "CDA-TP-0032",
+      "slug": "reverse-each-word-two-pointers",
+      "title": "Reverse Characters Within Every Word",
+      "topic": "two-pointers",
+      "difficulty": "EASY",
+      "statement": "Given a sentence whose words are separated by exactly one space with no leading or trailing spaces, reverse the characters inside each word while preserving the order of the words.",
+      "input": "One line containing the sentence.",
+      "output": "Print the sentence with each word reversed and word order unchanged.",
+      "constraints": [
+        "1 <= sentence length <= 200000",
+        "Words contain printable non-space ASCII characters."
+      ],
+      "examples": [
+        {
+          "input": "two pointers are useful",
+          "output": "owt sretniop era lufesu",
+          "explanation": "Each word is reversed independently."
+        },
+        {
+          "input": "a",
+          "output": "a",
+          "explanation": "A one-character word remains unchanged."
+        }
+      ],
+      "hints": [
+        "Find each word's start and end positions, then reverse only that character range.",
+        "Use half-open or inclusive segment bounds consistently to avoid reversing a space or skipping a character."
+      ],
+      "editorial": "Scan the sentence to identify each maximal non-space range [start,end). Reverse that range with inward pointers, then continue after the word. Spaces are never moved, so word order and separators remain unchanged. O(n) time and O(n) mutable storage for immutable input strings.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for mutable output"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);char[]a=s.nextLine().toCharArray();int i=0;while(i<a.length){if(a[i]==' '){i++;continue;}int j=i;while(j<a.length&&a[j]!=' ')j++;int l=i,r=j-1;while(l<r){char t=a[l];a[l++]=a[r];a[r--]=t;}i=j;}System.out.println(new String(a));}}",
+        "python": "a=list(input());i=0\nwhile i<len(a):\n if a[i]==' ':i+=1;continue\n j=i\n while j<len(a) and a[j]!=' ':j+=1\n a[i:j]=reversed(a[i:j]);i=j\nprint(''.join(a))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){string s;getline(cin,s);int i=0;while(i<(int)s.size()){if(s[i]==' '){i++;continue;}int j=i;while(j<(int)s.size()&&s[j]!=' ')j++;reverse(s.begin()+i,s.begin()+j);i=j;}cout<<s<<'\\n';}",
+        "javascript": "const fs=require('fs'),a=[...fs.readFileSync(0,'utf8').replace(/\\r?\\n$/,'')];let i=0;while(i<a.length){if(a[i]===' '){i++;continue;}let j=i;while(j<a.length&&a[j]!==' ')j++;for(let l=i,r=j-1;l<r;l++,r--)[a[l],a[r]]=[a[r],a[l]];i=j;}console.log(a.join(''));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "two pointers are useful",
+          "output": "owt sretniop era lufesu"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "hello world",
+          "output": "olleh dlrow"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ab cd ef",
+          "output": "ba dc fe"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "reverse every word",
+          "output": "esrever yreve drow"
+        }
+      ],
+      "tags": [
+        "two-pointers",
+        "string-reversal",
+        "word-processing",
+        "same-direction-scan"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "string-reversal",
+          "word-processing",
+          "same-direction-scan"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-TP-0031"
+        ],
+        "note": "Introduces word-boundary scanning and segment reversal before more complex string pointer patterns."
+      }
+    }
+  ]
+}

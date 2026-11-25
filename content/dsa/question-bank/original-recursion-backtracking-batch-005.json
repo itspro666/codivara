@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0005",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 005 (String Search and Parsing)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0041",
+      "slug": "all-palindrome-partitions",
+      "title": "Generate Every Palindromic Partition of a String",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase string s, split it into non-empty contiguous pieces so that every piece is a palindrome. Print every valid partition. Within a partition, separate pieces with `|`. Explore the next piece from shortest to longest.",
+      "input": "A single lowercase string s.",
+      "output": "Print each partition on its own line, using `|` between palindromic pieces, in depth-first order with shorter next pieces tried first. Print NONE if no partition exists.",
+      "constraints": [
+        "1 <= length(s) <= 12"
+      ],
+      "examples": [
+        {
+          "input": "aab",
+          "output": "a|a|b\naa|b",
+          "explanation": "The first branch takes the one-character prefix a; the next takes aa. Every chosen piece is a palindrome."
+        },
+        {
+          "input": "aba",
+          "output": "a|b|a\naba",
+          "explanation": "The whole string is a palindrome, and so is the partition into single characters."
+        }
+      ],
+      "hints": [
+        "At index i, try every possible ending position j.",
+        "Recurse only when s[i..j] is a palindrome."
+      ],
+      "editorial": "DFS state is the first unprocessed index and the current list of pieces. For each end index j in increasing order, test whether s[i..j] is a palindrome. If so, append that piece, recurse from j+1, and remove the piece afterward. At the end of the string, emit the current partition. Every partition has a unique sequence of cut positions, so each is generated once. Worst-case outputs are 2^(n-1); palindrome checks can be O(n) each.",
+      "complexity": {
+        "time": "O(n·2^n) worst case including output",
+        "space": "O(n) path and recursion excluding output"
+      },
+      "starterCode": {
+        "java": "static void partition(String s, int start, List<String> path)",
+        "python": "def partition(s, start, path, out):",
+        "cpp": "void partition(const string& s, int start, vector<string>& path, vector<string>& out)",
+        "javascript": "function partition(s, start, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean pal(String s,int l,int r){while(l<r)if(s.charAt(l++)!=s.charAt(r--))return false;return true;}static void f(String s,int i,List<String>p){if(i==s.length()){System.out.println(String.join(\"|\",p));return;}for(int j=i;j<s.length();j++)if(pal(s,i,j)){p.add(s.substring(i,j+1));f(s,j+1,p);p.remove(p.size()-1);}}public static void main(String[]z){f(new Scanner(System.in).next(),0,new ArrayList<>());}}",
+        "python": "def pal(s,l,r):return s[l:r+1]==s[l:r+1][::-1]\ndef f(s,i,p,out):\n    if i==len(s):out.append('|'.join(p));return\n    for j in range(i,len(s)):\n        if pal(s,i,j):p.append(s[i:j+1]);f(s,j+1,p,out);p.pop()\ns=input().strip();out=[];f(s,0,[],out);print('\\n'.join(out) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool pal(const string&s,int l,int r){while(l<r)if(s[l++]!=s[r--])return false;return true;}void f(const string&s,int i,vector<string>&p,vector<string>&o){if(i==(int)s.size()){string x;for(int j=0;j<(int)p.size();j++){if(j)x+='|';x+=p[j];}o.push_back(x);return;}for(int j=i;j<(int)s.size();j++)if(pal(s,i,j)){p.push_back(s.substr(i,j-i+1));f(s,j+1,p,o);p.pop_back();}}int main(){string s;if(!(cin>>s))return 0;vector<string>p,o;f(s,0,p,o);if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim(),p=[],out=[];function pal(l,r){while(l<r)if(s[l++]!==s[r--])return false;return true;}function f(i){if(i===s.length){out.push(p.join('|'));return;}for(let j=i;j<s.length;j++)if(pal(i,j)){p.push(s.slice(i,j+1));f(j+1);p.pop();}}f(0);console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "aab",
+          "output": "a|a|b\naa|b"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aba",
+          "output": "a|b|a\naba"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abba",
+          "output": "a|b|b|a\na|bb|a\nabba"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc",
+          "output": "a|b|c"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "palindrome-partition"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "palindrome-pruning",
+          "cut-position-search",
+          "path-restoration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0042",
+      "slug": "exact-k-palindrome-partition",
+      "title": "Partition a String into Exactly K Palindromes",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase string s and an integer k, determine whether s can be partitioned into exactly k non-empty contiguous palindromic substrings. If possible, print the first partition found by trying shorter pieces first; otherwise print NO.",
+      "input": "A lowercase string s and an integer k.",
+      "output": "Print YES followed by a line containing the pieces separated by `|`, or print NO.",
+      "constraints": [
+        "1 <= length(s) <= 14",
+        "1 <= k <= length(s)"
+      ],
+      "examples": [
+        {
+          "input": "aab 2",
+          "output": "YES\naa|b",
+          "explanation": "The string can be split into the palindrome aa and the one-character palindrome b."
+        },
+        {
+          "input": "abc 1",
+          "output": "NO",
+          "explanation": "The entire string abc is not a palindrome, so one palindromic piece is impossible."
+        }
+      ],
+      "hints": [
+        "Track how many pieces have been selected.",
+        "Prune when the current piece count is already k before reaching the end, or too few characters remain to make k pieces."
+      ],
+      "editorial": "At index i with p pieces selected, choose a palindromic substring s[i..j]. Recurse from j+1 with p+1. Reject states with p>k or with fewer remaining characters than the number of pieces still required. Accept only when i reaches n and p=k. Trying j in increasing order determines the first partition. The worst-case search is O(2^n), with O(n) recursion/path space.",
+      "complexity": {
+        "time": "O(n·2^n) worst case",
+        "space": "O(n) recursion/path"
+      },
+      "starterCode": {
+        "java": "static boolean solve(String s, int i, int k, List<String> path)",
+        "python": "def solve(s, i, k, path):",
+        "cpp": "bool solve(const string& s, int i, int k, vector<string>& path)",
+        "javascript": "function solve(s, i, k, path)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean pal(String s,int l,int r){while(l<r)if(s.charAt(l++)!=s.charAt(r--))return false;return true;}static boolean f(String s,int i,int k,List<String>p){if(i==s.length())return p.size()==k;if(p.size()>=k||s.length()-i<k-p.size())return false;for(int j=i;j<s.length();j++)if(pal(s,i,j)){p.add(s.substring(i,j+1));if(f(s,j+1,k,p))return true;p.remove(p.size()-1);}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.next();int k=s.nextInt();List<String>p=new ArrayList<>();if(f(x,0,k,p))System.out.println(\"YES\\n\"+String.join(\"|\",p));else System.out.println(\"NO\");}}",
+        "python": "def is_palindrome(s,l,r):\n    while l<r:\n        if s[l]!=s[r]:\n            return False\n        l+=1\n        r-=1\n    return True\ndef solve(s,i,k,path):\n    if i==len(s):\n        return len(path)==k\n    if len(path)>=k or len(s)-i<k-len(path):\n        return False\n    for j in range(i,len(s)):\n        if is_palindrome(s,i,j):\n            path.append(s[i:j+1])\n            if solve(s,j+1,k,path):\n                return True\n            path.pop()\n    return False\ns,k=input().split()\npath=[]\nok=solve(s,0,int(k),path)\nif ok:\n    print(\"YES\")\n    print(\"|\".join(path))\nelse:\n    print(\"NO\")",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool pal(const string&s,int l,int r){while(l<r)if(s[l++]!=s[r--])return false;return true;}bool f(const string&s,int i,int k,vector<string>&p){if(i==(int)s.size())return (int)p.size()==k;if((int)p.size()>=k||(int)s.size()-i<k-(int)p.size())return false;for(int j=i;j<(int)s.size();j++)if(pal(s,i,j)){p.push_back(s.substr(i,j-i+1));if(f(s,j+1,k,p))return true;p.pop_back();}return false;}int main(){string s;int k;if(!(cin>>s>>k))return 0;vector<string>p;if(f(s,0,k,p)){cout<<\"YES\\n\";for(int i=0;i<(int)p.size();i++)cout<<(i?\"|\":\"\")<<p[i];cout<<'\\n';}else cout<<\"NO\\n\";}",
+        "javascript": "const [s,ks]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/),k=+ks,p=[];function pal(l,r){while(l<r)if(s[l++]!==s[r--])return false;return true;}function f(i){if(i===s.length)return p.length===k;if(p.length>=k||s.length-i<k-p.length)return false;for(let j=i;j<s.length;j++)if(pal(i,j)){p.push(s.slice(i,j+1));if(f(j+1))return true;p.pop();}return false;}console.log(f(0)?'YES\\n'+p.join('|'):'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "aab 2",
+          "output": "YES\naa|b"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc 1",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a 1",
+          "output": "YES\na"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abba 1",
+          "output": "YES\nabba"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc 3",
+          "output": "YES\na|b|c"
+        }
+      ],
+      "interviewFocus": {
+        "tier": [
+          "exact-count-constraint",
+          "palindrome-check",
+          "safe-pruning"
+        ],
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "backtracking",
+          "strings",
+          "partitioning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "COMMON",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0043",
+      "slug": "word-break-all-sentences-recursive",
+      "title": "Print Every Dictionary Segmentation of a String",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase string s and a dictionary of distinct lowercase words, print every sentence that concatenates dictionary words to form exactly s. A dictionary word may be reused. Try words in lexicographic order.",
+      "input": "The first line contains s. The second line contains n. The next n lines contain dictionary words.",
+      "output": "Print each valid sentence on its own line, words separated by spaces, or NONE if no segmentation exists.",
+      "constraints": [
+        "1 <= length(s) <= 16",
+        "1 <= n <= 12",
+        "1 <= length(word) <= 16"
+      ],
+      "examples": [
+        {
+          "input": "catsanddog\n5\ncat\ncats\nand\nsand\ndog",
+          "output": "cat sand dog\ncats and dog",
+          "explanation": "The string has two dictionary segmentations; the shorter first word is explored first."
+        },
+        {
+          "input": "apple\n2\napp\npie",
+          "output": "NONE",
+          "explanation": "The dictionary cannot cover the final character and cannot form the complete string."
+        }
+      ],
+      "hints": [
+        "At each index, try dictionary words that match the current prefix.",
+        "When a word matches, recurse from the first character after it and restore the sentence path afterward."
+      ],
+      "editorial": "Sort dictionary words lexicographically. DFS state is the next unconsumed index and current sentence words. For each word matching s at the index, append it and recurse after its length. Reaching the end emits the sentence. Since the dictionary has distinct words and each word sequence determines a unique segmentation, no output is duplicated. Worst-case output count is exponential; memoization can reduce repeated dead suffix exploration, but the reference search emphasizes backtracking.",
+      "complexity": {
+        "time": "O(number of search nodes·n) including prefix checks",
+        "space": "O(n) recursion/path excluding output"
+      },
+      "starterCode": {
+        "java": "static void segment(String s, int index, List<String> words, List<String> path)",
+        "python": "def segment(s, index, words, path, out):",
+        "cpp": "void segment(const string& s, int index, vector<string>& words, vector<string>& path, vector<string>& out)",
+        "javascript": "function segment(s, index, words, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static List<String>out=new ArrayList<>();static void f(String s,int i,List<String>w,List<String>p){if(i==s.length()){out.add(String.join(\" \",p));return;}for(String x:w)if(s.startsWith(x,i)){p.add(x);f(s,i+x.length(),w,p);p.remove(p.size()-1);}}public static void main(String[]z){Scanner q=new Scanner(System.in);String s=q.next();int n=q.nextInt();List<String>w=new ArrayList<>();for(int i=0;i<n;i++)w.add(q.next());Collections.sort(w);f(s,0,w,new ArrayList<>());if(out.isEmpty())System.out.println(\"NONE\");else out.forEach(System.out::println);}}",
+        "python": "def f(s,i,words,path,out):\n    if i==len(s):out.append(' '.join(path));return\n    for w in words:\n        if s.startswith(w,i):path.append(w);f(s,i+len(w),words,path,out);path.pop()\ns=input().strip();n=int(input());words=sorted({input().strip() for _ in range(n)});out=[];f(s,0,words,[],out);print('\\n'.join(out) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const string&s,int i,vector<string>&w,vector<string>&p,vector<string>&o){if(i==(int)s.size()){string z;for(int j=0;j<(int)p.size();j++){if(j)z+=' ';z+=p[j];}o.push_back(z);return;}for(auto&x:w)if(s.compare(i,x.size(),x)==0){p.push_back(x);f(s,i+x.size(),w,p,o);p.pop_back();}}int main(){string s;int n;if(!(cin>>s>>n))return 0;vector<string>w(n),p,o;for(auto&x:w)cin>>x;sort(w.begin(),w.end());w.erase(unique(w.begin(),w.end()),w.end());f(s,0,w,p,o);if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,s=t[i++],n=+t[i++],w=[...new Set(t.slice(i,i+n))].sort(),p=[],out=[];function f(k){if(k===s.length){out.push(p.join(' '));return;}for(const x of w)if(s.startsWith(x,k)){p.push(x);f(k+x.length);p.pop();}}f(0);console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "catsanddog\n5\ncat\ncats\nand\nsand\ndog",
+          "output": "cat sand dog\ncats and dog"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "apple\n2\napp\npie",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaa\n2\na\naa",
+          "output": "a a a a\na a aa\na aa a\naa a a\naa aa"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "cat\n1\ncat",
+          "output": "cat"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "pineapple\n3\npine\napple\npineapple",
+          "output": "pine apple\npineapple"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "word-break"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prefix-matching",
+          "recursive-partition",
+          "output-sensitive-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0044",
+      "slug": "expression-add-operators-target",
+      "title": "Insert Arithmetic Operators to Reach a Target",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a string of decimal digits and a target integer, insert binary operators +, -, or * between adjacent digits so the resulting expression evaluates to target. Digit order cannot change, and operands cannot have leading zeroes unless the operand is exactly 0. Multiplication has precedence over addition and subtraction. Print all valid expressions.",
+      "input": "The first line contains digit string s. The second line contains target.",
+      "output": "Print each expression that evaluates to target, in the recursive operator order +, -, *; print NONE if no expression works.",
+      "constraints": [
+        "1 <= length(s) <= 10",
+        "The target and every intermediate expression value fit signed 64-bit integer range."
+      ],
+      "examples": [
+        {
+          "input": "123\n6",
+          "output": "1+2+3\n1*2*3",
+          "explanation": "Both expressions evaluate to 6 under standard operator precedence."
+        },
+        {
+          "input": "105\n5",
+          "output": "1*0+5\n10-5",
+          "explanation": "A multi-digit operand cannot start with zero, so 05 is not considered."
+        }
+      ],
+      "hints": [
+        "Choose the next operand by extending its end position.",
+        "Track both the evaluated total and the previous multiplicative term so multiplication can be applied before addition/subtraction."
+      ],
+      "editorial": "DFS state tracks the next digit index, expression text, accumulated value, and the previous signed term. For the first operand, initialize both value and last term. For each later operand x, branch into +x, -x, and multiplication. Multiplication replaces the previous term: newValue=value-lastTerm+lastTerm*x, newLast=lastTerm*x. Skip numbers with leading zeroes. The number of expressions is O(4^n); path/stack space is O(n).",
+      "complexity": {
+        "time": "O(4^n·n) worst case including output",
+        "space": "O(n) recursion and expression path"
+      },
+      "starterCode": {
+        "java": "static void search(String digits, int index, long value, long last, String expression, long target)",
+        "python": "def search(digits, index, value, last, expr, target, out):",
+        "cpp": "void search(const string& s, int i, long long value, long long last, string expr, long long target, vector<string>& out)",
+        "javascript": "function search(s, i, value, last, expr, target, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static List<String>o=new ArrayList<>();static long target;static void f(String s,int i,long val,long last,String e){if(i==s.length()){if(val==target)o.add(e);return;}for(int j=i;j<s.length();j++){if(j>i&&s.charAt(i)=='0')break;long x=Long.parseLong(s.substring(i,j+1));String part=s.substring(i,j+1);if(i==0)f(s,j+1,x,x,part);else{f(s,j+1,val+x,x,e+\"+\"+part);f(s,j+1,val-x,-x,e+\"-\"+part);f(s,j+1,val-last+last*x,last*x,e+\"*\"+part);}}}public static void main(String[]z){Scanner s=new Scanner(System.in);String d=s.next();target=s.nextLong();f(d,0,0,0,\"\");if(o.isEmpty())System.out.println(\"NONE\");else o.forEach(System.out::println);}}",
+        "python": "def f(s,i,val,last,e,target,out):\n    if i==len(s):\n        if val==target:out.append(e)\n        return\n    for j in range(i,len(s)):\n        if j>i and s[i]=='0':break\n        x=int(s[i:j+1]);part=s[i:j+1]\n        if i==0:f(s,j+1,x,x,part,target,out)\n        else:\n            f(s,j+1,val+x,x,e+'+'+part,target,out)\n            f(s,j+1,val-x,-x,e+'-'+part,target,out)\n            f(s,j+1,val-last+last*x,last*x,e+'*'+part,target,out)\ns=input().strip();target=int(input());out=[];f(s,0,0,0,'',target,out);print('\\n'.join(out) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const string&s,int i,long long val,long long last,string e,long long target,vector<string>&o){if(i==(int)s.size()){if(val==target)o.push_back(e);return;}for(int j=i;j<(int)s.size();j++){if(j>i&&s[i]=='0')break;long long x=stoll(s.substr(i,j-i+1));string q=s.substr(i,j-i+1);if(i==0)f(s,j+1,x,x,q,target,o);else{f(s,j+1,val+x,x,e+\"+\"+q,target,o);f(s,j+1,val-x,-x,e+\"-\"+q,target,o);f(s,j+1,val-last+last*x,last*x,e+\"*\"+q,target,o);}}}int main(){string s;long long t;if(!(cin>>s>>t))return 0;vector<string>o;f(s,0,0,0,\"\",t,o);if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const [s,ts]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/),target=BigInt(ts),out=[];function f(i,val,last,e){if(i===s.length){if(val===target)out.push(e);return;}for(let j=i;j<s.length;j++){if(j>i&&s[i]==='0')break;const part=s.slice(i,j+1),x=BigInt(part);if(i===0)f(j+1,x,x,part);else{f(j+1,val+x,x,e+'+'+part);f(j+1,val-x,-x,e+'-'+part);f(j+1,val-last+last*x,last*x,e+'*'+part);}}}f(0,0n,0n,'');console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "123\n6",
+          "output": "1+2+3\n1*2*3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "105\n5",
+          "output": "1*0+5\n10-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "00\n0",
+          "output": "0+0\n0-0\n0*0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3456237490\n9191",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "232\n8",
+          "output": "2+3*2\n2*3+2"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "expression-generation",
+        "arithmetic"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "expression-state",
+          "operator-precedence",
+          "leading-zero-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0045",
+      "slug": "pattern-substring-bijection",
+      "title": "Match a Pattern to Distinct Substrings Bijection",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a pattern of lowercase letters and a lowercase text string, determine whether each distinct pattern character can be mapped to one non-empty substring so that the pattern expands exactly to the text. Different pattern characters must map to different substrings; repeated characters reuse their original mapping.",
+      "input": "Two lowercase strings: pattern and text.",
+      "output": "Print YES if a bijective mapping exists, otherwise NO.",
+      "constraints": [
+        "1 <= length(pattern) <= 8",
+        "1 <= length(text) <= 12"
+      ],
+      "examples": [
+        {
+          "input": "abab redblueredblue",
+          "output": "YES",
+          "explanation": "a can map to red and b can map to blue."
+        },
+        {
+          "input": "ab aa",
+          "output": "NO",
+          "explanation": "Each pattern symbol would need to map to the same one-character substring, but distinct pattern symbols must have distinct mappings."
+        }
+      ],
+      "hints": [
+        "Maintain a mapping for already assigned pattern characters.",
+        "For a new character, try candidate non-empty substrings not already assigned to another character."
+      ],
+      "editorial": "At pattern index i and text index j, either the pattern character already has a mapping, in which case the text must start with it, or it is unmapped. For a new mapping, try all non-empty prefixes that leave enough text for remaining pattern characters; reject substrings already used by another symbol. Recurse after extending both indices and undo new mappings on failure. The bounded input gives an exponential search; state is O(|pattern|+|text|).",
+      "complexity": {
+        "time": "Exponential in the number of unmapped pattern positions",
+        "space": "O(|pattern|+|text|) recursion and mapping state"
+      },
+      "starterCode": {
+        "java": "static boolean match(String pattern, String text, int i, int j, Map<Character,String> map, Set<String> used)",
+        "python": "def match(pattern, text, i, j, mapping, used):",
+        "cpp": "bool match(const string& p, const string& t, int i, int j, unordered_map<char,string>& mp, unordered_set<string>& used)",
+        "javascript": "function match(pattern, text, i, j, mapping, used)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(String p,String t,int i,int j,Map<Character,String>m,Set<String>u){if(i==p.length()||j==t.length())return i==p.length()&&j==t.length();char c=p.charAt(i);if(m.containsKey(c)){String v=m.get(c);return t.startsWith(v,j)&&f(p,t,i+1,j+v.length(),m,u);}for(int e=j+1;e<=t.length();e++){String v=t.substring(j,e);if(u.contains(v))continue;m.put(c,v);u.add(v);if(f(p,t,i+1,e,m,u))return true;u.remove(v);m.remove(c);}return false;}public static void main(String[]z){Scanner s=new Scanner(System.in);String p=s.next(),t=s.next();System.out.println(f(p,t,0,0,new HashMap<>(),new HashSet<>())?\"YES\":\"NO\");}}",
+        "python": "def f(p,t,i,j,m,u):\n    if i==len(p) or j==len(t):return i==len(p) and j==len(t)\n    c=p[i]\n    if c in m:\n        v=m[c]\n        return t.startswith(v,j) and f(p,t,i+1,j+len(v),m,u)\n    for e in range(j+1,len(t)+1):\n        v=t[j:e]\n        if v in u:continue\n        m[c]=v;u.add(v)\n        if f(p,t,i+1,e,m,u):return True\n        u.remove(v);del m[c]\n    return False\np,t=input().split();print('YES' if f(p,t,0,0,{},set()) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(const string&p,const string&t,int i,int j,unordered_map<char,string>&m,unordered_set<string>&u){if(i==(int)p.size()||j==(int)t.size())return i==(int)p.size()&&j==(int)t.size();char c=p[i];if(m.count(c)){string v=m[c];return t.compare(j,v.size(),v)==0&&f(p,t,i+1,j+v.size(),m,u);}for(int e=j+1;e<=(int)t.size();e++){string v=t.substr(j,e-j);if(u.count(v))continue;m[c]=v;u.insert(v);if(f(p,t,i+1,e,m,u))return true;u.erase(v);m.erase(c);}return false;}int main(){string p,t;if(cin>>p>>t){unordered_map<char,string>m;unordered_set<string>u;cout<<(f(p,t,0,0,m,u)?\"YES\":\"NO\")<<'\\n';}}",
+        "javascript": "const [p,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/),m=new Map(),used=new Set();function f(i,j){if(i===p.length||j===t.length)return i===p.length&&j===t.length;const c=p[i];if(m.has(c)){const v=m.get(c);return t.startsWith(v,j)&&f(i+1,j+v.length);}for(let e=j+1;e<=t.length;e++){const v=t.slice(j,e);if(used.has(v))continue;m.set(c,v);used.add(v);if(f(i+1,e))return true;used.delete(v);m.delete(c);}return false;}console.log(f(0,0)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abab redblueredblue",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "ab aa",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaa xxxxxx",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ababa catdogcatdogcat",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "ab xyx",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "pattern-matching"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bijection-state",
+          "mapping-consistency",
+          "substring-pruning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0046",
+      "slug": "decode-nested-repetition-string",
+      "title": "Decode a Nested Repetition String Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Decode an encoded string where a positive integer k followed by [substring] means that substring repeated k times. Encoded substrings may be nested. Literal lowercase letters appear directly. The encoding is well-formed and contains no spaces.",
+      "input": "A single encoded token.",
+      "output": "Print the decoded string.",
+      "constraints": [
+        "1 <= encoded length <= 100",
+        "The decoded output length is at most 10000",
+        "Repeat counts are between 1 and 1000."
+      ],
+      "examples": [
+        {
+          "input": "3[a2[c]]",
+          "output": "accaccacc",
+          "explanation": "The inner 2[c] becomes cc, then the outer 3 repeats acc."
+        },
+        {
+          "input": "2[ab]3[x]",
+          "output": "ababxxx",
+          "explanation": "Two independent repeated groups are concatenated."
+        }
+      ],
+      "hints": [
+        "Parse a complete bracketed group by recursively decoding its contents.",
+        "Return both the decoded substring and the index of the first character after the group."
+      ],
+      "editorial": "Use a recursive parser parse(i) that reads letters, repeat counts, and bracketed groups until it reaches ']' or the end. When digits are found, parse the entire count, consume '[', recursively decode the group, consume ']', and append the decoded group count times. The index advances monotonically, and every group is parsed once. Time is O(encoded length+decoded length); recursion is O(nesting depth).",
+      "complexity": {
+        "time": "O(encoded length + decoded output length)",
+        "space": "O(decoded output length + nesting depth)"
+      },
+      "starterCode": {
+        "java": "static String parse(String s, int[] index)",
+        "python": "def parse(s, index):",
+        "cpp": "string parse(const string& s, int& i)",
+        "javascript": "function parse(s, state)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static String f(String s,int[]i){StringBuilder out=new StringBuilder();while(i[0]<s.length()&&s.charAt(i[0])!=']'){char c=s.charAt(i[0]);if(Character.isLetter(c)){out.append(c);i[0]++;}else{int k=0;while(i[0]<s.length()&&Character.isDigit(s.charAt(i[0])))k=k*10+s.charAt(i[0]++)-'0';i[0]++;String part=f(s,i);i[0]++;for(int j=0;j<k;j++)out.append(part);}}return out.toString();}public static void main(String[]z){String s=new Scanner(System.in).next();System.out.println(f(s,new int[]{0}));}}",
+        "python": "def f(s,i):\n    out=[]\n    while i<len(s) and s[i]!=']':\n        if s[i].isalpha():out.append(s[i]);i+=1\n        else:\n            k=0\n            while i<len(s) and s[i].isdigit():k=k*10+int(s[i]);i+=1\n            i+=1;part,i=f(s,i);i+=1;out.append(part*k)\n    return ''.join(out),i\ns=input().strip();print(f(s,0)[0])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;string f(const string&s,int&i){string out;while(i<(int)s.size()&&s[i]!=']'){if(isalpha((unsigned char)s[i]))out+=s[i++];else{int k=0;while(i<(int)s.size()&&isdigit((unsigned char)s[i]))k=k*10+s[i++]-'0';++i;string part=f(s,i);++i;for(int j=0;j<k;j++)out+=part;}}return out;}int main(){string s;if(cin>>s){int i=0;cout<<f(s,i)<<'\\n';}}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();function f(i){let out='';while(i<s.length&&s[i]!==']'){if(/[a-z]/.test(s[i]))out+=s[i++];else{let k=0;while(i<s.length&&/[0-9]/.test(s[i]))k=k*10+Number(s[i++]);i++;const [part,next]=f(i);i=next+1;out+=part.repeat(k);}}return [out,i];}console.log(f(0)[0]);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3[a2[c]]",
+          "output": "accaccacc"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2[ab]3[x]",
+          "output": "ababxxx"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc",
+          "output": "abc"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10[z]",
+          "output": "zzzzzzzzzz"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2[a3[b2[c]]]",
+          "output": "abccbccbccabccbccbcc"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "strings",
+        "parsing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-descent",
+          "nested-state",
+          "parser-index"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0047",
+      "slug": "recursive-arithmetic-expression-evaluator",
+      "title": "Evaluate an Arithmetic Expression with Parentheses",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Evaluate a valid arithmetic expression containing non-negative integers, binary +, -, and *, and parentheses. Multiplication has precedence over addition and subtraction. There is no unary operator and the expression contains no spaces.",
+      "input": "A single valid expression token.",
+      "output": "Print the evaluated integer result.",
+      "constraints": [
+        "1 <= expression length <= 300",
+        "All intermediate and final values fit signed 64-bit integer range."
+      ],
+      "examples": [
+        {
+          "input": "2*(3+4)-5",
+          "output": "9",
+          "explanation": "The parenthesized sum is 7, so 2×7−5=9."
+        },
+        {
+          "input": "8-3*2",
+          "output": "2",
+          "explanation": "Multiplication is evaluated before subtraction."
+        }
+      ],
+      "hints": [
+        "Use factor for a number or parenthesized expression.",
+        "Use term for multiplication and expression for addition/subtraction."
+      ],
+      "editorial": "Implement recursive descent with three levels. factor parses an integer or '(' expression ')'. term parses a factor followed by zero or more '* factor'. expression parses a term followed by zero or more '+ term' or '- term'. This grammar enforces precedence and parentheses without an explicit operator stack. Each character is consumed once, so time is O(n) and recursion depth is O(n) for nested parentheses.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long expression(String s, int[] index); static long term(String s, int[] index); static long factor(String s, int[] index)",
+        "python": "def expression(s, state): # delegates to term and factor",
+        "cpp": "long long expression(const string& s, int& i)",
+        "javascript": "function expression(s, state)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long e(String s,int[]i){long v=t(s,i);while(i[0]<s.length()&&(s.charAt(i[0])=='+'||s.charAt(i[0])=='-')){char op=s.charAt(i[0]++);long x=t(s,i);v=op=='+'?v+x:v-x;}return v;}static long t(String s,int[]i){long v=f(s,i);while(i[0]<s.length()&&s.charAt(i[0])=='*'){i[0]++;v*=f(s,i);}return v;}static long f(String s,int[]i){if(s.charAt(i[0])=='('){i[0]++;long v=e(s,i);i[0]++;return v;}long v=0;while(i[0]<s.length()&&Character.isDigit(s.charAt(i[0])))v=v*10+s.charAt(i[0]++)-'0';return v;}public static void main(String[]z){String s=new Scanner(System.in).next();System.out.println(e(s,new int[]{0}));}}",
+        "python": "def factor(s,i):\n    if s[i]=='(':\n        v,i=expr(s,i+1);return v,i+1\n    v=0\n    while i<len(s) and s[i].isdigit():v=v*10+int(s[i]);i+=1\n    return v,i\ndef term(s,i):\n    v,i=factor(s,i)\n    while i<len(s) and s[i]=='*':x,i=factor(s,i+1);v*=x\n    return v,i\ndef expr(s,i):\n    v,i=term(s,i)\n    while i<len(s) and s[i] in '+-':\n        op=s[i];x,i=term(s,i+1);v=v+x if op=='+' else v-x\n    return v,i\ns=input().strip();print(expr(s,0)[0])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long expr(const string&,int&);long long factor(const string&s,int&i){if(s[i]=='('){++i;long long v=expr(s,i);++i;return v;}long long v=0;while(i<(int)s.size()&&isdigit((unsigned char)s[i]))v=v*10+s[i++]-'0';return v;}long long term(const string&s,int&i){long long v=factor(s,i);while(i<(int)s.size()&&s[i]=='*'){++i;v*=factor(s,i);}return v;}long long expr(const string&s,int&i){long long v=term(s,i);while(i<(int)s.size()&&(s[i]=='+'||s[i]=='-')){char op=s[i++];long long x=term(s,i);v=op=='+'?v+x:v-x;}return v;}int main(){string s;if(cin>>s){int i=0;cout<<expr(s,i)<<'\\n';}}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();function factor(st){if(s[st.i]==='('){st.i++;const v=expr(st);st.i++;return v;}let v=0;while(st.i<s.length&&/[0-9]/.test(s[st.i]))v=v*10+Number(s[st.i++]);return v;}function term(st){let v=factor(st);while(s[st.i]==='*'){st.i++;v*=factor(st);}return v;}function expr(st){let v=term(st);while(s[st.i]==='+'||s[st.i]==='-'){const op=s[st.i++],x=term(st);v=op==='+'?v+x:v-x;}return v;}console.log(expr({i:0}));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2*(3+4)-5",
+          "output": "9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "8-3*2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7*(2+3*4)",
+          "output": "98"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1+2*(3-1)",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "12+34*2",
+          "output": "80"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "parsing",
+        "expression-evaluation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-descent",
+          "operator-precedence",
+          "parenthesis-parsing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0048",
+      "slug": "different-parenthesizations-results",
+      "title": "Find All Results from Different Parenthesizations",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given an arithmetic expression containing positive integers and binary operators +, -, and *, return the results produced by every possible full parenthesization. Preserve duplicate results when different parenthesizations have the same value, then print the results in non-decreasing order.",
+      "input": "A single expression token of alternating non-negative integers and operators.",
+      "output": "Print all results on one line separated by spaces, sorted in non-decreasing order. If only one number is present, print it once.",
+      "constraints": [
+        "1 <= number of operands <= 7",
+        "Operands are between 0 and 100",
+        "No spaces or parentheses are present in the input expression."
+      ],
+      "examples": [
+        {
+          "input": "2*3-4*5",
+          "output": "-34 -14 -10 -10 10",
+          "explanation": "The five binary parenthesizations produce these five values; the repeated -10 is retained."
+        },
+        {
+          "input": "2-1-1",
+          "output": "0 2",
+          "explanation": "(2-1)-1 equals 0, while 2-(1-1) equals 2."
+        }
+      ],
+      "hints": [
+        "Split the expression at each operator.",
+        "Recursively calculate all left and right results, then combine every pair using that operator."
+      ],
+      "editorial": "Parse the expression into numbers and operators. For each interval of operands, try every operator position as the final operation. Recursively get all results for the left and right intervals, combine every pair, and memoize the interval result list. Each binary parenthesization corresponds to one unique root split and pair of subtrees. There are Catalan(n-1) parenthesizations; memoization avoids recomputing identical intervals.",
+      "complexity": {
+        "time": "O(Catalan(n)·n) arithmetic combinations in the worst case",
+        "space": "O(n²) memo entries plus stored results"
+      },
+      "starterCode": {
+        "java": "static List<Long> solve(int left, int right, long[] nums, char[] ops, Map<String,List<Long>> memo)",
+        "python": "def solve(left, right, nums, ops, memo):",
+        "cpp": "vector<long long> solve(int l, int r, vector<long long>& nums, vector<char>& ops, map<pair<int,int>,vector<long long>>& memo)",
+        "javascript": "function solve(l, r, nums, ops, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long calc(long a,long b,char op){return op=='+'?a+b:op=='-'?a-b:a*b;}static List<Long>f(int l,int r,List<Long>a,List<Character>o,Map<String,List<Long>>m){String key=l+\":\"+r;if(m.containsKey(key))return m.get(key);List<Long>res=new ArrayList<>();if(l==r)res.add(a.get(l));else for(int k=l;k<r;k++)for(long x:f(l,k,a,o,m))for(long y:f(k+1,r,a,o,m))res.add(calc(x,y,o.get(k)));m.put(key,res);return res;}public static void main(String[]z){String s=new Scanner(System.in).next();List<Long>a=new ArrayList<>();List<Character>o=new ArrayList<>();int i=0;while(i<s.length()){long v=0;while(i<s.length()&&Character.isDigit(s.charAt(i)))v=v*10+s.charAt(i++)-'0';a.add(v);if(i<s.length())o.add(s.charAt(i++));}List<Long>r=f(0,a.size()-1,a,o,new HashMap<>());Collections.sort(r);for(int j=0;j<r.size();j++)System.out.print((j==0?\"\":\" \")+r.get(j));System.out.println();}}",
+        "python": "from functools import lru_cache\ns=input().strip();nums=[];ops=[];i=0\nwhile i<len(s):\n    j=i\n    while j<len(s) and s[j].isdigit():j+=1\n    nums.append(int(s[i:j]))\n    if j<len(s):ops.append(s[j]);j+=1\n    i=j\n@lru_cache(None)\ndef f(l,r):\n    if l==r:return [nums[l]]\n    out=[]\n    for k in range(l,r):\n        for a in f(l,k):\n            for b in f(k+1,r):out.append(a+b if ops[k]=='+' else a-b if ops[k]=='-' else a*b)\n    return out\nprint(*sorted(f(0,len(nums)-1)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;vector<long long> f(int l,int r,vector<long long>&a,vector<char>&o,map<pair<int,int>,vector<long long>>&m){auto key=make_pair(l,r);if(m.count(key))return m[key];vector<long long>v;if(l==r)v.push_back(a[l]);else for(int k=l;k<r;k++){auto L=f(l,k,a,o,m),R=f(k+1,r,a,o,m);for(long long x:L)for(long long y:R)v.push_back(o[k]=='+'?x+y:o[k]=='-'?x-y:x*y);}return m[key]=v;}int main(){string s;if(!(cin>>s))return 0;vector<long long>a;vector<char>o;for(int i=0;i<(int)s.size();){long long x=0;while(i<(int)s.size()&&isdigit((unsigned char)s[i]))x=x*10+s[i++]-'0';a.push_back(x);if(i<(int)s.size())o.push_back(s[i++]);}map<pair<int,int>,vector<long long>>m;auto v=f(0,a.size()-1,a,o,m);sort(v.begin(),v.end());for(int i=0;i<(int)v.size();i++)cout<<(i?\" \":\"\")<<v[i];cout<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim(),nums=[],ops=[];let i=0;while(i<s.length){let j=i;while(j<s.length&&/[0-9]/.test(s[j]))j++;nums.push(BigInt(s.slice(i,j)));if(j<s.length)ops.push(s[j++]);i=j;}const memo=new Map();function f(l,r){const key=l+','+r;if(memo.has(key))return memo.get(key);let out=[];if(l===r)out=[nums[l]];else for(let k=l;k<r;k++)for(const x of f(l,k))for(const y of f(k+1,r))out.push(ops[k]==='+'?x+y:ops[k]==='-'?x-y:x*y);memo.set(key,out);return out;}console.log(f(0,nums.length-1).sort((a,b)=>a<b?-1:a>b?1:0).map(String).join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2*3-4*5",
+          "output": "-34 -14 -10 -10 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2-1-1",
+          "output": "0 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1+2+3",
+          "output": "6 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10*2-3",
+          "output": "-10 17"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "memoization",
+        "expression-parenthesization"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "divide-at-operator",
+          "memoization",
+          "binary-tree-enumeration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0049",
+      "slug": "minimum-invalid-parentheses-removal",
+      "title": "Remove the Minimum Number of Parentheses to Make a String Valid",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given a string containing lowercase letters and parentheses, remove the minimum number of parentheses so that the remaining string is valid. A valid string has balanced parentheses and every prefix has at least as many '(' as ')'. Print all distinct valid results in lexicographic order.",
+      "input": "A single string s containing lowercase letters and parentheses.",
+      "output": "Print all distinct valid strings that require the minimum number of removals, sorted lexicographically.",
+      "constraints": [
+        "1 <= length(s) <= 16",
+        "The string contains lowercase English letters and parentheses only."
+      ],
+      "examples": [
+        {
+          "input": "()())()",
+          "output": "(())()\n()()()",
+          "explanation": "Removing one extra closing parenthesis yields two distinct valid strings."
+        },
+        {
+          "input": "(a)())()",
+          "output": "(a())()\n(a)()()",
+          "explanation": "One closing parenthesis must be removed; both listed results are valid."
+        }
+      ],
+      "hints": [
+        "First compute how many opening and closing parentheses must be removed.",
+        "During DFS, never keep a closing parenthesis when it would make the current prefix invalid; skip duplicate removals at one depth."
+      ],
+      "editorial": "Count the minimum required removals of '(' and ')'. DFS over the string with remaining removal counts and the current open balance. For a parenthesis, branch into removing it when its removal budget allows, or keeping it when it preserves validity. Letters are always kept. Never keep ')' when balance is zero. At the end, accept only when both budgets and the balance are zero. Store results in a set and sort them. Worst-case branching is exponential in string length.",
+      "complexity": {
+        "time": "O(2^n·n) upper bound",
+        "space": "O(n) recursion plus output set"
+      },
+      "starterCode": {
+        "java": "static void remove(String s, int i, int open, int left, int right, StringBuilder path, Set<String> out)",
+        "python": "def remove(s, i, open_count, left, right, path, out):",
+        "cpp": "void remove(const string& s, int i, int bal, int left, int right, string& path, set<string>& out)",
+        "javascript": "function removeInvalid(s, i, bal, left, right, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main {\n static void dfs(String s,int i,int balance,int removeOpen,int removeClose,\n                 StringBuilder path,Set<String> out) {\n  if(i==s.length()){\n   if(removeOpen==0&&removeClose==0&&balance==0)out.add(path.toString());\n   return;\n  }\n  char c=s.charAt(i);\n  if(c=='('){\n   if(removeOpen>0)dfs(s,i+1,balance,removeOpen-1,removeClose,path,out);\n   path.append(c);\n   dfs(s,i+1,balance+1,removeOpen,removeClose,path,out);\n   path.setLength(path.length()-1);\n  } else if(c==')'){\n   if(removeClose>0)dfs(s,i+1,balance,removeOpen,removeClose-1,path,out);\n   if(balance>0){\n    path.append(c);\n    dfs(s,i+1,balance-1,removeOpen,removeClose,path,out);\n    path.setLength(path.length()-1);\n   }\n  } else {\n   path.append(c);\n   dfs(s,i+1,balance,removeOpen,removeClose,path,out);\n   path.setLength(path.length()-1);\n  }\n }\n public static void main(String[] args){\n  String s=new Scanner(System.in).next();\n  int balance=0,removeClose=0;\n  for(char c:s.toCharArray()){\n   if(c=='(')balance++;\n   else if(c==')'){\n    if(balance>0)balance--;\n    else removeClose++;\n   }\n  }\n  int removeOpen=balance;\n  Set<String> results=new TreeSet<>();\n  dfs(s,0,0,removeOpen,removeClose,new StringBuilder(),results);\n  for(String value:results)System.out.println(value);\n }\n}",
+        "python": "def f(s,i,b,l,r,path,out):\n    if i==len(s):\n        if l==0 and r==0 and b==0:out.add(''.join(path))\n        return\n    c=s[i]\n    if c=='(':\n        if l:f(s,i+1,b,l-1,r,path,out)\n        path.append(c);f(s,i+1,b+1,l,r,path,out);path.pop()\n    elif c==')':\n        if r:f(s,i+1,b,l,r-1,path,out)\n        if b:path.append(c);f(s,i+1,b-1,l,r,path,out);path.pop()\n    else:path.append(c);f(s,i+1,b,l,r,path,out);path.pop()\ns=input().strip();left=right=0\nfor c in s:\n    if c=='(':left+=1\n    elif c==')':\n        if left:left-=1\n        else:right+=1\nout=set();f(s,0,0,left,right,[],out)\nprint('\\n'.join(sorted(out)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const string&s,int i,int b,int l,int r,string&p,set<string>&o){if(i==(int)s.size()){if(!l&&!r&&!b)o.insert(p);return;}char c=s[i];if(c=='('){if(l)f(s,i+1,b,l-1,r,p,o);p+=c;f(s,i+1,b+1,l,r,p,o);p.pop_back();}else if(c==')'){if(r)f(s,i+1,b,l,r-1,p,o);if(b){p+=c;f(s,i+1,b-1,l,r,p,o);p.pop_back();}}else{p+=c;f(s,i+1,b,l,r,p,o);p.pop_back();}}int main(){string s;if(!(cin>>s))return 0;int l=0,r=0;for(char c:s){if(c=='(')l++;else if(c==')'){if(l)l--;else r++;}}int remL=l,remR=r;set<string>o;string p;f(s,0,0,remL,remR,p,o);for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();let l=0,r=0;for(const c of s){if(c==='(')l++;else if(c===')'){if(l)l--;else r++;}}const out=new Set(),p=[];function f(i,b,left,right){if(i===s.length){if(left===0&&right===0&&b===0)out.add(p.join(''));return;}const c=s[i];if(c==='('){if(left)f(i+1,b,left-1,right);p.push(c);f(i+1,b+1,left,right);p.pop();}else if(c===')'){if(right)f(i+1,b,left,right-1);if(b){p.push(c);f(i+1,b-1,left,right);p.pop();}}else{p.push(c);f(i+1,b,left,right);p.pop();}}f(0,0,l,r);console.log([...out].sort().join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "()())()",
+          "output": "(())()\n()()()"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "(a)())()",
+          "output": "(a())()\n(a)()()"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "((",
+          "output": "\"\""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "())",
+          "output": "()"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc",
+          "output": "abc"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "parentheses"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "minimum-removal-counts",
+          "prefix-balance",
+          "duplicate-output-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    },
+    {
+      "id": "CDA-RB-0050",
+      "slug": "word-break-no-word-reuse",
+      "title": "Segment a String Without Reusing Dictionary Words",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "HARD",
+      "statement": "Given a lowercase string and a dictionary of distinct words, print every segmentation that uses each dictionary word at most once. Each sentence must concatenate exactly to the input string. Sentences are ordered lexicographically.",
+      "input": "The first line contains string s. The second line contains n, followed by n dictionary words on separate lines.",
+      "output": "Print each valid sentence with words separated by spaces, lexicographically, or NONE.",
+      "constraints": [
+        "1 <= length(s) <= 16",
+        "1 <= n <= 10",
+        "Dictionary words are distinct lowercase strings."
+      ],
+      "examples": [
+        {
+          "input": "abab\n3\nab\na\nb",
+          "output": "a b ab\nab a b",
+          "explanation": "The word ab cannot be reused, but the two unique-word segmentations are valid."
+        },
+        {
+          "input": "aaaa\n2\na\naa",
+          "output": "a aa\naa a",
+          "explanation": "The segmentation a+a+a is disallowed because it reuses the word a."
+        }
+      ],
+      "hints": [
+        "Track which dictionary entries have already been used.",
+        "A word may be selected only when it matches the current suffix and its used flag is false."
+      ],
+      "editorial": "DFS state contains the current string index, used-word flags, and sentence path. Try dictionary words in lexicographic order. A word is eligible when it is unused and matches the string at the current index. Mark it, recurse after its length, then undo the mark. A complete segmentation is emitted only when the entire string is consumed. Each word appears at most once; worst-case search is exponential in dictionary size and path depth is at most n.",
+      "complexity": {
+        "time": "O(n!·n) upper bound for n dictionary words",
+        "space": "O(n) used flags, path, and recursion excluding output"
+      },
+      "starterCode": {
+        "java": "static void segment(String s, int index, String[] words, boolean[] used, List<String> path, List<String> out)",
+        "python": "def segment(s, index, words, used, path, out):",
+        "cpp": "void segment(const string& s, int index, vector<string>& words, vector<int>& used, vector<string>& path, vector<string>& out)",
+        "javascript": "function segment(s, index, words, used, path, out)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void f(String s,int i,String[]w,boolean[]u,List<String>p,List<String>o){if(i==s.length()){o.add(String.join(\" \",p));return;}for(int k=0;k<w.length;k++)if(!u[k]&&s.startsWith(w[k],i)){u[k]=true;p.add(w[k]);f(s,i+w[k].length(),w,u,p,o);p.remove(p.size()-1);u[k]=false;}}public static void main(String[]z){Scanner s=new Scanner(System.in);String x=s.next();int n=s.nextInt();String[]w=new String[n];for(int i=0;i<n;i++)w[i]=s.next();Arrays.sort(w);List<String>o=new ArrayList<>();f(x,0,w,new boolean[n],new ArrayList<>(),o);if(o.isEmpty())System.out.println(\"NONE\");else o.forEach(System.out::println);}}",
+        "python": "def f(s,i,w,u,p,out):\n    if i==len(s):out.append(' '.join(p));return\n    for k,x in enumerate(w):\n        if not u[k] and s.startswith(x,i):\n            u[k]=True;p.append(x);f(s,i+len(x),w,u,p,out);p.pop();u[k]=False\ns=input().strip();n=int(input());w=sorted(input().strip() for _ in range(n));out=[];f(s,0,w,[False]*n,[],out);print('\\n'.join(sorted(out)) if out else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void f(const string&s,int i,vector<string>&w,vector<int>&u,vector<string>&p,vector<string>&o){if(i==(int)s.size()){string x;for(int j=0;j<(int)p.size();j++){if(j)x+=' ';x+=p[j];}o.push_back(x);return;}for(int k=0;k<(int)w.size();k++)if(!u[k]&&s.compare(i,w[k].size(),w[k])==0){u[k]=1;p.push_back(w[k]);f(s,i+w[k].size(),w,u,p,o);p.pop_back();u[k]=0;}}int main(){string s;int n;if(!(cin>>s>>n))return 0;vector<string>w(n),p,o;for(auto&x:w)cin>>x;sort(w.begin(),w.end());vector<int>u(n);f(s,0,w,u,p,o);sort(o.begin(),o.end());if(o.empty())cout<<\"NONE\\n\";else for(auto&x:o)cout<<x<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);let i=0,s=t[i++],n=+t[i++],w=t.slice(i,i+n).sort(),u=Array(n).fill(false),p=[],out=[];function f(k){if(k===s.length){out.push(p.join(' '));return;}for(let j=0;j<n;j++)if(!u[j]&&s.startsWith(w[j],k)){u[j]=true;p.push(w[j]);f(k+w[j].length);p.pop();u[j]=false;}}f(0);out.sort();console.log(out.length?out.join('\\n'):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abab\n3\nab\na\nb",
+          "output": "a b ab\nab a b"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaaa\n2\na\naa",
+          "output": "a aa\naa a"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc\n3\na\nb\nc",
+          "output": "a b c"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaa\n1\naaaa",
+          "output": "aaaa"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcd\n2\nab\ncd",
+          "output": "ab cd"
+        }
+      ],
+      "tags": [
+        "backtracking",
+        "strings",
+        "word-segmentation"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "used-resource-state",
+          "word-prefix-matching",
+          "lexicographic-output"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Use recursive parsing or string partition state, state the invariant, and prune branches that cannot satisfy the remaining suffix."
+      }
+    }
+  ]
+}

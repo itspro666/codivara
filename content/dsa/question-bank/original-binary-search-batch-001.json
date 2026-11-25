@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-binary-search-batch-001",
+  "title": "Codivara Original Binary Search Questions — Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content; no third-party statements, examples, editorials, solutions, or testcases copied."
+  },
+  "scope": {
+    "topic": "binary-search",
+    "firstId": "CDA-BS-0001",
+    "lastId": "CDA-BS-0010",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-BS-0001",
+      "slug": "search-target-in-sorted-distinct-array",
+      "title": "Search for a Target in a Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a strictly increasing array of integers and a target, return the zero-based index of the target, or -1 when it is absent. The array may be empty.",
+      "input": "Read n target, followed by n strictly increasing integers.",
+      "output": "Print the zero-based matching index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "A is strictly increasing."
+      ],
+      "examples": [
+        {
+          "input": "6 12\n-4 0 3 8 12 19",
+          "output": "4",
+          "explanation": "The target 12 is stored at zero-based index 4."
+        },
+        {
+          "input": "4 7\n1 3 5 9",
+          "output": "-1",
+          "explanation": "The target is not present."
+        }
+      ],
+      "hints": [
+        "Maintain an inclusive interval of possible indices.",
+        "Discard the half whose sorted value range cannot contain the target."
+      ],
+      "editorial": "Set low=0 and high=n-1. While low<=high, calculate mid=low+(high-low)/2. If A[mid] equals target, return mid. If A[mid]<target, every index through mid is too small, so set low=mid+1; otherwise set high=mid-1. The interval strictly shrinks, and if it becomes empty the target is absent. O(log n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){ans=m;break;}if(a[m]<t)l=m+1;else r=m-1;}System.out.println(ans);}}",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;ans=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==t:ans=m;break\n if a[m]<t:l=m+1\n else:r=m-1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1,ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){ans=m;break;}if(a[m]<t)l=m+1;else r=m-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],t=v[1],a=v.slice(2),l=0,r=n-1,ans=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t){ans=m;break;}if(a[m]<t)l=m+1;else r=m-1;}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "exact-search",
+        "sorted-array",
+        "inclusive-interval",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 12\n-4 0 3 8 12 19",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 7\n1 3 5 9",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 5\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 -8\n-8",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 100\n-5 0 2 9 30",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "search-space-elimination",
+          "safe-midpoint"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces the classic iterative binary-search loop and its inclusive-interval invariant."
+      }
+    },
+    {
+      "id": "CDA-BS-0002",
+      "slug": "last-occurrence-in-sorted-array",
+      "title": "Find the Last Occurrence of a Target",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-decreasing integer array that may contain duplicates, return the greatest zero-based index containing target, or -1 if target is absent.",
+      "input": "Read n target, followed by n non-decreasing integers.",
+      "output": "Print the last matching index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "A is sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "8 4\n1 2 4 4 4 6 8 9",
+          "output": "4",
+          "explanation": "The final occurrence of 4 is at index 4."
+        },
+        {
+          "input": "5 7\n1 2 3 4 5",
+          "output": "-1",
+          "explanation": "No element equals 7."
+        }
+      ],
+      "hints": [
+        "When the midpoint equals target, save it and continue to the right.",
+        "Stop only when no larger matching index can remain."
+      ],
+      "editorial": "Use low=0, high=n-1 and answer=-1. When A[mid]==target, store mid and set low=mid+1 to search later positions. When A[mid]<target, move low right; otherwise move high left. The saved answer is overwritten only by a larger matching index, so it is the last occurrence. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;l=m+1;}else if(a[m]<t)l=m+1;else r=m-1;}System.out.println(b);}}",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==t:b=m;l=m+1\n elif a[m]<t:l=m+1\n else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;l=m+1;}else if(a[m]<t)l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],t=v[1],a=v.slice(2),l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t){b=m;l=m+1;}else if(a[m]<t)l=m+1;else r=m-1;}console.log(b);"
+      },
+      "tags": [
+        "binary-search",
+        "last-occurrence",
+        "duplicates",
+        "boundary-search",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 4\n1 2 4 4 4 6 8 9",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 7\n1 2 3 4 5",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2\n2 2 2 2 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-boundaries",
+          "duplicate-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Builds on exact search by continuing right after a match to find the final duplicate."
+      }
+    },
+    {
+      "id": "CDA-BS-0003",
+      "slug": "count-target-occurrences-in-sorted-array",
+      "title": "Count Occurrences of a Target in a Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-decreasing integer array and target, count how many positions contain target. Return zero when target does not occur.",
+      "input": "Read n target, followed by n non-decreasing integers.",
+      "output": "Print the number of occurrences.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "9 3\n1 2 3 3 3 3 5 8 9",
+          "output": "4",
+          "explanation": "Four array positions contain the value 3."
+        },
+        {
+          "input": "5 6\n1 2 3 4 5",
+          "output": "0",
+          "explanation": "The target is absent."
+        }
+      ],
+      "hints": [
+        "Find the first position whose value is at least target.",
+        "Find the first position whose value is greater than target; subtract the indices."
+      ],
+      "editorial": "Implement lowerBound(x), the first index with A[index]>=x, and upperBound(x), the first index with A[index]>x. The target occurrences form exactly the half-open interval [lowerBound(target), upperBound(target)), so the count is the difference. Both searches take O(log n), and total auxiliary space is O(1).",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int bound(int[]a,int x,boolean upper){int l=0,r=a.length;while(l<r){int m=l+(r-l)/2;if(a[m]<x||(upper&&a[m]==x))l=m+1;else r=m;}return l;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),x=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();System.out.println(bound(a,x,true)-bound(a,x,false));}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()))\ndef b(upper):\n l=0;r=n\n while l<r:\n  m=l+(r-l)//2\n  if a[m]<x or (upper and a[m]==x):l=m+1\n  else:r=m\n return l\nprint(b(True)-b(False))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,x;if(!(cin>>n>>x))return 0;vector<int>a(n);for(int&v:a)cin>>v;auto lo=lower_bound(a.begin(),a.end(),x),hi=upper_bound(a.begin(),a.end(),x);cout<<(hi-lo)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2);function b(up){let l=0,r=n;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<x||(up&&a[m]===x))l=m+1;else r=m;}return l;}console.log(b(true)-b(false));"
+      },
+      "tags": [
+        "binary-search",
+        "lower-upper-bound",
+        "frequency-in-sorted-array",
+        "duplicates",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "9 3\n1 2 3 3 3 3 5 8 9",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 6\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1\n1 1 1 1",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 5\n1 2 3 4 6 7",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "half-open-boundaries",
+          "count-via-boundaries"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces lower and upper insertion boundaries as a reusable technique for range counting."
+      }
+    },
+    {
+      "id": "CDA-BS-0004",
+      "slug": "floor-value-in-sorted-array",
+      "title": "Find the Floor of a Target in a Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-decreasing integer array and target x, return the greatest array value that is less than or equal to x. Print -1 if no such value exists.",
+      "input": "Read n x, followed by n non-decreasing integers.",
+      "output": "Print the floor value, or NONE when no array value is less than or equal to x.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 7\n1 2 4 6 8 10",
+          "output": "6",
+          "explanation": "Six is the greatest array value not exceeding seven."
+        },
+        {
+          "input": "4 0\n2 3 5 9",
+          "output": "NONE",
+          "explanation": "Every array value is greater than zero."
+        }
+      ],
+      "hints": [
+        "When A[mid] is at most x, it is a possible answer.",
+        "Continue searching to the right for a larger valid value."
+      ],
+      "editorial": "Use low=0, high=n-1 and answer=-1. If A[mid]<=x, save A[mid] and search right; otherwise search left. Because the array is non-decreasing, values to the right are no smaller. The final saved value is the greatest array value not exceeding x. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x){b=a[m];found=true;l=m+1;}else r=m-1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]<=x:b=a[m];l=m+1\n else:r=m-1\nprint('NONE' if b is None else b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]<=x)b=a[m],found=true,l=m+1;else r=m-1;}if(found)cout<<b;else cout<<\"NONE\";cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]<=x){b=a[m];l=m+1;}else r=m-1;}console.log(b===null?'NONE':b);"
+      },
+      "tags": [
+        "binary-search",
+        "floor",
+        "predecessor-query",
+        "sorted-array",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 7\n1 2 4 6 8 10",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n2 3 5 9",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 -1\n-5 -1 2",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 -4\n-4",
+          "output": "-4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2\n",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-predecessor",
+          "boundary-reasoning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces predecessor search, the greatest array value not exceeding a query."
+      }
+    },
+    {
+      "id": "CDA-BS-0005",
+      "slug": "ceiling-value-in-sorted-array",
+      "title": "Find the Ceiling of a Target in a Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-decreasing integer array and target x, return the smallest array value that is greater than or equal to x. Print -1 if no such value exists.",
+      "input": "Read n x, followed by n non-decreasing integers.",
+      "output": "Print the ceiling value, or NONE when no array value is greater than or equal to x.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 7\n1 2 4 6 8 10",
+          "output": "8",
+          "explanation": "Eight is the smallest array value at least seven."
+        },
+        {
+          "input": "4 12\n2 3 5 9",
+          "output": "NONE",
+          "explanation": "No array value is at least twelve."
+        }
+      ],
+      "hints": [
+        "When A[mid] is at least x, save it as a candidate.",
+        "Continue searching to the left for a smaller valid value."
+      ],
+      "editorial": "Use low=0, high=n-1 and answer=-1. If A[mid]>=x, save A[mid] and search left; otherwise search right. When the loop ends, the saved candidate is the smallest array value not below x. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong(),b=0;boolean found=false;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n-1;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x){b=a[m];found=true;r=m-1;}else l=m+1;}System.out.println(found?Long.toString(b):\"NONE\");}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=None\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]>=x:b=a[m];r=m-1\n else:l=m+1\nprint('NONE' if b is None else b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n-1;long long b=0;bool found=false;while(l<=r){int m=l+(r-l)/2;if(a[m]>=x)b=a[m],found=true,r=m-1;else l=m+1;}if(found)cout<<b;else cout<<\"NONE\";cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n-1,b=null;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]>=x){b=a[m];r=m-1;}else l=m+1;}console.log(b===null?'NONE':b);"
+      },
+      "tags": [
+        "binary-search",
+        "ceiling",
+        "successor-query",
+        "sorted-array",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 7\n1 2 4 6 8 10",
+          "output": "8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 12\n2 3 5 9",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 -1\n-5 -1 2",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 9\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 2\n",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-successor",
+          "boundary-reasoning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Complements predecessor search by finding the least array value not smaller than the query."
+      }
+    },
+    {
+      "id": "CDA-BS-0006",
+      "slug": "closest-value-to-target-in-sorted-array",
+      "title": "Find the Closest Value to a Target",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty non-decreasing integer array and target x, return the array value with the smallest absolute difference from x. If two values are equally close, return the smaller value.",
+      "input": "Read n x, followed by n non-decreasing integers.",
+      "output": "Print the closest array value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i], x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 6\n1 4 7 9 12",
+          "output": "7",
+          "explanation": "Seven is one away from six, while four is two away."
+        },
+        {
+          "input": "4 5\n1 3 7 9",
+          "output": "3",
+          "explanation": "Three and seven are equally distant; the tie goes to the smaller value."
+        }
+      ],
+      "hints": [
+        "Find the first value that is at least x.",
+        "Only that value and its predecessor can be closest."
+      ],
+      "editorial": "Binary-search the lower bound of x. The only possible closest candidates are the value at that insertion index and the previous value, because all earlier values are no larger and all later values are no smaller. Compare absolute differences using 64-bit arithmetic; choose the smaller value on a tie. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<x)l=m+1;else r=m;}if(l==0)System.out.println(a[0]);else if(l==n)System.out.println(a[n-1]);else{long dl=Math.abs(a[l-1]-x),dr=Math.abs(a[l]-x);System.out.println(dl<=dr?a[l-1]:a[l]);}}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n\nwhile l<r:\n m=l+(r-l)//2\n if a[m]<x:l=m+1\n else:r=m\nif l==0:print(a[0])\nelif l==n:print(a[-1])\nelse:print(a[l-1] if x-a[l-1]<=a[l]-x else a[l])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<x)l=m+1;else r=m;}if(l==0)cout<<a[0];else if(l==n)cout<<a[n-1];else cout<<(x-a[l-1]<=a[l]-x?a[l-1]:a[l]);cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],x=v[1],a=v.slice(2),l=0,r=n;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<x)l=m+1;else r=m;}let ans=l===0?a[0]:l===n?a[n-1]:(x-a[l-1]<=a[l]-x?a[l-1]:a[l]);console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "nearest-value",
+        "lower-bound",
+        "tie-breaking",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 6\n1 4 7 9 12",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 5\n1 3 7 9",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 -100\n5",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 12\n-4 0 7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 3\n1 3 3 8",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "candidate-reduction",
+          "overflow-safe-absolute-difference"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Uses an insertion boundary to reduce nearest-value selection to at most two candidates."
+      }
+    },
+    {
+      "id": "CDA-BS-0007",
+      "slug": "integer-square-root-floor",
+      "title": "Compute the Floor of the Integer Square Root",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative integer x, return the greatest non-negative integer r such that r*r <= x. The result is the floor of the real square root.",
+      "input": "Read one non-negative integer x.",
+      "output": "Print floor(sqrt(x)).",
+      "constraints": [
+        "0 <= x <= 10^18"
+      ],
+      "examples": [
+        {
+          "input": "26",
+          "output": "5",
+          "explanation": "5 squared is 25 and 6 squared is 36, which exceeds 26."
+        },
+        {
+          "input": "81",
+          "output": "9",
+          "explanation": "81 is a perfect square."
+        }
+      ],
+      "hints": [
+        "The predicate r*r<=x is true for an initial range and false afterwards.",
+        "Avoid multiplying two large values when checking the predicate."
+      ],
+      "editorial": "Binary-search the greatest r in [0,10^9] satisfying r<=x/r, with r=0 handled separately. The predicate is monotone: once r*r exceeds x, all larger candidates also fail. Keep the best feasible midpoint and move right when it passes, left otherwise. Division avoids overflow. O(log x) time and O(1) space.",
+      "complexity": {
+        "time": "O(log x)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);long x=s.nextLong(),l=0,r=1_000_000_000L,b=0;while(l<=r){long m=l+(r-l)/2;if(m==0||m<=x/m){b=m;l=m+1;}else r=m-1;}System.out.println(b);}}",
+        "python": "x=int(input());l=0;r=10**9;b=0\nwhile l<=r:\n m=l+(r-l)//2\n if m==0 or m<=x//m:b=m;l=m+1\n else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){long long x;if(!(cin>>x))return 0;long long l=0,r=1000000000LL,b=0;while(l<=r){long long m=l+(r-l)/2;if(m==0||m<=x/m)b=m,l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const x=BigInt(require('fs').readFileSync(0,'utf8').trim());let l=0n,r=1000000000n,b=0n;while(l<=r){let m=l+(r-l)/2n;if(m===0n||m<=x/m){b=m;l=m+1n;}else r=m-1n;}console.log(b.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "integer-square-root",
+        "monotone-predicate",
+        "overflow-safe",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "26",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "81",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1000000000000000000",
+          "output": "1000000000"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-answer",
+          "overflow-safe-comparison"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces binary search over an integer answer range using a monotone feasibility predicate."
+      }
+    },
+    {
+      "id": "CDA-BS-0008",
+      "slug": "integer-cube-root-floor",
+      "title": "Compute the Floor of the Integer Cube Root",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a non-negative integer x, return the greatest non-negative integer r such that r^3 <= x.",
+      "input": "Read one non-negative integer x.",
+      "output": "Print floor(cubeRoot(x)).",
+      "constraints": [
+        "0 <= x <= 10^18"
+      ],
+      "examples": [
+        {
+          "input": "100",
+          "output": "4",
+          "explanation": "4 cubed is 64, while 5 cubed is 125."
+        },
+        {
+          "input": "216",
+          "output": "6",
+          "explanation": "216 is exactly 6 cubed."
+        }
+      ],
+      "hints": [
+        "The cube-root feasibility predicate is monotone.",
+        "Use division to test r^3<=x without forming r*r*r."
+      ],
+      "editorial": "Search r in [0,10^6]. For positive r, r^3<=x is equivalent to r<=x/r/r using integer division. Handle zero separately. On a feasible midpoint, save it and search right; otherwise search left. The range covers the maximum cube root because (10^6)^3=10^18. O(log x) time and O(1) space.",
+      "complexity": {
+        "time": "O(log x)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);long x=s.nextLong(),l=0,r=1_000_000,b=0;while(l<=r){long m=l+(r-l)/2;if(m==0||m<=x/m/m){b=m;l=m+1;}else r=m-1;}System.out.println(b);}}",
+        "python": "x=int(input());l=0;r=10**6;b=0\nwhile l<=r:\n m=l+(r-l)//2\n if m==0 or m<=x//m//m:b=m;l=m+1\n else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){long long x;if(!(cin>>x))return 0;long long l=0,r=1000000,b=0;while(l<=r){long long m=l+(r-l)/2;if(m==0||m<=x/m/m)b=m,l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const x=BigInt(require('fs').readFileSync(0,'utf8').trim());let l=0n,r=1000000n,b=0n;while(l<=r){let m=l+(r-l)/2n;if(m===0n||m<=x/m/m){b=m;l=m+1n;}else r=m-1n;}console.log(b.toString());"
+      },
+      "tags": [
+        "binary-search",
+        "integer-cube-root",
+        "monotone-predicate",
+        "overflow-safe",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "100",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "216",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1000000000000000000",
+          "output": "1000000"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-answer",
+          "safe-arithmetic"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Reinforces integer answer search with a nonlinear monotone predicate and division-safe arithmetic."
+      }
+    },
+    {
+      "id": "CDA-BS-0009",
+      "slug": "search-target-in-descending-sorted-array",
+      "title": "Search in a Descending Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "Given a strictly decreasing integer array and target, return the zero-based target index or -1 when absent. The array may be empty.",
+      "input": "Read n target, followed by n strictly decreasing integers.",
+      "output": "Print the target index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "A is strictly decreasing."
+      ],
+      "examples": [
+        {
+          "input": "6 8\n20 15 8 4 0 -3",
+          "output": "2",
+          "explanation": "The value 8 occurs at index 2."
+        },
+        {
+          "input": "4 7\n9 5 2 -1",
+          "output": "-1",
+          "explanation": "The target is absent."
+        }
+      ],
+      "hints": [
+        "The interval still halves each step, but comparison direction is reversed.",
+        "When the midpoint is too large, search toward larger indices."
+      ],
+      "editorial": "Use the standard inclusive interval. If A[mid]==target, return mid. Because the array is decreasing, A[mid]>target means the target, if present, lies to the right; otherwise it lies to the left. Move the corresponding boundary until found or empty. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;break;}if(a[m]>t)l=m+1;else r=m-1;}System.out.println(b);}}",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==t:b=m;break\n if a[m]>t:l=m+1\n else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;break;}if(a[m]>t)l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],t=v[1],a=v.slice(2),l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t){b=m;break;}if(a[m]>t)l=m+1;else r=m-1;}console.log(b);"
+      },
+      "tags": [
+        "binary-search",
+        "descending-order",
+        "exact-search",
+        "comparison-direction",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 8\n20 15 8 4 0 -3",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 7\n9 5 2 -1",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 8\n8",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 -5\n9 4 0 -5 -10",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "order-aware-search",
+          "search-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Demonstrates that the binary-search invariant depends on sorted direction, not only sortedness."
+      }
+    },
+    {
+      "id": "CDA-BS-0010",
+      "slug": "count-rotations-in-distinct-rotated-sorted-array",
+      "title": "Count Rotations in a Rotated Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A strictly increasing array was rotated left by an unknown number of positions. Given the rotated array, return the number of left rotations, which equals the index of its minimum value. The input is guaranteed to have distinct values.",
+      "input": "Read n followed by n distinct integers forming a rotated sorted array.",
+      "output": "Print the number of left rotations.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "The array is a rotation of a strictly increasing sequence with distinct values."
+      ],
+      "examples": [
+        {
+          "input": "7\n12 15 18 2 5 8 10",
+          "output": "3",
+          "explanation": "The minimum value 2 is at index 3, so the original array was rotated left three positions."
+        },
+        {
+          "input": "5\n1 3 5 7 9",
+          "output": "0",
+          "explanation": "The array is not rotated."
+        }
+      ],
+      "hints": [
+        "Compare the midpoint with the right endpoint.",
+        "The minimum lies in the unsorted half; preserve the minimum as a candidate."
+      ],
+      "editorial": "Maintain low and high. If A[mid]>A[high], the minimum is strictly to the right, so set low=mid+1. Otherwise the minimum is at mid or to its left, so set high=mid. When the pointers meet, that index is the minimum and the rotation count. Distinctness removes ambiguity. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement a boundary-safe binary search */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement a boundary-safe binary search */ }",
+        "javascript": "function solve() { /* implement a boundary-safe binary search */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[r])l=m+1;else r=m;}System.out.println(l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]>a[r]:l=m+1\n else:r=m\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[r])l=m+1;else r=m;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]>a[r])l=m+1;else r=m;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "rotated-array",
+        "minimum-index",
+        "rotation-count",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n12 15 18 2 5 8 10",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 3 5 7 9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n3 4 5 1 2",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n9 1 3 5",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "rotated-order-invariant",
+          "binary-search-minimum"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces binary search over a rotated order by locating its unique minimum."
+      }
+    }
+  ]
+}

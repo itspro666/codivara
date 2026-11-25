@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-dynamic-programming-0001",
+  "title": "Codivara Original DSA Questions — Dynamic Programming Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored DP candidate archetypes. These records are structured authoring placeholders, not finalized problem statements or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "dynamic-programming",
+    "targetInPolicy": 100,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-DP-0001",
+      "slug": "climbing-stairs-with-one-or-two-steps",
+      "title": "Climbing Stairs with One or Two Steps",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Climbing Stairs with One or Two Steps**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal climbing stairs with one or two steps decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 1 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0002",
+      "slug": "count-ways-with-steps-1-2-or-3",
+      "title": "Count Ways with Steps 1, 2, or 3",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Count Ways with Steps 1, 2, or 3**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal count ways with steps 1, 2, or 3 decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 2 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0003",
+      "slug": "minimum-cost-to-reach-the-last-stair",
+      "title": "Minimum Cost to Reach the Last Stair",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Minimum Cost to Reach the Last Stair**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal minimum cost to reach the last stair decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 3 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0004",
+      "slug": "maximum-non-adjacent-sum",
+      "title": "Maximum Non-Adjacent Sum",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Maximum Non-Adjacent Sum**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal maximum non-adjacent sum decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 4 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0005",
+      "slug": "circular-house-robber",
+      "title": "Circular House Robber",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Circular House Robber**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal circular house robber decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 5 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0006",
+      "slug": "maximum-sum-without-three-consecutive-picks",
+      "title": "Maximum Sum without Three Consecutive Picks",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Maximum Sum without Three Consecutive Picks**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal maximum sum without three consecutive picks decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 6 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0007",
+      "slug": "count-binary-strings-without-adjacent-ones",
+      "title": "Count Binary Strings without Adjacent Ones",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Count Binary Strings without Adjacent Ones**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal count binary strings without adjacent ones decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 7 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0008",
+      "slug": "decode-a-digit-message",
+      "title": "Decode a Digit Message",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Decode a Digit Message**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal decode a digit message decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 8 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0009",
+      "slug": "fibonacci-with-large-index",
+      "title": "Fibonacci with Large Index",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Fibonacci with Large Index**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal fibonacci with large index decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 9 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    },
+    {
+      "id": "CDA-DP-0010",
+      "slug": "minimum-jumps-with-variable-landing-costs",
+      "title": "Minimum Jumps with Variable Landing Costs",
+      "topic": "dynamic-programming",
+      "difficulty": "EASY",
+      "statement": "Create an original solution for the following dynamic-programming task: **Minimum Jumps with Variable Landing Costs**. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. The final prompt must specify all input limits, whether the result is a count, optimum value, or reconstructed solution, and the required behavior for impossible or empty states.",
+      "input": "Problem-specific input contract to be finalized during editorial completion; define n and every sequence, grid, cost, limit, and modulus explicitly.",
+      "output": "Print the requested optimum/count/feasibility result using the exact numeric and impossible-state conventions finalized in the statement.",
+      "constraints": [
+        "Draft candidate: exact dimensions and numeric bounds must be supplied before acceptance.",
+        "State count and transition complexity must fit the declared limits; arithmetic bounds and modulus (if any) must be explicit."
+      ],
+      "examples": [
+        {
+          "input": "Illustrative sample A — concrete values and serialization pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "The example must demonstrate the principal minimum jumps with variable landing costs decision and show how the chosen DP state represents the subproblem."
+        },
+        {
+          "input": "Illustrative sample B — boundary or competing-choice case pending prompt authoring.",
+          "output": "Pending exact recurrence and finalized contract.",
+          "explanation": "Use this example to distinguish the intended recurrence from a plausible greedy, overlapping, or invalid state transition."
+        }
+      ],
+      "hints": [
+        "Write the meaning of each DP state in one precise sentence before writing the recurrence.",
+        "List the base cases and all predecessor states; then choose an evaluation order that guarantees dependencies are ready."
+      ],
+      "editorial": "State design and recurrence are the core of this candidate. Define a prefix or position state, establish base cases, and combine the legal predecessor states in dependency order. Before approval, provide a formal recurrence, base cases, dependency order, correctness proof by induction on the state order, and a complexity derivation counting both states and transitions. Add reconstruction logic if the final contract requests an actual witness.",
+      "complexity": {
+        "time": "To be derived from finalized state count × transitions per state.",
+        "space": "To be derived from the finalized DP table; assess rolling-array compression separately."
+      },
+      "starterCode": {
+        "java": "class Solution { /* define a method after the final input and return contract is approved */ }",
+        "python": "def solve(data):\n    # define the final input and return contract before implementation\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature with the statement */ };",
+        "javascript": "function solve(data) { // finalize the input and return contract before implementation\n}"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation required.",
+        "python": "PENDING — executable Python reference implementation required.",
+        "cpp": "PENDING — executable C++ reference implementation required.",
+        "javascript": "PENDING — executable JavaScript reference implementation required."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete public boundary testcase pending final statement.",
+          "output": "Expected output pending recurrence and contract."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest legal dimensions and base-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Competing-choice or impossible-state case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum documented dimensions / numeric-bound case — serialize after contract finalization.",
+          "output": "Pending independently derived expected result."
+        }
+      ],
+      "tags": [
+        "dynamic-programming",
+        "foundation",
+        "state-design",
+        "recurrence"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "state-design",
+          "recurrence",
+          "base-cases",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Candidate sequence 10 in the Dynamic Programming pathway; add stable prerequisite question IDs after recurrence and dependency review."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-recursion-backtracking-0002",
+  "title": "Codivara Original DSA Questions — Recursion and Backtracking Batch 002 (Recursive Patterns)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; independently written statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "recursion-and-backtracking",
+    "targetInPolicy": 60,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-RB-0011",
+      "slug": "recursively-check-non-decreasing-array",
+      "title": "Check Whether an Array Is Sorted Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, determine whether it is sorted in non-decreasing order. Use recursion and leave the array unchanged.",
+      "input": "The first line contains n. The second line contains n integers; n may be zero.",
+      "output": "Print YES if the array is non-decreasing, otherwise NO.",
+      "constraints": [
+        "0 <= n <= 900",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n-2 0 0 4 9",
+          "output": "YES",
+          "explanation": "Every element is at least the element immediately before it."
+        },
+        {
+          "input": "4\n1 5 3 8",
+          "output": "NO",
+          "explanation": "The pair 5,3 violates non-decreasing order."
+        }
+      ],
+      "hints": [
+        "Compare adjacent elements at the current index.",
+        "If a[i] > a[i+1], reject immediately; otherwise check the remaining suffix."
+      ],
+      "editorial": "Define sortedFrom(i) to mean that suffix a[i..n-1] is non-decreasing. A suffix with fewer than two elements is sorted. Otherwise require a[i]<=a[i+1] and recursively check from i+1. The first violation returns false; if no violation exists, every adjacent pair is ordered. Time and stack space are O(n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static boolean sorted(long[] a, int i)",
+        "python": "def sorted_from(a, i):",
+        "cpp": "bool sortedFrom(const vector<long long>& a, int i)",
+        "javascript": "function sortedFrom(a, i)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(long[]a,int i){return i+1>=a.length||(a[i]<=a[i+1]&&f(a,i+1));}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,0)?\"YES\":\"NO\");}}",
+        "python": "def f(a,i):\n    return i+1>=len(a) or (a[i]<=a[i+1] and f(a,i+1))\nn=int(input());a=list(map(int,input().split())) if n else [];print('YES' if f(a,0) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(const vector<long long>&a,int i){return i+1>=(int)a.size()||(a[i]<=a[i+1]&&f(a,i+1));}int main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;cout<<(f(a,0)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);function f(i){return i+1>=n||(a[i]<=a[i+1]&&f(i+1));}console.log(f(0)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-2 0 0 4 9",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 5 3 8",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-7",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n9 7 5 3 1",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "arrays",
+        "order-invariant"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "adjacent-invariant",
+          "short-circuiting",
+          "empty-input"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0012",
+      "slug": "recursive-array-minimum",
+      "title": "Find the Minimum Array Value Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty integer array, find its minimum value using recursion over a suffix. Do not sort or modify the input.",
+      "input": "The first line contains n. The second line contains n signed integers.",
+      "output": "Print the minimum array value.",
+      "constraints": [
+        "1 <= n <= 900",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n8 -4 6 -9 2",
+          "output": "-9",
+          "explanation": "-9 is the smallest value in the array."
+        },
+        {
+          "input": "1\n17",
+          "output": "17",
+          "explanation": "A single element is its own minimum."
+        }
+      ],
+      "hints": [
+        "Let the recursive function return the minimum of a suffix.",
+        "For a suffix longer than one, compare its first value with the minimum of the rest."
+      ],
+      "editorial": "Define minFrom(i) as the minimum of a[i..n-1]. The last element is the base case. Otherwise return min(a[i],minFrom(i+1)). Every value is eventually considered, and the recurrence preserves the minimum-of-suffix invariant. Time and stack space are O(n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long minFrom(long[] a, int i)",
+        "python": "def min_from(a, i):",
+        "cpp": "long long minFrom(const vector<long long>& a, int i)",
+        "javascript": "function minFrom(a, i)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long[]a,int i){return i==a.length-1?a[i]:Math.min(a[i],f(a,i+1));}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,0));}}",
+        "python": "def f(a,i):\n    return a[i] if i==len(a)-1 else min(a[i],f(a,i+1))\nn=int(input());a=list(map(int,input().split()));print(f(a,0))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(const vector<long long>&a,int i){return i==(int)a.size()-1?a[i]:min(a[i],f(a,i+1));}int main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;cout<<f(a,0)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],a=t.slice(1,1+n);function f(i){return i===n-1?a[i]:Math.min(a[i],f(i+1));}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 -4 6 -9 2",
+          "output": "-9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\n17",
+          "output": "17"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-1 -1 -1 -1",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1000000000 0 -1000000000",
+          "output": "-1000000000"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n9 8 7 6 5 4",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "arrays",
+        "minimum"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-aggregation",
+          "negative-values",
+          "base-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0013",
+      "slug": "last-occurrence-recursive-array-search",
+      "title": "Find the Last Occurrence of a Target Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and a target x, return the last zero-based index containing x, or -1 if x does not occur. Search recursively from right to left.",
+      "input": "The first line contains n and x. The second line contains n integers.",
+      "output": "Print the greatest index i such that a[i]=x, or -1.",
+      "constraints": [
+        "0 <= n <= 900",
+        "-10^9 <= a[i],x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n3 1 3 5 3 2 3",
+          "output": "6",
+          "explanation": "The final occurrence of 3 is at index 6."
+        },
+        {
+          "input": "4 8\n1 2 3 4",
+          "output": "-1",
+          "explanation": "The target is absent."
+        }
+      ],
+      "hints": [
+        "Start at index n-1.",
+        "When the current element matches, return immediately because all larger indices have already been checked."
+      ],
+      "editorial": "Search the suffix in descending index order. The base case i<0 returns -1. If a[i]=x, return i; otherwise recurse with i-1. The first match encountered is therefore the greatest matching index. Each element is checked at most once, giving O(n) time and O(n) recursion stack.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int last(long[] a, int i, long x)",
+        "python": "def last_occurrence(a, i, x):",
+        "cpp": "int lastOccurrence(const vector<long long>& a, int i, long long x)",
+        "javascript": "function lastOccurrence(a, i, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int f(long[]a,int i,long x){if(i<0)return -1;return a[i]==x?i:f(a,i-1,x);}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();System.out.println(f(a,n-1,x));}}",
+        "python": "def f(a,i,x):\n    if i<0:return -1\n    return i if a[i]==x else f(a,i-1,x)\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else [];print(f(a,n-1,x))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int f(const vector<long long>&a,int i,long long x){if(i<0)return -1;return a[i]==x?i:f(a,i-1,x);}int main(){int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;cout<<f(a,n-1,x)<<'\\n';}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);const n=t[0],x=t[1],a=t.slice(2,2+n);function f(i){return i<0?-1:(a[i]===x?i:f(i-1));}console.log(f(n-1));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3\n3 1 3 5 3 2 3",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 8\n1 2 3 4",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 -2\n-2 -2 1 -2 0",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 9\n9 9 9 9",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "arrays",
+        "linear-search"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-search",
+          "right-to-left",
+          "boundary-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0014",
+      "slug": "recursive-vowel-count",
+      "title": "Count Vowels in a String Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given a whitespace-free ASCII token, count its vowels. The vowels are a, e, i, o, and u in either lowercase or uppercase. Use recursion and do not alter the string.",
+      "input": "A single whitespace-free ASCII token.",
+      "output": "Print the number of vowels in the token.",
+      "constraints": [
+        "1 <= token length <= 900",
+        "The token contains only English letters."
+      ],
+      "examples": [
+        {
+          "input": "Codivara",
+          "output": "4",
+          "explanation": "The vowels are o, i, a, and a."
+        },
+        {
+          "input": "rhythm",
+          "output": "0",
+          "explanation": "The token contains no a, e, i, o, or u."
+        }
+      ],
+      "hints": [
+        "Inspect the first character and add one if it is a vowel.",
+        "Recurse on the suffix beginning at the next character."
+      ],
+      "editorial": "Let count(i) count vowels in s[i..n-1]. Return zero when i=n. Otherwise add the vowel indicator for s[i] to count(i+1). Each character is examined once. Time and call-stack space are O(n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int countVowels(String s, int i)",
+        "python": "def count_vowels(s, i):",
+        "cpp": "int countVowels(const string& s, int i)",
+        "javascript": "function countVowels(s, i)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int f(String s,int i){if(i==s.length())return 0;char c=Character.toLowerCase(s.charAt(i));return (\"aeiou\".indexOf(c)>=0?1:0)+f(s,i+1);}public static void main(String[]z){System.out.println(f(new Scanner(System.in).next(),0));}}",
+        "python": "def f(s,i):\n    if i==len(s):return 0\n    return (s[i].lower() in 'aeiou')+f(s,i+1)\nprint(f(input().strip(),0))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int f(const string&s,int i){if(i==(int)s.size())return 0;char c=tolower((unsigned char)s[i]);return (string(\"aeiou\").find(c)!=string::npos)+f(s,i+1);}int main(){string s;if(cin>>s)cout<<f(s,0)<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();function f(i){return i===s.length?0:('aeiou'.includes(s[i].toLowerCase())?1:0)+f(i+1);}console.log(f(0));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Codivara",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "rhythm",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "AEIOU",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Algorithm",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "strings",
+        "character-count"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recursive-counting",
+          "character-normalization",
+          "base-case"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0015",
+      "slug": "recursive-subsequence-check",
+      "title": "Check Whether One String Is a Subsequence of Another Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "EASY",
+      "statement": "Given strings s and t, determine whether s is a subsequence of t. Characters must appear in the same order, but they need not be adjacent. Both strings contain lowercase English letters.",
+      "input": "Two whitespace-free strings s and t.",
+      "output": "Print YES if s is a subsequence of t; otherwise print NO.",
+      "constraints": [
+        "1 <= length(s),length(t) <= 900"
+      ],
+      "examples": [
+        {
+          "input": "ace abcde",
+          "output": "YES",
+          "explanation": "The characters a, c, and e appear in t in the required order."
+        },
+        {
+          "input": "aec abcde",
+          "output": "NO",
+          "explanation": "The character e appears before c in t, so the order cannot be matched."
+        }
+      ],
+      "hints": [
+        "Keep one index in each string.",
+        "When characters match, advance both; otherwise advance only through t."
+      ],
+      "editorial": "Define match(i,j) for the unconsumed suffixes s[i..] and t[j..]. If i reaches the end of s, every required character has been matched. If j reaches the end first, matching is impossible. Equal characters advance both indices; otherwise skip t[j]. Each call advances j, so the recursion terminates in O(|t|) time and O(|t|) stack space.",
+      "complexity": {
+        "time": "O(|t|)",
+        "space": "O(|t|) recursion stack"
+      },
+      "starterCode": {
+        "java": "static boolean isSubsequence(String s, String t, int i, int j)",
+        "python": "def is_subsequence(s, t, i, j):",
+        "cpp": "bool isSubsequence(const string& s, const string& t, int i, int j)",
+        "javascript": "function isSubsequence(s, t, i, j)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static boolean f(String s,String t,int i,int j){if(i==s.length())return true;if(j==t.length())return false;return s.charAt(i)==t.charAt(j)?f(s,t,i+1,j+1):f(s,t,i,j+1);}public static void main(String[]z){Scanner q=new Scanner(System.in);String s=q.next(),t=q.next();System.out.println(f(s,t,0,0)?\"YES\":\"NO\");}}",
+        "python": "def f(s,t,i,j):\n    if i==len(s):return True\n    if j==len(t):return False\n    return f(s,t,i+1,j+1) if s[i]==t[j] else f(s,t,i,j+1)\ns,t=input().split();print('YES' if f(s,t,0,0) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool f(const string&s,const string&t,int i,int j){if(i==(int)s.size())return true;if(j==(int)t.size())return false;return s[i]==t[j]?f(s,t,i+1,j+1):f(s,t,i,j+1);}int main(){string s,t;if(cin>>s>>t)cout<<(f(s,t,0,0)?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const [s,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);function f(i,j){if(i===s.length)return true;if(j===t.length)return false;return s[i]===t[j]?f(i+1,j+1):f(i,j+1);}console.log(f(0,0)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "ace abcde",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aec abcde",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc abc",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "a zzzaz",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcd abc",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "strings",
+        "subsequence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "two-index-recursion",
+          "short-circuiting",
+          "sequence-order"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0016",
+      "slug": "recursive-modular-exponentiation",
+      "title": "Compute Modular Power by Recursive Exponentiation",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given non-negative integers a, e, and m, compute a^e modulo m using recursive exponentiation by squaring. Return the least non-negative residue.",
+      "input": "Three integers a, e, and m.",
+      "output": "Print (a^e) mod m.",
+      "constraints": [
+        "0 <= a <= 10^9",
+        "0 <= e <= 10^18",
+        "1 <= m <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "2 10 1000",
+          "output": "24",
+          "explanation": "2^10 is 1024, whose remainder modulo 1000 is 24."
+        },
+        {
+          "input": "7 0 13",
+          "output": "1",
+          "explanation": "Any number to exponent zero is 1; modulo 13 the result is 1."
+        }
+      ],
+      "hints": [
+        "Halve the exponent at every recursive call.",
+        "Compute the half-power once, square it, and multiply by a when the exponent is odd."
+      ],
+      "editorial": "Define power(e). For e=0 return 1 mod m. Recursively compute h=power(floor(e/2)); then h² mod m is the even-exponent result, and multiply once by a mod m for odd e. Since values reduced modulo m are below 10^9, their product is below 10^18 and fits signed 64-bit arithmetic. Recursion depth is O(log e).",
+      "complexity": {
+        "time": "O(log e)",
+        "space": "O(log e) recursion stack"
+      },
+      "starterCode": {
+        "java": "static long modPow(long a, long e, long m)",
+        "python": "def mod_pow(a, e, m):",
+        "cpp": "long long modPow(long long a, long long e, long long m)",
+        "javascript": "function modPow(a, e, m)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(long a,long e,long m){if(e==0)return 1%m;long h=f(a,e/2,m),v=h*h%m;return e%2==0?v:v*a%m;}public static void main(String[]z){Scanner s=new Scanner(System.in);System.out.println(f(s.nextLong(),s.nextLong(),s.nextLong()));}}",
+        "python": "def f(a,e,m):\n    if e==0:return 1%m\n    h=f(a,e//2,m);v=h*h%m\n    return v if e%2==0 else v*a%m\na,e,m=map(int,input().split());print(f(a,e,m))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(long long a,long long e,long long m){if(e==0)return 1%m;long long h=f(a,e/2,m),v=h*h%m;return e%2?v*a%m:v;}int main(){long long a,e,m;if(cin>>a>>e>>m)cout<<f(a,e,m)<<'\\n';}",
+        "javascript": "const [a,e,m]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);function f(x,y,mod){if(y===0n)return 1n%mod;const h=f(x,y/2n,mod),v=h*h%mod;return y%2n===0n?v:v*x%mod;}console.log(f(a,e,m).toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2 10 1000",
+          "output": "24"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7 0 13",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 100 17",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4 5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1000000000 1000000000000000000 999999937",
+          "output": "306034211"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "divide-and-conquer",
+        "number-theory"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "exponentiation-by-squaring",
+          "modular-arithmetic",
+          "logarithmic-recursion"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0017",
+      "slug": "memoized-binomial-coefficient",
+      "title": "Compute a Binomial Coefficient with Memoized Recursion",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n and k, compute the binomial coefficient C(n,k), the number of ways to choose k elements from n distinct elements. Use Pascal's recurrence with memoization.",
+      "input": "Two integers n and k.",
+      "output": "Print C(n,k).",
+      "constraints": [
+        "0 <= n <= 30",
+        "0 <= k <= n"
+      ],
+      "examples": [
+        {
+          "input": "5 2",
+          "output": "10",
+          "explanation": "There are 10 ways to choose two elements from five."
+        },
+        {
+          "input": "8 0",
+          "output": "1",
+          "explanation": "There is exactly one way to choose no elements."
+        }
+      ],
+      "hints": [
+        "C(n,0) and C(n,n) are base cases.",
+        "For an interior state, C(n,k)=C(n-1,k-1)+C(n-1,k); cache computed states."
+      ],
+      "editorial": "Use Pascal's recurrence and memoize each pair (n,k). The boundary coefficients are one. Every other state depends on two smaller n values, so the recursion terminates. There are O(nk) possible states and each is computed once; memo storage is O(nk) and recursion depth is O(n).",
+      "complexity": {
+        "time": "O(nk)",
+        "space": "O(nk) memo table plus O(n) stack"
+      },
+      "starterCode": {
+        "java": "static long choose(int n, int k, long[][] memo)",
+        "python": "def choose(n, k, memo):",
+        "cpp": "long long choose(int n, int k, vector<vector<long long>>& memo)",
+        "javascript": "function choose(n, k, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int n,int k,long[][]m){if(k==0||k==n)return 1;if(m[n][k]!=-1)return m[n][k];return m[n][k]=f(n-1,k-1,m)+f(n-1,k,m);}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[][]m=new long[n+1][k+1];for(long[]r:m)Arrays.fill(r,-1);System.out.println(f(n,k,m));}}",
+        "python": "from functools import lru_cache\n@lru_cache(None)\ndef f(n,k):\n    if k==0 or k==n:return 1\n    return f(n-1,k-1)+f(n-1,k)\nn,k=map(int,input().split());print(f(n,k))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int n,int k,vector<vector<long long>>&m){if(k==0||k==n)return 1;if(m[n][k]!=-1)return m[n][k];return m[n][k]=f(n-1,k-1,m)+f(n-1,k,m);}int main(){int n,k;if(!(cin>>n>>k))return 0;vector<vector<long long>>m(n+1,vector<long long>(k+1,-1));cout<<f(n,k,m)<<'\\n';}",
+        "javascript": "const [n,k]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),m=Array.from({length:n+1},()=>Array(k+1).fill(-1));function f(a,b){if(b===0||b===a)return 1;if(m[a][b]!==-1)return m[a][b];return m[a][b]=f(a-1,b-1)+f(a-1,b);}console.log(f(n,k));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2",
+          "output": "10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "8 0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "30 15",
+          "output": "155117520"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10 10",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "memoization",
+        "combinatorics"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "pascal-recurrence",
+          "memoization",
+          "state-reuse"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0018",
+      "slug": "josephus-survivor-recursive",
+      "title": "Find the Josephus Survivor Recursively",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "There are n people numbered 1 through n in a circle. Starting at person 1, count k people and eliminate the k-th; counting resumes at the next person. Continue until one person remains. Return the survivor's original label.",
+      "input": "Two integers n and k.",
+      "output": "Print the survivor's label using 1-based numbering.",
+      "constraints": [
+        "1 <= n <= 1000",
+        "1 <= k <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2",
+          "output": "3",
+          "explanation": "Eliminations are 2, 4, 1, and 5, leaving person 3."
+        },
+        {
+          "input": "7 3",
+          "output": "4",
+          "explanation": "Applying the recurrence leaves person 4."
+        }
+      ],
+      "hints": [
+        "Use a zero-based survivor index for easier recurrence.",
+        "For one person, the survivor index is zero. When a new person is added, shift by k and wrap modulo the new size."
+      ],
+      "editorial": "Let J(n,k) be the zero-based survivor for n people. J(1,k)=0 and J(n,k)=(J(n-1,k)+k) mod n. The recurrence maps the survivor in the reduced circle back to the original labels. Return J(n,k)+1. It uses O(n) time and O(n) recursive stack space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static int josephus(int n, long k)",
+        "python": "def josephus(n, k):",
+        "cpp": "int josephus(int n, long long k)",
+        "javascript": "function josephus(n, k)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int n,long k){return n==1?0:(f(n-1,k)+k)%n;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();System.out.println(f(n,k)+1);}}",
+        "python": "def f(n,k):\n    return 0 if n==1 else (f(n-1,k)+k)%n\nn,k=map(int,input().split());print(f(n,k)+1)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int n,long long k){return n==1?0:(f(n-1,k)+k)%n;}int main(){int n;long long k;if(cin>>n>>k)cout<<f(n,k)+1<<'\\n';}",
+        "javascript": "const [n,k]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);function f(x){return x===1?0:(f(x-1)+k)%x;}console.log(f(n)+1);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7 3",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 999",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10 2",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "mathematics",
+        "circular-elimination"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "recurrence-derivation",
+          "index-remapping",
+          "modulo"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0019",
+      "slug": "tower-of-hanoi-move-sequence",
+      "title": "Print the Moves for the Tower of Hanoi",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "Given n disks stacked on peg A in increasing size from top to bottom, print a legal sequence of moves that transfers the full stack to peg C using peg B. Move one disk at a time and never place a larger disk on a smaller disk.",
+      "input": "An integer n followed by three distinct peg labels A, B, and C.",
+      "output": "Print each move on its own line as `disk d: X -> Y`, where d is the disk number and 1 is the smallest disk.",
+      "constraints": [
+        "1 <= n <= 10",
+        "The three peg labels are single uppercase letters."
+      ],
+      "examples": [
+        {
+          "input": "2\nA B C",
+          "output": "disk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C",
+          "explanation": "Move the top disk aside, move the large disk to C, then place the small disk on top."
+        },
+        {
+          "input": "1\nX Y Z",
+          "output": "disk 1: X -> Z",
+          "explanation": "A single disk moves directly from the source peg to the destination peg."
+        }
+      ],
+      "hints": [
+        "Move n-1 disks from source to auxiliary.",
+        "Move disk n to destination, then move n-1 disks from auxiliary to destination."
+      ],
+      "editorial": "The recursive state is (n,source,auxiliary,destination). For n=1, print the single legal move. For n>1, solve the smaller transfer to the auxiliary peg, move disk n to the destination, and transfer the smaller stack onto it. The recurrence T(n)=2T(n-1)+1 gives 2^n-1 moves. Time is O(2^n); stack depth is O(n).",
+      "complexity": {
+        "time": "O(2^n) output moves",
+        "space": "O(n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static void hanoi(int n, char from, char aux, char to)",
+        "python": "def hanoi(n, source, auxiliary, target):",
+        "cpp": "void hanoi(int n, char from, char aux, char to)",
+        "javascript": "function hanoi(n, from, aux, to)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static void h(int n,char a,char b,char c){if(n==0)return;h(n-1,a,c,b);System.out.println(\"disk \"+n+\": \"+a+\" -> \"+c);h(n-1,b,a,c);}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();char a=s.next().charAt(0),b=s.next().charAt(0),c=s.next().charAt(0);h(n,a,b,c);}}",
+        "python": "def h(n,a,b,c):\n    if n==0:return\n    h(n-1,a,c,b)\n    print(f'disk {n}: {a} -> {c}')\n    h(n-1,b,a,c)\nn=int(input());a,b,c=input().split();h(n,a,b,c)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;void h(int n,char a,char b,char c){if(n==0)return;h(n-1,a,c,b);cout<<\"disk \"<<n<<\": \"<<a<<\" -> \"<<c<<'\\n';h(n-1,b,a,c);}int main(){int n;char a,b,c;if(cin>>n>>a>>b>>c)h(n,a,b,c);}",
+        "javascript": "const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]),[a,b,c]=t.slice(1);function h(k,x,y,z){if(k===0)return;h(k-1,x,z,y);console.log(`disk ${k}: ${x} -> ${z}`);h(k-1,y,x,z);}h(n,a,b,c);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2\nA B C",
+          "output": "disk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\nX Y Z",
+          "output": "disk 1: X -> Z"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\nA B C",
+          "output": "disk 1: A -> C\ndisk 2: A -> B\ndisk 1: C -> B\ndisk 3: A -> C\ndisk 1: B -> A\ndisk 2: B -> C\ndisk 1: A -> C"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\nA B C",
+          "output": "disk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C\ndisk 3: A -> B\ndisk 1: C -> A\ndisk 2: C -> B\ndisk 1: A -> B\ndisk 4: A -> C\ndisk 1: B -> C\ndisk 2: B -> A\ndisk 1: C -> A\ndisk 3: B -> C\ndisk 1: A -> B\ndisk 2: A -> C\ndisk 1: B -> C"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\nP Q R",
+          "output": "disk 1: P -> Q\ndisk 2: P -> R\ndisk 1: Q -> R"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "divide-and-conquer",
+        "classic-puzzle"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "divide-and-conquer",
+          "recursive-move-design",
+          "exponential-output"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    },
+    {
+      "id": "CDA-RB-0020",
+      "slug": "recursive-staircase-count",
+      "title": "Count Staircase Routes with One- or Two-Step Moves",
+      "topic": "recursion-and-backtracking",
+      "difficulty": "MEDIUM",
+      "statement": "A staircase has n steps. Each move climbs either one or two steps. Count the distinct move sequences that reach exactly step n, using memoized recursion. There is one way to stand at step zero.",
+      "input": "A single integer n.",
+      "output": "Print the number of distinct routes to step n.",
+      "constraints": [
+        "0 <= n <= 40"
+      ],
+      "examples": [
+        {
+          "input": "4",
+          "output": "5",
+          "explanation": "The routes correspond to 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, and 2+2."
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "explanation": "Only one move of one step reaches the first step."
+        }
+      ],
+      "hints": [
+        "Define ways(0)=1 and ways(negative)=0.",
+        "A route to n ends with either a one-step move or a two-step move."
+      ],
+      "editorial": "Use ways(n)=ways(n-1)+ways(n-2), with ways(0)=1 and ways(n<0)=0. Memoization ensures each state is evaluated once rather than repeatedly exploring the same suffix. There are O(n) states and constant work per state, with O(n) memo and recursion space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) memo table and recursion stack"
+      },
+      "starterCode": {
+        "java": "static long ways(int n, long[] memo)",
+        "python": "def ways(n, memo):",
+        "cpp": "long long ways(int n, vector<long long>& memo)",
+        "javascript": "function ways(n, memo)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int n,long[]m){if(n<0)return 0;if(n==0)return 1;if(m[n]!=-1)return m[n];return m[n]=f(n-1,m)+f(n-2,m);}public static void main(String[]z){int n=new Scanner(System.in).nextInt();long[]m=new long[n+1];Arrays.fill(m,-1);System.out.println(f(n,m));}}",
+        "python": "from functools import lru_cache\n@lru_cache(None)\ndef f(n):\n    if n<0:return 0\n    if n==0:return 1\n    return f(n-1)+f(n-2)\nprint(f(int(input())))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(int n,vector<long long>&m){if(n<0)return 0;if(n==0)return 1;if(m[n]!=-1)return m[n];return m[n]=f(n-1,m)+f(n-2,m);}int main(){int n;if(!(cin>>n))return 0;vector<long long>m(n+1,-1);cout<<f(n,m)<<'\\n';}",
+        "javascript": "const n=Number(require('fs').readFileSync(0,'utf8').trim()),m=Array(n+1).fill(-1);function f(x){if(x<0)return 0;if(x===0)return 1;if(m[x]!==-1)return m[x];return m[x]=f(x-1)+f(x-2);}console.log(f(n));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "10",
+          "output": "89"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "40",
+          "output": "165580141"
+        }
+      ],
+      "tags": [
+        "recursion",
+        "memoization",
+        "counting"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "memoization",
+          "overlapping-subproblems",
+          "recurrence"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "This step reinforces recursive state design and builds toward combinatorial recursion and backtracking."
+      }
+    }
+  ]
+}

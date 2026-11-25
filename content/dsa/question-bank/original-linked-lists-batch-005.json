@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-linked-lists-0005",
+  "title": "Codivara Original DSA Questions — Linked Lists Batch 005 (Random and Doubly Linked Lists)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored linked-list problem statements, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "linked-lists",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 3,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-LL-0037",
+      "slug": "clone-linked-list-with-random-pointers",
+      "title": "Clone a Linked List with Random Pointers",
+      "topic": "linked-lists",
+      "difficulty": "HARD",
+      "statement": "Each node in a singly linked list has a next pointer and a random pointer that may refer to any node in the list or be null. Create a deep copy with the same value sequence and random-pointer relationships. Every copied node must be a distinct object.",
+      "input": "The first line contains n. The second line contains n values. The third line contains n random indices; -1 represents null, otherwise the index is zero-based.",
+      "output": "Print copied values on line one and copied random-target indices on line two, using -1 for null.",
+      "constraints": [
+        "0 <= n <= 100000",
+        "-10^9 <= value <= 10^9",
+        "Each random index is -1 or in [0,n)."
+      ],
+      "examples": [
+        {
+          "input": "4\n7 8 9 10\n2 0 -1 2",
+          "output": "7 8 9 10\n2 0 -1 2",
+          "explanation": "The clone preserves the value sequence and corresponding random targets."
+        },
+        {
+          "input": "2\n1 2\n-1 -1",
+          "output": "1 2\n-1 -1",
+          "explanation": "Both copied random pointers remain null."
+        }
+      ],
+      "hints": [
+        "Interleave each clone immediately after its original node.",
+        "Set clone.random to original.random.next, then detach the two chains."
+      ],
+      "editorial": "Insert a clone after every original node. For original x, its copy is x.next. Set copy.random=x.random.next when x.random is non-null. Finally separate the interleaved chain into original and copied lists, restoring the original next links. This takes linear time and uses no auxiliary identity map.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1) auxiliary mapping space, excluding the n clone nodes"
+      },
+      "starterCode": {
+        "java": "static Node cloneRandomList(Node head)",
+        "python": "def clone_random_list(head):",
+        "cpp": "Node* cloneRandomList(Node* head)",
+        "javascript": "function cloneRandomList(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main {\n static class N { long v; N next, random; N(long v){this.v=v;} }\n public static void main(String[] z){\n  Scanner s=new Scanner(System.in); int n=s.nextInt(); N[] a=new N[n];\n  for(int i=0;i<n;i++)a[i]=new N(s.nextLong());\n  int[] r=new int[n]; for(int i=0;i<n;i++)r[i]=s.nextInt();\n  for(int i=0;i+1<n;i++)a[i].next=a[i+1];\n  for(int i=0;i<n;i++)if(r[i]>=0)a[i].random=a[r[i]];\n  N h=n==0?null:a[0];\n  for(N p=h;p!=null;){N q=new N(p.v);q.next=p.next;p.next=q;p=q.next;}\n  for(N p=h;p!=null;p=p.next.next)if(p.random!=null)p.next.random=p.random.next;\n  N d=new N(0),tail=d,p=h;\n  while(p!=null){N q=p.next,nx=q.next;p.next=nx;q.next=(nx==null?null:nx.next);tail.next=q;tail=q;p=nx;}\n  N c=d.next; IdentityHashMap<N,Integer> idx=new IdentityHashMap<>();int i=0;\n  for(N q=c;q!=null;q=q.next)idx.put(q,i++);\n  boolean first=true;for(N q=c;q!=null;q=q.next){if(!first)System.out.print(\" \");first=false;System.out.print(q.v);}System.out.println();\n  first=true;for(N q=c;q!=null;q=q.next){if(!first)System.out.print(\" \");first=false;System.out.print(q.random==null?-1:idx.get(q.random));}System.out.println();\n }\n}",
+        "python": "class Node:\n    def __init__(self,v):\n        self.v=v; self.next=None; self.random=None\ndef walk(h):\n    while h:\n        yield h\n        h=h.next\nn=int(input()); vals=list(map(int,input().split())) if n else []\nr=list(map(int,input().split())) if n else []\na=[Node(x) for x in vals]\nfor i in range(n-1): a[i].next=a[i+1]\nfor i,j in enumerate(r):\n    if j>=0: a[i].random=a[j]\nh=a[0] if n else None\np=h\nwhile p:\n    q=Node(p.v); q.next=p.next; p.next=q; p=q.next\np=h\nwhile p:\n    if p.random: p.next.random=p.random.next\n    p=p.next.next\nd=Node(0); tail=d; p=h\nwhile p:\n    q=p.next; nx=q.next; p.next=nx; q.next=nx.next if nx else None; tail.next=q; tail=q; p=nx\nclone=d.next; idx={q:i for i,q in enumerate(walk(clone))}\nprint(' '.join(str(q.v) for q in walk(clone)))\nprint(' '.join(str(-1 if q.random is None else idx[q.random]) for q in walk(clone)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nstruct N{long long v;N*next=nullptr,*random=nullptr;N(long long x):v(x){}};\nint main(){\n int n;if(!(cin>>n))return 0;vector<N*> a(n);\n for(int i=0;i<n;i++){long long x;cin>>x;a[i]=new N(x);}\n vector<int> r(n);for(int&i:r)cin>>i;\n for(int i=0;i+1<n;i++)a[i]->next=a[i+1];\n for(int i=0;i<n;i++)if(r[i]>=0)a[i]->random=a[r[i]];\n N*h=n?a[0]:nullptr;\n for(N*p=h;p;){N*q=new N(p->v);q->next=p->next;p->next=q;p=q->next;}\n for(N*p=h;p;p=p->next->next)if(p->random)p->next->random=p->random->next;\n N*d=new N(0),*tail=d,*p=h;\n while(p){N*q=p->next,*nx=q->next;p->next=nx;q->next=nx?nx->next:nullptr;tail->next=q;tail=q;p=nx;}\n N*c=d->next;unordered_map<N*,int>idx;int i=0;\n for(N*q=c;q;q=q->next)idx[q]=i++;\n bool first=true;for(N*q=c;q;q=q->next){if(!first)cout<<' ';first=false;cout<<q->v;}cout<<'\\n';\n first=true;for(N*q=c;q;q=q->next){if(!first)cout<<' ';first=false;cout<<(q->random?idx[q->random]:-1);}cout<<'\\n';\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;this.random=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],a=[];\nfor(let i=0;i<n;i++)a.push(new Node(t[z++]));\nconst r=t.slice(z,z+n);\nfor(let i=0;i+1<n;i++)a[i].next=a[i+1];\nfor(let i=0;i<n;i++)if(r[i]>=0)a[i].random=a[r[i]];\nlet h=a[0]||null,p=h;\nwhile(p){const q=new Node(p.v);q.next=p.next;p.next=q;p=q.next;}\np=h;while(p){if(p.random)p.next.random=p.random.next;p=p.next.next;}\nconst d=new Node(0);let tail=d;p=h;\nwhile(p){const q=p.next,nx=q.next;p.next=nx;q.next=nx?nx.next:null;tail.next=q;tail=q;p=nx;}\nconst clone=d.next,idx=new Map();let i=0;\nfor(let q=clone;q;q=q.next)idx.set(q,i++);\nconst values=[],random=[];\nfor(let q=clone;q;q=q.next){values.push(q.v);random.push(q.random===null?-1:idx.get(q.random));}\nconsole.log(values.join(' '));console.log(random.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\n7 8 9 10\n2 0 -1 2",
+          "output": "7 8 9 10\n2 0 -1 2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n1 2\n-1 -1",
+          "output": "1 2\n-1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n\n",
+          "output": "\n\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5\n0",
+          "output": "5\n0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 1\n2 2 2",
+          "output": "1 1 1\n2 2 2"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "clone",
+        "random-pointer"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "deep-copy",
+          "interleaving-technique",
+          "random-pointer-identity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Handle richer node relationships and structural invariants, accounting for identity, bidirectional links, or circular topology."
+      }
+    },
+    {
+      "id": "CDA-LL-0038",
+      "slug": "reverse-doubly-linked-list",
+      "title": "Reverse a Doubly Linked List",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a doubly linked list, reverse its order by swapping each node's next and previous links. Reuse the existing nodes.",
+      "input": "The first line contains n, followed by n integer values.",
+      "output": "Print the values of the reversed list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1",
+          "explanation": "The old tail becomes the new head and each next/previous relationship is reversed."
+        },
+        {
+          "input": "2\n7 9",
+          "output": "9 7",
+          "explanation": "The two nodes exchange positions."
+        }
+      ],
+      "hints": [
+        "At each node, exchange next and prev.",
+        "Save the old next reference before swapping so traversal continues forward."
+      ],
+      "editorial": "Traverse using the original next reference. At each node, swap next and prev; then continue through the saved original next. The final node processed is the new head. Every forward link becomes a backward link and vice versa.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node reverseDoubly(Node head)",
+        "python": "def reverse_doubly(head):",
+        "cpp": "Node* reverseDoubly(Node* head)",
+        "javascript": "function reverseDoubly(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{\n static class N{long v;N next,prev;N(long v){this.v=v;}}\n public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N h=null,t=null;\n  for(int i=0;i<n;i++){N q=new N(s.nextLong());q.prev=t;if(t!=null)t.next=q;else h=q;t=q;}\n  N p=h,nh=null;while(p!=null){N nx=p.next;p.next=p.prev;p.prev=nx;nh=p;p=nx;}\n  boolean f=true;for(N q=nh;q!=null;q=q.next){if(!f)System.out.print(\" \");f=false;System.out.print(q.v);}System.out.println();\n }\n}",
+        "python": "class Node:\n    def __init__(self,v): self.v=v; self.next=None; self.prev=None\nn=int(input());a=list(map(int,input().split())) if n else []\nnodes=[Node(x) for x in a]\nfor i in range(n):\n    if i: nodes[i].prev=nodes[i-1]; nodes[i-1].next=nodes[i]\np=nodes[0] if n else None; new=None\nwhile p:\n    nx=p.next; p.next=p.prev; p.prev=nx; new=p; p=nx\nout=[]\nwhile new: out.append(str(new.v)); new=new.next\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr,*prev=nullptr;N(long long x):v(x){}};\nint main(){int n;if(!(cin>>n))return 0;N*h=nullptr,*tail=nullptr;\n for(int i=0;i<n;i++){long long x;cin>>x;N*q=new N(x);q->prev=tail;if(tail)tail->next=q;else h=q;tail=q;}\n N*p=h,*nh=nullptr;while(p){N*nx=p->next;swap(p->next,p->prev);nh=p;p=nx;}\n bool f=true;for(N*q=nh;q;q=q->next){if(!f)cout<<' ';f=false;cout<<q->v;}cout<<'\\n';\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;this.prev=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],a=t.slice(1,1+n),nodes=a.map(x=>new Node(x));\nfor(let i=0;i<n;i++){if(i)nodes[i].prev=nodes[i-1];if(i+1<n)nodes[i].next=nodes[i+1];}\nlet p=nodes[0]||null,nh=null;while(p){const nx=p.next;[p.next,p.prev]=[p.prev,p.next];nh=p;p=nx;}\nconst out=[];for(let q=nh;q;q=q.next)out.push(q.v);console.log(out.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "5 4 3 2 1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n7 9",
+          "output": "9 7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n8",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-1 0 0 5",
+          "output": "5 0 0 -1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "doubly-linked-list",
+        "reversal"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prev-next-symmetry",
+          "bidirectional-invariant",
+          "in-place-reversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Handle richer node relationships and structural invariants, accounting for identity, bidirectional links, or circular topology."
+      }
+    },
+    {
+      "id": "CDA-LL-0039",
+      "slug": "insert-sorted-doubly-linked-list",
+      "title": "Insert a Value into a Sorted Doubly Linked List",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a doubly linked list sorted in non-decreasing order and a value x, insert a new node while keeping the list sorted. Insert before the first node whose value is at least x; if none exists, append at the tail.",
+      "input": "The first line contains n and x. The second line contains n sorted integer values.",
+      "output": "Print the values after insertion.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= values,x <= 10^9",
+        "Input values are sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "4 5\n1 3 5 8",
+          "output": "1 3 5 5 8",
+          "explanation": "The new node is inserted before the first existing 5."
+        },
+        {
+          "input": "3 9\n1 4 7",
+          "output": "1 4 7 9",
+          "explanation": "No existing node is at least 9, so append the value."
+        }
+      ],
+      "hints": [
+        "Find the first node with value greater than or equal to x.",
+        "Update both directions of the predecessor/new-node/current links."
+      ],
+      "editorial": "Traverse to the first node with value>=x. Insert the new node before it, updating predecessor.next and current.prev as applicable. If no such node exists, append after the tail. If inserted before the old head, update the head. Both directional link invariants must remain consistent.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) to build the list; O(1) insertion space"
+      },
+      "starterCode": {
+        "java": "static Node insertSorted(Node head, long x)",
+        "python": "def insert_sorted(head, x):",
+        "cpp": "Node* insertSorted(Node* head, long long x)",
+        "javascript": "function insertSorted(head, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main{\n static class N{long v;N next,prev;N(long v){this.v=v;}}\n public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();N h=null,tail=null;\n  for(int i=0;i<n;i++){N q=new N(s.nextLong());q.prev=tail;if(tail!=null)tail.next=q;else h=q;tail=q;}\n  N p=h;while(p!=null&&p.v<x)p=p.next;N q=new N(x);\n  if(p!=null){q.next=p;q.prev=p.prev;if(p.prev!=null)p.prev.next=q;else h=q;p.prev=q;}\n  else{q.prev=tail;if(tail!=null)tail.next=q;else h=q;}\n  boolean f=true;for(N v=h;v!=null;v=v.next){if(!f)System.out.print(\" \");f=false;System.out.print(v.v);}System.out.println();\n }\n}",
+        "python": "class Node:\n    def __init__(self,v): self.v=v; self.next=None; self.prev=None\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else []\nh=tail=None\nfor v in a:\n    q=Node(v);q.prev=tail\n    if tail: tail.next=q\n    else: h=q\n    tail=q\np=h\nwhile p and p.v<x:p=p.next\nq=Node(x)\nif p:\n    q.next=p;q.prev=p.prev\n    if p.prev:p.prev.next=q\n    else:h=q\n    p.prev=q\nelse:\n    q.prev=tail\n    if tail:tail.next=q\n    else:h=q\nout=[];p=h\nwhile p:out.append(str(p.v));p=p.next\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct N{long long v;N*next=nullptr,*prev=nullptr;N(long long x):v(x){}};\nint main(){int n;long long x;if(!(cin>>n>>x))return 0;N*h=nullptr,*tail=nullptr;\n for(int i=0;i<n;i++){long long v;cin>>v;N*q=new N(v);q->prev=tail;if(tail)tail->next=q;else h=q;tail=q;}\n N*p=h;while(p&&p->v<x)p=p->next;N*q=new N(x);\n if(p){q->next=p;q->prev=p->prev;if(p->prev)p->prev->next=q;else h=q;p->prev=q;}\n else{q->prev=tail;if(tail)tail->next=q;else h=q;}\n bool f=true;for(N*v=h;v;v=v->next){if(!f)cout<<' ';f=false;cout<<v->v;}cout<<'\\n';\n}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;this.prev=null;}}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],x=t[1],a=t.slice(2,2+n);\nlet h=null,tail=null;\nfor(const v of a){const q=new Node(v);q.prev=tail;if(tail)tail.next=q;else h=q;tail=q;}\nlet p=h;while(p&&p.v<x)p=p.next;const q=new Node(x);\nif(p){q.next=p;q.prev=p.prev;if(p.prev)p.prev.next=q;else h=q;p.prev=q;}\nelse{q.prev=tail;if(tail)tail.next=q;else h=q;}\nconst out=[];for(let v=h;v;v=v.next)out.push(v.v);console.log(out.join(' '));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 5\n1 3 5 8",
+          "output": "1 3 5 5 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 9\n1 4 7",
+          "output": "1 4 7 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 -1\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n-5 0 2",
+          "output": "-5 0 0 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 -3\n-1 1",
+          "output": "-3 -1 1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "doubly-linked-list",
+        "insertion"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "prev-next-consistency",
+          "head-tail-insertion",
+          "sorted-order"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Handle richer node relationships and structural invariants, accounting for identity, bidirectional links, or circular topology."
+      }
+    }
+  ]
+}

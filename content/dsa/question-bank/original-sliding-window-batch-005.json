@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sliding-window-batch-005",
+  "title": "Codivara Original Sliding Window Questions — Batch 005",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored content."
+  },
+  "scope": {
+    "topic": "sliding-window",
+    "firstId": "CDA-SW-0021",
+    "lastId": "CDA-SW-0025",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 5,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SW-0021",
+      "slug": "count-positive-product-subarrays-below-k",
+      "title": "Count Positive-Product Subarrays With Product Below K",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an array of strictly positive integers and positive threshold k, count the non-empty contiguous subarrays whose product is strictly less than k. If k<=1, the answer is zero.",
+      "input": "n k followed by n positive integers.",
+      "output": "Print the number of qualifying subarrays.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= 10^18",
+        "1 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "4 100\n10 5 2 6",
+          "output": "8",
+          "explanation": "Eight contiguous subarrays have product below 100."
+        },
+        {
+          "input": "3 1\n1 1 1",
+          "output": "0",
+          "explanation": "Every non-empty product is at least one."
+        }
+      ],
+      "hints": [
+        "All values are positive, so extending a window never decreases its product.",
+        "After shrinking until product<k, every suffix ending at right is also valid."
+      ],
+      "editorial": "If k<=1, no positive product is below k. Otherwise maintain a product window. Multiply by A[right], then while product>=k divide out A[left] and advance left. Once valid, every non-empty suffix of the current window ending at right has product <= the current product and is therefore also below k. Add right-left+1. Use 64-bit or wider-safe multiplication; before multiplying, avoid overflow by using an arbitrary precision type or a guarded division check. O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;import java.math.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();if(k<=1){System.out.println(0);return;}BigInteger p=BigInteger.ONE,K=BigInteger.valueOf(k),ans=BigInteger.ZERO;int l=0;for(int r=0;r<n;r++){p=p.multiply(BigInteger.valueOf(a[r]));while(p.compareTo(K)>=0)p=p.divide(BigInteger.valueOf(a[l++]));ans=ans.add(BigInteger.valueOf(r-l+1));}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;p=1;ans=0\nif k>1:\n for r,x in enumerate(a):\n  p*=x\n  while p>=k:p//=a[l];l+=1\n  ans+=r-l+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;if(k<=1){cout<<0<<'\\n';return 0;}__int128 p=1;int l=0;long long ans=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>=k)p/=a[l++];ans+=r-l+1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),k=v[1],a=v.slice(2),l=0,p=1n,ans=0n;if(k>1n){for(let r=0;r<n;r++){p*=a[r];while(p>=k)p/=a[l++];ans+=BigInt(r-l+1);}}console.log(ans.toString());"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "product-window",
+        "subarray-counting",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4 100\n10 5 2 6",
+          "output": "8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n1 1 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2\n1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 10\n1 1 1 1 1",
+          "output": "15"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 5\n5 1 1",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "positive-product-monotonicity",
+          "count-by-right-endpoint",
+          "overflow-control"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces a multiplicative window; strict positivity is essential for monotonic shrinking."
+      }
+    },
+    {
+      "id": "CDA-SW-0022",
+      "slug": "longest-positive-product-window-at-most-k",
+      "title": "Longest Positive-Integer Window With Product at Most K",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given strictly positive integers and positive limit k, find the maximum length of a contiguous subarray whose product is at most k. Print zero if no non-empty window qualifies.",
+      "input": "n k followed by n positive integers.",
+      "output": "Print the maximum valid window length.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= k <= 10^18",
+        "1 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 30\n1 2 3 4 5 1",
+          "output": "3",
+          "explanation": "The window [1,2,3] has product six; no length-four window has product at most 30."
+        },
+        {
+          "input": "3 1\n2 1 1",
+          "output": "2",
+          "explanation": "The suffix [1,1] has product one."
+        }
+      ],
+      "hints": [
+        "Expand the product window and remove left values while the product exceeds k.",
+        "Record the current width after restoring validity."
+      ],
+      "editorial": "For positive values, the product is monotone under expansion. Multiply by each right value; while product>k, divide by the outgoing positive value and advance left. Update the maximum width. If a single value exceeds k, the loop empties the window and width becomes zero. O(n) time and O(1) extra space; use overflow-safe product arithmetic.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;import java.math.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();BigInteger p=BigInteger.ONE,K=BigInteger.valueOf(k);int l=0,b=0;for(int r=0;r<n;r++){p=p.multiply(BigInteger.valueOf(a[r]));while(l<=r&&p.compareTo(K)>0)p=p.divide(BigInteger.valueOf(a[l++]));b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;p=1;b=0\nfor r,x in enumerate(a):\n p*=x\n while l<=r and p>k:p//=a[l];l+=1\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;__int128 p=1;int l=0,b=0;for(int r=0;r<n;r++){p*=a[r];while(l<=r&&p>k)p/=a[l++];b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt);let n=Number(v[0]),k=v[1],a=v.slice(2),l=0,p=1n,b=0;for(let r=0;r<n;r++){p*=a[r];while(l<=r&&p>k)p/=a[l++];b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "product-window",
+        "maximum-length",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 30\n1 2 3 4 5 1",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 1\n2 1 1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 100\n1 1 1 1",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 5\n6 1 1",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "positive-product-window",
+          "overflow-safe-arithmetic"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses the same positive-product monotonicity to optimize a length objective rather than count all subarrays."
+      }
+    },
+    {
+      "id": "CDA-SW-0023",
+      "slug": "minimum-swaps-to-group-values-at-most-k",
+      "title": "Minimum Swaps to Group All Values at Most K",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and threshold k, find the minimum number of arbitrary swaps needed to bring all elements whose values are at most k into one contiguous segment. A swap may exchange any two array positions.",
+      "input": "n k followed by n integers.",
+      "output": "Print the minimum number of swaps.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i], k <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 5\n2 1 5 6 3 8 7",
+          "output": "1",
+          "explanation": "There are five qualifying values; in a window of width five only one non-qualifying value must be swapped out."
+        },
+        {
+          "input": "5 3\n1 2 3 4 5",
+          "output": "0",
+          "explanation": "The first three positions already contain all qualifying values."
+        }
+      ],
+      "hints": [
+        "Count how many values qualify; that determines the required segment width.",
+        "For each segment of that width, count non-qualifying values inside it."
+      ],
+      "editorial": "Let good be the number of array elements <=k. Any final contiguous segment must have width good. For a candidate segment of that width, each bad element inside must be swapped with a good element outside; the number of bad elements inside is exactly the swaps required. Slide a fixed-width window, maintain its bad count, and take the minimum. If good is zero or n, answer zero. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];int g=0;for(int i=0;i<n;i++){a[i]=s.nextLong();if(a[i]<=k)g++;}if(g==0||g==n){System.out.println(0);return;}int bad=0;for(int i=0;i<g;i++)if(a[i]>k)bad++;int b=bad;for(int i=g;i<n;i++){if(a[i-g]>k)bad--;if(a[i]>k)bad++;b=Math.min(b,bad);}System.out.println(b);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));g=sum(x<=k for x in a)\nif g==0 or g==n:print(0)\nelse:\n bad=sum(x>k for x in a[:g]);best=bad\n for i in range(g,n):\n  bad+=(a[i]>k)-(a[i-g]>k);best=min(best,bad)\n print(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);int g=0;for(auto&x:a){cin>>x;g+=(x<=k);}if(g==0||g==n){cout<<0<<'\\n';return 0;}int bad=0;for(int i=0;i<g;i++)bad+=(a[i]>k);int b=bad;for(int i=g;i<n;i++){bad-=(a[i-g]>k);bad+=(a[i]>k);b=min(b,bad);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),g=a.filter(x=>x<=k).length;if(g===0||g===n){console.log(0);}else{let bad=0;for(let i=0;i<g;i++)if(a[i]>k)bad++;let b=bad;for(let i=g;i<n;i++){if(a[i-g]>k)bad--;if(a[i]>k)bad++;b=Math.min(b,bad);}console.log(b);}"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "minimum-swaps",
+        "partitioning",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 5\n2 1 5 6 3 8 7",
+          "output": "1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 0\n1 2 3 4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 10\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 3\n4 1 5 2 3 6",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "window-size-from-global-count",
+          "bad-element-minimization"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Shows how a global count determines a fixed window whose violation count equals the required swaps."
+      }
+    },
+    {
+      "id": "CDA-SW-0024",
+      "slug": "maximum-score-taking-values-from-array-ends",
+      "title": "Maximum Score by Taking Values From Either End",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "An array contains n integer scores. You must take exactly k elements, choosing each next element from either the left end or the right end. Find the maximum possible total score.",
+      "input": "n k followed by n integers.",
+      "output": "Print the maximum achievable sum.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k <= n",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n1 2 3 4 5 6 1",
+          "output": "12",
+          "explanation": "Taking 1 and 2 from the left and 6 from the right gives 9; taking 5,6,1 from the right gives 12."
+        },
+        {
+          "input": "5 2\n-5 -2 -3 -4 -1",
+          "output": "-5",
+          "explanation": "Taking the two rightmost values, -4 and -1, gives the best possible score of -5."
+        }
+      ],
+      "hints": [
+        "The elements not selected form one contiguous middle segment.",
+        "Minimize the sum of the remaining n-k elements."
+      ],
+      "editorial": "Taking k elements from the two ends leaves exactly one contiguous subarray of length n-k. Therefore maximize totalArraySum minus the sum of that remaining segment, equivalently subtract the minimum fixed-width window sum of length n-k. If k=n, no elements remain and the answer is the total sum. This transformation avoids enumerating all left/right splits. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];long total=0;for(int i=0;i<n;i++){a[i]=s.nextLong();total+=a[i];}int w=n-k;if(w==0){System.out.println(total);return;}long sum=0;for(int i=0;i<w;i++)sum+=a[i];long min=sum;for(int i=w;i<n;i++){sum+=a[i]-a[i-w];min=Math.min(min,sum);}System.out.println(total-min);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));total=sum(a);w=n-k\nif w==0:print(total)\nelse:\n s=sum(a[:w]);mn=s\n for i in range(w,n):s+=a[i]-a[i-w];mn=min(mn,s)\n print(total-mn)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);long long total=0;for(auto&x:a){cin>>x;total+=x;}int w=n-k;if(!w){cout<<total<<'\\n';return 0;}long long s=0;for(int i=0;i<w;i++)s+=a[i];long long mn=s;for(int i=w;i<n;i++){s+=a[i]-a[i-w];mn=min(mn,s);}cout<<total-mn<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),total=a.reduce((x,y)=>x+y,0),w=n-k;if(!w){console.log(total);process.exit(0);}let s=0;for(let i=0;i<w;i++)s+=a[i];let mn=s;for(let i=w;i<n;i++){s+=a[i]-a[i-w];mn=Math.min(mn,s);}console.log(total-mn);"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "complement-window",
+        "optimization",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3\n1 2 3 4 5 6 1",
+          "output": "12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n-5 -2 -3 -4 -1",
+          "output": "-5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3\n-1 -2 -3",
+          "output": "-6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n10 -100 10 10",
+          "output": "20"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "complementary-window-transformation",
+          "rolling-minimum-sum"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses the complement of selected ends to transform a two-ended choice into a fixed-width window optimization."
+      }
+    },
+    {
+      "id": "CDA-SW-0025",
+      "slug": "count-binary-subarrays-with-exact-sum",
+      "title": "Count Binary Subarrays With an Exact Sum",
+      "topic": "sliding-window",
+      "difficulty": "MEDIUM",
+      "statement": "Given a binary array and non-negative target, count the non-empty contiguous subarrays whose sum equals target.",
+      "input": "n target followed by n binary values.",
+      "output": "Print the number of subarrays with sum exactly target.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= target <= n",
+        "A[i] is 0 or 1"
+      ],
+      "examples": [
+        {
+          "input": "5 2\n1 0 1 0 1",
+          "output": "4",
+          "explanation": "There are four subarrays containing exactly two ones."
+        },
+        {
+          "input": "4 0\n0 0 0 0",
+          "output": "10",
+          "explanation": "Every non-empty subarray has sum zero."
+        }
+      ],
+      "hints": [
+        "For binary values, count subarrays with sum at most target.",
+        "Subtract the count with sum at most target-1."
+      ],
+      "editorial": "Define F(t) as the number of subarrays with sum at most t. For t<0, return zero. Because array values are non-negative, expand right and shrink while the window sum exceeds t; add right-left+1 for each right endpoint. The exact-sum count is F(target)-F(target-1). This handles target zero and runs in O(n) time and O(1) space. Use 64-bit result storage.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static long f(int[]a,int t){if(t<0)return 0;int l=0,sum=0;long z=0;for(int r=0;r<a.length;r++){sum+=a[r];while(sum>t)sum-=a[l++];z+=r-l+1;}return z;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();System.out.println(f(a,t)-f(a,t-1));}}",
+        "python": "def f(a,t):\n if t<0:return 0\n l=s=z=0\n for r,x in enumerate(a):\n  s+=x\n  while s>t:s-=a[l];l+=1\n  z+=r-l+1\n return z\nn,t=map(int,input().split());a=list(map(int,input().split()));print(f(a,t)-f(a,t-1))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;long long f(vector<int>&a,int t){if(t<0)return 0;int l=0,s=0;long long z=0;for(int r=0;r<(int)a.size();r++){s+=a[r];while(s>t)s-=a[l++];z+=r-l+1;}return z;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;cout<<f(a,t)-f(a,t-1)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],t=v[1],a=v.slice(2);function f(t){if(t<0)return 0;let l=0,s=0,z=0;for(let r=0;r<n;r++){s+=a[r];while(s>t)s-=a[l++];z+=r-l+1;}return z;}console.log(f(t)-f(t-1));"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "binary-array",
+        "exact-sum-count",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 0 1 0 1",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n0 0 0 0",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n1 1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n0 0 0",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "at-most-sum-transformation",
+          "nonnegative-window"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Applies the at-most-threshold counting transformation to binary subarray sums, including target zero."
+      }
+    }
+  ]
+}

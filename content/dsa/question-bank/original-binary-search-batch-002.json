@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-binary-search-batch-002",
+  "title": "Codivara Original Binary Search Questions — Batch 002",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content."
+  },
+  "scope": {
+    "topic": "binary-search",
+    "firstId": "CDA-BS-0011",
+    "lastId": "CDA-BS-0020",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 10,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-BS-0011",
+      "slug": "minimum-value-in-rotated-sorted-array",
+      "title": "Find the Minimum in a Rotated Sorted Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "An array of distinct integers was sorted in strictly increasing order and rotated an unknown number of positions. Return its minimum value.",
+      "input": "Read n followed by n distinct integers forming a rotated sorted array.",
+      "output": "Print the minimum array value.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "The input is a rotation of a strictly increasing sequence with distinct values."
+      ],
+      "examples": [
+        {
+          "input": "7\n9 12 15 2 4 6 7",
+          "output": "2",
+          "explanation": "The minimum element is 2, at the rotation boundary."
+        },
+        {
+          "input": "4\n-8 -3 0 5",
+          "output": "-8",
+          "explanation": "An unrotated increasing array has its minimum at index zero."
+        }
+      ],
+      "hints": [
+        "Compare the midpoint value with the rightmost value.",
+        "If the midpoint is larger, the minimum must be to its right; otherwise keep the midpoint."
+      ],
+      "editorial": "Maintain [low,high]. If A[mid]>A[high], the minimum is strictly right of mid, so low=mid+1. Otherwise the minimum lies at mid or to its left, so high=mid. The distinct-value precondition makes the comparison decisive. When low==high, that element is the minimum. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[r])l=m+1;else r=m;}System.out.println(a[l]);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]>a[r]:l=m+1\n else:r=m\nprint(a[l])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[r])l=m+1;else r=m;}cout<<a[l]<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]>a[r])l=m+1;else r=m;}console.log(a[l]);"
+      },
+      "tags": [
+        "binary-search",
+        "rotated-array",
+        "minimum",
+        "distinct-values",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n9 12 15 2 4 6 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-8 -3 0 5",
+          "output": "-8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n3 4 5 1 2",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n2 3 4 5 1",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "rotated-array-invariant",
+          "binary-search-boundary"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Builds on locating the rotation pivot and returns the minimum without requiring the rotation count."
+      }
+    },
+    {
+      "id": "CDA-BS-0012",
+      "slug": "search-in-rotated-array-with-duplicates",
+      "title": "Search a Rotated Sorted Array With Duplicates",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A non-decreasing array was rotated an unknown number of positions and may contain duplicate values. Return any index containing target, or -1 if it is absent. The algorithm may degrade to linear time in ambiguous duplicate-heavy cases.",
+      "input": "Read n target followed by n integers forming a rotated non-decreasing array.",
+      "output": "Print any matching zero-based index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 0\n2 5 6 0 0 1 2",
+          "output": "3",
+          "explanation": "The target 0 occurs at index 3; any matching index is accepted."
+        },
+        {
+          "input": "5 3\n2 2 2 2 2",
+          "output": "-1",
+          "explanation": "The array contains no value equal to 3."
+        }
+      ],
+      "hints": [
+        "At least one half is sorted when endpoint values differ.",
+        "When left, middle, and right values are equal, discard one endpoint from each side."
+      ],
+      "editorial": "At each step compare A[mid] to target. If equal, return mid. If A[low]==A[mid]==A[high], increment low and decrement high because both endpoints are known not to be the target and do not reveal the sorted half. Otherwise identify the sorted half and check whether target lies in its inclusive value range; retain the possible half. Duplicates can force O(n) time, while distinct-heavy cases are O(log n). O(1) space.",
+      "complexity": {
+        "time": "O(log n) average; O(n) worst case",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),t=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;break;}if(a[l]==a[m]&&a[m]==a[r]){l++;r--;continue;}if(a[l]<=a[m]){if(a[l]<=t&&t<a[m])r=m-1;else l=m+1;}else{if(a[m]<t&&t<=a[r])l=m+1;else r=m-1;}}System.out.println(b);}}",
+        "python": "n,t=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==t:b=m;break\n if a[l]==a[m]==a[r]:l+=1;r-=1;continue\n if a[l]<=a[m]:\n  if a[l]<=t<a[m]:r=m-1\n  else:l=m+1\n else:\n  if a[m]<t<=a[r]:l=m+1\n  else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,t;if(!(cin>>n>>t))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==t){b=m;break;}if(a[l]==a[m]&&a[m]==a[r]){l++;r--;continue;}if(a[l]<=a[m]){if(a[l]<=t&&t<a[m])r=m-1;else l=m+1;}else{if(a[m]<t&&t<=a[r])l=m+1;else r=m-1;}}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],t=v[1],a=v.slice(2);let l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===t){b=m;break;}if(a[l]===a[m]&&a[m]===a[r]){l++;r--;continue;}if(a[l]<=a[m]){if(a[l]<=t&&t<a[m])r=m-1;else l=m+1;}else{if(a[m]<t&&t<=a[r])l=m+1;else r=m-1;}}console.log(b);"
+      },
+      "tags": [
+        "binary-search",
+        "rotated-array",
+        "duplicates",
+        "ambiguous-halves",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 0\n2 5 6 0 0 1 2",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n2 2 2 2 2",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2\n1 2 2 2 0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 4\n4 5 6 7 0 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "-1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-half-detection",
+          "duplicate-degeneration"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Extends rotated search to duplicates and explicitly documents its unavoidable linear worst case."
+      }
+    },
+    {
+      "id": "CDA-BS-0013",
+      "slug": "find-peak-index-in-bitonic-array",
+      "title": "Find the Peak Index in a Strictly Bitonic Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A non-empty array is strictly increasing up to one peak and strictly decreasing after it. Return the index of the peak element.",
+      "input": "Read n followed by n integers forming a strictly bitonic array; n may be one.",
+      "output": "Print the zero-based peak index.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "There is exactly one peak; the array strictly increases before it and strictly decreases after it."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 4 8 12 9 5 2",
+          "output": "3",
+          "explanation": "The peak value 12 is at index 3."
+        },
+        {
+          "input": "5\n9 7 5 3 1",
+          "output": "0",
+          "explanation": "A strictly decreasing array peaks at its first element."
+        }
+      ],
+      "hints": [
+        "Compare A[mid] with A[mid+1].",
+        "An upward slope means the peak is to the right; a downward slope means it is at mid or left."
+      ],
+      "editorial": "Maintain [low,high]. If A[mid]<A[mid+1], the sequence is still rising, so the peak lies strictly right of mid. Otherwise the peak is at mid or to its left. Set low=mid+1 or high=mid accordingly. The invariant keeps the unique peak in the interval; when the interval collapses, low is the peak. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}System.out.println(l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]<a[m+1]:l=m+1\n else:r=m\nprint(l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}cout<<l<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<a[m+1])l=m+1;else r=m;}console.log(l);"
+      },
+      "tags": [
+        "binary-search",
+        "bitonic-array",
+        "peak-search",
+        "slope",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 4 8 12 9 5 2",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n9 7 5 3 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 9",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n-5 -1 0 -2 -4 -9",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-slope",
+          "peak-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces slope-based binary search over a unimodal sequence."
+      }
+    },
+    {
+      "id": "CDA-BS-0014",
+      "slug": "search-target-in-bitonic-array",
+      "title": "Search for a Target in a Strictly Bitonic Array",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "A non-empty array strictly increases to one peak and then strictly decreases. Given target, return any matching index or -1 if absent.",
+      "input": "Read n target followed by n integers forming a strictly bitonic array.",
+      "output": "Print a matching zero-based index, or -1.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "The array has a single strict peak and distinct values."
+      ],
+      "examples": [
+        {
+          "input": "7 5\n1 4 8 12 9 5 2",
+          "output": "5",
+          "explanation": "The target 5 is on the descending side at index 5."
+        },
+        {
+          "input": "5 7\n1 3 6 9 4",
+          "output": "-1",
+          "explanation": "The target is not present."
+        }
+      ],
+      "hints": [
+        "Find the peak with a slope-based binary search.",
+        "Search the increasing and decreasing portions with their respective comparison directions."
+      ],
+      "editorial": "Locate the peak index using A[mid] versus A[mid+1]. Binary-search [0,peak] as an ascending array. If not found, binary-search [peak+1,n-1] as a descending array, reversing the boundary updates. Return the match from either half, otherwise -1. Three logarithmic searches still take O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int search(int[]a,int l,int r,int x,boolean asc){while(l<=r){int m=l+(r-l)/2;if(a[m]==x)return m;if((a[m]<x)==asc)l=m+1;else r=m-1;}return -1;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),x=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}int p=l,b=search(a,0,p,x,true);if(b<0)b=search(a,p+1,n-1,x,false);System.out.println(b);}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1\nwhile l<r:\n m=l+(r-l)//2\n if a[m]<a[m+1]:l=m+1\n else:r=m\np=l\ndef search(l,r,asc):\n while l<=r:\n  m=l+(r-l)//2\n  if a[m]==x:return m\n  if (a[m]<x)==asc:l=m+1\n  else:r=m-1\n return -1\nb=search(0,p,True)\nprint(b if b!=-1 else search(p+1,n-1,False))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int bs(vector<int>&a,int l,int r,int x,bool asc){while(l<=r){int m=l+(r-l)/2;if(a[m]==x)return m;if((a[m]<x)==asc)l=m+1;else r=m-1;}return -1;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,x;if(!(cin>>n>>x))return 0;vector<int>a(n);for(int&v:a)cin>>v;int l=0,r=n-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}int p=l,b=bs(a,0,p,x,true);if(b<0)b=bs(a,p+1,n-1,x,false);cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],x=v[1],a=v.slice(2);let l=0,r=n-1;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]<a[m+1])l=m+1;else r=m;}let p=l;function bs(l,r,asc){while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===x)return m;if((a[m]<x)===asc)l=m+1;else r=m-1;}return -1;}let b=bs(0,p,true);console.log(b<0?bs(p+1,n-1,false):b);"
+      },
+      "tags": [
+        "binary-search",
+        "bitonic-array",
+        "two-phase-search",
+        "ascending-descending",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 5\n1 4 8 12 9 5 2",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 7\n1 3 6 9 4",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 6\n6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 10\n1 4 10 8 5 2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n1 3 6 9 4",
+          "output": "0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "peak-search",
+          "order-specific-binary-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combines peak location with two binary searches using opposite sort directions."
+      }
+    },
+    {
+      "id": "CDA-BS-0015",
+      "slug": "search-in-nearly-sorted-array",
+      "title": "Search in an Array Where Each Element Is at Most One Position Away",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "An array contains distinct integers and was formed from a strictly increasing array by moving each element at most one position from its original index. Given target, return its current index or -1.",
+      "input": "Read n target followed by n distinct integers satisfying the one-position displacement rule.",
+      "output": "Print the target index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "All values are distinct and each element's current index differs from its sorted index by at most one."
+      ],
+      "examples": [
+        {
+          "input": "7 4\n2 1 3 5 4 6 7",
+          "output": "4",
+          "explanation": "The target 4 is at index 4 in the nearly sorted array."
+        },
+        {
+          "input": "5 8\n1 3 2 5 4",
+          "output": "-1",
+          "explanation": "The target is absent."
+        }
+      ],
+      "hints": [
+        "At midpoint, also inspect the immediate neighbors if they exist.",
+        "After checking all three positions, discard the half that cannot contain target."
+      ],
+      "editorial": "At each iteration inspect mid, mid-1, and mid+1, with boundary checks. If none matches, compare A[mid] to target. If A[mid]<target, then the target must be beyond mid+1, so set low=mid+2; otherwise set high=mid-2. The one-position displacement guarantee justifies checking the neighbors before discarding. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),x=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x){b=m;break;}if(m>l&&a[m-1]==x){b=m-1;break;}if(m<r&&a[m+1]==x){b=m+1;break;}if(a[m]<x)l=m+2;else r=m-2;}System.out.println(b);}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==x:b=m;break\n if m>l and a[m-1]==x:b=m-1;break\n if m<r and a[m+1]==x:b=m+1;break\n if a[m]<x:l=m+2\n else:r=m-2\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,x;if(!(cin>>n>>x))return 0;vector<int>a(n);for(int&v:a)cin>>v;int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x){b=m;break;}if(m>l&&a[m-1]==x){b=m-1;break;}if(m<r&&a[m+1]==x){b=m+1;break;}if(a[m]<x)l=m+2;else r=m-2;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],x=v[1],a=v.slice(2);let l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===x){b=m;break;}if(m>l&&a[m-1]===x){b=m-1;break;}if(m<r&&a[m+1]===x){b=m+1;break;}if(a[m]<x)l=m+2;else r=m-2;}console.log(b);"
+      },
+      "tags": [
+        "binary-search",
+        "nearly-sorted",
+        "bounded-displacement",
+        "neighbor-check",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n2 1 3 5 4 6 7",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 8\n1 3 2 5 4",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 9\n9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n1 2 3 4",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n2 1 4 3",
+          "output": "2"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "search-space-proof",
+          "boundary-safe-indexing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Shows how a known displacement bound changes the candidate check at each binary-search midpoint."
+      }
+    },
+    {
+      "id": "CDA-BS-0016",
+      "slug": "exponential-search-in-sorted-array",
+      "title": "Locate a Target Using Exponential Search",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a non-empty strictly increasing integer array and a target, use exponential search followed by binary search to return its zero-based index, or -1 when absent. This models an interface where probing positions at exponentially increasing distances is useful.",
+      "input": "Read n target followed by n strictly increasing integers.",
+      "output": "Print the matching index, or -1.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9",
+        "A is strictly increasing."
+      ],
+      "examples": [
+        {
+          "input": "8 21\n1 3 5 8 13 21 34 55",
+          "output": "5",
+          "explanation": "The exponential range expansion brackets the target before binary search finds index 5."
+        },
+        {
+          "input": "5 100\n2 4 8 16 32",
+          "output": "-1",
+          "explanation": "The target exceeds the final array value."
+        }
+      ],
+      "hints": [
+        "Double the upper probe index until it reaches the target or passes the array end.",
+        "Binary-search only the bracketed interval."
+      ],
+      "editorial": "If A[0] is the target, return zero. Start bound=1 and double it while bound<n and A[bound]<target. This brackets the target, if present, between bound/2 and min(bound,n-1). Perform ordinary binary search in that interval. The range expansion takes O(log p) probes where p is the target index, and the final search also takes O(log p), for O(log p) total. O(1) space.",
+      "complexity": {
+        "time": "O(log p), where p is the target position (O(log n) worst case)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),x=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();if(a[0]==x){System.out.println(0);return;}int b=1;while(b<n&&a[b]<x)b*=2;int l=b/2,r=Math.min(b,n-1),ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x){ans=m;break;}if(a[m]<x)l=m+1;else r=m-1;}System.out.println(ans);}}",
+        "python": "n,x=map(int,input().split());a=list(map(int,input().split()))\nif a[0]==x:print(0)\nelse:\n b=1\n while b<n and a[b]<x:b*=2\n l=b//2;r=min(b,n-1);ans=-1\n while l<=r:\n  m=l+(r-l)//2\n  if a[m]==x:ans=m;break\n  if a[m]<x:l=m+1\n  else:r=m-1\n print(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,x;if(!(cin>>n>>x))return 0;vector<int>a(n);for(int&v:a)cin>>v;if(a[0]==x){cout<<0<<'\\n';return 0;}int b=1;while(b<n&&a[b]<x)b*=2;int l=b/2,r=min(b,n-1),ans=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x){ans=m;break;}if(a[m]<x)l=m+1;else r=m-1;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],x=v[1],a=v.slice(2);if(a[0]===x){console.log(0);}else{let b=1;while(b<n&&a[b]<x)b*=2;let l=Math.floor(b/2),r=Math.min(b,n-1),ans=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===x){ans=m;break;}if(a[m]<x)l=m+1;else r=m-1;}console.log(ans);}"
+      },
+      "tags": [
+        "binary-search",
+        "exponential-search",
+        "range-bracketing",
+        "binary-search",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 21\n1 3 5 8 13 21 34 55",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 100\n2 4 8 16 32",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 7\n7",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 1\n1 2 3 4 5 6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 6\n1 2 3 4 5 6",
+          "output": "5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "probe-doubling",
+          "bounded-search"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces exponential bracketing before binary search, useful when the target position is unknown or far away."
+      }
+    },
+    {
+      "id": "CDA-BS-0017",
+      "slug": "first-true-index-in-monotone-boolean-array",
+      "title": "Find the First True Position in a Monotone Boolean Array",
+      "topic": "binary-search",
+      "difficulty": "EASY",
+      "statement": "A boolean array consists of zero or more 0 values followed by zero or more 1 values. Return the first index containing 1, or -1 if every value is zero.",
+      "input": "Read n followed by n integers, each either 0 or 1, in non-decreasing order.",
+      "output": "Print the first index containing 1, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "A[i] is 0 or 1",
+        "The array is non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "7\n0 0 0 1 1 1 1",
+          "output": "3",
+          "explanation": "Index 3 is the transition from false (0) to true (1)."
+        },
+        {
+          "input": "5\n0 0 0 0 0",
+          "output": "-1",
+          "explanation": "No position is true."
+        }
+      ],
+      "hints": [
+        "The answer is a boundary between two monotone regions.",
+        "Use a half-open interval and find the first index whose value is at least one."
+      ],
+      "editorial": "Binary-search the half-open interval [0,n). If A[mid]==1, retain mid as a possible first true and set high=mid. Otherwise set low=mid+1. At termination low is the first true position or n if none exists. Convert n to -1. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]==1)r=m;else l=m+1;}System.out.println(l==n?-1:l);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n\nwhile l<r:\n m=l+(r-l)//2\n if a[m]==1:r=m\n else:l=m+1\nprint(-1 if l==n else l)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m])r=m;else l=m+1;}cout<<(l==n?-1:l)<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]===1)r=m;else l=m+1;}console.log(l===n?-1:l);"
+      },
+      "tags": [
+        "binary-search",
+        "first-true",
+        "monotone-predicate",
+        "transition-index",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n0 0 0 1 1 1 1",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n0 0 0 0 0",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 1 1 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n0 0 0 0 0 1",
+          "output": "5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-predicate",
+          "half-open-interval"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Abstracts binary search to a monotone predicate, a foundation for answer-space search."
+      }
+    },
+    {
+      "id": "CDA-BS-0018",
+      "slug": "kth-missing-positive-integer",
+      "title": "Find the K-th Missing Positive Integer",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a strictly increasing array of positive integers and positive integer k, return the k-th positive integer that does not appear in the array.",
+      "input": "Read n k followed by n strictly increasing positive integers.",
+      "output": "Print the k-th missing positive integer.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= k <= 10^9",
+        "1 <= A[i] <= 10^9",
+        "A is strictly increasing."
+      ],
+      "examples": [
+        {
+          "input": "5 5\n2 3 4 7 11",
+          "output": "9",
+          "explanation": "The missing positives are 1, 5, 6, 8, 9, so the fifth is 9."
+        },
+        {
+          "input": "3 2\n1 2 3",
+          "output": "5",
+          "explanation": "The missing positives begin at 4, 5."
+        }
+      ],
+      "hints": [
+        "At index i, the number of missing positives through A[i] is A[i]-(i+1).",
+        "Find the first index where this missing count is at least k."
+      ],
+      "editorial": "For each index i, missing(i)=A[i]-(i+1) is the count of missing positive integers before or at A[i]. This quantity is non-decreasing. Binary-search the first index with missing(i)>=k. If its index is low, the answer lies after the array and equals n+k; otherwise the answer is low+k. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]-(m+1L)>=k)r=m;else l=m+1;}System.out.println(l+k);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=0;r=n\nwhile l<r:\n m=l+(r-l)//2\n if a[m]-(m+1)>=k:r=m\n else:l=m+1\nprint(l+k)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]-(m+1LL)>=k)r=m;else l=m+1;}cout<<l+k<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],k=v[1],a=v.slice(2);let l=0,r=n;while(l<r){let m=l+Math.floor((r-l)/2);if(a[m]-(m+1)>=k)r=m;else l=m+1;}console.log(l+k);"
+      },
+      "tags": [
+        "binary-search",
+        "kth-missing",
+        "monotone-count",
+        "answer-index",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 5\n2 3 4 7 11",
+          "output": "9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\n1 2 3",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 4\n",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 1\n5 6 7 8",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n1 2 3 4 5",
+          "output": "8"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "binary-search-on-missing-count",
+          "index-value-relation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses a monotone missing-count function to locate a rank among absent values."
+      }
+    },
+    {
+      "id": "CDA-BS-0019",
+      "slug": "find-fixed-point-in-strictly-increasing-array",
+      "title": "Find an Index Whose Value Equals Its Index",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a strictly increasing integer array that may contain negative values, find any index i such that A[i]=i. Return -1 if no such index exists.",
+      "input": "Read n followed by n strictly increasing integers.",
+      "output": "Print a matching index, or -1.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "A is strictly increasing."
+      ],
+      "examples": [
+        {
+          "input": "5\n-3 -1 2 4 7",
+          "output": "2",
+          "explanation": "A[2] equals 2."
+        },
+        {
+          "input": "4\n1 2 4 6",
+          "output": "-1",
+          "explanation": "No element equals its index."
+        }
+      ],
+      "hints": [
+        "Compare A[mid] with mid.",
+        "Strict increase means if A[mid]<mid, no index at or left of mid can be a fixed point."
+      ],
+      "editorial": "For a strictly increasing integer array, if A[mid]<mid, then for every i<=mid, A[i]<=A[mid]-(mid-i)<i, so no fixed point exists on the left; search right. If A[mid]>mid, then for every i>=mid, A[i]>=A[mid]+(i-mid)>i; search left. If equal, return mid. O(log n) time and O(1) space.",
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();int[]a=new int[n];for(int i=0;i<n;i++)a[i]=s.nextInt();int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==m){b=m;break;}if(a[m]<m)l=m+1;else r=m-1;}System.out.println(b);}}",
+        "python": "n=int(input());a=list(map(int,input().split()));l=0;r=n-1;b=-1\nwhile l<=r:\n m=l+(r-l)//2\n if a[m]==m:b=m;break\n if a[m]<m:l=m+1\n else:r=m-1\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<int>a(n);for(int&x:a)cin>>x;int l=0,r=n-1,b=-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==m){b=m;break;}if(a[m]<m)l=m+1;else r=m-1;}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=v[0],a=v.slice(1);let l=0,r=n-1,b=-1;while(l<=r){let m=l+Math.floor((r-l)/2);if(a[m]===m){b=m;break;}if(a[m]<m)l=m+1;else r=m-1;}console.log(b);"
+      },
+      "tags": [
+        "binary-search",
+        "fixed-point",
+        "strictly-increasing",
+        "index-value-search",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-3 -1 2 4 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 2 4 6",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-10 -5 -1 3 9",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotonic-difference",
+          "proof-based-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Applies binary search to the monotonic difference A[i]-i under a strict-increase guarantee."
+      }
+    },
+    {
+      "id": "CDA-BS-0020",
+      "slug": "search-target-in-each-row-sorted-matrix",
+      "title": "Search a Matrix Whose Rows Are Independently Sorted",
+      "topic": "binary-search",
+      "difficulty": "MEDIUM",
+      "statement": "Given a matrix in which every row is sorted in non-decreasing order but rows are otherwise independent, find target. Return the lexicographically first position (smallest row, then smallest column) containing target, or -1 -1 if absent.",
+      "input": "Read rows cols target, followed by the matrix row by row. rows may be zero; if rows>0, cols>=1.",
+      "output": "Print row and column indexes, or -1 -1.",
+      "constraints": [
+        "0 <= rows <= 100000",
+        "1 <= cols <= 100000 when rows>0",
+        "rows*cols <= 200000",
+        "-10^9 <= matrix values, target <= 10^9",
+        "Every row is non-decreasing."
+      ],
+      "examples": [
+        {
+          "input": "3 4 5\n1 3 5 7\n2 4 5 8\n0 5 6 9",
+          "output": "0 2",
+          "explanation": "The first row already contains 5 at column 2."
+        },
+        {
+          "input": "2 3 6\n1 2 3\n7 8 9",
+          "output": "-1 -1",
+          "explanation": "No row contains 6."
+        }
+      ],
+      "hints": [
+        "Binary-search each row independently.",
+        "Stop at the first row with a matching position to satisfy lexicographic tie-breaking."
+      ],
+      "editorial": "For each row in ascending order, perform lower-bound search for target in that row. If the returned column is inside the row and equals target, output that row and column immediately. Since rows are processed in order and lower bound returns the first match within a row, this is the lexicographically first position. O(rows*log cols) time and O(1) extra space.",
+      "complexity": {
+        "time": "O(rows log cols)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* preserve the sorted-half or monotone predicate invariant */ }",
+        "javascript": "function solve() { /* preserve the sorted-half or monotone predicate invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int R=s.nextInt(),C=s.nextInt(),x=s.nextInt();int[][]a=new int[R][C];for(int i=0;i<R;i++)for(int j=0;j<C;j++)a[i][j]=s.nextInt();for(int i=0;i<R;i++){int l=0,r=C;while(l<r){int m=l+(r-l)/2;if(a[i][m]<x)l=m+1;else r=m;}if(l<C&&a[i][l]==x){System.out.println(i+\" \"+l);return;}}System.out.println(\"-1 -1\");}}",
+        "python": "R,C,x=map(int,input().split());a=[list(map(int,input().split())) for _ in range(R)]\nfor i,row in enumerate(a):\n l=0;r=C\n while l<r:\n  m=l+(r-l)//2\n  if row[m]<x:l=m+1\n  else:r=m\n if l<C and row[l]==x:print(i,l);break\nelse:print(-1,-1)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int R,C,x;if(!(cin>>R>>C>>x))return 0;vector<vector<int>>a(R,vector<int>(C));for(auto&row:a)for(int&v:row)cin>>v;for(int i=0;i<R;i++){int l=0,r=C;while(l<r){int m=l+(r-l)/2;if(a[i][m]<x)l=m+1;else r=m;}if(l<C&&a[i][l]==x){cout<<i<<' '<<l<<'\\n';return 0;}}cout<<\"-1 -1\\n\";}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let R=v[0],C=v[1],x=v[2],a=[],p=3;for(let i=0;i<R;i++){a.push(v.slice(p,p+C));p+=C;}let ans='-1 -1';for(let i=0;i<R;i++){let l=0,r=C;while(l<r){let m=l+Math.floor((r-l)/2);if(a[i][m]<x)l=m+1;else r=m;}if(l<C&&a[i][l]===x){ans=i+' '+l;break;}}console.log(ans);"
+      },
+      "tags": [
+        "binary-search",
+        "matrix-search",
+        "row-wise-sorted",
+        "lower-bound",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 4 5\n1 3 5 7\n2 4 5 8\n0 5 6 9",
+          "output": "0 2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2 3 6\n1 2 3\n7 8 9",
+          "output": "-1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3 2\n",
+          "output": "-1 -1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 4 4\n1 2 4 4\n0 4 5 6",
+          "output": "0 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 -5\n-5",
+          "output": "0 0"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "nested-binary-search",
+          "lexicographic-position"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses binary search across independent sorted rows rather than assuming the entire matrix is globally flattened."
+      }
+    }
+  ]
+}

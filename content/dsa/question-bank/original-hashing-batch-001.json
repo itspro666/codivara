@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-hashing-0001",
+  "title": "Codivara Original DSA Questions — Hashing Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "hashing",
+    "targetInPolicy": 50,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 7,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-HSH-0001",
+      "slug": "count-distinct-integer-values",
+      "title": "Count Distinct Integer Values",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, count how many different values occur in it. Equal values contribute only once, regardless of how many times they appear.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the number of distinct values.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n4 2 4 1 2 9 1",
+          "output": "4",
+          "explanation": "The distinct values are 4, 2, 1, and 9."
+        },
+        {
+          "input": "5\n-3 -3 -3 -3 -3",
+          "output": "1",
+          "explanation": "Every position contains the same value, so there is one distinct value."
+        }
+      ],
+      "hints": [
+        "Maintain a collection that stores each value at most once.",
+        "Insert every array value into a set, then report the set size."
+      ],
+      "editorial": "Create an empty hash set and insert each input value. Set insertion keeps only one stored copy of each equal value. After the scan, the set contains exactly the distinct values from the array, so its size is the answer. With expected constant-time set operations, the scan takes O(n) expected time and O(u) auxiliary space, where u is the number of distinct values.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); Set<Long> seen=new HashSet<>(); for(int i=0;i<n;i++) seen.add(sc.nextLong()); System.out.println(seen.size()); } }",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; print(len(set(a)))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_set<long long>s;for(int i=0;i<n;i++){long long x;cin>>x;s.insert(x);}cout<<s.size()<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]||0);const s=new Set(t.slice(1,1+n).map(Number));console.log(s.size);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n4 2 4 1 2 9 1",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n-3 -3 -3 -3 -3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-3 -3 -3 -3 -3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n0 -1 1 -1 0 2",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1000000000 -1000000000 1000000000 -1000000000",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "distinct-values",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "distinct-counting",
+          "membership"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "First set-based array task: learn membership and uniqueness without requiring frequency values."
+      }
+    },
+    {
+      "id": "CDA-HSH-0002",
+      "slug": "detect-a-duplicate-value",
+      "title": "Detect Whether an Array Contains a Duplicate",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Determine whether an integer array contains at least one value that appears at two or more positions. Two equal values at different indices count as a duplicate; an empty or single-element array cannot contain a duplicate.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print YES if any value occurs at least twice; otherwise print NO.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n5 1 8 3 1 9",
+          "output": "YES",
+          "explanation": "The value 1 occurs at two different indices."
+        },
+        {
+          "input": "4\n-2 0 7 11",
+          "output": "NO",
+          "explanation": "Every value occurs exactly once."
+        }
+      ],
+      "hints": [
+        "Remember values already encountered while scanning from left to right.",
+        "If insertion reports that a value was already present, a duplicate has been found."
+      ],
+      "editorial": "Scan the array from left to right using a hash set. Before inserting x, check whether x is already present. If it is, return YES immediately because the current position and an earlier position contain the same value. Otherwise insert x and continue. If the scan finishes, every value was new when encountered, so print NO. Expected time is O(n), with O(u) auxiliary space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){ Scanner sc=new Scanner(System.in); int n=sc.nextInt(); Set<Long> seen=new HashSet<>(); boolean duplicate=false; for(int i=0;i<n;i++){long x=sc.nextLong();if(!seen.add(x))duplicate=true;} System.out.println(duplicate?\"YES\":\"NO\"); } }",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; seen=set(); duplicate=False\nfor x in a:\n    if x in seen: duplicate=True\n    seen.add(x)\nprint('YES' if duplicate else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_set<long long>s;bool duplicate=false;for(int i=0;i<n;i++){long long x;cin>>x;if(!s.insert(x).second)duplicate=true;}cout<<(duplicate?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]||0);const seen=new Set();let duplicate=false;for(let i=1;i<=n;i++){const x=Number(t[i]);if(seen.has(x))duplicate=true;seen.add(x);}console.log(duplicate?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n5 1 8 3 1 9",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-2 0 7 11",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-1000000000",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n0 0 0 0 0",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "duplicate-detection",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "duplicate-detection",
+          "early-exit"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Builds directly on set membership by using the result of a lookup to detect repeated input."
+      }
+    },
+    {
+      "id": "CDA-HSH-0003",
+      "slug": "count-values-occurring-exactly-once",
+      "title": "Count Values That Occur Exactly Once",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given an integer array, count the distinct values whose total frequency in the entire array is exactly one. Count qualifying values, not positions belonging to repeated values.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the number of values whose frequency is exactly one.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8\n4 2 4 1 2 9 7 7",
+          "output": "2",
+          "explanation": "Only 1 and 9 occur exactly once."
+        },
+        {
+          "input": "5\n6 6 6 6 6",
+          "output": "0",
+          "explanation": "The only distinct value has frequency five."
+        }
+      ],
+      "hints": [
+        "A set alone cannot tell you how many times a value occurs.",
+        "Build a frequency map, then count entries whose stored frequency equals one."
+      ],
+      "editorial": "Count each value in a hash map. After the complete input has been processed, iterate over the map entries and increment the answer for each frequency equal to one. The full first pass is necessary: a value that appears once early may appear again later. Counting takes O(n) expected time, and scanning u map entries takes O(u), for O(n+u)=O(n) expected total time and O(u) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt();Map<Long,Integer> f=new HashMap<>();for(int i=0;i<n;i++)f.merge(sc.nextLong(),1,Integer::sum);int ans=0;for(int v:f.values())if(v==1)ans++;System.out.println(ans);}}",
+        "python": "from collections import Counter\nn=int(input()); a=list(map(int,input().split())) if n else []; f=Counter(a); print(sum(1 for v in f.values() if v==1))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}int ans=0;for(auto &p:f)if(p.second==1)++ans;cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]||0);const f=new Map();for(let i=1;i<=n;i++){const x=Number(t[i]);f.set(x,(f.get(x)||0)+1);}let ans=0;for(const v of f.values())if(v===1)ans++;console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8\n4 2 4 1 2 9 7 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n6 6 6 6 6",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n-1 0 1 2 3 4",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n5 5 2 2 9 9 1",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-counting",
+        "unique-frequency",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "counting",
+          "two-pass-reasoning"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces key-to-count mappings after learners understand set membership; the full-input frequency invariant is central."
+      }
+    },
+    {
+      "id": "CDA-HSH-0004",
+      "slug": "answer-independent-frequency-queries",
+      "title": "Answer Independent Frequency Queries",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "You are given an integer array followed by q independent query values. For each query value, report how many times it occurs in the original array. Queries do not modify the array, and repeated query values must receive repeated answers.",
+      "input": "The first line contains n and q. The second line contains n array integers. The third line contains q query integers.",
+      "output": "Print q lines. Line i contains the frequency of the i-th query value in the original array.",
+      "constraints": [
+        "0 <= n, q <= 200000",
+        "-10^9 <= array values and query values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 4\n2 5 2 8 5 2 1\n2 5 7 2",
+          "output": "3\n2\n0\n3",
+          "explanation": "The array contains three 2s, two 5s, no 7s, and three 2s for the repeated final query."
+        },
+        {
+          "input": "3 3\n-1 -1 4\n-1 4 0",
+          "output": "2\n1\n0",
+          "explanation": "Negative values are valid map keys, and an absent key has frequency zero."
+        }
+      ],
+      "hints": [
+        "Answering every query with a fresh scan can take O(nq).",
+        "Precompute each value's frequency once, then answer every query with one map lookup."
+      ],
+      "editorial": "Build a frequency map from the original array in one pass. Then process the q queries in their given order, printing the mapped count or zero when the key is absent. The map is not changed by queries, so repeated query values return the same frequency. Expected time is O(n+q), and auxiliary space is O(u) for u distinct array values.",
+      "complexity": {
+        "time": "O(n + q) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),q=sc.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(sc.nextLong(),1,Integer::sum);StringBuilder out=new StringBuilder();for(int i=0;i<q;i++)out.append(f.getOrDefault(sc.nextLong(),0)).append('\\n');System.out.print(out);}}",
+        "python": "import sys\nfrom collections import Counter\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,q=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nf=Counter(a); queries=t[p:p+q]\nprint('\\n'.join(str(f[x]) for x in queries))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,q;if(!(cin>>n>>q))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}for(int i=0;i<q;i++){long long x;cin>>x;auto it=f.find(x);cout<<(it==f.end()?0:it->second)<<'\\n';}}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),q=Number(t[p++]);const f=new Map();for(let i=0;i<n;i++){const x=Number(t[p++]);f.set(x,(f.get(x)||0)+1);}const out=[];for(let i=0;i<q;i++){const x=Number(t[p++]);out.push(String(f.get(x)||0));}console.log(out.join('\\n'));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4\n2 5 2 8 5 2 1\n2 5 7 2",
+          "output": "3\n2\n0\n3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 3\n-1 -1 4\n-1 4 0",
+          "output": "2\n1\n0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3\n\n1 -1 0",
+          "output": "0\n0\n0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n9 9 9 9 9\n9",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-counting",
+        "lookup-queries",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "preprocessing",
+          "query-processing"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Shows why preprocessing a frequency map is useful when many independent lookups share one input array."
+      }
+    },
+    {
+      "id": "CDA-HSH-0005",
+      "slug": "compare-two-arrays-as-multisets",
+      "title": "Check Whether Two Arrays Contain the Same Multiset",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Determine whether two integer arrays contain exactly the same values with the same multiplicities. Their order may differ, but every value must occur equally many times in both arrays.",
+      "input": "The first line contains n and m. The second line contains n integers. The third line contains m integers.",
+      "output": "Print YES if the arrays have identical value frequencies; otherwise print NO.",
+      "constraints": [
+        "0 <= n, m <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 5\n3 1 3 2 1\n1 3 2 3 1",
+          "output": "YES",
+          "explanation": "Both arrays contain two 1s, two 3s, and one 2; order is irrelevant."
+        },
+        {
+          "input": "4 4\n1 1 2 3\n1 2 2 3",
+          "output": "NO",
+          "explanation": "The first array has two 1s while the second has two 2s."
+        }
+      ],
+      "hints": [
+        "Equal lengths are necessary but not sufficient.",
+        "Count values in one array, then consume those counts while scanning the other array."
+      ],
+      "editorial": "If n and m differ, the arrays cannot have equal multisets. Otherwise, count every value in the first array. For each value in the second array, require a positive remaining count and decrement it. If a value is missing or exhausted, print NO. If all values are consumed, every frequency matches and the answer is YES. Expected time is O(n+m), with O(u) map storage.",
+      "complexity": {
+        "time": "O(n + m) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),m=sc.nextInt();Map<Long,Integer>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(sc.nextLong(),1,Integer::sum);boolean ok=n==m;for(int i=0;i<m;i++){long x=sc.nextLong();int c=f.getOrDefault(x,0);if(c==0)ok=false;else f.put(x,c-1);}System.out.println(ok?\"YES\":\"NO\");}}",
+        "python": "import sys\nfrom collections import Counter\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,m=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nb=t[p:p+m]\nprint('YES' if Counter(a)==Counter(b) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_map<long long,int>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}bool ok=n==m;for(int i=0;i<m;i++){long long x;cin>>x;auto it=f.find(x);if(it==f.end()||it->second==0)ok=false;else --it->second;}cout<<(ok?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),m=Number(t[p++]);const f=new Map();for(let i=0;i<n;i++){const x=Number(t[p++]);f.set(x,(f.get(x)||0)+1);}let ok=n===m;for(let i=0;i<m;i++){const x=Number(t[p++]);const c=f.get(x)||0;if(c===0)ok=false;else f.set(x,c-1);}console.log(ok?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 5\n3 1 3 2 1\n1 3 2 3 1",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 4\n1 1 2 3\n1 2 2 3",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n\n",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 3\n1 1\n1 1 1",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n-2 0 -2 0\n0 -2 0 -2",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-counting",
+        "multiset",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "multiset-equality",
+          "count-consumption"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Applies frequency maps to compare complete collections while making multiplicity—not just membership—explicit."
+      }
+    },
+    {
+      "id": "CDA-HSH-0006",
+      "slug": "count-distinct-values-common-to-two-arrays",
+      "title": "Count Distinct Values Common to Two Arrays",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given two integer arrays, count how many different values appear in both arrays. Repeated occurrences do not increase the answer: each common value is counted once.",
+      "input": "The first line contains n and m. The second line contains n integers. The third line contains m integers.",
+      "output": "Print the number of distinct values present in both arrays.",
+      "constraints": [
+        "0 <= n, m <= 200000",
+        "-10^9 <= values <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 5\n1 2 2 3 5 5\n2 2 4 5 5",
+          "output": "2",
+          "explanation": "The distinct common values are 2 and 5."
+        },
+        {
+          "input": "3 4\n-1 -2 -3\n0 1 2 3",
+          "output": "0",
+          "explanation": "The arrays have no value in common."
+        }
+      ],
+      "hints": [
+        "Build a set from one array so repeated values are stored once.",
+        "When a value from the other array is found, count it once and remove it from the set or record it in a second set."
+      ],
+      "editorial": "Insert all values from the first array into a hash set. Scan the second array; when x is present, increment the answer and remove x from the set. Removal ensures that repeated occurrences of x in the second array cannot be counted more than once. The algorithm takes O(n+m) expected time and O(u) auxiliary space.",
+      "complexity": {
+        "time": "O(n + m) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt(),m=sc.nextInt();Set<Long>s=new HashSet<>();for(int i=0;i<n;i++)s.add(sc.nextLong());int ans=0;for(int i=0;i<m;i++){long x=sc.nextLong();if(s.remove(x))ans++;}System.out.println(ans);}}",
+        "python": "import sys\nt=list(map(int,sys.stdin.buffer.read().split())); p=0\nn,m=t[p],t[p+1]; p+=2\na=t[p:p+n]; p+=n\nb=t[p:p+m]; s=set(a); ans=0\nfor x in b:\n    if x in s:\n        ans+=1\n        s.remove(x)\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,m;if(!(cin>>n>>m))return 0;unordered_set<long long>s;for(int i=0;i<n;i++){long long x;cin>>x;s.insert(x);}int ans=0;for(int i=0;i<m;i++){long long x;cin>>x;if(s.erase(x))++ans;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);let p=0;const n=Number(t[p++]),m=Number(t[p++]);const s=new Set();for(let i=0;i<n;i++)s.add(Number(t[p++]));let ans=0;for(let i=0;i<m;i++){const x=Number(t[p++]);if(s.delete(x))ans++;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 5\n1 2 2 3 5 5\n2 2 4 5 5",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 4\n-1 -2 -3\n0 1 2 3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n7 7 7 7\n7 7 7 7",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3\n-2 0 2 4 6\n6 -2 8",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "set-intersection",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "set-intersection",
+          "duplicate-control"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Extends set membership to a two-collection problem and demonstrates how removal prevents duplicate counting."
+      }
+    },
+    {
+      "id": "CDA-HSH-0007",
+      "slug": "find-first-value-to-occur-twice",
+      "title": "Find the First Value to Occur Twice",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Scan an integer array from left to right and report the first value whose current occurrence is its second occurrence. In other words, return the value at the earliest index i for which the same value appeared at some index j < i. If no value repeats, report NONE.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the first value that is encountered for the second time, or NONE if every value is distinct.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7\n4 2 7 2 4 9 7",
+          "output": "2",
+          "explanation": "The second occurrence of 2 is reached at index 3, before the second occurrences of 4 and 7."
+        },
+        {
+          "input": "5\n8 1 6 3 2",
+          "output": "NONE",
+          "explanation": "No value appears more than once."
+        }
+      ],
+      "hints": [
+        "The answer depends on the order in which second occurrences are encountered.",
+        "At each position, check the seen set before inserting the current value; stop at the first successful lookup."
+      ],
+      "editorial": "Maintain a set of values seen in the processed prefix. For each x from left to right, first check whether x is already in the set. If so, x is exactly the value whose second occurrence has just been reached, and it must be returned immediately. Otherwise insert x. If the scan ends, print NONE. The order of lookup is important: inserting before checking would lose the distinction between first and second occurrences. Expected time is O(n), with O(u) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;\npublic class Main { public static void main(String[] args){Scanner sc=new Scanner(System.in);int n=sc.nextInt();Set<Long>s=new HashSet<>();Long ans=null;for(int i=0;i<n;i++){long x=sc.nextLong();if(s.contains(x)){if(ans==null)ans=x;}else s.add(x);}System.out.println(ans==null?\"NONE\":ans);}}",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; seen=set(); ans=None\nfor x in a:\n    if x in seen:\n        ans=x; break\n    seen.add(x)\nprint(ans if ans is not None else 'NONE')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std; int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_set<long long>s;bool found=false;long long ans=0;for(int i=0;i<n;i++){long long x;cin>>x;if(!found&&s.count(x)){found=true;ans=x;}s.insert(x);}if(found)cout<<ans<<'\\n';else cout<<\"NONE\\n\";}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/);const n=Number(t[0]||0);const seen=new Set();let ans=null;for(let i=1;i<=n;i++){const x=Number(t[i]);if(seen.has(x)){ans=x;break;}seen.add(x);}console.log(ans===null?'NONE':String(ans));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n4 2 7 2 4 9 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 1 6 3 2",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n-1 -1 -1 -1",
+          "output": "-1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6\n5 4 3 2 1 5",
+          "output": "5"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "first-repeated-value",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "first-repeat",
+          "scan-order-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Combines set membership with input-order reasoning and reinforces the lookup-before-insert invariant."
+      }
+    }
+  ]
+}

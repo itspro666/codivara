@@ -1,0 +1,962 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-linked-lists-0004",
+  "title": "Codivara Original DSA Questions — Linked Lists Batch 004 (Rewiring and Transformations)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored linked-list problems, examples, editorials, solutions and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "linked-lists",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 9,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-LL-0028",
+      "slug": "swap-linked-list-nodes-in-pairs",
+      "title": "Swap Adjacent Nodes in Pairs",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list, swap every adjacent pair of nodes by changing links, not by swapping node values. If the list has an odd number of nodes, leave the final node in place.",
+      "input": "The first line contains n, followed by n integer values.",
+      "output": "Print the node values after pairwise swapping.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "2 1 4 3 5",
+          "explanation": "The first two nodes and the next two nodes are swapped; the final node remains."
+        },
+        {
+          "input": "4\n8 7 6 5",
+          "output": "7 8 5 6",
+          "explanation": "Both adjacent pairs are exchanged."
+        }
+      ],
+      "hints": [
+        "Use a dummy node and process two nodes at a time.",
+        "Save the second node's successor before rewiring the pair."
+      ],
+      "editorial": "Use a dummy predecessor. While two nodes remain, let first=prev.next and second=first.next. Link first.next to second.next, second.next to first, and prev.next to second. Advance prev to first, which is now the tail of the swapped pair. This rewires nodes without changing values.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node swapPairs(Node head)",
+        "python": "def swap_pairs(head):",
+        "cpp": "Node* swapPairs(Node* head)",
+        "javascript": "function swapPairs(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}N p=d;while(p.next!=null&&p.next.next!=null){N a=p.next,b=a.next;a.next=b.next;b.next=a;p.next=b;p=a;}for(N q=d.next;q!=null;q=q.next)System.out.print(q.v+(q.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn=int(input());a=list(map(int,input().split())) if n else [];d=Node(0);d.next=build(a);p=d\nwhile p.next and p.next.next:\n x=p.next;y=x.next;x.next=y.next;y.next=x;p.next=y;p=x\nprint(output(d.next))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* f(Node*h){Node d(0);d.next=h;Node*p=&d;while(p->next&&p->next->next){Node*a=p->next,*b=a->next;a->next=b->next;b->next=a;p->next=b;p=a;}return d.next;}\nint main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(f(build(a)));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],d=new Node(0);d.next=build(t.slice(1,1+n));let p=d;while(p.next&&p.next.next){const a=p.next,b=a.next;a.next=b.next;b.next=a;p.next=b;p=a;}console.log(output(d.next));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "2 1 4 3 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n8 7 6 5",
+          "output": "7 8 5 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n-1 0",
+          "output": "0 -1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "pointer-rewiring",
+        "pair-swap"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dummy-predecessor",
+          "pair-rewiring",
+          "odd-length-boundary"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0029",
+      "slug": "reverse-linked-list-sublist",
+      "title": "Reverse a Linked-List Segment Between Two Positions",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list and positions left and right using one-based indexing, reverse the links from position left through position right inclusive. Positions are valid and left <= right.",
+      "input": "The first line contains n, left, and right. The second line contains n integer values.",
+      "output": "Print the resulting list.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "1 <= left <= right <= n",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5 2 4\n1 2 3 4 5",
+          "output": "1 4 3 2 5",
+          "explanation": "Only the segment containing 2, 3, and 4 is reversed."
+        },
+        {
+          "input": "4 1 3\n7 8 9 10",
+          "output": "9 8 7 10",
+          "explanation": "The prefix from position 1 through position 3 becomes 9,8,7."
+        }
+      ],
+      "hints": [
+        "Use a dummy node before the head and locate the node before the segment.",
+        "Repeatedly move the node after the segment's current head to the front of the segment."
+      ],
+      "editorial": "Advance before to the node immediately before position left. Let segmentTail=before.next. Repeat right-left times: remove segmentTail.next and insert that node immediately after before. The first node of the segment becomes its tail, and the moved node becomes its new head. The operation changes only links within the requested range.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node reverseBetween(Node head, int left, int right)",
+        "python": "def reverse_between(head, left, right):",
+        "cpp": "Node* reverseBetween(Node* head, int left, int right)",
+        "javascript": "function reverseBetween(head, left, right)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),l=s.nextInt(),r=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}N before=d;for(int i=1;i<l;i++)before=before.next;N tail=before.next;for(int i=0;i<r-l;i++){N move=tail.next;tail.next=move.next;move.next=before.next;before.next=move;}for(N p=d.next;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn,l,r=map(int,input().split());a=list(map(int,input().split()));d=Node(0);d.next=build(a);before=d\nfor _ in range(1,l):before=before.next\ntail=before.next\nfor _ in range(r-l):\n move=tail.next;tail.next=move.next;move.next=before.next;before.next=move\nprint(output(d.next))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* f(Node*h,int l,int r){Node d(0);d.next=h;Node*before=&d;for(int i=1;i<l;i++)before=before->next;Node*tail=before->next;for(int i=0;i<r-l;i++){Node*move=tail->next;tail->next=move->next;move->next=before->next;before->next=move;}return d.next;}\nint main(){int n,l,r;if(!(cin>>n>>l>>r))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(f(build(a),l,r));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],l=t[1],r=t[2],d=new Node(0);d.next=build(t.slice(3,3+n));let before=d;for(let i=1;i<l;i++)before=before.next;const tail=before.next;for(let i=0;i<r-l;i++){const move=tail.next;tail.next=move.next;move.next=before.next;before.next=move;}console.log(output(d.next));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 2 4\n1 2 3 4 5",
+          "output": "1 4 3 2 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 1 3\n7 8 9 10",
+          "output": "9 8 7 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n8",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3 5\n1 2 3 4 5",
+          "output": "1 2 5 4 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1 3\n-1 0 4",
+          "output": "4 0 -1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "sublist-reversal",
+        "pointer-rewiring"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dummy-node",
+          "head-segment-case",
+          "in-place-sublist-reversal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0030",
+      "slug": "reverse-linked-list-in-k-groups",
+      "title": "Reverse Nodes in Groups of K",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list and a positive integer k, reverse nodes in consecutive groups of exactly k. If the final group contains fewer than k nodes, leave that group unchanged. Reverse links, not node values.",
+      "input": "The first line contains n and k. The second line contains n integer values.",
+      "output": "Print the resulting list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= k <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8 3\n1 2 3 4 5 6 7 8",
+          "output": "3 2 1 6 5 4 7 8",
+          "explanation": "The first two full groups of three are reversed; the final two nodes remain unchanged."
+        },
+        {
+          "input": "4 2\n9 8 7 6",
+          "output": "8 9 6 7",
+          "explanation": "Both groups contain exactly two nodes and are reversed."
+        }
+      ],
+      "hints": [
+        "Before reversing a group, verify that k nodes are available.",
+        "Reverse the group and reconnect its old head as the new group tail."
+      ],
+      "editorial": "Use a dummy node and a predecessor for each group. First look k nodes ahead; if fewer than k remain, stop. Reverse exactly that group so its old head becomes its tail, reconnect the previous group to the new head, and set the predecessor to the old head. The algorithm visits each node a constant number of times.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node reverseKGroup(Node head, int k)",
+        "python": "def reverse_k_group(head, k):",
+        "cpp": "Node* reverseKGroup(Node* head, int k)",
+        "javascript": "function reverseKGroup(head, k)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}N groupPrev=d;while(true){N kth=groupPrev;for(int i=0;i<k&&kth!=null;i++)kth=kth.next;if(kth==null)break;N groupNext=kth.next,prev=groupNext,cur=groupPrev.next;while(cur!=groupNext){N nx=cur.next;cur.next=prev;prev=cur;cur=nx;}N oldHead=groupPrev.next;groupPrev.next=kth;groupPrev=oldHead;}for(N p=d.next;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn,k=map(int,input().split());a=list(map(int,input().split())) if n else [];d=Node(0);d.next=build(a);gp=d\nwhile True:\n kth=gp\n for _ in range(k):\n  if kth is None:break\n  kth=kth.next\n if kth is None:break\n gn=kth.next;prev=gn;cur=gp.next\n while cur is not gn:\n  nx=cur.next;cur.next=prev;prev=cur;cur=nx\n old=gp.next;gp.next=kth;gp=old\nprint(output(d.next))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* f(Node*h,int k){Node d(0);d.next=h;Node*gp=&d;while(true){Node*kth=gp;for(int i=0;i<k&&kth;i++)kth=kth->next;if(!kth)break;Node*gn=kth->next,*prev=gn,*cur=gp->next;while(cur!=gn){Node*nx=cur->next;cur->next=prev;prev=cur;cur=nx;}Node*old=gp->next;gp->next=kth;gp=old;}return d.next;}\nint main(){int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(f(build(a),k));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],k=t[1],d=new Node(0);d.next=build(t.slice(2,2+n));let gp=d;while(true){let kth=gp;for(let i=0;i<k&&kth;i++)kth=kth.next;if(!kth)break;const gn=kth.next;let prev=gn,cur=gp.next;while(cur!==gn){const nx=cur.next;cur.next=prev;prev=cur;cur=nx;}const old=gp.next;gp.next=kth;gp=old;}console.log(output(d.next));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 3\n1 2 3 4 5 6 7 8",
+          "output": "3 2 1 6 5 4 7 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\n9 8 7 6",
+          "output": "8 9 6 7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 5\n1 2 3",
+          "output": "1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n5 4 3 2 1",
+          "output": "5 4 3 2 1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "k-group-reversal",
+        "pointer-rewiring"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "group-boundary-check",
+          "in-place-reversal",
+          "reconnect-tail"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0031",
+      "slug": "reorder-linked-list-alternating-ends",
+      "title": "Reorder a Linked List by Alternating Ends",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list L0→L1→...→Ln-1, reorder it as L0→Ln-1→L1→Ln-2→... . Reuse the nodes and do not change their values.",
+      "input": "The first line contains n followed by n integer values.",
+      "output": "Print the reordered list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "output": "1 5 2 4 3",
+          "explanation": "The first node is followed by the last, then the second and second-last."
+        },
+        {
+          "input": "4\n10 20 30 40",
+          "output": "10 40 20 30",
+          "explanation": "The two halves are interleaved starting from the first half."
+        }
+      ],
+      "hints": [
+        "Find the midpoint and split the list into two halves.",
+        "Reverse the second half, then weave one node from each half."
+      ],
+      "editorial": "Find the first-half tail with slow/fast pointers, split the list, and reverse the second half. Then weave nodes alternately: one from the first half and one from the reversed second half. The first half has either the same number of nodes or one extra, so the weave terminates cleanly.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node reorder(Node head)",
+        "python": "def reorder(head):",
+        "cpp": "Node* reorder(Node* head)",
+        "javascript": "function reorder(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}static N rev(N h){N p=null;while(h!=null){N nx=h.next;h.next=p;p=h;h=nx;}return p;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}N h=d.next;if(h!=null&&h.next!=null){N slow=h,fast=h;while(fast.next!=null&&fast.next.next!=null){slow=slow.next;fast=fast.next.next;}N second=rev(slow.next);slow.next=null;N first=h;while(second!=null){N a=first.next,b=second.next;first.next=second;second.next=a;first=a;second=b;}}for(N p=h;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\ndef rev(h):\n p=None\n while h:nx=h.next;h.next=p;p=h;h=nx\n return p\ndef reorder(h):\n if not h or not h.next:return h\n slow=fast=h\n while fast.next and fast.next.next:slow=slow.next;fast=fast.next.next\n second=rev(slow.next);slow.next=None;first=h\n while second:\n  a=first.next;b=second.next;first.next=second;second.next=a;first=a;second=b\n return h\nn=int(input());a=list(map(int,input().split())) if n else [];print(output(reorder(build(a))))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* rev(Node*h){Node*p=nullptr;while(h){Node*nx=h->next;h->next=p;p=h;h=nx;}return p;}\nNode* f(Node*h){if(!h||!h->next)return h;Node*s=h,*fast=h;while(fast->next&&fast->next->next){s=s->next;fast=fast->next->next;}Node*b=rev(s->next);s->next=nullptr;Node*a=h;while(b){Node*an=a->next,*bn=b->next;a->next=b;b->next=an;a=an;b=bn;}return h;}\nint main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(f(build(a)));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nfunction rev(h){let p=null;while(h){const nx=h.next;h.next=p;p=h;h=nx;}return p;}function f(h){if(!h||!h.next)return h;let s=h,fast=h;while(fast.next&&fast.next.next){s=s.next;fast=fast.next.next;}let b=rev(s.next);s.next=null;let a=h;while(b){const an=a.next,bn=b.next;a.next=b;b.next=an;a=an;b=bn;}return h;}const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0];console.log(output(f(build(t.slice(1,1+n)))));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 5",
+          "output": "1 5 2 4 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n10 20 30 40",
+          "output": "10 40 20 30"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n1 2",
+          "output": "1 2"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "reordering",
+        "in-place"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "midpoint-split",
+          "second-half-reversal",
+          "alternating-weave"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0032",
+      "slug": "stable-partition-linked-list",
+      "title": "Stable-Partition a List Around a Pivot",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list and a pivot x, reorder nodes so that all values smaller than x appear before all values greater than or equal to x. Preserve the original relative order within both groups. Reuse existing nodes.",
+      "input": "The first line contains n and x. The second line contains n integer values.",
+      "output": "Print the stable-partitioned list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= values,x <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 5\n3 5 8 5 10 2 1",
+          "output": "3 2 1 5 8 5 10",
+          "explanation": "Values below 5 retain order 3,2,1; the other values retain order 5,8,5,10."
+        },
+        {
+          "input": "4 0\n-2 0 -1 3",
+          "output": "-2 -1 0 3",
+          "explanation": "Negative values are placed before values at least zero."
+        }
+      ],
+      "hints": [
+        "Maintain separate head and tail pointers for the less-than and greater-or-equal groups.",
+        "Detach each node before appending it to a group to avoid stale links."
+      ],
+      "editorial": "Create two dummy-headed chains. Traverse the original list, save next, detach the current node, and append it to the less-than chain when value<x, otherwise to the other chain. Concatenate the second chain after the first. Appending in encounter order preserves stability and node identity.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1) auxiliary pointers; nodes are reused"
+      },
+      "starterCode": {
+        "java": "static Node stablePartition(Node head, long x)",
+        "python": "def stable_partition(head, x):",
+        "cpp": "Node* stablePartition(Node* head, long long x)",
+        "javascript": "function stablePartition(head, x)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long x=s.nextLong();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}N a=new N(0),b=new N(0),ta=a,tb=b,p=d.next;while(p!=null){N nx=p.next;p.next=null;if(p.v<x){ta.next=p;ta=p;}else{tb.next=p;tb=p;}p=nx;}ta.next=b.next;for(N q=a.next;q!=null;q=q.next)System.out.print(q.v+(q.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn,x=map(int,input().split());a=list(map(int,input().split())) if n else [];p=build(a);lo=Node(0);hi=Node(0);lt=lo;ht=hi\nwhile p:\n nx=p.next;p.next=None\n if p.v<x:lt.next=p;lt=p\n else:ht.next=p;ht=p\n p=nx\nlt.next=hi.next\nprint(output(lo.next))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* f(Node*h,long long x){Node a(0),b(0),*ta=&a,*tb=&b;while(h){Node*nx=h->next;h->next=nullptr;if(h->v<x){ta->next=h;ta=h;}else{tb->next=h;tb=h;}h=nx;}ta->next=b.next;return a.next;}\nint main(){int n;long long x;if(!(cin>>n>>x))return 0;vector<long long>a(n);for(auto&v:a)cin>>v;print(f(build(a),x));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0],x=t[1];let p=build(t.slice(2,2+n));const lo=new Node(0),hi=new Node(0);let lt=lo,ht=hi;while(p){const nx=p.next;p.next=null;if(p.v<x){lt.next=p;lt=p;}else{ht.next=p;ht=p;}p=nx;}lt.next=hi.next;console.log(output(lo.next));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 5\n3 5 8 5 10 2 1",
+          "output": "3 2 1 5 8 5 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 0\n-2 0 -1 3",
+          "output": "-2 -1 0 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 3\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 5\n1 2 3 4",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 5\n6 5 6 5",
+          "output": "6 5 6 5"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "partition",
+        "stable-order"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "stable-partition",
+          "dummy-heads",
+          "node-detachment"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0033",
+      "slug": "remove-duplicates-sorted-linked-list",
+      "title": "Remove Duplicates from a Sorted Linked List",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given a singly linked list sorted in non-decreasing order, remove repeated occurrences so that each distinct value appears once. Keep the first node for each value and preserve the sorted order.",
+      "input": "The first line contains n, followed by n sorted integer values.",
+      "output": "Print the deduplicated list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9",
+        "Input values are sorted in non-decreasing order."
+      ],
+      "examples": [
+        {
+          "input": "8\n1 1 2 2 2 4 4 7",
+          "output": "1 2 4 7",
+          "explanation": "Only the first node in each run of equal values is retained."
+        },
+        {
+          "input": "4\n3 3 3 3",
+          "output": "3",
+          "explanation": "A run containing one distinct value collapses to one node."
+        }
+      ],
+      "hints": [
+        "Compare each node with its immediate successor.",
+        "Bypass equal successors; advance only when the next value differs."
+      ],
+      "editorial": "Because the list is sorted, duplicates appear consecutively. Walk with current. While current.next exists, bypass it when its value equals current.value; otherwise advance current. This retains the first node in every equal-value run and removes all later copies.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static Node removeDuplicates(Node head)",
+        "python": "def remove_duplicates(head):",
+        "cpp": "Node* removeDuplicates(Node* head)",
+        "javascript": "function removeDuplicates(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}for(N p=d.next;p!=null&&p.next!=null;){if(p.v==p.next.v)p.next=p.next.next;else p=p.next;}for(N p=d.next;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn=int(input());a=list(map(int,input().split())) if n else [];h=build(a);p=h\nwhile p and p.next:\n if p.v==p.next.v:p.next=p.next.next\n else:p=p.next\nprint(output(h))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* f(Node*h){for(Node*p=h;p&&p->next;){if(p->v==p->next->v)p->next=p->next->next;else p=p->next;}return h;}\nint main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(f(build(a)));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0];let h=build(t.slice(1,1+n));for(let p=h;p&&p.next;){if(p.v===p.next.v)p.next=p.next.next;else p=p.next;}console.log(output(h));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8\n1 1 2 2 2 4 4 7",
+          "output": "1 2 4 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n3 3 3 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n-2 -2 0 0 1",
+          "output": "-2 0 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "1 2 3 4"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "deduplication",
+        "in-place"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sorted-run-invariant",
+          "successor-bypass",
+          "duplicate-removal"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0034",
+      "slug": "merge-sort-singly-linked-list",
+      "title": "Sort a Singly Linked List Using Merge Sort",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Given an unsorted singly linked list, sort it into non-decreasing order using merge sort. Rearrange links rather than copying values into an array.",
+      "input": "The first line contains n, followed by n integer values.",
+      "output": "Print the sorted list.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= value <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n4 2 1 5 2 3",
+          "output": "1 2 2 3 4 5",
+          "explanation": "Merge sort splits the list into halves, sorts them, and merges the sorted halves."
+        },
+        {
+          "input": "4\n-1 7 0 -3",
+          "output": "-3 -1 0 7",
+          "explanation": "Negative and positive values are ordered correctly."
+        }
+      ],
+      "hints": [
+        "Use slow and fast pointers to split the list into two halves.",
+        "Recursively sort both halves, then merge them with a dummy head."
+      ],
+      "editorial": "Base cases are lists of zero or one node. Split a longer list near its midpoint with slow/fast pointers, terminate the left half, recursively sort both halves, then merge them by relinking the smaller head node. The recurrence is T(n)=2T(n/2)+O(n), giving O(n log n) time. Recursion stack space is O(log n); no array of values is used.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(log n) recursion stack"
+      },
+      "starterCode": {
+        "java": "static Node sortList(Node head)",
+        "python": "def sort_list(head):",
+        "cpp": "Node* sortList(Node* head)",
+        "javascript": "function sortList(head)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{long v;N next;N(long v){this.v=v;}}static N merge(N a,N b){N d=new N(0),t=d;while(a!=null&&b!=null){if(a.v<=b.v){t.next=a;a=a.next;}else{t.next=b;b=b.next;}t=t.next;}t.next=a!=null?a:b;return d.next;}static N sort(N h){if(h==null||h.next==null)return h;N slow=h,fast=h.next;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;}N b=slow.next;slow.next=null;return merge(sort(h),sort(b));}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextLong());t=t.next;}for(N p=sort(d.next);p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef build(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef output(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\ndef merge(a,b):\n d=Node(0);t=d\n while a and b:\n  if a.v<=b.v:t.next=a;a=a.next\n  else:t.next=b;b=b.next\n  t=t.next\n t.next=a or b\n return d.next\ndef sort(h):\n if not h or not h.next:return h\n slow=h;fast=h.next\n while fast and fast.next:slow=slow.next;fast=fast.next.next\n b=slow.next;slow.next=None\n return merge(sort(h),sort(b))\nn=int(input());a=list(map(int,input().split())) if n else [];print(output(sort(build(a))))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* merge(Node*a,Node*b){Node d(0),*t=&d;while(a&&b){if(a->v<=b->v){t->next=a;a=a->next;}else{t->next=b;b=b->next;}t=t->next;}t->next=a?a:b;return d.next;}\nNode* sortList(Node*h){if(!h||!h->next)return h;Node*s=h,*f=h->next;while(f&&f->next){s=s->next;f=f->next->next;}Node*b=s->next;s->next=nullptr;return merge(sortList(h),sortList(b));}\nint main(){int n;if(!(cin>>n))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;print(sortList(build(a)));}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nfunction merge(a,b){const d=new Node(0);let t=d;while(a&&b){if(a.v<=b.v){t.next=a;a=a.next;}else{t.next=b;b=b.next;}t=t.next;}t.next=a||b;return d.next;}function sort(h){if(!h||!h.next)return h;let s=h,f=h.next;while(f&&f.next){s=s.next;f=f.next.next;}const b=s.next;s.next=null;return merge(sort(h),sort(b));}const t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0];console.log(output(sort(build(t.slice(1,1+n)))));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n4 2 1 5 2 3",
+          "output": "1 2 2 3 4 5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-1 7 0 -3",
+          "output": "-3 -1 0 7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n5 4 3 2 1",
+          "output": "1 2 3 4 5"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "sorting",
+        "merge-sort"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "divide-and-conquer",
+          "slow-fast-split",
+          "stable-merge"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0035",
+      "slug": "add-two-reversed-digit-lists",
+      "title": "Add Two Numbers Stored in Reverse Digit Order",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Two non-negative integers are represented by singly linked lists whose digits are stored in reverse order: the head contains the ones digit. Add the represented numbers and return the sum in the same reverse-digit format. Each input list contains at least one digit; zero is represented by one node containing 0.",
+      "input": "The first line contains n and m, the digit counts. The next two lines contain the digits of the first and second number in reverse order.",
+      "output": "Print the digits of the sum in reverse order.",
+      "constraints": [
+        "1 <= n,m <= 100000",
+        "Each digit is between 0 and 9",
+        "The most significant digit of a multi-digit input is non-zero."
+      ],
+      "examples": [
+        {
+          "input": "3 3\n2 4 3\n5 6 4",
+          "output": "7 0 8",
+          "explanation": "342 + 465 = 807, represented in reverse order as 7→0→8."
+        },
+        {
+          "input": "1 1\n0\n0",
+          "output": "0",
+          "explanation": "Zero plus zero is represented by a single zero node."
+        }
+      ],
+      "hints": [
+        "Add corresponding digits and carry from head to tail.",
+        "Continue while either list has a node or a non-zero carry remains."
+      ],
+      "editorial": "Traverse both lists from their heads, adding available digits and a carry. Append total mod 10 as the next result digit and update carry=total/10. Continue until both inputs and carry are exhausted. This is ordinary column addition because the least significant digits appear first.",
+      "complexity": {
+        "time": "O(max(n,m))",
+        "space": "O(max(n,m)) for the output list; O(1) auxiliary"
+      },
+      "starterCode": {
+        "java": "static Node addReverseDigits(Node a, Node b)",
+        "python": "def add_reverse_digits(a, b):",
+        "cpp": "Node* addReverseDigits(Node* a, Node* b)",
+        "javascript": "function addReverseDigits(a, b)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{int v;N next;N(int v){this.v=v;}}static N read(Scanner s,int n){N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextInt());t=t.next;}return d.next;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();N a=read(s,n),b=read(s,m),d=new N(0),t=d;int c=0;while(a!=null||b!=null||c>0){int v=c+(a==null?0:a.v)+(b==null?0:b.v);t.next=new N(v%10);t=t.next;c=v/10;if(a!=null)a=a.next;if(b!=null)b=b.next;}for(N p=d.next;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef read(a):\n d=Node(0);t=d\n for x in a:t.next=Node(x);t=t.next\n return d.next\ndef out(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn,m=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()));x,y=read(a),read(b);d=Node(0);t=d;c=0\nwhile x or y or c:\n v=c+(x.v if x else 0)+(y.v if y else 0);t.next=Node(v%10);t=t.next;c=v//10\n if x:x=x.next\n if y:y=y.next\nprint(out(d.next))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* read(int n){Node d(0),*t=&d;for(int i=0;i<n;i++){int x;cin>>x;t->next=new Node(x);t=t->next;}return d.next;}\nint main(){int n,m;if(!(cin>>n>>m))return 0;Node*a=read(n),*b=read(m),d(0),*t=&d;int c=0;while(a||b||c){int v=c+(a?a->v:0)+(b?b->v:0);t->next=new Node(v%10);t=t->next;c=v/10;if(a)a=a->next;if(b)b=b->next;}print(d.next);}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction build(a){let d=new Node(0),t=d;for(const x of a){t.next=new Node(x);t=t.next;}return d.next;}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],m=t[z++],a=build(t.slice(z,z+n));z+=n;let b=build(t.slice(z,z+m));const d=new Node(0);let p=d,c=0;while(a||b||c){const v=c+(a?a.v:0)+(b?b.v:0);p.next=new Node(v%10);p=p.next;c=Math.floor(v/10);if(a)a=a.next;if(b)b=b.next;}console.log(output(d.next));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3\n2 4 3\n5 6 4",
+          "output": "7 0 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 1\n0\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 1\n9 9\n1",
+          "output": "0 0 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 3\n5\n5 9 9",
+          "output": "0 0 0 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n9 9 9\n9 9",
+          "output": "8 9 0 1"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "addition",
+        "arithmetic"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "carry-propagation",
+          "unequal-length-lists",
+          "output-node-construction"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    },
+    {
+      "id": "CDA-LL-0036",
+      "slug": "add-two-forward-digit-lists",
+      "title": "Add Two Numbers Stored in Forward Digit Order",
+      "topic": "linked-lists",
+      "difficulty": "MEDIUM",
+      "statement": "Two non-negative integers are represented by singly linked lists whose head contains the most significant digit. Add the numbers and print the result as a forward-order digit list. Input lists do not contain leading zeroes unless the number is zero.",
+      "input": "The first line contains n and m. The next two lines contain the digits of the first and second number in forward order.",
+      "output": "Print the digits of the sum in forward order.",
+      "constraints": [
+        "1 <= n,m <= 100000",
+        "Each digit is between 0 and 9",
+        "The represented numbers fit in no fixed-width integer type."
+      ],
+      "examples": [
+        {
+          "input": "3 3\n7 2 4\n5 6 4",
+          "output": "1 2 8 8",
+          "explanation": "724 + 564 = 1288."
+        },
+        {
+          "input": "1 2\n9\n1 0",
+          "output": "1 9",
+          "explanation": "9 + 10 = 19."
+        }
+      ],
+      "hints": [
+        "Use stacks to process the least significant digits first without reversing the input lists.",
+        "Pop one digit from each stack, add carry, and prepend the resulting digit."
+      ],
+      "editorial": "Push the digits of both lists onto stacks. Pop the top digits (least significant remaining) and add them with carry. Prepend each output digit to the result list. Continue until both stacks and the carry are empty. This supports arbitrary list lengths without converting the full number to a machine integer.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m) for digit stacks and result"
+      },
+      "starterCode": {
+        "java": "static Node addForwardDigits(Node a, Node b)",
+        "python": "def add_forward_digits(a, b):",
+        "cpp": "Node* addForwardDigits(Node* a, Node* b)",
+        "javascript": "function addForwardDigits(a, b)"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static class N{int v;N next;N(int v){this.v=v;}}static N read(Scanner s,int n){N d=new N(0),t=d;for(int i=0;i<n;i++){t.next=new N(s.nextInt());t=t.next;}return d.next;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),m=s.nextInt();N a=read(s,n),b=read(s,m);Deque<Integer>x=new ArrayDeque<>(),y=new ArrayDeque<>();for(;a!=null;a=a.next)x.push(a.v);for(;b!=null;b=b.next)y.push(b.v);N h=null;int c=0;while(!x.isEmpty()||!y.isEmpty()||c>0){int v=c+(x.isEmpty()?0:x.pop())+(y.isEmpty()?0:y.pop());N q=new N(v%10);q.next=h;h=q;c=v/10;}for(N p=h;p!=null;p=p.next)System.out.print(p.v+(p.next==null?\"\":\" \"));System.out.println();}}",
+        "python": "class Node:\n def __init__(self,v):self.v=v;self.next=None\ndef out(h):\n a=[]\n while h:a.append(str(h.v));h=h.next\n return ' '.join(a)\nn,m=map(int,input().split());a=list(map(int,input().split()));b=list(map(int,input().split()))\nx=a[::-1];y=b[::-1];h=None;c=0;i=j=0\nwhile i<len(x) or j<len(y) or c:\n v=c+(x[i] if i<len(x) else 0)+(y[j] if j<len(y) else 0)\n q=Node(v%10);q.next=h;h=q;c=v//10\n if i<len(x):i+=1\n if j<len(y):j+=1\nprint(out(h))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;struct Node{long long v;Node*next;Node(long long x):v(x),next(nullptr){}};\nNode* build(const vector<long long>&a){Node d(0),*t=&d;for(auto x:a){t->next=new Node(x);t=t->next;}return d.next;}\nvoid print(Node*h){bool f=1;for(;h;h=h->next){if(!f)cout<<' ';f=0;cout<<h->v;}cout<<'\\n';}\nNode* read(int n){Node d(0),*t=&d;for(int i=0;i<n;i++){long long x;cin>>x;t->next=new Node(x);t=t->next;}return d.next;}\nint main(){int n,m;if(!(cin>>n>>m))return 0;Node*a=read(n),*b=read(m);vector<int>x,y;for(;a;a=a->next)x.push_back(a->v);for(;b;b=b->next)y.push_back(b->v);Node*h=nullptr;int c=0;while(!x.empty()||!y.empty()||c){int v=c;if(!x.empty()){v+=x.back();x.pop_back();}if(!y.empty()){v+=y.back();y.pop_back();}Node*q=new Node(v%10);q->next=h;h=q;c=v/10;}print(h);}",
+        "javascript": "class Node{constructor(v){this.v=v;this.next=null;}}\nfunction output(h){let a=[];while(h){a.push(h.v);h=h.next;}return a.join(' ');}\nconst t=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let z=0,n=t[z++],m=t[z++],x=t.slice(z,z+n).reverse();z+=n;let y=t.slice(z,z+m).reverse(),i=0,j=0,h=null,c=0;\nwhile(i<x.length||j<y.length||c){const v=c+(i<x.length?x[i]:0)+(j<y.length?y[j]:0),q=new Node(v%10);q.next=h;h=q;c=Math.floor(v/10);if(i<x.length)i++;if(j<y.length)j++;}\nconsole.log(output(h));"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3\n7 2 4\n5 6 4",
+          "output": "1 2 8 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1 2\n9\n1 0",
+          "output": "1 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n0\n0",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n9 9 9\n1 0",
+          "output": "1 0 0 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n9 9\n9 9",
+          "output": "1 9 8"
+        }
+      ],
+      "tags": [
+        "linked-list",
+        "addition",
+        "stacks"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "stack-based-carry",
+          "arbitrary-length-number",
+          "prepend-result"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Combine pointer rewiring with explicit invariants and safe restoration of links."
+      }
+    }
+  ]
+}

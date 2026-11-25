@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-arrays-0003",
+  "title": "Codivara Original DSA Questions — Arrays Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara candidate concepts. Structured draft records; all wording, contracts, examples, solutions, and tests require independent completion and review.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "arrays",
+    "targetInPolicy": 100,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-ARR-0021",
+      "slug": "separate-even-and-odd-values",
+      "title": "Separate Even and Odd Values",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Partition an integer array by parity under a specified stability contract. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Separate Even and Odd Values. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0022",
+      "slug": "reverse-a-half-open-subarray",
+      "title": "Reverse a Half-Open Subarray",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Reverse only the elements in a specified half-open index range. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Any indices and ranges use zero-based indexing unless otherwise stated. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Reverse a Half-Open Subarray. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0023",
+      "slug": "left-rotate-an-array-by-k-positions",
+      "title": "Left Rotate an Array by K Positions",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Rotate left by k positions with k allowed to exceed the array length. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Left Rotate an Array by K Positions. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0024",
+      "slug": "normalize-a-rotation-count",
+      "title": "Normalize a Rotation Count",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Reduce a signed rotation count to an equivalent valid offset. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Normalize a Rotation Count. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0025",
+      "slug": "interleave-two-equal-length-arrays",
+      "title": "Interleave Two Equal-Length Arrays",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Alternate elements from two arrays while preserving each input order. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Interleave Two Equal-Length Arrays. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0026",
+      "slug": "interleave-unequal-arrays-with-a-defined-remainder",
+      "title": "Interleave Unequal Arrays with a Defined Remainder",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Alternate while both arrays have values, then append the remaining suffix. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Interleave Unequal Arrays with a Defined Remainder. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0027",
+      "slug": "remove-every-occurrence-of-a-target-in-place",
+      "title": "Remove Every Occurrence of a Target In Place",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Compact all values unequal to a target into a prefix and return its length. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Remove Every Occurrence of a Target In Place. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0028",
+      "slug": "insert-a-value-at-a-given-index",
+      "title": "Insert a Value at a Given Index",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Insert one value at a valid position by shifting the suffix. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Insert a Value at a Given Index. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0029",
+      "slug": "delete-the-element-at-a-given-index",
+      "title": "Delete the Element at a Given Index",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Remove the value at a valid index and compact the suffix. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Any indices and ranges use zero-based indexing unless otherwise stated. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Delete the Element at a Given Index. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-ARR-0030",
+      "slug": "find-the-missing-value-from-a-consecutive-range",
+      "title": "Find the Missing Value from a Consecutive Range",
+      "topic": "arrays",
+      "difficulty": "EASY",
+      "statement": "Recover one missing integer from a permutation-like range using stated bounds. Define all boundary behavior, duplicate handling, output ordering, and tie-breaking explicitly. The final statement must be original Codivara wording and must include every precondition required by the intended algorithm.",
+      "input": "Read n, followed by n integers. Read any additional operation parameters after n and before or after the array as specified in the finalized contract.",
+      "output": "Problem-specific output grammar pending final contract; define behavior when no qualifying value or range exists.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "Use a numeric type wide enough for every intermediate result; refine bounds after selecting the final algorithm."
+      ],
+      "examples": [
+        {
+          "input": "Concrete sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the required result and trace the relevant positions or operations."
+        },
+        {
+          "input": "Boundary-focused sample input pending final contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the boundary or tie case and why it follows from the specification."
+        }
+      ],
+      "hints": [
+        "Start with a direct scan or a simple invariant before optimizing.",
+        "Check empty/singleton boundaries where allowed, duplicates, negative values, and maximum constraints."
+      ],
+      "editorial": "Editorial placeholder for Find the Missing Value from a Consecutive Range. State the invariant, derive the algorithm from the finalized contract, prove correctness, cover boundary cases and tie-breaking, and analyze time and auxiliary space.",
+      "complexity": {
+        "time": "Pending finalized constraints and algorithm.",
+        "space": "Pending finalized algorithm and output contract."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize method signature and contract */ }",
+        "python": "def solve(data):\n    # finalize input and output contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize method signature and contract */ };",
+        "javascript": "function solve(data) { /* finalize input and output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference implementation.",
+        "python": "PENDING — executable Python reference implementation.",
+        "cpp": "PENDING — executable C++ reference implementation.",
+        "javascript": "PENDING — executable JavaScript reference implementation."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete ordinary testcase pending final contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted input or boundary indices.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, negative values, or tie case as relevant.",
+          "output": "Pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size or adversarial input for the intended complexity.",
+          "output": "Pending independent derivation."
+        }
+      ],
+      "tags": [
+        "arrays",
+        "foundation",
+        "array-traversal",
+        "sequence-processing"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "array-manipulation",
+          "boundary-handling",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Foundation-first progression; verify prerequisites and duplicates before acceptance.",
+        "prerequisites": []
+      }
+    }
+  ]
+}

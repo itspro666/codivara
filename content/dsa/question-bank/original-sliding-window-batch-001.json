@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "batchId": "original-sliding-window-batch-001",
+  "title": "Codivara Original Sliding Window Questions — Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "source": "Original Codivara-authored problem content; no third-party statement, editorial, solution, example, or testcase text copied."
+  },
+  "scope": {
+    "topic": "sliding-window",
+    "firstId": "CDA-SW-0001",
+    "lastId": "CDA-SW-0005",
+    "languages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ]
+  },
+  "count": 5,
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicate": "PENDING_HUMAN_REVIEW",
+    "rights": "PENDING",
+    "editorial": "PENDING",
+    "referenceSolutions": "PENDING",
+    "testcases": "AUTHORED_NOT_EXECUTED"
+  },
+  "problems": [
+    {
+      "id": "CDA-SW-0001",
+      "slug": "count-fixed-windows-with-target-sum",
+      "title": "Count Fixed-Width Windows With a Target Sum",
+      "topic": "sliding-window",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and a positive window width k, count contiguous windows of exactly k elements whose sum equals target. Negative values are allowed.",
+      "input": "n k target followed by n integers.",
+      "output": "Print the number of qualifying windows.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "-10^9 <= A[i], target <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 3 6\n1 2 3 1 2 3",
+          "output": "4",
+          "explanation": "All four length-three windows sum to six: [1,2,3], [2,3,1], [3,1,2], and [1,2,3]."
+        },
+        {
+          "input": "4 2 0\n-2 2 -1 1",
+          "output": "2",
+          "explanation": "The windows [-2,2] and [-1,1] sum to zero."
+        }
+      ],
+      "hints": [
+        "Compute the first window sum once.",
+        "When shifting, subtract the outgoing value and add the incoming value."
+      ],
+      "editorial": "Sum the first k elements. For each shift, update the sum by removing A[i-k] and adding A[i]. Count every updated sum equal to target. The scan visits each of the n-k+1 windows exactly once. A signed 64-bit accumulator is required for the stated bounds. O(n) time, O(1) extra space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long t=s.nextLong(),sum=0,ans=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<k;i++)sum+=a[i];if(sum==t)ans++;for(int i=k;i<n;i++){sum+=a[i]-a[i-k];if(sum==t)ans++;}System.out.println(ans);}}",
+        "python": "n,k,target=map(int,input().split());a=list(map(int,input().split()));s=sum(a[:k]);ans=int(s==target)\nfor i in range(k,n):\n s+=a[i]-a[i-k];ans+=s==target\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;long long t;if(!(cin>>n>>k>>t))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;long long s=0,ans=0;for(int i=0;i<k;i++)s+=a[i];ans+=(s==t);for(int i=k;i<n;i++){s+=a[i]-a[i-k];ans+=(s==t);}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],t=v[2],a=v.slice(3),s=0,ans=0;for(let i=0;i<k;i++)s+=a[i];if(s===t)ans++;for(let i=k;i<n;i++){s+=a[i]-a[i-k];if(s===t)ans++;}console.log(ans);"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "rolling-sum",
+        "counting",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 3 6\n1 2 3 1 2 3",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2 0\n-2 2 -1 1",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 -5\n-5",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 2 100\n1 2 3 4 5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3 3\n1 1 1 1 1",
+          "output": "3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "fixed-window-invariant",
+          "rolling-sum",
+          "boundary-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces fixed-width window movement and counting without assuming non-negative values."
+      }
+    },
+    {
+      "id": "CDA-SW-0002",
+      "slug": "windows-with-at-least-m-even-values",
+      "title": "Count Windows Containing at Least M Even Values",
+      "topic": "sliding-window",
+      "difficulty": "EASY",
+      "statement": "For an integer array, count contiguous windows of exactly width k that contain at least m even elements. Zero is even; negative even values are also even.",
+      "input": "n k m followed by n integers.",
+      "output": "Print the number of windows meeting the even-count requirement.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "0 <= m <= k",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6 3 2\n2 1 4 3 6 5",
+          "output": "2",
+          "explanation": "[2,1,4] and [4,3,6] each contain at least two even values."
+        },
+        {
+          "input": "5 2 1\n1 3 5 7 9",
+          "output": "0",
+          "explanation": "No window contains an even value."
+        }
+      ],
+      "hints": [
+        "Convert each value to an even/not-even contribution.",
+        "Maintain the count as one element leaves and another enters."
+      ],
+      "editorial": "Count even values in the first k positions. For every subsequent right endpoint, remove the outgoing element's contribution and add the incoming element's contribution. Increment the answer whenever the count is at least m. The invariant is the exact number of even values in the current fixed-width window. O(n) time and O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{static int e(long x){return x%2==0?1:0;}public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt(),m=s.nextInt(),c=0,ans=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<k;i++)c+=e(a[i]);if(c>=m)ans++;for(int i=k;i<n;i++){c+=e(a[i])-e(a[i-k]);if(c>=m)ans++;}System.out.println(ans);}}",
+        "python": "n,k,m=map(int,input().split());a=list(map(int,input().split()));c=sum(x%2==0 for x in a[:k]);ans=int(c>=m)\nfor i in range(k,n):\n c+=(a[i]%2==0)-(a[i-k]%2==0);ans+=c>=m\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k,m;if(!(cin>>n>>k>>m))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int c=0,ans=0;for(int i=0;i<k;i++)c+=(a[i]%2==0);ans+=(c>=m);for(int i=k;i<n;i++){c+=(a[i]%2==0)-(a[i-k]%2==0);ans+=(c>=m);}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],m=v[2],a=v.slice(3),c=0,ans=0;for(let i=0;i<k;i++)c+=a[i]%2===0?1:0;if(c>=m)ans++;for(let i=k;i<n;i++){c+=(a[i]%2===0?1:0)-(a[i-k]%2===0?1:0);if(c>=m)ans++;}console.log(ans);"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "frequency-condition",
+        "parity",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 3 2\n2 1 4 3 6 5",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 2 1\n1 3 5 7 9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2 0\n1 3 5 7",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 3 3\n0 -2 4 1 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 1\n-8",
+          "output": "1"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "fixed-window-invariant",
+          "incremental-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Builds on fixed-window rolling updates by maintaining a predicate count instead of a numeric sum."
+      }
+    },
+    {
+      "id": "CDA-SW-0003",
+      "slug": "first-negative-in-each-fixed-window",
+      "title": "First Negative Value in Every Fixed Window",
+      "topic": "sliding-window",
+      "difficulty": "EASY",
+      "statement": "For every contiguous window of width k, report its first negative value from left to right. If a window contains no negative value, report 0.",
+      "input": "n k followed by n integers.",
+      "output": "Print one result per window, space-separated.",
+      "constraints": [
+        "1 <= k <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 0",
+          "explanation": "Each result is the earliest negative element in that window."
+        },
+        {
+          "input": "5 2\n1 2 3 4 5",
+          "output": "0 0 0 0",
+          "explanation": "All windows contain only non-negative values."
+        }
+      ],
+      "hints": [
+        "Store indices of negative elements in arrival order.",
+        "Discard indices that are left of the current window."
+      ],
+      "editorial": "Maintain a queue of indices whose values are negative. Add the current index if negative, then remove queue-front indices smaller than the current window's left boundary. Once the first full window exists, its first negative is at the queue front, or zero if the queue is empty. Queue indices remain increasing, so the front is always the earliest negative in the active window. O(n) time, O(k) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(k)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();ArrayDeque<Integer>q=new ArrayDeque<>();StringBuilder b=new StringBuilder();for(int i=0;i<n;i++){if(a[i]<0)q.add(i);while(!q.isEmpty()&&q.peek()<i-k+1)q.poll();if(i>=k-1){if(b.length()>0)b.append(' ');b.append(q.isEmpty()?0:a[q.peek()]);}}System.out.println(b);}}",
+        "python": "from collections import deque\nn,k=map(int,input().split());a=list(map(int,input().split()));q=deque();out=[]\nfor i,x in enumerate(a):\n if x<0:q.append(i)\n while q and q[0]<i-k+1:q.popleft()\n if i>=k-1:out.append(str(a[q[0]]) if q else '0')\nprint(' '.join(out))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;deque<int>q;for(int i=0;i<n;i++){if(a[i]<0)q.push_back(i);while(!q.empty()&&q.front()<i-k+1)q.pop_front();if(i>=k-1)cout<<(i==k-1?\"\":\" \")<<(q.empty()?0:a[q.front()]);}cout<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),q=[],h=0,out=[];for(let i=0;i<n;i++){if(a[i]<0)q.push(i);while(h<q.length&&q[h]<i-k+1)h++;if(i>=k-1)out.push(h<q.length?String(a[q[h]]):'0');}console.log(out.join(' '));"
+      },
+      "tags": [
+        "sliding-window",
+        "fixed-window",
+        "queue",
+        "first-match",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 3\n12 -1 -7 8 -15 30 16 28",
+          "output": "-1 -1 -7 -15 -15 0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 2\n1 2 3 4 5",
+          "output": "0 0 0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n-9",
+          "output": "-9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n2 -3 0 -4",
+          "output": "-3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 2\n-1 4 5 -2 -3 6",
+          "output": "-1 0 -2 -2 -3"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "window-boundaries",
+          "monotonic-index-queue"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces index queues for maintaining an ordered property within a fixed-width window."
+      }
+    },
+    {
+      "id": "CDA-SW-0004",
+      "slug": "longest-subarray-with-at-most-k-negative-values",
+      "title": "Longest Subarray With at Most K Negative Values",
+      "topic": "sliding-window",
+      "difficulty": "EASY",
+      "statement": "Given an integer array and a non-negative integer k, find the maximum length of a contiguous subarray containing at most k negative values. Zero is not negative.",
+      "input": "n k followed by n integers.",
+      "output": "Print the maximum valid subarray length.",
+      "constraints": [
+        "0 <= k <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8 1\n2 -1 3 -4 5 6 -2 7",
+          "output": "4",
+          "explanation": "The subarray [5,6,-2,7] contains one negative and has length four."
+        },
+        {
+          "input": "5 0\n-1 2 0 3 -4",
+          "output": "3",
+          "explanation": "The longest negative-free segment is [2,0,3], of length three."
+        }
+      ],
+      "hints": [
+        "Expand the right boundary and count negatives.",
+        "While the count exceeds k, move the left boundary and remove its contribution."
+      ],
+      "editorial": "Use a variable-size window [left,right]. Add one to the negative counter when the new right value is negative. While the counter exceeds k, remove the left value's contribution and advance left. The remaining window is valid and is the longest valid suffix ending at right because the left boundary is moved only as far as necessary. Update the maximum length after shrinking. Each pointer advances at most n times: O(n) time, O(1) space.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt(),k=s.nextInt(),l=0,c=0,best=0;long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int r=0;r<n;r++){if(a[r]<0)c++;while(c>k){if(a[l]<0)c--;l++;}best=Math.max(best,r-l+1);}System.out.println(best);}}",
+        "python": "n,k=map(int,input().split());a=list(map(int,input().split()));l=c=best=0\nfor r,x in enumerate(a):\n c+=x<0\n while c>k:c-=a[l]<0;l+=1\n best=max(best,r-l+1)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;int l=0,c=0,b=0;for(int r=0;r<n;r++){c+=(a[r]<0);while(c>k){c-=(a[l]<0);l++;}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),l=0,c=0,b=0;for(let r=0;r<n;r++){if(a[r]<0)c++;while(c>k){if(a[l]<0)c--;l++;}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "at-most-k",
+        "count-constraint",
+        "foundation"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8 1\n2 -1 3 -4 5 6 -2 7",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n-1 2 0 3 -4",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 4\n-1 -2 -3 -4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n-1 -2 -3",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n0 0 -1 0 0",
+          "output": "5"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "expand-shrink-invariant",
+          "window-validity"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Introduces variable-window expansion and contraction using a bounded count."
+      }
+    },
+    {
+      "id": "CDA-SW-0005",
+      "slug": "longest-window-with-range-at-most-k",
+      "title": "Longest Subarray With Maximum-Minimum at Most K",
+      "topic": "sliding-window",
+      "difficulty": "INTERMEDIATE",
+      "statement": "Find the length of the longest contiguous subarray whose maximum value minus its minimum value is at most k. Values may be negative; k is non-negative.",
+      "input": "n k followed by n integers.",
+      "output": "Print the maximum valid window length.",
+      "constraints": [
+        "1 <= n <= 200000",
+        "0 <= k <= 10^18",
+        "-10^9 <= A[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "7 3\n8 2 4 7 3 9 5",
+          "output": "3",
+          "explanation": "[2,4,7] has range five, while [4,7,3] range four; [3,9,5] range six. The longest valid window is [2,4] or [7,3] length two; [2,4,7] is invalid. The valid maximum length is 2."
+        },
+        {
+          "input": "5 0\n4 4 4 4 4",
+          "output": "5",
+          "explanation": "Every value is equal, so the full array has range zero."
+        }
+      ],
+      "hints": [
+        "Maintain a decreasing deque of maximum candidates and an increasing deque of minimum candidates.",
+        "Shrink while the difference between the deque fronts exceeds k."
+      ],
+      "editorial": "Maintain two deques of indices: one with values in decreasing order and one increasing. Before inserting index r, remove dominated indices from each back; then append r. While max(A[maxDeque.front])-min(A[minDeque.front]) exceeds k, advance left and remove deque fronts that have fallen outside the window. The current interval is valid after shrinking. Every index enters and leaves each deque at most once, so O(n) time and O(n) space. Compute the range in 64-bit arithmetic.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* implement the stated window invariant */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* implement the stated window invariant */ }",
+        "javascript": "function solve() { /* implement the stated window invariant */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong();long[]a=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();ArrayDeque<Integer>mx=new ArrayDeque<>(),mn=new ArrayDeque<>();int l=0,b=0;for(int r=0;r<n;r++){while(!mx.isEmpty()&&a[mx.peekLast()]<=a[r])mx.pollLast();mx.add(r);while(!mn.isEmpty()&&a[mn.peekLast()]>=a[r])mn.pollLast();mn.add(r);while(a[mx.peekFirst()]-a[mn.peekFirst()]>k){if(mx.peekFirst()==l)mx.pollFirst();if(mn.peekFirst()==l)mn.pollFirst();l++;}b=Math.max(b,r-l+1);}System.out.println(b);}}",
+        "python": "from collections import deque\nn,k=map(int,input().split());a=list(map(int,input().split()));mx=deque();mn=deque();l=b=0\nfor r,x in enumerate(a):\n while mx and a[mx[-1]]<=x:mx.pop()\n mx.append(r)\n while mn and a[mn[-1]]>=x:mn.pop()\n mn.append(r)\n while a[mx[0]]-a[mn[0]]>k:\n  if mx[0]==l:mx.popleft()\n  if mn[0]==l:mn.popleft()\n  l+=1\n b=max(b,r-l+1)\nprint(b)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;vector<long long>a(n);for(auto&x:a)cin>>x;deque<int>mx,mn;int l=0,b=0;for(int r=0;r<n;r++){while(!mx.empty()&&a[mx.back()]<=a[r])mx.pop_back();mx.push_back(r);while(!mn.empty()&&a[mn.back()]>=a[r])mn.pop_back();mn.push_back(r);while(a[mx.front()]-a[mn.front()]>k){if(mx.front()==l)mx.pop_front();if(mn.front()==l)mn.pop_front();l++;}b=max(b,r-l+1);}cout<<b<<'\\n';}",
+        "javascript": "const fs=require('fs'),v=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);let n=v[0],k=v[1],a=v.slice(2),mx=[],mn=[],hm=0,hn=0,l=0,b=0;for(let r=0;r<n;r++){while(mx.length>hm&&a[mx[mx.length-1]]<=a[r])mx.pop();mx.push(r);while(mn.length>hn&&a[mn[mn.length-1]]>=a[r])mn.pop();mn.push(r);while(a[mx[hm]]-a[mn[hn]]>k){if(mx[hm]===l)hm++;if(mn[hn]===l)hn++;l++;}b=Math.max(b,r-l+1);}console.log(b);"
+      },
+      "tags": [
+        "sliding-window",
+        "variable-window",
+        "monotonic-deque",
+        "bounded-range",
+        "intermediate"
+      ],
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3\n8 2 4 7 3 9 5",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n4 4 4 4 4",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 0\n-7",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5 1\n-2 -1 0 1 2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "6 100\n-50 50 -40 40 0 1",
+          "output": "6"
+        }
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "monotonic-deque",
+          "two-sided-extrema",
+          "overflow-safe-range"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces paired monotonic deques to maintain window extrema while a variable window changes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-hashing-0005",
+  "title": "Codivara Original DSA Questions — Hashing Batch 005",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content; no third-party statement, editorial, solution, example, illustration, or testcase copied.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "hashing",
+    "targetInPolicy": 50,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 6,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW",
+    "rightsReview": "PENDING",
+    "editorialReview": "PENDING",
+    "referenceSolutionVerification": "DEFERRED_UNTIL_AUTHORING_TARGET_COMPLETE"
+  },
+  "problems": [
+    {
+      "id": "CDA-HSH-0029",
+      "slug": "count-equal-value-index-triplets",
+      "title": "Count Equal-Value Index Triplets",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array, count triples of indices i<j<k whose values are all equal. Each choice of three distinct positions is counted once.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the number of equal-value index triplets.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9",
+        "The answer fits in a signed 64-bit integer."
+      ],
+      "examples": [
+        {
+          "input": "6\n2 2 2 5 5 5",
+          "output": "2",
+          "explanation": "Each of the two values occurs three times and contributes one triplet."
+        },
+        {
+          "input": "5\n7 7 7 7 7",
+          "output": "10",
+          "explanation": "Choose any three of the five positions: C(5,3)=10."
+        }
+      ],
+      "hints": [
+        "Only the frequency of each distinct value matters.",
+        "A value occurring f times contributes f*(f-1)*(f-2)/6."
+      ],
+      "editorial": "Build a frequency map. For every count f>=3, add f(f-1)(f-2)/6. Compute in 64-bit arithmetic and divide one factor by 2 and one by 3 before multiplying if intermediate overflow is possible. This counts position triples, not distinct value triples.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++)f.merge(s.nextLong(),1L,Long::sum);long a=0;for(long c:f.values())if(c>=3)a+=c*(c-1)*(c-2)/6;System.out.println(a);}}",
+        "python": "from collections import Counter\nn=int(input()); a=list(map(int,input().split())) if n else []; print(sum(c*(c-1)*(c-2)//6 for c in Counter(a).values()))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_map<long long,long long>f;for(int i=0;i<n;i++){long long x;cin>>x;++f[x];}long long ans=0;for(auto [x,c]:f)if(c>=3)ans+=c*(c-1)*(c-2)/6;cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,f=new Map();for(let i=1;i<=n;i++)f.set(t[i],(f.get(t[i])||0)+1);let a=0n;for(const c0 of f.values()){const c=BigInt(c0);if(c>=3n)a+=c*(c-1n)*(c-2n)/6n;}console.log(a.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n2 2 2 5 5 5",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n7 7 7 7 7",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n5 5",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-map",
+        "combinatorics",
+        "triplet-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-map",
+          "combinatorics",
+          "triplet-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0009"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0030",
+      "slug": "smallest-missing-non-negative-integer",
+      "title": "Find the Smallest Missing Non-Negative Integer",
+      "topic": "hashing",
+      "difficulty": "EASY",
+      "statement": "Given an unsorted integer array, find the smallest non-negative integer that does not occur in it. Negative values do not affect the answer.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print the smallest missing non-negative integer.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "6\n3 0 1 4 2 2",
+          "output": "5",
+          "explanation": "Every value from zero through four is present, so five is missing."
+        },
+        {
+          "input": "4\n-2 -1 1 2",
+          "output": "0",
+          "explanation": "Zero is absent."
+        }
+      ],
+      "hints": [
+        "Only values in the range 0 through n can affect the answer.",
+        "Store eligible values in a set, then scan upward from zero."
+      ],
+      "editorial": "Insert each value x satisfying 0<=x<=n into a hash set. By the pigeonhole principle, among n array positions at least one value in [0,n] is missing. Scan candidates from 0 through n and return the first absent value. Expected O(n) time and O(n) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();Set<Integer>h=new HashSet<>();for(int i=0;i<n;i++){int x=s.nextInt();if(x>=0&&x<=n)h.add(x);}for(int x=0;x<=n;x++)if(!h.contains(x)){System.out.println(x);return;}}}",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; h={x for x in a if 0<=x<=n}; print(next(x for x in range(n+1) if x not in h))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;unordered_set<int>h;for(int i=0;i<n;i++){int x;cin>>x;if(0<=x&&x<=n)h.insert(x);}for(int x=0;x<=n;x++)if(!h.count(x)){cout<<x<<'\\n';break;}}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,h=new Set();for(let i=1;i<=n;i++)if(t[i]>=0&&t[i]<=n)h.add(t[i]);let x=0;while(h.has(x))x++;console.log(x);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n3 0 1 4 2 2",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-2 -1 1 2",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n0 1 2",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 1 3",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "hash-set",
+        "membership",
+        "missing-value",
+        "foundation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "hash-set",
+          "membership",
+          "missing-value"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [
+          "CDA-HSH-0001"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0031",
+      "slug": "values-occurring-more-than-one-third",
+      "title": "Find Values Occurring More Than One-Third of the Array",
+      "topic": "hashing",
+      "difficulty": "HARD",
+      "statement": "Given an integer array, report every distinct value whose frequency is strictly greater than floor(n/3). Print qualifying values in ascending numeric order. If none qualify, print NONE.",
+      "input": "The first line contains n. The second line contains n integers.",
+      "output": "Print qualifying values in ascending order separated by spaces, or NONE.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= a[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "8\n1 2 1 3 1 2 2 2",
+          "output": "2",
+          "explanation": "Both 1 and 2 occur more than floor(8/3)=2 times."
+        },
+        {
+          "input": "5\n4 4 2 3 5",
+          "output": "4",
+          "explanation": "Value 4 occurs twice, which is greater than floor(5/3)=1."
+        }
+      ],
+      "hints": [
+        "There can be at most two values occurring more than n/3 times.",
+        "Use two candidate counters, then verify their actual frequencies in a second pass."
+      ],
+      "editorial": "Use the generalized Boyer-Moore voting algorithm with two candidate slots. When the current value matches a candidate, increment its counter; otherwise fill an empty slot; otherwise decrement both counters. Then count the surviving candidates in a second pass and retain those with frequency > n/3. Sort the at-most-two answers. This is O(n) time and O(1) auxiliary space.",
+      "complexity": {
+        "time": "O(n) time",
+        "space": "O(1) auxiliary"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n];long x=0,y=0;int c1=0,c2=0;for(int i=0;i<n;i++){a[i]=s.nextLong();long v=a[i];if(c1>0&&v==x)c1++;else if(c2>0&&v==y)c2++;else if(c1==0){x=v;c1=1;}else if(c2==0){y=v;c2=1;}else{c1--;c2--;}}int f1=0,f2=0;for(long v:a){if(c1>0&&v==x)f1++;else if(c2>0&&v==y)f2++;}List<Long>r=new ArrayList<>();if(f1>n/3)r.add(x);if(f2>n/3)r.add(y);Collections.sort(r);if(r.isEmpty())System.out.println(\"NONE\");else for(int i=0;i<r.size();i++)System.out.print((i>0?\" \":\"\")+r.get(i));}}",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; x=y=None; c1=c2=0\nfor v in a:\n    if c1 and v==x:c1+=1\n    elif c2 and v==y:c2+=1\n    elif c1==0:x=v;c1=1\n    elif c2==0:y=v;c2=1\n    else:c1-=1;c2-=1\nr=sorted(v for v in {x,y} if v is not None and a.count(v)>n//3)\nprint(*(r if r else ['NONE']))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n);long long x=0,y=0;int c1=0,c2=0;for(auto&v:a){cin>>v;if(c1&&v==x)c1++;else if(c2&&v==y)c2++;else if(!c1)x=v,c1=1;else if(!c2)y=v,c2=1;else c1--,c2--;}int f1=0,f2=0;for(auto v:a){if(c1&&v==x)f1++;else if(c2&&v==y)f2++;}vector<long long>r;if(f1>n/3)r.push_back(x);if(f2>n/3)r.push_back(y);sort(r.begin(),r.end());if(r.empty())cout<<\"NONE\";else for(int i=0;i<(int)r.size();i++)cout<<(i?\" \":\"\")<<r[i];cout<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n);let x=null,y=null,c1=0,c2=0;for(const v of a){if(c1&&v===x)c1++;else if(c2&&v===y)c2++;else if(!c1){x=v;c1=1;}else if(!c2){y=v;c2=1;}else{c1--;c2--;}}const r=[...new Set([x,y].filter(v=>v!==null))].filter(v=>a.filter(z=>z===v).length>Math.floor(n/3)).sort((p,q)=>p-q);console.log(r.length?r.join(' '):'NONE');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "8\n1 2 1 3 1 2 2 2",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n4 4 2 3 5",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n1 2 3 4",
+          "output": "NONE"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "frequency-threshold",
+        "boyer-moore",
+        "candidate-elimination",
+        "advanced"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "frequency-threshold",
+          "boyer-moore",
+          "candidate-elimination"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [
+          "CDA-HSH-0012"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0032",
+      "slug": "isomorphic-integer-sequences",
+      "title": "Check Whether Two Integer Sequences Are Isomorphic",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Two integer sequences of equal length are isomorphic if there is a one-to-one mapping from each distinct value in the first sequence to a distinct value in the second sequence, preserving every position. Determine whether the sequences are isomorphic.",
+      "input": "The first line contains n. The second line contains n integers for A. The third line contains n integers for B.",
+      "output": "Print YES if a consistent bijection exists; otherwise print NO.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i], B[i] <= 10^9"
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 1 3 2\n8 9 8 7 9",
+          "output": "YES",
+          "explanation": "The mapping 1->8, 2->9, and 3->7 is one-to-one."
+        },
+        {
+          "input": "4\n1 2 1 2\n5 6 7 6",
+          "output": "NO",
+          "explanation": "The value 1 would need to map to both 5 and 7."
+        }
+      ],
+      "hints": [
+        "Maintain a mapping in both directions.",
+        "A forward map alone does not prevent two source values mapping to the same target."
+      ],
+      "editorial": "Scan corresponding positions while maintaining A-to-B and B-to-A maps. If an existing source mapping disagrees with the current target, reject. If the target is already mapped from a different source, reject. Otherwise add both directions. This enforces a bijection over values that occur. Expected O(n) time and O(u) space.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long[]a=new long[n],b=new long[n];for(int i=0;i<n;i++)a[i]=s.nextLong();for(int i=0;i<n;i++)b[i]=s.nextLong();Map<Long,Long>f=new HashMap<>(),r=new HashMap<>();for(int i=0;i<n;i++){if((f.containsKey(a[i])&&f.get(a[i])!=b[i])||(r.containsKey(b[i])&&r.get(b[i])!=a[i])){System.out.println(\"NO\");return;}f.put(a[i],b[i]);r.put(b[i],a[i]);}System.out.println(\"YES\");}}",
+        "python": "n=int(input()); a=list(map(int,input().split())) if n else []; b=list(map(int,input().split())) if n else []; f={}; r={}; ok=True\nfor x,y in zip(a,b):\n    if (x in f and f[x]!=y) or (y in r and r[y]!=x):ok=False;break\n    f[x]=y;r[y]=x\nprint('YES' if ok else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;if(!(cin>>n))return 0;vector<long long>a(n),b(n);for(auto&x:a)cin>>x;for(auto&x:b)cin>>x;unordered_map<long long,long long>f,r;for(int i=0;i<n;i++){if((f.count(a[i])&&f[a[i]]!=b[i])||(r.count(b[i])&&r[b[i]]!=a[i])){cout<<\"NO\\n\";return 0;}f[a[i]]=b[i];r[b[i]]=a[i];}cout<<\"YES\\n\";}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,a=t.slice(1,1+n),b=t.slice(1+n,1+2*n),f=new Map(),r=new Map();let ok=true;for(let i=0;i<n;i++){if((f.has(a[i])&&f.get(a[i])!==b[i])||(r.has(b[i])&&r.get(b[i])!==a[i])){ok=false;break;}f.set(a[i],b[i]);r.set(b[i],a[i]);}console.log(ok?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 1 3 2\n8 9 8 7 9",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 2 1 2\n5 6 7 6",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n\n\n",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3\n4 5 6",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 2\n3 4 3",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "bidirectional-map",
+        "bijection",
+        "sequence-pattern"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bidirectional-map",
+          "bijection",
+          "sequence-pattern"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0005"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0033",
+      "slug": "count-pairs-same-remainder-modulo-k",
+      "title": "Count Pairs With the Same Remainder Modulo K",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and a positive integer K, count index pairs i<j for which A[i] and A[j] have the same remainder when divided by K. Remainders are normalized to the range 0 through K-1, including for negative values.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the number of qualifying index pairs.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "1 <= K <= 10^9",
+        "-10^9 <= A[i] <= 10^9",
+        "The answer fits in signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "6 4\n1 5 2 6 3 7",
+          "output": "3",
+          "explanation": "Each of the three normalized remainder classes occurs twice, contributing one pair apiece."
+        },
+        {
+          "input": "5 3\n-1 2 5 0 3",
+          "output": "4",
+          "explanation": "Normalized remainder 2 occurs three times and remainder 0 occurs twice."
+        }
+      ],
+      "hints": [
+        "Normalize negative remainders with ((x % K) + K) % K.",
+        "For each remainder class with frequency f, contribute f*(f-1)/2."
+      ],
+      "editorial": "Compute normalized remainder r for every value and count it in a map. Sum choose(f,2) over remainder frequencies. The normalization is essential for negative values because language remainder operators may return negative results. Use 64-bit arithmetic for the answer.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(min(n,K))"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),ans=0;Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++){long x=s.nextLong(),r=((x%k)+k)%k;f.merge(r,1L,Long::sum);}for(long c:f.values())ans+=c*(c-1)/2;System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split()); a=list(map(int,input().split())) if n else []; from collections import Counter\nf=Counter(x%k for x in a); print(sum(c*(c-1)//2 for c in f.values()))",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;for(int i=0;i<n;i++){long long x;cin>>x;long long r=((x%k)+k)%k;++f[r];}long long ans=0;for(auto [r,c]:f)ans+=c*(c-1)/2;cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(Number),n=t[0]||0,k=t[1],f=new Map();for(let i=0;i<n;i++){const x=t[i+2],r=((x%k)+k)%k;f.set(r,(f.get(r)||0)+1);}let a=0n;for(const c0 of f.values()){const c=BigInt(c0);a+=c*(c-1n)/2n;}console.log(a.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 4\n1 5 2 6 3 7",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\n-1 2 5 0 3",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 2\n-1 1 3 5",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 5\n1 6 11",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "remainder-frequency",
+        "modulo",
+        "pair-counting"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "remainder-frequency",
+          "modulo",
+          "pair-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0009"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    },
+    {
+      "id": "CDA-HSH-0034",
+      "slug": "count-index-pairs-product-target",
+      "title": "Count Index Pairs Whose Product Equals K",
+      "topic": "hashing",
+      "difficulty": "MEDIUM",
+      "statement": "Given an integer array and target K, count pairs of distinct indices i<j whose values multiply to K. Values may be negative or zero; each index pair is counted once.",
+      "input": "The first line contains n and K. The second line contains n integers.",
+      "output": "Print the number of index pairs whose product is K.",
+      "constraints": [
+        "0 <= n <= 200000",
+        "-10^9 <= A[i] <= 10^9",
+        "-10^18 <= K <= 10^18",
+        "The answer fits in signed 64-bit."
+      ],
+      "examples": [
+        {
+          "input": "6 12\n2 6 3 4 0 -2",
+          "output": "2",
+          "explanation": "The pairs (2,6) and (3,4) have product twelve."
+        },
+        {
+          "input": "5 0\n0 2 -3 0 5",
+          "output": "7",
+          "explanation": "Every pair containing at least one zero has product zero: C(5,2)-C(3,2)=7."
+        }
+      ],
+      "hints": [
+        "For nonzero x, only K/x can be its partner, and divisibility must be exact.",
+        "Handle zero separately: zero pairs with every earlier value only when K is zero."
+      ],
+      "editorial": "Scan left to right with a frequency map. If K=0 and current x=0, every previous index is a partner; if K=0 and x!=0, earlier zeros are partners. For K!=0, x must be nonzero and K divisible by x; add the frequency of K/x. Then insert x. Use wide multiplication bounds for K and answer.",
+      "complexity": {
+        "time": "O(n) expected",
+        "space": "O(u)"
+      },
+      "starterCode": {
+        "java": "static void solve() { /* read input and implement */ }",
+        "python": "def solve():\n    pass",
+        "cpp": "void solve() { /* read input and implement */ }",
+        "javascript": "function solve() { /* read input and implement */ }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*;public class Main{public static void main(String[]z){Scanner s=new Scanner(System.in);int n=s.nextInt();long k=s.nextLong(),ans=0,seen=0;Map<Long,Long>f=new HashMap<>();for(int i=0;i<n;i++){long x=s.nextLong();if(k==0){if(x==0)ans+=seen;else ans+=f.getOrDefault(0L,0L);}else if(x!=0&&k%x==0)ans+=f.getOrDefault(k/x,0L);f.merge(x,1L,Long::sum);seen++;}System.out.println(ans);}}",
+        "python": "n,k=map(int,input().split()); a=list(map(int,input().split())) if n else []; f={}; ans=0; seen=0\nfor x in a:\n    if k==0: ans+=seen if x==0 else f.get(0,0)\n    elif x and k%x==0: ans+=f.get(k//x,0)\n    f[x]=f.get(x,0)+1; seen+=1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;long long k;if(!(cin>>n>>k))return 0;unordered_map<long long,long long>f;long long ans=0,zeros=0,seen=0;for(int i=0;i<n;i++){long long x;cin>>x;if(k==0){if(x==0)ans+=seen;else ans+=zeros;}else if(x!=0&&k%x==0){auto it=f.find(k/x);if(it!=f.end())ans+=it->second;}++f[x];++seen;if(x==0)++zeros;}cout<<ans<<'\\n';}",
+        "javascript": "const fs=require('fs');const t=fs.readFileSync(0,'utf8').trim().split(/\\s+/).map(BigInt),n=Number(t[0]||0),k=t[1],f=new Map();let ans=0n,seen=0n,zeros=0n;for(let i=0;i<n;i++){const x=t[i+2];if(k===0n){ans+=x===0n?seen:zeros;}else if(x!==0n&&k%x===0n)ans+=f.get((k/x).toString())||0n;const key=x.toString();f.set(key,(f.get(key)||0n)+1n);seen++;if(x===0n)zeros++;}console.log(ans.toString());"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6 12\n2 6 3 4 0 -2",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n0 2 -3 0 5",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4 0\n0 0 1 2",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 6\n2 3 3",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "hashing",
+        "complement-lookup",
+        "product-pairs",
+        "zero-handling"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "complement-lookup",
+          "product-pairs",
+          "zero-handling"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [
+          "CDA-HSH-0022"
+        ],
+        "note": "Placed after the listed prerequisite concepts; the topic pathway proceeds from foundations toward more complex map and set reasoning."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-advanced-algorithms-0001",
+  "title": "Codivara Original DSA Questions — Advanced Algorithms Batch 001",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored advanced-algorithm candidate archetypes. Structured authoring placeholders, not finalized problems or verified implementations.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "advanced-algorithms",
+    "targetInPolicy": 20,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-ADV-0001",
+      "slug": "maintain-prefix-aggregates-with-a-fenwick-tree",
+      "title": "Maintain Prefix Aggregates with a Fenwick Tree",
+      "topic": "advanced-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Maintain Prefix Aggregates with a Fenwick Tree**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Define the operation set, update/query order, and whether indices are zero-based or one-based. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Maintain Prefix Aggregates with a Fenwick Tree pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Maintain Prefix Aggregates with a Fenwick Tree and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Maintain Prefix Aggregates with a Fenwick Tree. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "foundation",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0002",
+      "slug": "answer-range-aggregates-with-a-segment-tree",
+      "title": "Answer Range Aggregates with a Segment Tree",
+      "topic": "advanced-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Answer Range Aggregates with a Segment Tree**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Specify whether the structure is static or dynamic, and state the algebraic properties required by its aggregate. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer Range Aggregates with a Segment Tree pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Answer Range Aggregates with a Segment Tree and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Answer Range Aggregates with a Segment Tree. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "foundation",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0003",
+      "slug": "find-pattern-occurrences-with-the-z-function",
+      "title": "Find Pattern Occurrences with the Z-Function",
+      "topic": "advanced-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Find Pattern Occurrences with the Z-Function**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. State the exact input size, coordinate domain, and any monotonicity or offline-processing guarantee. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find Pattern Occurrences with the Z-Function pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Find Pattern Occurrences with the Z-Function and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Find Pattern Occurrences with the Z-Function. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "foundation",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0004",
+      "slug": "match-a-pattern-using-a-prefix-automaton",
+      "title": "Match a Pattern Using a Prefix Automaton",
+      "topic": "advanced-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Develop an original Codivara problem for **Match a Pattern Using a Prefix Automaton**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Do not leave persistence, randomization, collision probability, or numeric precision assumptions implicit. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Match a Pattern Using a Prefix Automaton pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Match a Pattern Using a Prefix Automaton and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Match a Pattern Using a Prefix Automaton. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "foundation",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0005",
+      "slug": "count-distinct-substrings-with-a-suffix-automaton",
+      "title": "Count Distinct Substrings with a Suffix Automaton",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Count Distinct Substrings with a Suffix Automaton**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Define the operation set, update/query order, and whether indices are zero-based or one-based. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Count Distinct Substrings with a Suffix Automaton pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Count Distinct Substrings with a Suffix Automaton and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Count Distinct Substrings with a Suffix Automaton. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0006",
+      "slug": "find-longest-repeated-substrings-with-suffix-array-and-lcp",
+      "title": "Find Longest Repeated Substrings with Suffix Array and LCP",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Find Longest Repeated Substrings with Suffix Array and LCP**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Specify whether the structure is static or dynamic, and state the algebraic properties required by its aggregate. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Find Longest Repeated Substrings with Suffix Array and LCP pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Find Longest Repeated Substrings with Suffix Array and LCP and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Find Longest Repeated Substrings with Suffix Array and LCP. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0007",
+      "slug": "answer-offline-range-queries-with-mo-s-ordering",
+      "title": "Answer Offline Range Queries with Mo's Ordering",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Answer Offline Range Queries with Mo's Ordering**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. State the exact input size, coordinate domain, and any monotonicity or offline-processing guarantee. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer Offline Range Queries with Mo's Ordering pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Answer Offline Range Queries with Mo's Ordering and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Answer Offline Range Queries with Mo's Ordering. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0008",
+      "slug": "process-persistent-range-kth-queries",
+      "title": "Process Persistent Range-Kth Queries",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Process Persistent Range-Kth Queries**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Do not leave persistence, randomization, collision probability, or numeric precision assumptions implicit. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Process Persistent Range-Kth Queries pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Process Persistent Range-Kth Queries and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Process Persistent Range-Kth Queries. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0009",
+      "slug": "support-range-updates-with-a-lazy-segment-tree",
+      "title": "Support Range Updates with a Lazy Segment Tree",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Support Range Updates with a Lazy Segment Tree**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Define the operation set, update/query order, and whether indices are zero-based or one-based. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Support Range Updates with a Lazy Segment Tree pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Support Range Updates with a Lazy Segment Tree and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Support Range Updates with a Lazy Segment Tree. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    },
+    {
+      "id": "CDA-ADV-0010",
+      "slug": "answer-dynamic-range-minimum-queries-with-a-sparse-table-variant",
+      "title": "Answer Dynamic Range Minimum Queries with a Sparse Table Variant",
+      "topic": "advanced-algorithms",
+      "difficulty": "HARD",
+      "statement": "Develop an original Codivara problem for **Answer Dynamic Range Minimum Queries with a Sparse Table Variant**. Define a complete, self-contained computational task and identify the advanced technique only through the problem's requirements. Specify whether the structure is static or dynamic, and state the algebraic properties required by its aggregate. Specify all preconditions that make the intended technique valid; do not assume unstated monotonicity, associativity, invertibility, or collision guarantees.",
+      "input": "Problem-specific input grammar pending full authoring. Define operation/query counts, index conventions, value domains, preprocessing inputs, and whether queries are online or may be reordered.",
+      "output": "Exact output grammar pending finalization, including order preservation, tie-breaking, and output behavior for empty or impossible cases.",
+      "constraints": [
+        "Give bounds for n, q, coordinate magnitude, alphabet size, and numeric results as applicable.",
+        "State all required algebraic or structural assumptions (for example associativity, monotonicity, invertibility, or tree structure).",
+        "Define whether updates are persistent, lazy, randomized, offline, or dynamic and specify determinism requirements."
+      ],
+      "examples": [
+        {
+          "input": "Concrete example A for Answer Dynamic Range Minimum Queries with a Sparse Table Variant pending finalized contract.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Show the data-structure or algorithm invariant needed for Answer Dynamic Range Minimum Queries with a Sparse Table Variant and trace at least one query or update."
+        },
+        {
+          "input": "Concrete example B covering duplicate keys, equal priorities, empty ranges, repeated patterns, or a boundary condition as applicable.",
+          "output": "Expected output pending independent derivation.",
+          "explanation": "Explain the precondition and show why the algorithm returns the required result."
+        }
+      ],
+      "hints": [
+        "Identify the invariant or decomposition that makes the advanced technique efficient.",
+        "Separate preprocessing cost, per-operation cost, and memory use; check adversarial and degenerate inputs."
+      ],
+      "editorial": "Editorial placeholder for Answer Dynamic Range Minimum Queries with a Sparse Table Variant. Formalize the required invariant and preconditions, derive the algorithm, prove correctness, address edge cases and failure modes, and analyze preprocessing, per-query/update time, and auxiliary space in terms of n, q, and relevant domain parameters.",
+      "complexity": {
+        "time": "Pending final algorithm and constraints; separate preprocessing and per-operation bounds.",
+        "space": "Pending final structure, persistence/history, and output storage requirements."
+      },
+      "starterCode": {
+        "java": "class Solution { /* finalize API, data structure, and operation contract */ }",
+        "python": "def solve(data):\n    # finalize offline/online and operation contract\n    raise NotImplementedError",
+        "cpp": "class Solution { public: /* finalize API, data structure, and operation contract */ };",
+        "javascript": "function solve(data) { /* finalize numeric and operation semantics */ }"
+      },
+      "referenceSolutions": {
+        "java": "PENDING — executable Java reference solution.",
+        "python": "PENDING — executable Python reference solution.",
+        "cpp": "PENDING — executable C++ reference solution.",
+        "javascript": "PENDING — executable JavaScript reference solution."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete baseline testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "Concrete multi-operation or multi-query testcase pending finalized contract.",
+          "output": "Expected output pending independent derivation."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Smallest permitted structure, empty range, or single-operation case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Duplicate values, equal boundaries, repeated updates, or degenerate tree/string case.",
+          "output": "Pending independently derived result."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Maximum-size adversarial or stress case targeting the stated complexity bound.",
+          "output": "Pending independently derived result."
+        }
+      ],
+      "tags": [
+        "advanced-algorithms",
+        "intermediate",
+        "data-structures",
+        "algorithmic-invariants"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE",
+          "MID_LEVEL_SDE"
+        ],
+        "rounds": [
+          "CODING_INTERVIEW",
+          "ALGORITHMIC_DESIGN"
+        ],
+        "skills": [
+          "advanced-data-structures",
+          "proof-and-invariants",
+          "complexity-analysis"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Provisional stage placement; add only verified stable Codivara prerequisite IDs after curriculum and dependency review."
+      }
+    }
+  ]
+}

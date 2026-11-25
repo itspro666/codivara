@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-binary-search-trees-0003",
+  "title": "Codivara Original DSA Questions — Binary Search Trees Batch 003 (Construction, Validation, and Transformation)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored BST statements, examples, editorials, reference-code snippets and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "binary-search-trees",
+    "targetInPolicy": 35,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 9,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-BST-0019",
+      "slug": "construct-bst-from-preorder",
+      "title": "Construct a Strict BST from Its Preorder Traversal",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Reconstruct the unique strict BST represented by a preorder traversal of distinct keys. The sequence is guaranteed to be a valid BST preorder.",
+      "input": "First line n, followed by n preorder keys.",
+      "output": "Print the reconstructed tree's inorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "6\n8 5 1 7 10 12",
+          "output": "1 5 7 8 10 12",
+          "explanation": "Preorder identifies each subtree's root before its descendants."
+        },
+        {
+          "input": "5\n4 2 1 3 6",
+          "output": "1 2 3 4 6",
+          "explanation": "The root 4 splits the preorder into its smaller and larger key ranges."
+        }
+      ],
+      "hints": [
+        "Use the next preorder value as a node only when it lies strictly within the current allowed bounds.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Maintain a preorder index and recursively build a subtree within strict bounds (low, high). If the next key is outside the bounds, return null without consuming it. Otherwise consume it as the root, then build the left subtree with upper bound key and right subtree with lower bound key. All values are distinct, and the input is guaranteed valid.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static int at;static Node build(int[]a,long lo,long hi){if(at==a.length||a[at]<=lo||a[at]>=hi)return null;int x=a[at++];Node n=new Node(x);n.left=build(a,lo,x);n.right=build(a,x,hi);return n;}",
+        "python": "def build(a):\n i=[0]\n def f(lo,hi):\n  if i[0]==len(a) or not lo<a[i[0]]<hi:return None\n  x=a[i[0]];i[0]+=1;n=Node(x);n.left=f(lo,x);n.right=f(x,hi);return n\n return f(float('-inf'),float('inf'))",
+        "cpp": "Node* build(vector<int>&a,int&i,long long lo,long long hi){if(i==a.size()||a[i]<=lo||a[i]>=hi)return nullptr;int x=a[i++];Node*n=new Node(x);n->left=build(a,i,lo,x);n->right=build(a,i,x,hi);return n;}",
+        "javascript": "function build(a){let i=0;function f(lo,hi){if(i===a.length||a[i]<=lo||a[i]>=hi)return null;let x=a[i++],n=new Node(x);n.left=f(lo,x);n.right=f(x,hi);return n}return f(-Infinity,Infinity)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n8 5 1 7 10 12",
+          "output": "1 5 7 8 10 12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n4 2 1 3 6",
+          "output": "1 2 3 4 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-2147483648",
+          "output": "-2147483648"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 1 3",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-build-preorder"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-build-preorder",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0020",
+      "slug": "construct-bst-from-postorder",
+      "title": "Construct a Strict BST from Its Postorder Traversal",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Reconstruct the unique strict BST represented by a postorder traversal of distinct keys. The sequence is guaranteed to be a valid BST postorder.",
+      "input": "First line n, followed by n postorder keys.",
+      "output": "Print the reconstructed tree's preorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "6\n1 7 5 12 10 8",
+          "output": "8 5 1 7 10 12",
+          "explanation": "The final postorder key is the root."
+        },
+        {
+          "input": "5\n1 3 2 6 4",
+          "output": "4 2 1 3 6",
+          "explanation": "Reading backward gives root, right subtree, then left subtree."
+        }
+      ],
+      "hints": [
+        "Consume the sequence from right to left and apply strict lower and upper bounds.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Process postorder from the final element backward. For a subtree range (low,high), if the next key is outside the range return null. Otherwise consume it as root, build the right subtree first with lower bound key, then the left subtree with upper bound key. This reverse traversal follows root-right-left order.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static int at;static Node build(int[]a,long lo,long hi){if(at<0||a[at]<=lo||a[at]>=hi)return null;int x=a[at--];Node n=new Node(x);n.right=build(a,x,hi);n.left=build(a,lo,x);return n;}",
+        "python": "def build(a):\n i=[len(a)-1]\n def f(lo,hi):\n  if i[0]<0 or not lo<a[i[0]]<hi:return None\n  x=a[i[0]];i[0]-=1;n=Node(x);n.right=f(x,hi);n.left=f(lo,x);return n\n return f(float('-inf'),float('inf'))",
+        "cpp": "Node* build(vector<int>&a,int&i,long long lo,long long hi){if(i<0||a[i]<=lo||a[i]>=hi)return nullptr;int x=a[i--];Node*n=new Node(x);n->right=build(a,i,x,hi);n->left=build(a,i,lo,x);return n;}",
+        "javascript": "function build(a){let i=a.length-1;function f(lo,hi){if(i<0||a[i]<=lo||a[i]>=hi)return null;let x=a[i--],n=new Node(x);n.right=f(x,hi);n.left=f(lo,x);return n}return f(-Infinity,Infinity)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n1 7 5 12 10 8",
+          "output": "8 5 1 7 10 12"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 3 2 6 4",
+          "output": "4 2 1 3 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 3 2",
+          "output": "2 1 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-build-postorder"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-build-postorder",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0021",
+      "slug": "validate-bst-preorder-sequence",
+      "title": "Validate a Strict BST Preorder Sequence",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Determine whether a sequence of distinct keys can be the preorder traversal of some strict BST.",
+      "input": "First line n, followed by n distinct integers.",
+      "output": "Print VALID or INVALID.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "6\n8 5 1 7 10 12",
+          "output": "VALID",
+          "explanation": "The sequence can be partitioned into left and right subtrees while respecting ancestor bounds."
+        },
+        {
+          "input": "3\n8 10 5",
+          "output": "INVALID",
+          "explanation": "After entering the right subtree of 8, the later key 5 violates the lower bound 8."
+        }
+      ],
+      "hints": [
+        "Maintain a stack of ancestors and the lower bound that keys in the current right-side region must exceed.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Scan keys from left to right. Maintain a stack of ancestors and a lower bound initialized below all keys. If a key is below the lower bound, the sequence is invalid. While the stack top is smaller than the current key, pop it and update the lower bound to that ancestor. Then push the current key. Distinct values are guaranteed.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static boolean solve(int[]a){Deque<Integer>s=new ArrayDeque<>();long low=Long.MIN_VALUE;for(int x:a){if(x<=low)return false;while(!s.isEmpty()&&x>s.peek())low=s.pop();s.push(x);}return true;}",
+        "python": "def solve(a):\n s=[];low=float('-inf')\n for x in a:\n  if x<=low:return False\n  while s and x>s[-1]:low=s.pop()\n  s.append(x)\n return True",
+        "cpp": "bool solve(vector<int>&a){stack<int>s;long long low=LLONG_MIN;for(int x:a){if(x<=low)return false;while(!s.empty()&&x>s.top())low=s.top(),s.pop();s.push(x);}return true;}",
+        "javascript": "function solve(a){let s=[],low=-Infinity;for(let x of a){if(x<=low)return false;while(s.length&&x>s[s.length-1])low=s.pop();s.push(x)}return true}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "6\n8 5 1 7 10 12",
+          "output": "VALID"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n8 10 5",
+          "output": "INVALID"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "VALID"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5",
+          "output": "VALID"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n10 5 1 7",
+          "output": "VALID"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-preorder-validation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-preorder-validation",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0022",
+      "slug": "balanced-bst-from-sorted-array",
+      "title": "Build a Height-Balanced BST from a Sorted Array",
+      "topic": "binary-search-trees",
+      "difficulty": "EASY",
+      "statement": "Given a strictly increasing array, construct a height-balanced BST containing exactly those keys. When a subarray has an even number of elements, choose its lower middle element as the root.",
+      "input": "First line n, followed by n strictly increasing keys.",
+      "output": "Print the constructed BST's preorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7",
+          "explanation": "Choosing the middle key at each range produces a balanced shape."
+        },
+        {
+          "input": "4\n-3 0 8 9",
+          "output": "0 -3 8 9",
+          "explanation": "The lower middle of the four keys is 0."
+        }
+      ],
+      "hints": [
+        "Choose the middle element as the subtree root and recursively build the left and right halves.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "For each inclusive range [l,r], choose mid=floor((l+r)/2), create that key as root, then build the left range and right range recursively. Every key is used once and the two child ranges differ in size by at most one, so the resulting height is logarithmic.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(log n) recursion for balanced output"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node build(int[]a,int l,int r){if(l>r)return null;int m=(l+r)/2;Node n=new Node(a[m]);n.left=build(a,l,m-1);n.right=build(a,m+1,r);return n;}",
+        "python": "def build(a):\n def f(l,r):\n  if l>r:return None\n  m=(l+r)//2;n=Node(a[m]);n.left=f(l,m-1);n.right=f(m+1,r);return n\n return f(0,len(a)-1)",
+        "cpp": "Node* build(vector<int>&a,int l,int r){if(l>r)return nullptr;int m=l+(r-l)/2;Node*n=new Node(a[m]);n->left=build(a,l,m-1);n->right=build(a,m+1,r);return n;}",
+        "javascript": "function build(a){function f(l,r){if(l>r)return null;let m=Math.floor((l+r)/2),n=new Node(a[m]);n.left=f(l,m-1);n.right=f(m+1,r);return n}return f(0,a.length-1)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-3 0 8 9",
+          "output": "0 -3 8 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-9",
+          "output": "-9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "2 1 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-balanced-build"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-balanced-build",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0023",
+      "slug": "rebalance-existing-bst",
+      "title": "Rebalance an Existing BST without Changing Its Keys",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Transform a strict BST into a height-balanced BST containing exactly the same keys. Return a tree whose inorder sequence is unchanged and whose subtree sizes are balanced by choosing the lower middle key for even-sized ranges.",
+      "input": "First line n. Second line n distinct keys in insertion order used to build the original BST.",
+      "output": "Print the balanced BST's preorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7",
+          "explanation": "The sorted inorder sequence is rebuilt using middle elements."
+        },
+        {
+          "input": "4\n1 2 3 4",
+          "output": "2 1 3 4",
+          "explanation": "The lower middle of four values becomes the new root."
+        }
+      ],
+      "hints": [
+        "Extract the keys in inorder, then build a balanced BST from the sorted sequence.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Collect all keys by inorder traversal; this produces a sorted sequence. Rebuild a balanced BST by recursively selecting the lower middle element of each subarray. The values are preserved exactly, while the new shape has height O(log n).",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static void inorder(Node n,List<Integer>a){if(n==null)return;inorder(n.left,a);a.add(n.key);inorder(n.right,a);}static Node build(List<Integer>a,int l,int r){if(l>r)return null;int m=(l+r)/2;Node n=new Node(a.get(m));n.left=build(a,l,m-1);n.right=build(a,m+1,r);return n;}static Node solve(Node r){List<Integer>a=new ArrayList<>();inorder(r,a);return build(a,0,a.size()-1);}",
+        "python": "def solve(r):\n a=[]\n def walk(n):\n  if n:walk(n.left);a.append(n.key);walk(n.right)\n walk(r)\n def build(l,h):\n  if l>h:return None\n  m=(l+h)//2;n=Node(a[m]);n.left=build(l,m-1);n.right=build(m+1,h);return n\n return build(0,len(a)-1)",
+        "cpp": "Node* solve(Node*r){vector<int>a;function<void(Node*)>f=[&](Node*n){if(n){f(n->left);a.push_back(n->key);f(n->right);}};f(r);function<Node*(int,int)>b=[&](int l,int h)->Node*{if(l>h)return nullptr;int m=(l+h)/2;Node*n=new Node(a[m]);n->left=b(l,m-1);n->right=b(m+1,h);return n;};return b(0,(int)a.size()-1);}",
+        "javascript": "function solve(r){let a=[];function walk(n){if(n){walk(n.left);a.push(n.key);walk(n.right)}}walk(r);function b(l,h){if(l>h)return null;let m=Math.floor((l+h)/2),n=new Node(a[m]);n.left=b(l,m-1);n.right=b(m+1,h);return n}return b(0,a.length-1)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n1 2 3 4",
+          "output": "2 1 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 1 3",
+          "output": "2 1 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 5",
+          "output": "3 1 2 4 5"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-rebalancing"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-rebalancing",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0024",
+      "slug": "trim-bst-to-key-range",
+      "title": "Trim a BST to an Inclusive Key Range",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Remove every key outside the inclusive interval [low, high], preserving the remaining BST ordering and relative key set.",
+      "input": "First line n, low and high. Second line n distinct keys in insertion order.",
+      "output": "Print the trimmed tree's inorder traversal; print an empty line if no keys remain.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "7 3 6\n8 3 10 1 6 14 4",
+          "output": "3 4 6",
+          "explanation": "Subtrees outside the range are discarded without visiting every node."
+        },
+        {
+          "input": "5 20 30\n8 3 10 1 6",
+          "output": "",
+          "explanation": "No key lies in the requested interval."
+        }
+      ],
+      "hints": [
+        "If the node is too small, its entire left subtree is too small; if too large, its entire right subtree is too large.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "If the current key is below low, return the trimmed right subtree. If above high, return the trimmed left subtree. Otherwise recursively trim both children and return the current node. The BST property allows entire subtrees to be discarded at once.",
+      "complexity": {
+        "time": "O(v+h)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node trim(Node n,int lo,int hi){if(n==null)return null;if(n.key<lo)return trim(n.right,lo,hi);if(n.key>hi)return trim(n.left,lo,hi);n.left=trim(n.left,lo,hi);n.right=trim(n.right,lo,hi);return n;}",
+        "python": "def trim(n,lo,hi):\n if n is None:return None\n if n.key<lo:return trim(n.right,lo,hi)\n if n.key>hi:return trim(n.left,lo,hi)\n n.left=trim(n.left,lo,hi);n.right=trim(n.right,lo,hi);return n",
+        "cpp": "Node* trim(Node*n,int lo,int hi){if(!n)return nullptr;if(n->key<lo)return trim(n->right,lo,hi);if(n->key>hi)return trim(n->left,lo,hi);n->left=trim(n->left,lo,hi);n->right=trim(n->right,lo,hi);return n;}",
+        "javascript": "function trim(n,lo,hi){if(!n)return null;if(n.key<lo)return trim(n.right,lo,hi);if(n.key>hi)return trim(n.left,lo,hi);n.left=trim(n.left,lo,hi);n.right=trim(n.right,lo,hi);return n}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3 6\n8 3 10 1 6 14 4",
+          "output": "3 4 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 20 30\n8 3 10 1 6",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0 1\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 2 4\n3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 9 12\n1 2 3",
+          "output": ""
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-trimming"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-trimming",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0025",
+      "slug": "recover-bst-with-two-swapped-keys",
+      "title": "Recover a BST with Two Swapped Keys",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "A strict BST has exactly two node keys accidentally swapped. Restore the original key values by swapping those two keys back. The tree structure is otherwise unchanged.",
+      "input": "A level-order serialization describing the corrupted tree. All keys are distinct and exactly two are swapped.",
+      "output": "Print the recovered inorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "7\n3 1 4 # # 2 #",
+          "output": "1 2 3 4",
+          "explanation": "The inorder sequence is 1,3,2,4; swapping the misplaced keys 3 and 2 restores sorted order."
+        },
+        {
+          "input": "3\n3 1 2",
+          "output": "1 2 3",
+          "explanation": "The swapped keys may be adjacent in inorder order."
+        }
+      ],
+      "hints": [
+        "Inorder traversal of a valid BST is sorted; identify the first and last nodes participating in inversions.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Traverse inorder while comparing each key with the previously visited key. On the first inversion, record the previous node as the first misplaced node and the current node as the second. On each later inversion, update the second node to the current node. Swap the two recorded keys after traversal. This handles both adjacent and non-adjacent swapped nodes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node prev,first,second;static void walk(Node n){if(n==null)return;walk(n.left);if(prev!=null&&prev.key>n.key){if(first==null)first=prev;second=n;}prev=n;walk(n.right);}static Node solve(Node r){prev=first=second=null;walk(r);if(first!=null){int t=first.key;first.key=second.key;second.key=t;}return r;}",
+        "python": "def solve(r):\n prev=[None];bad=[None,None]\n def walk(n):\n  if not n:return\n  walk(n.left)\n  if prev[0] and prev[0].key>n.key:\n   if bad[0] is None:bad[0]=prev[0]\n   bad[1]=n\n  prev[0]=n;walk(n.right)\n walk(r)\n if bad[0]:bad[0].key,bad[1].key=bad[1].key,bad[0].key\n return r",
+        "cpp": "Node* solve(Node*r){Node*prev=nullptr,*a=nullptr,*b=nullptr;function<void(Node*)>f=[&](Node*n){if(!n)return;f(n->left);if(prev&&prev->key>n->key){if(!a)a=prev;b=n;}prev=n;f(n->right);};f(r);if(a)swap(a->key,b->key);return r;}",
+        "javascript": "function solve(r){let prev=null,a=null,b=null;function f(n){if(!n)return;f(n.left);if(prev&&prev.key>n.key){if(!a)a=prev;b=n}prev=n;f(n.right)}f(r);if(a)[a.key,b.key]=[b.key,a.key];return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n3 1 4 # # 2 #",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n3 1 4 # # 2 #",
+          "output": "1 2 3 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n7",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n12 5 15 # # 10 20",
+          "output": "5 10 12 15 20"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n2 3 1",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-recovery"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-recovery",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0026",
+      "slug": "convert-bst-to-greater-sum-tree",
+      "title": "Convert a BST to a Greater-Sum Tree",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "Replace each key with the sum of all original keys greater than or equal to it. Keys are distinct; the transformed tree keeps its original shape.",
+      "input": "First line n. Second line n distinct keys in insertion order.",
+      "output": "Print the transformed tree's preorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "3\n2 1 3",
+          "output": "5 6 3",
+          "explanation": "The original keys 1,2,3 become 6,5,3 respectively."
+        },
+        {
+          "input": "3\n5 2 9",
+          "output": "14 16 9",
+          "explanation": "The original keys 2,5,9 become 16,14,9."
+        }
+      ],
+      "hints": [
+        "Traverse the BST in descending order and maintain a running sum.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Perform reverse inorder traversal (right, node, left). Keep a running sum of original keys already visited. Add the current key to the sum and replace the node key with that sum. Because reverse inorder visits keys from largest to smallest, each replacement is the sum of all original keys greater than or equal to the current key.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static long sum;static void dfs(Node n){if(n==null)return;dfs(n.right);sum+=n.key;n.key=(int)sum;dfs(n.left);}static Node solve(Node r){sum=0;dfs(r);return r;}",
+        "python": "def solve(r):\n s=[0]\n def f(n):\n  if not n:return\n  f(n.right);s[0]+=n.key;n.key=s[0];f(n.left)\n f(r);return r",
+        "cpp": "Node* solve(Node*r){long long s=0;function<void(Node*)>f=[&](Node*n){if(!n)return;f(n->right);s+=n->key;n->key=(int)s;f(n->left);};f(r);return r;}",
+        "javascript": "function solve(r){let s=0;function f(n){if(!n)return;f(n.right);s+=n.key;n.key=s;f(n.left)}f(r);return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n2 1 3",
+          "output": "5 6 3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n5 2 9",
+          "output": "14 16 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4\n4 2 6 1",
+          "output": "10 12 13 6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-4",
+          "output": "-4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "6 5 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-greater-sum"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-greater-sum",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    },
+    {
+      "id": "CDA-BST-0027",
+      "slug": "balanced-bst-from-sorted-singly-linked-list",
+      "title": "Build a Height-Balanced BST from a Sorted Singly Linked List",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "Construct a height-balanced strict BST from a singly linked list whose keys are strictly increasing. Do not copy the list into an array; consume list nodes in inorder sequence.",
+      "input": "First line n, followed by n strictly increasing keys representing the linked list from head to tail.",
+      "output": "Print the resulting BST's preorder traversal.",
+      "constraints": [
+        "At most 100000 distinct signed 32-bit integer keys unless otherwise stated.",
+        "Construction and validation inputs are guaranteed to satisfy the stated strict ordering or traversal assumptions.",
+        "Aggregate key sums use signed 64-bit arithmetic; transformed node values must fit signed 32-bit integers where the output contract stores them in Node.key."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7",
+          "explanation": "The recursive left subtree consumes the first half of the list before the root is selected."
+        },
+        {
+          "input": "4\n-3 0 8 9",
+          "output": "0 -3 8 9",
+          "explanation": "The lower middle key is selected as the root."
+        }
+      ],
+      "hints": [
+        "Compute the list length. Recursively build the left half, use the current list node as root, advance it, then build the right half.",
+        "For construction, state whether the traversal or ordered input is guaranteed valid; for mutation, preserve the strict BST invariant."
+      ],
+      "editorial": "Count the list nodes. A recursive builder receives a subtree size. Build floor(size/2) nodes for the left subtree, create the root from the current list node, advance the list pointer, then build the remaining nodes for the right subtree. This creates a balanced tree in O(n) time because each list node is consumed once and no repeated midpoint scan is needed.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(log n) recursion for balanced tree"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static class L{int key;L next;L(int x){key=x;}}static L cur;static Node build(int n){if(n==0)return null;Node l=build(n/2);Node r=new Node(cur.key);cur=cur.next;r.left=l;r.right=build(n-n/2-1);return r;}",
+        "python": "def build(head,n):\n cur=[head]\n def f(k):\n  if k==0:return None\n  l=f(k//2);root=Node(cur[0].key);cur[0]=cur[0].next;root.left=l;root.right=f(k-k//2-1);return root\n return f(n)",
+        "cpp": "struct ListNode{int key;ListNode*next;};Node* build(ListNode*&cur,int n){if(!n)return nullptr;Node*l=build(cur,n/2);Node*r=new Node(cur->key);cur=cur->next;r->left=l;r->right=build(cur,n-n/2-1);return r;}",
+        "javascript": "function build(head,n){let cur=head;function f(k){if(!k)return null;let l=f(Math.floor(k/2)),r=new Node(cur.key);cur=cur.next;r.left=l;r.right=f(k-Math.floor(k/2)-1);return r}return f(n)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "4 2 1 3 6 5 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n-3 0 8 9",
+          "output": "0 -3 8 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "2 1 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-from-sorted-list"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-from-sorted-list",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Develops construction, mutation, validation, and inorder-based rebuilding techniques."
+      }
+    }
+  ]
+}

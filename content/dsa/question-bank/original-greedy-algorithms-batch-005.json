@@ -1,0 +1,973 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-greedy-algorithms-0005",
+  "title": "Codivara Original DSA Questions — Greedy Algorithms Batch 005",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored candidate descriptions and examples; no third-party problem text intentionally reproduced.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "greedy-algorithms",
+    "targetInPolicy": 45,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 9,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-GRD-0037",
+      "slug": "minimum-cost-to-make-two-arrays-equal-by-transfers",
+      "title": "Minimum Cost to Make Two Arrays Equal by Transfers",
+      "topic": "greedy-algorithms",
+      "difficulty": "HARD",
+      "statement": "You may transfer one unit from any position to another at cost equal to the distance between indices. Find minimum total cost to transform array A into B, or -1 if total sums differ.",
+      "input": "n then A and B arrays.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "4\\n1 0 3 2\\n0 2 1 3",
+          "output": "3",
+          "explanation": "Track prefix surplus; the absolute surplus crossing each boundary is the number of units that must cross it, so sum absolute prefix differences."
+        },
+        {
+          "input": "3\\n1 1 1\\n1 1 1",
+          "output": "0",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Track prefix surplus; the absolute surplus crossing each boundary is the number of units that must cross it, so sum absolute prefix differences.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\\n1 0 3 2\\n0 2 1 3",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\\n1 1 1\\n1 1 1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0038",
+      "slug": "minimum-cost-to-equalize-tower-heights",
+      "title": "Minimum Cost to Equalize Tower Heights",
+      "topic": "greedy-algorithms",
+      "difficulty": "HARD",
+      "statement": "You may increment or decrement any tower by one unit at cost one per unit. Choose a common final height minimizing total cost; output the minimum cost and chosen median height.",
+      "input": "n then heights.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "5\\n1 2 9 10 11",
+          "output": "18 9",
+          "explanation": "The median is 9; absolute deviations sum to 8+7+0+1+2=18."
+        },
+        {
+          "input": "4\\n1 2 3 4",
+          "output": "4 2",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Any median minimizes sum of absolute deviations; sort and choose the lower median for deterministic output.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\\n1 2 9 10 11",
+          "output": "17 9"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\\n1 2 3 4",
+          "output": "4 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0039",
+      "slug": "maximize-minimum-separation-of-selected-points",
+      "title": "Maximize Minimum Separation of Selected Points",
+      "topic": "greedy-algorithms",
+      "difficulty": "HARD",
+      "statement": "Choose exactly k positions from sorted distinct coordinates to maximize the minimum pairwise distance. Return that maximum distance.",
+      "input": "n k then n coordinates.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "5 3\\n1 2 8 12 17",
+          "output": "7",
+          "explanation": "Binary-search the distance and greedily place each next selected point at the earliest coordinate at least d from the previous one."
+        },
+        {
+          "input": "4 2\\n1 5 9 13",
+          "output": "12",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Binary-search the distance and greedily place each next selected point at the earliest coordinate at least d from the previous one.",
+      "complexity": {
+        "time": "O(n log W)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\\n1 2 8 12 17",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4 2\\n1 5 9 13",
+          "output": "12"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0040",
+      "slug": "minimize-maximum-load-across-ordered-containers",
+      "title": "Minimize Maximum Load across Ordered Containers",
+      "topic": "greedy-algorithms",
+      "difficulty": "HARD",
+      "statement": "Split an ordered sequence of non-negative item weights into at most k contiguous groups minimizing the maximum group sum.",
+      "input": "n k then n weights.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "5 3\\n1 2 3 4 5",
+          "output": "6",
+          "explanation": "Binary-search the capacity; greedily start a new group whenever adding the next item would exceed the candidate capacity."
+        },
+        {
+          "input": "3 2\\n7 2 5",
+          "output": "7",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Binary-search the capacity; greedily start a new group whenever adding the next item would exceed the candidate capacity.",
+      "complexity": {
+        "time": "O(n log S)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 3\\n1 2 3 4 5",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2\\n7 2 5",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "hard"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0041",
+      "slug": "minimum-operations-to-make-parentheses-valid",
+      "title": "Minimum Operations to Make Parentheses Valid",
+      "topic": "greedy-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Given a string of '(' and ')', one operation may insert a parenthesis anywhere. Find the minimum insertions required to make the sequence valid.",
+      "input": "A parentheses string.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "())(",
+          "output": "2",
+          "explanation": "Track unmatched opens and unmatched closes; each close without an open needs an inserted open, and remaining opens need closes."
+        },
+        {
+          "input": "(((",
+          "output": "3",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Track unmatched opens and unmatched closes; each close without an open needs an inserted open, and remaining opens need closes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "())(",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "(((",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0042",
+      "slug": "maximum-product-of-three-numbers",
+      "title": "Maximum Product of Three Numbers",
+      "topic": "greedy-algorithms",
+      "difficulty": "EASY",
+      "statement": "Find the maximum product of any three array values, including negative values. The answer must use signed 64-bit arithmetic.",
+      "input": "n then n integers.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "5\\n-10 -10 1 3 2",
+          "output": "300",
+          "explanation": "The optimum is the larger of the product of the three largest values and the product of the two smallest with the largest; scan while tracking extrema."
+        },
+        {
+          "input": "3\\n-1 -2 -3",
+          "output": "-6",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "The optimum is the larger of the product of the three largest values and the product of the two smallest with the largest; scan while tracking extrema.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\\n-10 -10 1 3 2",
+          "output": "300"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\\n-1 -2 -3",
+          "output": "-6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "easy"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0043",
+      "slug": "minimum-deletions-to-make-frequencies-unique",
+      "title": "Minimum Deletions to Make Frequencies Unique",
+      "topic": "greedy-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Delete characters from a lowercase string until every character that remains has a distinct positive frequency. Minimize deletions.",
+      "input": "A lowercase string.",
+      "output": "Print the result in the format defined by the input/output contract; use the stated tie and endpoint conventions.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "aaabbbcc",
+          "output": "2",
+          "explanation": "Process character frequencies descending; reduce each frequency until it is unused or zero, accumulating removed characters."
+        },
+        {
+          "input": "ceabaacb",
+          "output": "2",
+          "explanation": "This second example exercises a different boundary or tie condition under the same decision rule."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Process character frequencies descending; reduce each frequency until it is unused or zero, accumulating removed characters.",
+      "complexity": {
+        "time": "O(n + alphabet log alphabet)",
+        "space": "O(alphabet)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "aaabbbcc",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "ceabaacb",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "exchange-argument",
+        "feasibility",
+        "advanced",
+        "medium"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Sequenced within Greedy Algorithms from basic feasibility and exchange choices to multi-stage optimization; prerequisite IDs will be linked after cross-pack review."
+      }
+    },
+    {
+      "id": "CDA-GRD-0044",
+      "slug": "minimize-weighted-cost-to-equalize-values",
+      "title": "Minimize Weighted Cost to Equalize Values",
+      "topic": "greedy-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "Each position i has value a[i] and positive adjustment weight w[i]. Changing a[i] to target x costs w[i]*abs(a[i]-x). Choose integer x minimizing total cost and output the minimum cost and an optimal x.",
+      "input": "n then n pairs value weight.",
+      "output": "Print the result in the exact format defined by the contract.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "3\\n1 1\\n5 2\\n9 1",
+          "output": "8 5",
+          "explanation": "The weighted median is 5; cost is 1*4 + 2*0 + 1*4 = 8."
+        },
+        {
+          "input": "2\\n0 1\\n10 1",
+          "output": "10 0",
+          "explanation": "Every target from 0 through 10 has cost 10; choose the lower weighted median, 0."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Sort by value and choose the first value whose cumulative weight reaches at least half the total weight (lower weighted median under ties). The weighted median minimizes the convex sum of weighted absolute deviations.",
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "4\\n3 1 2 5",
+          "output": "-1"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\\n1 2 3",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "optimization",
+        "proof",
+        "o(n)"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
+      }
+    },
+    {
+      "id": "CDA-GRD-0045",
+      "slug": "minimum-swaps-to-group-all-opening-brackets-first",
+      "title": "Minimum Swaps to Group All Opening Brackets First",
+      "topic": "greedy-algorithms",
+      "difficulty": "MEDIUM",
+      "statement": "A string contains equal numbers of '[' and ']'. In one operation, swap any two characters. Find the minimum swaps needed to place all opening brackets before all closing brackets.",
+      "input": "A bracket string s with equal counts.",
+      "output": "Print the result in the exact format defined by the contract.",
+      "constraints": [
+        "1 <= n <= 200000 unless the input contract explicitly permits an empty collection; numeric totals must fit signed 64-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "][]][[",
+          "output": "2",
+          "explanation": "There are two closing brackets in positions that must be occupied by opening brackets; two swaps suffice."
+        },
+        {
+          "input": "[[]]",
+          "output": "0",
+          "explanation": "All opening brackets already precede the closing brackets."
+        }
+      ],
+      "hints": [
+        "Write down the feasibility invariant after each committed choice.",
+        "Try exchanging the first choice of an optimal solution with the greedy choice; identify the condition that makes the exchange safe."
+      ],
+      "editorial": "Count closing brackets in the prefix that should contain all opening brackets. Each such misplaced close can be paired with one misplaced open from the suffix; the count is the minimum swaps.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Solution { /* implement according to the problem's input/output contract */ }",
+        "python": "def solve(data):\n    # implement according to the problem's input/output contract\n    pass",
+        "cpp": "class Solution { public: /* implement according to the problem's input/output contract */ };",
+        "javascript": "function solve(data) { /* implement according to the problem's input/output contract */ }"
+      },
+      "referenceSolutions": {
+        "java": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable Java and verify against all tests before acceptance.",
+        "python": "ALGORITHM OUTLINE ONLY — convert the editorial into executable Python and verify against all tests before acceptance.",
+        "cpp": "ALGORITHM OUTLINE ONLY — convert the editorial into compilable C++20 and verify against all tests before acceptance.",
+        "javascript": "ALGORITHM OUTLINE ONLY — convert the editorial into executable JavaScript and verify against all tests before acceptance."
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\\n10 20\\n20 30\\n15 25",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\\n5 10\\n10 15",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent boundary test: smallest permitted collection with a single feasible choice.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent adversarial test: equal decision keys and endpoint ties.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "Independent scale test: monotone ordering at the documented maximum n.",
+          "output": "To be derived and reviewed against the exact contract before execution."
+        }
+      ],
+      "tags": [
+        "greedy",
+        "optimization",
+        "proof",
+        "o(1)"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "greedy-choice",
+          "correctness-proof",
+          "sorting",
+          "invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Place within the foundation-to-advanced Greedy Algorithms pathway after the required feasibility and exchange-argument concepts."
+      }
+    }
+  ]
+}

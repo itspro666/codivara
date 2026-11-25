@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-trees-binary-trees-0007",
+  "title": "Codivara Original DSA Questions — Trees and Binary Trees Batch 007 (Transformations and Tree Dynamic Programming)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored tree problems, examples, editorials, reference-code snippets and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "trees-and-binary-trees",
+    "targetInPolicy": 90,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-TB-0061",
+      "slug": "prune-insufficient-root-leaf-paths",
+      "title": "Prune Nodes Outside Sufficient-Sum Paths",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "HARD",
+      "statement": "Given a threshold L, remove every node that does not belong to any root-to-leaf path whose sum is at least L. Preserve the original relative structure of remaining nodes.",
+      "input": "A tree serialization followed by threshold L.",
+      "output": "Print the preorder traversal of the pruned tree; print an empty line if no node remains.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n10",
+          "output": "1 3 6 7",
+          "explanation": "The left subtree's root-to-leaf sums are below ten and are removed; both right-side paths remain."
+        },
+        {
+          "input": "5\n1 2 3 4 #\n7",
+          "output": "1 2 4",
+          "explanation": "The path 1 -> 2 -> 4 reaches seven, while the shorter path through node 3 is pruned."
+        }
+      ],
+      "hints": [
+        "Compute root-to-leaf sums and prune a leaf if its accumulated sum is below L; then remove ancestors that become childless.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Use a postorder pruning recursion with the sum from root to the current node. Recursively prune both children. If the current node becomes a leaf and its complete path sum is below L, return null; otherwise keep it. This removes exactly those nodes that belong to no qualifying root-to-leaf path.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static Node prune(Node n,long s,long L){if(n==null)return null;s+=n.val;n.left=prune(n.left,s,L);n.right=prune(n.right,s,L);if(n.left==null&&n.right==null&&s<L)return null;return n;}",
+        "python": "def prune(n,s,L):\n if not n:return None\n s+=n.val;n.left=prune(n.left,s,L);n.right=prune(n.right,s,L)\n if n.left is None and n.right is None and s<L:return None\n return n",
+        "cpp": "Node* prune(Node*n,long long s,long long L){if(!n)return nullptr;s+=n->val;n->left=prune(n->left,s,L);n->right=prune(n->right,s,L);if(!n->left&&!n->right&&s<L)return nullptr;return n;}",
+        "javascript": "function prune(n,s,L){if(!n)return null;s+=n.val;n.left=prune(n.left,s,L);n.right=prune(n.right,s,L);if(!n.left&&!n.right&&s<L)return null;return n}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7\n10",
+          "output": "1 3 6 7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n1 2 3 4 #\n7",
+          "output": "1 2 4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#\n0",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5\n6",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3\n4",
+          "output": "1 3"
+        }
+      ],
+      "tags": [
+        "tree",
+        "tree-pruning"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "tree-pruning",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0062",
+      "slug": "convert-to-sum-tree",
+      "title": "Convert a Binary Tree into a Sum Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Replace each node value with the sum of the original values in its left and right subtrees. Original leaves become zero. Values are assumed to be small enough for signed 64-bit sums.",
+      "input": "A level-order serialization.",
+      "output": "Print the converted tree's preorder values.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "27 9 13 0 0 0 0",
+          "explanation": "The root becomes the sum of all original descendants."
+        },
+        {
+          "input": "3\n10 2 3",
+          "output": "5 0 0",
+          "explanation": "The root becomes 2+3."
+        }
+      ],
+      "hints": [
+        "Return the original subtree sum while replacing each node with the sum returned by its children.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Use postorder. Save the current original value, recursively obtain original subtree sums from both children, set the current node to leftSum+rightSum, and return originalValue+leftSum+rightSum to the parent. The distinction between the returned original sum and the mutated value is essential.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long conv(Node n){if(n==null)return 0;long old=n.val,l=conv(n.left),r=conv(n.right);n.val=l+r;return old+l+r;}static Node solve(Node r){conv(r);return r;}",
+        "python": "def solve(r):\n def conv(n):\n  if not n:return 0\n  old=n.val;l=conv(n.left);rr=conv(n.right);n.val=l+rr;return old+l+rr\n conv(r);return r",
+        "cpp": "long long conv(Node*n){if(!n)return 0;long long old=n->val,l=conv(n->left),r=conv(n->right);n->val=l+r;return old+l+r;}Node* solve(Node*r){conv(r);return r;}",
+        "javascript": "function solve(r){function conv(n){if(!n)return 0;let old=n.val,l=conv(n.left),rr=conv(n.right);n.val=l+rr;return old+l+rr}conv(r);return r}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "27 9 13 0 0 0 0"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n10 2 3",
+          "output": "5 0 0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n9",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n1 2 3 4 5",
+          "output": "14 4 5 0 0"
+        }
+      ],
+      "tags": [
+        "tree",
+        "sum-tree-conversion"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sum-tree-conversion",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0063",
+      "slug": "check-foldable-binary-tree",
+      "title": "Check Whether a Binary Tree Is Foldable",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "A tree is foldable when its left and right subtrees have mirror-image structure, ignoring node values. Determine whether it is foldable.",
+      "input": "A level-order serialization.",
+      "output": "Print YES or NO.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 # # 5",
+          "output": "YES",
+          "explanation": "The left subtree's shape mirrors the right subtree's shape."
+        },
+        {
+          "input": "7\n1 2 3 4 # 6 #",
+          "output": "NO",
+          "explanation": "The two subtree shapes do not mirror."
+        }
+      ],
+      "hints": [
+        "Compare only the existence of corresponding cross-side children; ignore values.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Define a structural mirror predicate. Two null references match; exactly one null reference fails. For two present nodes, compare left of the first with right of the second and right of the first with left of the second. Start with the root's children.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static boolean mir(Node a,Node b){if(a==null||b==null)return a==b;return mir(a.left,b.right)&&mir(a.right,b.left);}static boolean solve(Node r){return r==null||mir(r.left,r.right);}",
+        "python": "def solve(r):\n def mir(a,b):\n  if a is None or b is None:return a is b\n  return mir(a.left,b.right) and mir(a.right,b.left)\n return r is None or mir(r.left,r.right)",
+        "cpp": "bool mir(Node*a,Node*b){if(!a||!b)return a==b;return mir(a->left,b->right)&&mir(a->right,b->left);}bool solve(Node*r){return !r||mir(r->left,r->right);}",
+        "javascript": "function solve(r){function m(a,b){if(!a||!b)return a===b;return m(a.left,b.right)&&m(a.right,b.left)}return !r||m(r.left,r.right)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 # # 5",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 # 6 #",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "tree",
+        "foldable-tree"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "foldable-tree",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0064",
+      "slug": "maximum-ancestor-descendant-difference",
+      "title": "Maximum Ancestor-to-Descendant Difference",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "HARD",
+      "statement": "Find the maximum value of ancestor.value minus descendant.value over all proper ancestor-descendant pairs. Return zero when the tree has fewer than two nodes.",
+      "input": "A level-order serialization.",
+      "output": "Print the maximum difference.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n8 3 10 1 6 9 14",
+          "output": "7",
+          "explanation": "The largest difference is 8-1."
+        },
+        {
+          "input": "3\n-5 -2 -9",
+          "output": "4",
+          "explanation": "The largest difference is -5-(-9)."
+        }
+      ],
+      "hints": [
+        "For each node, compare its value with the minimum value in either proper child subtree.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Postorder returns the minimum value in each subtree. At a node, evaluate node.value minus the minimum value among its non-empty child subtrees, then return the minimum of the current value and child minima. Keep the global maximum; initialize it to zero for the fewer-than-two-nodes case.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long best;static long min(Node n){if(n==null)return Long.MAX_VALUE;long l=min(n.left),r=min(n.right);if(n.left!=null)best=Math.max(best,(long)n.val-l);if(n.right!=null)best=Math.max(best,(long)n.val-r);return Math.min(n.val,Math.min(l,r));}static long solve(Node r){best=0;min(r);return best;}",
+        "python": "def solve(r):\n best=[0]\n def mn(n):\n  if not n:return float('inf')\n  l=mn(n.left);rr=mn(n.right)\n  if n.left:best[0]=max(best[0],n.val-l)\n  if n.right:best[0]=max(best[0],n.val-rr)\n  return min(n.val,l,rr)\n mn(r);return best[0]",
+        "cpp": "long long solve(Node*r){long long b=0;function<long long(Node*)>mn=[&](Node*n)->long long{if(!n)return LLONG_MAX;long long l=mn(n->left),rr=mn(n->right);if(n->left)b=max(b,(long long)n->val-l);if(n->right)b=max(b,(long long)n->val-rr);return min((long long)n->val,min(l,rr));};mn(r);return b;}",
+        "javascript": "function solve(r){let b=0;function mn(n){if(!n)return Infinity;let l=mn(n.left),rr=mn(n.right);if(n.left)b=Math.max(b,n.val-l);if(n.right)b=Math.max(b,n.val-rr);return Math.min(n.val,l,rr)}mn(r);return b}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n8 3 10 1 6 9 14",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n-5 -2 -9",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n4",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n5 1 9",
+          "output": "4"
+        }
+      ],
+      "tags": [
+        "tree",
+        "ancestor-descendant-dp"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "ancestor-descendant-dp",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0065",
+      "slug": "binary-tree-tilt",
+      "title": "Calculate the Tilt of a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "The tilt of a node is the absolute difference between the sum of values in its left and right subtrees. Return the sum of tilts over all nodes.",
+      "input": "A level-order serialization.",
+      "output": "Print the total tilt using signed 64-bit arithmetic.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "7",
+          "explanation": "The two child nodes contribute tilt 1 each, and the root contributes |11-16|=5, for total 7."
+        },
+        {
+          "input": "3\n1 2 3",
+          "output": "1",
+          "explanation": "The root has left sum 2 and right sum 3."
+        }
+      ],
+      "hints": [
+        "One postorder traversal can return subtree sums and accumulate each node's tilt.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "For each node, recursively obtain left and right subtree sums. Add abs(leftSum-rightSum) to a global total, then return node.value+leftSum+rightSum. Every node is processed once.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long total;static long sum(Node n){if(n==null)return 0;long l=sum(n.left),r=sum(n.right);total+=Math.abs(l-r);return n.val+l+r;}static long solve(Node r){total=0;sum(r);return total;}",
+        "python": "def solve(r):\n total=[0]\n def s(n):\n  if not n:return 0\n  l=s(n.left);rr=s(n.right);total[0]+=abs(l-rr);return n.val+l+rr\n s(r);return total[0]",
+        "cpp": "long long solve(Node*r){long long t=0;function<long long(Node*)>s=[&](Node*n){if(!n)return 0LL;long long l=s(n->left),rr=s(n->right);t+=llabs(l-rr);return (long long)n->val+l+rr;};s(r);return t;}",
+        "javascript": "function solve(r){let t=0;function s(n){if(!n)return 0;let l=s(n.left),rr=s(n.right);t+=Math.abs(l-rr);return n.val+l+rr}s(r);return t}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "7"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n-1 -2 -3",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "tree",
+        "tree-tilt"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "tree-tilt",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0066",
+      "slug": "distribute-coins-binary-tree",
+      "title": "Minimum Moves to Distribute Coins",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "HARD",
+      "statement": "Each node initially contains a non-negative number of coins. In one move, one coin moves across one edge. Find the minimum moves needed so every node has exactly one coin. The total number of coins equals the number of nodes.",
+      "input": "A level-order serialization where node values are coin counts.",
+      "output": "Print the minimum number of moves.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "3\n3 0 0",
+          "output": "2",
+          "explanation": "Two coins move from the root to its two children."
+        },
+        {
+          "input": "3\n0 3 0",
+          "output": "3",
+          "explanation": "Two coins move from node 2 to the root, then one coin moves to node 3."
+        }
+      ],
+      "hints": [
+        "Each subtree must send or receive its coin surplus across its parent edge.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "For each subtree, return its excess coins: node coins plus left excess plus right excess minus one coin needed at the node. Every edge carries the absolute excess of its child subtree, so add abs(leftExcess)+abs(rightExcess) to the total moves. The global coin-count condition ensures all excess is eventually balanced.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static long moves;static long excess(Node n){if(n==null)return 0;long l=excess(n.left),r=excess(n.right);moves+=Math.abs(l)+Math.abs(r);return n.val+l+r-1;}static long solve(Node r){moves=0;excess(r);return moves;}",
+        "python": "def solve(r):\n moves=[0]\n def ex(n):\n  if not n:return 0\n  l=ex(n.left);rr=ex(n.right);moves[0]+=abs(l)+abs(rr);return n.val+l+rr-1\n ex(r);return moves[0]",
+        "cpp": "long long solve(Node*r){long long moves=0;function<long long(Node*)>ex=[&](Node*n){if(!n)return 0LL;long long l=ex(n->left),rr=ex(n->right);moves+=llabs(l)+llabs(rr);return (long long)n->val+l+rr-1;};ex(r);return moves;}",
+        "javascript": "function solve(r){let moves=0;function ex(n){if(!n)return 0;let l=ex(n.left),rr=ex(n.right);moves+=Math.abs(l)+Math.abs(rr);return n.val+l+rr-1}ex(r);return moves}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n3 0 0",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n0 3 0",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n1",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n0 0 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 1 1",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "tree",
+        "tree-balance-flow"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "tree-balance-flow",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0067",
+      "slug": "longest-zigzag-path",
+      "title": "Longest Zigzag Path in a Binary Tree",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "HARD",
+      "statement": "Find the maximum number of edges in a path that alternates left and right child directions at every step. The path may start at any node and may end anywhere.",
+      "input": "A level-order serialization.",
+      "output": "Print the maximum zigzag path length in edges.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "2",
+          "explanation": "A path such as 4-2-1 has two edges with alternating directions."
+        },
+        {
+          "input": "7\n1 2 3 4 # 5 #",
+          "output": "2",
+          "explanation": "The path 2 -> 1 -> 3 is not downward, but the downward path 1 -> 3 -> 5 alternates right then left and has two edges."
+        }
+      ],
+      "hints": [
+        "At each node, compute the best path that starts by going left and the best that starts by going right.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Return a pair (leftStart,rightStart). leftStart=1+rightStart(leftChild), because after moving left the next edge must go right; rightStart=1+leftStart(rightChild). Null children contribute -1 so a leaf returns zero in both directions. Track the maximum over all nodes.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int best;static int[] dfs(Node n){if(n==null)return new int[]{-1,-1};int[]l=dfs(n.left),r=dfs(n.right);int a=1+l[1],b=1+r[0];best=Math.max(best,Math.max(a,b));return new int[]{a,b};}static int solve(Node r){best=0;dfs(r);return best;}",
+        "python": "def solve(r):\n best=[0]\n def dfs(n):\n  if not n:return (-1,-1)\n  l=dfs(n.left);rr=dfs(n.right);a=1+l[1];b=1+rr[0];best[0]=max(best[0],a,b);return a,b\n dfs(r);return best[0]",
+        "cpp": "int solve(Node*r){int best=0;function<pair<int,int>(Node*)>f=[&](Node*n){if(!n)return pair<int,int>{-1,-1};auto l=f(n->left),rr=f(n->right);int a=1+l.second,b=1+rr.first;best=max(best,max(a,b));return pair<int,int>{a,b};};f(r);return best;}",
+        "javascript": "function solve(r){let best=0;function f(n){if(!n)return [-1,-1];let l=f(n.left),rr=f(n.right),a=1+l[1],b=1+rr[0];best=Math.max(best,a,b);return [a,b]}f(r);return best}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 # 5 #",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n8",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "tree",
+        "zigzag-path"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "zigzag-path",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0068",
+      "slug": "longest-consecutive-downward-path",
+      "title": "Longest Consecutive Increasing Parent-to-Child Path",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Find the maximum number of nodes on a downward path where each child value is exactly one greater than its parent value. The path may start at any node.",
+      "input": "A level-order serialization.",
+      "output": "Print the maximum number of nodes in such a path; an empty tree gives zero.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 3 4 4 5",
+          "output": "3",
+          "explanation": "The path 1-2-3 or 3-4-5 has three nodes."
+        },
+        {
+          "input": "5\n2 3 3 4 4",
+          "output": "3",
+          "explanation": "The path 2 -> 3 -> 4 contains three nodes with each child exactly one greater."
+        }
+      ],
+      "hints": [
+        "Return the longest consecutive chain starting at the current node and update a global maximum.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "For each node, recursively obtain the best chain from each child. A child extends the current chain only when child.value=current.value+1. The longest of the current node's valid child chains plus one is returned; update the global answer at every node.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int best;static int dfs(Node n){if(n==null)return 0;int a=dfs(n.left),b=dfs(n.right),z=1;if(n.left!=null&&n.left.val==n.val+1)z=Math.max(z,1+a);if(n.right!=null&&n.right.val==n.val+1)z=Math.max(z,1+b);best=Math.max(best,z);return z;}static int solve(Node r){best=0;dfs(r);return best;}",
+        "python": "def solve(r):\n best=[0]\n def f(n):\n  if not n:return 0\n  l=f(n.left);rr=f(n.right);z=1\n  if n.left and n.left.val==n.val+1:z=max(z,1+l)\n  if n.right and n.right.val==n.val+1:z=max(z,1+rr)\n  best[0]=max(best[0],z);return z\n f(r);return best[0]",
+        "cpp": "int solve(Node*r){int b=0;function<int(Node*)>f=[&](Node*n){if(!n)return 0;int l=f(n->left),rr=f(n->right),z=1;if(n->left&&n->left->val==n->val+1)z=max(z,1+l);if(n->right&&n->right->val==n->val+1)z=max(z,1+rr);b=max(b,z);return z;};f(r);return b;}",
+        "javascript": "function solve(r){let b=0;function f(n){if(!n)return 0;let l=f(n.left),rr=f(n.right),z=1;if(n.left&&n.left.val===n.val+1)z=Math.max(z,1+l);if(n.right&&n.right.val===n.val+1)z=Math.max(z,1+rr);b=Math.max(b,z);return z}f(r);return b}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 3 4 4 5",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n2 3 3 4 4",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n6",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3",
+          "output": "3"
+        }
+      ],
+      "tags": [
+        "tree",
+        "consecutive-path"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "consecutive-path",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0069",
+      "slug": "count-cousins-of-target-nodes",
+      "title": "Determine Whether Two Nodes Are Cousins",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Two distinct nodes are cousins when they have the same depth but different parents. Node values are unique and both target values exist.",
+      "input": "A level-order serialization followed by target values a and b.",
+      "output": "Print YES if the nodes are cousins; otherwise NO.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "The serialization describes a valid binary tree.",
+        "Use signed 64-bit arithmetic for sums and move counts; target values are unique where specified."
+      ],
+      "examples": [
+        {
+          "input": "7\n1 2 3 4 5 6 7\n4 6",
+          "output": "YES",
+          "explanation": "Nodes 4 and 6 share a depth but have different parents."
+        },
+        {
+          "input": "7\n1 2 3 4 5 6 7\n4 5",
+          "output": "NO",
+          "explanation": "Nodes 4 and 5 are siblings."
+        }
+      ],
+      "hints": [
+        "Use BFS while recording each target's parent at its depth.",
+        "For postorder dynamic programming, distinguish the value returned to the parent from global candidates."
+      ],
+      "editorial": "Run BFS level by level. For each target encountered, record its parent identity. If both targets occur at the same level and their parents differ, they are cousins. If only one target occurs in a level, they cannot be cousins.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(w)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static Object solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static boolean solve(Node r,int a,int b){if(r==null||r.val==a||r.val==b)return false;Queue<Node>q=new ArrayDeque<>();q.add(r);while(!q.isEmpty()){int z=q.size();Node pa=null,pb=null;while(z-->0){Node n=q.remove();if(n.left!=null){if(n.left.val==a)pa=n;if(n.left.val==b)pb=n;q.add(n.left);}if(n.right!=null){if(n.right.val==a)pa=n;if(n.right.val==b)pb=n;q.add(n.right);}}if(pa!=null||pb!=null)return pa!=null&&pb!=null&&pa!=pb;}return false;}",
+        "python": "from collections import deque\ndef solve(r,a,b):\n if not r:return False\n q=deque([r])\n while q:\n  pa=pb=None\n  for _ in range(len(q)):\n   n=q.popleft()\n   for c in (n.left,n.right):\n    if c:\n     if c.val==a:pa=n\n     if c.val==b:pb=n\n     q.append(c)\n  if pa is not None or pb is not None:return pa is not None and pb is not None and pa is not pb\n return False",
+        "cpp": "bool solve(Node*r,int a,int b){if(!r)return false;queue<Node*>q;q.push(r);while(!q.empty()){int z=q.size();Node*pa=nullptr,*pb=nullptr;while(z--){auto n=q.front();q.pop();for(Node*c:{n->left,n->right})if(c){if(c->val==a)pa=n;if(c->val==b)pb=n;q.push(c);}}if(pa||pb)return pa&&pb&&pa!=pb;}return false;}",
+        "javascript": "function solve(r,a,b){if(!r)return false;let q=[r],h=0;while(h<q.length){let z=q.length-h,pa=null,pb=null;for(let i=0;i<z;i++){let n=q[h++];for(let c of [n.left,n.right])if(c){if(c.val===a)pa=n;if(c.val===b)pb=n;q.push(c)}}if(pa||pb)return !!pa&&!!pb&&pa!==pb}return false}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7\n4 6",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7\n1 2 3 4 5 6 7\n4 5",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "7\n1 2 3 4 # 5 6\n4 5",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3\n1 2",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n1 2 3\n2 3",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "tree",
+        "cousins"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "cousins",
+          "tree-dp"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Introduces advanced tree transformations, path dynamic programming, and level-aware reasoning."
+      }
+    },
+    {
+      "id": "CDA-TB-0070",
+      "slug": "count-good-nodes",
+      "title": "Count Nodes Not Smaller Than Any Ancestor",
+      "topic": "trees-and-binary-trees",
+      "difficulty": "MEDIUM",
+      "statement": "A node is good when its value is greater than or equal to every value on the path from the root to its parent. The root is always good. Count all good nodes.",
+      "input": "A level-order tree serialization.",
+      "output": "Print the number of good nodes.",
+      "constraints": [
+        "At most 100000 non-null nodes.",
+        "Node values are signed 32-bit integers."
+      ],
+      "examples": [
+        {
+          "input": "7\n3 1 4 3  # 1 5",
+          "output": "4",
+          "explanation": "The good nodes are root 3, node 4, and node 5; nodes with values 1 are below a larger ancestor."
+        },
+        {
+          "input": "5\n5 5 4 6 3",
+          "output": "3",
+          "explanation": "Root 5, left child 5, and right child 6 meet the ancestor maximum."
+        }
+      ],
+      "hints": [
+        "Carry the maximum value seen on the path from the root.",
+        "A node is good when its value is at least the carried maximum."
+      ],
+      "editorial": "DFS with the maximum ancestor value on the current root-to-node path. Count the current node when its value is at least that maximum, then recurse with max(previousMaximum,node.value). The root is counted unconditionally.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int val; Node left, right; } // static int solve(Node root)",
+        "python": "class Node: val, left, right  # def solve(root)",
+        "cpp": "struct Node { int val; Node *left, *right; }; // int solve(Node*)",
+        "javascript": "// Node shape: { val, left, right }; function solve(root)"
+      },
+      "referenceSolutions": {
+        "java": "static int dfs(Node n,int mx){if(n==null)return 0;int c=n.val>=mx?1:0;mx=Math.max(mx,n.val);return c+dfs(n.left,mx)+dfs(n.right,mx);}static int solve(Node r){return r==null?0:1+dfs(r.left,r.val)+dfs(r.right,r.val);}",
+        "python": "def solve(r):\n def dfs(n,mx):\n  if not n:return 0\n  c=int(n.val>=mx);mx=max(mx,n.val)\n  return c+dfs(n.left,mx)+dfs(n.right,mx)\n return 0 if r is None else 1+dfs(r.left,r.val)+dfs(r.right,r.val)",
+        "cpp": "int dfs(Node*n,int mx){if(!n)return 0;int c=n->val>=mx;mx=max(mx,n->val);return c+dfs(n->left,mx)+dfs(n->right,mx);}int solve(Node*r){return r?1+dfs(r->left,r->val)+dfs(r->right,r->val):0;}",
+        "javascript": "function solve(r){function d(n,mx){if(!n)return 0;let c=n.val>=mx?1:0;mx=Math.max(mx,n.val);return c+d(n.left,mx)+d(n.right,mx)}return r?1+d(r.left,r.val)+d(r.right,r.val):0}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n3 1 4 3 # 1 5",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5\n5 5 4 6 3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n#",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-8",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\n5 4 6",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "tree",
+        "good-nodes",
+        "root-to-node-state"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "path-state",
+          "ancestor-maximum",
+          "dfs"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Uses a root-to-node invariant to evaluate each node against all of its ancestors."
+      }
+    }
+  ]
+}

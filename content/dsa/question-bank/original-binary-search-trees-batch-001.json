@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-binary-search-trees-0001",
+  "title": "Codivara Original DSA Questions — Binary Search Trees Batch 001 (Core Operations and Ordered Queries)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored BST statements, examples, editorials, reference-code snippets and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "binary-search-trees",
+    "targetInPolicy": 35,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 9,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-BST-0001",
+      "slug": "search-key-in-bst",
+      "title": "Search for a Key in a Binary Search Tree",
+      "topic": "binary-search-trees",
+      "difficulty": "EASY",
+      "statement": "Given distinct keys inserted into an initially empty strict BST, determine whether a target key exists. Duplicate insertions are ignored.",
+      "input": "First line: n and target x. Second line: n keys in insertion order.",
+      "output": "Print YES when x is present; otherwise print NO.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "YES",
+          "explanation": "The search follows 8, 3, then 6."
+        },
+        {
+          "input": "5 9\n8 3 10 1 6",
+          "output": "NO",
+          "explanation": "The target is not stored in the tree."
+        }
+      ],
+      "hints": [
+        "At each node, only one child can contain the target because of the BST ordering invariant.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Start at the root. If the current key equals the target, succeed. If the target is smaller, move left; otherwise move right. Stop unsuccessfully at null. Each step eliminates the subtree that cannot contain the key.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1) iterative"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static boolean search(Node n,int x){while(n!=null){if(n.key==x)return true;n=x<n.key?n.left:n.right;}return false;}",
+        "python": "def search(n,x):\n while n:\n  if n.key==x:return True\n  n=n.left if x<n.key else n.right\n return False",
+        "cpp": "bool search(Node*n,int x){while(n){if(n->key==x)return true;n=x<n->key?n->left:n->right;}return false;}",
+        "javascript": "function search(n,x){while(n){if(n.key===x)return true;n=x<n.key?n.left:n.right}return false}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 9\n8 3 10 1 6",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n2 1 3",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4\n2 1 3",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 -5\n-5",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-search"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-search",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0002",
+      "slug": "insert-key-into-strict-bst",
+      "title": "Insert a Key into a Strict Binary Search Tree",
+      "topic": "binary-search-trees",
+      "difficulty": "EASY",
+      "statement": "Insert one key into a strict BST built from distinct keys. If the key already exists, leave the tree unchanged. Print the final inorder traversal.",
+      "input": "First line: n and key x to insert. Second line: n distinct initial keys in insertion order.",
+      "output": "Print the final inorder keys in ascending order, separated by spaces.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "5 5\n8 3 10 1 6",
+          "output": "1 3 5 6 8 10",
+          "explanation": "The new key is attached at the null position reached by ordinary BST search."
+        },
+        {
+          "input": "5 6\n8 3 10 1 6",
+          "output": "1 3 6 8 10",
+          "explanation": "The key already exists, so the tree remains unchanged."
+        }
+      ],
+      "hints": [
+        "Follow the search path and attach a new leaf at the first null child; do nothing on equality.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Recursively or iteratively compare x with the current key. Move left when smaller, right when larger, and create a node at a null link. On equality, return the existing node unchanged. Inorder traversal prints the resulting strict BST in sorted order.",
+      "complexity": {
+        "time": "O(h) insertion; O(n) output",
+        "space": "O(h) recursive or O(1) iterative insertion"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node insert(Node n,int x){if(n==null)return new Node(x);if(x<n.key)n.left=insert(n.left,x);else if(x>n.key)n.right=insert(n.right,x);return n;}",
+        "python": "def insert(n,x):\n if n is None:return Node(x)\n if x<n.key:n.left=insert(n.left,x)\n elif x>n.key:n.right=insert(n.right,x)\n return n",
+        "cpp": "Node* insert(Node*n,int x){if(!n)return new Node(x);if(x<n->key)n->left=insert(n->left,x);else if(x>n->key)n->right=insert(n->right,x);return n;}",
+        "javascript": "function insert(n,x){if(!n)return new Node(x);if(x<n.key)n.left=insert(n.left,x);else if(x>n.key)n.right=insert(n.right,x);return n}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5 5\n8 3 10 1 6",
+          "output": "1 3 5 6 8 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 6\n8 3 10 1 6",
+          "output": "1 3 6 8 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 7\n",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n2 1 3",
+          "output": "1 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4\n2 1 3",
+          "output": "1 2 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-insertion"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-insertion",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0003",
+      "slug": "minimum-and-maximum-bst-key",
+      "title": "Find the Minimum and Maximum Keys in a BST",
+      "topic": "binary-search-trees",
+      "difficulty": "EASY",
+      "statement": "Find the smallest and largest keys in a strict BST. An empty tree is allowed.",
+      "input": "First line n. Second line contains n distinct keys in insertion order.",
+      "output": "Print the minimum and maximum separated by one space. For an empty tree, print EMPTY EMPTY.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7\n8 3 10 1 6 14 4",
+          "output": "1 14",
+          "explanation": "The minimum is the leftmost key and maximum is the rightmost key."
+        },
+        {
+          "input": "4\n5 2 9 7",
+          "output": "2 9",
+          "explanation": "The two extremal keys are found by following opposite child directions."
+        }
+      ],
+      "hints": [
+        "The smallest key has no left child; the largest has no right child.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "For a non-empty BST, follow left pointers until no left child remains to find the minimum. Follow right pointers similarly to find the maximum. Each path is bounded by the tree height.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node min(Node n){if(n==null)return null;while(n.left!=null)n=n.left;return n;}static Node max(Node n){if(n==null)return null;while(n.right!=null)n=n.right;return n;}",
+        "python": "def extrema(n):\n if n is None:return None,None\n a=b=n\n while a.left:a=a.left\n while b.right:b=b.right\n return a.key,b.key",
+        "cpp": "pair<Node*,Node*> extrema(Node*n){if(!n)return {nullptr,nullptr};Node*a=n,*b=n;while(a->left)a=a->left;while(b->right)b=b->right;return {a,b};}",
+        "javascript": "function extrema(n){if(!n)return [null,null];let a=n,b=n;while(a.left)a=a.left;while(b.right)b=b.right;return [a.key,b.key]}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7\n8 3 10 1 6 14 4",
+          "output": "1 14"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4\n5 2 9 7",
+          "output": "2 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n",
+          "output": "EMPTY EMPTY"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n-7",
+          "output": "-7 -7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\n9 2 12 -4 15",
+          "output": "-4 15"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-extrema"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-extrema",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0004",
+      "slug": "floor-and-ceiling-in-bst",
+      "title": "Find the Floor and Ceiling of a Target in a BST",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "For a target x, find the floor (largest key <= x) and ceiling (smallest key >= x) in a strict BST. Either result may be absent.",
+      "input": "First line n and target x. Second line n distinct keys in insertion order.",
+      "output": "Print floor and ceiling separated by a space; use NONE for a missing result.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 7\n8 3 10 1 6 14 4",
+          "output": "6 8",
+          "explanation": "The nearest stored key below 7 is 6 and above it is 8."
+        },
+        {
+          "input": "5 0\n8 3 10 1 6",
+          "output": "NONE 1",
+          "explanation": "No stored key is <= 0; the smallest key 1 is the ceiling."
+        }
+      ],
+      "hints": [
+        "When moving right, the current node can be a floor candidate; when moving left, it can be a ceiling candidate.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Maintain floor and ceiling candidates during one search. If key equals x, both are x. If key < x, record it as the best floor so far and move right. If key > x, record it as the best ceiling and move left. Missing candidates remain absent.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static Integer[] solve(Node n,int x){Integer f=null,c=null;while(n!=null){if(n.key==x)return new Integer[]{x,x};if(n.key<x){f=n.key;n=n.right;}else{c=n.key;n=n.left;}}return new Integer[]{f,c};}",
+        "python": "def solve(n,x):\n f=c=None\n while n:\n  if n.key==x:return x,x\n  if n.key<x:f=n.key;n=n.right\n  else:c=n.key;n=n.left\n return f,c",
+        "cpp": "pair<optional<int>,optional<int>> solve(Node*n,int x){optional<int>f,c;while(n){if(n->key==x)return {x,x};if(n->key<x)f=n->key,n=n->right;else c=n->key,n=n->left;}return {f,c};}",
+        "javascript": "function solve(n,x){let f=null,c=null;while(n){if(n.key===x)return [x,x];if(n.key<x){f=n.key;n=n.right}else{c=n.key;n=n.left}}return [f,c]}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 7\n8 3 10 1 6 14 4",
+          "output": "6 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n8 3 10 1 6",
+          "output": "NONE 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 5\n5",
+          "output": "5 5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4\n2 1 3",
+          "output": "3 NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0\n2 1 3",
+          "output": "NONE 1"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-floor-ceiling"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-floor-ceiling",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0005",
+      "slug": "inorder-predecessor-successor",
+      "title": "Find the Inorder Predecessor and Successor in a BST",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Given a target x, find the greatest stored key strictly smaller than x and the smallest stored key strictly greater than x. The target itself need not exist.",
+      "input": "First line n and x. Second line n distinct keys in insertion order.",
+      "output": "Print predecessor and successor, using NONE when either does not exist.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "4 8",
+          "explanation": "The nearest strictly smaller and greater keys around 6 are 4 and 8."
+        },
+        {
+          "input": "5 1\n8 3 10 1 6",
+          "output": "NONE 3",
+          "explanation": "The target is the smallest key, so it has no predecessor."
+        }
+      ],
+      "hints": [
+        "When a node is smaller than x, it may improve the predecessor; when larger, it may improve the successor.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Search from the root while maintaining strict predecessor and successor candidates. On equality, the predecessor is the maximum of the left subtree and the successor is the minimum of the right subtree, when those subtrees exist. If x is absent, the final candidates from the search path are the neighbors around its insertion position.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node min(Node n){while(n!=null&&n.left!=null)n=n.left;return n;}static Node max(Node n){while(n!=null&&n.right!=null)n=n.right;return n;}static Integer[] solve(Node n,int x){Integer p=null,s=null;while(n!=null){if(x==n.key){Node a=max(n.left),b=min(n.right);if(a!=null)p=a.key;if(b!=null)s=b.key;break;}if(x<n.key){s=n.key;n=n.left;}else{p=n.key;n=n.right;}}return new Integer[]{p,s};}",
+        "python": "def solve(n,x):\n p=s=None\n while n:\n  if x==n.key:\n   a=n.left;b=n.right\n   while a and a.right:a=a.right\n   while b and b.left:b=b.left\n   return (a.key if a else p,b.key if b else s)\n  if x<n.key:s=n.key;n=n.left\n  else:p=n.key;n=n.right\n return p,s",
+        "cpp": "pair<optional<int>,optional<int>> solve(Node*n,int x){optional<int>p,s;while(n){if(x==n->key){Node*a=n->left,*b=n->right;while(a&&a->right)a=a->right;while(b&&b->left)b=b->left;if(a)p=a->key;if(b)s=b->key;break;}if(x<n->key)s=n->key,n=n->left;else p=n->key,n=n->right;}return {p,s};}",
+        "javascript": "function solve(n,x){let p=null,s=null;while(n){if(x===n.key){let a=n.left,b=n.right;while(a&&a.right)a=a.right;while(b&&b.left)b=b.left;return [a?a.key:p,b?b.key:s]}if(x<n.key){s=n.key;n=n.left}else{p=n.key;n=n.right}}return [p,s]}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "4 8"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 1\n8 3 10 1 6",
+          "output": "NONE 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 5\n",
+          "output": "NONE NONE"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n2 1 3",
+          "output": "1 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 4\n2 1 3",
+          "output": "3 NONE"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-neighbors"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-neighbors",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0006",
+      "slug": "lowest-common-ancestor-bst",
+      "title": "Lowest Common Ancestor in a Binary Search Tree",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Find the lowest common ancestor of two existing keys a and b in a strict BST. The result is the deepest node whose subtree contains both keys.",
+      "input": "First line n, a and b. Second line n distinct keys in insertion order.",
+      "output": "Print the ancestor key.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 1 6\n8 3 10 1 6 14 4",
+          "output": "3",
+          "explanation": "Both 1 and 6 lie in the left subtree of 8 but on different sides of 3."
+        },
+        {
+          "input": "7 1 14\n8 3 10 1 6 14 4",
+          "output": "8",
+          "explanation": "The targets lie in opposite subtrees of the root."
+        }
+      ],
+      "hints": [
+        "If both target keys are smaller, move left; if both are larger, move right.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Start at the root. If both targets are smaller than the current key, the LCA lies in the left subtree. If both are larger, move right. Otherwise the current node splits the targets or equals one of them, so it is the LCA.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node solve(Node n,int a,int b){int lo=Math.min(a,b),hi=Math.max(a,b);while(n!=null){if(hi<n.key)n=n.left;else if(lo>n.key)n=n.right;else return n;}return null;}",
+        "python": "def solve(n,a,b):\n lo,hi=sorted((a,b))\n while n:\n  if hi<n.key:n=n.left\n  elif lo>n.key:n=n.right\n  else:return n\n return None",
+        "cpp": "Node* solve(Node*n,int a,int b){int lo=min(a,b),hi=max(a,b);while(n){if(hi<n->key)n=n->left;else if(lo>n->key)n=n->right;else return n;}return nullptr;}",
+        "javascript": "function solve(n,a,b){let lo=Math.min(a,b),hi=Math.max(a,b);while(n){if(hi<n.key)n=n.left;else if(lo>n.key)n=n.right;else return n}return null}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 1 6\n8 3 10 1 6 14 4",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "7 1 14\n8 3 10 1 6 14 4",
+          "output": "8"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 4 4\n4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1 3\n2 1 3",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 1 2\n3 1 2",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-lca"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-lca",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0007",
+      "slug": "range-sum-bst",
+      "title": "Sum BST Keys Within an Inclusive Range",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Compute the sum of all keys whose values lie in the inclusive interval [low, high]. Use the BST ordering to avoid exploring irrelevant subtrees.",
+      "input": "First line n, low and high. Second line n distinct keys in insertion order.",
+      "output": "Print the range sum using signed 64-bit arithmetic.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 4 10\n8 3 10 1 6 14 4",
+          "output": "28",
+          "explanation": "The included keys are 4, 6, 8 and 10."
+        },
+        {
+          "input": "5 -5 3\n8 3 10 1 6",
+          "output": "4",
+          "explanation": "The keys 1 and 3 are within the interval; their sum is four."
+        }
+      ],
+      "hints": [
+        "Skip the left subtree when the current key is below low and skip the right subtree when it is above high.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "If the node is null, contribute zero. If its key is below low, only the right subtree can contain qualifying keys. If above high, only the left subtree can. Otherwise include the key and recurse into both children.",
+      "complexity": {
+        "time": "O(h + v)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static long solve(Node n,int lo,int hi){if(n==null)return 0;if(n.key<lo)return solve(n.right,lo,hi);if(n.key>hi)return solve(n.left,lo,hi);return n.key+solve(n.left,lo,hi)+solve(n.right,lo,hi);}",
+        "python": "def solve(n,lo,hi):\n if n is None:return 0\n if n.key<lo:return solve(n.right,lo,hi)\n if n.key>hi:return solve(n.left,lo,hi)\n return n.key+solve(n.left,lo,hi)+solve(n.right,lo,hi)",
+        "cpp": "long long solve(Node*n,int lo,int hi){if(!n)return 0;if(n->key<lo)return solve(n->right,lo,hi);if(n->key>hi)return solve(n->left,lo,hi);return n->key+solve(n->left,lo,hi)+solve(n->right,lo,hi);}",
+        "javascript": "function solve(n,lo,hi){if(!n)return 0;if(n.key<lo)return solve(n.right,lo,hi);if(n.key>hi)return solve(n.left,lo,hi);return n.key+solve(n.left,lo,hi)+solve(n.right,lo,hi)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4 10\n8 3 10 1 6 14 4",
+          "output": "28"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 -5 3\n8 3 10 1 6",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 1 9\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 -2 -2\n-2",
+          "output": "-2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 2\n1 2 3",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-range-sum"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-range-sum",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0008",
+      "slug": "count-bst-keys-in-range",
+      "title": "Count BST Keys in an Inclusive Range",
+      "topic": "binary-search-trees",
+      "difficulty": "EASY",
+      "statement": "Count how many keys in a strict BST fall within the inclusive interval [low, high]. The bounds may lie outside all stored keys.",
+      "input": "First line n, low and high. Second line n distinct keys in insertion order.",
+      "output": "Print the number of keys in the interval.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 4 10\n8 3 10 1 6 14 4",
+          "output": "4",
+          "explanation": "The keys 4, 6, 8 and 10 are inside the interval."
+        },
+        {
+          "input": "5 -5 3\n8 3 10 1 6",
+          "output": "2",
+          "explanation": "Only 1 and 3 are counted."
+        }
+      ],
+      "hints": [
+        "Use the BST ordering to prune a whole subtree when its keys must be outside the requested interval.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "For null, return zero. If the current key is below low, search only right. If it is above high, search only left. Otherwise count the current node and add counts from both children. The inclusive comparisons retain keys equal to either boundary.",
+      "complexity": {
+        "time": "O(h + v)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n,int lo,int hi){if(n==null)return 0;if(n.key<lo)return solve(n.right,lo,hi);if(n.key>hi)return solve(n.left,lo,hi);return 1+solve(n.left,lo,hi)+solve(n.right,lo,hi);}",
+        "python": "def solve(n,lo,hi):\n if n is None:return 0\n if n.key<lo:return solve(n.right,lo,hi)\n if n.key>hi:return solve(n.left,lo,hi)\n return 1+solve(n.left,lo,hi)+solve(n.right,lo,hi)",
+        "cpp": "int solve(Node*n,int lo,int hi){if(!n)return 0;if(n->key<lo)return solve(n->right,lo,hi);if(n->key>hi)return solve(n->left,lo,hi);return 1+solve(n->left,lo,hi)+solve(n->right,lo,hi);}",
+        "javascript": "function solve(n,lo,hi){if(!n)return 0;if(n.key<lo)return solve(n.right,lo,hi);if(n.key>hi)return solve(n.left,lo,hi);return 1+solve(n.left,lo,hi)+solve(n.right,lo,hi)}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 4 10\n8 3 10 1 6 14 4",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 -5 3\n8 3 10 1 6",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 -3 9\n",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 2\n1 2 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 5 9\n1 2 3",
+          "output": "0"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-range-count"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-range-count",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0009",
+      "slug": "closest-key-in-bst",
+      "title": "Find the Closest Key to a Target in a BST",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Find the stored key with the smallest absolute difference from a real-valued target x. If two keys are equally close, return the smaller key. The tree is non-empty.",
+      "input": "First line n and real target x. Second line n distinct integer keys in insertion order.",
+      "output": "Print the closest stored key.",
+      "constraints": [
+        "0 <= n <= 100000 unless the statement guarantees a non-empty tree.",
+        "All inserted keys are distinct signed 32-bit integers; duplicate insertion operations are ignored.",
+        "The input values and ranges are valid under the stated operation."
+      ],
+      "examples": [
+        {
+          "input": "7 6.7\n8 3 10 1 6 14 4",
+          "output": "6",
+          "explanation": "Key 6 is 0.7 away, closer than 8 which is 1.3 away."
+        },
+        {
+          "input": "5 4.5\n8 3 10 1 6",
+          "output": "3",
+          "explanation": "Keys 3 and 6 are equally close, so the smaller key wins."
+        }
+      ],
+      "hints": [
+        "Update the best key at each visited node, then descend toward the target.",
+        "The strict BST invariant applies to every key in a subtree, not only direct children."
+      ],
+      "editorial": "Start at the root and keep the candidate with smaller absolute difference. On an exact tie, keep the smaller key. Since the BST orders keys, move left when the target is smaller than the current key and right otherwise. The search path is sufficient to find the closest key.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(Node root, ...)",
+        "python": "class Node: key, left, right  # def solve(root, ...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(Node*, ...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(root, ...)"
+      },
+      "referenceSolutions": {
+        "java": "static int solve(Node n,double x){int best=n.key;while(n!=null){double d=Math.abs(n.key-x),b=Math.abs(best-x);if(d<b||d==b&&n.key<best)best=n.key;if(x<n.key)n=n.left;else n=n.right;}return best;}",
+        "python": "def solve(n,x):\n best=n.key\n while n:\n  if abs(n.key-x)<abs(best-x) or abs(n.key-x)==abs(best-x) and n.key<best:best=n.key\n  n=n.left if x<n.key else n.right\n return best",
+        "cpp": "int solve(Node*n,double x){int best=n->key;while(n){double d=abs(n->key-x),b=abs(best-x);if(d<b||(d==b&&n->key<best))best=n->key;n=x<n->key?n->left:n->right;}return best;}",
+        "javascript": "function solve(n,x){let best=n.key;while(n){let d=Math.abs(n.key-x),b=Math.abs(best-x);if(d<b||d===b&&n.key<best)best=n.key;n=x<n.key?n.left:n.right}return best}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 6.7\n8 3 10 1 6 14 4",
+          "output": "6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 4.5\n8 3 10 1 6",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 10.2\n10",
+          "output": "10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 0.5\n2 1 3",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 -8.2\n2 1 3",
+          "output": "1"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-closest"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-closest",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Establishes strict BST ordering and the search-path pruning technique before deletion and augmented operations."
+      }
+    }
+  ]
+}

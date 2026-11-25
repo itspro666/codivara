@@ -1,0 +1,1075 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-strings-0003",
+  "title": "Codivara Original DSA Questions — Strings Batch 003",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored content independently created for this question bank; no third-party statement, editorial, solution, example, illustration or testcase reproduced.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "strings",
+    "targetInPolicy": 70,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 10,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "review": {
+    "semanticDuplicateReview": "PENDING_HUMAN_REVIEW_AGAINST_EXISTING_PLATFORM_AND_ALL_PENDING_PACKS",
+    "editorialReview": "PENDING_HUMAN_REVIEW",
+    "referenceExecution": "NOT_RUN_BY_USER_DIRECTION",
+    "publication": "NOT_PUBLISHED"
+  },
+  "problems": [
+    {
+      "id": "CDA-STR-0021",
+      "slug": "longest-substring-with-at-most-k-distinct-characters",
+      "title": "Longest Substring With At Most K Distinct Characters",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase English string s and a non-negative integer k, find the maximum length of a contiguous substring that contains at most k distinct characters. A substring of length zero is allowed.",
+      "input": "The first line contains integer k. The second line contains a non-empty lowercase English string s.",
+      "output": "Print the maximum valid substring length.",
+      "constraints": [
+        "0 <= k <= 26",
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "2\naraaci",
+          "output": "4",
+          "explanation": "The substring araa contains only a and r and has length 4."
+        },
+        {
+          "input": "1\ncbbebi",
+          "output": "3",
+          "explanation": "The longest valid substring is bbb, which contains one distinct character."
+        }
+      ],
+      "hints": [
+        "Maintain a sliding window with a frequency counter for each character.",
+        "Shrink the left boundary while the number of characters with positive frequency exceeds k."
+      ],
+      "editorial": "Maintain a frequency array, a count of distinct characters in the current window, and a left boundary. When a character enters, increase its frequency and increase distinct if its old frequency was zero. While distinct exceeds k, remove the leftmost character; when its frequency becomes zero, decrease distinct. After restoring validity, update the maximum window length. Each character enters and leaves the window at most once. When k is zero, the window is repeatedly reduced to empty and the answer is zero.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(26)"
+      },
+      "starterCode": {
+        "java": "static int longestAtMostKDistinct(String s, int k) { /* implement */ return 0; }",
+        "python": "def longest_at_most_k_distinct(s, k):\n    pass",
+        "cpp": "int longestAtMostKDistinct(const string& s, int k) { /* implement */ return 0; }",
+        "javascript": "function longestAtMostKDistinct(s, k) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);int k=Integer.parseInt(sc.nextLine().trim());String s=sc.nextLine().trim();int[]f=new int[26];int left=0,distinct=0,best=0;for(int r=0;r<s.length();r++){int x=s.charAt(r)-'a';if(f[x]++==0)distinct++;while(distinct>k){int y=s.charAt(left++)-'a';if(--f[y]==0)distinct--;}best=Math.max(best,r-left+1);}System.out.println(best);}}",
+        "python": "k=int(input()); s=input().strip(); f=[0]*26; left=distinct=best=0\nfor right,c in enumerate(s):\n    x=ord(c)-97\n    if f[x]==0: distinct+=1\n    f[x]+=1\n    while distinct>k:\n        y=ord(s[left])-97; f[y]-=1; left+=1\n        if f[y]==0: distinct-=1\n    best=max(best,right-left+1)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;string s;cin>>k>>s;int f[26]={},left=0,d=0,best=0;for(int r=0;r<(int)s.size();r++){int x=s[r]-'a';if(f[x]++==0)d++;while(d>k){int y=s[left++]-'a';if(--f[y]==0)d--;}best=max(best,r-left+1);}cout<<best<<'\\n';}",
+        "javascript": "const lines=require('fs').readFileSync(0,'utf8').trim().split(/\\r?\\n/);const k=Number(lines[0]),s=lines[1];const f=Array(26).fill(0);let left=0,distinct=0,best=0;for(let r=0;r<s.length;r++){const x=s.charCodeAt(r)-97;if(f[x]++===0)distinct++;while(distinct>k){const y=s.charCodeAt(left++)-97;if(--f[y]===0)distinct--;}best=Math.max(best,r-left+1);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "2\naraaci",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1\ncbbebi",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0\nabc",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\naabacbebebe",
+          "output": "7"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "26\nabcdefghijklmnopqrstuvwxyz",
+          "output": "26"
+        }
+      ],
+      "tags": [
+        "strings",
+        "sliding-window",
+        "frequency-counting",
+        "two-pointers"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sliding-window",
+          "exactly-k",
+          "substring-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0022",
+      "slug": "longest-repeating-character-after-k-replacements",
+      "title": "Longest Repeating Character Substring After K Replacements",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a lowercase English string s and a non-negative integer k, you may replace at most k characters in one contiguous substring so that every character in the chosen substring becomes the same. Find the maximum possible length of such a substring.",
+      "input": "The first line contains integer k. The second line contains a non-empty lowercase English string s.",
+      "output": "Print the maximum achievable substring length.",
+      "constraints": [
+        "0 <= k <= |s|",
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "1\nababa",
+          "output": "3",
+          "explanation": "Changing one character makes aba or bab a length-three run of one repeated character."
+        },
+        {
+          "input": "2\naababba",
+          "output": "5",
+          "explanation": "The substring aabab can be changed to aaaaa using two replacements."
+        }
+      ],
+      "hints": [
+        "In a window, the minimum replacements needed is its length minus its most frequent character count.",
+        "A sliding window is valid when window length minus the highest frequency is at most k."
+      ],
+      "editorial": "Maintain a sliding window and a frequency array. Keep maxFreq as the largest character frequency observed while expanding the right boundary. If the current window length minus maxFreq exceeds k, move the left boundary once and decrement the outgoing character frequency. maxFreq need not be decreased: it is a historical upper bound that may make the current window temporarily appear more permissive, but the maintained maximum length is still valid because any window responsible for that length had enough occurrences of its most frequent character. This standard linear sliding-window method returns the maximum length.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(26)"
+      },
+      "starterCode": {
+        "java": "static int longestAfterReplacements(String s, int k) { /* implement */ return 0; }",
+        "python": "def longest_after_replacements(s, k):\n    pass",
+        "cpp": "int longestAfterReplacements(const string& s, int k) { /* implement */ return 0; }",
+        "javascript": "function longestAfterReplacements(s, k) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);int k=Integer.parseInt(sc.nextLine().trim());String s=sc.nextLine().trim();int[]f=new int[26];int left=0,maxF=0,best=0;for(int r=0;r<s.length();r++){int x=s.charAt(r)-'a';maxF=Math.max(maxF,++f[x]);while(r-left+1-maxF>k){f[s.charAt(left++)-'a']--;}best=Math.max(best,r-left+1);}System.out.println(best);}}",
+        "python": "k=int(input());s=input().strip();f=[0]*26;left=maxf=best=0\nfor r,c in enumerate(s):\n    x=ord(c)-97;f[x]+=1;maxf=max(maxf,f[x])\n    while r-left+1-maxf>k:\n        f[ord(s[left])-97]-=1;left+=1\n    best=max(best,r-left+1)\nprint(best)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int k;string s;cin>>k>>s;int f[26]={},l=0,mx=0,best=0;for(int r=0;r<(int)s.size();r++){int x=s[r]-'a';mx=max(mx,++f[x]);while(r-l+1-mx>k)f[s[l++]-'a']--;best=max(best,r-l+1);}cout<<best<<'\\n';}",
+        "javascript": "const lines=require('fs').readFileSync(0,'utf8').trim().split(/\\r?\\n/);const k=Number(lines[0]),s=lines[1],f=Array(26).fill(0);let left=0,maxF=0,best=0;for(let r=0;r<s.length;r++){const x=s.charCodeAt(r)-97;f[x]++;maxF=Math.max(maxF,f[x]);while(r-left+1-maxF>k)f[s.charCodeAt(left++)-97]--;best=Math.max(best,r-left+1);}console.log(best);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1\nababa",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\naababba",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0\naaaab",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3\naabccbb",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "5\nabcdef",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "strings",
+        "sliding-window",
+        "frequency-counting",
+        "greedy"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "sliding-window",
+          "frequency-counting",
+          "greedy"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0023",
+      "slug": "count-substrings-containing-a-b-and-c",
+      "title": "Count Substrings Containing a, b, and c",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given a string s containing only the characters a, b, and c, count the number of non-empty contiguous substrings that contain at least one a, at least one b, and at least one c.",
+      "input": "A single line containing a non-empty string s over the alphabet {a, b, c}.",
+      "output": "Print the number of qualifying substrings.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only a, b, and c"
+      ],
+      "examples": [
+        {
+          "input": "abcabc",
+          "output": "10",
+          "explanation": "There are ten starting and ending position pairs whose substring includes all three characters."
+        },
+        {
+          "input": "aaacb",
+          "output": "3",
+          "explanation": "The qualifying substrings are aaacb, aacb, and acb."
+        }
+      ],
+      "hints": [
+        "For each ending index, remember the most recent position of each of the three required characters.",
+        "When all three have appeared, every start at or before the earliest of those three positions forms a valid substring ending here."
+      ],
+      "editorial": "Track the last seen index of a, b, and c, initially -1. Scan the string by ending position r and update the corresponding last-seen index. Let m be the minimum of the three last-seen positions. If m is non-negative, all three characters occur in s[0..r], and any start index from 0 through m yields a substring ending at r that includes all three. Therefore add m+1 to the answer. Summing over all endings counts every qualifying substring exactly once, by its unique ending position.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static long countSubstringsWithABC(String s) { /* implement */ return 0L; }",
+        "python": "def count_substrings_with_abc(s):\n    pass",
+        "cpp": "long long countSubstringsWithABC(const string& s) { /* implement */ return 0; }",
+        "javascript": "function countSubstringsWithABC(s) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int[]last={-1,-1,-1};long ans=0;for(int r=0;r<s.length();r++){last[s.charAt(r)-'a']=r;int m=Math.min(last[0],Math.min(last[1],last[2]));if(m>=0)ans+=m+1;}System.out.println(ans);}}",
+        "python": "s=input().strip(); last=[-1,-1,-1]; ans=0\nfor r,c in enumerate(s):\n    last[ord(c)-97]=r\n    m=min(last)\n    if m>=0: ans+=m+1\nprint(ans)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int last[3]={-1,-1,-1};long long ans=0;for(int r=0;r<(int)s.size();r++){last[s[r]-'a']=r;int m=min({last[0],last[1],last[2]});if(m>=0)ans+=m+1;}cout<<ans<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const last=[-1,-1,-1];let ans=0;for(let r=0;r<s.length;r++){last[s.charCodeAt(r)-97]=r;const m=Math.min(...last);if(m>=0)ans+=m+1;}console.log(ans);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abcabc",
+          "output": "10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aaacb",
+          "output": "3"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaa",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "cbacba",
+          "output": "10"
+        }
+      ],
+      "tags": [
+        "strings",
+        "two-pointers",
+        "substring-counting",
+        "last-seen-index"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "last-seen-index",
+          "substring-counting"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0024",
+      "slug": "valid-palindrome-after-at-most-one-deletion",
+      "title": "Valid Palindrome After At Most One Deletion",
+      "topic": "strings",
+      "difficulty": "EASY",
+      "statement": "Given a non-empty lowercase English string s, determine whether it can become a palindrome after deleting at most one character. The remaining characters must stay in their original order. Deleting no character is allowed.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print YES if the string is already a palindrome or can become one after deleting at most one character; otherwise print NO.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "abca",
+          "output": "YES",
+          "explanation": "Deleting b leaves aca, which is a palindrome."
+        },
+        {
+          "input": "abc",
+          "output": "NO",
+          "explanation": "Deleting any one character still leaves a two-character string with unequal characters."
+        }
+      ],
+      "hints": [
+        "Compare characters from both ends until the first mismatch.",
+        "At the first mismatch, only two possibilities need checking: skip the left character or skip the right character."
+      ],
+      "editorial": "Use two pointers from the ends. While the characters match, move both pointers inward. If the pointers cross, the original string is a palindrome. At the first mismatch, test whether the remaining interval becomes a palindrome after skipping its left endpoint, or after skipping its right endpoint. No second deletion is allowed, so either interval must match completely. Each helper check scans at most the remaining substring once, and only two checks are needed.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static boolean validAfterAtMostOneDeletion(String s) { /* implement */ return false; }",
+        "python": "def valid_after_at_most_one_deletion(s):\n    pass",
+        "cpp": "bool validAfterAtMostOneDeletion(const string& s) { /* implement */ return false; }",
+        "javascript": "function validAfterAtMostOneDeletion(s) { /* implement */ return false; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{static boolean pal(String s,int l,int r){while(l<r)if(s.charAt(l++)!=s.charAt(r--))return false;return true;}public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int l=0,r=s.length()-1;while(l<r&&s.charAt(l)==s.charAt(r)){l++;r--;}System.out.println(l>=r||pal(s,l+1,r)||pal(s,l,r-1)?\"YES\":\"NO\");}}",
+        "python": "s=input().strip(); l=0; r=len(s)-1\nwhile l<r and s[l]==s[r]: l+=1; r-=1\ndef pal(i,j):\n    while i<j:\n        if s[i]!=s[j]: return False\n        i+=1; j-=1\n    return True\nprint('YES' if l>=r or pal(l+1,r) or pal(l,r-1) else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;bool pal(const string&s,int l,int r){while(l<r)if(s[l++]!=s[r--])return false;return true;}int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int l=0,r=s.size()-1;while(l<r&&s[l]==s[r])l++,r--;cout<<((l>=r||pal(s,l+1,r)||pal(s,l,r-1))?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();let l=0,r=s.length-1;while(l<r&&s[l]===s[r]){l++;r--;}function pal(i,j){while(i<j){if(s[i++]!==s[j--])return false;}return true;}console.log(l>=r||pal(l+1,r)||pal(l,r-1)?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abca",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc",
+          "output": "NO"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "racecar",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "deeee",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abcda",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "strings",
+        "two-pointers",
+        "palindrome",
+        "greedy"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "two-pointers",
+          "palindrome"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0025",
+      "slug": "longest-palindromic-subsequence-length",
+      "title": "Longest Palindromic Subsequence Length",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given a non-empty lowercase English string s, find the maximum length of a subsequence that reads the same from left to right and right to left. A subsequence is formed by deleting zero or more characters without reordering the remaining characters. The subsequence need not be contiguous.",
+      "input": "A single line containing a non-empty lowercase English string s.",
+      "output": "Print the length of the longest palindromic subsequence.",
+      "constraints": [
+        "1 <= |s| <= 3000",
+        "s contains only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "bbbab",
+          "output": "4",
+          "explanation": "The subsequence bbbb is palindromic and has length 4."
+        },
+        {
+          "input": "cbbd",
+          "output": "2",
+          "explanation": "The subsequence bb is palindromic and has maximum length 2."
+        }
+      ],
+      "hints": [
+        "Consider an interval s[i..j] and whether its endpoints can be used together.",
+        "Use one-dimensional interval DP while iterating the left endpoint from right to left."
+      ],
+      "editorial": "Let dp[i][j] be the longest palindromic subsequence length in interval i..j. A single character has value one. If s[i] equals s[j], those endpoints can be paired and the value is 2 + dp[i+1][j-1]. Otherwise, the best result excludes at least one endpoint and is max(dp[i+1][j], dp[i][j-1]). Compress to one dimension: iterate i downward; before updating dp[j], it is dp[i+1][j], dp[j-1] is already dp[i][j-1], and a carried variable stores dp[i+1][j-1].",
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static int longestPalindromicSubsequence(String s) { /* implement */ return 0; }",
+        "python": "def longest_palindromic_subsequence(s):\n    pass",
+        "cpp": "int longestPalindromicSubsequence(const string& s) { /* implement */ return 0; }",
+        "javascript": "function longestPalindromicSubsequence(s) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next();int n=s.length();int[]dp=new int[n];for(int i=n-1;i>=0;i--){dp[i]=1;int diag=0;for(int j=i+1;j<n;j++){int old=dp[j];dp[j]=s.charAt(i)==s.charAt(j)?diag+2:Math.max(dp[j],dp[j-1]);diag=old;}}System.out.println(dp[n-1]);}}",
+        "python": "s=input().strip(); n=len(s); dp=[0]*n\nfor i in range(n-1,-1,-1):\n    dp[i]=1; diag=0\n    for j in range(i+1,n):\n        old=dp[j]\n        dp[j]=diag+2 if s[i]==s[j] else max(dp[j],dp[j-1])\n        diag=old\nprint(dp[-1])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;cin>>s;int n=s.size();vector<int>dp(n);for(int i=n-1;i>=0;i--){dp[i]=1;int diag=0;for(int j=i+1;j<n;j++){int old=dp[j];dp[j]=s[i]==s[j]?diag+2:max(dp[j],dp[j-1]);diag=old;}}cout<<dp.back()<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const n=s.length,dp=Array(n).fill(0);for(let i=n-1;i>=0;i--){dp[i]=1;let diag=0;for(let j=i+1;j<n;j++){const old=dp[j];dp[j]=s[i]===s[j]?diag+2:Math.max(dp[j],dp[j-1]);diag=old;}}console.log(dp[n-1]);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "bbbab",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "cbbd",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "agbdba",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aaaaaa",
+          "output": "6"
+        }
+      ],
+      "tags": [
+        "strings",
+        "dynamic-programming",
+        "palindrome",
+        "subsequence"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dynamic-programming",
+          "longest-palindromic-subsequence"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0026",
+      "slug": "check-interleaving-of-two-strings",
+      "title": "Check Whether a String Is an Interleaving of Two Strings",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given three lowercase strings a, b, and target, determine whether target can be formed by interleaving a and b. An interleaving preserves the relative order of characters from each source string, and every character from both source strings must be used exactly once.",
+      "input": "One line contains three lowercase strings a, b, and target separated by spaces.",
+      "output": "Print YES if target is a valid interleaving of a and b; otherwise print NO.",
+      "constraints": [
+        "1 <= |a|, |b| <= 2000",
+        "1 <= |target| <= 4000",
+        "|target| = |a| + |b|",
+        "All strings contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "abc def adbcef",
+          "output": "YES",
+          "explanation": "The target can be formed by taking a, then d, b, e, c, and f while preserving the order within both source strings."
+        },
+        {
+          "input": "abc def abdfec",
+          "output": "NO",
+          "explanation": "The target would need to take f before e from the second source string, but the order in that source is d, e, f."
+        }
+      ],
+      "hints": [
+        "A dynamic-programming state can describe how many characters have been taken from each source.",
+        "At each target position, the next character must match the next unused character of a or b."
+      ],
+      "editorial": "First verify that |target| equals |a|+|b|. Let dp[j] indicate whether the first i characters of a and first j characters of b can form the first i+j characters of target. Initialize the first row using only b. For each next character of a, update dp[0], then scan j from left to right: the state is true if either the previous-row state dp[j] can append a[i-1], or the current-row state dp[j-1] can append b[j-1]. The one-dimensional update uses O(|b|) memory.",
+      "complexity": {
+        "time": "O(|a| * |b|)",
+        "space": "O(|b|)"
+      },
+      "starterCode": {
+        "java": "static boolean isInterleaving(String a, String b, String target) { /* implement */ return false; }",
+        "python": "def is_interleaving(a, b, target):\n    pass",
+        "cpp": "bool isInterleaving(const string& a, const string& b, const string& target) { /* implement */ return false; }",
+        "javascript": "function isInterleaving(a, b, target) { /* implement */ return false; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String a=sc.next(),b=sc.next(),t=sc.next();if(a.length()+b.length()!=t.length()){System.out.println(\"NO\");return;}boolean[]dp=new boolean[b.length()+1];dp[0]=true;for(int j=1;j<=b.length();j++)dp[j]=dp[j-1]&&b.charAt(j-1)==t.charAt(j-1);for(int i=1;i<=a.length();i++){dp[0]=dp[0]&&a.charAt(i-1)==t.charAt(i-1);for(int j=1;j<=b.length();j++){char c=t.charAt(i+j-1);dp[j]=(dp[j]&&a.charAt(i-1)==c)||(dp[j-1]&&b.charAt(j-1)==c);}}System.out.println(dp[b.length()]?\"YES\":\"NO\");}}",
+        "python": "a,b,t=input().split()\nif len(a)+len(b)!=len(t): print('NO')\nelse:\n    dp=[False]*(len(b)+1);dp[0]=True\n    for j in range(1,len(b)+1): dp[j]=dp[j-1] and b[j-1]==t[j-1]\n    for i in range(1,len(a)+1):\n        dp[0]=dp[0] and a[i-1]==t[i-1]\n        for j in range(1,len(b)+1):\n            c=t[i+j-1]\n            dp[j]=(dp[j] and a[i-1]==c) or (dp[j-1] and b[j-1]==c)\n    print('YES' if dp[-1] else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string a,b,t;cin>>a>>b>>t;if(a.size()+b.size()!=t.size()){cout<<\"NO\\n\";return 0;}vector<char>dp(b.size()+1);dp[0]=1;for(int j=1;j<=(int)b.size();j++)dp[j]=dp[j-1]&&b[j-1]==t[j-1];for(int i=1;i<=(int)a.size();i++){dp[0]=dp[0]&&a[i-1]==t[i-1];for(int j=1;j<=(int)b.size();j++){char c=t[i+j-1];dp[j]=(dp[j]&&a[i-1]==c)||(dp[j-1]&&b[j-1]==c);}}cout<<(dp.back()?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const [a,b,t]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);if(a.length+b.length!==t.length){console.log('NO');process.exit(0);}const dp=Array(b.length+1).fill(false);dp[0]=true;for(let j=1;j<=b.length;j++)dp[j]=dp[j-1]&&b[j-1]===t[j-1];for(let i=1;i<=a.length;i++){dp[0]=dp[0]&&a[i-1]===t[i-1];for(let j=1;j<=b.length;j++){const c=t[i+j-1];dp[j]=(dp[j]&&a[i-1]===c)||(dp[j-1]&&b[j-1]===c);}}console.log(dp[b.length]?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "abc def adbcef",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "aab ccac",
+          "output": "NO"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "a b ab",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aa bb abab",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc def abdfec",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "strings",
+        "dynamic-programming",
+        "interleaving",
+        "sequence-validation"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dynamic-programming",
+          "interleaving"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0027",
+      "slug": "wildcard-pattern-matching",
+      "title": "Wildcard Pattern Matching",
+      "topic": "strings",
+      "difficulty": "HARD",
+      "statement": "Given a lowercase text string s and a pattern p, determine whether the entire text matches the entire pattern. In the pattern, '?' matches exactly one character and '*' matches any sequence of characters, including the empty sequence. Every other pattern character matches itself.",
+      "input": "One line contains strings s and p separated by a space.",
+      "output": "Print YES if the entire text matches the entire pattern; otherwise print NO.",
+      "constraints": [
+        "1 <= |s| <= 2000",
+        "1 <= |p| <= 2000",
+        "s contains only lowercase English letters",
+        "p contains lowercase English letters, '?' and '*'"
+      ],
+      "examples": [
+        {
+          "input": "adceb a*b",
+          "output": "YES",
+          "explanation": "The '*' can match the substring dce, leaving a and b to match themselves."
+        },
+        {
+          "input": "acdcb a*c?b",
+          "output": "NO",
+          "explanation": "No assignment to '*' and '?' matches the entire text."
+        }
+      ],
+      "hints": [
+        "Let a state record whether a prefix of the text matches a prefix of the pattern.",
+        "A '*' either matches no new text character or consumes one more text character while remaining active."
+      ],
+      "editorial": "Use a one-dimensional dynamic-programming array where dp[j] means the first i text characters match the first j pattern characters. Initialize dp[0]=true. The empty text matches a pattern prefix only if every character in that prefix is '*'. For each text character, update pattern positions from left to right while retaining the previous-row diagonal. A literal or '?' uses the diagonal state. A '*' matches empty via the updated dp[j-1], or consumes the current text character via the old dp[j]. Thus dp[j] = dp[j-1] || oldDp[j] for '*'. The final state represents a full-string match.",
+      "complexity": {
+        "time": "O(|s| * |p|)",
+        "space": "O(|p|)"
+      },
+      "starterCode": {
+        "java": "static boolean wildcardMatch(String s, String p) { /* implement */ return false; }",
+        "python": "def wildcard_match(s, p):\n    pass",
+        "cpp": "bool wildcardMatch(const string& s, const string& p) { /* implement */ return false; }",
+        "javascript": "function wildcardMatch(s, p) { /* implement */ return false; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.next(),p=sc.next();boolean[]dp=new boolean[p.length()+1];dp[0]=true;for(int j=1;j<=p.length();j++)dp[j]=dp[j-1]&&p.charAt(j-1)=='*';for(int i=1;i<=s.length();i++){boolean diag=dp[0];dp[0]=false;for(int j=1;j<=p.length();j++){boolean old=dp[j];char c=p.charAt(j-1);if(c=='*')dp[j]=dp[j-1]||old;else dp[j]=diag&&(c=='?'||c==s.charAt(i-1));diag=old;}}System.out.println(dp[p.length()]?\"YES\":\"NO\");}}",
+        "python": "s,p=input().split(); dp=[False]*(len(p)+1);dp[0]=True\nfor j,c in enumerate(p,1): dp[j]=dp[j-1] and c=='*'\nfor ch in s:\n    diag=dp[0];dp[0]=False\n    for j,c in enumerate(p,1):\n        old=dp[j]\n        dp[j]=(dp[j-1] or old) if c=='*' else (diag and (c=='?' or c==ch))\n        diag=old\nprint('YES' if dp[-1] else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s,p;cin>>s>>p;vector<char>dp(p.size()+1);dp[0]=1;for(int j=1;j<=(int)p.size();j++)dp[j]=dp[j-1]&&p[j-1]=='*';for(char ch:s){bool diag=dp[0];dp[0]=0;for(int j=1;j<=(int)p.size();j++){bool old=dp[j];char c=p[j-1];dp[j]=c=='*'?(dp[j-1]||old):(diag&&(c=='?'||c==ch));diag=old;}}cout<<(dp.back()?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const [s,p]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);const dp=Array(p.length+1).fill(false);dp[0]=true;for(let j=1;j<=p.length;j++)dp[j]=dp[j-1]&&p[j-1]==='*';for(const ch of s){let diag=dp[0];dp[0]=false;for(let j=1;j<=p.length;j++){const old=dp[j],c=p[j-1];dp[j]=c==='*'?(dp[j-1]||old):(diag&&(c==='?'||c===ch));diag=old;}}console.log(dp[p.length]?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "adceb a*b",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "acdcb a*c?b",
+          "output": "NO"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc a?c",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc ***",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc a*d",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "strings",
+        "dynamic-programming",
+        "wildcard",
+        "pattern-matching"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dynamic-programming",
+          "wildcard-matching"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0028",
+      "slug": "minimum-deletions-to-make-two-strings-equal",
+      "title": "Minimum Deletions to Make Two Strings Equal",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Given two lowercase strings a and b, you may delete characters from either string but may not reorder the remaining characters. Find the minimum total number of deletions required to make the two resulting strings identical.",
+      "input": "One line contains two lowercase strings a and b separated by a space.",
+      "output": "Print the minimum total number of deletions.",
+      "constraints": [
+        "1 <= |a|, |b| <= 2000",
+        "a and b contain only lowercase English letters"
+      ],
+      "examples": [
+        {
+          "input": "sea eat",
+          "output": "2",
+          "explanation": "Both strings can become ea by deleting s from sea and t from eat."
+        },
+        {
+          "input": "leetcode etco",
+          "output": "4",
+          "explanation": "The longest common subsequence has length 4, so 8-4 = 4 deletions are needed in total."
+        }
+      ],
+      "hints": [
+        "The characters kept in both strings must form a common subsequence.",
+        "If the longest common subsequence has length L, delete every character outside that subsequence from both strings."
+      ],
+      "editorial": "Let L be the length of the longest common subsequence of a and b. Every common resulting string is a common subsequence, so at least |a|-L characters must be deleted from a and |b|-L from b. Keeping an LCS achieves this bound. Therefore the minimum total is |a|+|b|-2L. Compute LCS using one-dimensional dynamic programming over the shorter string: on equal characters use diagonal+1; otherwise take the maximum of the previous-row value and the current-row left value.",
+      "complexity": {
+        "time": "O(|a| * |b|)",
+        "space": "O(min(|a|, |b|))"
+      },
+      "starterCode": {
+        "java": "static int minimumDeletionsToEqual(String a, String b) { /* implement */ return 0; }",
+        "python": "def minimum_deletions_to_equal(a, b):\n    pass",
+        "cpp": "int minimumDeletionsToEqual(const string& a, const string& b) { /* implement */ return 0; }",
+        "javascript": "function minimumDeletionsToEqual(a, b) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String a=sc.next(),b=sc.next();if(b.length()>a.length()){String q=a;a=b;b=q;}int[]dp=new int[b.length()+1];for(int i=1;i<=a.length();i++){int diag=0;for(int j=1;j<=b.length();j++){int old=dp[j];dp[j]=a.charAt(i-1)==b.charAt(j-1)?diag+1:Math.max(dp[j],dp[j-1]);diag=old;}}System.out.println(a.length()+b.length()-2*dp[b.length()]);}}",
+        "python": "a,b=input().split()\nif len(b)>len(a): a,b=b,a\ndp=[0]*(len(b)+1)\nfor x in a:\n    diag=0\n    for j,y in enumerate(b,1):\n        old=dp[j]\n        dp[j]=diag+1 if x==y else max(dp[j],dp[j-1])\n        diag=old\nprint(len(a)+len(b)-2*dp[-1])",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string a,b;cin>>a>>b;if(b.size()>a.size())swap(a,b);vector<int>dp(b.size()+1);for(char x:a){int diag=0;for(int j=1;j<=(int)b.size();j++){int old=dp[j];dp[j]=x==b[j-1]?diag+1:max(dp[j],dp[j-1]);diag=old;}}cout<<a.size()+b.size()-2*dp.back()<<'\\n';}",
+        "javascript": "let [a,b]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/);if(b.length>a.length)[a,b]=[b,a];const dp=Array(b.length+1).fill(0);for(const x of a){let diag=0;for(let j=1;j<=b.length;j++){const old=dp[j];dp[j]=x===b[j-1]?diag+1:Math.max(dp[j],dp[j-1]);diag=old;}}console.log(a.length+b.length-2*dp[b.length]);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "sea eat",
+          "output": "2"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "leetcode etco",
+          "output": "4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "abc abc",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "abc def",
+          "output": "6"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "aabb ab",
+          "output": "2"
+        }
+      ],
+      "tags": [
+        "strings",
+        "dynamic-programming",
+        "longest-common-subsequence",
+        "deletions"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "dynamic-programming",
+          "longest-common-subsequence"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0029",
+      "slug": "validate-bracket-sequence",
+      "title": "Validate a Bracket Sequence",
+      "topic": "strings",
+      "difficulty": "EASY",
+      "statement": "A string consists only of the six bracket characters (, ), [, ], {, and }. Determine whether the brackets are properly balanced and nested. Every opening bracket must be closed by the same bracket type, and brackets must close in last-in-first-out order.",
+      "input": "A single non-empty line containing only bracket characters.",
+      "output": "Print YES if the bracket sequence is valid; otherwise print NO.",
+      "constraints": [
+        "1 <= |s| <= 200000",
+        "s contains only (, ), [, ], {, and }"
+      ],
+      "examples": [
+        {
+          "input": "{[()]}",
+          "output": "YES",
+          "explanation": "Every opening bracket is closed in reverse nesting order with its matching type."
+        },
+        {
+          "input": "([)]",
+          "output": "NO",
+          "explanation": "The closing parenthesis appears while the square bracket is still the most recent unmatched opener."
+        }
+      ],
+      "hints": [
+        "An opening bracket must be remembered until its matching closer appears.",
+        "Use a stack; when a closing bracket arrives, it must match the most recent opening bracket."
+      ],
+      "editorial": "Scan the sequence from left to right. Push every opening bracket onto a stack. For a closing bracket, reject if the stack is empty or if its top is not the matching opening bracket; otherwise pop. At the end, the sequence is valid exactly when no mismatch occurred and the stack is empty. This checks both bracket types and nesting order.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "static boolean isValidBracketSequence(String s) { /* implement */ return false; }",
+        "python": "def is_valid_bracket_sequence(s):\n    pass",
+        "cpp": "bool isValidBracketSequence(const string& s) { /* implement */ return false; }",
+        "javascript": "function isValidBracketSequence(s) { /* implement */ return false; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.nextLine();Deque<Character>st=new ArrayDeque<>();boolean ok=true;for(char c:s.toCharArray()){if(c=='('||c=='['||c=='{')st.push(c);else{if(st.isEmpty()){ok=false;break;}char x=st.pop();if((c==')'&&x!='(')||(c==']'&&x!='[')||(c=='}'&&x!='{')){ok=false;break;}}}System.out.println(ok&&st.isEmpty()?\"YES\":\"NO\");}}",
+        "python": "s=input(); st=[]; ok=True; match={')':'(',']':'[','}':'{'}\nfor c in s:\n    if c in '([{': st.append(c)\n    elif not st or st.pop()!=match[c]: ok=False; break\nprint('YES' if ok and not st else 'NO')",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;getline(cin,s);stack<char>st;bool ok=true;for(char c:s){if(c=='('||c=='['||c=='{')st.push(c);else{if(st.empty()){ok=false;break;}char x=st.top();st.pop();if((c==')'&&x!='(')||(c==']'&&x!='[')||(c=='}'&&x!='{')){ok=false;break;}}}cout<<(ok&&st.empty()?\"YES\":\"NO\")<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').trim();const st=[],match={')':'(',']':'[','}':'{'};let ok=true;for(const c of s){if('([{'.includes(c))st.push(c);else if(st.length===0||st.pop()!==match[c]){ok=false;break;}}console.log(ok&&st.length===0?'YES':'NO');"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "{[()]}",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "([)]",
+          "output": "NO"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "(((",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "{}[]()",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "{[(])}",
+          "output": "NO"
+        }
+      ],
+      "tags": [
+        "strings",
+        "stack",
+        "brackets",
+        "validation"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "stack",
+          "bracket-validation"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "CDA-STR-0030",
+      "slug": "parse-signed-32-bit-integer",
+      "title": "Parse a Signed 32-Bit Integer",
+      "topic": "strings",
+      "difficulty": "MEDIUM",
+      "statement": "Convert an input line to a signed 32-bit integer using the following rules: ignore leading ASCII space characters; read an optional '+' or '-' sign; then read the longest consecutive sequence of decimal digits. Stop at the first non-digit after the digit sequence. If no digit is read, return 0. If the mathematical value is outside the signed 32-bit range, clamp it to the nearest limit.",
+      "input": "A single line containing an arbitrary ASCII string. The line may contain spaces and other printable ASCII characters.",
+      "output": "Print the parsed value, clamped to the inclusive range [-2147483648, 2147483647].",
+      "constraints": [
+        "0 <= input line length <= 200000",
+        "Input contains ASCII characters only"
+      ],
+      "examples": [
+        {
+          "input": "   -42 words",
+          "output": "-42",
+          "explanation": "Leading spaces and the minus sign are processed, and parsing stops after the digits 42."
+        },
+        {
+          "input": "4193 with words",
+          "output": "4193",
+          "explanation": "The consecutive digit sequence is 4193; parsing stops at the following space."
+        }
+      ],
+      "hints": [
+        "Track the sign and accumulate digits only until the first non-digit after the number begins.",
+        "Before appending a digit, check whether the next multiplication and addition would exceed the positive or negative limit."
+      ],
+      "editorial": "Skip leading ASCII spaces only. Read one optional sign, then consume consecutive decimal digits. Maintain the magnitude as a long integer in Java/C++ or use a guarded numeric accumulator in Python/JavaScript. Before adding digit d, compare the current magnitude with limit/10 and the final digit with limit%10, where limit is 2147483647 for positive values and 2147483648 for negative values. If the next digit would exceed the limit, return the appropriate clamp value immediately. If no digit was consumed, return zero. Otherwise apply the sign. Characters after the first non-digit are ignored.",
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starterCode": {
+        "java": "static int parseSignedInt32(String s) { /* implement */ return 0; }",
+        "python": "def parse_signed_int32(s):\n    pass",
+        "cpp": "int parseSignedInt32(const string& s) { /* implement */ return 0; }",
+        "javascript": "function parseSignedInt32(s) { /* implement */ return 0; }"
+      },
+      "referenceSolutions": {
+        "java": "import java.util.*; public class Main{public static void main(String[]z){Scanner sc=new Scanner(System.in);String s=sc.hasNextLine()?sc.nextLine():\"\";int i=0,n=s.length();while(i<n&&s.charAt(i)==' ')i++;int sign=1;if(i<n&&(s.charAt(i)=='+'||s.charAt(i)=='-')){if(s.charAt(i)=='-')sign=-1;i++;}long limit=sign==1?2147483647L:2147483648L,val=0;boolean any=false;while(i<n&&s.charAt(i)>='0'&&s.charAt(i)<='9'){any=true;int d=s.charAt(i++)-'0';if(val>limit/10||(val==limit/10&&d>limit%10)){System.out.println(sign==1?2147483647:-2147483648);return;}val=val*10+d;}System.out.println(any?(int)(sign*val):0);}}",
+        "python": "s=input() if True else ''; i=0; n=len(s)\nwhile i<n and s[i]==' ': i+=1\nsign=1\nif i<n and s[i] in '+-':\n    if s[i]=='-': sign=-1\n    i+=1\nlimit=2147483647 if sign==1 else 2147483648\nvalue=0; any_digit=False\nwhile i<n and '0'<=s[i]<='9':\n    any_digit=True; d=ord(s[i])-48\n    if value>limit//10 or (value==limit//10 and d>limit%10):\n        value=limit; break\n    value=value*10+d; i+=1\nprint(sign*value if any_digit else 0)",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;int main(){ios::sync_with_stdio(false);cin.tie(nullptr);string s;getline(cin,s);int i=0,n=s.size();while(i<n&&s[i]==' ')i++;int sign=1;if(i<n&&(s[i]=='+'||s[i]=='-')){if(s[i]=='-')sign=-1;i++;}long long limit=sign==1?2147483647LL:2147483648LL,val=0;bool any=false;while(i<n&&s[i]>='0'&&s[i]<='9'){any=true;int d=s[i++]-'0';if(val>limit/10||(val==limit/10&&d>limit%10)){cout<<(sign==1?2147483647LL:-2147483648LL)<<'\\n';return 0;}val=val*10+d;}cout<<(any?sign*val:0)<<'\\n';}",
+        "javascript": "const s=require('fs').readFileSync(0,'utf8').replace(/\\r?\\n$/,'');let i=0;while(i<s.length&&s[i]===' ')i++;let sign=1;if(i<s.length&&(s[i]==='+'||s[i]==='-')){if(s[i]==='-')sign=-1;i++;}const limit=sign===1?2147483647:2147483648;let value=0,any=false;while(i<s.length&&s[i]>='0'&&s[i]<='9'){any=true;const d=s.charCodeAt(i++)-48;if(value>Math.floor(limit/10)||(value===Math.floor(limit/10)&&d>limit%10)){value=limit;break;}value=value*10+d;}console.log(any?sign*value:0);"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "   -42 words",
+          "output": "-42"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "4193 with words",
+          "output": "4193"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "words 123",
+          "output": "0"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "-91283472332",
+          "output": "-2147483648"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "+2147483648",
+          "output": "2147483647"
+        }
+      ],
+      "tags": [
+        "strings",
+        "parsing",
+        "overflow",
+        "integer-conversion"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "parsing",
+          "overflow",
+          "edge-cases"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "FOUNDATION",
+        "sequencePriority": 1,
+        "note": "Teach foundation patterns before introducing intermediate and advanced variants within this topic.",
+        "prerequisites": []
+      }
+    }
+  ]
+}

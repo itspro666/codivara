@@ -78,6 +78,50 @@ Use this initial allocation as a planning baseline. The final taxonomy may be re
 
 Every problem must have one primary topic and may have multiple secondary tags. Avoid inflating the count by assigning one problem to multiple topics.
 
+
+## 3A. Foundation-first learning priority
+
+The question bank must teach each topic in a deliberate progression. Foundational questions take priority over intermediate and advanced questions during authoring, organization, and learner presentation.
+
+Use this learning sequence within every topic:
+
+1. **FOUNDATION:** Introduce the data structure or algorithm concept, terminology, operations, basic invariants, simple traversal, and direct applications. A learner should be able to solve these questions without relying on an unintroduced technique.
+2. **INTERMEDIATE:** Combine foundational concepts into standard problem-solving patterns, including common variations, constraints, and trade-offs.
+3. **ADVANCED:** Cover multi-step reasoning, optimized algorithms, less familiar data structures, proof-heavy variants, and problems that combine several patterns.
+
+### Authoring and sequencing rules
+
+- Start each topic's authoring allocation with a useful FOUNDATION set before expanding into advanced variations.
+- Continue adding foundation questions whenever a topic has gaps in prerequisite knowledge, even if intermediate or advanced ideas are already represented.
+- Order learner-facing topic pathways from FOUNDATION to INTERMEDIATE to ADVANCED. Do not place a dependent problem before the concepts required to solve it.
+- Prefer explicit prerequisite relationships between question IDs when a later question builds on an earlier one. Prerequisites must refer to real questions and must not create cycles.
+- Foundation questions should be independently useful and complete: state the concept clearly, define input/output behavior precisely, use manageable constraints, explain the key invariant, and include examples that teach the intended technique.
+- Increase difficulty through a clear progression. Do not make a question advanced solely by increasing input size or hiding an unstated trick.
+- Include foundational practice for each topic's core operations and common edge cases, then add interview-style applications and advanced variants.
+- Distinguish the learning stage from interview priority. A question may be FOUNDATION and CORE at the same time; `learningPath.stage` and `interviewFocus.tier` are separate dimensions.
+- A high interview priority must not displace prerequisite teaching. CORE interview problems should be supported by earlier foundation questions or include the necessary prerequisite concepts in the learning pathway.
+- Review existing lessons, exercises, interview prompts, implementation examples, and question drafts before creating a foundation question. Preserve useful existing content and avoid duplicating it under a new ID.
+
+### Required learning-path metadata
+
+Every new question-pack problem must include a `learningPath` object:
+
+```json
+{
+  "learningPath": {
+    "stage": "FOUNDATION | INTERMEDIATE | ADVANCED",
+    "sequencePriority": 1,
+    "prerequisites": [],
+    "note": "Short explanation of where this problem belongs in the topic progression."
+  }
+}
+```
+
+Use sequence priorities consistently: FOUNDATION = 1, INTERMEDIATE = 2, ADVANCED = 3. Prerequisites should contain stable Codivara question IDs. Do not invent prerequisite IDs or use a stage label as a substitute for actual prerequisite review.
+
+These rules apply to all 21 topics and every future authoring batch. The overall target and per-topic allocations remain unchanged; foundation-first ordering changes the content sequence, not the 1,030-question count.
+
+
 ## 4. Absolute no-duplicate requirement
 
 **A single logical problem must never be added twice.** This applies across topics, difficulty levels, imports, source platforms, branches, batches, and future agents.
@@ -210,4 +254,17 @@ Do not call the DSA Arena complete until all of the following are evidenced:
 
 ---
 
-**Agent handoff instruction:** Start by reading this file and auditing the current repository implementation and data model. Report what already exists, what is missing, and the safest next implementation slice. Do not ask the user to repeat requirements documented here.
+## 11. Future-agent execution standard
+
+Every future contributor or agent working on DSA Arena must apply the rules in this document as the implementation contract.
+
+- Continue from the current feature branch, latest progress ledger, open pull request, and existing content. Preserve previous work and commit history.
+- Before creating a problem, inspect the existing DSA lessons, exercises, interview prompts, question packs, authoring drafts, and relevant review records. Reuse suitable existing material only through the approved workflow; do not create title-only variants of existing questions.
+- Select the next topic and problem types from the approved 1,030-question allocation. Fill prerequisite gaps first and author in the order FOUNDATION → INTERMEDIATE → ADVANCED. Keep learning stage separate from interview priority.
+- Author complete, original, learner-ready drafts in the existing structured question-pack format. Include the required learning-path and interview metadata, all four language contracts, explanations, constraints, examples, hints, complexity, reference solutions, and public/hidden testcase definitions.
+- Preserve all rights, semantic duplicate, human review, authoring, and publication gates. Keep new content DRAFT / NOT_PUBLISHED until the authorized approval and publication process is completed.
+- Follow the user's current validation instruction. At present, structural validation, compilation, and testcase execution are deferred until the question-authoring target is complete. Do not imply that deferred work has passed.
+- After each meaningful authoring increment, update the progress ledger and the existing draft PR description with accurate counts, changed files, remaining gates, and current status.
+- Carry out the next safe, well-scoped implementation increment rather than stopping at a plan or asking the user to restate settled requirements. Ask only when a genuinely blocking decision cannot be resolved from the documented requirements and repository state.
+
+**Handoff:** Read this policy, the interview coverage guide, the authoring workflow, and the current progress ledger. Then continue the next foundation-first authoring increment on the existing feature branch. Do not merge the draft PR, publish content, enable the judge, modify historical migrations, or access environment files or secrets.

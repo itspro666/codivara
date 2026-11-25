@@ -1,0 +1,849 @@
+{
+  "schemaVersion": "codivara.dsa-question-pack.v1",
+  "batchId": "original-binary-search-trees-0004",
+  "title": "Codivara Original DSA Questions — Binary Search Trees Batch 004 (Advanced Structures and Cross-Tree Operations)",
+  "contentStatus": "DRAFT",
+  "publicationStatus": "NOT_PUBLISHED",
+  "rights": {
+    "status": "USER_OWNED",
+    "provenance": "Original Codivara-authored BST statements, examples, editorials, reference-code snippets and testcase definitions.",
+    "reviewRequired": true
+  },
+  "scope": {
+    "topic": "binary-search-trees",
+    "targetInPolicy": 35,
+    "existingInventoryMustBeDeduplicated": true
+  },
+  "count": {
+    "draftProblems": 8,
+    "acceptedProblems": 0,
+    "publishedProblems": 0
+  },
+  "languageTargets": [
+    "java",
+    "python",
+    "cpp",
+    "javascript"
+  ],
+  "problems": [
+    {
+      "id": "CDA-BST-0028",
+      "slug": "count-unique-bst-shapes",
+      "title": "Count Structurally Unique BSTs with Keys 1 through n",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "Count how many structurally different strict BSTs can be formed using each key from 1 through n exactly once. Trees are considered different when their left/right structure or key placement differs.",
+      "input": "One integer n.",
+      "output": "Print the count modulo 1,000,000,007.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n.",
+        "0 <= n <= 1000."
+      ],
+      "examples": [
+        {
+          "input": "3",
+          "output": "5",
+          "explanation": "There are five possible BST structures using three ordered keys."
+        },
+        {
+          "input": "1",
+          "output": "1",
+          "explanation": "Only one single-node BST exists."
+        }
+      ],
+      "hints": [
+        "Choose each possible root; the number of left and right shapes multiply independently.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Let dp[0]=1. For each node count len from 1 to n, choose root position i. There are dp[i] left-subtree shapes and dp[len-1-i] right-subtree shapes, so add their product. This is the Catalan recurrence, computed in O(n^2) time with modular arithmetic.",
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(n)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static long count(int n){long[]d=new long[n+1];d[0]=1;long m=1000000007L;for(int len=1;len<=n;len++)for(int l=0;l<len;l++)d[len]=(d[len]+d[l]*d[len-1-l])%m;return d[n];}",
+        "python": "def count(n):\n m=10**9+7;d=[0]*(n+1);d[0]=1\n for z in range(1,n+1):\n  d[z]=sum(d[l]*d[z-1-l] for l in range(z))%m\n return d[n]",
+        "cpp": "long long countBST(int n){const long long M=1000000007;vector<long long>d(n+1);d[0]=1;for(int z=1;z<=n;z++)for(int l=0;l<z;l++)d[z]=(d[z]+d[l]*d[z-1-l])%M;return d[n];}",
+        "javascript": "function countBST(n){const M=1000000007n,d=Array(n+1).fill(0n);d[0]=1n;for(let z=1;z<=n;z++)for(let l=0;l<z;l++)d[z]=(d[z]+d[l]*d[z-1-l])%M;return String(d[n])}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3",
+          "output": "5"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "1",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0",
+          "output": "1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2",
+          "output": "2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "14"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "catalan-bst-count"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "catalan-bst-count",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0029",
+      "slug": "generate-unique-bsts",
+      "title": "Generate All Structurally Unique BSTs for Keys 1 through n",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "Generate every structurally unique strict BST containing keys 1 through n exactly once. Return each tree encoded in preorder with # markers for null children. For n=0, return one encoding representing the empty tree.",
+      "input": "One integer n, with 0 <= n <= 8.",
+      "output": "Print each tree's preorder serialization on its own line, in increasing root choice and recursive left/right generation order.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n.",
+        "0 <= n <= 8 because the number of output trees grows as a Catalan number."
+      ],
+      "examples": [
+        {
+          "input": "1",
+          "output": "1 # #",
+          "explanation": "There is one single-node tree."
+        },
+        {
+          "input": "2",
+          "output": "1 # 2 # #\n2 1 # # #",
+          "explanation": "The two possible roots are 1 and 2."
+        }
+      ],
+      "hints": [
+        "For every candidate root, combine every left-range tree with every right-range tree.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Recursively generate encodings for a key interval. For each possible root key, generate every left subtree and every right subtree. Combine each pair as root token + left encoding + right encoding. The base case for an empty interval is the single token '#'. The output size is Catalan(n), so n is deliberately small.",
+      "complexity": {
+        "time": "O(Cn * n) output-sensitive",
+        "space": "O(Cn * n) output storage"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static List<String> gen(int l,int r){List<String>o=new ArrayList<>();if(l>r){o.add(\"#\");return o;}for(int x=l;x<=r;x++)for(String a:gen(l,x-1))for(String b:gen(x+1,r))o.add(x+\" \"+a+\" \"+b);return o;}",
+        "python": "def gen(l,r):\n if l>r:return ['#']\n out=[]\n for x in range(l,r+1):\n  for a in gen(l,x-1):\n   for b in gen(x+1,r):out.append(f'{x} {a} {b}')\n return out",
+        "cpp": "vector<string> gen(int l,int r){if(l>r)return {\"#\"};vector<string>o;for(int x=l;x<=r;x++)for(auto a:gen(l,x-1))for(auto b:gen(x+1,r))o.push_back(to_string(x)+\" \"+a+\" \"+b);return o;}",
+        "javascript": "function gen(l,r){if(l>r)return ['#'];let o=[];for(let x=l;x<=r;x++)for(let a of gen(l,x-1))for(let b of gen(x+1,r))o.push(`${x} ${a} ${b}`);return o}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "1",
+          "output": "1 # #"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2",
+          "output": "1 # 2 # #\n2 1 # # #"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0",
+          "output": "#"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3",
+          "output": "1 # 2 # 3 # #\n1 # 3 2 # # #\n2 1 # # 3 # #\n3 1 # 2 # # #\n3 2 1 # # # #"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "4",
+          "output": "1 # 2 # 3 # 4 # #\n1 # 2 # 4 3 # # #\n1 # 3 2 # # 4 # #\n1 # 4 2 # 3 # # #\n1 # 4 3 2 # # # #\n2 1 # # 3 # 4 # #\n2 1 # # 4 3 # # #\n3 1 # 2 # # 4 # #\n3 2 1 # # 4 # #\n4 1 # 2 # 3 # # #\n4 1 # 3 2 # # # #\n4 2 1 # # 3 # # #\n4 3 1 # 2 # # # #\n4 3 2 1 # # # # #"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "generate-unique-bsts"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "generate-unique-bsts",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0030",
+      "slug": "split-bst-by-key",
+      "title": "Split a BST into Keys at Most x and Keys Greater Than x",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Split a strict BST into two BSTs: the first contains all keys <= x and the second contains all keys > x. Preserve the relative structure of nodes within each result.",
+      "input": "First line n and pivot x. Second line n distinct keys in insertion order.",
+      "output": "Print two lines: inorder traversal of the <= x tree, then inorder traversal of the > x tree. Either line may be empty.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n."
+      ],
+      "examples": [
+        {
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "1 3 4 6\n8 10 14",
+          "explanation": "Keys are partitioned by the pivot while retaining BST ordering."
+        },
+        {
+          "input": "5 0\n8 3 10 1 6",
+          "output": "\n1 3 6 8 10",
+          "explanation": "All stored keys are greater than zero."
+        }
+      ],
+      "hints": [
+        "When the root belongs to the first tree, split its right subtree; otherwise split its left subtree.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "If root is null, both results are null. If root.key <= x, recursively split root.right; attach the returned <= part as root.right and return (root, greaterPart). If root.key > x, split root.left; attach the returned greater part as root.left and return (lessOrEqualPart, root). Each node is processed once.",
+      "complexity": {
+        "time": "O(h)",
+        "space": "O(h) recursive"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node[] split(Node n,int x){if(n==null)return new Node[]{null,null};if(n.key<=x){Node[]p=split(n.right,x);n.right=p[0];return new Node[]{n,p[1]};}Node[]p=split(n.left,x);n.left=p[1];return new Node[]{p[0],n};}",
+        "python": "def split(n,x):\n if n is None:return None,None\n if n.key<=x:\n  a,b=split(n.right,x);n.right=a;return n,b\n a,b=split(n.left,x);n.left=b;return a,n",
+        "cpp": "pair<Node*,Node*> split(Node*n,int x){if(!n)return {nullptr,nullptr};if(n->key<=x){auto p=split(n->right,x);n->right=p.first;return {n,p.second};}auto p=split(n->left,x);n->left=p.second;return {p.first,n};}",
+        "javascript": "function split(n,x){if(!n)return [null,null];if(n.key<=x){let [a,b]=split(n.right,x);n.right=a;return [n,b]}let [a,b]=split(n.left,x);n.left=b;return [a,n]}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 6\n8 3 10 1 6 14 4",
+          "output": "1 3 4 6\n8 10 14"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 0\n8 3 10 1 6",
+          "output": "\n1 3 6 8 10"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 4\n",
+          "output": "\n\n"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2\n2 1 3",
+          "output": "1 2\n3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 9\n2 1 3",
+          "output": "1 2 3\n"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-split"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-split",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0031",
+      "slug": "join-two-disjoint-range-bsts",
+      "title": "Join Two BSTs with Disjoint Key Ranges",
+      "topic": "binary-search-trees",
+      "difficulty": "HARD",
+      "statement": "Given two strict BSTs A and B where every key in A is smaller than every key in B, join them into one strict BST without changing any stored key.",
+      "input": "First line nA and nB. Next line contains nA keys for A, followed by a line with nB keys for B; each list is in insertion order.",
+      "output": "Print the joined tree's preorder traversal.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n.",
+        "Precondition: every key in A is strictly smaller than every key in B."
+      ],
+      "examples": [
+        {
+          "input": "3 3\n2 1 3\n5 4 6",
+          "output": "2 1 3 5 4 6",
+          "explanation": "The maximum node in A becomes the attachment point for B."
+        },
+        {
+          "input": "0 3\n\n8 7 9",
+          "output": "8 7 9",
+          "explanation": "An empty first tree returns the second tree."
+        }
+      ],
+      "hints": [
+        "Attach B at the rightmost node of A, since all B keys are greater than every key in A.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "If A is empty, return B; if B is empty, return A. Otherwise follow A's right pointers to its maximum node and attach B as that node's right child. A recursive implementation performs the attachment while unwinding; the ordering precondition guarantees validity.",
+      "complexity": {
+        "time": "O(hA)",
+        "space": "O(hA) recursive or O(1) iterative"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static Node join(Node a,Node b){if(a==null)return b;if(b==null)return a;Node n=a;while(n.right!=null)n=n.right;n.right=b;return a;}",
+        "python": "def join(a,b):\n if a is None:return b\n if b is None:return a\n n=a\n while n.right:n=n.right\n n.right=b;return a",
+        "cpp": "Node* join(Node*a,Node*b){if(!a)return b;if(!b)return a;Node*n=a;while(n->right)n=n->right;n->right=b;return a;}",
+        "javascript": "function join(a,b){if(!a)return b;if(!b)return a;let n=a;while(n.right)n=n.right;n.right=b;return a}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3\n2 1 3\n5 4 6",
+          "output": "2 1 3 5 4 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "0 3\n\n8 7 9",
+          "output": "8 7 9"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0\n\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1\n1\n2",
+          "output": "1 2"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2\n1 2\n3 4",
+          "output": "1 2 3 4"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-join"
+      ],
+      "interviewFocus": {
+        "tier": "ADVANCED",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-join",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "ADVANCED",
+        "sequencePriority": 3,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0032",
+      "slug": "merge-two-bsts-sorted-output",
+      "title": "Merge the Keys of Two BSTs into One Sorted Sequence",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Return all keys from two strict BSTs in ascending order. A key present in both trees appears twice because the two node collections are merged as a multiset.",
+      "input": "Read two BSTs consecutively. Each is given by n followed by n distinct keys in insertion order.",
+      "output": "Print all keys in nondecreasing order, separated by spaces.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n."
+      ],
+      "examples": [
+        {
+          "input": "3\n8 3 10\n3\n6 1 9",
+          "output": "1 3 6 8 9 10",
+          "explanation": "The two inorder sequences are merged like merge sort."
+        },
+        {
+          "input": "2\n2 1\n2\n2 3",
+          "output": "1 2 2 3",
+          "explanation": "The value 2 occurs once in each input tree and is retained twice."
+        }
+      ],
+      "hints": [
+        "Generate each tree's inorder sequence, then merge the two already sorted sequences.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Inorder traversal of each strict BST yields a sorted sequence. Merge the two sequences with two indices, taking the smaller current key; when equal, emit both occurrences. Every key is output exactly once per input node.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static void in(Node n,List<Integer>a){if(n==null)return;in(n.left,a);a.add(n.key);in(n.right,a);}static List<Integer> solve(Node a,Node b){List<Integer>x=new ArrayList<>(),y=new ArrayList<>(),o=new ArrayList<>();in(a,x);in(b,y);int i=0,j=0;while(i<x.size()||j<y.size()){if(j==y.size()||i<x.size()&&x.get(i)<=y.get(j))o.add(x.get(i++));else o.add(y.get(j++));}return o;}",
+        "python": "def solve(a,b):\n def vals(n):return [] if n is None else vals(n.left)+[n.key]+vals(n.right)\n x=vals(a);y=vals(b);i=j=0;o=[]\n while i<len(x) or j<len(y):\n  if j==len(y) or i<len(x) and x[i]<=y[j]:o.append(x[i]);i+=1\n  else:o.append(y[j]);j+=1\n return o",
+        "cpp": "vector<int> solve(Node*a,Node*b){vector<int>x,y,o;function<void(Node*,vector<int>&)>f=[&](Node*n,vector<int>&v){if(n){f(n->left,v);v.push_back(n->key);f(n->right,v);}};f(a,x);f(b,y);int i=0,j=0;while(i<x.size()||j<y.size())if(j==y.size()||i<x.size()&&x[i]<=y[j])o.push_back(x[i++]);else o.push_back(y[j++]);return o;}",
+        "javascript": "function solve(a,b){function vals(n,o=[]){if(n){vals(n.left,o);o.push(n.key);vals(n.right,o)}return o}let x=vals(a),y=vals(b),i=0,j=0,o=[];while(i<x.length||j<y.length){if(j===y.length||i<x.length&&x[i]<=y[j])o.push(x[i++]);else o.push(y[j++])}return o}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3\n8 3 10\n3\n6 1 9",
+          "output": "1 3 6 8 9 10"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "2\n2 1\n2\n2 3",
+          "output": "1 2 2 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n5\n0\n",
+          "output": "5"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n1 2\n2\n1 3",
+          "output": "1 1 2 3"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-merge-sorted"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-merge-sorted",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0033",
+      "slug": "cross-tree-pair-with-target-sum",
+      "title": "Find a Target-Sum Pair Across Two BSTs",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Determine whether one key from BST A and one key from BST B sum to target T. The selected nodes must come from different trees; the two key values may be equal.",
+      "input": "First line nA and nB and target T. Then the insertion-order keys for A and B on separate lines.",
+      "output": "Print YES if a cross-tree pair exists; otherwise print NO.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n."
+      ],
+      "examples": [
+        {
+          "input": "3 3 15\n5 3 7\n10 8 12",
+          "output": "YES",
+          "explanation": "Key 5 from A and key 10 from B sum to 15."
+        },
+        {
+          "input": "3 2 100\n5 3 7\n10 8",
+          "output": "NO",
+          "explanation": "No cross-tree pair reaches 100."
+        }
+      ],
+      "hints": [
+        "Use an ascending iterator over one BST and a descending iterator over the other, or merge sorted traversals with opposing pointers.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Obtain the inorder sorted sequences for A and B. Keep i at the smallest key in A and j at the largest key in B. If their sum equals T, succeed; if it is too small, advance i; if too large, decrease j. Since the trees are separate, equal values across them are allowed.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m) materialized"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static void in(Node n,List<Integer>a){if(n==null)return;in(n.left,a);a.add(n.key);in(n.right,a);}static boolean solve(Node a,Node b,int t){List<Integer>x=new ArrayList<>(),y=new ArrayList<>();in(a,x);in(b,y);int i=0,j=y.size()-1;while(i<x.size()&&j>=0){long s=(long)x.get(i)+y.get(j);if(s==t)return true;if(s<t)i++;else j--;}return false;}",
+        "python": "def solve(a,b,t):\n def vals(n):return [] if n is None else vals(n.left)+[n.key]+vals(n.right)\n x=vals(a);y=vals(b);i=0;j=len(y)-1\n while i<len(x) and j>=0:\n  s=x[i]+y[j]\n  if s==t:return True\n  if s<t:i+=1\n  else:j-=1\n return False",
+        "cpp": "bool solve(Node*a,Node*b,int t){vector<int>x,y;function<void(Node*,vector<int>&)>f=[&](Node*n,vector<int>&v){if(n){f(n->left,v);v.push_back(n->key);f(n->right,v);}};f(a,x);f(b,y);int i=0,j=(int)y.size()-1;while(i<x.size()&&j>=0){long long s=(long long)x[i]+y[j];if(s==t)return true;if(s<t)i++;else j--;}return false;}",
+        "javascript": "function solve(a,b,t){function v(n,o=[]){if(n){v(n.left,o);o.push(n.key);v(n.right,o)}return o}let x=v(a),y=v(b),i=0,j=y.length-1;while(i<x.length&&j>=0){let s=x[i]+y[j];if(s===t)return true;if(s<t)i++;else j--}return false}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "3 3 15\n5 3 7\n10 8 12",
+          "output": "YES"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3 2 100\n5 3 7\n10 8",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0 0 0\n\n",
+          "output": "NO"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 10\n5\n5",
+          "output": "YES"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2 2 7\n1 2\n4 5",
+          "output": "YES"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-cross-tree-sum"
+      ],
+      "interviewFocus": {
+        "tier": "CORE",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-cross-tree-sum",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0034",
+      "slug": "k-closest-keys-in-bst",
+      "title": "Find the K Keys Closest to a Target in a BST",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Return the k stored keys closest to real target x, ordered by increasing absolute distance from x. If two keys are equally distant, the smaller key comes first. The tree contains at least k keys.",
+      "input": "First line n, k and real target x. Second line n distinct keys in insertion order.",
+      "output": "Print exactly k keys in closest-first order.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n."
+      ],
+      "examples": [
+        {
+          "input": "7 3 7\n8 3 10 1 6 14 4",
+          "output": "6 8 4",
+          "explanation": "Keys 6 and 8 tie at distance one; 6 wins the tie. The next closest is 4."
+        },
+        {
+          "input": "5 3 5\n8 3 10 4 6",
+          "output": "4 6 3",
+          "explanation": "Keys 4 and 6 are equally close to 5, so the smaller key is listed first; 3 is next."
+        }
+      ],
+      "hints": [
+        "Maintain one stack for predecessors <= x and another for successors > x.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Initialize a predecessor stack with the path of nodes <=x and a successor stack with the path of nodes >x. Each stack exposes its nearest candidate. Pop the closer candidate; on equal distance choose the predecessor, which is smaller. After popping a predecessor, push the right spine of its left subtree; after popping a successor, push the left spine of its right subtree. Repeat k times.",
+      "complexity": {
+        "time": "O(h+k)",
+        "space": "O(h)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static void predInit(Deque<Node>s,Node n,double x){while(n!=null){if(n.key<=x){s.push(n);n=n.right;}else n=n.left;}}static void succInit(Deque<Node>s,Node n,double x){while(n!=null){if(n.key>x){s.push(n);n=n.left;}else n=n.right;}}static void addRight(Deque<Node>s,Node n){while(n!=null){s.push(n);n=n.right;}}static void addLeft(Deque<Node>s,Node n){while(n!=null){s.push(n);n=n.left;}}static List<Integer> solve(Node r,int k,double x){Deque<Node>a=new ArrayDeque<>(),b=new ArrayDeque<>();predInit(a,r,x);succInit(b,r,x);List<Integer>o=new ArrayList<>();while(o.size()<k){if(b.isEmpty()||!a.isEmpty()&&Math.abs(a.peek().key-x)<=Math.abs(b.peek().key-x)){Node n=a.pop();o.add(n.key);addRight(a,n.left);}else{Node n=b.pop();o.add(n.key);addLeft(b,n.right);}}return o;}",
+        "python": "def solve(r,k,x):\n a=[];b=[];n=r\n while n:\n  if n.key<=x:a.append(n);n=n.right\n  else:n=n.left\n n=r\n while n:\n  if n.key>x:b.append(n);n=n.left\n  else:n=n.right\n out=[]\n for _ in range(k):\n  if not b or a and abs(a[-1].key-x)<=abs(b[-1].key-x):\n   n=a.pop();out.append(n.key);n=n.left\n   while n:a.append(n);n=n.right\n  else:\n   n=b.pop();out.append(n.key);n=n.right\n   while n:b.append(n);n=n.left\n return out",
+        "cpp": "vector<int> solve(Node*r,int k,double x){stack<Node*>a,b;auto pi=[&](Node*n){while(n)if(n->key<=x)a.push(n),n=n->right;else n=n->left;};auto si=[&](Node*n){while(n)if(n->key>x)b.push(n),n=n->left;else n=n->right;};pi(r);si(r);vector<int>o;while(o.size()<k){if(b.empty()||!a.empty()&&abs(a.top()->key-x)<=abs(b.top()->key-x)){Node*n=a.top();a.pop();o.push_back(n->key);for(n=n->left;n;n=n->right)a.push(n);}else{Node*n=b.top();b.pop();o.push_back(n->key);for(n=n->right;n;n=n->left)b.push(n);}}return o;}",
+        "javascript": "function solve(r,k,x){let a=[],b=[];for(let n=r;n;){if(n.key<=x){a.push(n);n=n.right}else n=n.left}for(let n=r;n;){if(n.key>x){b.push(n);n=n.left}else n=n.right}let o=[];while(o.length<k){if(!b.length||a.length&&Math.abs(a.at(-1).key-x)<=Math.abs(b.at(-1).key-x)){let n=a.pop();o.push(n.key);for(n=n.left;n;n=n.right)a.push(n)}else{let n=b.pop();o.push(n.key);for(n=n.right;n;n=n.left)b.push(n)}}return o}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "7 3 7\n8 3 10 1 6 14 4",
+          "output": "6 8 4"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "5 3 5\n8 3 10 4 6",
+          "output": "4 6 3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1 1 3\n3",
+          "output": "3"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 2 2\n1 2 3",
+          "output": "2 1"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "3 3 10\n1 2 3",
+          "output": "3 2 1"
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-k-closest"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-k-closest",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    },
+    {
+      "id": "CDA-BST-0035",
+      "slug": "intersection-of-two-bsts",
+      "title": "Find the Common Keys of Two BSTs",
+      "topic": "binary-search-trees",
+      "difficulty": "MEDIUM",
+      "statement": "Return the sorted set of keys present in both strict BSTs. Each tree has distinct keys, so every common key appears once in the output.",
+      "input": "Read two BSTs consecutively; each is given by n followed by n distinct keys in insertion order.",
+      "output": "Print the common keys in ascending order, separated by spaces; print an empty line if there are none.",
+      "constraints": [
+        "BST inputs contain at most 100000 distinct signed 32-bit integer keys unless a smaller limit is stated.",
+        "The BSTs are strict; each input tree contains no duplicate key.",
+        "For unique-BST generation, 0 <= n <= 8; for closest-k, 1 <= k <= n."
+      ],
+      "examples": [
+        {
+          "input": "5\n8 3 10 1 6\n4\n6 1 9 3",
+          "output": "1 3 6",
+          "explanation": "The shared values are found by merging the two inorder sequences."
+        },
+        {
+          "input": "3\n1 2 3\n2\n4 5",
+          "output": "",
+          "explanation": "The two trees have no key in common."
+        }
+      ],
+      "hints": [
+        "Generate both sorted inorder sequences and advance the side with the smaller current key.",
+        "Take advantage of inorder ordering, but distinguish operations that combine two independent trees from operations on one tree."
+      ],
+      "editorial": "Create each tree's sorted inorder sequence. Use two pointers. When the keys are equal, emit the key and advance both pointers. Otherwise advance the pointer holding the smaller key. This returns the sorted intersection in O(n+m) time.",
+      "complexity": {
+        "time": "O(n+m)",
+        "space": "O(n+m)"
+      },
+      "starterCode": {
+        "java": "class Node { int key; Node left, right; Node(int k){key=k;} } // static Object solve(...)",
+        "python": "class Node: key, left, right  # def solve(...)",
+        "cpp": "struct Node { int key; Node *left, *right; }; // solve(...)",
+        "javascript": "// Node shape: { key, left, right }; function solve(...)"
+      },
+      "referenceSolutions": {
+        "java": "static void in(Node n,List<Integer>a){if(n==null)return;in(n.left,a);a.add(n.key);in(n.right,a);}static List<Integer> solve(Node a,Node b){List<Integer>x=new ArrayList<>(),y=new ArrayList<>(),o=new ArrayList<>();in(a,x);in(b,y);int i=0,j=0;while(i<x.size()&&j<y.size()){if(x.get(i).equals(y.get(j))){o.add(x.get(i));i++;j++;}else if(x.get(i)<y.get(j))i++;else j++;}return o;}",
+        "python": "def solve(a,b):\n def vals(n):return [] if n is None else vals(n.left)+[n.key]+vals(n.right)\n x=vals(a);y=vals(b);i=j=0;o=[]\n while i<len(x) and j<len(y):\n  if x[i]==y[j]:o.append(x[i]);i+=1;j+=1\n  elif x[i]<y[j]:i+=1\n  else:j+=1\n return o",
+        "cpp": "vector<int> solve(Node*a,Node*b){vector<int>x,y,o;function<void(Node*,vector<int>&)>f=[&](Node*n,vector<int>&v){if(n){f(n->left,v);v.push_back(n->key);f(n->right,v);}};f(a,x);f(b,y);int i=0,j=0;while(i<x.size()&&j<y.size())if(x[i]==y[j])o.push_back(x[i]),i++,j++;else if(x[i]<y[j])i++;else j++;return o;}",
+        "javascript": "function solve(a,b){function vals(n,o=[]){if(n){vals(n.left,o);o.push(n.key);vals(n.right,o)}return o}let x=vals(a),y=vals(b),i=0,j=0,o=[];while(i<x.length&&j<y.length){if(x[i]===y[j]){o.push(x[i]);i++;j++}else if(x[i]<y[j])i++;else j++}return o}"
+      },
+      "tests": [
+        {
+          "kind": "PUBLIC",
+          "input": "5\n8 3 10 1 6\n4\n6 1 9 3",
+          "output": "1 3 6"
+        },
+        {
+          "kind": "PUBLIC",
+          "input": "3\n1 2 3\n2\n4 5",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "0\n0\n",
+          "output": ""
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "1\n4\n1\n4",
+          "output": "4"
+        },
+        {
+          "kind": "HIDDEN",
+          "input": "2\n1 2\n2\n3 4",
+          "output": ""
+        }
+      ],
+      "tags": [
+        "binary-search-tree",
+        "bst-intersection"
+      ],
+      "interviewFocus": {
+        "tier": "COMMON",
+        "candidateBand": [
+          "INTERNSHIP",
+          "NEW_GRADUATE",
+          "EARLY_CAREER_SDE"
+        ],
+        "rounds": [
+          "ONLINE_ASSESSMENT",
+          "CODING_INTERVIEW"
+        ],
+        "skills": [
+          "bst-intersection",
+          "bst-ordering-invariant"
+        ],
+        "classificationNote": "General interview-preparation priority; not a claim that this exact question is asked by every company."
+      },
+      "learningPath": {
+        "stage": "INTERMEDIATE",
+        "sequencePriority": 2,
+        "prerequisites": [],
+        "note": "Completes the BST curriculum with split/join, Catalan structures, ordered iterators, and cross-tree set operations."
+      }
+    }
+  ]
+}
