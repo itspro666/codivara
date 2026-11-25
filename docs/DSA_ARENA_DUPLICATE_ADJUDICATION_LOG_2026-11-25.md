@@ -1290,3 +1290,16 @@ Inspected all 20 Advanced Algorithms candidates CDA-ADV-0001 through CDA-ADV-002
 All 20 Advanced Algorithms candidate titles and generic templates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 20 records lack finalized input/output contracts, examples, and executable solutions. The strongest title-level overlaps are ADV-0005/TRIE-0014 and ADV-0006/TRIE-0015; legacy pattern-search comparison and ADV-0010's dynamic sparse-table inconsistency require follow-up. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: final documentation/status reconciliation for this audit session. Preserve all blocked candidates until their contracts and legacy exercise comparisons are completed; do not run deferred validators.
+
+
+## Session continuation — Trie legacy comparison prepared (2026-11-25)
+
+The immediate authoring workstream has been narrowed to Tries. Legacy source inspection was completed for:
+
+- `content/dsa/lessons/tries.md` (blob SHA `8d114faca7ef77a4563a79493811b32ef2df5ad6`): insertion, exact search, prefix search, terminal markers, deletion/pruning, child maps, fixed alphabet, shared-prefix behavior, and Unicode caveats.
+- `content/dsa/exercises/tries-1.md` (blob SHA `318896562cbeb632bf12b32952e64f5bbecb1e3c`): dictionary prefix lookup with YES/NO output.
+- `content/dsa/exercises/tries-2.md` (blob SHA `183c4e722fe985bcc0669719b9e86eadc301909b`): INSERT, exact SEARCH, and PREFIX operation dictionary; directly overlaps TRIE-0001's current scope.
+- `content/dsa/interviews/tries.md` (blob SHA `13483f599de48c6036163d5c7ac04d366b0bc9ef`): Trie-vs-hash-set prefix-query discussion.
+- `content/dsa/implementations/python/trie_prefix_search.py` (blob SHA `83e311aa515e442f4e3953aee12a2bded3c67aa8`): basic insert/search/starts_with implementation.
+
+Candidate overlap blockers already identified: TRIE-0001 vs existing tries-2 exercise; TRIE-0006 vs tries-1 prefix lookup unless its contract is distinctly word enumeration; TRIE-0010 vs STR-0013 longest common prefix; TRIE-0016 vs BIT-0020 maximum-XOR pair; TRIE-0018 vs BIT-0026 dynamic maximum-XOR queries; TRIE-0020 vs BIT-0025 minimum-XOR spanning tree. No candidate JSON was edited in this session. Next agent must fetch the current two Trie packs and inspect exact titles/schema before authoring. See `docs/DSA_ARENA_NEXT_AGENT_HANDOFF_2026-11-25.md` for the full execution checklist and safeguards.
