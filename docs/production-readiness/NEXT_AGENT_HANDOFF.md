@@ -3,7 +3,7 @@
 **Updated:** 2026-11-26  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest recorded head:** `3487ce3eaec40b3efd3586c66fc09586f79bfe1a`  
+**Latest implementation commit at review:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -23,30 +23,30 @@
    - `docs/production-readiness/CHANGELOG.md`
 3. Confirm current PRs, branch heads, branch protection and latest workflow results before relying on this dated handoff.
 4. Work only on `production/readiness-hardening` or a clearly named child branch. Never push to `main`.
-5. Choose the highest-priority independent task that can be completed and verified in this session. Avoid a narrow multi-day polish loop; move across backend, frontend, database, CI and operational gaps where practical.
+5. Choose the highest-priority independent task that can be completed and verified in this session. Avoid a narrow multi-day polish loop; make bounded progress across backend, frontend, database, CI and operational gaps where practical.
 
-## First engineering task — diagnose CI evidence gap
+## First task: recover hosted CI execution, then verify auth fix
 
-Latest recorded candidate CI run:
-- Workflow: Codivara CI run #1153, ID `45683905100`
-- Head: `3487ce3eaec40b3efd3586c66fc09586f79bfe1a`
-- Four jobs failed; Docker integration was skipped.
-- Job metadata returned empty step lists; job log downloads returned BlobNotFound.
-- Supply-chain run #957, ID `45683905087`, also failed on the same head; its logs have not been diagnosed.
+Latest candidate runs:
+- Codivara CI run #1158, ID `45684223164`, head `492f9cb8f9053be18efeed7aebd7f67839580145`.
+- Supply-chain run #962, ID `45684223145`, same head.
+- CI run #1158 had four failed jobs and one skipped integration job. All failed jobs had blank runner names, empty step arrays, and completed in about two seconds. Job-log downloads returned BlobNotFound.
+- Supply-chain run #962 also had no runner name/steps; no scan actually ran.
 
-Do not assume source failure, runner outage or workflow bug from these facts alone. Open the exact run in GitHub Actions UI or query it again. If logs are permanently unavailable, produce one fresh run from the candidate after a meaningful change, inspect the run's jobs/steps/logs, and record the exact first failing step. Do not rerun unrelated green jobs.
+This points to a hosted runner allocation/startup or GitHub account/service issue, but the exact cause is not established. Inspect repository Actions settings, account/billing/runner availability and GitHub's current Actions status. Do not change CI security policy or weaken required jobs to hide this. When runners are available, run the affected checks and inspect real step logs.
 
-## First code-audit targets
+A small backend hardening change is already on this branch:
+- `AuthService.login` now rejects passwords over BCrypt's 72 UTF-8 byte limit before user lookup, matching registration behavior and preventing BCrypt's silent input truncation.
+- `AuthServiceTest` adds tests for rejecting over-limit multibyte login input and accepting the exact 72-byte boundary.
+- These tests are **not yet verified** because hosted jobs did not start. Run the focused test and then the backend suite once an executable runner is available.
 
-The static source inspection identified these concrete review targets:
+## Next code-audit targets
 
-1. `backend/src/main/java/com/backendatlas/content/LearningContentController.java` and `LearningContentService.java`: the security matcher permits `/api/learning-content/**` anonymously. Prove at repository/service level that only approved published records are returned and DRAFT/IN_REVIEW data cannot leak.
-2. `backend/src/main/java/com/backendatlas/auth/AuthService.java` and auth DTOs: registration creates a user and issues a JWT immediately; review validation, password policy, abuse/rate limiting and generic error behavior. Do not add email verification or change auth UX without checking existing product contract.
-3. `backend/src/main/java/com/backendatlas/security/JwtService.java`, `JwtAuthenticationFilter.java`, `frontend/src/lib/api.ts` and `AuthContext.tsx`: verify token expiry, invalid-token handling, account disable/revocation behavior, and localStorage/Bearer threat controls. Do not casually redesign cookies/CSRF.
+1. `LearningContentController.java` and `LearningContentService.java`: anonymous content endpoints use server-side `PUBLISHED` filters in inspected queries. Add/retain integration tests proving DRAFT/IN_REVIEW records are never returned through any public list, detail or related-content path.
+2. `AuthService.java` and auth DTOs: registration creates a user and issues a JWT immediately. Review validation, abuse/rate limiting and generic error behavior. Do not add email verification or change auth UX without checking the existing product contract.
+3. `JwtService.java`, `JwtAuthenticationFilter.java`, `frontend/src/lib/api.ts` and `AuthContext.tsx`: verify token expiry, invalid-token handling, account disable/revocation behavior and localStorage/Bearer threat controls. Do not casually redesign cookies/CSRF.
 4. Critical learner journey mapping: `App.tsx` route → frontend API client → controller → service → repository → migration → tests. Prioritize login/dashboard/catalogue/content/practice/quiz/progress/bookmarks/admin.
 5. Production Compose, actuator access and logs: verify required settings fail closed, public ports are restricted, health is meaningful, and logs redact credentials/tokens/OTP/source/hidden-test material.
-
-Then proceed with the bounded priorities in `MASTER_PLAN.md`.
 
 ## Project status at handoff
 
@@ -60,7 +60,7 @@ Then proceed with the bounded priorities in `MASTER_PLAN.md`.
 - Backup restore, actual production DNS/TLS/firewall verification and actionable operational alerting evidence remain outstanding.
 - GitHub API showed `main` unprotected at this snapshot. Do not change repository settings without explicit authorization.
 - DSA question authoring is PAUSED. Do not create or validate new DSA problem content until the user explicitly resumes it.
-- PRs #1, #2 and #3 were open/draft/unmerged in the snapshot. Recheck current state; do not merge without approval.
+- PRs #1, #2 and #3 were open/draft/unmerged in the earlier snapshot. Recheck current state; do not merge without approval.
 
 ## Hard safety rules
 
@@ -78,19 +78,21 @@ Then proceed with the bounded priorities in `MASTER_PLAN.md`.
 Use repository-defined scripts/workflows first. Typical safe local checks, after inspecting their scripts and required services:
 
 ```bash
-# Frontend
+# Backend focused regression and full suite
+cd backend
+mvn --batch-mode --no-transfer-progress -Dtest=AuthServiceTest test
+mvn --batch-mode --no-transfer-progress verify
+
+# Frontend (from frontend directory)
 npm ci
 npm run typecheck
 npm run build
 
-# Backend
-mvn --batch-mode --no-transfer-progress verify
-
-# Docker Compose static validation (without inspecting any .env file)
+# Production Compose static validation (without inspecting any .env file)
 docker compose -f docker-compose.yml -f docker-compose.production.yml config --quiet
 ```
 
-Check the actual scripts and working directories before running commands. Do not blindly run every command. Do not print environment variables or .env contents. Do not use real user data for destructive or migration experiments. Use isolated disposable test databases/volumes only.
+Check actual scripts and working directories before running commands. Do not blindly run every command. Do not print environment variables or .env contents. Do not use real user data for destructive or migration experiments. Use isolated disposable test databases/volumes only.
 
 ## End-of-session requirements
 
