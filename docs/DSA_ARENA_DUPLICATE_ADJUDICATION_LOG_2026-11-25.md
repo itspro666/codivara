@@ -1303,3 +1303,40 @@ The immediate authoring workstream has been narrowed to Tries. Legacy source ins
 - `content/dsa/implementations/python/trie_prefix_search.py` (blob SHA `83e311aa515e442f4e3953aee12a2bded3c67aa8`): basic insert/search/starts_with implementation.
 
 Candidate overlap blockers already identified: TRIE-0001 vs existing tries-2 exercise; TRIE-0006 vs tries-1 prefix lookup unless its contract is distinctly word enumeration; TRIE-0010 vs STR-0013 longest common prefix; TRIE-0016 vs BIT-0020 maximum-XOR pair; TRIE-0018 vs BIT-0026 dynamic maximum-XOR queries; TRIE-0020 vs BIT-0025 minimum-XOR spanning tree. No candidate JSON was edited in this session. Next agent must fetch the current two Trie packs and inspect exact titles/schema before authoring. See `docs/DSA_ARENA_NEXT_AGENT_HANDOFF_2026-11-25.md` for the full execution checklist and safeguards.
+
+## Trie continuation — candidate dispositions and first authored contract (2026-11-26)
+
+### Candidate-by-candidate disposition (title/legacy comparison; not a claim that every placeholder has passed semantic adjudication)
+
+| Candidate | Current disposition | Reason / next gate |
+|---|---|---|
+| CDA-TRIE-0001 | BLOCKED — legacy overlap | Existing tries-2.md covers INSERT, exact SEARCH and PREFIX. Requires materially different scope or owner disposition. |
+| CDA-TRIE-0002 | NEEDS CONTRACT / COMPARE | Complete-word terminal markers and shared-prefix metadata are core Trie concepts already taught; retain only with a distinct output objective. |
+| CDA-TRIE-0003 | DISTINCT CONTRACT AUTHORED — DRAFT | Multiset multiplicity, remove-one semantics, exact multiplicity, prefix occurrence counts and safe pruning extend beyond the legacy basic exercise. Rights/editorial/technical review remains pending. |
+| CDA-TRIE-0004 | RELATED / BLOCKED | Per-node prefix counts may collapse into metadata required by TRIE-0002/0003; define a separate query/output objective. |
+| CDA-TRIE-0005 | CANDIDATE FOR AUTHORING | Longest buildable word from a supplied dictionary can be a distinct static selection task; finalize prefix-closure, ties, duplicates and empty-result rules, then compare String candidates. |
+| CDA-TRIE-0006 | CONDITIONAL DISTINCT | Existing tries-1.md returns YES/NO for prefix existence. Retain only as deterministic enumeration with specified order, multiplicity and output bound. |
+| CDA-TRIE-0007 | NEEDS CONTRACT / CROSS-CHECK | Top-K frequent words under a prefix needs frequency, tie-break and duplicate-entry semantics; compare Hashing/Heap tasks. |
+| CDA-TRIE-0008 | BLOCKED — pattern overlap | Compare with existing String wildcard/pattern-matching candidates; define wildcard alphabet, escaping and exact-match semantics. |
+| CDA-TRIE-0009 | BLOCKED — edit-distance overlap | One-edit dictionary lookup may overlap String edit-distance tasks; define permitted edit operations and multiplicity. |
+| CDA-TRIE-0010 | LIKELY DUPLICATE | Longest common prefix overlaps STR-0013; do not author unchanged. |
+| CDA-TRIE-0011 | RELATED TECHNIQUE TASK | Radix compression needs a measurable operation/output contract, not merely a data-structure implementation prompt. |
+| CDA-TRIE-0012 | RELATED TO 0011 | Edge splitting is a radix insertion operation; separate only with a materially different objective/API. |
+| CDA-TRIE-0013 | RELATED TO 0006 | Whole-dictionary lexicographic enumeration overlaps prefix enumeration mechanics; distinguish scope/output. |
+| CDA-TRIE-0014 | LIKELY DUPLICATE | Distinct-substring count overlaps ADV-0005 under alternative suffix structures. |
+| CDA-TRIE-0015 | LIKELY DUPLICATE | Longest repeated substring overlaps ADV-0006 pending occurrence/tie/output details. |
+| CDA-TRIE-0016 | LIKELY DUPLICATE | Maximum XOR pair overlaps BIT-0020. |
+| CDA-TRIE-0017 | BLOCKED CROSS-TOPIC COMPARISON | Maximum XOR subarray has a distinct witness domain from maximum XOR pair; compare Hashing/BIT subarray-XOR candidates and define non-empty/tie rules. |
+| CDA-TRIE-0018 | LIKELY DUPLICATE | Dynamic maximum-XOR-under-limit queries overlap BIT-0026. |
+| CDA-TRIE-0019 | NEEDS CONTRACT / CROSS-CHECK | Deletable integer multiset differs from static bitwise queries but needs a precise API and comparison with mutable Hashing candidates. |
+| CDA-TRIE-0020 | LIKELY DUPLICATE | Minimum XOR spanning tree overlaps BIT-0025. |
+
+### Authored candidate: CDA-TRIE-0003
+
+The contract defines a lowercase English word multiset with ADD, REMOVE, EXACT and PREFIX operations. passCount and endCount invariants are explicit; removal deletes one occurrence only and prunes only zero-count branches. Two examples and five concrete public/hidden test pairs are present, together with editorial, complexity, starter code and Java/Python/C++/JavaScript reference solutions.
+
+The second example and its matching public testcase were manually corrected so PREFIX app reports 3 after inserting two occurrences of apple and one of app. This was content review only; no compiler or testcase runner was invoked.
+
+### Review boundary
+
+Only CDA-TRIE-0003 was authored in this increment. It remains DRAFT / NOT_PUBLISHED and is not accepted or rights-cleared. All other 19 candidates remain untouched. No records were deleted or merged. No validators, compilers, testcase runners, migrations, database operations or judge changes were performed.
