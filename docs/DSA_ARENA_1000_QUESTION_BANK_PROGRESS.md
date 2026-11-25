@@ -35,7 +35,7 @@
 | Advanced Algorithms drafts | 20 / 20 |
 | Accepted / rights-reviewed / editorial-approved questions | 0 |
 | Published questions | 0 |
-| Declared testcase slots (5 per candidate, per language) | 5,150 |
+| Declared testcase slots per language (5 per candidate) | 5,150 |
 | Reference-solution languages per candidate | 4 |
 | Reference-solution executions completed | 0 |
 
@@ -147,7 +147,7 @@ An earlier checkpoint recorded 535 / 1,030 drafts across 72 packs, before the re
 ## Inventory and audit-state reconciliation — 2026-11-25
 
 - The 21 topic allocations sum to 1,030 exactly; the repository tree contains 123 JSON candidate packs across those topics. The topic-by-topic allocation table above now replaces the stale partial sequence that showed Arrays 10/100, Strings 40/70, and Graphs through Advanced Algorithms as 0 drafted.
-- The 5,150 figure is **declared testcase slots** (1,030 candidates × five slots × five? No: five testcase slots per candidate per language, with four languages = 20,600 total language-specific slots). The tracker reports 5,150 per language, not 5,150 verified tests. All executions remain 0.
+- The 5,150 figure is **declared testcase slots per language** (1,030 candidates × five slots). Across four reference-solution languages, that is 20,600 language-specific slots. These are authored/declared slots, not verified tests; executions remain 0.
 - Duplicate-audit passes 23–36 inspected 650 records. Of these, 355 records across Recursion/Backtracking, Linked Lists, Stacks/Queues, Trees/Binary Trees, BST, Heaps, and Greedy received contract-level comparisons. The other 295 records across DP, Graphs, Tries, Bit Manipulation, Intervals, Math/Number Theory, and Advanced Algorithms are placeholders; definitive semantic adjudication remains blocked until their contracts are authored.
 - This 650-record session scope is not a claim that all 1,030 candidates have completed statement-level adjudication. The earlier global title scan covered all 1,030 titles; the full semantic, rights, editorial, solution, and execution gates remain open.
 - No records were accepted or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
