@@ -604,3 +604,29 @@ Pass 21 covered the previously unreviewed Hashing distinctness, static/dynamic f
 ### Next continuation
 
 Continue with the remaining unreviewed Hashing candidates (if any) and cross-topic frequency/pair-count variants, then move to another unreviewed topic cluster. Preserve all prior dispositions and keep BIT placeholders blocked until their bit-width/domain contracts are authored.
+
+
+## Duplicate adjudication pass 22 — Hashing closeout: frequency rows and exact-sum pair counts (2026-11-25)
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `HSH-0011` vs `STR-0049` | **DISTINCT domain/output ordering; STR contract unfinished** | HSH-0011 emits every observed integer key and its frequency, ordered by ascending numeric key, with a complete input/output contract and examples. STR-0049 sorts characters by descending frequency, but its character model, tie-breaking, parsing, output, examples, and editorial remain placeholders. Even after completion, character-frequency ordering is a different domain and ordering objective; no duplicate is established. |
+| `HSH-0011` vs `ARR-0014` | **BLOCKED / possible overlap retained from earlier pass** | HSH-0011 emits only observed keys. ARR-0014 is described as a bounded-domain frequency table and may require rows for zero-frequency domain values. ARR-0014 remains a generic placeholder, so whether absent domain values are emitted cannot be decided. Do not merge until ARR-0014's domain bounds and output rows are finalized. |
+| `HSH-0022` vs `TP-0005` | **DISTINCT source composition** | HSH-0022 counts index pairs from one arbitrary array whose values sum to K. TP-0005 counts cross-array pairs, selecting one position from each of two sorted arrays. A single-array pair must satisfy i<j; a cross-array pair has one index from each source and can use all cross combinations. |
+| `HSH-0022` vs `TP-0017` | **DISTINCT sum predicate** | HSH-0022 counts pairs whose sum equals one target K. TP-0017 counts pairs whose sum is strictly less than K, with sorted input. Exact equality and a strict threshold are different predicates. |
+| `HSH-0022` vs `TP-0021` | **DISTINCT combination cardinality** | HSH-0022 counts two-index combinations with an exact target sum. TP-0021 counts three-index combinations with an exact target sum. The number of selected positions and output count differ. |
+| `HSH-0022` vs `TP-0029` | **DISTINCT existence vs count** | As recorded in the earlier TP pass, TP-0029 returns YES/NO for existence of a target-sum pair in a rotated non-decreasing array with duplicates; HSH-0022 counts all qualifying index pairs in an arbitrary array. |
+| `HSH-0016` / `HSH-0018` / `HSH-0023` | **Previously adjudicated duplicate candidates retained; no re-adjudication** | Earlier records already identify HSH-0016 as the complete canonical candidate against ARR-0082 (and a binary-domain specialization overlap with SW-0025), HSH-0018 as the complete candidate against ARR-0086, and HSH-0023 as the complete candidate against ARR-0087. This pass does not repeat those decisions. Human content-owner approval remains required before consolidation. |
+| `HSH-0026`, `HSH-0035`, `HSH-0037`, `HSH-0039`, `HSH-0043`, `HSH-0044`, `HSH-0046`, `HSH-0048`, `HSH-0050` | **Previously adjudicated; no re-adjudication** | Prior passes already recorded the multiset-intersection specialization (HSH-0026), index-triplet vs unique-value-triplet distinction (HSH-0035), closed-range vs strict-below pair predicate (HSH-0037), three-symbol balance distinction (HSH-0039), running-frequency generalization and invalid example (HSH-0043), equal-distinct-count vs equal-sum split (HSH-0044), blocked BIT-0018 comparison (HSH-0046), and count-vs-list output variant (HSH-0048/HSH-0050). No decisions changed. |
+
+### Hashing inventory closeout
+
+All 50 Hashing records (HSH-0001 through HSH-0050) have now been inspected in the global duplicate audit, with prior decisions preserved rather than replayed. Remaining unresolved comparisons are explicitly contract-blocked: ARR-0014 vs HSH-0011 (bounded-domain zero-frequency behavior), ARR-0031 vs HSH-0002 (unfinished duplicate-value contract), and BIT-0018 vs HSH-0046 (unfinished bit-width/signedness/domain contract). Related output variants and technique-specific specializations remain owner decisions, not automatic merges.
+
+### Review boundary
+
+This pass inspected the complete HSH-0011 and HSH-0022 contracts and the relevant Strings and Two Pointers comparators. No candidate records were changed, deleted, merged, accepted, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+### Next continuation
+
+Move to the next unreviewed DSA topic cluster using the audit progress ledger. Preserve all Hashing dispositions and do not revisit these records unless a blocked placeholder receives a finalized contract or an owner changes a decision.
