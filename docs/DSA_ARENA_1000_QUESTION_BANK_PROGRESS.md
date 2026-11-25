@@ -922,3 +922,13 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Trie candidate inventory remains 20. Complete authored draft records: 1/20 Trie; 1/1,030 overall. Accepted: 0. Published: 0. Rights review, editorial review, compilation, testcase execution and formal validation remain outstanding.
 - No other candidate was changed, deleted, merged, accepted, rights-cleared or published. No validator, compiler, testcase runner, database, migration or judge operation was run.
 - Next: continue candidate-by-candidate Trie disposition and author the next clearly distinct foundation candidate; preserve all unresolved overlap blockers.
+
+
+## Trie authoring increment — 2026-11-26 (TRIE-0005)
+
+- Completed one additional full draft: `CDA-TRIE-0005`, **Find the Longest Stored Word Built One Character at a Time**.
+- Contract: static lowercase dictionary; a candidate word qualifies only when every non-empty prefix is itself a dictionary word; maximize length, then choose lexicographically smallest; duplicate entries do not affect membership; output `-1` when no word qualifies.
+- Added two examples, five concrete testcase definitions, terminal-node invariant/editorial, complexity, starter APIs and reference implementations for Java, Python, C++ and JavaScript.
+- Trie authoring count for this incremental pass: 2 / 20 (TRIE-0003 and TRIE-0005). The 1,030 figure remains the candidate inventory, not completed/accepted questions. Acceptance 0; publication 0.
+- Candidate remains USER_OWNED / DRAFT / NOT_PUBLISHED. Semantic duplicate, editorial, rights and technical reviews remain pending. No validation, compilation or testcase execution performed, per instruction.
+- Comparison: reviewed all 20 current String candidate statements in the two authored String packs; none expresses the longest dictionary word whose every prefix is also a complete dictionary entry. Existing `tries-1.md` is only prefix-existence YES/NO lookup, while `tries-2.md` is basic INSERT/exact SEARCH/PREFIX operations. The new static prefix-closure optimization contract is materially distinct at the contract level; retain pending full human semantic review.
