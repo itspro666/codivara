@@ -764,3 +764,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - General-tree LCA/reconstruction/order-statistic tasks remain distinct from BST-specific versions because ordering guarantees and input information differ. Floor/ceiling inclusive boundaries differ from strict predecessor/successor; split and join are complementary operations.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Heaps and Priority Queues topic audit (35 records); consult and preserve earlier Heap decisions without repeating them.
+
+
+## Global duplicate audit — pass 28 (2026-11-25)
+- Reviewed all 35 Heap/Priority Queue records (CDA-HEAP-0001–CDA-HEAP-0035) across four packs. Earlier Heap comparisons from passes 7 and 14 were consulted and not repeated.
+- New duplicate candidate: HEAP-0031/GRD-0018, both maximizing total profit/score from unit-time jobs under deadlines and one-job-per-slot capacity; recommend GRD-0018 canonical. New blocked likely overlap: HEAP-0024/DP-0100, both minimum refueling stops; DP-0100's placeholder must be finalized before adjudication.
+- Preserved prior duplicate candidates: HEAP-0009/SRT-0017 (k-nearly-sorted), HEAP-0012/ARR-0054 (Top-K frequent), HEAP-0015/SW-0006 (fixed-window maximum), HEAP-0018/BS-0025 (matrix kth), HEAP-0034/BS-0040 (pair-distance kth); plus the previously logged generalization/smallest-range/k-way merge relationships.
+- Reviewed dynamic median vs streaming median, static kth selection vs live-stream kth, room allocation vs server scheduling, capital selection vs fixed-order initial capital, and three different fuel/refueling models; these remain distinct contracts.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Greedy Algorithms topic audit (45 records), avoiding previously completed pair decisions.
