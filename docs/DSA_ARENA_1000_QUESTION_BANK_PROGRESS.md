@@ -812,3 +812,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Related trie family: word terminal markers vs prefix counts, deletion/pruning, prefix enumeration vs lexicographic enumeration, wildcard search vs full pattern matching, one-edit dictionary lookup vs string edit distance, radix compression vs edge splitting, distinct-substring count vs longest repeated substring, max-XOR subarray vs pair, and deletable multiset vs mutable hashing.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Bit Manipulation topic audit (30 records), including the previously blocked Hashing/Bit comparison.
+
+
+## Global duplicate audit — pass 33 (2026-11-25)
+- Inspected all 30 Bit Manipulation candidates (CDA-BIT-0001–CDA-BIT-0030) across three packs.
+- **Record-level semantic audit remains blocked:** 30/30 statements are generic authoring instructions; 30/30 input/output fields are empty; 30/30 examples are pending; 30/30 four-language reference solutions are PENDING. Integer width, signedness, bit numbering, overflow, and shift semantics are unresolved.
+- HSH-0046/BIT-0018 remains blocked/likely duplicate (target-XOR pair count). New overlap risks: BIT-0005 vs existing count-set-bits exercise; BIT-0009 vs existing single-number-among-pairs exercise; BIT-0020/TRIE-0016 maximum-XOR pair; BIT-0025/TRIE-0020 minimum-XOR spanning tree; BIT-0026/TRIE-0018 dynamic maximum-XOR queries. BIT-0027 below-bound subarray XOR is distinct from HSH-0024 exact-target subarray XOR.
+- Internal groups reviewed: flag register operations; first enabled bit vs clearing least significant set bit; fixed-width rotate/reverse; packed-field read/write; run-length/popcount objectives; static/dynamic/range-constrained XOR; subset enumeration and disjoint-mask partitioning. All remain blocked pending contracts.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Intervals (20 records), then Math and Number Theory and Advanced Algorithms.
