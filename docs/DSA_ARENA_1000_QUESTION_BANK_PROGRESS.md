@@ -710,3 +710,13 @@ Next: continue remaining Hashing comparisons against Arrays/Two Pointers/Strings
 - Full evidence is in pass 21 of the duplicate adjudication log. No candidates changed/deleted/merged/accepted/published; no validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 
 Next: continue any remaining Hashing candidates not yet adjudicated, then proceed to the next unreviewed topic cluster without repeating completed passes.
+
+
+## Global duplicate audit — pass 22 (2026-11-25)
+- Closed the remaining Hashing review gaps without repeating earlier adjudications. HSH-0011 was compared with STR-0049 (different integer-vs-character domain and ascending-key vs descending-frequency ordering; STR contract is unfinished) and ARR-0014 (still blocked because bounded-domain zero-frequency output is unspecified).
+- HSH-0022 was compared with TP-0005 (cross-array vs same-array index pairs), TP-0017 (strictly-below threshold vs exact target), TP-0021 (triplets vs pairs), and the earlier TP-0029 existence-only rotated-array task. All are distinct contracts.
+- Reconfirmed but did not re-adjudicate prior decisions for HSH-0016/ARR-0082 and SW-0025, HSH-0018/ARR-0086, HSH-0023/ARR-0087, HSH-0026/TP-0007, HSH-0035/TP-0009, HSH-0037/TP-0017, HSH-0039/ARR-0088, HSH-0043/HSH-0007, HSH-0044/ARR-0003, HSH-0046/BIT-0018, and HSH-0048/HSH-0050.
+- Hashing inventory HSH-0001 through HSH-0050 has now been inspected across the global audit. Outstanding blocked comparisons: ARR-0014/HSH-0011 (bounded-domain output contract), ARR-0031/HSH-0002 (unfinished duplicate-value contract), and BIT-0018/HSH-0046 (unfinished bit-width/signedness/domain contract). Owner decisions remain required for related variants/specializations.
+- No problem records changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+
+Next: begin the next unreviewed topic cluster from the audit progress ledger; do not revisit Hashing unless a blocked contract is finalized or an owner decision changes.
