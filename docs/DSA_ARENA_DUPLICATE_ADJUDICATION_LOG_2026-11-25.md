@@ -990,3 +990,67 @@ Across the five Greedy packs, 38 of 45 second-example explanations use the same 
 All 45 Greedy records were inspected. Five new duplicate candidates were identified (GRD-0012/SQ-0026, GRD-0015/SQ-0029, GRD-0039/BS-0034, GRD-0041/SQ-0041, GRD-0043/STR-0007); GRD-0018/HEAP-0031 remains the previously logged candidate. Two DP comparisons remain blocked by generic placeholders. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Dynamic Programming (100 records) is the next planned topic. The current DP packs contain many generic authoring prompts rather than complete problem contracts; classify overlaps as blocked where the actual input/output semantics remain unspecified, and do not treat titles alone as final duplicate proof.
+
+
+## Duplicate adjudication pass 30 — Dynamic Programming inventory and blocker audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 100 Dynamic Programming records CDA-DP-0001 through CDA-DP-0100 across ten packs and compared the topic/title inventory against previously reviewed Recursion/Backtracking, Strings, Greedy, Heap, Trees, Binary Search, and other candidate topics.
+
+**A full semantic duplicate adjudication cannot be completed for this topic yet because all 100 records are authoring placeholders, not complete problem drafts.** The structural inspection found:
+
+- 100/100 statements begin with generic “Create an original solution for the following dynamic-programming task” instructions rather than a standalone problem statement.
+- 100/100 have empty `inputFormat` and `outputFormat` fields.
+- 100/100 examples contain pending prompt-authoring text rather than concrete input/output examples.
+- 100/100 have all four reference-solution languages marked PENDING.
+- 100/100 editorials are generic state/recurrence guidance, not a problem-specific editorial.
+- The pack contracts therefore do not establish input domains, bounds, exact output semantics, edge cases, or executable solution behavior. Title similarities are evidence for a blocked comparison only, not proof of duplication.
+
+This is a significant authoring-completeness blocker. The records must be fully authored before a definitive duplicate decision, acceptance review, or execution validation. No attempt was made to fill these contracts in this duplicate-audit pass.
+
+### High-priority blocked cross-topic overlaps
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-DP-0001` vs `CDA-RB-0020` | **BLOCKED / likely duplicate** | Both titles describe counting staircase routes using one- or two-step moves. RB-0020 has a complete recurrence/output contract; DP-0001 has no input/output contract. If DP-0001 uses the same move set and counts distinct sequences, it is the same task with a DP label. |
+| `CDA-DP-0023` vs `CDA-RB-0051` | **BLOCKED / possible overlap** | “Equal-Sum Partition” may mean a two-subset split, while RB-0051 partitions every position into K non-empty equal-sum subsets. DP-0023's K, subset cardinality, and witness/boolean output are unspecified. |
+| `CDA-DP-0026` vs `CDA-RB-0053` | **BLOCKED / likely duplicate** | Both titles indicate counting +/− sign assignments that reach a target. RB-0053 specifies non-negative values and position-distinct assignments; DP-0026 has no finalized contract. |
+| `CDA-DP-0040` vs `CDA-GRD-0011` | **BLOCKED / likely overlap** | Both titles describe minimum jumps to reach the end. GRD-0011 has the standard maximum-jump-length array contract; DP-0040 does not state whether its jump lengths, landing costs, reachability, or output differ. |
+| `CDA-DP-0041` vs `CDA-STR-0039` | **BLOCKED / likely same objective** | Longest common substring length appears in both titles. STR-0039 is a fully specified contiguous-substring problem; DP-0041 is an unfinished placeholder. Confirm whether both use two strings and contiguous matching. |
+| `CDA-DP-0042` vs `CDA-STR-0009` | **BLOCKED / likely same objective** | Both titles concern minimum insertions to make a string a palindrome. STR-0009 is complete; DP-0042's character model, insertion rules, and output contract are missing. |
+| `CDA-DP-0043` vs `CDA-STR-0028` | **BLOCKED / likely same objective** | Both titles concern minimum deletions to make two strings equal while preserving order. DP-0043 has no finalized cost/output semantics. |
+| `CDA-DP-0045` vs `CDA-STR-0016` | **BLOCKED / likely same objective** | Both titles describe counting distinct subsequences. Need to establish whether the DP task counts all distinct subsequence strings or subsequences equal to a target; STR-0016 is target-specific. |
+| `CDA-DP-0046` vs `CDA-STR-0027` | **BLOCKED / likely same objective** | Both titles are wildcard pattern matching. The wildcard grammar, escape rules, and whole-string/substring semantics must be finalized before a duplicate decision. |
+| `CDA-DP-0048` vs `CDA-STR-0017` | **RELATED weighted vs unit-cost edit distance** | STR-0017 uses single-character insertion, deletion, and replacement with unit costs. DP-0048 explicitly says weighted operations, which may generalize it; exact operation weights and allowed operations are unspecified. |
+| `CDA-DP-0049` vs `CDA-STR-0025` | **BLOCKED / likely same objective** | Both titles are longest palindromic subsequence. DP-0049's input/output and character contract are absent. |
+| `CDA-DP-0050` vs `CDA-RB-0041` / `RB-0042` | **RELATED minimum cuts vs enumeration/exact-K partition** | RB-0041 enumerates every palindromic partition; RB-0042 asks for exactly K pieces and one witness. DP-0050's minimum-cut objective is a distinct optimization output, though it uses the same palindrome partition structure. |
+| `CDA-DP-0051`–`DP-0054` vs `CDA-RB-0043` / `RB-0050` | **BLOCKED / word-break family overlap** | DP titles cover feasibility, minimum word count, segmentation count, and minimum-cost construction. RB-0043 enumerates every dictionary segmentation with word reuse; RB-0050 enumerates with each dictionary word at most once. DP dictionaries, word reuse, costs, and outputs are not specified. |
+| `CDA-DP-0055` vs `CDA-STR-0026` | **BLOCKED / likely same objective** | Both titles indicate interleaving strings. Need the exact source/target contract and character rules to decide. |
+| `CDA-DP-0064` vs `CDA-RB-0058` | **BLOCKED / likely duplicate** | Both concern counting full Boolean-expression parenthesizations that evaluate to true. RB-0058 specifies T/F operands, &, |, ^ operators, and modulo 1,000,000,007; DP-0064 has no operator grammar or output contract. |
+| `CDA-DP-0068` vs `CDA-RB-0048` | **BLOCKED / possible relation only** | RB-0048 enumerates numeric results for every parenthesization of +, −, * expressions. DP-0068 counts ways to parenthesize products. The operator domain, operand model, and requested result differ or are unknown; do not merge based on interval-DP technique alone. |
+| `CDA-DP-0082` vs `CDA-RB-0060` | **BLOCKED / likely duplicate** | Both titles count paths in a directed acyclic graph. RB-0060 specifies source/destination paths and modulo 1,000,000,007; DP-0082 has no graph, endpoint, parallel-edge, or modulus contract. |
+| `CDA-DP-0095` vs `CDA-RB-0052` / `CDA-GRD-0040` | **BLOCKED / unresolved worker partition family** | RB-0052 assigns jobs in any order to K workers and minimizes maximum workload. GRD-0040 partitions an ordered sequence into at most K contiguous groups. DP-0095 only says “Partition Jobs among K Workers”; it must state whether jobs are ordered/contiguous and whether worker assignments may be arbitrary. |
+| `CDA-DP-0100` vs `CDA-HEAP-0024` | **BLOCKED / likely duplicate** | Both titles describe minimum refueling stops. HEAP-0024 specifies variable fuel amounts at stations and minimum stops to reach a target; DP-0100 has no station, tank, or starting-fuel contract. |
+
+### Additional DP family relationships to preserve
+
+- DP-0004 maximum non-adjacent sum is a linear-array adjacency model; TB-0073 is a weighted independent-set problem on tree parent-child edges. Related recurrence pattern, different graph topology.
+- DP-0024 counts subsets with a target sum; RB-0026 enumerates unique target-sum combinations using each input position once. Count vs enumeration are different outputs.
+- DP-0027 unbounded knapsack optimizes value under a capacity; RB-0025 enumerates all combinations summing to a target with reusable positive candidates. Optimization vs enumeration differs.
+- DP-0031 LIS is a sequence subsequence task; GRD-0036 non-crossing bridges reduce to LIS after sorting coordinates, an application specialization. DP-0033 longest bitonic subsequence is not the same as ARR-0062/TP-0033's longest contiguous mountain segment.
+- DP-0091 minimum-cost assignment differs from RB-0056's count of all perfect assignments; DP-0093 Hamiltonian-path count differs from RB-0036's one-path witness; DP-0094 minimum-cost TSP tour differs from RB-0039's Hamiltonian-cycle count.
+- DP-0071–DP-0080 form a stock-trading family (one transaction, unlimited, cooldown, fee, at most K, two transactions, state limit, weighted trades, mandatory rest days, cooldown+fee). These may be meaningful constraints/specializations, but no transaction timing, fee, cooldown, state, or output contracts exist yet. Do not adjudicate internal duplicates from titles alone.
+- DP-0001/0002, DP-0021–0030, DP-0041–0060, DP-0061–0070, DP-0071–0080, and DP-0081–0100 also contain multiple familiar recurrence families whose actual input and output definitions remain absent. Their current generic prompts are not sufficient for a complete topic audit.
+
+### Template/technical QA blockers
+
+- The entire DP batch 008 (DP-0071–0080, stock-trading tasks) uses a generic “bitmask to represent a selected subset” instruction. This appears incongruous with the named stock-state problems and needs problem-specific state design rather than a copied subset-selection template.
+- DP-0041 “Longest Common Substring Length” is placed under an “interval DP over subranges” instruction, which does not obviously fit the standard prefix/pair-of-indices recurrence. This should be reviewed when authoring the real prompt/editorial.
+- The same broad generic recurrence instructions recur across multiple unrelated task families (grid paths, knapsack, string matching, interval DP, stock trading, graph paths, and bitmask assignment). These are not substitutes for task-specific contracts or editorials.
+
+### Review boundary and next continuation
+
+The title inventory of all 100 DP records is inspected, but **the semantic duplicate audit for Dynamic Programming is NOT COMPLETE** because 100/100 records lack complete problem contracts, examples, editorials, and executable reference solutions. The overlaps above remain blocked until each DP record is fully authored. No DP problem record was edited, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: continue with the next authored topic that has complete enough contracts for meaningful comparison (Graphs currently has 0/80 drafts, so it cannot yet receive a record-level audit). Preserve all DP blocker pairs and revisit them only after their counterpart contracts are finalized.
