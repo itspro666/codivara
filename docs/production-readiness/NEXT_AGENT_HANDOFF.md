@@ -3,7 +3,8 @@
 **Updated:** 2026-11-26  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest implementation commit at review:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
+**Latest branch head at review:** `2ead9c8db422f6c5bf8869843203d857506f2c9b`  
+**Latest code change:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -28,8 +29,8 @@
 ## First task: recover hosted CI execution, then verify auth fix
 
 Latest candidate runs:
-- Codivara CI run #1158, ID `45684223164`, head `492f9cb8f9053be18efeed7aebd7f67839580145`.
-- Supply-chain run #962, ID `45684223145`, same head.
+- Codivara CI run #1161, ID `45684344218`, head `2ead9c8db422f6c5bf8869843203d857506f2c9b`.
+- Supply-chain run #965, ID `45684344242`, same head.
 - CI run #1158 had four failed jobs and one skipped integration job. All failed jobs had blank runner names, empty step arrays, and completed in about two seconds. Job-log downloads returned BlobNotFound.
 - Supply-chain run #962 also had no runner name/steps; no scan actually ran.
 
