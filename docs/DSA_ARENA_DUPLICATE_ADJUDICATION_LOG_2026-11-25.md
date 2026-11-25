@@ -890,3 +890,51 @@ Reviewed all 35 Binary Search Trees records CDA-BST-0001 through CDA-BST-0035 ac
 All 35 Binary Search Trees records were inspected. No unconditional exact duplicate was established. The strongest overlap is BST-0016/SRT-0007 (same minimum pair-gap objective with BST-specific input/output restrictions); the range-query family and balanced-construction family contain related output/source variants. Human owner decisions are required before consolidation. No records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: review Heaps and Priority Queues (35 records) as a complete topic cluster, using the previously logged Heap comparisons as established decisions rather than repeating them.
+
+
+## Duplicate adjudication pass 28 — Heaps and Priority Queues topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 35 Heap/Priority Queue records CDA-HEAP-0001 through CDA-HEAP-0035 across four packs. Consulted prior Heap decisions from passes 7 and 14 and compared the remaining contracts against Sliding Window, Sorting, Binary Search, Two Pointers, Hashing, Greedy, and Dynamic Programming candidates. Previously logged pairs are retained without replaying their decisions.
+
+### New duplicate / blocked candidates
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-HEAP-0031` vs `CDA-GRD-0018` | **DUPLICATE CANDIDATE — recommend GRD-0018 canonical** | Both choose a feasible subset of unit-time jobs with integer deadlines to maximize total score/profit, with at most one job per slot. HEAP-0031 calls the objective score; GRD-0018 calls it non-negative profit. No distinct constraint or output objective is stated. Retain one logical scheduling problem unless HEAP adds a genuinely different job model. |
+| `CDA-HEAP-0024` vs `CDA-DP-0100` | **BLOCKED / likely duplicate candidate** | Both are titled as minimum refueling stops. HEAP-0024 fully describes a vehicle starting with fuel F, station positions/fuel amounts, and minimizing stops to reach T. DP-0100 is a generic placeholder titled “Minimum Number of Refueling Stops via DP.” Finalize DP-0100's station model, fuel capacity, starting-fuel, and reachability contract before deciding whether it is the same classic minimum-refuel-stops problem or a distinct variant. |
+
+### Prior decisions preserved (not re-adjudicated)
+
+- HEAP-0008 / ARR-0051 remains blocked pending ARR-0051's rank/duplicate contract.
+- HEAP-0009 / SRT-0017 remains a duplicate candidate for k-nearly-sorted array sorting; recommend SRT-0017.
+- HEAP-0012 / ARR-0054 remains a duplicate candidate for Top-K frequent values with the same smaller-value tie-break; recommend the complete canonical contract already recorded in pass 7.
+- HEAP-0015 / SW-0006 remains a duplicate candidate for fixed-window maximum; the heap-specific implementation does not change the logical task.
+- HEAP-0018 / BS-0025 remains a duplicate candidate for k-th smallest in a row-and-column sorted matrix; recommend BS-0025.
+- HEAP-0034 / BS-0040 remains a duplicate candidate for k-th smallest pair distance; recommend BS-0040.
+- HEAP-0010 / HEAP-0030 remains binary vs d-ary merge-cost generalization; owner decision required.
+- HEAP-0019 / TP-0023 remains related smallest-range coverage with different k-source/three-source and output contracts.
+- HEAP-0028 / HEAP-0035 remain related k-way merge patterns with distinct numeric-run vs timestamp/payload event contracts.
+
+### Other reviewed clusters — distinct objectives or state models
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-HEAP-0016` vs `HEAP-0029` | **DISTINCT stream-only vs dynamic multiset** | HEAP-0016 reports the median after each insertion and never deletes; HEAP-0029 supports ADD, REMOVE one occurrence, and MEDIAN over a mutable multiset. Arbitrary deletion changes the state model and data-structure requirements. |
+| `CDA-HEAP-0008` vs `HEAP-0027` | **DISTINCT static selection vs online stream selection** | HEAP-0008 selects the k-th smallest value from one complete unsorted array, counting duplicates. HEAP-0027 maintains the k-th largest value after each stream insertion and emits NONE before k values exist. Static one-shot vs incremental rank query and opposite rank direction differ. |
+| `CDA-HEAP-0020` vs `HEAP-0025` | **DISTINCT room-frequency scheduling vs server assignment** | HEAP-0020 delays meetings when rooms are busy and reports the most-used room; HEAP-0025 assigns sequential tasks to available servers by weight/index priority. Their event models, tie-breaks, and requested outputs differ. |
+| `CDA-HEAP-0021` vs fractional/weighted Greedy tasks | **DISTINCT optimization model** | Hiring workers requires choosing exactly k people under proportional pay and individual wage floors, minimizing total payment. Fractional cargo and weighted equalization use different feasible decisions and objectives. |
+| `CDA-HEAP-0022` vs `CDA-GRD-0032` | **DISTINCT project selection vs fixed-order capital feasibility** | HEAP-0022 chooses at most k currently affordable projects to maximize final capital, with choices changing future affordability. GRD-0032 requires all projects in a fixed order and minimizes initial capital. Selection/optimization vs feasibility in fixed order differ. |
+| `CDA-HEAP-0024` vs `CDA-GRD-0008` / `GRD-0012` | **DISTINCT refueling/fuel-route models** | HEAP-0024 selects a minimum number of variable-fuel stations to reach a target distance; GRD-0008 uses a fixed maximum travel range per full tank and minimum refills; GRD-0012 is a circular fuel-supply/cost feasibility problem. Shared fuel vocabulary does not make the contracts equivalent. |
+| `CDA-HEAP-0026` vs cross-array pair-sum tasks | **DISTINCT top-k pair-sum enumeration** | HEAP-0026 returns the k largest sums across all cross-array pairs, allowing many candidate target sums and ranking combinations. Exact-target pair counting/existence tasks in Hashing/Two Pointers ask different predicates and outputs. |
+| `CDA-HEAP-0029` vs HSH-0028 | **DISTINCT aggregate/state operation** | Both have mutable collections, but HSH-0028 exposes ADD/REMOVE/COUNT/DISTINCT frequency queries; HEAP-0029 supports arbitrary deletion plus a median order statistic. A shared multiset update does not make their query contracts duplicates. |
+| `CDA-HEAP-0030` vs `HEAP-0010` | **Previously logged binary/d-ary generalization** | Retained the earlier pass-14 disposition: d-ary merge generalizes binary rope merging; owner decides whether the binary foundation specialization is worth a separate problem. |
+| `CDA-HEAP-0032` / `HEAP-0033` | **No same-contract comparator identified** | Array deviation minimizes a max-minus-min range under parity-constrained doubling/halving operations; team performance chooses up to k engineers and maximizes speed sum times minimum efficiency. Different domains and objectives. |
+| `CDA-HEAP-0035` vs `HEAP-0028` | **Previously logged distinct k-way merge contracts** | HEAP-0028 merges sorted numeric runs with one current record per run; HEAP-0035 merges timestamped event sources and specifies stable source-index/within-source tie ordering. Preserve the distinct payload/event contract. |
+
+### Review boundary and next continuation
+
+All 35 Heap/Priority Queue records were inspected. The new high-confidence duplicate candidate is HEAP-0031/GRD-0018; HEAP-0024/DP-0100 remains blocked until DP-0100 is finalized. All prior heap comparisons were preserved rather than repeated. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Greedy Algorithms (45 records) is the next topic in the tracker. Compare it with Heap scheduling/selection, Sliding Window grouping, Sorting, Binary Search, and DP; preserve prior pair decisions and avoid repeating them.
