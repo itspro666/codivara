@@ -1217,3 +1217,39 @@ Inspected all 20 Interval candidates CDA-INT-0001 through CDA-INT-0020 across tw
 All 20 Interval candidate titles and templates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 20 records lack final endpoint, coordinate, input/output, example, and solution contracts. The strongest risks are INT-0008/0014 (minimum rooms vs peak concurrency), INT-0015/HEAP-0019/TP-0023 (smallest covering range), and INT-0007/GRD-0002 (interval scheduling). No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Math and Number Theory (25 records), then Advanced Algorithms (20), preserving the current placeholder blockers.
+
+
+## Duplicate adjudication pass 35 — Math and Number Theory title/placeholder audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 25 Math and Number Theory candidates CDA-MATH-0001 through CDA-MATH-0025 across three packs. All 25 are unfinished authoring placeholders: generic “Develop an original Codivara problem” statements, empty inputFormat/outputFormat, pending examples, and four-language reference solutions marked PENDING. The mathematical domain, sign/zero rules, bounds, overflow/exactness, modulus conditions, existence behavior, and requested outputs remain undefined. Therefore the semantic duplicate audit is **not complete**; the findings below are title-level overlap risks or blocked comparisons.
+
+### High-priority cross-topic overlap risks
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-MATH-0008` vs `CDA-RB-0016` | **BLOCKED / likely same modular exponentiation task** | Both titles ask to evaluate a modular power. RB-0016 specifies non-negative base/exponent, positive modulus, and least non-negative residue; MATH-0008 has no finalized exponent sign, modulus, inverse, or output contract. If it is ordinary a^e mod m, this is a duplicate; negative exponents/modular inverse semantics could distinguish it. |
+| `CDA-MATH-0018` vs `CDA-BS-0007` | **LIKELY SAME INTEGER SQUARE-ROOT OBJECTIVE** | Both titles return the floor integer square root without floating-point approximation. BS-0007 has a complete non-negative integer contract. MATH-0018 should be one canonical square-root problem or introduce a materially different domain/output. |
+| `CDA-MATH-0001` vs `CDA-RB-0002` | **RELATED pair GCD vs fold over many values** | RB-0002 recursively computes gcd of two non-negative integers. MATH-0001 computes gcd of many values, which is a fold of the pair operation. Keep both only if the multi-value input and zero/negative semantics are explicit and the pair recursion task remains a deliberate foundation. |
+| `CDA-MATH-0017` vs `CDA-RB-0017` | **DISTINCT exact vs modular binomial coefficient** | RB-0017 computes exact C(n,k) using Pascal recursion; MATH-0017 asks for C(n,k) modulo a prime. Numeric limits, modular inverses, and output arithmetic differ. |
+| `CDA-MATH-0021` vs `CDA-DP-0011` | **RELATED grid/lattice path counting, not established duplicate** | MATH-0021 counts lattice paths around forbidden cells; DP-0011 counts grid paths with obstacles. The lattice move set, coordinate constraints, number of forbidden points, and modulus may make these the same task or a constrained specialization. Both contracts are incomplete. |
+| `CDA-MATH-0023` vs `CDA-DP-0009` | **RELATED general recurrence vs Fibonacci specialization** | MATH-0023 finds the n-th term of a linear recurrence; DP-0009 is Fibonacci with large index. A general recurrence subsumes Fibonacci, but coefficient/input representation and modulus/exactness may create a distinct task. |
+
+### Internal number-theory families
+
+- MATH-0003 primality testing and MATH-0005 generating all primes up to a limit are related sieve/primality tasks, but one returns a boolean for a value and the other enumerates a bounded range.
+- MATH-0004 prime factorization with multiplicity and MATH-0011 smallest prime factor for each value share factorization machinery; one emits a full factor multiset and the other returns one minimum factor per input.
+- MATH-0006 count positive divisors of one integer and MATH-0009 sum divisors for each query use divisor enumeration/factorization but ask for different aggregates.
+- MATH-0006 vs MATH-0019 are not duplicates: counting divisors of a given integer differs from counting integers that have exactly K divisors.
+- MATH-0001 GCD and MATH-0007 LCM are related through gcd(a,b)*lcm(a,b)=|ab|, but are distinct outputs and require different overflow/existence semantics.
+- MATH-0013 modular inverse, MATH-0014 linear congruence, and MATH-0022 Chinese Remainder Theorem systems are related modular arithmetic operations; they differ in unknown variable count and solvability/uniqueness conditions.
+- MATH-0017 prime-modulus binomial coefficient and MATH-0025 combinatorial sum under a composite modulus are distinct because factorial inverses are not generally valid under composite moduli; MATH-0025 needs a fully specified summand and modulus factorization contract.
+- MATH-0010 coprime pairs in a range and MATH-0012 subarray GCD queries are different pair-count vs range-query objectives.
+- MATH-0015 bounded divisibility equation, MATH-0016 factorial-base trailing zeros, MATH-0018 integer square root, MATH-0020 perfect-power test, MATH-0024 primitive Pythagorean triple counting each have distinct objective families; exact bounds and arithmetic domains are still missing.
+
+### Review boundary and next continuation
+
+All 25 Math and Number Theory titles and generic prompts were inspected. The semantic duplicate audit is **NOT COMPLETE** because all 25 records lack complete input/output contracts, concrete examples, and executable solutions. MATH-0018/BS-0007 is a high-confidence title-level overlap; MATH-0008/RB-0016 and MATH-0021/DP-0011 remain blocked. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Advanced Algorithms (20 records), then perform a final documentation/status reconciliation without running deferred validators.
