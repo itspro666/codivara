@@ -1139,3 +1139,47 @@ Inspected all 20 Trie candidates CDA-TRIE-0001 through CDA-TRIE-0020 across two 
 All 20 Trie titles and generic prompt templates were inspected. The global semantic duplicate audit is **NOT COMPLETE** because all 20 records lack actual contracts, examples, and executable solutions. The strongest title-level overlap risks are TRIE-0010/STR-0013 and the bitwise-trie/bit-manipulation pairs TRIE-0016/BIT-0020, TRIE-0018/BIT-0026, and TRIE-0020/BIT-0025; existing insert/search/prefix exercises also require exact legacy comparison. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Bit Manipulation (30 records), preserving the above Trie overlap risks and the previously blocked HSH-0046/BIT-0018 comparison.
+
+
+## Duplicate adjudication pass 33 — Bit Manipulation title/placeholder audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 30 Bit Manipulation candidates CDA-BIT-0001 through CDA-BIT-0030 across three packs. All 30 are unfinished: generic authoring instructions, empty inputFormat/outputFormat, pending examples, and four-language reference solutions marked PENDING. Fixed width, signedness, bit numbering, overflow, shift semantics, integer domain, duplicate handling, and result/tie output are explicitly called out as future decisions but have not been finalized. Therefore the semantic audit is **not complete**; the pairs below remain title-level overlap risks or blocked comparisons.
+
+### Previously blocked Hashing comparison
+
+| Pair | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-BIT-0018` vs `CDA-HSH-0046` | **REMAINS BLOCKED / likely duplicate** | Both titles ask to count index pairs with a target XOR. HSH-0046's exact integer width, signedness, allowed values, index-pair ordering, and output constraints were already incomplete; BIT-0018 has no input/output contract at all. The bitwise technique alone does not create a different logical task. Finalize both numeric domains and whether pairs are index-distinct before deciding. |
+
+### High-priority cross-topic overlap risks
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-BIT-0005` vs existing count-set-bits exercise | **LEGACY INVENTORY OVERLAP RISK** | “Count Enabled Features in a Status Word” appears to count set bits. The tracker says the existing count-set-bits exercise was inspected and direct restatement was intentionally avoided, but the new title remains semantically close. It needs a concrete status-register interpretation or a different query to justify a new task. |
+| `CDA-BIT-0009` vs existing single-number-among-pairs exercise | **LEGACY INVENTORY OVERLAP RISK** | “Find the Missing Identifier in a Paired Stream” strongly suggests XOR of values occurring in pairs. The tracker says a single-number-among-pairs exercise was inspected and excluded as a restatement risk. Verify whether the candidate adds a different multiplicity/stream guarantee or is the same unique-among-pairs task. |
+| `CDA-BIT-0010` vs `CDA-HSH-0003` / legacy singleton tasks | **RELATED frequency singleton objective** | “Unique Identifier Among Triplicates” differs from a singleton-among-pairs XOR task by multiplicity and bit-count-mod-3 method. HSH-0003 counts singleton values in an arbitrary array and may return count/first witness; exact output semantics are not specified for BIT-0010. |
+| `CDA-BIT-0020` vs `CDA-TRIE-0016` | **LIKELY SAME MAXIMUM-XOR-PAIR OBJECTIVE** | Both titles ask for the maximum XOR pair; TRIE-0016 explicitly calls for a bitwise trie. The numeric domain, signedness, duplicate policy, pair output, and tie-break are unspecified, so the algorithm-specific title does not establish a distinct problem. |
+| `CDA-BIT-0025` vs `CDA-TRIE-0020` | **LIKELY SAME MINIMUM-XOR SPANNING-TREE OBJECTIVE** | Both titles describe a minimum-XOR spanning tree. The definition of edge weight (XOR of endpoint labels), graph completeness, duplicate values, and output (weight vs selected edges) must be finalized. |
+| `CDA-BIT-0026` vs `CDA-TRIE-0018` | **LIKELY SAME DYNAMIC MAXIMUM-XOR QUERY FAMILY** | Both titles describe dynamic maximum-XOR queries. TRIE-0018 adds an “under a limit” phrase; BIT-0026's update/query restrictions are unknown. Determine whether both filter candidates by a threshold or one is unrestricted. |
+| `CDA-BIT-0027` vs `CDA-HSH-0024` | **DISTINCT predicate, contract still blocked** | HSH-0024 counts subarrays with XOR exactly equal to a target. BIT-0027 counts subarrays with XOR below a bound. Exact-target equality and threshold inequality are different predicates; BIT still needs width/signedness and bound semantics. |
+| `CDA-BIT-0019` vs `CDA-ARR-0074` | **DISTINCT query vs prefix-transform output** | BIT-0019 answers range-XOR queries; ARR-0074 outputs prefix-XOR values. One is query answering over intervals, the other constructs a derived array. |
+| `CDA-BIT-0017` vs DP subset/bitmask tasks | **RELATED technique, no duplicate established** | Generating every subset of a small feature set is an enumeration objective. DP-0091 and other bitmask DP candidates optimize/count assignments or state transitions; bitmask representation alone is not a duplicate. |
+
+### Internal Bit Manipulation clusters
+
+- BIT-0001 (read/set/clear/toggle one flag) and BIT-0002 (inspect a fixed-width flag register) are related register-query candidates; the latter needs a concrete set of operations/output not already covered by the former.
+- BIT-0003 permission-mask merge and BIT-0004 first-enabled-feature are different bitwise objectives (combine masks vs locate a set bit).
+- BIT-0004 and BIT-0007 (remove lowest enabled flag) both involve locating a set bit, but one reports the first enabled position and the other mutates/clears the least significant set bit; exact output semantics decide whether these are distinct foundation tasks.
+- BIT-0006 power-of-two check, BIT-0008 consecutive-range mask construction, BIT-0011 rotate, BIT-0012 reverse, BIT-0013 field extraction, and BIT-0014 field update are different bit operations; extraction and update are complementary read/write operations.
+- BIT-0015 longest consecutive one-bit run and BIT-0016 smallest number with same popcount optimize different properties (run length vs numeric successor under equal population count).
+- BIT-0018 target-XOR pair count, BIT-0020 maximum-XOR pair, BIT-0024 range-constrained maximum XOR, BIT-0026 dynamic maximum-XOR queries, and BIT-0027 below-bound subarray-XOR count share XOR machinery but have different pair/subarray/query predicates.
+- BIT-0021 k-th number with a given popcount, BIT-0022 minimize XOR under fixed popcount, and BIT-0023 count restricted bit patterns are distinct selection/optimization/counting objectives.
+- BIT-0028 closest mask by Hamming distance, BIT-0029 submask state-transition enumeration, and BIT-0030 disjoint-mask partitioning are different optimization/enumeration tasks; BIT-0030 may overlap future assignment/compatibility DP once its exact objective is defined.
+
+### Review boundary and next continuation
+
+All 30 Bit Manipulation candidates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 30 records lack complete input/output contracts, examples, and executable solutions. The prior HSH-0046/BIT-0018 blocker remains unresolved. Existing count-set-bits and single-number-among-pairs exercises require exact legacy comparison. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Intervals (20 records), then Math and Number Theory (25) and Advanced Algorithms (20), preserving placeholder and overlap blockers.
