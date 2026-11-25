@@ -738,3 +738,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Confirmed distinct node-identity intersection, alternating-position split, palindrome restoration, random-pointer deep clone, doubly/circular invariants, stable pivot partition, merge-sort relinking, and k-part consecutive split contracts.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Stacks and Queues topic audit (45 records), without repeating completed pair decisions.
+
+
+## Global duplicate audit — pass 25 (2026-11-25)
+- Reviewed all 45 Stacks and Queues records (CDA-SQ-0001–CDA-SQ-0045) across five packs.
+- Duplicate candidates: SQ-0017/SW-0003 (first negative in each fixed window; recommend SW-0003), SQ-0027/SW-0006 (fixed-window maximum; recommend SW-0006), SQ-0013/STR-0040 (adjacent equal-pair cancellation; recommend STR-0040), SQ-0023/RB-0046 (nested k[substring] decoding; recommend RB-0046), and SQ-0003/SQ-0039 (queue reversal using stack vs recursion; one logical task with method variants).
+- Related variants: SQ-0007/RB-0005 string reversal, SQ-0002/STR-0029 bracket validation, SQ-0009/SQ-0040 stack simulation with two vs one queue, SQ-0042/RB-0018 Josephus full order vs survivor, and SQ-0045/LL-0030 group reversal across queue vs linked list.
+- Logged a systematic editorial defect: 12 reviewed SQ records repeat their first public example verbatim as the second example. SQ-0017 also has a wrong first sample output: the final window [30,16,28] has no negative value and should output 0, not -1. No edits made.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Trees and Binary Trees topic audit (90 records), without repeating completed pair decisions.
