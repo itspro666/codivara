@@ -1183,3 +1183,37 @@ Inspected all 30 Bit Manipulation candidates CDA-BIT-0001 through CDA-BIT-0030 a
 All 30 Bit Manipulation candidates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 30 records lack complete input/output contracts, examples, and executable solutions. The prior HSH-0046/BIT-0018 blocker remains unresolved. Existing count-set-bits and single-number-among-pairs exercises require exact legacy comparison. No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Intervals (20 records), then Math and Number Theory (25) and Advanced Algorithms (20), preserving placeholder and overlap blockers.
+
+
+## Duplicate adjudication pass 34 — Intervals title/placeholder audit (2026-11-25)
+
+### Scope and completeness finding
+
+Inspected all 20 Interval candidates CDA-INT-0001 through CDA-INT-0020 across two packs. All 20 are unfinished authoring placeholders: generic interval-task instructions, empty inputFormat/outputFormat, pending examples, and four-language reference solutions marked PENDING. The exact interval topology (closed/open/half-open), integer vs real coordinates, touching-endpoint semantics, empty intervals, duplicate ranges, event ordering, and output/tie rules are not defined. The semantic duplicate audit is therefore **not complete**; the following are title-level overlap risks only.
+
+### High-priority overlap risks
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-INT-0007` vs `CDA-GRD-0002` | **RELATED / possible duplicate after endpoint rules** | INT-0007 removes the fewest intervals to eliminate overlap, equivalent to selecting a maximum-size compatible subset under standard interval scheduling. GRD-0002 maximizes compatible jobs with a setup gap g. If g=0 and both use the same touching-endpoint rule and output only the count, these may be the same task; a positive setup gap or different output could justify a generalization. |
+| `CDA-INT-0008` vs `INT-0014` | **LIKELY SAME INTERVAL-PARTITIONING QUANTITY** | Minimum rooms required for reservations equals peak concurrent interval count under the same endpoint convention. INT-0014 asks for peak concurrent reservations; INT-0008 asks for the minimum number of rooms. These are the same numeric objective under standard interval partitioning, although the output wording differs. |
+| `CDA-INT-0015` vs `CDA-HEAP-0019` / `CDA-TP-0023` | **LIKELY SAME SMALLEST-COVERING-RANGE OBJECTIVE** | INT-0015 asks for the smallest range covering selected sorted lists. HEAP-0019 already has a complete k-list shortest inclusive range contract; TP-0023 covers the three-source specialization. If INT-0015 uses one value from every sorted list and the same shortest-range/tie objective, it is a duplicate/generalization. |
+| `CDA-INT-0004` / `INT-0005` / `INT-0013` | **RELATED merge/insert/connectivity family** | Merging overlaps, inserting a new interval into a disjoint set, and grouping intervals by overlap connectivity all use the same connected-component/union representation. The outputs (union blocks, updated set, component grouping) differ, but a shared endpoint policy and input guarantees are required to decide whether the first two are separate foundational tasks. |
+| `CDA-INT-0016` vs weighted interval scheduling DP candidates | **BLOCKED / likely weighted-scheduling overlap** | “Schedule Weighted Reservations with Compatibility” is the classic weighted interval scheduling objective. The DP inventory does not currently provide a fully authored weighted-interval contract, so compare after relevant DP/Greedy records are finalized. |
+
+### Related but distinct interval objectives
+
+- INT-0001 normalize/compare closed intervals and INT-0002 sort ranges by start boundary are utility operations, not necessarily the same task as merge/overlap detection; exact requested output matters.
+- INT-0003 overlap detection for two ranges is a predicate, whereas INT-0004 merges a collection and INT-0006 computes intersections of two sorted collections.
+- INT-0006 interval-set intersection differs from array/set intersection because it returns continuous coordinate ranges with endpoint semantics.
+- INT-0009 assigns resources to non-overlapping reservations, likely a constructive coloring/assignment witness; INT-0008/0014 return a room count/concurrency scalar. These may share interval-partitioning theory but have different outputs.
+- INT-0010 earliest shared availability window is a multi-calendar intersection query; no exact existing contract was identified.
+- INT-0011 measures continuous covered length; INT-0012 counts covered integer points. These differ when endpoints are real, open/closed, or adjacent integer ranges touch.
+- INT-0017 offline range-coverage queries, INT-0018 dynamic disjoint-range maintenance, and INT-0019 range additions/removals with coordinate compression are distinct query/update models until operation APIs and online/offline requirements are defined.
+- INT-0020 maximum-weight segment under interval contributions is a weighted sweep/coverage optimization, not merely total union length (INT-0011) or integer-point count (INT-0012).
+
+### Review boundary and next continuation
+
+All 20 Interval candidate titles and templates were inspected, but **the semantic duplicate audit is NOT COMPLETE** because all 20 records lack final endpoint, coordinate, input/output, example, and solution contracts. The strongest risks are INT-0008/0014 (minimum rooms vs peak concurrency), INT-0015/HEAP-0019/TP-0023 (smallest covering range), and INT-0007/GRD-0002 (interval scheduling). No records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Math and Number Theory (25 records), then Advanced Algorithms (20), preserving the current placeholder blockers.
