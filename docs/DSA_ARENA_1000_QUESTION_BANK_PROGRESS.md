@@ -730,3 +730,11 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - RB-0051's first example explanation contains a self-correction and is flagged for editorial cleanup; no content edit made.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Linked Lists topic audit (45 records), avoiding all previously adjudicated pairs.
+
+
+## Global duplicate audit — pass 24 (2026-11-25)
+- Reviewed all 45 Linked Lists records (CDA-LL-0001–CDA-LL-0045) across seven packs.
+- No exact duplicate was established within Linked Lists or against the previously audited topic packs. Logged related generalizations/specializations: endpoint insertion vs positional insertion (LL-0005/0006 vs LL-0007); endpoint deletion vs positional deletion (LL-0008/0009 vs LL-0014); recursive target counting in arrays vs linked lists (LL-0015/RB-0008); recursive reverse output for strings vs linked lists (LL-0016/RB-0005); middle node vs k-th from end; delete by head index vs tail rank; cycle entry vs cycle length; one-segment vs repeated k-group reversal; forward vs reverse digit-order addition; sorted doubly vs sorted circular insertion; and polynomial addition vs multiplication.
+- Confirmed distinct node-identity intersection, alternating-position split, palindrome restoration, random-pointer deep clone, doubly/circular invariants, stable pivot partition, merge-sort relinking, and k-part consecutive split contracts.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Stacks and Queues topic audit (45 records), without repeating completed pair decisions.
