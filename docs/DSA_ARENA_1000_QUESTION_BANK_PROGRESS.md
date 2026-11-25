@@ -793,3 +793,13 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Technical QA: DP-0071–0080 all use a generic bitmask-selected-subset instruction despite stock-trading titles; DP-0041 longest common substring is assigned a generic interval-DP instruction. These need problem-specific editorial review.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: await/fill complete DP contracts before final adjudication; Graphs currently has no authored packs and cannot yet be audited at record level.
+
+
+## Global duplicate audit — pass 31 (2026-11-25)
+- Inspected all 80 Graphs candidate records (CDA-GRAPH-0001–CDA-GRAPH-0080) across eight packs.
+- **Record-level semantic audit remains blocked:** 80/80 statements are generic graph-authoring instructions; 80/80 inputFormat/outputFormat fields are empty; 80/80 examples are pending; 80/80 four-language reference-solution sets are PENDING.
+- Logged internal likely overlaps: GRAPH-0017/0018 (bipartite/two-team assignment), GRAPH-0020/0021/0079 (bridge count/list/combined bridge-articulation), GRAPH-0022/0024 (Kosaraju/Tarjan SCC), GRAPH-0045/0046/0055/0078 (dynamic connectivity), GRAPH-0047/0048 (Kruskal/Prim MST), GRAPH-0057/0058 (Edmonds-Karp/Dinic max flow), and GRAPH-0061/0062 (general/Hopcroft-Karp bipartite matching).
+- Logged blocked cross-topic overlaps: GRAPH-0027/DP-0082/RB-0060 (DAG path count), GRAPH-0035/DP-0085 (one free edge), GRAPH-0036/0037/DP-0084 (bounded stops/edges), GRAPH-0066/RB-0036 (Hamiltonian path), GRAPH-0067/RB-0039 (Hamiltonian cycle count), GRAPH-0068/DP-0094 (TSP), GRAPH-0070/TB-0031 (LCA), and GRAPH-0074/TB-0029 (tree diameter). Legacy exercise overlap risks remain for adjacency-list construction, topological order, directed cycle, redundant connection, BFS/maze, and component-count candidates.
+- Tracker inconsistency: topic allocation still reports Graphs 0/80 although eight graph packs and 80 candidate IDs are present; no count was silently changed.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Tries topic inventory (20 records), without repeating the Graphs placeholder findings.
