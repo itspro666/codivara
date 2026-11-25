@@ -720,3 +720,13 @@ Next: continue any remaining Hashing candidates not yet adjudicated, then procee
 - No problem records changed/deleted/merged/accepted/published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 
 Next: begin the next unreviewed topic cluster from the audit progress ledger; do not revisit Hashing unless a blocked contract is finalized or an owner decision changes.
+
+
+## Global duplicate audit — pass 23 (2026-11-25)
+- Completed a full title/contract review of all 60 Recursion and Backtracking records (CDA-RB-0001–CDA-RB-0060) across six packs.
+- Strong duplicate candidates: RB-0037/RB-0056 (same perfect-assignment count under a compatibility matrix; recommend RB-0056 canonical) and RB-0049/STR-0065 (minimum parenthesis removals with all distinct valid outputs; STR-0065 remains unfinished).
+- Contract-blocked likely overlaps: RB-0016/MATH-0008 (modular power), RB-0020/DP-0001 (1-or-2 staircase count), RB-0052/DP-0095 (minimize maximum worker workload), RB-0053/DP-0026 (target sign-assignment count), RB-0058/DP-0064 (true Boolean parenthesization count), and RB-0060/DP-0082 (DAG path count). The DP/Math counterpart records are generic placeholders; no final merge decision is authorized.
+- Related-but-distinct findings include recursive pair GCD vs many-value GCD; exact vs modular binomial coefficients; recursive first occurrence on a duplicate-capable array vs strict sorted-array search; path enumeration vs path counting; Hamiltonian witness vs count; palindrome partition enumeration vs minimum cuts; word segmentation with reuse vs without reuse; assignment count vs minimum-cost assignment; and distinct arithmetic-expression grammars.
+- RB-0051's first example explanation contains a self-correction and is flagged for editorial cleanup; no content edit made.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Linked Lists topic audit (45 records), avoiding all previously adjudicated pairs.
