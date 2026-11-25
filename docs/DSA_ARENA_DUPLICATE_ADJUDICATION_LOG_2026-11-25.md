@@ -938,3 +938,55 @@ Reviewed all 35 Heap/Priority Queue records CDA-HEAP-0001 through CDA-HEAP-0035 
 All 35 Heap/Priority Queue records were inspected. The new high-confidence duplicate candidate is HEAP-0031/GRD-0018; HEAP-0024/DP-0100 remains blocked until DP-0100 is finalized. All prior heap comparisons were preserved rather than repeated. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
 
 Next: Greedy Algorithms (45 records) is the next topic in the tracker. Compare it with Heap scheduling/selection, Sliding Window grouping, Sorting, Binary Search, and DP; preserve prior pair decisions and avoid repeating them.
+
+
+## Duplicate adjudication pass 29 — Greedy Algorithms topic review (2026-11-25)
+
+### Scope
+
+Reviewed all 45 Greedy Algorithms records CDA-GRD-0001 through CDA-GRD-0045 across five packs. Compared against Heap/Priority Queue, Sliding Window, Strings, Stacks/Queues, Two Pointers, Binary Search, Recursion/Backtracking, and relevant DP candidates. Previously logged Heap-0031/Greedy-0018 was preserved as an existing decision and is not counted as a new adjudication here.
+
+### New duplicate candidates
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-GRD-0012` vs `CDA-SQ-0026` | **DUPLICATE CANDIDATE — one circular fuel-tour problem** | Both use per-station fuel supply and fuel cost to reach the next station, and return the smallest starting index that completes the circular route or -1. The data model, objective, and tie rule match; retain one canonical question and teach greedy/two-pointer implementations as methods. |
+| `CDA-GRD-0015` vs `CDA-SQ-0029` | **DUPLICATE CANDIDATE — same remove-k-digits task** | Both remove exactly k digits from a non-negative decimal string to minimize the remaining number, strip leading zeroes, and return 0 when empty. Monotonic-stack technique is an implementation choice, not a different problem. |
+| `CDA-GRD-0039` vs `CDA-BS-0034` | **DUPLICATE CANDIDATE — recommend BS-0034 canonical** | Both choose exactly k sites from sorted distinct integer coordinates on a line to maximize the minimum pairwise distance and return that maximum. Greedy feasibility plus binary search is the same core contract. |
+| `CDA-GRD-0041` vs `CDA-SQ-0041` | **DUPLICATE CANDIDATE — same minimum-insertion parentheses task** | Both accept a string containing only '(' and ')' and return the minimum number of inserted parentheses required to make it balanced. No distinct constraint or output is stated. |
+| `CDA-GRD-0043` vs `CDA-STR-0007` | **DUPLICATE CANDIDATE — recommend STR-0007 canonical** | Both delete lowercase characters until every remaining character has a distinct positive frequency and minimize the number of deletions; complete examples confirm the same frequency-reduction objective. |
+| `CDA-GRD-0018` vs `CDA-HEAP-0031` | **Previously logged duplicate candidate — retained, not re-adjudicated** | Both schedule unit-time jobs under deadlines, at most one per slot, maximizing total profit/score. Pass 28 already recommends GRD-0018 canonical. |
+
+### Blocked likely overlaps / related contracts
+
+| Pair / cluster | Disposition | Evidence / rationale |
+|---|---|---|
+| `CDA-GRD-0011` vs `CDA-DP-0040` | **BLOCKED / likely duplicate candidate** | GRD-0011 minimizes jumps to reach the final array index when each value is a maximum jump length. DP-0040 is titled “Minimum Jumps to Reach End via DP” but its prompt is a generic DP placeholder. Finalize the DP contract before deciding whether it has a different jump model or reachability convention. |
+| `CDA-GRD-0040` vs `CDA-RB-0052` / `CDA-DP-0095` | **RELATED contiguous partition vs unrestricted worker assignment; DP comparison blocked** | GRD-0040 partitions an ordered non-negative sequence into at most k contiguous groups, minimizing the maximum group sum. RB-0052 assigns positive jobs in any order to identical workers and minimizes maximum workload. Contiguity and assignment restrictions make these different contracts. DP-0095 is unfinished and must specify whether its jobs are ordered/contiguous before comparison. |
+| `CDA-GRD-0023` vs `CDA-GRD-0032` | **RELATED backward feasibility calculation** | Both compute minimum initial resource needed to complete tasks/projects in a fixed order. GRD-0023 models per-task energy consumption and a minimum pre-task energy threshold; GRD-0032 models net capital gain/loss and a pre-project capital threshold. They share a backward recurrence but have different input semantics; retain only if both models add distinct learning value. |
+| `CDA-GRD-0036` vs `CDA-DP-0031` | **RELATED LIS reduction / DP contract unfinished** | Non-crossing bridges reduce to a longest increasing subsequence after sorting one bank coordinate and carefully handling ties on the other. DP-0031 is an unfinished LIS-length placeholder. Keep as a geometry/application specialization only if its bridge crossing/tie contract is intentionally taught separately. |
+| `CDA-GRD-0038` vs `CDA-GRD-0044` | **RELATED unweighted vs weighted median equalization** | GRD-0038 minimizes total unit-cost absolute adjustment and chooses a median height; GRD-0044 minimizes weighted absolute adjustment with per-position positive weights and reports an optimal weighted-median target. Weighted costs generalize the unweighted case. |
+| `CDA-GRD-0016` vs `CDA-GRD-0022` | **RELATED interval-covering greedy patterns** | GRD-0016 chooses the fewest points/arrows to hit every closed target interval. GRD-0022 chooses the fewest tap intervals to cover the continuous garden [0,n]. Both are minimum interval-covering problems, but their target sets and coverage contracts differ. |
+
+### Distinct contracts confirmed
+
+- GRD-0009 maximizes the number of cross-set applicant/role pairs within tolerance, with potentially unequal set sizes. TP-0040/BS-0047 minimize the maximum difference while pairing every element of one or both equal/unequal-sized arrays. Different matching cardinality and optimization objective.
+- GRD-0014 requires every occurrence of a character to belong to one segment (partition labels). STR-0068 only requires no repeated character within each segment; a character may occur in multiple segments. The predicates are different.
+- GRD-0017 minimizes arbitrary swaps needed for every prefix of a bracket string to be balanced; GRD-0045 moves all opening brackets before all closing brackets. The latter is a stronger final arrangement, not the same minimum-swap predicate.
+- GRD-0029 permits adjacent swaps to group ones; SW-0032 permits arbitrary swaps. Adjacency changes the minimum cost and problem contract.
+- GRD-0008 uses a fixed maximum travel range on a linear route; HEAP-0024 selects among stations with variable fuel quantities. GRD-0012's circular fuel supply/cost route is a separate feasibility problem.
+- GRD-0020 minimizes total waiting for one server; GRD-0034 minimizes total completion/waiting cost for multiple identical servers; HEAP-0025 assigns online arriving tasks to weighted servers. Different server and arrival models.
+- GRD-0028 selects the maximum number of courses with durations/deadlines, whereas HEAP-0031 selects unit-time jobs for maximum profit. Different cardinality vs profit objectives.
+- GRD-0026 maximizes the number of events attended across days; HEAP-0020 assigns delayed meetings to rooms and reports the most-used room. Different scheduling outputs.
+- GRD-0040's minimum maximum contiguous-group sum is not the same as BS-0035's maximum minimum piece sum. Both binary-search a partition threshold but optimize opposite quantities.
+- GRD-0045's all-open-brackets-first target differs from SQ-0041/GRD-0041's minimum insertion count to make each prefix valid.
+
+### Manual content-QA findings
+
+Across the five Greedy packs, 38 of 45 second-example explanations use the same generic sentence (“This second example exercises a different boundary or tie condition under the same decision rule.”) rather than explaining the actual sample. The sample inputs/outputs are not all duplicates, but these explanations are editorial placeholders and must be replaced before acceptance. No sample or problem content was edited during this audit.
+
+### Review boundary and next continuation
+
+All 45 Greedy records were inspected. Five new duplicate candidates were identified (GRD-0012/SQ-0026, GRD-0015/SQ-0029, GRD-0039/BS-0034, GRD-0041/SQ-0041, GRD-0043/STR-0007); GRD-0018/HEAP-0031 remains the previously logged candidate. Two DP comparisons remain blocked by generic placeholders. No problem records were changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed.
+
+Next: Dynamic Programming (100 records) is the next planned topic. The current DP packs contain many generic authoring prompts rather than complete problem contracts; classify overlaps as blocked where the actual input/output semantics remain unspecified, and do not treat titles alone as final duplicate proof.
