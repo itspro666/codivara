@@ -29,6 +29,9 @@ public class AuthService {
     }
     @Transactional(readOnly=true)
     public AuthResponse login(LoginRequest request) {
+        // BCrypt only processes the first 72 UTF-8 bytes. Apply the same bound on login
+        // as registration so overlong input cannot be silently truncated by the encoder.
+        validateBcryptPasswordLength(request.password());
         AppUser user=users.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .orElseThrow(() -> new IllegalArgumentException("Email or password is incorrect."));
         if (!user.isEnabled() || !passwordEncoder.matches(request.password(), user.getPasswordHash()))
@@ -47,7 +50,7 @@ public class AuthService {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-    /** BCrypt only incorporates the first 72 UTF-8 bytes; reject longer new passwords to avoid prefix collisions. */
+    /** BCrypt only incorporates the first 72 UTF-8 bytes; reject longer passwords consistently. */
     private void validateBcryptPasswordLength(String password) {
         if (password == null || password.getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new IllegalArgumentException("Password must not exceed 72 UTF-8 bytes.");
