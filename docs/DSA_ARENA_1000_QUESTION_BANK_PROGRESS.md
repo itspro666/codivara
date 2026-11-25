@@ -747,3 +747,12 @@ Next: begin the next unreviewed topic cluster from the audit progress ledger; do
 - Logged a systematic editorial defect: 12 reviewed SQ records repeat their first public example verbatim as the second example. SQ-0017 also has a wrong first sample output: the final window [30,16,28] has no negative value and should output 0, not -1. No edits made.
 - No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
 - Next: Trees and Binary Trees topic audit (90 records), without repeating completed pair decisions.
+
+
+## Global duplicate audit — pass 26 (2026-11-25)
+- Reviewed all 90 Trees and Binary Trees records (CDA-TB-0001–CDA-TB-0090) across nine packs, including cross-topic comparisons with Recursion/Backtracking, Linked Lists, Stacks/Queues, Binary Search, Sorting, Arrays, and DP.
+- Duplicate candidates: TB-0002/TB-0048 (same inorder traversal, recursive vs iterative method) and TB-0003/TB-0050 (same postorder traversal, recursive vs one-stack method). TB-0047's all-three-traversal output is an aggregate related to the individual traversals.
+- Logged related but distinct contracts for root-leaf vs arbitrary downward path counts, scalar vs witness maximum path sum, vertical traversal vs vertical sum, real-node count width vs positional width, perfect vs complete trees, subtree containment vs whole-tree equality, foldability vs value-sensitive symmetry, minimum vertex cover vs weighted independent set, and one-depth vs all-level queries.
+- Compared general-tree LCA/reconstruction/order-statistics with strict BST counterparts; BST ordering guarantees change the contract/algorithm. Serialization and deserialization remain inverse operations, not duplicates.
+- No problem records changed, deleted, merged, accepted, rights-cleared, or published. No validators, compilers, testcase runners, migrations, database operations, or judge changes were performed. PR remains draft/open/unmerged; GitLab remains authoritative.
+- Next: Binary Search Trees topic audit (35 records), avoiding repeated general-tree decisions.
