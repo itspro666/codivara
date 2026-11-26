@@ -46,6 +46,10 @@ server {
         default_type application/json;
         add_header Retry-After "60" always;
         add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
         return 429 '{"status":429,"error":"Too Many Requests","message":"Too many login attempts. Please wait before trying again."}';
     }
 
@@ -69,6 +73,10 @@ server {
         default_type application/json;
         add_header Retry-After "60" always;
         add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
         return 429 '{"status":429,"error":"Too Many Requests","message":"Too many registration attempts. Please wait before trying again."}';
     }
 
