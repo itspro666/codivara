@@ -2,7 +2,7 @@
 
 **Last reconciled:** 2026-11-26  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head at review:** `2ead9c8db422f6c5bf8869843203d857506f2c9b`  
+**Latest branch head at review:** `b73339055e530dd71213d0d1344fef1157f0417c`  
 **Latest code change:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
@@ -18,7 +18,7 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 | Supply-chain pipeline | BLOCKED_RUNNER | Candidate run #962 failed before job steps; runner name empty and steps empty; scan result is not available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior run #86 passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Controllers/services/routes exist; route-to-service-to-repository integration and real user journeys still need systematic verification |
-| Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT bearer API, database-backed enabled/role lookup and USER/ADMIN boundaries exist; login now enforces the same BCrypt 72 UTF-8 byte limit as registration, with regression tests added; login/register rate limiting was not found in the inspected auth controller/service/security configuration and remains a high-priority abuse-control gap |
+| Authentication/authorization | EDGE_RATE_LIMIT_CONFIGURED_UNVERIFIED | JWT bearer API, database-backed enabled/role lookup and USER/ADMIN boundaries exist; login enforces the BCrypt 72 UTF-8 byte limit; host Nginx example now rate-limits login/register by client IP; live host installation and 429 behavior remain unverified |
 | Database migrations | IMPLEMENTED_UNVERIFIED | Flyway enabled, Hibernate schema mode is validate and migrations are additive by policy; clean-install and upgrade-path verification against isolated MySQL required |
 | Backup/restore | NOT_STARTED | No successful isolated restore evidence in this working audit |
 | Observability/logging | IN_PROGRESS_AUDIT | Actuator health probes and metrics are configured; log redaction, actionable alerting and operations evidence need review |
@@ -37,7 +37,7 @@ These are static observations from the current working branch, not runtime test 
 - `ProductionSecurityGuard`: production profile rejects weak/known-local JWT, admin and database credentials, rejects local admin email, and requires explicit HTTPS CORS origins. A dedicated unit-test class covers representative rejection cases. The latest local Windows verification run passed all 7 `ProductionSecurityGuardTest` tests.
 - `SecurityConfig`: stateless bearer-token authentication; CSRF is disabled consistently with the non-cookie API contract; CORS credentials are disabled; API auth failures return 401 and authorization failures 403; admin APIs require ROLE_ADMIN; info/metrics require ROLE_ADMIN.
 - `AuthService`: registration creates a user and returns an access token immediately; password length is bounded to BCrypt's 72 UTF-8 byte limit. A gap was found: login did not apply the same byte bound. Login now rejects passwords over 72 UTF-8 bytes before database lookup, and tests cover over-limit rejection plus exact-limit acceptance. Local Windows verification on 2026-11-26 passed all 5 `AuthServiceTest` tests, including the new login byte-limit regressions. The full backend suite passed: 113 tests, 0 failures, 0 errors, 0 skipped. Hosted CI remains separately blocked before job steps start.
-- `AuthController` maps register and login directly to `AuthService`; no rate-limiting mechanism was found in the inspected controller, service or `SecurityConfig`. This is a source-review finding, not proof that no upstream proxy/WAF limit exists. Add application-level, shared-store throttling for authentication attempts (with safe account/IP controls, retry behavior and tests) before exposing public registration/login to untrusted traffic. Avoid account-lockout designs that let attackers deny service to known users.
+- `AuthController` maps register and login directly to `AuthService`; no application-level limiter was found. To address the immediate public-edge abuse gap without account lockout, the host Nginx example applies shared-memory per-client-IP limits: login 10r/m with burst 10; registration 1r/m with burst 2. The public edge overwrites `X-Forwarded-For` with the actual remote address. The rate-zone include must be installed at Nginx `http` scope. These are source/config changes only; live host installation, `nginx -t` and 429 behavior are unverified. Users behind shared NAT may share the IP bucket; distributed attacks still require upstream WAF/bot controls.
 - `JwtService` issues HS256 access tokens, requires a secret of at least 32 UTF-8 bytes, caps token lifetime at 24 hours and validates signature, algorithm, timestamps, subject, user ID and role-claim shape. The configured default is 720 minutes (12 hours). The authentication filter resolves enabled state and role from MySQL on every request rather than trusting the token role. Review refresh/revocation/session policy and operational key rotation before production.
 - `AuthContext` / `lib/api.ts`: access token and cached identity are stored in browser localStorage and sent as a Bearer header. This is an explicit XSS-sensitive design choice; do not casually migrate to cookies because that changes the CSRF/session architecture. Verify CSP, output encoding, token expiry and unauthorized-session behavior.
 - `App.tsx`: protected routes and client-side admin route guards exist. These are UX guards only; backend authorization remains the security boundary.
@@ -50,6 +50,7 @@ These are static observations from the current working branch, not runtime test 
 - `docs/PRODUCTION_DEPLOYMENT_NETWORK.md`
 - `docs/PRODUCTION_OPERATIONS_RUNBOOK.md`
 - `deploy/nginx/codivara.conf.example`
+- `deploy/nginx/codivara-rate-limits.conf.example`
 - `docs/CONTENT_RESEARCH_AND_VERIFICATION_STANDARD.md`
 - `docs/LEARNING_LIBRARY_STATUS.md`
 - `docs/RELEASE_ACCEPTANCE_PLAN_V93.md`
@@ -82,8 +83,8 @@ These assets are not evidence of successful live production deployment, recovery
 ## Immediate next actions
 
 1. Resolve hosted-runner availability with GitHub Actions account/repository settings or wait for GitHub runner service recovery; then run the candidate checks once and inspect actual step logs.
-2. Add and test shared-store authentication rate limiting for login and registration before public exposure; ensure the design does not enable trivial account lockout.
-3. Run a focused auth integration test for token expiry, disabled accounts, role changes and unauthorized-session behavior.
+2. Install the Nginx rate-limit zone file at `http` scope with the host site configuration, run `nginx -t`, reload safely and exercise login/registration 429 responses through the real public hostname. Confirm the actual proxy trust chain first.
+3. Run focused auth integration tests for token expiry, disabled accounts, role changes and unauthorized-session behavior.
 4. Audit critical learner/admin journeys route → API → controller → service → repository → migration → tests; fix the highest-impact integration gaps.
 5. Validate production Compose rendering and startup guard contracts without reading any `.env` file.
 6. Add a backup/restore rehearsal only against an isolated disposable database.
