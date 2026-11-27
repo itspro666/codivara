@@ -29,6 +29,7 @@ class AuthServiceTest {
             Locale.setDefault(Locale.forLanguageTag("tr-TR"));
             String passwordAtByteLimit = "😀".repeat(18);
             when(users.existsByEmailIgnoreCase("info@example.com")).thenReturn(false);
+            when(passwordEncoder.encode(passwordAtByteLimit)).thenReturn("encoded-password");
 
             AppUser persisted = mock(AppUser.class);
             when(persisted.getId()).thenReturn(17L);
@@ -45,6 +46,7 @@ class AuthServiceTest {
             ArgumentCaptor<AppUser> saved = ArgumentCaptor.forClass(AppUser.class);
             verify(users).save(saved.capture());
             assertEquals("info@example.com", saved.getValue().getEmail());
+            assertEquals("encoded-password", saved.getValue().getPasswordHash());
             assertEquals("test-token", response.accessToken());
         } finally {
             Locale.setDefault(original);
