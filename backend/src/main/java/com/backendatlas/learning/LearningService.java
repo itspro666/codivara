@@ -76,17 +76,20 @@ public class LearningService {
     @Transactional(readOnly=true)
     public DashboardSummary dashboard(){
         AppUser user=currentUser.requireUser();
-        long due=progress.findDuePublicProgress(user.getId(),LocalDateTime.now()).size();
+        LocalDateTime now=LocalDateTime.now();
         Double average=attempts.averageScoreForUser(user.getId());
         return new DashboardSummary(questions.countPublic(),progress.countPublicProgressByStatus(user.getId(),ProgressStatus.GOT_IT),
-                due,bookmarks.findAllPublicByUserId(user.getId()).size(),average==null?0:Math.round(average*10.0)/10.0,attempts.countByUser_Id(user.getId()));
+                progress.countDuePublicProgress(user.getId(),now),bookmarks.countPublicByUserId(user.getId()),
+                average==null?0:Math.round(average*10.0)/10.0,attempts.countByUser_Id(user.getId()));
     }
     @Transactional(readOnly=true)
     public ProgressSummary progressSummary(){
         Long id=currentUser.requireUser().getId();
-        long due=progress.findDuePublicProgress(id,LocalDateTime.now()).size();
+        LocalDateTime now=LocalDateTime.now();
         return new ProgressSummary(progress.countPublicProgressByStatus(id,ProgressStatus.LEARNING),
-                progress.countPublicProgressByStatus(id,ProgressStatus.REVIEW),progress.countPublicProgressByStatus(id,ProgressStatus.GOT_IT),due);
+                progress.countPublicProgressByStatus(id,ProgressStatus.REVIEW),
+                progress.countPublicProgressByStatus(id,ProgressStatus.GOT_IT),
+                progress.countDuePublicProgress(id,now));
     }
     @Transactional(readOnly=true)
     public List<AttemptDto> quizHistory(){
@@ -144,8 +147,6 @@ public class LearningService {
         }
         String mode=request.mode()==null?"QUIZ":request.mode().trim().toUpperCase(Locale.ROOT);
         if(!List.of("QUIZ","MOCK_INTERVIEW","PRACTICE").contains(mode))mode="QUIZ";
-        // Never trust a browser-provided duration for learning analytics or study-plan minutes.
-        // Measure elapsed time from the persisted server-side session timestamps instead.
         LocalDateTime submittedAt = LocalDateTime.now();
         int durationSeconds = session.elapsedDurationSeconds(submittedAt);
         session.markSubmitted(submittedAt);

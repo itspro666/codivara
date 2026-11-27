@@ -14,8 +14,8 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 |---|---|---|
 | Production network topology | IMPLEMENTED_UNVERIFIED | Production Compose overlay and Nginx topology guide exist; no real host/firewall/TLS verification |
 | Production configuration guard | IMPLEMENTED_UNVERIFIED | Guard rejects weak/known-local production credentials and unsafe origins; prior local unit tests passed |
-| CI pipeline | BLOCKED_RUNNER | Latest CI run #1200 (ID `46057467991`) on head `fa0f0efe9a7ed54bb9ee9222c81d643654865214` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
-| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #997 (ID `46056388849`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
+| CI pipeline | BLOCKED_RUNNER | Latest CI run #1203 (ID `46063549486`) on head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
+| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1007 (ID `46063549321`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
@@ -73,8 +73,8 @@ These assets are not evidence of successful live production deployment, recovery
 
 | Evidence | Result | Interpretation |
 |---|---|---|
-| Latest observed Codivara CI run #1161 / ID `45684344218`, head `2ead9c8db422f6c5bf8869843203d857506f2c9b` | FAILURE; four jobs failed, Docker integration skipped | All four jobs had empty step lists, blank runner names and completed in about two seconds. Job-log download returned BlobNotFound. No test step is shown as executed; exact root cause remains unknown |
-| Latest observed supply-chain run #965 / ID `45684344242`, same head | FAILURE | Security job had empty steps and blank runner name; no Trivy scan result was produced |
+| Latest observed Codivara CI run #1203 / ID `46063549486`, head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` | FAILURE; four jobs failed, Docker integration skipped | All four jobs had empty step lists, blank runner names and completed in about two seconds. Job-log download returned BlobNotFound. No test step is shown as executed; exact root cause remains unknown |
+| Latest observed supply-chain run #1007 / ID `46063549321`, same head | FAILURE | Security job had empty steps and blank runner name; no Trivy scan result was produced |
 | Earlier candidate CI run #1153 / ID `45683905100` | FAILURE | Same pre-step/empty-log behavior |
 | `main` run #138 / ID `44602987782`, commit `de7da43d51219d5f337024708b81e3234edda464` | FAILURE (prior snapshot) | Historical snapshot; inspect current status before drawing conclusions |
 | `ci/fix-first-run-failures` run #56 / ID `44068135113`, commit `24e0bf0445823d9b100177ae2dd94bb8df7ed84c` | SUCCESS | Historical evidence only |
@@ -117,7 +117,7 @@ The first frontend readiness attempt failed only because dependencies were not i
 
 The local install generated an untracked `frontend/package-lock.json`. The user supplied lockfile metadata showing lockfile version 3 and esbuild 0.28.2 with an integrity hash; the full lockfile itself has not been made available for inspection, so it has not been reviewed or committed. The GitHub workflow uses `npm install --no-audit --no-fund`, followed by `npm audit --audit-level=high`. The lockfile is not part of this authentication change batch.
 
-## Verification state for this change batch
+## Latest hosted workflow recheck — 2026-11-28\n\nCodivara CI run #1203 (ID `46063549486`) and supply-chain run #1007 (ID `46063549321`) on code head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` completed as failures. Backend, frontend, content-policy and isolated-runner jobs reported `steps: null`; Docker integration was skipped. This is consistent with the previously observed pre-step runner failure. No source tests or security scans are evidenced as having executed.\n\n## Verification state for this change batch
 
 **NOT RUN, by explicit user instruction:** Maven tests, frontend tests, typecheck, build, Flyway migration execution, HTTP integration tests and live logout/revocation checks. Regression tests were edited but not executed. The user will run the consolidated verification locally after the five audit areas are complete.
 
