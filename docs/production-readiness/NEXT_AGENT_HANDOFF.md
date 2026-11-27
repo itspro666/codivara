@@ -3,7 +3,7 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `4c4146097097c61cda9dee6ebff44daae042d533`  
+**Latest branch head:** `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`  
 **Latest code change:** server-generated request correlation IDs with MDC propagation and focused regression tests (not run)  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
@@ -31,12 +31,12 @@
 - A repository-wide GitHub tree scan completed at this branch snapshot: 1,881 tracked paths, including 197 backend, 62 frontend, 31 runner, 1,168 content, 235 documentation and 163 script entries (top-level path counts; directory entries are included).
 - Read the architecture, README, production-readiness plan/status/handoff/acceptance criteria, deployment/operations docs, CI/security workflows, Compose files, Nginx examples and key backend/frontend authentication/security modules.
 - Added `RequestCorrelationIdFilter` and focused tests. It generates a UUID server-side, ignores any client-provided `X-Request-Id`, returns the generated ID, places it in MDC for logs, and restores thread-local MDC state after the request. `application.yml` now includes the request ID in the log level pattern.
-- Commit `76c0463be56da18c1919f1000f661d46b9736bc4` added correlation IDs. Commit `4c4146097097c61cda9dee6ebff44daae042d533` hardens quiz duration accounting: backend derives duration from persisted session timestamps, ignores the browser's duration for all stored analytics, and clamps it to 0–7,200 seconds. A deterministic session constructor seam and three unit tests were added. No tests, builds, migrations, Docker commands or runtime checks were run.
+- Commit `76c0463be56da18c1919f1000f661d46b9736bc4` added correlation IDs. Commit `4c4146097097c61cda9dee6ebff44daae042d533` hardens quiz duration accounting using server timestamps (0–7,200 seconds) with three unit tests. Commit `bc0c2d18f2ab5d83a4edd78c6af41af42937f281` makes learner catalogue/question/progress/bookmark/recommendation visibility require the full active language → technology → topic hierarchy, while preserving historical rows. The public repository methods were renamed and all identified call sites plus publication-visibility unit tests were updated. No tests, builds, migrations, Docker commands or runtime checks were run.
 - Preserve the previously reported local untracked `frontend/package-lock.json`; do not overwrite or discard it.
 
 ## Next task: continue learner-flow correctness audit and CI-host diagnosis
 
-- Review quiz lifecycle end-to-end next: session ownership/expiry/replay behavior, topic and question publication/active-state constraints, and frontend handling of server-measured duration.
+- Review quiz lifecycle end-to-end next: session ownership/expiry/replay behavior, server-measured duration display, and database query behavior for the new active-hierarchy JPQL. Confirm all repository method references and run focused tests/backend verification when implementation is ready.
 - Continue mapping dashboard, progress, bookmarks and revision flows through controller/service/repository/migrations. Add focused regression tests for any concrete defect found.
 - Recheck GitHub Actions runner allocation and log retrieval; the latest run documented below predates the newest commit.
 

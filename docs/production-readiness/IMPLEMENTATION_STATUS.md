@@ -2,7 +2,7 @@
 
 **Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head:** `4c4146097097c61cda9dee6ebff44daae042d533`  
+**Latest branch head:** `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`  
 **Latest implementation:** server-generated request correlation IDs and MDC propagation  
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
@@ -17,7 +17,7 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 | CI pipeline | BLOCKED_RUNNER | Candidate CI run #1194 (ID `46056472348`) failed with four jobs showing no step data and Docker integration skipped; job-log retrieval returned BlobNotFound. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
 | Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #997 (ID `46056388849`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
-| Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz submission now derives recorded duration from server-side session timestamps rather than trusting the browser; focused unit tests added but not run. Route-to-service-to-repository integration and real user journeys still need systematic verification |
+| Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
 | Database migrations | IMPLEMENTED_UNVERIFIED | Flyway enabled, Hibernate schema mode is validate and migrations are additive; V48 is pending local upgrade-path verification |
 | Backup/restore | NOT_STARTED | No successful isolated restore evidence in this working audit |
@@ -48,6 +48,7 @@ These are static observations from source review, not runtime test results:
 - Frontend includes learner, admin, content, DSA, playground, study-plan, recommendations, projects and interview-journal routes. Presence of a route does not prove its API integration is complete.
 - `RequestCorrelationIdFilter` generates a UUID for each HTTP request, deliberately ignores client-supplied request IDs, returns `X-Request-Id`, places the same value in MDC for log correlation, and restores/removes MDC state in `finally`. Focused tests were added for response/MDC consistency, untrusted incoming IDs and MDC restoration; they have not been run.
 - Quiz submission no longer trusts the client-reported `durationSeconds` for persisted attempts, study-plan practice minutes or the response. `QuizSession` measures elapsed seconds between its server-created `created_at` and server-side submission time, clamps negative values to zero and caps recorded time at 7,200 seconds. The request field remains for backward compatibility and retains its validation constraints. `QuizSessionDurationTest` covers normal elapsed time, negative clock deltas and the 2-hour cap; tests have not been run.
+- Public catalogue and question visibility now consistently follows the active hierarchy: language, technology and topic must all be active in addition to the question being published. Question search/detail, mixed/topic quiz pools, dashboard question counts, progress/revision lists, bookmark lists, progress counts, recommendations and catalogue technology/topic listings use explicit JPQL queries with the hierarchy constraints. Historical progress/bookmark/attempt rows are preserved; deactivation hides content rather than deleting history. Static call-site review completed; no backend build or runtime query validation has been run.
 - Authentication edge abuse protection is configured in the host Nginx example: login 10r/m with burst 10; registration 1r/m with burst 2; 429 JSON with Retry-After; forwarded client IP overwritten at the public trust boundary. Static validator passed 22/22 contracts in the user's local run. Live Nginx installation, `nginx -t` and live 429 behavior remain unverified. Shared NAT users may share an IP bucket; distributed attacks still require upstream WAF/bot controls.
 
 ## Verified repository assets (existence only)

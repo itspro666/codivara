@@ -51,3 +51,12 @@
 - Added deterministic session timestamp construction for unit tests and `QuizSessionDurationTest` cases for normal elapsed time, negative elapsed time and the 2-hour cap.
 - Commit: `4c4146097097c61cda9dee6ebff44daae042d533`.
 - Tests/builds were not run. The change remains IMPLEMENTED_UNVERIFIED.
+
+
+## 2026-11-28 — Enforce active catalogue hierarchy in learner APIs
+
+- Found a visibility inconsistency: catalogue endpoints filtered active rows, but published-question queries, mixed/topic quiz pools, dashboard totals, progress/revision, bookmarks and recommendations filtered only on `published` or the leaf row's `active` flag. A deactivated parent language or technology could therefore leave child learning content discoverable through other API paths.
+- Added explicit JPQL repository queries requiring the language, technology and topic to all be active for public question visibility. Applied the same hierarchy to question search/detail, quiz question pools, dashboard question totals, progress summaries/counts, due-review and bookmark lists, recommendations, and catalogue technology/topic lists.
+- Preserved historical progress, bookmarks and quiz records; deactivation only removes the affected content from public learner surfaces. Updated service call sites and publication-visibility unit tests for the new repository methods.
+- Commit: `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`.
+- Static call-site review completed. No tests, builds or runtime query validation were run; changes remain IMPLEMENTED_UNVERIFIED.
