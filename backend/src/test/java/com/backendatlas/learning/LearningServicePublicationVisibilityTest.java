@@ -94,7 +94,7 @@ class LearningServicePublicationVisibilityTest {
         verify(progress, times(2))
                 .countDuePublicProgress(
                         eq(21L), any(LocalDateTime.class));
-        verify(progress).countPublicProgressByStatus(21L, ProgressStatus.GOT_IT);
+        verify(progress, times(2)).countPublicProgressByStatus(21L, ProgressStatus.GOT_IT);
         verify(progress).countPublicProgressByStatus(21L, ProgressStatus.LEARNING);
         verify(progress).countPublicProgressByStatus(21L, ProgressStatus.REVIEW);
         verify(bookmarks).countPublicByUserId(21L);
