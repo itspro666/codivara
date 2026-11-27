@@ -1,6 +1,7 @@
 package com.backendatlas.learning;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
@@ -9,6 +10,13 @@ import java.util.Optional;
 public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
     boolean existsByUser_IdAndQuestion_Id(Long userId, Long questionId);
     Optional<Bookmark> findByUser_IdAndQuestion_Id(Long userId, Long questionId);
+
+    @Modifying
+    @Query(value = """
+        INSERT IGNORE INTO bookmarks (user_id, question_id)
+        VALUES (:userId, :questionId)
+        """, nativeQuery = true)
+    int insertIfAbsent(@Param("userId") Long userId, @Param("questionId") Long questionId);
 
     @Query("""
         select b from Bookmark b
