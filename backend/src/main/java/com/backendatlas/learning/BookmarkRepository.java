@@ -18,12 +18,4 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
         order by b.createdAt desc
         """)
     List<Bookmark> findAllPublicByUserId(@Param("userId") Long userId);
-
-    @Query("""
-        select count(b.id) from Bookmark b
-        join b.question q join q.topic t join t.technology tech join tech.language lang
-        where b.user.id = :userId and q.published = true
-          and t.active = true and tech.active = true and lang.active = true
-        """)
-    long countPublicByUserId(@Param("userId") Long userId);
 }

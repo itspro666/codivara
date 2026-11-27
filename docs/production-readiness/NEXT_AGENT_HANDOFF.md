@@ -3,8 +3,8 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `fa0f0efe9a7ed54bb9ee9222c81d643654865214`  
-**Latest code change:** server-generated request correlation IDs with MDC propagation and focused regression tests (not run)  
+**Latest branch head:** `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`  
+**Latest code change:** aggregate learner dashboard counts and quiz short-pool submit compatibility (not run)  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -31,12 +31,12 @@
 - A repository-wide GitHub tree scan completed at this branch snapshot: 1,881 tracked paths, including 197 backend, 62 frontend, 31 runner, 1,168 content, 235 documentation and 163 script entries (top-level path counts; directory entries are included).
 - Read the architecture, README, production-readiness plan/status/handoff/acceptance criteria, deployment/operations docs, CI/security workflows, Compose files, Nginx examples and key backend/frontend authentication/security modules.
 - Added `RequestCorrelationIdFilter` and focused tests. It generates a UUID server-side, ignores any client-provided `X-Request-Id`, returns the generated ID, places it in MDC for logs, and restores thread-local MDC state after the request. `application.yml` now includes the request ID in the log level pattern.
-- Commit `76c0463be56da18c1919f1000f661d46b9736bc4` added correlation IDs. Commit `4c4146097097c61cda9dee6ebff44daae042d533` hardens quiz duration accounting using server timestamps (0–7,200 seconds) with three unit tests. Commit `bc0c2d18f2ab5d83a4edd78c6af41af42937f281` makes learner catalogue/question/progress/bookmark/recommendation visibility require the full active language → technology → topic hierarchy, while preserving historical rows. The public repository methods were renamed and all identified call sites plus publication-visibility unit tests were updated. No tests, builds, migrations, Docker commands or runtime checks were run.
+- Commit `14ee4d586cffd6fe91905f6c9e4d0af28b86a981` fixes short-pool quiz submission: the DTO now accepts 1–30 answers, while service exact-set validation remains. Commit `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` replaces collection materialization in dashboard/progress summary with aggregate JPQL counts for due public progress and visible bookmarks, and updates the publication-visibility service tests. Added `docs/production-readiness/QUIZ_LIFECYCLE_AUDIT.md`. All remain unverified. Commit `4c4146097097c61cda9dee6ebff44daae042d533` hardens quiz duration accounting using server timestamps (0–7,200 seconds) with three unit tests. Commit `bc0c2d18f2ab5d83a4edd78c6af41af42937f281` makes learner catalogue/question/progress/bookmark/recommendation visibility require the full active language → technology → topic hierarchy, while preserving historical rows. The public repository methods were renamed and all identified call sites plus publication-visibility unit tests were updated. No tests, builds, migrations, Docker commands or runtime checks were run.
 - Preserve the previously reported local untracked `frontend/package-lock.json`; do not overwrite or discard it.
 
-## Next task: continue learner-flow correctness audit and CI-host diagnosis
+## Next task: verify learner query correctness and continue learner-flow audit
 
-- Review quiz lifecycle end-to-end next: session ownership/expiry/replay behavior, server-measured duration display, and database query behavior for the new active-hierarchy JPQL. Confirm all repository method references and run focused tests/backend verification when implementation is ready.
+- Quiz lifecycle static audit now covers session ownership, expiry, replay, answer-set matching, option ownership and server-measured duration. Remaining: database-backed tests for 1–2 question pools and concurrent duplicate submission; confirm JPQL active-hierarchy and aggregate count queries against MySQL.
 - Continue mapping dashboard, progress, bookmarks and revision flows through controller/service/repository/migrations. Add focused regression tests for any concrete defect found.
 - Recheck GitHub Actions runner allocation and log retrieval; the latest run documented below predates the newest commit.
 
@@ -115,3 +115,14 @@ Check actual scripts and working directories before running commands. Do not bli
 - Update this handoff with exact branch, commit, latest CI and the single best next starting point.
 - Keep unfinished items and external blockers visible.
 - No intermediate ZIPs. The final ZIP is created only after the agreed readiness gates, from the latest accepted GitHub source revision, excluding secrets, certificates and runtime data.
+
+
+## Latest checkpoint — 2026-11-28
+
+- Branch head: `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`.
+- Quiz submit request now accepts one answer for short published pools; exact persisted question-set matching remains enforced.
+- Dashboard and progress summary use aggregate counts for due public progress; dashboard uses an aggregate count for public bookmarks. These avoid loading potentially large collections solely to calculate counts.
+- `LearningServicePublicationVisibilityTest` updated for aggregate count methods.
+- `docs/production-readiness/QUIZ_LIFECYCLE_AUDIT.md` records static lifecycle findings.
+- No tests, builds, MySQL query validation, migrations, Docker/runtime checks or hosted CI results are claimed for this checkpoint.
+- Best next step: complete learner-flow source audit, then run consolidated backend/frontend verification on the user's Windows clone and add disposable-MySQL integration coverage. Keep all existing safety constraints.

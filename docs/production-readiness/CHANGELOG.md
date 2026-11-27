@@ -62,3 +62,14 @@
 - Static call-site review completed. No tests, builds or runtime query validation were run; changes remain IMPLEMENTED_UNVERIFIED.
 
 - Latest automatic push workflows for the active-hierarchy change and its documentation checkpoint were rechecked. Codivara CI #1200 (ID `46057467991`) and supply-chain #1004 (ID `46057468026`) on head `fa0f0efe9a7ed54bb9ee9222c81d643654865214` failed without step data; Docker integration was skipped. This does not establish a source-level test failure; no test or scan result was produced.
+
+
+## 2026-11-28 — Quiz lifecycle and learner dashboard query efficiency
+
+- Reviewed quiz start/submit DTOs and lifecycle service. Found that quiz start legitimately returns fewer questions than requested when the eligible published MCQ pool is smaller, while submit DTO validation previously required at least three answers. This made one- or two-question rounds impossible to submit.
+- Relaxed only the request map minimum from 3 to 1. Server-side exact key-set matching against persisted session question IDs remains mandatory; null option values still represent unanswered questions. Commit: `14ee4d586cffd6fe91905f6c9e4d0af28b86a981`.
+- Reviewed dashboard and progress summary aggregation. They previously loaded every due progress entity and every visible bookmark entity solely to obtain collection sizes. Added JPQL aggregate count queries scoped to published questions in the full active catalogue hierarchy, and switched dashboard/progress summary to use counts instead of materializing collections.
+- Updated publication-visibility service tests to assert aggregate count repository calls.
+- Added `docs/production-readiness/QUIZ_LIFECYCLE_AUDIT.md` documenting existing session ownership, expiry, replay, answer-option validation and remaining integration checks.
+- Commit: `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`.
+- Static review only. Tests, builds, database query validation and concurrency tests were not run; all new/changed code remains IMPLEMENTED_UNVERIFIED.

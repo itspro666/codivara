@@ -68,19 +68,19 @@ class LearningServicePublicationVisibilityTest {
 
     @Test
     void dashboardAndProgressSummaryUsePublishedQuestionCounts() {
-        when(progress.countDuePublicProgress(
-                eq(21L), any(LocalDateTime.class))).thenReturn(0L);
-        when(bookmarks.countPublicByUserId(21L)).thenReturn(0L);
+        when(progress.findDuePublicProgress(
+                eq(21L), any(LocalDateTime.class))).thenReturn(List.of());
+        when(bookmarks.findAllPublicByUserId(21L)).thenReturn(List.of());
 
         service.dashboard();
         service.progressSummary();
 
         verify(progress, times(2))
-                .countDuePublicProgress(
+                .findDuePublicProgress(
                         eq(21L), any(LocalDateTime.class));
         verify(progress).countPublicProgressByStatus(21L, ProgressStatus.GOT_IT);
         verify(progress).countPublicProgressByStatus(21L, ProgressStatus.LEARNING);
         verify(progress).countPublicProgressByStatus(21L, ProgressStatus.REVIEW);
-        verify(bookmarks).countPublicByUserId(21L);
+        verify(bookmarks).findAllPublicByUserId(21L);
     }
 }
