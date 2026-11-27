@@ -16,6 +16,6 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
      * The version is checked against the database for every authenticated request.
      */
     @Modifying(flushAutomatically = true, clearAutomatically = true)
-    @Query("update AppUser user set user.tokenVersion = user.tokenVersion + 1 where user.id = :userId")
+    @Query("update AppUser u set u.tokenVersion = u.tokenVersion + 1 where u.id = :userId")
     int incrementTokenVersion(@Param("userId") Long userId);
 }
