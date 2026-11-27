@@ -54,7 +54,7 @@ public final class ApiDtos {
     public record QuizStartRequest(@Positive Long topicId, @Min(3) @Max(30) int limit) {}
     public record QuizQuestionDto(Long id, String title, Difficulty difficulty, List<OptionDto> options) {}
     public record QuizStartResponse(String sessionId, Long topicId, String topicTitle, List<QuizQuestionDto> questions) {}
-    public record QuizSubmitRequest(@NotBlank @Pattern(regexp="[0-9a-fA-F-]{36}") String sessionId, @NotNull @Size(min=3, max=30) Map<@NotNull @Positive Long, @NotNull @Positive Long> answers,
+    public record QuizSubmitRequest(@NotBlank @Pattern(regexp="[0-9a-fA-F-]{36}") String sessionId, @NotNull @Size(min=3, max=30) Map<@NotNull @Positive Long, Long> answers,
                                     @Min(0) @Max(7200) int durationSeconds, String mode) {}
     public record QuizSubmitResponse(Long attemptId, int totalQuestions, int correctAnswers,
                                      double scorePercent, int durationSeconds, List<QuizResultItem> results) {}
