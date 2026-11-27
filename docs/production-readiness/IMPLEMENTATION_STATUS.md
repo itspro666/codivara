@@ -129,3 +129,14 @@ No production host deployment, external port scan, real DNS/TLS validation, live
 - See `docs/production-readiness/LEARNER_FLOW_AUDIT.md`.
 
 **Verification:** No tests, builds, migrations or runtime checks were run for this learner-flow change batch.
+
+
+## API input-boundary audit — 2026-11-27
+
+- Added Bean Validation size bounds to admin catalog/question payloads, constrained question options to at most 10, and constrained quiz submissions to the supported 3–30 question range.
+- Added positive-ID constraints for question creation and quiz topic/answer identifiers. Null quiz answer values remain valid to preserve the existing unanswered-question scoring behavior.
+- Admin question metadata now uses locale-independent normalization, and TEXT questions cannot be saved with MCQ options.
+- Added an admin regression test for TEXT/MCQ option consistency. **Not executed**, per user instruction.
+- See `docs/production-readiness/API_INPUT_HARDENING.md`.
+
+**Verification:** No tests, builds, migrations or runtime checks were run for this API input-hardening change batch.
