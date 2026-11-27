@@ -52,6 +52,8 @@ public class AdminService {
         if("MCQ".equals(type)){
             if(request.options()==null || request.options().size()<2)throw new IllegalArgumentException("A multiple-choice question needs at least two options.");
             if(request.options().stream().filter(OptionInput::correct).count()!=1)throw new IllegalArgumentException("A multiple-choice question must have exactly one correct option.");
+        } else if(request.options()!=null && !request.options().isEmpty()) {
+            throw new IllegalArgumentException("Text questions cannot include multiple-choice options.");
         }
         Question q=new Question(topic,request.title().trim(),request.difficulty(),request.experienceLevel().trim().toUpperCase(java.util.Locale.ROOT),type,
                 request.shortAnswer(),request.detailedAnswer(),request.codeExample(),request.codeLanguage(),request.realWorldExample(),
