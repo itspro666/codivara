@@ -144,14 +144,18 @@ public class LearningService {
         }
         String mode=request.mode()==null?"QUIZ":request.mode().trim().toUpperCase(Locale.ROOT);
         if(!List.of("QUIZ","MOCK_INTERVIEW","PRACTICE").contains(mode))mode="QUIZ";
-        session.markSubmitted();
-        QuizAttempt attempt=attempts.save(new QuizAttempt(user,topic,mode,work.size(),correctCount,request.durationSeconds()));
-        studyPlanService.recordQuiz(user.getId(), work.size(), request.durationSeconds());
+        // Never trust a browser-provided duration for learning analytics or study-plan minutes.
+        // Measure elapsed time from the persisted server-side session timestamps instead.
+        LocalDateTime submittedAt = LocalDateTime.now();
+        int durationSeconds = session.elapsedDurationSeconds(submittedAt);
+        session.markSubmitted(submittedAt);
+        QuizAttempt attempt=attempts.save(new QuizAttempt(user,topic,mode,work.size(),correctCount,durationSeconds));
+        studyPlanService.recordQuiz(user.getId(), work.size(), durationSeconds);
         List<QuizAttemptAnswer> answerEntities=work.stream().map(w->new QuizAttemptAnswer(attempt,w.question(),w.selected(),w.correct())).toList();
         answers.saveAll(answerEntities);
         try { eventPublisher.publish(new QuizCompletedEvent(attempt.getId(),user.getId(),topic==null?null:topic.getId(),work.size(),correctCount,attempt.getScorePercent(),Instant.now())); }
         catch(Exception ex){log.warn("Quiz saved but event publication failed for attempt {}",attempt.getId(),ex);}
-        return new QuizSubmitResponse(attempt.getId(),work.size(),correctCount,Math.round(attempt.getScorePercent()*10.0)/10.0,request.durationSeconds(),resultItems);
+        return new QuizSubmitResponse(attempt.getId(),work.size(),correctCount,Math.round(attempt.getScorePercent()*10.0)/10.0,durationSeconds,resultItems);
     }
 
     private LocalDateTime nextReview(ProgressStatus status,int reviewCount){
