@@ -29,6 +29,8 @@ checks = {
     "both auth endpoints return JSON 429 with retry guidance": proxy.count("return 429 '{\"status\":429") == 2 and proxy.count('add_header Retry-After "60" always;') == 2,
     "both named 429 responses preserve browser security headers": proxy.count('add_header Strict-Transport-Security "max-age=31536000" always;') == 3 and proxy.count('add_header X-Content-Type-Options "nosniff" always;') == 2 and proxy.count('add_header X-Frame-Options "DENY" always;') == 2 and proxy.count('add_header Referrer-Policy "strict-origin-when-cross-origin" always;') == 2,
     "production frontend binding remains loopback-only": 'ports: !override ["127.0.0.1:3000:8080"]' in compose,
+    "deployment docs match the production frontend container port": "127.0.0.1:3000:8080 is published" in docs,
+    "deployment docs disclose single-instance non-HA topology": "single-host, single-instance deployment" in docs and "Do not describe this Compose topology as highly available." in docs,
     "deployment docs install rate zones at Nginx http scope": "directives must be loaded at http scope" in docs,
     "deployment docs describe IP-based rather than account lockout limits": "rather than account-based" in docs,
     "deployment docs cover public port restrictions": "Do not expose Docker daemon, database, Redis, Kafka, backend or port 3000 publicly." in docs,
