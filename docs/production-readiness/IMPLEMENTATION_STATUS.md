@@ -118,3 +118,14 @@ The local install generated an untracked `frontend/package-lock.json`. The user 
 ## Not completed
 
 No production host deployment, external port scan, real DNS/TLS validation, live Kubernetes/gVisor/CNI hostile-workload certification, backup restore rehearsal, human accessibility certification, independent content/licensing review, administrator approval, branch protection change, merge or deployment is claimed by this ledger.
+
+
+## Learner workflow audit — 2026-11-27
+
+- Source review found that due-review lists, bookmark lists, dashboard totals and progress summaries could include learner records for questions that an administrator had since unpublished. The per-question progress-status endpoint also did not verify the question was still published.
+- Updated `QuestionProgressRepository` and `BookmarkRepository` to scope these views to published questions, then updated `LearningService` to use the filtered queries. Existing learner progress and bookmark rows are retained; they are hidden while the associated question is unpublished and become visible again if republished.
+- Added `LearningServicePublicationVisibilityTest` regression coverage. **Not executed**, per the user's instruction to defer all test execution until the planned work is complete.
+- Source review also confirmed that quiz-session submission looks up the session by both public ID and authenticated user ID and uses a pessimistic write lock; project and interview-journal updates/deletes include the authenticated user's ID. These are source observations, not database-backed concurrency or multi-account test evidence.
+- See `docs/production-readiness/LEARNER_FLOW_AUDIT.md`.
+
+**Verification:** No tests, builds, migrations or runtime checks were run for this learner-flow change batch.
