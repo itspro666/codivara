@@ -106,6 +106,8 @@ app:
     playground-compile-timeout-ms: 10000
 
 logging:
+  pattern:
+    level: "%5p [requestId=%X{requestId}]"
   level:
     root: INFO
     com.backendatlas: INFO
