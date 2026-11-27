@@ -45,13 +45,15 @@ public class LearningService {
     @Transactional(readOnly=true)
     public ProgressStatus progressStatus(Long questionId){
         Long userId=currentUser.requireUser().getId();
+        questions.findByIdAndPublishedTrue(questionId)
+                .orElseThrow(()->new IllegalArgumentException("Question not found."));
         return progress.findByUser_IdAndQuestion_Id(userId,questionId).map(QuestionProgress::getStatus).orElse(null);
     }
 
     @Transactional(readOnly=true)
     public List<QuestionDto> dueForReview(){
         AppUser user=currentUser.requireUser();
-        return progress.findAllByUser_IdAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(user.getId(),LocalDateTime.now())
+        return progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(user.getId(),LocalDateTime.now())
                 .stream().map(p->QuestionMapper.toDto(p.getQuestion(),bookmarks.existsByUser_IdAndQuestion_Id(user.getId(),p.getQuestion().getId()),p.getStatus())).toList();
     }
 
@@ -68,7 +70,7 @@ public class LearningService {
     @Transactional(readOnly=true)
     public List<QuestionDto> bookmarkedQuestions(){
         AppUser user=currentUser.requireUser();
-        return bookmarks.findAllByUser_IdOrderByCreatedAtDesc(user.getId()).stream()
+        return bookmarks.findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(user.getId()).stream()
                 .map(b->QuestionMapper.toDto(b.getQuestion(),true,progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId()).map(QuestionProgress::getStatus).orElse(null))).toList();
     }
     @Transactional(readOnly=true)
@@ -76,15 +78,15 @@ public class LearningService {
         AppUser user=currentUser.requireUser();
         long due=progress.findAllByUser_IdAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(user.getId(),LocalDateTime.now()).size();
         Double average=attempts.averageScoreForUser(user.getId());
-        return new DashboardSummary(questions.countByPublishedTrue(),progress.countByUser_IdAndStatus(user.getId(),ProgressStatus.GOT_IT),
+        return new DashboardSummary(questions.countByPublishedTrue(),progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(user.getId(),ProgressStatus.GOT_IT),
                 due,bookmarks.findAllByUser_IdOrderByCreatedAtDesc(user.getId()).size(),average==null?0:Math.round(average*10.0)/10.0,attempts.countByUser_Id(user.getId()));
     }
     @Transactional(readOnly=true)
     public ProgressSummary progressSummary(){
         Long id=currentUser.requireUser().getId();
         long due=progress.findAllByUser_IdAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(id,LocalDateTime.now()).size();
-        return new ProgressSummary(progress.countByUser_IdAndStatus(id,ProgressStatus.LEARNING),
-                progress.countByUser_IdAndStatus(id,ProgressStatus.REVIEW),progress.countByUser_IdAndStatus(id,ProgressStatus.GOT_IT),due);
+        return new ProgressSummary(progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.LEARNING),
+                progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.REVIEW),progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.GOT_IT),due);
     }
     @Transactional(readOnly=true)
     public List<AttemptDto> quizHistory(){
