@@ -16,14 +16,32 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
                count(p.id) as progressCount,
                sum(case when p.nextReviewAt <= :now then 1 else 0 end) as dueCount
         from QuestionProgress p
-        where p.user.id = :userId and p.question.published = true
+        join p.question q join q.topic t join t.technology tech join tech.language lang
+        where p.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
         group by p.question.topic.id, p.status
         """)
     List<TopicProgressStats> summarizeTopicProgress(@Param("userId") Long userId,
                                                     @Param("now") LocalDateTime now);
 
-    List<QuestionProgress> findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
-            Long userId, LocalDateTime now);
-    long countByUser_IdAndQuestion_PublishedTrueAndStatus(Long userId, ProgressStatus status);
+    @Query("""
+        select p from QuestionProgress p
+        join p.question q join q.topic t join t.technology tech join tech.language lang
+        where p.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
+          and p.nextReviewAt <= :now
+        order by p.nextReviewAt asc
+        """)
+    List<QuestionProgress> findDuePublicProgress(@Param("userId") Long userId, @Param("now") LocalDateTime now);
+
+    @Query("""
+        select count(p.id) from QuestionProgress p
+        join p.question q join q.topic t join t.technology tech join tech.language lang
+        where p.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
+          and p.status = :status
+        """)
+    long countPublicProgressByStatus(@Param("userId") Long userId, @Param("status") ProgressStatus status);
+
     long countByUser_Id(Long userId);
 }

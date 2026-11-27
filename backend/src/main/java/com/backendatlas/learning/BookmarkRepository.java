@@ -1,11 +1,21 @@
 package com.backendatlas.learning;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import java.util.List;
 import java.util.Optional;
 
 public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
     boolean existsByUser_IdAndQuestion_Id(Long userId, Long questionId);
     Optional<Bookmark> findByUser_IdAndQuestion_Id(Long userId, Long questionId);
-    List<Bookmark> findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(Long userId);
+
+    @Query("""
+        select b from Bookmark b
+        join b.question q join q.topic t join t.technology tech join tech.language lang
+        where b.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
+        order by b.createdAt desc
+        """)
+    List<Bookmark> findAllPublicByUserId(@Param("userId") Long userId);
 }
