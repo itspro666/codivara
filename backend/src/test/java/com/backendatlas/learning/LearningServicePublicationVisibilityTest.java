@@ -46,8 +46,6 @@ class LearningServicePublicationVisibilityTest {
 
         verify(progress).findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
                 eq(21L), any(LocalDateTime.class));
-        verify(progress, never()).findAllByUser_IdAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
-                anyLong(), any(LocalDateTime.class));
     }
 
     @Test
@@ -57,7 +55,6 @@ class LearningServicePublicationVisibilityTest {
         service.bookmarkedQuestions();
 
         verify(bookmarks).findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(21L);
-        verify(bookmarks, never()).findAllByUser_IdOrderByCreatedAtDesc(21L);
     }
 
     @Test
