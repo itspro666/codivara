@@ -22,7 +22,8 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
     List<TopicProgressStats> summarizeTopicProgress(@Param("userId") Long userId,
                                                     @Param("now") LocalDateTime now);
 
-    List<QuestionProgress> findAllByUser_IdAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(Long userId, LocalDateTime now);
-    long countByUser_IdAndStatus(Long userId, ProgressStatus status);
+    List<QuestionProgress> findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
+            Long userId, LocalDateTime now);
+    long countByUser_IdAndQuestion_PublishedTrueAndStatus(Long userId, ProgressStatus status);
     long countByUser_Id(Long userId);
 }
