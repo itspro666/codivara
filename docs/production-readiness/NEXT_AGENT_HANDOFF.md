@@ -3,8 +3,8 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`  
-**Latest code change:** aggregate learner dashboard counts and quiz short-pool submit compatibility (not run)  
+**Latest branch head:** `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`  
+**Latest code change:** atomic idempotent bookmark insertion using the existing unique key (not run)
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -129,3 +129,11 @@ Check actual scripts and working directories before running commands. Do not bli
 
 
 - Hosted recheck for code head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`: Codivara CI #1203 (ID `46063549486`) and supply-chain #1007 (ID `46063549321`) failed. The five CI jobs reported `steps: null`; Docker integration was skipped. No test or scan execution is evidenced. Root cause remains unknown.
+
+
+## Latest checkpoint — 2026-11-28 bookmark concurrency
+
+- Current branch head: `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`.
+- `LearningService.addBookmark` now delegates to a single native MySQL `INSERT IGNORE` repository operation after the existing published-question lookup. This closes the check-then-insert race using the existing unique `(user_id, question_id)` constraint and preserves idempotent repeated-save behavior.
+- No tests, builds, MySQL execution, migrations, Docker/runtime checks or concurrency tests were run. The native SQL requires verification against the disposable MySQL test database.
+- Next audit focus: progress updates have a similar first-write race against `uk_progress_user_question`; assess a transaction-safe approach without changing review scheduling semantics. Also batch-load progress/bookmark state for list rendering if a concrete N+1 impact can be established. Keep timezone semantics unchanged unless product requirements define a timezone.

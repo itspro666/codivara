@@ -2,8 +2,8 @@
 
 **Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head:** `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`  
-**Latest implementation:** learner dashboard aggregate counts and short quiz submission compatibility  
+**Latest branch head:** `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`  
+**Latest implementation:** concurrency-safe idempotent bookmark creation
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
 This ledger is intentionally conservative. It distinguishes repository assets, source-level observations, automated test evidence and live-environment evidence. Tests/builds/migrations and runtime checks remain paused pending completion of the agreed implementation work. The new request-correlation tests have been added but not executed.
@@ -50,6 +50,7 @@ These are static observations from source review, not runtime test results:
 - Quiz submission no longer trusts the client-reported `durationSeconds` for persisted attempts, study-plan practice minutes or the response. `QuizSession` measures elapsed seconds between its server-created `created_at` and server-side submission time, clamps negative values to zero and caps recorded time at 7,200 seconds. The request field remains for backward compatibility and retains its validation constraints. `QuizSessionDurationTest` covers normal elapsed time, negative clock deltas and the 2-hour cap; tests have not been run.
 - Quiz start may return fewer questions than requested when the published MCQ pool is small; quiz submission DTO validation now permits 1–30 answers, while service-level exact matching against persisted session question IDs remains in force. This closes a dead-end for short rounds without permitting arbitrary question sets. A static lifecycle audit confirmed ownership-scoped session lookup, expiry/replay checks, pessimistic write locking and per-question option ownership checks. No DB-backed concurrency test has been run.
 - Dashboard and progress summary previously loaded all due progress rows just to count them, and dashboard loaded all public bookmark entities just to count them. Added aggregate JPQL count methods for due public progress and public bookmarks, applying the published + active language/technology/topic filters. Service regression tests were updated to expect the aggregate queries; tests have not been run.
+- Bookmark creation previously used a check-then-insert sequence (`exists` followed by `save`). Two simultaneous requests could both observe absence and race on the unique `(user_id, question_id)` key. `LearningService.addBookmark` now uses a single MySQL `INSERT IGNORE` repository operation, relying on the existing unique constraint to make repeated and concurrent saves idempotent. The public-question check still runs before insertion. This is a source-level correction; no concurrency test or MySQL execution has been run.
 - Public catalogue and question visibility now consistently follows the active hierarchy: language, technology and topic must all be active in addition to the question being published. Question search/detail, mixed/topic quiz pools, dashboard question counts, progress/revision lists, bookmark lists, progress counts, recommendations and catalogue technology/topic listings use explicit JPQL queries with the hierarchy constraints. Historical progress/bookmark/attempt rows are preserved; deactivation hides content rather than deleting history. Static call-site review completed; no backend build or runtime query validation has been run.
 - Authentication edge abuse protection is configured in the host Nginx example: login 10r/m with burst 10; registration 1r/m with burst 2; 429 JSON with Retry-After; forwarded client IP overwritten at the public trust boundary. Static validator passed 22/22 contracts in the user's local run. Live Nginx installation, `nginx -t` and live 429 behavior remain unverified. Shared NAT users may share an IP bucket; distributed attacks still require upstream WAF/bot controls.
 
@@ -157,3 +158,11 @@ No production host deployment, external port scan, real DNS/TLS validation, live
 - See `docs/production-readiness/API_INPUT_HARDENING.md`, `docs/production-readiness/LEARNER_FLOW_AUDIT.md` and `docs/PRODUCTION_DEPLOYMENT_NETWORK.md`.
 
 **Verification:** No test cases, builds, Docker Compose rendering, migrations, Nginx checks or runtime checks were run for these changes. They are source/documentation changes awaiting local verification.
+
+
+## Bookmark concurrency audit — 2026-11-28
+
+- Replaced the bookmark check-then-insert sequence with a single native MySQL `INSERT IGNORE` operation. The existing unique constraint `uk_bookmark_user_question` is the atomic deduplication boundary; repeated and simultaneous saves no longer surface a duplicate-key race to the learner. Public question visibility is still checked before the insert.
+- The change is limited to bookmark creation and does not alter removal, historical records or public visibility filtering.
+- Commit: `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`.
+- Static source review only. Maven tests, MySQL execution and concurrent-request tests were not run. Verify the native insert against the supported MySQL version in the user's disposable local test database during the planned consolidated verification.

@@ -76,3 +76,10 @@
 
 
 - Automatic workflow recheck after the code commit: Codivara CI run #1203 (ID `46063549486`) and supply-chain run #1007 (ID `46063549321`) both failed on head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131`. The five CI jobs returned no step data (`steps: null`); Docker integration was skipped. No tests or scans are evidenced as executed. Root cause remains unresolved.
+
+
+## 2026-11-28 — Concurrency-safe bookmark creation
+
+- Replaced `existsByUser_IdAndQuestion_Id` followed by `save` in `LearningService.addBookmark` with one native MySQL `INSERT IGNORE` operation. The existing unique `(user_id, question_id)` constraint now atomically handles duplicate and simultaneous save requests; the published-question authorization/visibility lookup remains in place.
+- Commit: `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`.
+- No tests, builds, MySQL execution or concurrent-request verification were run. The native statement remains IMPLEMENTED_UNVERIFIED pending disposable-MySQL validation.
