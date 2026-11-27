@@ -53,7 +53,7 @@ public class AdminService {
             if(request.options()==null || request.options().size()<2)throw new IllegalArgumentException("A multiple-choice question needs at least two options.");
             if(request.options().stream().filter(OptionInput::correct).count()!=1)throw new IllegalArgumentException("A multiple-choice question must have exactly one correct option.");
         }
-        Question q=new Question(topic,request.title().trim(),request.difficulty(),request.experienceLevel().trim().toUpperCase(),type,
+        Question q=new Question(topic,request.title().trim(),request.difficulty(),request.experienceLevel().trim().toUpperCase(java.util.Locale.ROOT),type,
                 request.shortAnswer(),request.detailedAnswer(),request.codeExample(),request.codeLanguage(),request.realWorldExample(),
                 request.commonMistakes(),request.followUpQuestions(),request.officialResources(),request.tags(),request.published());
         if(request.options()!=null) for(OptionInput o:request.options()) q.addOption(new QuestionOption(o.optionText(),o.correct(),o.sortOrder()));
