@@ -55,6 +55,38 @@ Open the frontend at **http://localhost:3000**. The backend health endpoint is *
 
 The first build needs internet access to download container images and application dependencies.
 
+## Run the frontend locally (Vite development server)
+
+Use this workflow when you want to run the React frontend directly from your Windows checkout instead of the Docker frontend container.
+
+1. Make sure the Codivara backend and its required services are already running and reachable at **http://localhost:8085**. Check the backend health endpoint at **http://localhost:8085/actuator/health**; it should report `UP`.
+2. Open PowerShell in the repository's `frontend` directory:
+   ```powershell
+   cd D:\\codivar-github\\frontend
+   ```
+   Adjust the path if your checkout is stored elsewhere.
+3. Start Vite on the documented development port:
+   ```powershell
+   npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+   ```
+4. Open **http://localhost:5173** in the browser. Use `localhost` (not `127.0.0.1`) so the browser origin matches the default local backend CORS allowlist.
+5. Keep the PowerShell terminal open while developing. Press **Ctrl+C** in that terminal to stop Vite.
+
+The Vite proxy in `frontend/vite.config.ts` forwards `/api/*` requests to **http://localhost:8085**. Port **5173** is the frontend development server; port **8085** is the backend API. Port **8080 is not the Codivara API port** on this workstation and may belong to another local project.
+
+If Vite reports that port 5173 is already in use, identify the listener before stopping anything:
+```powershell
+Get-NetTCPConnection -LocalPort 5173 -State Listen |
+  Select-Object LocalAddress, LocalPort, OwningProcess
+Get-CimInstance Win32_Process -Filter "ProcessId = <PID>" |
+  Select-Object ProcessId, Name, CommandLine
+```
+Replace `<PID>` with the reported process ID. Stop it only after confirming that its command line belongs to this Codivara Vite checkout:
+```powershell
+Stop-Process -Id <PID>
+```
+Do not terminate unrelated Node.js processes or Docker containers. If the backend is not already running, follow the Docker Compose setup above only after checking the existing Docker projects and volumes; do not start a second Compose stack against an existing data volume.
+
 ## Existing administrator account
 
 The local administrator is created only when the configured email does not already exist:
