@@ -30,3 +30,13 @@
 - Rechecked final documentation checkpoint head `2ead9c8db422f6c5bf8869843203d857506f2c9b`.
 - Codivara CI run #1161 (ID `45684344218`) and supply-chain run #965 (ID `45684344242`) again failed before executing any steps: runner name blank, zero steps, completion within about one second. No source/test or Trivy scan result was produced.
 - The next session must investigate GitHub Actions runner availability/account restrictions and then execute the auth regression tests; do not weaken workflow gates.
+
+
+## 2026-11-28 — Repository scan and request correlation IDs
+
+- Confirmed GitHub repository `itspro666/codivara` and working branch `production/readiness-hardening`; branch head before this increment was `7be2073fe5b26bd36d425910d0f4d05cff6631f0`.
+- Scanned the complete recursive Git tree (1,881 tracked paths; tree response was not truncated) and reviewed the architecture, project README, production-readiness plan/status/handoff/acceptance criteria, deployment/operations documentation, CI and supply-chain workflows, Compose/Nginx configuration, and key backend/frontend authentication/security modules.
+- Added a server-generated UUID request correlation filter. The filter returns `X-Request-Id`, places the same ID in SLF4J MDC during request processing, ignores client-supplied IDs, and restores/removes MDC state in `finally`.
+- Added focused regression tests for response/MDC consistency, client-header spoofing resistance and MDC cleanup/restoration. Added the request ID to the configured logging level pattern.
+- Commit: `76c0463be56da18c1919f1000f661d46b9736bc4`.
+- Tests, builds, migrations, Docker/runtime checks and hosted CI were not run. The code and tests remain IMPLEMENTED_UNVERIFIED. No database, .env, GitLab, main branch, publication, deployment or judge setting was touched.

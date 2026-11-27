@@ -1,11 +1,12 @@
 # Codivara production-readiness implementation status
 
-**Last reconciled:** 2026-11-27  
+**Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest implementation:** JWT account-wide session revocation and auth-context logout integration  
+**Latest branch head:** `76c0463be56da18c1919f1000f661d46b9736bc4`  
+**Latest implementation:** server-generated request correlation IDs and MDC propagation  
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
-This ledger is intentionally conservative. It distinguishes repository assets, source-level observations, automated test evidence and live-environment evidence. No tests were run for the JWT/session change batch, at the user's request.
+This ledger is intentionally conservative. It distinguishes repository assets, source-level observations, automated test evidence and live-environment evidence. Tests/builds/migrations and runtime checks remain paused pending completion of the agreed implementation work. The new request-correlation tests have been added but not executed.
 
 ## Summary
 
@@ -20,7 +21,7 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
 | Database migrations | IMPLEMENTED_UNVERIFIED | Flyway enabled, Hibernate schema mode is validate and migrations are additive; V48 is pending local upgrade-path verification |
 | Backup/restore | NOT_STARTED | No successful isolated restore evidence in this working audit |
-| Observability/logging | IN_PROGRESS_AUDIT | Actuator health probes and metrics are configured; log redaction, actionable alerting and operations evidence need review |
+| Observability/logging | IN_PROGRESS | Actuator health probes and metrics are configured; server-generated `X-Request-Id` is now added to responses and MDC, with a logging pattern configured. Redaction, actionable alerting and runtime evidence remain open |
 | Dependency/container security | IN_PROGRESS_AUDIT | Prior local npm audit reported zero vulnerabilities; hosted Trivy workflow did not reach a scan step in the latest observed run |
 | Content publication safety | IMPLEMENTED_UNVERIFIED | Public learning-content list/detail queries inspected in the service filter records to PUBLISHED; editorial/licensing review remains incomplete |
 | Public coding judge | EXTERNAL_BLOCKED | Must remain disabled until live gVisor/CNI/cluster hostile-workload certification and approval |
@@ -32,7 +33,7 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 
 These are static observations from source review, not runtime test results:
 
-- `application.yml`: Flyway is enabled; Hibernate schema mode is `validate`; JPA open-in-view is disabled; graceful shutdown is enabled; Actuator exposes health/info/metrics and health probes are enabled.
+- `application.yml`: Flyway is enabled; Hibernate schema mode is `validate`; JPA open-in-view is disabled; graceful shutdown is enabled; Actuator exposes health/info/metrics and health probes are enabled. The latest increment adds an MDC request ID to the logging level pattern.
 - `ProductionSecurityGuard`: production profile rejects weak/known-local JWT, admin and database credentials, rejects local admin email, and requires explicit HTTPS CORS origins. A dedicated unit-test class covers representative rejection cases. The prior local Windows verification passed all 7 `ProductionSecurityGuardTest` tests.
 - `SecurityConfig`: stateless bearer-token authentication; CSRF is disabled consistently with the non-cookie API contract; CORS credentials are disabled; API auth failures return 401 and authorization failures 403; admin APIs require ROLE_ADMIN; info/metrics require ROLE_ADMIN. The new `/api/auth/logout` and `/api/auth/me` routes are explicitly authenticated.
 - `AuthService`: registration and login normalize email with `Locale.ROOT`; both reject BCrypt inputs over 72 UTF-8 bytes. The prior local Windows verification passed all 5 `AuthServiceTest` tests before the latest logout changes.
@@ -45,6 +46,7 @@ These are static observations from source review, not runtime test results:
 - `App.tsx`: protected routes and client-side admin route guards exist. These are UX guards only; backend authorization remains the security boundary.
 - `/api/learning-content/**` is permitted anonymously by the security matcher. Inspected public list/detail SQL paths filter records to PUBLISHED. Preserve and test this server-side filter; DRAFT and IN_REVIEW content must never be exposed.
 - Frontend includes learner, admin, content, DSA, playground, study-plan, recommendations, projects and interview-journal routes. Presence of a route does not prove its API integration is complete.
+- `RequestCorrelationIdFilter` generates a UUID for each HTTP request, deliberately ignores client-supplied request IDs, returns `X-Request-Id`, places the same value in MDC for log correlation, and restores/removes MDC state in `finally`. Focused tests were added for response/MDC consistency, untrusted incoming IDs and MDC restoration; they have not been run.
 - Authentication edge abuse protection is configured in the host Nginx example: login 10r/m with burst 10; registration 1r/m with burst 2; 429 JSON with Retry-After; forwarded client IP overwritten at the public trust boundary. Static validator passed 22/22 contracts in the user's local run. Live Nginx installation, `nginx -t` and live 429 behavior remain unverified. Shared NAT users may share an IP bucket; distributed attacks still require upstream WAF/bot controls.
 
 ## Verified repository assets (existence only)

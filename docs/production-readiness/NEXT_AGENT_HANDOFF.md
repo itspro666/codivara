@@ -1,10 +1,10 @@
 # Next-agent handoff — Codivara production readiness
 
-**Updated:** 2026-11-26  
+**Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head at review:** `2ead9c8db422f6c5bf8869843203d857506f2c9b`  
-**Latest code change:** `492f9cb8f9053be18efeed7aebd7f67839580145`  
+**Latest branch head:** `76c0463be56da18c1919f1000f661d46b9736bc4`  
+**Latest code change:** server-generated request correlation IDs with MDC propagation and focused regression tests (not run)  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -26,15 +26,23 @@
 4. Work only on `production/readiness-hardening` or a clearly named child branch. Never push to `main`.
 5. Choose the highest-priority independent task that can be completed and verified in this session. Avoid a narrow multi-day polish loop; make bounded progress across backend, frontend, database, CI and operational gaps where practical.
 
-## First task: recover hosted CI execution, then verify auth fix
+## Current implementation checkpoint
 
-Latest candidate runs:
+- A repository-wide GitHub tree scan completed at this branch snapshot: 1,881 tracked paths, including 197 backend, 62 frontend, 31 runner, 1,168 content, 235 documentation and 163 script entries (top-level path counts; directory entries are included).
+- Read the architecture, README, production-readiness plan/status/handoff/acceptance criteria, deployment/operations docs, CI/security workflows, Compose files, Nginx examples and key backend/frontend authentication/security modules.
+- Added `RequestCorrelationIdFilter` and focused tests. It generates a UUID server-side, ignores any client-provided `X-Request-Id`, returns the generated ID, places it in MDC for logs, and restores thread-local MDC state after the request. `application.yml` now includes the request ID in the log level pattern.
+- Commit `76c0463be56da18c1919f1000f661d46b9736bc4` is on `production/readiness-hardening`. No tests, builds, migrations, Docker commands or runtime checks were run.
+- Preserve the previously reported local untracked `frontend/package-lock.json`; do not overwrite or discard it.
+
+## Next task: continue implementation and CI-host diagnosis
+
+Latest candidate runs recorded by the prior handoff (not yet rechecked against the new head):
 - Codivara CI run #1161, ID `45684344218`, head `2ead9c8db422f6c5bf8869843203d857506f2c9b`.
 - Supply-chain run #965, ID `45684344242`, same head.
 - CI run #1158 had four failed jobs and one skipped integration job. All failed jobs had blank runner names, empty step arrays, and completed in about two seconds. Job-log downloads returned BlobNotFound.
 - Supply-chain run #962 also had no runner name/steps; no scan actually ran.
 
-This points to a hosted runner allocation/startup or GitHub account/service issue, but the exact cause is not established. Inspect repository Actions settings, account/billing/runner availability and GitHub's current Actions status. Do not change CI security policy or weaken required jobs to hide this. When runners are available, run the affected checks and inspect real step logs.
+This points to a hosted runner allocation/startup or GitHub account/service issue, but the exact cause is not established. Inspect repository Actions settings, account/billing/runner availability and GitHub's current Actions status. Do not change CI security policy or weaken required jobs to hide this. Recheck the current candidate head's workflow runs read-only. Do not change workflow policy or weaken gates. Keep tests/builds paused until the agreed implementation work is complete; when verification is authorized, inspect real step logs.
 
 A small backend hardening change is already on this branch:
 - `AuthService.login` now rejects passwords over BCrypt's 72 UTF-8 byte limit before user lookup, matching registration behavior and preventing BCrypt's silent input truncation.
