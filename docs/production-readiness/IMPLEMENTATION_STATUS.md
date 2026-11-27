@@ -2,7 +2,7 @@
 
 **Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head:** `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`  
+**Latest branch head:** `fa0f0efe9a7ed54bb9ee9222c81d643654865214`  
 **Latest implementation:** server-generated request correlation IDs and MDC propagation  
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
@@ -14,7 +14,7 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 |---|---|---|
 | Production network topology | IMPLEMENTED_UNVERIFIED | Production Compose overlay and Nginx topology guide exist; no real host/firewall/TLS verification |
 | Production configuration guard | IMPLEMENTED_UNVERIFIED | Guard rejects weak/known-local production credentials and unsafe origins; prior local unit tests passed |
-| CI pipeline | BLOCKED_RUNNER | Candidate CI run #1194 (ID `46056472348`) failed with four jobs showing no step data and Docker integration skipped; job-log retrieval returned BlobNotFound. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
+| CI pipeline | BLOCKED_RUNNER | Latest CI run #1200 (ID `46057467991`) on head `fa0f0efe9a7ed54bb9ee9222c81d643654865214` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
 | Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #997 (ID `46056388849`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |

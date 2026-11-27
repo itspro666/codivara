@@ -60,3 +60,5 @@
 - Preserved historical progress, bookmarks and quiz records; deactivation only removes the affected content from public learner surfaces. Updated service call sites and publication-visibility unit tests for the new repository methods.
 - Commit: `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`.
 - Static call-site review completed. No tests, builds or runtime query validation were run; changes remain IMPLEMENTED_UNVERIFIED.
+
+- Latest automatic push workflows for the active-hierarchy change and its documentation checkpoint were rechecked. Codivara CI #1200 (ID `46057467991`) and supply-chain #1004 (ID `46057468026`) on head `fa0f0efe9a7ed54bb9ee9222c81d643654865214` failed without step data; Docker integration was skipped. This does not establish a source-level test failure; no test or scan result was produced.

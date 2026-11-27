@@ -3,7 +3,7 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `bc0c2d18f2ab5d83a4edd78c6af41af42937f281`  
+**Latest branch head:** `fa0f0efe9a7ed54bb9ee9222c81d643654865214`  
 **Latest code change:** server-generated request correlation IDs with MDC propagation and focused regression tests (not run)  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
@@ -41,9 +41,9 @@
 - Recheck GitHub Actions runner allocation and log retrieval; the latest run documented below predates the newest commit.
 
 Latest candidate runs rechecked 2026-11-28:
-- Codivara CI run #1194, ID `46056472348`, head `a7cf29dd3584ee5ebe00d16dea33d47a85866869`: four jobs failed with no step data; Docker integration was skipped.
-- Supply-chain run #997, ID `46056388849`, head `76c0463be56da18c1919f1000f661d46b9736bc4`: security job failed with no step data.
-- The backend job log for run #1194 returned `BlobNotFound` (404). The connector exposed `steps: null` and no runner metadata; there is no evidence that test or scan steps executed. Exact root cause remains unknown.
+- Codivara CI run #1200, ID `46057467991`, head `fa0f0efe9a7ed54bb9ee9222c81d643654865214`: four jobs failed with no step data; Docker integration was skipped.
+- Supply-chain run #1004, ID `46057468026`, same head: security job failed with no step data.
+- The GitHub connector returned `steps: null` and no runner metadata. There is no evidence that tests or scans executed. Exact root cause remains unknown.
 - CI run #1158 had four failed jobs and one skipped integration job. All failed jobs had blank runner names, empty step arrays, and completed in about two seconds. Job-log downloads returned BlobNotFound.
 - Supply-chain run #962 also had no runner name/steps; no scan actually ran.
 
