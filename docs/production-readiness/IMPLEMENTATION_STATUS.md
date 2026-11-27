@@ -140,3 +140,14 @@ No production host deployment, external port scan, real DNS/TLS validation, live
 - See `docs/production-readiness/API_INPUT_HARDENING.md`.
 
 **Verification:** No tests, builds, migrations or runtime checks were run for this API input-hardening change batch.
+
+
+## Deployment topology and final audit notes — 2026-11-27
+
+- Static review of the production Compose overlay and base services confirmed that the current stack is single-host and single-instance (one MySQL, Redis, Kafka broker, backend and frontend). Health checks/restart policies do not provide high availability or host-level disaster recovery. The deployment guide now states this limitation and requires managed/clustered services and multi-instance orchestration if approved availability objectives demand HA.
+- Corrected the deployment guide's frontend port example to match the actual loopback mapping `127.0.0.1:3000:8080`.
+- Extended the Nginx/production-topology static validator to assert the documented port and single-instance limitation. The validator was **not run** for this change batch.
+- API request validation now bounds admin content fields and quiz payload sizes, constrains positive identifiers and rejects MCQ options attached to TEXT questions. Null selected-option values remain supported for unanswered quiz questions.
+- See `docs/production-readiness/API_INPUT_HARDENING.md`, `docs/production-readiness/LEARNER_FLOW_AUDIT.md` and `docs/PRODUCTION_DEPLOYMENT_NETWORK.md`.
+
+**Verification:** No test cases, builds, Docker Compose rendering, migrations, Nginx checks or runtime checks were run for these changes. They are source/documentation changes awaiting local verification.
