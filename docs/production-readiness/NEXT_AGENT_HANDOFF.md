@@ -3,7 +3,7 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `76c0463be56da18c1919f1000f661d46b9736bc4`  
+**Latest branch head:** `a7cf29dd3584ee5ebe00d16dea33d47a85866869`  
 **Latest code change:** server-generated request correlation IDs with MDC propagation and focused regression tests (not run)  
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
@@ -36,9 +36,10 @@
 
 ## Next task: continue implementation and CI-host diagnosis
 
-Latest candidate runs recorded by the prior handoff (not yet rechecked against the new head):
-- Codivara CI run #1161, ID `45684344218`, head `2ead9c8db422f6c5bf8869843203d857506f2c9b`.
-- Supply-chain run #965, ID `45684344242`, same head.
+Latest candidate runs rechecked 2026-11-28:
+- Codivara CI run #1194, ID `46056472348`, head `a7cf29dd3584ee5ebe00d16dea33d47a85866869`: four jobs failed with no step data; Docker integration was skipped.
+- Supply-chain run #997, ID `46056388849`, head `76c0463be56da18c1919f1000f661d46b9736bc4`: security job failed with no step data.
+- The backend job log for run #1194 returned `BlobNotFound` (404). The connector exposed `steps: null` and no runner metadata; there is no evidence that test or scan steps executed. Exact root cause remains unknown.
 - CI run #1158 had four failed jobs and one skipped integration job. All failed jobs had blank runner names, empty step arrays, and completed in about two seconds. Job-log downloads returned BlobNotFound.
 - Supply-chain run #962 also had no runner name/steps; no scan actually ran.
 
