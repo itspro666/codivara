@@ -14,8 +14,8 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 |---|---|---|
 | Production network topology | IMPLEMENTED_UNVERIFIED | Production Compose overlay and Nginx topology guide exist; no real host/firewall/TLS verification |
 | Production configuration guard | IMPLEMENTED_UNVERIFIED | Guard rejects weak/known-local production credentials and unsafe origins; prior local unit tests passed |
-| CI pipeline | BLOCKED_RUNNER | Latest CI run #1208 (ID `46063905638`) on code head `a26b55d7e9f7e7bf41673d5e6e72ee3485b0d7c4` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
-| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1012 (ID `46063905666`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
+| CI pipeline | BLOCKED_RUNNER | Latest CI run #1209 (ID `46064267180`) on code head `e0aa704b5055b270605e91d9463ab2c6364c06d9` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
+| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1013 (ID `46064267178`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
@@ -181,3 +181,8 @@ Codivara CI run #1208 (ID `46063905638`) and supply-chain run #1012 (ID `4606390
 ## Verification state for learner concurrency changes
 
 Bookmark insertion and progress update concurrency fixes are source-level only. No Maven tests, MySQL SQL execution, concurrent-request integration tests, migration execution or runtime checks have been run. Both fixes require disposable-MySQL verification before production reliance.
+
+
+## Hosted workflow recheck — progress concurrency code head
+
+Codivara CI #1209 (ID `46064267180`) and supply-chain #1013 (ID `46064267178`) ran for `e0aa704b5055b270605e91d9463ab2c6364c06d9`. The CI's four validation jobs had `steps: null` and Docker integration was skipped; the supply-chain security job had `steps: null` and dependency review was skipped. No tests, builds or scans are evidenced as executed. The subsequent documentation checkpoint runs are tracked separately below in the handoff.

@@ -152,3 +152,6 @@ Check actual scripts and working directories before running commands. Do not bli
 - Added a service-level regression test asserting the locked-user path and one progress lookup. No tests/builds/MySQL or concurrent-request checks were run.
 - Latest push workflows for the parent code head: Codivara CI #1208 / ID `46063905638`; supply-chain #1012 / ID `46063905666`. Jobs again had no step data; Docker integration and dependency review skipped. No tests/scans are evidenced.
 - Next: audit and reduce N+1 state lookups in due-review/bookmark lists with batch repository queries if they can preserve the active hierarchy and ordering. Recheck study-plan date semantics against explicit product requirements; V34 documents server-local activity dates, so do not silently change timezone behavior. Then finish the remaining learner journey mapping before requesting the planned consolidated local verification.
+
+
+- Rechecked workflows for progress code commit `e0aa704b5055b270605e91d9463ab2c6364c06d9`: Codivara CI #1209 / ID `46064267180` and supply-chain #1013 / ID `46064267178`. Jobs again returned `steps: null`; Docker integration and dependency review were skipped. No tests/builds/scans are evidenced as executed.
