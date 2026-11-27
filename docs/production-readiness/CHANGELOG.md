@@ -42,3 +42,12 @@
 - Tests, builds, migrations, Docker/runtime checks and hosted CI were not run. The code and tests remain IMPLEMENTED_UNVERIFIED. No database, .env, GitLab, main branch, publication, deployment or judge setting was touched.
 
 - Rechecked hosted workflows after the implementation commit: Codivara CI #1194 (ID `46056472348`) on `a7cf29dd3584ee5ebe00d16dea33d47a85866869` and supply-chain #997 (ID `46056388849`) on `76c0463be56da18c1919f1000f661d46b9736bc4` both failed without step data; Docker integration was skipped and job-log retrieval returned BlobNotFound. No test or security scan result is available; root cause remains undetermined.
+
+
+## 2026-11-28 — Server-authoritative quiz duration
+
+- Learner-flow audit found that `POST /api/quizzes/submit` trusted the browser-provided `durationSeconds` when persisting quiz attempts, recording study-plan practice minutes and returning results. A modified client could inflate reported practice time and distort learning analytics.
+- Changed quiz submission to measure elapsed seconds from the persisted server-created quiz-session timestamp to the server-side submission timestamp. Negative deltas clamp to zero and durations cap at 7,200 seconds. The client field remains accepted and validated for API compatibility but is no longer authoritative.
+- Added deterministic session timestamp construction for unit tests and `QuizSessionDurationTest` cases for normal elapsed time, negative elapsed time and the 2-hour cap.
+- Commit: `4c4146097097c61cda9dee6ebff44daae042d533`.
+- Tests/builds were not run. The change remains IMPLEMENTED_UNVERIFIED.
