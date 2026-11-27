@@ -39,27 +39,27 @@ class LearningServicePublicationVisibilityTest {
 
     @Test
     void dueReviewListOnlyQueriesPublishedQuestions() {
-        when(progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
+        when(progress.findDuePublicProgress(
                 eq(21L), any(LocalDateTime.class))).thenReturn(List.of());
 
         service.dueForReview();
 
-        verify(progress).findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
+        verify(progress).findDuePublicProgress(
                 eq(21L), any(LocalDateTime.class));
     }
 
     @Test
     void bookmarkListOnlyQueriesPublishedQuestions() {
-        when(bookmarks.findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(21L)).thenReturn(List.of());
+        when(bookmarks.findAllPublicByUserId(21L)).thenReturn(List.of());
 
         service.bookmarkedQuestions();
 
-        verify(bookmarks).findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(21L);
+        verify(bookmarks).findAllPublicByUserId(21L);
     }
 
     @Test
     void progressStatusDoesNotExposeStateForAnUnpublishedQuestion() {
-        when(questions.findByIdAndPublishedTrue(99L)).thenReturn(Optional.empty());
+        when(questions.findPublicById(99L)).thenReturn(Optional.empty());
 
         assertThrows(IllegalArgumentException.class, () -> service.progressStatus(99L));
 
@@ -68,19 +68,19 @@ class LearningServicePublicationVisibilityTest {
 
     @Test
     void dashboardAndProgressSummaryUsePublishedQuestionCounts() {
-        when(progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
+        when(progress.findDuePublicProgress(
                 eq(21L), any(LocalDateTime.class))).thenReturn(List.of());
-        when(bookmarks.findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(21L)).thenReturn(List.of());
+        when(bookmarks.findAllPublicByUserId(21L)).thenReturn(List.of());
 
         service.dashboard();
         service.progressSummary();
 
         verify(progress, times(2))
-                .findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(
+                .findDuePublicProgress(
                         eq(21L), any(LocalDateTime.class));
-        verify(progress).countByUser_IdAndQuestion_PublishedTrueAndStatus(21L, ProgressStatus.GOT_IT);
-        verify(progress).countByUser_IdAndQuestion_PublishedTrueAndStatus(21L, ProgressStatus.LEARNING);
-        verify(progress).countByUser_IdAndQuestion_PublishedTrueAndStatus(21L, ProgressStatus.REVIEW);
-        verify(bookmarks).findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(21L);
+        verify(progress).countPublicProgressByStatus(21L, ProgressStatus.GOT_IT);
+        verify(progress).countPublicProgressByStatus(21L, ProgressStatus.LEARNING);
+        verify(progress).countPublicProgressByStatus(21L, ProgressStatus.REVIEW);
+        verify(bookmarks).findAllPublicByUserId(21L);
     }
 }

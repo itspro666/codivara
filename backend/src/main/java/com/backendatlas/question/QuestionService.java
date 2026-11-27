@@ -17,7 +17,7 @@ public class QuestionService {
     }
     @Transactional(readOnly=true)
     public QuestionDto get(Long id){
-        Question q=questions.findByIdAndPublishedTrue(id).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question q=questions.findPublicById(id).orElseThrow(()->new IllegalArgumentException("Question not found."));
         return QuestionMapper.toDto(q,false,null);
     }
     private String blankToNull(String s){return s==null||s.isBlank()?null:s.trim();}

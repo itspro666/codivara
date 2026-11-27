@@ -36,7 +36,7 @@ public class LearningService {
     @Transactional
     public void updateProgress(Long questionId, ProgressStatus status){
         AppUser user=currentUser.requireUser();
-        Question question=questions.findByIdAndPublishedTrue(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question question=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
         LocalDateTime next=nextReview(status,progress.findByUser_IdAndQuestion_Id(user.getId(),questionId).map(QuestionProgress::getReviewCount).orElse(0)+1);
         QuestionProgress item=progress.findByUser_IdAndQuestion_Id(user.getId(),questionId).orElseGet(()->new QuestionProgress(user,question,status));
         item.update(status,next);progress.save(item);
@@ -45,7 +45,7 @@ public class LearningService {
     @Transactional(readOnly=true)
     public ProgressStatus progressStatus(Long questionId){
         Long userId=currentUser.requireUser().getId();
-        questions.findByIdAndPublishedTrue(questionId)
+        questions.findPublicById(questionId)
                 .orElseThrow(()->new IllegalArgumentException("Question not found."));
         return progress.findByUser_IdAndQuestion_Id(userId,questionId).map(QuestionProgress::getStatus).orElse(null);
     }
@@ -53,14 +53,14 @@ public class LearningService {
     @Transactional(readOnly=true)
     public List<QuestionDto> dueForReview(){
         AppUser user=currentUser.requireUser();
-        return progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(user.getId(),LocalDateTime.now())
+        return progress.findDuePublicProgress(user.getId(),LocalDateTime.now())
                 .stream().map(p->QuestionMapper.toDto(p.getQuestion(),bookmarks.existsByUser_IdAndQuestion_Id(user.getId(),p.getQuestion().getId()),p.getStatus())).toList();
     }
 
     @Transactional
     public void addBookmark(Long questionId){
         AppUser user=currentUser.requireUser();
-        Question q=questions.findByIdAndPublishedTrue(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question q=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
         if(!bookmarks.existsByUser_IdAndQuestion_Id(user.getId(),questionId))bookmarks.save(new Bookmark(user,q));
     }
     @Transactional
@@ -70,23 +70,23 @@ public class LearningService {
     @Transactional(readOnly=true)
     public List<QuestionDto> bookmarkedQuestions(){
         AppUser user=currentUser.requireUser();
-        return bookmarks.findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(user.getId()).stream()
+        return bookmarks.findAllPublicByUserId(user.getId()).stream()
                 .map(b->QuestionMapper.toDto(b.getQuestion(),true,progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId()).map(QuestionProgress::getStatus).orElse(null))).toList();
     }
     @Transactional(readOnly=true)
     public DashboardSummary dashboard(){
         AppUser user=currentUser.requireUser();
-        long due=progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(user.getId(),LocalDateTime.now()).size();
+        long due=progress.findDuePublicProgress(user.getId(),LocalDateTime.now()).size();
         Double average=attempts.averageScoreForUser(user.getId());
-        return new DashboardSummary(questions.countByPublishedTrue(),progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(user.getId(),ProgressStatus.GOT_IT),
-                due,bookmarks.findAllByUser_IdAndQuestion_PublishedTrueOrderByCreatedAtDesc(user.getId()).size(),average==null?0:Math.round(average*10.0)/10.0,attempts.countByUser_Id(user.getId()));
+        return new DashboardSummary(questions.countPublic(),progress.countPublicProgressByStatus(user.getId(),ProgressStatus.GOT_IT),
+                due,bookmarks.findAllPublicByUserId(user.getId()).size(),average==null?0:Math.round(average*10.0)/10.0,attempts.countByUser_Id(user.getId()));
     }
     @Transactional(readOnly=true)
     public ProgressSummary progressSummary(){
         Long id=currentUser.requireUser().getId();
-        long due=progress.findAllByUser_IdAndQuestion_PublishedTrueAndNextReviewAtLessThanEqualOrderByNextReviewAtAsc(id,LocalDateTime.now()).size();
-        return new ProgressSummary(progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.LEARNING),
-                progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.REVIEW),progress.countByUser_IdAndQuestion_PublishedTrueAndStatus(id,ProgressStatus.GOT_IT),due);
+        long due=progress.findDuePublicProgress(id,LocalDateTime.now()).size();
+        return new ProgressSummary(progress.countPublicProgressByStatus(id,ProgressStatus.LEARNING),
+                progress.countPublicProgressByStatus(id,ProgressStatus.REVIEW),progress.countPublicProgressByStatus(id,ProgressStatus.GOT_IT),due);
     }
     @Transactional(readOnly=true)
     public List<AttemptDto> quizHistory(){
@@ -98,7 +98,7 @@ public class LearningService {
     public QuizStartResponse startQuiz(QuizStartRequest request){
         AppUser user=currentUser.requireUser();
         Topic topic=request.topicId()==null?null:topics.findById(request.topicId()).orElseThrow(()->new IllegalArgumentException("Topic not found."));
-        List<Question> source=topic==null?questions.findAllByPublishedTrue():questions.findAllByTopic_IdAndPublishedTrue(topic.getId());
+        List<Question> source=topic==null?questions.findAllPublic():questions.findAllPublicByTopicId(topic.getId());
         List<Question> pool=source.stream()
                 .filter(q->"MCQ".equalsIgnoreCase(q.getQuestionType()) && q.getOptions().size()>=2
                         && q.getOptions().stream().filter(QuestionOption::isCorrect).count()==1)
@@ -129,7 +129,7 @@ public class LearningService {
         List<QuizResultItem> resultItems=new ArrayList<>();
         List<AnswerWork> work=new ArrayList<>();int correctCount=0;
         for(Long questionId:sessionQuestionIds){
-            Question q=questions.findByIdAndPublishedTrue(questionId).orElseThrow(()->new IllegalArgumentException("A quiz question is no longer available."));
+            Question q=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("A quiz question is no longer available."));
             if(!"MCQ".equalsIgnoreCase(q.getQuestionType()) || q.getOptions().size()<2)
                 throw new IllegalArgumentException("A quiz question is no longer available for multiple-choice practice.");
             Long selectedOptionId=request.answers().get(questionId);
