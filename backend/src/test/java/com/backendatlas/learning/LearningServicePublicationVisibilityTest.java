@@ -3,6 +3,7 @@ package com.backendatlas.learning;
 import com.backendatlas.auth.AppUser;
 import com.backendatlas.auth.CurrentUserService;
 import com.backendatlas.question.Question;
+import com.backendatlas.question.QuestionOptionRepository;
 import com.backendatlas.catalog.TopicRepository;
 import com.backendatlas.question.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
