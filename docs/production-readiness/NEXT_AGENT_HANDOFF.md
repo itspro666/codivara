@@ -3,8 +3,8 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `1577c9ecef7eb67c34aacb0307753eef98d9a78a`  
-**Latest code change:** atomic idempotent bookmark insertion using the existing unique key (not run)
+**Latest branch head:** `e0aa704b5055b270605e91d9463ab2c6364c06d9`  
+**Latest code change:** account-row locking to serialize concurrent progress updates (not run)
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
 
@@ -143,3 +143,12 @@ Check actual scripts and working directories before running commands. Do not bli
 
 - Bookmark code commit `5850a660a7cac0fc6978ac24afd9ba3cfa916cea` triggered Codivara CI #1206 / ID `46063825253` and supply-chain #1010 / ID `46063825595`.
 - All four CI validation jobs had `steps: null`; Docker integration was skipped. The supply-chain security job also had `steps: null`; dependency review was skipped. No tests/builds/scans are evidenced as executed. Do not weaken workflows; continue source audit and plan local disposable-MySQL verification.
+
+
+## Latest checkpoint — 2026-11-28 progress concurrency
+
+- Current branch head: `e0aa704b5055b270605e91d9463ab2c6364c06d9`.
+- `LearningService.updateProgress` now obtains a pessimistic write lock on the account row (by primary key) before reading/inserting `question_progress`. This prevents two concurrent first-time updates for the same account from racing on the unique `(user_id, question_id)` constraint. It also removes the duplicate progress lookup and derives review scheduling from one captured `LocalDateTime`.
+- Added a service-level regression test asserting the locked-user path and one progress lookup. No tests/builds/MySQL or concurrent-request checks were run.
+- Latest push workflows for the parent code head: Codivara CI #1208 / ID `46063905638`; supply-chain #1012 / ID `46063905666`. Jobs again had no step data; Docker integration and dependency review skipped. No tests/scans are evidenced.
+- Next: audit and reduce N+1 state lookups in due-review/bookmark lists with batch repository queries if they can preserve the active hierarchy and ordering. Recheck study-plan date semantics against explicit product requirements; V34 documents server-local activity dates, so do not silently change timezone behavior. Then finish the remaining learner journey mapping before requesting the planned consolidated local verification.

@@ -86,3 +86,14 @@
 
 
 - Hosted recheck after bookmark implementation commit: Codivara CI #1206 (ID `46063825253`) and supply-chain #1010 (ID `46063825595`) failed with empty step data; Docker integration and dependency review were skipped. No source tests/builds/security scans are evidenced as executed; runner/startup cause remains unconfirmed.
+
+
+## 2026-11-28 — Serialize learner progress updates
+
+- Found a first-write concurrency race in `LearningService.updateProgress`: two concurrent updates for one account/question could both see no row and race on the unique `(user_id, question_id)` constraint.
+- Added a pessimistic write-lock query on the authenticated account row, using its primary key, and made progress updates acquire that lock before reading or inserting the progress row. This serializes all progress writes for one account and covers the missing-child-row case. The service now reads existing progress once and calculates the next review time from a single captured timestamp.
+- Added regression coverage for the locked account path and single progress lookup.
+- Commit: `e0aa704b5055b270605e91d9463ab2c6364c06d9`.
+- No tests/builds/MySQL or concurrent-request checks were run. Source change remains IMPLEMENTED_UNVERIFIED pending disposable-MySQL verification.
+
+- Hosted recheck on parent code head `a26b55d7e9f7e7bf41673d5e6e72ee3485b0d7c4`: Codivara CI #1208 (ID `46063905638`) and supply-chain #1012 (ID `46063905666`) again returned empty step data; Docker integration and dependency review were skipped. No test/build/scan execution is evidenced.

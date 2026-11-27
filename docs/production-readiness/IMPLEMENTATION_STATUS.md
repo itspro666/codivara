@@ -2,8 +2,8 @@
 
 **Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head:** `1577c9ecef7eb67c34aacb0307753eef98d9a78a`  
-**Latest implementation:** concurrency-safe idempotent bookmark creation
+**Latest branch head:** `e0aa704b5055b270605e91d9463ab2c6364c06d9`  
+**Latest implementation:** serialized concurrent learner progress updates
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
 This ledger is intentionally conservative. It distinguishes repository assets, source-level observations, automated test evidence and live-environment evidence. Tests/builds/migrations and runtime checks remain paused pending completion of the agreed implementation work. The new request-correlation tests have been added but not executed.
@@ -14,8 +14,8 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 |---|---|---|
 | Production network topology | IMPLEMENTED_UNVERIFIED | Production Compose overlay and Nginx topology guide exist; no real host/firewall/TLS verification |
 | Production configuration guard | IMPLEMENTED_UNVERIFIED | Guard rejects weak/known-local production credentials and unsafe origins; prior local unit tests passed |
-| CI pipeline | BLOCKED_RUNNER | Latest CI run #1206 (ID `46063825253`) on head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
-| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1010 (ID `46063825595`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
+| CI pipeline | BLOCKED_RUNNER | Latest CI run #1208 (ID `46063905638`) on code head `a26b55d7e9f7e7bf41673d5e6e72ee3485b0d7c4` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
+| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1012 (ID `46063905666`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
@@ -51,6 +51,7 @@ These are static observations from source review, not runtime test results:
 - Quiz start may return fewer questions than requested when the published MCQ pool is small; quiz submission DTO validation now permits 1–30 answers, while service-level exact matching against persisted session question IDs remains in force. This closes a dead-end for short rounds without permitting arbitrary question sets. A static lifecycle audit confirmed ownership-scoped session lookup, expiry/replay checks, pessimistic write locking and per-question option ownership checks. No DB-backed concurrency test has been run.
 - Dashboard and progress summary previously loaded all due progress rows just to count them, and dashboard loaded all public bookmark entities just to count them. Added aggregate JPQL count methods for due public progress and public bookmarks, applying the published + active language/technology/topic filters. Service regression tests were updated to expect the aggregate queries; tests have not been run.
 - Bookmark creation previously used a check-then-insert sequence (`exists` followed by `save`). Two simultaneous requests could both observe absence and race on the unique `(user_id, question_id)` key. `LearningService.addBookmark` now uses a single MySQL `INSERT IGNORE` repository operation, relying on the existing unique constraint to make repeated and concurrent saves idempotent. The public-question check still runs before insertion. This is a source-level correction; no concurrency test or MySQL execution has been run.
+- Progress updates had the same absent-row race: concurrent first-time updates could both observe no `question_progress` row and collide on `uk_progress_user_question`. `updateProgress` now obtains a pessimistic write lock on the authenticated account row before checking/inserting progress. The account primary key is used for the lock query; this serializes progress writes for that account, including first writes where there is no child row to lock. The service now reads existing progress once and computes the next review date from the same captured timestamp. Added a focused service regression test for the lock path and single repository read; it has not been run.
 - Public catalogue and question visibility now consistently follows the active hierarchy: language, technology and topic must all be active in addition to the question being published. Question search/detail, mixed/topic quiz pools, dashboard question counts, progress/revision lists, bookmark lists, progress counts, recommendations and catalogue technology/topic listings use explicit JPQL queries with the hierarchy constraints. Historical progress/bookmark/attempt rows are preserved; deactivation hides content rather than deleting history. Static call-site review completed; no backend build or runtime query validation has been run.
 - Authentication edge abuse protection is configured in the host Nginx example: login 10r/m with burst 10; registration 1r/m with burst 2; 429 JSON with Retry-After; forwarded client IP overwritten at the public trust boundary. Static validator passed 22/22 contracts in the user's local run. Live Nginx installation, `nginx -t` and live 429 behavior remain unverified. Shared NAT users may share an IP bucket; distributed attacks still require upstream WAF/bot controls.
 
@@ -171,3 +172,12 @@ No production host deployment, external port scan, real DNS/TLS validation, live
 ## Hosted workflow recheck — 2026-11-28 bookmark change
 
 Codivara CI run #1206 (ID `46063825253`) and supply-chain run #1010 (ID `46063825595`) were triggered by bookmark implementation commit `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`. All four CI validation jobs again returned `steps: null`; Docker integration was skipped. The supply-chain security job also returned `steps: null` and dependency review was skipped. No test, build or security scan execution is evidenced. This remains a hosted runner/startup issue with exact root cause unconfirmed, not proof of source failure.
+
+
+## Hosted workflow recheck — 2026-11-28 progress concurrency change
+
+Codivara CI run #1208 (ID `46063905638`) and supply-chain run #1012 (ID `46063905666`) were triggered by progress implementation commit `e0aa704b5055b270605e91d9463ab2c6364c06d9`'s parent code head `a26b55d7e9f7e7bf41673d5e6e72ee3485b0d7c4`. CI validation jobs returned `steps: null`; Docker integration was skipped. The supply-chain security job returned `steps: null`; dependency review was skipped. No tests, builds or scans are evidenced as executed. Exact hosted runner/startup cause remains unconfirmed.
+
+## Verification state for learner concurrency changes
+
+Bookmark insertion and progress update concurrency fixes are source-level only. No Maven tests, MySQL SQL execution, concurrent-request integration tests, migration execution or runtime checks have been run. Both fixes require disposable-MySQL verification before production reliance.

@@ -31,3 +31,12 @@ This is source-level review only. It does not replace integration tests with two
 ## Not run
 
 Per user instruction, no Maven tests, frontend tests, build, database migration or runtime check was executed for this change batch.
+
+
+## Progress update concurrency finding — 2026-11-28
+
+`LearningService.updateProgress` previously performed a read-then-insert for a missing `(user_id, question_id)` progress row. The database's unique constraint prevents duplicates but, without serialization, simultaneous first updates could surface a duplicate-key failure. The service now locks the authenticated account row with `PESSIMISTIC_WRITE` by primary key before reading or creating progress. This serializes updates for the same account and also handles the absent-child-row case. Existing review-count progression and status-specific scheduling intervals are retained; the lookup is performed once and the next due time is based on one captured timestamp. A service regression test was added. This is source-level only; MySQL-backed concurrency verification remains pending.
+
+## Study-plan date semantics — static observation
+
+Migration V34 explicitly documents daily activity as aggregated by server-local date. `StudyPlanService` uses `LocalDate.now()` for both recording quiz activity and computing the summary's current day, and derives practice minutes by flooring accumulated seconds to whole minutes. The query excludes future activity dates and the response builds a 30-day calendar window. No timezone change was made because the existing contract is server-local; a future change should be an explicit product decision with a consistent configured zone and migration/data-boundary review.
