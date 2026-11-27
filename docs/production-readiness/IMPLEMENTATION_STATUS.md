@@ -2,7 +2,7 @@
 
 **Last reconciled:** 2026-11-28  
 **Working branch:** `production/readiness-hardening`  
-**Latest branch head:** `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`  
+**Latest branch head:** `1577c9ecef7eb67c34aacb0307753eef98d9a78a`  
 **Latest implementation:** concurrency-safe idempotent bookmark creation
 **Overall:** IN PROGRESS — NOT PRODUCTION READY
 
@@ -14,8 +14,8 @@ This ledger is intentionally conservative. It distinguishes repository assets, s
 |---|---|---|
 | Production network topology | IMPLEMENTED_UNVERIFIED | Production Compose overlay and Nginx topology guide exist; no real host/firewall/TLS verification |
 | Production configuration guard | IMPLEMENTED_UNVERIFIED | Guard rejects weak/known-local production credentials and unsafe origins; prior local unit tests passed |
-| CI pipeline | BLOCKED_RUNNER | Latest CI run #1203 (ID `46063549486`) on head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
-| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1007 (ID `46063549321`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
+| CI pipeline | BLOCKED_RUNNER | Latest CI run #1206 (ID `46063825253`) on head `c8c747e2c152489cd4ccb8c7e3bfb55ac8902131` failed with four jobs showing no step data and Docker integration skipped. No test execution evidence. Investigate hosted runner allocation/account status rather than changing application code blindly |
+| Supply-chain pipeline | BLOCKED_RUNNER | Supply-chain run #1010 (ID `46063825595`) failed; security job had no step data and its log artifact returned BlobNotFound. No Trivy scan result is available |
 | Browser accessibility automation | IMPLEMENTED_UNVERIFIED | Prior browser run passed on an earlier commit; axe incomplete items need human disposition; current head not proven |
 | Backend/core learner flows | IN_PROGRESS_AUDIT | Quiz duration is server-authoritative; learner catalogue/question/progress/bookmark/recommendation queries now enforce active language → technology → topic hierarchy. Focused tests exist but are not run; route-to-service-to-repository integration remains open |
 | Authentication/authorization | IMPLEMENTED_UNVERIFIED | JWT validation and DB-backed roles remain; V48 adds token-version revocation, authenticated account-wide logout, frontend logout integration and regression tests. Tests and migration have not been run |
@@ -166,3 +166,8 @@ No production host deployment, external port scan, real DNS/TLS validation, live
 - The change is limited to bookmark creation and does not alter removal, historical records or public visibility filtering.
 - Commit: `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`.
 - Static source review only. Maven tests, MySQL execution and concurrent-request tests were not run. Verify the native insert against the supported MySQL version in the user's disposable local test database during the planned consolidated verification.
+
+
+## Hosted workflow recheck — 2026-11-28 bookmark change
+
+Codivara CI run #1206 (ID `46063825253`) and supply-chain run #1010 (ID `46063825595`) were triggered by bookmark implementation commit `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`. All four CI validation jobs again returned `steps: null`; Docker integration was skipped. The supply-chain security job also returned `steps: null` and dependency review was skipped. No test, build or security scan execution is evidenced. This remains a hosted runner/startup issue with exact root cause unconfirmed, not proof of source failure.

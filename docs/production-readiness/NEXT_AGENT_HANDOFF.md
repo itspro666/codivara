@@ -3,7 +3,7 @@
 **Updated:** 2026-11-28  
 **Project:** `itspro666/codivara`  
 **Current working branch:** `production/readiness-hardening`  
-**Latest branch head:** `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`  
+**Latest branch head:** `1577c9ecef7eb67c34aacb0307753eef98d9a78a`  
 **Latest code change:** atomic idempotent bookmark insertion using the existing unique key (not run)
 **Branch base:** `release/browser-acceptance-gate` at `e85cb5611b5a34906355326b247e6471b7f6c92b`  
 **Authority note:** GitLab is the project's authoritative repository; GitHub is the accessible staging/source workspace. No GitLab connector was available during this session.
@@ -137,3 +137,9 @@ Check actual scripts and working directories before running commands. Do not bli
 - `LearningService.addBookmark` now delegates to a single native MySQL `INSERT IGNORE` repository operation after the existing published-question lookup. This closes the check-then-insert race using the existing unique `(user_id, question_id)` constraint and preserves idempotent repeated-save behavior.
 - No tests, builds, MySQL execution, migrations, Docker/runtime checks or concurrency tests were run. The native SQL requires verification against the disposable MySQL test database.
 - Next audit focus: progress updates have a similar first-write race against `uk_progress_user_question`; assess a transaction-safe approach without changing review scheduling semantics. Also batch-load progress/bookmark state for list rendering if a concrete N+1 impact can be established. Keep timezone semantics unchanged unless product requirements define a timezone.
+
+
+## Hosted workflow recheck — 2026-11-28
+
+- Bookmark code commit `5850a660a7cac0fc6978ac24afd9ba3cfa916cea` triggered Codivara CI #1206 / ID `46063825253` and supply-chain #1010 / ID `46063825595`.
+- All four CI validation jobs had `steps: null`; Docker integration was skipped. The supply-chain security job also had `steps: null`; dependency review was skipped. No tests/builds/scans are evidenced as executed. Do not weaken workflows; continue source audit and plan local disposable-MySQL verification.

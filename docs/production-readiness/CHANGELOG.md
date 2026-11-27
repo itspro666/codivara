@@ -83,3 +83,6 @@
 - Replaced `existsByUser_IdAndQuestion_Id` followed by `save` in `LearningService.addBookmark` with one native MySQL `INSERT IGNORE` operation. The existing unique `(user_id, question_id)` constraint now atomically handles duplicate and simultaneous save requests; the published-question authorization/visibility lookup remains in place.
 - Commit: `5850a660a7cac0fc6978ac24afd9ba3cfa916cea`.
 - No tests, builds, MySQL execution or concurrent-request verification were run. The native statement remains IMPLEMENTED_UNVERIFIED pending disposable-MySQL validation.
+
+
+- Hosted recheck after bookmark implementation commit: Codivara CI #1206 (ID `46063825253`) and supply-chain #1010 (ID `46063825595`) failed with empty step data; Docker integration and dependency review were skipped. No source tests/builds/security scans are evidenced as executed; runner/startup cause remains unconfirmed.
