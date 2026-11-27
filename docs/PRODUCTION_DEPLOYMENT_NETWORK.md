@@ -18,6 +18,8 @@ The frontend is not attached to backend-data and cannot directly address data se
 
 Do not publish port 3000 on a public interface. Do not add host port mappings for Redis, Kafka, MySQL or the backend to the production overlay. The base Compose file is for local development and intentionally retains its development mappings.
 
+The current Compose topology is a single-host, single-instance deployment: one MySQL, one Redis, one Kafka broker, one backend container and one frontend container. Health checks and restart policies improve detection/restart behavior but do not provide high availability, failover, replicated storage or host-level disaster recovery. If the service's approved availability objectives require those properties, use managed/clustered data services and a multi-instance application/orchestration platform before production launch. Do not describe this Compose topology as highly available.
+
 ## Host Nginx example
 
 1. Point the public DNS A/AAAA records for the application hostname to the deployment host.
@@ -41,7 +43,7 @@ Use Docker Compose v2.24 or newer because the overlay uses !reset merge tags. Su
     docker compose -f docker-compose.yml -f docker-compose.production.yml config --quiet
     docker compose -f docker-compose.yml -f docker-compose.production.yml up --build -d
 
-Before starting, inspect the rendered configuration locally in the secured deployment environment and verify that only 127.0.0.1:3000:80 is published. CI runs the rendered-model policy validator, but CI output is not a substitute for checking the exact deployment environment and firewall.
+Before starting, inspect the rendered configuration locally in the secured deployment environment and verify that only 127.0.0.1:3000:8080 is published. CI runs the rendered-model policy validator, but CI output is not a substitute for checking the exact deployment environment and firewall.
 
 For routine shutdown, use docker compose -f docker-compose.yml -f docker-compose.production.yml down only when appropriate. Never use down -v; persistent database volumes and migration history must be preserved.
 
