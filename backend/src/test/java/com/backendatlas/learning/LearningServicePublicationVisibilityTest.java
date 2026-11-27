@@ -2,6 +2,7 @@ package com.backendatlas.learning;
 
 import com.backendatlas.auth.AppUser;
 import com.backendatlas.auth.CurrentUserService;
+import com.backendatlas.question.Question;
 import com.backendatlas.catalog.TopicRepository;
 import com.backendatlas.question.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -35,6 +36,20 @@ class LearningServicePublicationVisibilityTest {
     void setUp() {
         when(user.getId()).thenReturn(21L);
         when(currentUser.requireUser()).thenReturn(user);
+        when(currentUser.requireUserForUpdate()).thenReturn(user);
+    }
+
+    @Test
+    void progressUpdateLocksAccountAndReadsExistingProgressOnlyOnce() {
+        Question question = mock(Question.class);
+        when(questions.findPublicById(99L)).thenReturn(Optional.of(question));
+        when(progress.findByUser_IdAndQuestion_Id(21L, 99L)).thenReturn(Optional.empty());
+
+        service.updateProgress(99L, ProgressStatus.LEARNING);
+
+        verify(currentUser).requireUserForUpdate();
+        verify(progress, times(1)).findByUser_IdAndQuestion_Id(21L, 99L);
+        verify(progress).save(any(QuestionProgress.class));
     }
 
     @Test

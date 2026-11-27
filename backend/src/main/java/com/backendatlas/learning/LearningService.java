@@ -35,10 +35,15 @@ public class LearningService {
 
     @Transactional
     public void updateProgress(Long questionId, ProgressStatus status){
-        AppUser user=currentUser.requireUser();
+        // Lock the account row before looking up progress. This also serializes first writes
+        // where no question_progress row exists yet and therefore cannot itself be locked.
+        AppUser user=currentUser.requireUserForUpdate();
         Question question=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
-        LocalDateTime next=nextReview(status,progress.findByUser_IdAndQuestion_Id(user.getId(),questionId).map(QuestionProgress::getReviewCount).orElse(0)+1);
-        QuestionProgress item=progress.findByUser_IdAndQuestion_Id(user.getId(),questionId).orElseGet(()->new QuestionProgress(user,question,status));
+        Optional<QuestionProgress> existing = progress.findByUser_IdAndQuestion_Id(user.getId(),questionId);
+        int nextReviewCount = existing.map(QuestionProgress::getReviewCount).orElse(0) + 1;
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime next = nextReview(status, nextReviewCount, now);
+        QuestionProgress item=existing.orElseGet(()->new QuestionProgress(user,question,status));
         item.update(status,next);progress.save(item);
     }
 
@@ -161,11 +166,11 @@ public class LearningService {
         return new QuizSubmitResponse(attempt.getId(),work.size(),correctCount,Math.round(attempt.getScorePercent()*10.0)/10.0,durationSeconds,resultItems);
     }
 
-    private LocalDateTime nextReview(ProgressStatus status,int reviewCount){
+    private LocalDateTime nextReview(ProgressStatus status,int reviewCount,LocalDateTime now){
         return switch(status){
-            case LEARNING -> LocalDateTime.now().plusHours(12);
-            case REVIEW -> LocalDateTime.now().plusDays(1);
-            case GOT_IT -> LocalDateTime.now().plusDays(new int[]{1,3,7,14,30}[Math.min(Math.max(reviewCount-1,0),4)]);
+            case LEARNING -> now.plusHours(12);
+            case REVIEW -> now.plusDays(1);
+            case GOT_IT -> now.plusDays(new int[]{1,3,7,14,30}[Math.min(Math.max(reviewCount-1,0),4)]);
         };
     }
     private record AnswerWork(Question question,QuestionOption selected,boolean correct){}
