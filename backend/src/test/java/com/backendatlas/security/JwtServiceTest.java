@@ -13,14 +13,15 @@ class JwtServiceTest {
     private final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void createsAndValidatesSignedToken() {
+    void createsAndValidatesSignedTokenIncludingSessionVersion() {
         JwtService service = new JwtService(SECRET, 15, mapper);
-        String token = service.createToken(42L, "dev@example.com", "USER");
+        String token = service.createToken(42L, "dev@example.com", "USER", 7L);
         var claims = service.parseAndValidate(token);
         assertTrue(claims.isPresent());
         assertEquals("dev@example.com", claims.get().get("sub"));
         assertEquals("USER", claims.get().get("role"));
         assertEquals(42, ((Number) claims.get().get("uid")).longValue());
+        assertEquals(7, ((Number) claims.get().get("ver")).longValue());
         assertEquals(900, service.getExpirationSeconds());
     }
 
@@ -44,7 +45,7 @@ class JwtServiceTest {
         JwtService service = new JwtService(SECRET, 15, mapper);
         long future = Instant.now().getEpochSecond() + 120;
         assertTrue(service.parseAndValidate(signedToken(Map.of(
-                "sub", "dev@example.com", "uid", 42, "role", "USER", "iat", future, "exp", future + 300
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "ver", 0, "iat", future, "exp", future + 300
         ))).isEmpty());
     }
 
@@ -53,29 +54,34 @@ class JwtServiceTest {
         JwtService service = new JwtService(SECRET, 15, mapper);
         long now = Instant.now().getEpochSecond();
         assertTrue(service.parseAndValidate(signedToken(Map.of(
-                "sub", "dev@example.com", "uid", 42, "role", "USER", "iat", now, "exp", now + 86_401
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "ver", 0, "iat", now, "exp", now + 86_401
         ))).isEmpty());
     }
-
 
     @Test
     void rejectsExpiredToken() {
         JwtService service = new JwtService(SECRET, 15, mapper);
         long now = Instant.now().getEpochSecond();
         assertTrue(service.parseAndValidate(signedToken(Map.of(
-                "sub", "dev@example.com", "uid", 42, "role", "USER", "iat", now - 600, "exp", now - 1
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "ver", 0, "iat", now - 600, "exp", now - 1
         ))).isEmpty());
     }
 
     @Test
-    void rejectsMissingIssueTimeAndInvalidIdentityClaims() {
+    void rejectsMissingIssueTimeAndInvalidIdentityOrSessionClaims() {
         JwtService service = new JwtService(SECRET, 15, mapper);
         long now = Instant.now().getEpochSecond();
         assertTrue(service.parseAndValidate(signedToken(Map.of(
-                "sub", "dev@example.com", "uid", 42, "role", "USER", "exp", now + 300
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "ver", 0, "exp", now + 300
         ))).isEmpty());
         assertTrue(service.parseAndValidate(signedToken(Map.of(
-                "sub", "dev@example.com", "uid", 0, "role", "USER", "iat", now, "exp", now + 300
+                "sub", "dev@example.com", "uid", 0, "role", "USER", "ver", 0, "iat", now, "exp", now + 300
+        ))).isEmpty());
+        assertTrue(service.parseAndValidate(signedToken(Map.of(
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "ver", -1, "iat", now, "exp", now + 300
+        ))).isEmpty());
+        assertTrue(service.parseAndValidate(signedToken(Map.of(
+                "sub", "dev@example.com", "uid", 42, "role", "USER", "iat", now, "exp", now + 300
         ))).isEmpty());
     }
 

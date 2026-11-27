@@ -7,7 +7,7 @@ type AuthContextValue = {
   user: User | null; loading: boolean
   login: (email: string, password: string) => Promise<void>
   register: (displayName: string, email: string, password: string) => Promise<void>
-  logout: () => void
+  logout: () => Promise<void>
 }
 const AuthContext = createContext<AuthContextValue | null>(null)
 
@@ -34,7 +34,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const accept = (auth: AuthResponse) => { setSession(auth); setUser(auth.user) }
   const login = async (email: string, password: string) => accept(await post<AuthResponse>('/auth/login', { email, password }))
   const register = async (displayName: string, email: string, password: string) => accept(await post<AuthResponse>('/auth/register', { displayName, email, password }))
-  const logout = () => { clearSession(); setUser(null) }
+
+  const logout = async () => {
+    try {
+      if (getToken()) await post<void>('/auth/logout')
+    } catch {
+      // Always clear this browser's credentials. If the network is unavailable,
+      // server-side revocation cannot be confirmed and the access token expires normally.
+    } finally {
+      clearSession()
+      setUser(null)
+    }
+  }
+
   const value = useMemo(() => ({ user, loading, login, register, logout }), [user, loading])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

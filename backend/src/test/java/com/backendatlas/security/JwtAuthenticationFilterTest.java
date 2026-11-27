@@ -35,9 +35,8 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void usesCurrentDatabaseRoleInsteadOfRoleClaimInToken() throws Exception {
-        AppUser account = account(42L, "dev@example.com", "ADMIN", true);
+        AppUser account = account(42L, "dev@example.com", "ADMIN", true, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
-        // Token says USER, while the current DB record says ADMIN.
         invoke(jwt.createToken(42L, "dev@example.com", "USER"));
         assertNotNull(SecurityContextHolder.getContext().getAuthentication());
         assertTrue(SecurityContextHolder.getContext().getAuthentication().getAuthorities()
@@ -46,9 +45,8 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void roleDowngradeTakesEffectOnTheVeryNextRequest() throws Exception {
-        AppUser account = account(42L, "dev@example.com", "USER", true);
+        AppUser account = account(42L, "dev@example.com", "USER", true, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
-        // Even if the already-issued token claims ADMIN, the current DB role is USER.
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertTrue(SecurityContextHolder.getContext().getAuthentication().getAuthorities()
                 .stream().anyMatch(a -> a.getAuthority().equals("ROLE_USER")));
@@ -58,7 +56,7 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void disabledAccountCannotUseAnAlreadyIssuedToken() throws Exception {
-        AppUser account = account(42L, "dev@example.com", "ADMIN", false);
+        AppUser account = account(42L, "dev@example.com", "ADMIN", false, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
@@ -66,7 +64,7 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void mismatchedTokenEmailCannotAuthenticateAnotherAccountId() throws Exception {
-        AppUser account = account(42L, "other@example.com", "ADMIN", true);
+        AppUser account = account(42L, "other@example.com", "ADMIN", true, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
@@ -79,29 +77,37 @@ class JwtAuthenticationFilterTest {
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
-
     @Test
     void accountIdReturnedByRepositoryMustMatchTokenIdentity() throws Exception {
-        AppUser account = account(43L, "dev@example.com", "ADMIN", true);
+        AppUser account = account(43L, "dev@example.com", "ADMIN", true, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+    }
+
+    @Test
+    void tokenIssuedBeforeAccountSessionRevocationCannotAuthenticate() throws Exception {
+        AppUser account = account(42L, "dev@example.com", "USER", true, 1L);
+        when(users.findById(42L)).thenReturn(Optional.of(account));
+        invoke(jwt.createToken(42L, "dev@example.com", "USER", 0L));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
     @Test
     void unknownDatabaseRoleFailsClosed() throws Exception {
-        AppUser account = account(42L, "dev@example.com", "SUPERUSER", true);
+        AppUser account = account(42L, "dev@example.com", "SUPERUSER", true, 0L);
         when(users.findById(42L)).thenReturn(Optional.of(account));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
-    private AppUser account(Long id, String email, String role, boolean enabled) {
+    private AppUser account(Long id, String email, String role, boolean enabled, long tokenVersion) {
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(id);
         when(account.getEmail()).thenReturn(email);
         when(account.getRole()).thenReturn(role);
         when(account.isEnabled()).thenReturn(enabled);
+        when(account.getTokenVersion()).thenReturn(tokenVersion);
         return account;
     }
 

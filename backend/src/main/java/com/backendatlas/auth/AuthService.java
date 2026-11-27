@@ -38,8 +38,20 @@ public class AuthService {
             throw new IllegalArgumentException("Email or password is incorrect.");
         return response(user);
     }
+
+    /**
+     * Revokes all access tokens for the account, including the token used for this request.
+     * The database update is atomic and is checked on every subsequent authenticated request.
+     */
+    @Transactional
+    public void logout(Long userId) {
+        if (userId == null || userId <= 0 || users.incrementTokenVersion(userId) != 1) {
+            throw new IllegalStateException("Unable to invalidate the authenticated account session.");
+        }
+    }
+
     public AuthResponse response(AppUser user) {
-        return new AuthResponse(jwtService.createToken(user.getId(), user.getEmail(), user.getRole()), "Bearer",
+        return new AuthResponse(jwtService.createToken(user.getId(), user.getEmail(), user.getRole(), user.getTokenVersion()), "Bearer",
                 jwtService.getExpirationSeconds(), new UserDto(user.getId(), user.getDisplayName(), user.getEmail(), user.getRole()));
     }
 

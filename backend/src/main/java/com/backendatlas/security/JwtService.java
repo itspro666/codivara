@@ -41,9 +41,15 @@ public class JwtService {
         this.mapper = mapper;
     }
 
+    /** Compatibility overload for callers that issue the initial token version. */
     public String createToken(Long userId, String email, String role) {
-        if (userId == null || userId <= 0 || email == null || email.isBlank() || role == null || role.isBlank()) {
-            throw new IllegalArgumentException("A positive account ID, email and role are required to issue a token.");
+        return createToken(userId, email, role, 0L);
+    }
+
+    public String createToken(Long userId, String email, String role, long tokenVersion) {
+        if (userId == null || userId <= 0 || email == null || email.isBlank()
+                || role == null || role.isBlank() || tokenVersion < 0) {
+            throw new IllegalArgumentException("A positive account ID, email, role and token version are required to issue a token.");
         }
         try {
             String header = ENCODER.encodeToString(mapper.writeValueAsBytes(Map.of("alg", "HS256", "typ", "JWT")));
@@ -53,6 +59,7 @@ public class JwtService {
                     "uid", userId,
                     // Retained for token compatibility and diagnostics only. The filter never authorizes from it.
                     "role", role,
+                    "ver", tokenVersion,
                     "iat", now,
                     "exp", now + expirationSeconds
             );
@@ -80,7 +87,10 @@ public class JwtService {
             Map<String, Object> claims = mapper.readValue(DECODER.decode(parts[1]), new TypeReference<>() {});
             Object subject = claims.get("sub");
             if (!(subject instanceof String email) || email.isBlank()) return Optional.empty();
-            if (exactLong(claims.get("uid")) == null || exactLong(claims.get("uid")) <= 0) return Optional.empty();
+            Long userId = exactLong(claims.get("uid"));
+            if (userId == null || userId <= 0) return Optional.empty();
+            Long tokenVersion = exactLong(claims.get("ver"));
+            if (tokenVersion == null || tokenVersion < 0) return Optional.empty();
 
             Long issuedAt = exactLong(claims.get("iat"));
             Long expiresAt = exactLong(claims.get("exp"));
@@ -97,8 +107,7 @@ public class JwtService {
                 if (notBefore == null || notBefore > now || notBefore >= expiresAt) return Optional.empty();
             }
 
-            // The role claim is deliberately not used to grant authority. It remains shape-checked
-            // for compatibility with access tokens issued by earlier Codivara builds.
+            // The role claim is deliberately not used to grant authority.
             if (!(claims.get("role") instanceof String role) || role.isBlank()) return Optional.empty();
             return Optional.of(claims);
         } catch (Exception ex) {

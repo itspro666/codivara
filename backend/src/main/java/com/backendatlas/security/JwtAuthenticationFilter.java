@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Validates the token, then resolves account identity, enabled state and role from MySQL on every request. */
+/** Validates token version, then resolves account identity, enabled state and role from MySQL on every request. */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
@@ -34,7 +34,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
-            jwtService.parseAndValidate(header.substring(7).trim()).ifPresent(claims -> authenticateFromDatabase(claims));
+            jwtService.parseAndValidate(header.substring(7).trim())
+                    .ifPresent(claims -> authenticateFromDatabase(claims));
         }
         chain.doFilter(request, response);
     }
@@ -42,15 +43,21 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private void authenticateFromDatabase(Map<String, Object> claims) {
         Object subjectClaim = claims.get("sub");
         Object idClaim = claims.get("uid");
-        if (!(subjectClaim instanceof String tokenEmail) || !(idClaim instanceof Number tokenId)) return;
+        Object versionClaim = claims.get("ver");
+        if (!(subjectClaim instanceof String tokenEmail)
+                || !(idClaim instanceof Number tokenId)
+                || !(versionClaim instanceof Number tokenVersion)) return;
 
         long accountId = tokenId.longValue();
-        if (accountId <= 0) return;
+        long version = tokenVersion.longValue();
+        if (accountId <= 0 || version < 0) return;
 
-        users.findById(accountId).filter(AppUser::isEnabled).filter(account ->
-                account.getId() != null && account.getId().equals(accountId)
+        users.findById(accountId)
+                .filter(AppUser::isEnabled)
+                .filter(account -> account.getId() != null && account.getId().equals(accountId)
                         && account.getEmail() != null && account.getEmail().equalsIgnoreCase(tokenEmail)
-        ).ifPresent(account -> grantDatabaseRole(account));
+                        && account.getTokenVersion() == version)
+                .ifPresent(this::grantDatabaseRole);
     }
 
     private void grantDatabaseRole(AppUser account) {

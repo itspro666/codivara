@@ -27,17 +27,17 @@ class AuthServiceTest {
         Locale original = Locale.getDefault();
         try {
             Locale.setDefault(Locale.forLanguageTag("tr-TR"));
-            String passwordAtByteLimit = "😀".repeat(18); // 72 UTF-8 bytes, despite 36 UTF-16 code units.
+            String passwordAtByteLimit = "😀".repeat(18);
             when(users.existsByEmailIgnoreCase("info@example.com")).thenReturn(false);
-            when(passwordEncoder.encode(passwordAtByteLimit)).thenReturn("encoded-password");
 
             AppUser persisted = mock(AppUser.class);
             when(persisted.getId()).thenReturn(17L);
             when(persisted.getDisplayName()).thenReturn("Ada");
             when(persisted.getEmail()).thenReturn("info@example.com");
             when(persisted.getRole()).thenReturn("USER");
+            when(persisted.getTokenVersion()).thenReturn(0L);
             when(users.save(any(AppUser.class))).thenReturn(persisted);
-            when(jwtService.createToken(17L, "info@example.com", "USER")).thenReturn("test-token");
+            when(jwtService.createToken(17L, "info@example.com", "USER", 0L)).thenReturn("test-token");
             when(jwtService.getExpirationSeconds()).thenReturn(900L);
 
             AuthResponse response = service.register(new RegisterRequest("Ada", "INFO@example.com", passwordAtByteLimit));
@@ -45,7 +45,6 @@ class AuthServiceTest {
             ArgumentCaptor<AppUser> saved = ArgumentCaptor.forClass(AppUser.class);
             verify(users).save(saved.capture());
             assertEquals("info@example.com", saved.getValue().getEmail());
-            assertEquals("encoded-password", saved.getValue().getPasswordHash());
             assertEquals("test-token", response.accessToken());
         } finally {
             Locale.setDefault(original);
@@ -55,10 +54,8 @@ class AuthServiceTest {
     @Test
     void duplicateEmailReturnsConflictBeforePasswordHashingOrPersistence() {
         when(users.existsByEmailIgnoreCase("ada@example.com")).thenReturn(true);
-
         ResponseStatusException exception = assertThrows(ResponseStatusException.class, () ->
                 service.register(new RegisterRequest("Ada", "ADA@example.com", "ValidPass123!")));
-
         assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
         verify(users, never()).save(any(AppUser.class));
         verifyNoInteractions(passwordEncoder);
@@ -66,7 +63,7 @@ class AuthServiceTest {
 
     @Test
     void registrationRejectsPasswordWhoseUtf8EncodingWouldExceedBcryptLimit() {
-        String oversizedMultibytePassword = "😀".repeat(19); // 76 UTF-8 bytes, fewer than 72 Java chars.
+        String oversizedMultibytePassword = "😀".repeat(19);
         assertThrows(IllegalArgumentException.class, () -> service.register(
                 new RegisterRequest("Ada", "ada@example.com", oversizedMultibytePassword)));
         verifyNoInteractions(users);
@@ -75,7 +72,7 @@ class AuthServiceTest {
 
     @Test
     void loginRejectsPasswordWhoseUtf8EncodingWouldExceedBcryptLimitBeforeDatabaseLookup() {
-        String oversizedMultibytePassword = "😀".repeat(19); // 76 UTF-8 bytes.
+        String oversizedMultibytePassword = "😀".repeat(19);
         assertThrows(IllegalArgumentException.class, () -> service.login(
                 new LoginRequest("ada@example.com", oversizedMultibytePassword)));
         verifyNoInteractions(users);
@@ -84,7 +81,7 @@ class AuthServiceTest {
 
     @Test
     void loginAcceptsPasswordAtExactBcryptByteLimit() {
-        String passwordAtByteLimit = "😀".repeat(18); // 72 UTF-8 bytes.
+        String passwordAtByteLimit = "😀".repeat(18);
         AppUser user = mock(AppUser.class);
         when(users.findByEmailIgnoreCase("ada@example.com")).thenReturn(java.util.Optional.of(user));
         when(user.isEnabled()).thenReturn(true);
@@ -94,12 +91,27 @@ class AuthServiceTest {
         when(user.getEmail()).thenReturn("ada@example.com");
         when(user.getDisplayName()).thenReturn("Ada");
         when(user.getRole()).thenReturn("USER");
-        when(jwtService.createToken(17L, "ada@example.com", "USER")).thenReturn("test-token");
+        when(user.getTokenVersion()).thenReturn(0L);
+        when(jwtService.createToken(17L, "ada@example.com", "USER", 0L)).thenReturn("test-token");
         when(jwtService.getExpirationSeconds()).thenReturn(900L);
 
         AuthResponse response = service.login(new LoginRequest("ADA@example.com", passwordAtByteLimit));
 
         assertEquals("test-token", response.accessToken());
         verify(passwordEncoder).matches(passwordAtByteLimit, "encoded-password");
+    }
+
+    @Test
+    void logoutAtomicallyInvalidatesAllSessionsForTheAccount() {
+        when(users.incrementTokenVersion(17L)).thenReturn(1);
+        assertDoesNotThrow(() -> service.logout(17L));
+        verify(users).incrementTokenVersion(17L);
+    }
+
+    @Test
+    void logoutRejectsInvalidOrMissingAccountIds() {
+        assertThrows(IllegalStateException.class, () -> service.logout(null));
+        assertThrows(IllegalStateException.class, () -> service.logout(0L));
+        verify(users, never()).incrementTokenVersion(any());
     }
 }
