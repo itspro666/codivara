@@ -21,4 +21,6 @@ public interface TechnologyRepository extends JpaRepository<Technology, Long> {
         order by tech.name asc
         """)
     List<Technology> findAllPublicByLanguageId(@Param("languageId") Long languageId);
+
+    boolean existsByLanguage_IdAndSlugIgnoreCase(Long languageId, String slug);
 }
