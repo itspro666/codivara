@@ -39,6 +39,15 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
         join p.question q join q.topic t join t.technology tech join tech.language lang
         where p.user.id = :userId and q.published = true
           and t.active = true and tech.active = true and lang.active = true
+          and p.nextReviewAt <= :now
+        """)
+    long countDuePublicProgress(@Param("userId") Long userId, @Param("now") LocalDateTime now);
+
+    @Query("""
+        select count(p.id) from QuestionProgress p
+        join p.question q join q.topic t join t.technology tech join tech.language lang
+        where p.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
           and p.status = :status
         """)
     long countPublicProgressByStatus(@Param("userId") Long userId, @Param("status") ProgressStatus status);
