@@ -8,6 +8,14 @@ import java.util.List;
 public interface TopicRepository extends JpaRepository<Topic, Long> {
     List<Topic> findAllByTechnology_IdOrderBySortOrderAsc(Long technologyId);
 
+    /** Resolves a topic only when its entire language/technology/topic catalogue path is public. */
+    @Query("""
+        select t from Topic t
+        join t.technology tech join tech.language lang
+        where t.id = :topicId and t.active = true and tech.active = true and lang.active = true
+        """)
+    java.util.Optional<Topic> findPublicById(@Param("topicId") Long topicId);
+
     @Query("""
         select t from Topic t
         join t.technology tech join tech.language lang
