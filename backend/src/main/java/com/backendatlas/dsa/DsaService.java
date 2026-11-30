@@ -233,6 +233,7 @@ public class DsaService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                 "Publication requires an approved lesson and editorial approval for every exercise and interview question.");
         }
+        jdbc.update("UPDATE dsa_topics SET status='PUBLISHED' WHERE id=?", topicId);
         jdbc.update("UPDATE dsa_lessons SET source_review_status='VERIFIED',status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
         jdbc.update("UPDATE dsa_exercises SET status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
         jdbc.update("UPDATE dsa_interview_questions SET status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
