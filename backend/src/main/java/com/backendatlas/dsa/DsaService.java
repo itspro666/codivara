@@ -169,7 +169,7 @@ public class DsaService {
     @Transactional
     public void reviewSource(String topicSlug, long sourceId, String exactSection, String reviewNotes) {
         AppUser reviewer = currentUser.requireUser();
-        long topicId = lockPublishedTopicForUpdate(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         String section = exactSection == null ? "" : exactSection.trim();
         String notes = reviewNotes == null ? "" : reviewNotes.trim();
         if (section.length() < 4 || notes.length() < 12) {
@@ -190,7 +190,7 @@ public class DsaService {
     @Transactional
     public void reviewEditorial(String topicSlug, String resourceType, long resourceId, String decision, String reviewNotes) {
         AppUser reviewer = currentUser.requireUser();
-        long topicId = lockPublishedTopicForUpdate(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         String type = resourceType == null ? "" : resourceType.trim().toUpperCase(Locale.ROOT);
         String choice = decision == null ? "" : decision.trim().toUpperCase(Locale.ROOT);
         String notes = reviewNotes == null ? "" : reviewNotes.trim();
@@ -217,7 +217,7 @@ public class DsaService {
 
     @Transactional
     public Map<String, Object> publishTopic(String topicSlug) {
-        long topicId = lockPublishedTopicForUpdate(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         if (!hasVerifiedSources(topicId)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Publication requires every source to have a recorded VERIFIED review.");
         }
@@ -386,14 +386,14 @@ public class DsaService {
     }
 
     /**
-     * Serializes source review, editorial approval, and publication for one topic.
+     * Serializes source review, editorial approval, and publication for one topic, including draft topics.
      * Each admin mutation acquires this row lock before evaluating publication gates,
      * preventing concurrent reviews from racing a publish decision.
      */
-    private long lockPublishedTopicForUpdate(String slug) {
+    private long lockTopicForUpdate(String slug) {
         try {
             Long id = jdbc.queryForObject(
-                "SELECT id FROM dsa_topics WHERE slug=? AND status='PUBLISHED' FOR UPDATE",
+                "SELECT id FROM dsa_topics WHERE slug=? FOR UPDATE",
                 Long.class, slug);
             if (id == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA topic was not found.");
             return id;
