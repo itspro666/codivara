@@ -66,9 +66,13 @@ public class InterviewJournalService {
     public Summary summary() {
         long userId = currentUser.requireUser().getId();
 
+        Integer total = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM personal_interview_sessions WHERE user_id=?",
+                Integer.class, userId);
         Integer planned = countByStatus(userId, "PLANNED");
         Integer completed = countByStatus(userId, "COMPLETED");
         Integer cancelled = countByStatus(userId, "CANCELLED");
+        int totalCount = zeroIfNull(total);
         int plannedCount = zeroIfNull(planned);
         int completedCount = zeroIfNull(completed);
         int cancelledCount = zeroIfNull(cancelled);
@@ -101,7 +105,7 @@ public class InterviewJournalService {
             """, MAPPER, userId);
 
         return new Summary(
-                plannedCount + completedCount + cancelledCount,
+                totalCount,
                 plannedCount,
                 completedCount,
                 cancelledCount,
