@@ -52,7 +52,7 @@ public class LearningService {
     public ProgressStatus progressStatus(Long questionId){
         Long userId=currentUser.requireUser().getId();
         questions.findPublicById(questionId)
-                .orElseThrow(()->new IllegalArgumentException("Question not found."));
+                .orElseThrow(()->new EntityNotFoundException("Question not found."));
         return progress.findByUser_IdAndQuestion_Id(userId,questionId).map(QuestionProgress::getStatus).orElse(null);
     }
 
@@ -130,9 +130,11 @@ public class LearningService {
     public QuizSubmitResponse submitQuiz(QuizSubmitRequest request){
         AppUser user=currentUser.requireUser();
         QuizSession session=quizSessions.findByPublicIdAndUser_Id(request.sessionId(),user.getId())
-                .orElseThrow(()->new IllegalArgumentException("Quiz session was not found for this account."));
-        if(session.getSubmittedAt()!=null)throw new IllegalArgumentException("This quiz session has already been submitted.");
-        if(!session.getExpiresAt().isAfter(LocalDateTime.now()))throw new IllegalArgumentException("This quiz session has expired. Start a new round.");
+                .orElseThrow(()->new EntityNotFoundException("Quiz session was not found for this account."));
+        if(session.getSubmittedAt()!=null)throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT, "This quiz session has already been submitted.");
+        if(!session.getExpiresAt().isAfter(LocalDateTime.now()))throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.GONE, "This quiz session has expired. Start a new round.");
         List<Long> sessionQuestionIds=session.getQuestionIds();
         if(sessionQuestionIds.isEmpty() || !new HashSet<>(sessionQuestionIds).equals(request.answers().keySet()))
             throw new IllegalArgumentException("Submitted answers do not match the questions issued for this quiz session.");
