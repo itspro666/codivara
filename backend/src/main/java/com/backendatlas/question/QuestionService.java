@@ -3,6 +3,7 @@ package com.backendatlas.question;
 import com.backendatlas.common.ApiDtos.QuestionDto;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -27,7 +28,7 @@ public class QuestionService {
     }
     @Transactional(readOnly=true)
     public QuestionDto get(Long id){
-        Question q=questions.findPublicById(id).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question q=questions.findPublicById(id).orElseThrow(()->new EntityNotFoundException("Question not found."));
         return QuestionMapper.toDto(q,false,null);
     }
     private String blankToNull(String s){return s==null||s.isBlank()?null:s.trim();}
