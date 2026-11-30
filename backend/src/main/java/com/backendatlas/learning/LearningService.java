@@ -154,7 +154,8 @@ public class LearningService {
             work.add(new AnswerWork(q,selected,isCorrect));
         }
         String mode=request.mode()==null?"QUIZ":request.mode().trim().toUpperCase(Locale.ROOT);
-        if(!List.of("QUIZ","MOCK_INTERVIEW","PRACTICE").contains(mode))mode="QUIZ";
+        if(!List.of("QUIZ","MOCK_INTERVIEW","PRACTICE").contains(mode))
+            throw new IllegalArgumentException("Unsupported quiz mode.");
         LocalDateTime submittedAt = LocalDateTime.now();
         int durationSeconds = session.elapsedDurationSeconds(submittedAt);
         session.markSubmitted(submittedAt);
