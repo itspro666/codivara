@@ -25,6 +25,9 @@ public class StudyPlanService {
 
     @Transactional
     public void recordQuiz(Long userId, int questions, int durationSeconds) {
+        if (userId == null || userId <= 0) {
+            throw new IllegalArgumentException("A valid account is required to record quiz activity.");
+        }
         int safeQuestions = Math.max(0, Math.min(questions, 100));
         int safeSeconds = Math.max(0, Math.min(durationSeconds, 21600));
         jdbc.update("""
