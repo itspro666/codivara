@@ -2,6 +2,7 @@ package com.backendatlas.learning;
 
 import com.backendatlas.auth.AppUser;
 import com.backendatlas.auth.CurrentUserService;
+import jakarta.persistence.EntityNotFoundException;
 import com.backendatlas.catalog.Topic;
 import com.backendatlas.catalog.TopicRepository;
 import com.backendatlas.common.ApiDtos.*;
@@ -38,7 +39,7 @@ public class LearningService {
         // Lock the account row before looking up progress. This also serializes first writes
         // where no question_progress row exists yet and therefore cannot itself be locked.
         AppUser user=currentUser.requireUserForUpdate();
-        Question question=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question question=questions.findPublicById(questionId).orElseThrow(()->new EntityNotFoundException("Question not found."));
         Optional<QuestionProgress> existing = progress.findByUser_IdAndQuestion_Id(user.getId(),questionId);
         int nextReviewCount = existing.map(QuestionProgress::getReviewCount).orElse(0) + 1;
         LocalDateTime now = LocalDateTime.now();
@@ -108,7 +109,7 @@ public class LearningService {
     public QuizStartResponse startQuiz(QuizStartRequest request){
         AppUser user=currentUser.requireUser();
         Topic topic=request.topicId()==null?null:topics.findPublicById(request.topicId())
-                .orElseThrow(()->new IllegalArgumentException("Topic not found."));
+                .orElseThrow(()->new EntityNotFoundException("Topic not found."));
         List<Question> source=topic==null?questions.findAllPublic():questions.findAllPublicByTopicId(topic.getId());
         List<Question> pool=source.stream()
                 .filter(q->"MCQ".equalsIgnoreCase(q.getQuestionType()) && q.getOptions().size()>=2
@@ -140,7 +141,7 @@ public class LearningService {
         List<QuizResultItem> resultItems=new ArrayList<>();
         List<AnswerWork> work=new ArrayList<>();int correctCount=0;
         for(Long questionId:sessionQuestionIds){
-            Question q=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("A quiz question is no longer available."));
+            Question q=questions.findPublicById(questionId).orElseThrow(()->new EntityNotFoundException("A quiz question is no longer available."));
             if(!"MCQ".equalsIgnoreCase(q.getQuestionType()) || q.getOptions().size()<2)
                 throw new IllegalArgumentException("A quiz question is no longer available for multiple-choice practice.");
             Long selectedOptionId=request.answers().get(questionId);
