@@ -88,7 +88,12 @@ public class AdminService {
     }
     @Transactional @CacheEvict(cacheNames="questionSearch", allEntries=true)
     public void setPublished(Long id, boolean published){
-        Question q=questions.findById(id).orElseThrow(()->new IllegalArgumentException("Question not found."));q.setPublished(published);
+        Question q=questions.findById(id).orElseThrow(()->new EntityNotFoundException("Question not found."));
+        if (published && (!q.getTopic().isActive() || !q.getTopic().getTechnology().isActive()
+                || !q.getTopic().getTechnology().getLanguage().isActive())) {
+            throw new IllegalArgumentException("A question cannot be published while its catalogue path is inactive.");
+        }
+        q.setPublished(published);
     }
     private String slug(String value){return value.trim().toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+","-").replaceAll("^-|-$","");}
 }
