@@ -43,9 +43,9 @@ public class AuthService {
         // as registration so overlong input cannot be silently truncated by the encoder.
         validateBcryptPasswordLength(request.password());
         AppUser user=users.findByEmailIgnoreCase(normalizeEmail(request.email()))
-                .orElseThrow(() -> new IllegalArgumentException("Email or password is incorrect."));
+                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email or password is incorrect."));
         if (!user.isEnabled() || !passwordEncoder.matches(request.password(), user.getPasswordHash()))
-            throw new IllegalArgumentException("Email or password is incorrect.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email or password is incorrect.");
         return response(user);
     }
 
