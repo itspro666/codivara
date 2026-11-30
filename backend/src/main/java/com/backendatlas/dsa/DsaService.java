@@ -49,7 +49,9 @@ public class DsaService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported DSA level.");
         }
         String term = query == null ? "" : query.trim();
-        if (term.length() > 100) term = term.substring(0, 100);
+        if (term.length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Search query must not exceed 100 characters.");
+        }
         String sql = """
             SELECT t.id, t.slug, t.title, t.level, t.estimated_minutes AS estimatedMinutes,
                    t.prerequisites, t.summary, t.sort_order AS sortOrder,
