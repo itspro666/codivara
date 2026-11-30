@@ -75,8 +75,12 @@ public class DsaJudgeService {
             return response;
         }
         Map<String, Object> config = configRows.getFirst();
-        response.put("enabled", properties.isRunnerConfigured());
-        response.put("message", properties.isRunnerConfigured() ? "Secure judge is ready." : "The secure runner is not configured in this deployment.");
+        boolean runnerReady = properties.isRunnerConfigured() && runner.isReady();
+        response.put("runnerReady", runnerReady);
+        response.put("enabled", runnerReady);
+        response.put("message", runnerReady
+            ? "Secure judge is ready."
+            : "The secure runner is not configured or has not passed its readiness check.");
         response.put("inputContract", config.get("inputContract"));
         response.put("outputContract", config.get("outputContract"));
         response.put("supportedLanguages", parseLanguages(config.get("supportedLanguages")));
