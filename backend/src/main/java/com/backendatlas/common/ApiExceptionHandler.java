@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -35,6 +38,21 @@ public class ApiExceptionHandler {
     @ExceptionHandler(EntityNotFoundException.class)
     ResponseEntity<Map<String,Object>> notFound(EntityNotFoundException ex) {
         return response(HttpStatus.NOT_FOUND, ex.getMessage() == null ? "The requested resource was not found." : ex.getMessage());
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    ResponseEntity<Map<String,Object>> routeNotFound(NoResourceFoundException ex) {
+        return response(HttpStatus.NOT_FOUND, "The requested API resource was not found.");
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    ResponseEntity<Map<String,Object>> methodNotAllowed(HttpRequestMethodNotSupportedException ex) {
+        return response(HttpStatus.METHOD_NOT_ALLOWED, "The HTTP method is not supported for this resource.");
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    ResponseEntity<Map<String,Object>> unsupportedMediaType(HttpMediaTypeNotSupportedException ex) {
+        return response(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "The request content type is not supported.");
     }
 
     @ExceptionHandler(UsernameNotFoundException.class)
