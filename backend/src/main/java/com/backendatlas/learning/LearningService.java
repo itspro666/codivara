@@ -107,7 +107,8 @@ public class LearningService {
     @Transactional
     public QuizStartResponse startQuiz(QuizStartRequest request){
         AppUser user=currentUser.requireUser();
-        Topic topic=request.topicId()==null?null:topics.findById(request.topicId()).orElseThrow(()->new IllegalArgumentException("Topic not found."));
+        Topic topic=request.topicId()==null?null:topics.findPublicById(request.topicId())
+                .orElseThrow(()->new IllegalArgumentException("Topic not found."));
         List<Question> source=topic==null?questions.findAllPublic():questions.findAllPublicByTopicId(topic.getId());
         List<Question> pool=source.stream()
                 .filter(q->"MCQ".equalsIgnoreCase(q.getQuestionType()) && q.getOptions().size()>=2
