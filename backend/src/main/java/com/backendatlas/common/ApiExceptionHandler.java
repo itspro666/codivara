@@ -7,6 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,6 +26,22 @@ public class ApiExceptionHandler {
         String message=ex.getBindingResult().getFieldErrors().stream().findFirst().map(e->e.getField()+": "+e.getDefaultMessage()).orElse("Request validation failed.");
         return response(HttpStatus.BAD_REQUEST,message);
     }
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
+            ConstraintViolationException.class})
+    ResponseEntity<Map<String,Object>> malformedRequest(Exception ex) {
+        return response(HttpStatus.BAD_REQUEST, "The request contains invalid or malformed values.");
+    }
+
+    @ExceptionHandler(EntityNotFoundException.class)
+    ResponseEntity<Map<String,Object>> notFound(EntityNotFoundException ex) {
+        return response(HttpStatus.NOT_FOUND, ex.getMessage() == null ? "The requested resource was not found." : ex.getMessage());
+    }
+
+    @ExceptionHandler(UsernameNotFoundException.class)
+    ResponseEntity<Map<String,Object>> unauthenticated(UsernameNotFoundException ex) {
+        return response(HttpStatus.UNAUTHORIZED, "Authentication is required for this account.");
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     ResponseEntity<Map<String,Object>> badRequest(IllegalArgumentException ex){return response(HttpStatus.BAD_REQUEST,ex.getMessage());}
     @ExceptionHandler(DataIntegrityViolationException.class)
