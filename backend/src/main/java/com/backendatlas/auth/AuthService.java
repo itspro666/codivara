@@ -24,7 +24,17 @@ public class AuthService {
         String email = normalizeEmail(request.email());
         validateBcryptPasswordLength(request.password());
         if (users.existsByEmailIgnoreCase(email)) throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
-        AppUser user=users.save(new AppUser(request.displayName().trim(), email, passwordEncoder.encode(request.password()), "USER"));
+        AppUser user;
+        try {
+            // Flush here so the database unique constraint resolves concurrent registrations
+            // inside this request instead of leaking a late commit-time persistence exception.
+            user = users.saveAndFlush(new AppUser(
+                    request.displayName().trim(), email, passwordEncoder.encode(request.password()), "USER"));
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
+            // The pre-check is only a friendly fast path; the unique index is authoritative.
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "An account with this email already exists.", ex);
+        }
         return response(user);
     }
     @Transactional(readOnly=true)
