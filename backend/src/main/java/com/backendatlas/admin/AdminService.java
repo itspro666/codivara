@@ -5,6 +5,10 @@ import com.backendatlas.common.ApiDtos.*;
 import com.backendatlas.question.*;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -20,33 +24,53 @@ public class AdminService {
         String safeName=request.name().trim();
         if(safeSlug.isBlank())throw new IllegalArgumentException("A language slug must contain at least one letter or number.");
         if(languages.findBySlugIgnoreCase(safeSlug).isPresent() || languages.existsByNameIgnoreCase(safeName))
-            throw new IllegalArgumentException("A language with this name or slug already exists.");
-        Language l=languages.save(new Language(safeName,safeSlug,request.description()));
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A language with this name or slug already exists.");
+        Language l;
+        try {
+            l=languages.saveAndFlush(new Language(safeName,safeSlug,request.description()));
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A language with this name or slug already exists.");
+        }
         return new LanguageDto(l.getId(),l.getName(),l.getSlug(),l.getDescription());
     }
     @Transactional @CacheEvict(cacheNames={"catalogTechnologies","catalogTopics"}, allEntries=true)
     public TechnologyDto addTechnology(TechnologyCreate request){
-        Language l=languages.findById(request.languageId()).orElseThrow(()->new IllegalArgumentException("Language not found."));
+        Language l=languages.findById(request.languageId()).orElseThrow(()->new EntityNotFoundException("Language not found."));
+        if (!l.isActive()) throw new IllegalArgumentException("Cannot add a technology to an inactive language.");
         String safeSlug=slug(request.slug());
         if(safeSlug.isBlank())throw new IllegalArgumentException("A technology slug must contain at least one letter or number.");
         if(technologies.existsByLanguage_IdAndSlugIgnoreCase(l.getId(),safeSlug))
-            throw new IllegalArgumentException("This technology slug already exists under the selected language.");
-        Technology t=technologies.save(new Technology(l,request.name().trim(),safeSlug,request.description()));
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This technology slug already exists under the selected language.");
+        Technology t;
+        try {
+            t=technologies.saveAndFlush(new Technology(l,request.name().trim(),safeSlug,request.description()));
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This technology conflicts with an existing record.");
+        }
         return new TechnologyDto(t.getId(),l.getId(),l.getName(),t.getName(),t.getSlug(),t.getDescription());
     }
     @Transactional @CacheEvict(cacheNames="catalogTopics", allEntries=true)
     public TopicDto addTopic(TopicCreate request){
-        Technology tech=technologies.findById(request.technologyId()).orElseThrow(()->new IllegalArgumentException("Technology not found."));
+        Technology tech=technologies.findById(request.technologyId()).orElseThrow(()->new EntityNotFoundException("Technology not found."));
+        if (!tech.isActive() || !tech.getLanguage().isActive())
+            throw new IllegalArgumentException("Cannot add a topic to an inactive technology or language.");
         String safeSlug=slug(request.slug());
         if(safeSlug.isBlank())throw new IllegalArgumentException("A topic slug must contain at least one letter or number.");
         if(topics.existsByTechnology_IdAndSlugIgnoreCase(tech.getId(),safeSlug))
-            throw new IllegalArgumentException("This topic slug already exists under the selected technology.");
-        Topic t=topics.save(new Topic(tech,request.title().trim(),safeSlug,request.description(),request.sortOrder()));
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This topic slug already exists under the selected technology.");
+        Topic t;
+        try {
+            t=topics.saveAndFlush(new Topic(tech,request.title().trim(),safeSlug,request.description(),request.sortOrder()));
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This topic conflicts with an existing record.");
+        }
         return new TopicDto(t.getId(),tech.getId(),tech.getName(),t.getTitle(),t.getSlug(),t.getDescription(),t.getSortOrder());
     }
     @Transactional @CacheEvict(cacheNames="questionSearch", allEntries=true)
     public QuestionDto addQuestion(QuestionCreate request){
-        Topic topic=topics.findById(request.topicId()).orElseThrow(()->new IllegalArgumentException("Topic not found."));
+        Topic topic=topics.findById(request.topicId()).orElseThrow(()->new EntityNotFoundException("Topic not found."));
+        if (!topic.isActive() || !topic.getTechnology().isActive() || !topic.getTechnology().getLanguage().isActive())
+            throw new IllegalArgumentException("Cannot add a question to an inactive catalogue path.");
         String type=request.questionType().trim().toUpperCase(java.util.Locale.ROOT);
         if(!"MCQ".equals(type) && !"TEXT".equals(type)) throw new IllegalArgumentException("Question type must be TEXT or MCQ.");
         if("MCQ".equals(type)){
