@@ -57,7 +57,8 @@ public final class ApiDtos {
     // A round may contain fewer questions than requested when the published pool is small.
     // A null selected option represents an intentionally unanswered question.
     public record QuizSubmitRequest(@NotBlank @Pattern(regexp="[0-9a-fA-F-]{36}") String sessionId, @NotNull @Size(min=1, max=30) Map<@NotNull @Positive Long, Long> answers,
-                                    @Min(0) @Max(7200) int durationSeconds, String mode) {}
+                                    @Min(0) @Max(7200) int durationSeconds,
+                                    @Pattern(regexp="QUIZ|MOCK_INTERVIEW|PRACTICE") String mode) {}
     public record QuizSubmitResponse(Long attemptId, int totalQuestions, int correctAnswers,
                                      double scorePercent, int durationSeconds, List<QuizResultItem> results) {}
     public record QuizResultItem(Long questionId, String questionTitle, Long selectedOptionId,
