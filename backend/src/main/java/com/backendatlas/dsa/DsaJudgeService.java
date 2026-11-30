@@ -103,6 +103,12 @@ public class DsaJudgeService {
         if (!properties.isRunnerConfigured()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "The secure code runner is not configured. Submissions are temporarily unavailable.");
         }
+        // Do not create a submission row or increment a learner's attempt count while
+        // the isolated runner has failed its authenticated deployment readiness check.
+        if (!runner.isReady()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner is not ready. Your submission was not reserved; please retry later.");
+        }
 
         String publicId = UUID.randomUUID().toString();
         String digest = sha256(source);
