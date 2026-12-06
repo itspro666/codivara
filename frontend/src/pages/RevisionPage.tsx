@@ -8,7 +8,7 @@ import { EmptyState, ErrorBanner, LoadingState, PageHeading, QuestionCard } from
 export default function RevisionPage(){
   const [searchParams] = useSearchParams()
   const rawTopicId = searchParams.get('topicId') ?? ''
-  const topicId = /^[1-9]\\d*$/.test(rawTopicId) ? rawTopicId : ''
+  const topicId = /^[1-9]\d*$/.test(rawTopicId) ? rawTopicId : ''
   const [items,setItems]=useState<Question[]>([])
   const [loading,setLoading]=useState(true)
   const [error,setError]=useState('')
