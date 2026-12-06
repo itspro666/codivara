@@ -33,6 +33,7 @@ export default function AdminPage(){
       if(!mounted.current)return
       setSuccess(`${tab[0].toUpperCase()+tab.slice(1)} created successfully · record ID ${result.id}.`)
       await refreshCatalog()
+      if(!mounted.current)return
       if(tab==='language'){setValues((v:any)=>({...v,technology:{...v.technology,languageId:String(result.id)}}));setTab('technology')}
       if(tab==='technology'){setValues((v:any)=>({...v,topic:{...v.topic,technologyId:String(result.id)}}));setTab('topic')}
       if(tab==='topic'){setValues((v:any)=>({...v,question:{...v.question,topicId:String(result.id)}}));setTab('question')}
