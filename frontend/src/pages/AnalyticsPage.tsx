@@ -26,18 +26,21 @@ export default function AnalyticsPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    let active = true
     Promise.all([
       get<DashboardSummary>('/learning/dashboard'),
       get<ProgressSummary>('/learning/progress/summary'),
       get<QuizAttempt[]>('/learning/quiz-history'),
     ])
       .then(([dashboard, progressSummary, history]) => {
+        if (!active) return
         setSummary(dashboard)
         setProgress(progressSummary)
         setAttempts(history)
       })
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'Could not load learning analytics.'))
-      .finally(() => setLoading(false))
+      .catch((reason: unknown) => { if (active) setError(reason instanceof Error ? reason.message : 'Could not load learning analytics.') })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
   }, [])
 
   const averageRecent = useMemo(() => {
