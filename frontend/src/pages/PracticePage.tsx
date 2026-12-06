@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowRight, BrainCircuit, CheckCircle2, ChevronLeft, Clock3, RotateCcw, Sparkles, Target, Trophy, XCircle } from 'lucide-react'
 import { get, post } from '../lib/api'
@@ -6,6 +6,7 @@ import type { QuizResult, QuizStart, Topic } from '../lib/api'
 import { ErrorBanner, LoadingState, PageHeading } from '../components/Ui'
 
 export default function PracticePage(){
+  const mounted=useRef(false)
   const [searchParams] = useSearchParams()
   const requestedTopic = searchParams.get('topicId')
   const initialTopic = requestedTopic && /^[1-9]\d*$/.test(requestedTopic) ? requestedTopic : 'mixed'
@@ -13,11 +14,11 @@ export default function PracticePage(){
   useEffect(()=>{setTopicId(initialTopic)},[initialTopic])
   const [session,setSession]=useState<QuizStart|null>(null);const [answers,setAnswers]=useState<Record<number,number|null>>({});const [result,setResult]=useState<QuizResult|null>(null)
   const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [error,setError]=useState('');const [seconds,setSeconds]=useState(0)
-  useEffect(()=>{get<Topic[]>('/catalog/topics').then(setTopics).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[])
+  useEffect(()=>{mounted.current=true;get<Topic[]>('/catalog/topics').then(data=>{if(mounted.current)setTopics(data)}).catch(e=>{if(mounted.current)setError(e.message)}).finally(()=>{if(mounted.current)setLoading(false)});return()=>{mounted.current=false}},[])
   useEffect(()=>{if(!session||result)return;const timer=setInterval(()=>setSeconds(s=>s+1),1000);return()=>clearInterval(timer)},[session,result])
   const availableTopics=useMemo(()=>topics,[topics])
-  const start=async()=>{setBusy(true);setError('');try{const next=await post<QuizStart>('/quizzes/start',{topicId:topicId==='mixed'?null:Number(topicId),limit:count});setSession(next);setAnswers({});setResult(null);setSeconds(0)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
-  const submit=async()=>{if(!session)return;setBusy(true);setError('');try{const allAnswers:Record<number,number|null>={};session.questions.forEach(q=>{allAnswers[q.id]=answers[q.id]??null});const data=await post<QuizResult>('/quizzes/submit',{sessionId:session.sessionId,answers:allAnswers,durationSeconds:seconds,mode});setResult(data)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+  const start=async()=>{setBusy(true);setError('');try{const next=await post<QuizStart>('/quizzes/start',{topicId:topicId==='mixed'?null:Number(topicId),limit:count});if(!mounted.current)return;setSession(next);setAnswers({});setResult(null);setSeconds(0)}catch(e){if(mounted.current)setError((e as Error).message)}finally{if(mounted.current)setBusy(false)}}
+  const submit=async()=>{if(!session)return;setBusy(true);setError('');try{const allAnswers:Record<number,number|null>={};session.questions.forEach(q=>{allAnswers[q.id]=answers[q.id]??null});const data=await post<QuizResult>('/quizzes/submit',{sessionId:session.sessionId,answers:allAnswers,durationSeconds:seconds,mode});if(mounted.current)setResult(data)}catch(e){if(mounted.current)setError((e as Error).message)}finally{if(mounted.current)setBusy(false)}}
   const reset=()=>{setSession(null);setResult(null);setAnswers({});setSeconds(0)}
   const format=(s:number)=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`
   if(loading)return <LoadingState label="Preparing practice topics…"/>
