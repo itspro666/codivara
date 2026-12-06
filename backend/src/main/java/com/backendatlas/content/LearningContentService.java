@@ -48,6 +48,7 @@ public class LearningContentService {
     }
     public List<Map<String,Object>> references(String language, String topic, String q) {
         String term=q==null?"":q.trim();
+        validateSearchTerm(term);
         String sql="""
             SELECT r.id,r.title,r.slug,r.summary,r.language_version AS languageVersion,
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
@@ -83,6 +84,7 @@ public class LearningContentService {
     }
     public List<Map<String,Object>> tutorials(String language, String topic, String q, String difficulty) {
         String term=q==null?"":q.trim(), level=difficulty==null?"":difficulty.trim().toUpperCase();
+        validateSearchTerm(term);
         String sql="""
             SELECT u.id,u.title,u.slug,u.summary,u.difficulty,u.estimated_minutes AS estimatedMinutes,
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
@@ -116,6 +118,7 @@ public class LearningContentService {
     }
     public List<Map<String,Object>> interviews(String language, String topic, String difficulty, String q) {
         String level=difficulty==null?"":difficulty.trim().toUpperCase(), term=q==null?"":q.trim();
+        validateSearchTerm(term);
         String sql="""
             SELECT i.id,i.title,i.slug,i.question_text AS questionText,i.difficulty,
                    i.experience_level AS experienceLevel,l.name AS languageName,l.slug AS languageSlug,
@@ -181,6 +184,13 @@ public class LearningContentService {
             default -> throw new IllegalArgumentException("Unsupported learning content type.");
         };
         return type.equals("TUTORIAL") ? jdbc.queryForList(sql,id,id) : jdbc.queryForList(sql,id);
+    }
+
+    private void validateSearchTerm(String term) {
+        if (term.length() > 120) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Search term must not exceed 120 characters.");
+        }
     }
 
     private Map<String,Object> one(String sql,Object... args) {
