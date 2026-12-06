@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertCircle, CheckCircle2, Clock, Download, Gauge, LoaderCircle, Play, RotateCcw, Terminal } from 'lucide-react'
 import { PageHeading } from '../components/Ui'
 import { get, post } from '../lib/api'
@@ -86,12 +86,14 @@ export default function CodePlaygroundPage() {
   const sourceInvalid = !code.trim() || sourceByteCount > 32_768 || code.includes('\0')
   const stdinInvalid = stdinByteCount > 16_384 || stdin.includes('\0')
   const isSuccess = result?.status === 'SUCCESS'
+  const mounted = useRef(false)
   useEffect(() => {
+    mounted.current = true
     let active = true
     get<PlaygroundStatus>('/playground/status')
       .then(status => { if (active) setRunnerStatus(status) })
       .catch(() => { if (active) setRunnerStatus({ available: false, message: 'The runner status could not be loaded. Check the backend and secure runner connection.' }) })
-    return () => { active = false }
+    return () => { active = false; mounted.current = false }
   }, [])
   const statusLabel = useMemo(() => {
     if (!result) return 'Waiting for execution'
@@ -107,11 +109,11 @@ export default function CodePlaygroundPage() {
     setResult(null)
     try {
       const response = await post<RunResponse>('/playground/run', { language, sourceCode: code, stdin })
-      setResult(response)
+      if (mounted.current) setResult(response)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'The code could not be executed. Please try again.')
+      if (mounted.current) setError(cause instanceof Error ? cause.message : 'The code could not be executed. Please try again.')
     } finally {
-      setBusy(false)
+      if (mounted.current) setBusy(false)
     }
   }
 
