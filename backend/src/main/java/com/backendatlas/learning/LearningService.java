@@ -66,7 +66,7 @@ public class LearningService {
     @Transactional
     public void addBookmark(Long questionId){
         AppUser user=currentUser.requireUser();
-        Question q=questions.findPublicById(questionId).orElseThrow(()->new IllegalArgumentException("Question not found."));
+        Question q=questions.findPublicById(questionId).orElseThrow(()->new EntityNotFoundException("Question not found."));
         // The unique (user_id, question_id) key is the concurrency boundary.
         // INSERT IGNORE makes repeated and simultaneous save requests idempotent.
         bookmarks.insertIfAbsent(user.getId(), questionId);
