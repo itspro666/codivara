@@ -141,7 +141,7 @@ export default function CodePlaygroundPage() {
 
     <section className="playground-notice" aria-label="Execution limits">
       <div className="playground-notice-icon"><Terminal size={17}/></div>
-      <div><strong>Standalone practice · Not a DSA submission</strong><p>Your source and custom input are sent only to the secure runner for execution and are not saved as a submission. Runs have strict time, memory and output limits.</p></div>
+      <div><strong>Standalone practice · Not a DSA submission</strong><p>Your source and custom input pass through the Codivara backend to the isolated runner for execution. They are not saved as a submission. Runs have strict time, memory and output limits.</p></div>
     </section>
 
     <section className="playground-workspace" aria-label="Code editor workspace">
