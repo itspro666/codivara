@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BookOpen, Braces, CheckCircle2, FilePlus2, Layers3, Plus, Save, ShieldCheck, Sparkles } from 'lucide-react'
 import { get, post } from '../lib/api'
@@ -13,11 +13,12 @@ const blank={
   question:{topicId:'1',title:'',difficulty:'INTERMEDIATE',experienceLevel:'FRESHER',questionType:'TEXT',shortAnswer:'',detailedAnswer:'',codeExample:'',codeLanguage:'Java',realWorldExample:'',commonMistakes:'',followUpQuestions:'',officialResources:'',tags:'java,backend',published:true,options:'[{"optionText":"Correct answer","correct":true,"sortOrder":1},{"optionText":"Alternative answer","correct":false,"sortOrder":2},{"optionText":"Another alternative","correct":false,"sortOrder":3},{"optionText":"Fourth option","correct":false,"sortOrder":4}]'}
 }
 export default function AdminPage(){
+  const mounted=useRef(false)
   const [tab,setTab]=useState<Tab>('language');const [values,setValues]=useState<any>(blank)
   const [languages,setLanguages]=useState<Language[]>([]);const [technologies,setTechnologies]=useState<Technology[]>([]);const [topics,setTopics]=useState<Topic[]>([])
   const [busy,setBusy]=useState(false);const [loading,setLoading]=useState(true);const [error,setError]=useState('');const [success,setSuccess]=useState('')
-  const refreshCatalog=async()=>{const [l,t,p]=await Promise.all([get<Language[]>('/catalog/languages'),get<Technology[]>('/catalog/technologies'),get<Topic[]>('/catalog/topics')]);setLanguages(l);setTechnologies(t);setTopics(p);setValues((v:any)=>({...v,technology:{...v.technology,languageId:l.some(x=>String(x.id)===v.technology.languageId)?v.technology.languageId:String(l[0]?.id??'')},topic:{...v.topic,technologyId:t.some(x=>String(x.id)===v.topic.technologyId)?v.topic.technologyId:String(t[0]?.id??'')},question:{...v.question,topicId:p.some(x=>String(x.id)===v.question.topicId)?v.question.topicId:String(p[0]?.id??'')}}))}
-  useEffect(()=>{refreshCatalog().catch(e=>setError(e.message)).finally(()=>setLoading(false))},[])
+  const refreshCatalog=async()=>{const [l,t,p]=await Promise.all([get<Language[]>('/catalog/languages'),get<Technology[]>('/catalog/technologies'),get<Topic[]>('/catalog/topics')]);if(!mounted.current)return;setLanguages(l);setTechnologies(t);setTopics(p);setValues((v:any)=>({...v,technology:{...v.technology,languageId:l.some(x=>String(x.id)===v.technology.languageId)?v.technology.languageId:String(l[0]?.id??'')},topic:{...v.topic,technologyId:t.some(x=>String(x.id)===v.topic.technologyId)?v.topic.technologyId:String(t[0]?.id??'')},question:{...v.question,topicId:p.some(x=>String(x.id)===v.question.topicId)?v.question.topicId:String(p[0]?.id??'')}}))}
+  useEffect(()=>{mounted.current=true;refreshCatalog().catch(e=>{if(mounted.current)setError(e.message)}).finally(()=>{if(mounted.current)setLoading(false)});return()=>{mounted.current=false}},[])
   const update=(field:string,value:unknown)=>setValues((v:any)=>({...v,[tab]:{...v[tab],[field]:value}}))
   const slug=(value:string)=>value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
   const submit=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError('');setSuccess('')
@@ -29,12 +30,13 @@ export default function AdminPage(){
       if(tab==='question'){payload={...payload,topicId:Number(payload.topicId),options:JSON.parse(payload.options||'[]')};if(payload.questionType==='MCQ'&&(payload.options.length<2||payload.options.filter((o:any)=>o.correct===true).length!==1))throw new Error('MCQ questions need at least two options and exactly one correct answer.');if(payload.questionType==='TEXT')payload.options=[]}
       const endpoint=tab==='question'?'questions':`${tab==='technology'?'technologies':tab==='topic'?'topics':'languages'}`
       const result=await post<any>(`/admin/${endpoint}`,payload)
+      if(!mounted.current)return
       setSuccess(`${tab[0].toUpperCase()+tab.slice(1)} created successfully · record ID ${result.id}.`)
       await refreshCatalog()
       if(tab==='language'){setValues((v:any)=>({...v,technology:{...v.technology,languageId:String(result.id)}}));setTab('technology')}
       if(tab==='technology'){setValues((v:any)=>({...v,topic:{...v.topic,technologyId:String(result.id)}}));setTab('topic')}
       if(tab==='topic'){setValues((v:any)=>({...v,question:{...v.question,topicId:String(result.id)}}));setTab('question')}
-    }catch(err){setError((err as Error).message)}finally{setBusy(false)}
+    }catch(err){if(mounted.current)setError((err as Error).message)}finally{if(mounted.current)setBusy(false)}
   }
   const current=values[tab]
   if(loading)return <LoadingState label="Loading content administration…"/>
