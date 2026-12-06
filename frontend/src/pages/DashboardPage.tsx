@@ -15,11 +15,11 @@ export default function DashboardPage() {
   const [technologies,setTechnologies]=useState<Technology[]>([])
   const [recommendations,setRecommendations]=useState<LearningRecommendation[]>([])
   const [error,setError]=useState(''); const [loading,setLoading]=useState(true)
-  useEffect(()=>{get<LearningRecommendation[]>('/learning/recommendations?limit=3').then(setRecommendations).catch(()=>{})},[])
-  useEffect(()=>{Promise.all([
+  useEffect(()=>{let active=true;get<LearningRecommendation[]>('/learning/recommendations?limit=3').then(data=>{if(active)setRecommendations(data)}).catch(()=>{});return()=>{active=false}},[])
+  useEffect(()=>{let active=true;Promise.all([
     get<DashboardSummary>('/learning/dashboard'),get<Page<Question>>('/questions?size=4'),
     get<Language[]>('/catalog/languages'),get<Technology[]>('/catalog/technologies'),
-  ]).then(([s,q,l,t])=>{setSummary(s);setQuestions(q.content);setLanguages(l);setTechnologies(t)}).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[])
+  ]).then(([s,q,l,t])=>{if(!active)return;setSummary(s);setQuestions(q.content);setLanguages(l);setTechnologies(t)}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[])
   if(loading)return <LoadingState/>
   return <div className="page-stack">
     {error&&<ErrorBanner message={error}/>}
