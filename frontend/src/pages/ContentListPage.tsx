@@ -10,7 +10,16 @@ export default function ContentListPage({kind}:{kind:'reference'|'tutorials'|'in
  const titles={reference:'Programming language reference',tutorials:'Practical tutorials',interviews:'Interview preparation'}
  const desc={reference:'Deep explanations of language semantics, syntax, runtime behavior and engineering trade-offs.',tutorials:'Guided, hands-on lessons with prerequisites, worked examples and practical exercises.',interviews:'Important topic-wise questions with detailed answers, code examples and follow-up questions.'}
  const endpoint=kind==='reference'?'reference':kind
- useEffect(()=>{setLoading(true);const qs=new URLSearchParams();if(language)qs.set('language',language);if(q)qs.set('q',q);if(difficulty)qs.set('difficulty',difficulty);if(params.get('topic'))qs.set('topic',params.get('topic')!);get<Item[]>(`/learning-content/${endpoint}?${qs}`).then(setItems).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[kind,language,q,difficulty,location.search])
+ useEffect(()=>{
+  let active=true
+  setLoading(true);setError('')
+  const qs=new URLSearchParams();if(language)qs.set('language',language);if(q)qs.set('q',q);if(difficulty)qs.set('difficulty',difficulty);if(params.get('topic'))qs.set('topic',params.get('topic')!)
+  get<Item[]>(`/learning-content/${endpoint}?${qs}`)
+   .then(data=>{if(active)setItems(data)})
+   .catch(e=>{if(active)setError(e.message)})
+   .finally(()=>{if(active)setLoading(false)})
+  return()=>{active=false}
+ },[kind,language,q,difficulty,location.search])
  const Icon=kind==='reference'?BookOpen:kind==='tutorials'?GraduationCap:FileQuestion
  return <div className="page-stack"><PageHeading eyebrow="SEPARATE LEARNING CONTENT" title={titles[kind]} description={desc[kind]}/>{error&&<ErrorBanner message={error}/>}<div className="content-filters"><label className="input-search"><Search size={16}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search titles and summaries…"/></label><input className="content-language-filter" value={language} onChange={e=>setLanguage(e.target.value.toLowerCase())} placeholder="Language slug (e.g. java)"/>{kind!=='reference'&&<select className="content-language-filter" value={difficulty} onChange={e=>setDifficulty(e.target.value)}><option value="">All difficulty levels</option><option>BEGINNER</option><option>INTERMEDIATE</option><option>ADVANCED</option><option>EXPERT</option></select>}</div>{loading?<LoadingState label="Finding learning content…"/>:items.length?<div className="question-grid">{items.map(item=><article className="question-card" key={item.id}><div className="question-card-top"><span className={`difficulty ${(item.difficulty||'intermediate').toLowerCase()}`}>{item.difficulty||kind.toUpperCase()}</span><span className="question-tech">{item.languageName}</span></div><h3>{item.title}</h3><p>{item.summary||item.questionText}</p><div className="question-card-foot"><span>{item.topicTitle||'Language reference'}{item.estimatedMinutes?` · ${item.estimatedMinutes} min`:''}</span><Link className="read-link" to={`/${kind}/${item.id}`}>Open <ArrowUpRight size={13}/></Link></div></article>)}</div>:<div className="empty-state"><div className="empty-icon"><Icon size={20}/></div><h3>No published content found</h3><p>This content type is intentionally independent. Drafts stay private until an administrator publishes reviewed material.</p><Link to="/languages" className="button button-secondary">Explore language curricula</Link></div>}</div>
 }
