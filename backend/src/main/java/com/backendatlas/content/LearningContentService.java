@@ -40,7 +40,7 @@ public class LearningContentService {
                    (SELECT COUNT(*) FROM tutorials u WHERE u.topic_id=t.id AND u.status='PUBLISHED') AS tutorialCount,
                    (SELECT COUNT(*) FROM interview_questions q WHERE q.topic_id=t.id AND q.status='PUBLISHED') AS interviewCount
             FROM language_topics t JOIN languages l ON l.id=t.language_id
-            WHERE l.slug=? AND t.status='PUBLISHED'
+            WHERE l.slug=? AND l.active=TRUE AND t.status='PUBLISHED'
             """ + (level == null || level.isBlank() ? "" : " AND t.learning_level=?") + " ORDER BY t.sort_order";
         return level == null || level.isBlank()
             ? jdbc.queryForList(sql, slug)
@@ -53,7 +53,7 @@ public class LearningContentService {
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
             FROM language_reference_articles r JOIN languages l ON l.id=r.language_id
             JOIN language_topics t ON t.id=r.topic_id
-            WHERE r.status='PUBLISHED'
+            WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
             " AND (?='' OR r.title LIKE CONCAT('%',?,'%') OR r.summary LIKE CONCAT('%',?,'%')) ORDER BY l.name,t.sort_order,r.title";
@@ -76,7 +76,7 @@ public class LearningContentService {
                    t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM language_reference_articles r JOIN languages l ON l.id=r.language_id
             JOIN language_topics t ON t.id=r.topic_id
-            WHERE r.id=? AND r.status='PUBLISHED'
+            WHERE r.id=? AND r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
             """, id);
         result.put("relatedContent", relatedContent("REFERENCE", id));
         return result;
@@ -88,7 +88,7 @@ public class LearningContentService {
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
             FROM tutorials u JOIN languages l ON l.id=u.language_id
             LEFT JOIN language_topics t ON t.id=u.topic_id
-            WHERE u.status='PUBLISHED'
+            WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
             " AND (?='' OR u.difficulty=?) AND (?='' OR u.title LIKE CONCAT('%',?,'%') OR u.summary LIKE CONCAT('%',?,'%')) ORDER BY l.name,u.difficulty,u.title";
@@ -109,7 +109,7 @@ public class LearningContentService {
                    l.name AS languageName,l.slug AS languageSlug,t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM tutorials u JOIN languages l ON l.id=u.language_id
             LEFT JOIN language_topics t ON t.id=u.topic_id
-            WHERE u.id=? AND u.status='PUBLISHED'
+            WHERE u.id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """, id);
         result.put("relatedContent", relatedContent("TUTORIAL", id));
         return result;
@@ -122,7 +122,7 @@ public class LearningContentService {
                    t.title AS topicTitle,t.slug AS topicSlug
             FROM interview_questions i JOIN languages l ON l.id=i.language_id
             LEFT JOIN language_topics t ON t.id=i.topic_id
-            WHERE i.status='PUBLISHED'
+            WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
             " AND (?='' OR i.difficulty=?) AND (?='' OR i.title LIKE CONCAT('%',?,'%') OR i.question_text LIKE CONCAT('%',?,'%')) ORDER BY l.name,i.difficulty,i.title";
@@ -145,7 +145,7 @@ public class LearningContentService {
                    t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM interview_questions i JOIN languages l ON l.id=i.language_id
             LEFT JOIN language_topics t ON t.id=i.topic_id
-            WHERE i.id=? AND i.status='PUBLISHED'
+            WHERE i.id=? AND i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """, id);
         result.put("relatedContent", relatedContent("INTERVIEW", id));
         return result;
@@ -157,25 +157,25 @@ public class LearningContentService {
                 SELECT 'TUTORIAL' AS contentType,u.id,u.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN tutorials u ON x.target_type='TUTORIAL' AND x.target_id=u.id
                 JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id
-                WHERE x.source_type='REFERENCE' AND x.source_id=? AND u.status='PUBLISHED'
+                WHERE x.source_type='REFERENCE' AND x.source_id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 ORDER BY u.title
                 """;
             case "TUTORIAL" -> """
                 SELECT 'REFERENCE' AS contentType,r.id,r.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN language_reference_articles r ON x.source_type='REFERENCE' AND x.source_id=r.id
                 JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id
-                WHERE x.target_type='TUTORIAL' AND x.target_id=? AND r.status='PUBLISHED'
+                WHERE x.target_type='TUTORIAL' AND x.target_id=? AND r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
                 UNION ALL
                 SELECT 'INTERVIEW' AS contentType,q.id,q.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN interview_questions q ON x.target_type='INTERVIEW_QUESTION' AND x.target_id=q.id
                 JOIN languages l ON l.id=q.language_id LEFT JOIN language_topics t ON t.id=q.topic_id
-                WHERE x.source_type='TUTORIAL' AND x.source_id=? AND q.status='PUBLISHED'
+                WHERE x.source_type='TUTORIAL' AND x.source_id=? AND q.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 """;
             case "INTERVIEW" -> """
                 SELECT 'TUTORIAL' AS contentType,u.id,u.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN tutorials u ON x.source_type='TUTORIAL' AND x.source_id=u.id
                 JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id
-                WHERE x.target_type='INTERVIEW_QUESTION' AND x.target_id=? AND u.status='PUBLISHED'
+                WHERE x.target_type='INTERVIEW_QUESTION' AND x.target_id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 ORDER BY u.title
                 """;
             default -> throw new IllegalArgumentException("Unsupported learning content type.");
