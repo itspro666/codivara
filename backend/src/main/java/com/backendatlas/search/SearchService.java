@@ -24,7 +24,11 @@ public class SearchService {
 
     public Map<String, Object> search(String rawQuery, String rawType, Integer requestedLimit) {
         String original = rawQuery == null ? "" : rawQuery.trim();
-        if (original.length() > 120) original = original.substring(0, 120);
+        if (original.length() > 120) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, "Search query must not exceed 120 characters."
+            );
+        }
         String normalized = normalize(original);
         String type = normalizeType(rawType);
         int limit = requestedLimit == null ? 30 : Math.max(1, Math.min(requestedLimit, 50));
@@ -125,7 +129,7 @@ public class SearchService {
                        t.title AS topicTitle,t.slug AS topicSlug,r.language_version AS versionLabel
                 FROM language_reference_articles r JOIN languages l ON l.id=r.language_id
                 JOIN language_topics t ON t.id=r.topic_id
-                WHERE r.status='PUBLISHED' AND (? = '' OR l.slug=?) AND (LOWER(r.title) LIKE CONCAT('%',?,'%')
+                WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED' AND (? = '' OR l.slug=?) AND (LOWER(r.title) LIKE CONCAT('%',?,'%')
                   OR LOWER(COALESCE(r.summary,'')) LIKE CONCAT('%',?,'%') OR LOWER(t.title) LIKE CONCAT('%',?,'%'))
                 ORDER BY CASE WHEN LOWER(r.title)=? THEN 0 WHEN LOWER(r.title) LIKE CONCAT(?, '%') THEN 1 ELSE 2 END,
                          r.title LIMIT 30
@@ -136,7 +140,7 @@ public class SearchService {
                        t.title AS topicTitle,t.slug AS topicSlug,u.difficulty AS versionLabel
                 FROM tutorials u JOIN languages l ON l.id=u.language_id
                 LEFT JOIN language_topics t ON t.id=u.topic_id
-                WHERE u.status='PUBLISHED' AND (? = '' OR l.slug=?) AND (LOWER(u.title) LIKE CONCAT('%',?,'%')
+                WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? = '' OR l.slug=?) AND (LOWER(u.title) LIKE CONCAT('%',?,'%')
                   OR LOWER(COALESCE(u.summary,'')) LIKE CONCAT('%',?,'%') OR LOWER(COALESCE(t.title,'')) LIKE CONCAT('%',?,'%'))
                 ORDER BY CASE WHEN LOWER(u.title)=? THEN 0 WHEN LOWER(u.title) LIKE CONCAT(?, '%') THEN 1 ELSE 2 END,
                          u.title LIMIT 30
@@ -147,7 +151,7 @@ public class SearchService {
                        t.title AS topicTitle,t.slug AS topicSlug,i.difficulty AS versionLabel
                 FROM interview_questions i JOIN languages l ON l.id=i.language_id
                 LEFT JOIN language_topics t ON t.id=i.topic_id
-                WHERE i.status='PUBLISHED' AND (? = '' OR l.slug=?) AND (LOWER(i.title) LIKE CONCAT('%',?,'%')
+                WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? = '' OR l.slug=?) AND (LOWER(i.title) LIKE CONCAT('%',?,'%')
                   OR LOWER(i.question_text) LIKE CONCAT('%',?,'%') OR LOWER(COALESCE(t.title,'')) LIKE CONCAT('%',?,'%'))
                 ORDER BY CASE WHEN LOWER(i.title)=? THEN 0 WHEN LOWER(i.title) LIKE CONCAT(?, '%') THEN 1 ELSE 2 END,
                          i.title LIMIT 30
@@ -192,7 +196,7 @@ public class SearchService {
             FROM questions q JOIN topics t ON t.id=q.topic_id
             JOIN technologies tech ON tech.id=t.technology_id
             JOIN languages l ON l.id=tech.language_id
-            WHERE q.published=TRUE AND (? = '' OR l.slug=?) AND (LOWER(q.title) LIKE CONCAT('%',?,'%')
+            WHERE q.published=TRUE AND t.active=TRUE AND tech.active=TRUE AND l.active=TRUE AND (? = '' OR l.slug=?) AND (LOWER(q.title) LIKE CONCAT('%',?,'%')
               OR LOWER(q.short_answer) LIKE CONCAT('%',?,'%') OR LOWER(q.detailed_answer) LIKE CONCAT('%',?,'%')
               OR LOWER(COALESCE(q.tags,'')) LIKE CONCAT('%',?,'%') OR LOWER(t.title) LIKE CONCAT('%',?,'%')
               OR LOWER(tech.name) LIKE CONCAT('%',?,'%') OR LOWER(l.name) LIKE CONCAT('%',?,'%'))
