@@ -65,7 +65,7 @@ export default function DsaTopicPage() {
 
   useEffect(() => {
     let active = true
-    const version = ++requestVersion.current
+    ++requestVersion.current
     setLoading(true); setError(''); setTopic(null); setAdminReview(null); setSolutions({})
     const coreRequests = Promise.all([
       get<Topic>(`/dsa/topics/${encodeURIComponent(slug)}`),
