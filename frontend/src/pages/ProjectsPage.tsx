@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarDays, Check, CheckCircle2, ExternalLink, FolderKanban, Github, Plus, Trash2 } from 'lucide-react'
 import { del, get, patch, post, put } from '../lib/api'
@@ -13,16 +13,16 @@ const statusLabel: Record<Project['status'], string> = { PLANNED: 'Planned', IN_
 export default function ProjectsPage() {
   const [projects,setProjects] = useState<Project[]>([]); const [draft,setDraft] = useState<Draft>(blank)
   const [milestoneDraft,setMilestoneDraft] = useState<Record<number,string>>({}); const [editing,setEditing] = useState<number|null>(null)
-  const [loading,setLoading] = useState(true); const [saving,setSaving] = useState(false); const [error,setError] = useState(''); const [notice,setNotice] = useState('')
-  const load = () => get<Project[]>('/learning/projects').then(setProjects)
-  useEffect(()=>{load().catch(e=>setError(e.message||'Could not load projects.')).finally(()=>setLoading(false))},[])
+  const mounted = useRef(false); const [loading,setLoading] = useState(true); const [saving,setSaving] = useState(false); const [error,setError] = useState(''); const [notice,setNotice] = useState('')
+  const load = async () => { const data = await get<Project[]>('/learning/projects'); if (mounted.current) setProjects(data) }
+  useEffect(()=>{mounted.current=true;load().catch(e=>{if(mounted.current)setError(e.message||'Could not load projects.')}).finally(()=>{if(mounted.current)setLoading(false)});return()=>{mounted.current=false}},[])
   const stats = useMemo(()=>({total:projects.length,active:projects.filter(p=>p.status==='IN_PROGRESS').length,done:projects.filter(p=>p.status==='COMPLETED').length,milestones:projects.reduce((n,p)=>n+p.completedMilestones,0)}),[projects])
-  async function saveProject(e:FormEvent){e.preventDefault();setSaving(true);setError('');setNotice('');try{const payload={...draft,targetDate:draft.targetDate||null,repositoryUrl:draft.repositoryUrl.trim()||null};if(editing)await put(`/learning/projects/${editing}`,payload);else await post('/learning/projects',payload);setDraft(blank);setEditing(null);await load();setNotice(editing?'Project updated.':'Project added to your workspace.')}catch(err){setError(err instanceof Error?err.message:'Could not save project.')}finally{setSaving(false)}}
+  async function saveProject(e:FormEvent){e.preventDefault();setSaving(true);setError('');setNotice('');try{const payload={...draft,targetDate:draft.targetDate||null,repositoryUrl:draft.repositoryUrl.trim()||null};if(editing)await put(`/learning/projects/${editing}`,payload);else await post('/learning/projects',payload);if(!mounted.current)return;setDraft(blank);setEditing(null);await load();if(mounted.current)setNotice(editing?'Project updated.':'Project added to your workspace.')}catch(err){setError(err instanceof Error?err.message:'Could not save project.')}finally{setSaving(false)}}
   function beginEdit(p:Project){setEditing(p.id);setDraft({title:p.title,technology:p.technology,description:p.description||'',repositoryUrl:p.repositoryUrl||'',targetDate:p.targetDate||'',status:p.status});window.scrollTo({top:0,behavior:'smooth'})}
-  async function removeProject(p:Project){if(!window.confirm(`Delete “${p.title}” and its milestones? This cannot be undone.`))return;try{await del(`/learning/projects/${p.id}`);await load();setNotice('Project deleted.')}catch(e){setError(e instanceof Error?e.message:'Could not delete project.')}}
-  async function addMilestone(projectId:number){const title=(milestoneDraft[projectId]||'').trim();if(!title)return;try{await post(`/learning/projects/${projectId}/milestones`,{title});setMilestoneDraft(v=>({...v,[projectId]:''}));await load()}catch(e){setError(e instanceof Error?e.message:'Could not add milestone.')}}
-  async function toggleMilestone(projectId:number,m:Milestone){try{await patch(`/learning/projects/${projectId}/milestones/${m.id}`,{completed:!m.completed});await load()}catch(e){setError(e instanceof Error?e.message:'Could not update milestone.')}}
-  async function removeMilestone(projectId:number,m:Milestone){try{await del(`/learning/projects/${projectId}/milestones/${m.id}`);await load()}catch(e){setError(e instanceof Error?e.message:'Could not remove milestone.')}}
+  async function removeProject(p:Project){if(!window.confirm(`Delete “${p.title}” and its milestones? This cannot be undone.`))return;try{await del(`/learning/projects/${p.id}`);if(!mounted.current)return;await load();if(mounted.current)setNotice('Project deleted.')}catch(e){setError(e instanceof Error?e.message:'Could not delete project.')}}
+  async function addMilestone(projectId:number){const title=(milestoneDraft[projectId]||'').trim();if(!title)return;try{await post(`/learning/projects/${projectId}/milestones`,{title});if(!mounted.current)return;setMilestoneDraft(v=>({...v,[projectId]:''}));await load()}catch(e){setError(e instanceof Error?e.message:'Could not add milestone.')}}
+  async function toggleMilestone(projectId:number,m:Milestone){try{await patch(`/learning/projects/${projectId}/milestones/${m.id}`,{completed:!m.completed});if(mounted.current)await load()}catch(e){setError(e instanceof Error?e.message:'Could not update milestone.')}}
+  async function removeMilestone(projectId:number,m:Milestone){try{await del(`/learning/projects/${projectId}/milestones/${m.id}`);if(mounted.current)await load()}catch(e){setError(e instanceof Error?e.message:'Could not remove milestone.')}}
   if(loading)return <LoadingState label="Loading your project workspace…"/>
   return <div className="page-stack project-page">
     <PageHeading eyebrow="BUILD · SHIP · SHOWCASE" title="Your project workspace" description="Turn what you learn into portfolio-ready work. Track milestones, progress, target dates and repository links in one private workspace." actions={<a className="button button-secondary" href="https://github.com" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ExternalLink size={13}/></a>}/>
