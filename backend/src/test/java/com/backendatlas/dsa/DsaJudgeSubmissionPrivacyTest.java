@@ -32,8 +32,8 @@ class DsaJudgeSubmissionPrivacyTest {
         properties.setEnabled(true);
         properties.setRunnerUrl("https://runner.example.test");
         properties.setRunnerToken("unit-test-runner-token-with-at-least-32-bytes");
-        when(runner.isReady()).thenReturn(true);
         runner = mock(DsaRunnerClient.class);
+        when(runner.isReady()).thenReturn(true);
         reservation = mock(DsaSubmissionReservationService.class);
         service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper());
 
