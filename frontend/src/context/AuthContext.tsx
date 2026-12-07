@@ -70,17 +70,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = async () => {
-    authRequestVersion.current++
+    const version = ++authRequestVersion.current
     try {
       if (getToken()) await post<void>('/auth/logout')
     } catch {
-      // Always clear this browser's credentials. If the network is unavailable,
-      // server-side revocation cannot be confirmed and the access token expires normally.
+      // Always clear this browser's credentials unless a newer login has replaced this session.
+      // If the network is unavailable, server-side revocation cannot be confirmed and the
+      // access token expires normally.
     } finally {
-      authRequestVersion.current++
-      clearSession()
-      setUser(null)
-      setLoading(false)
+      // A login/register started while logout was pending owns the newer session.
+      // Do not let this older logout response erase it.
+      if (authRequestVersion.current === version) {
+        authRequestVersion.current++
+        clearSession()
+        setUser(null)
+        setLoading(false)
+      }
     }
   }
 
