@@ -10,6 +10,7 @@ import com.backendatlas.question.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.time.Instant;
@@ -110,7 +111,12 @@ public class LearningService {
         AppUser user=currentUser.requireUser();
         Topic topic=request.topicId()==null?null:topics.findPublicById(request.topicId())
                 .orElseThrow(()->new EntityNotFoundException("Topic not found."));
-        List<Question> source=topic==null?questions.findAllPublic():questions.findAllPublicByTopicId(topic.getId());
+        // Bound candidate hydration so quiz starts remain memory-safe as the question bank grows.
+        // Shuffle the bounded candidate window before selecting the requested round size.
+        List<Question> source=(topic==null
+                ?questions.findPublicMcqCandidates(PageRequest.of(0,500))
+                :questions.findPublicMcqCandidatesByTopicId(topic.getId(),PageRequest.of(0,500)))
+                .getContent();
         List<Question> pool=source.stream()
                 .filter(q->"MCQ".equalsIgnoreCase(q.getQuestionType()) && q.getOptions().size()>=2
                         && q.getOptions().stream().filter(QuestionOption::isCorrect).count()==1)
