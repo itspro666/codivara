@@ -58,8 +58,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(auth.user)
     setLoading(false)
   }
-  const login = async (email: string, password: string) => accept(await post<AuthResponse>('/auth/login', { email, password }))
-  const register = async (displayName: string, email: string, password: string) => accept(await post<AuthResponse>('/auth/register', { displayName, email, password }))
+  const login = async (email: string, password: string) => {
+    const version = ++authRequestVersion.current
+    const auth = await post<AuthResponse>('/auth/login', { email, password })
+    if (authRequestVersion.current === version && mounted.current) accept(auth)
+  }
+  const register = async (displayName: string, email: string, password: string) => {
+    const version = ++authRequestVersion.current
+    const auth = await post<AuthResponse>('/auth/register', { displayName, email, password })
+    if (authRequestVersion.current === version && mounted.current) accept(auth)
+  }
 
   const logout = async () => {
     authRequestVersion.current++
