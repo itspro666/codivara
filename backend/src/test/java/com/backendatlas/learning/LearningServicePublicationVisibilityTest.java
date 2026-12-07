@@ -8,6 +8,8 @@ import com.backendatlas.catalog.TopicRepository;
 import com.backendatlas.question.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -38,6 +40,18 @@ class LearningServicePublicationVisibilityTest {
         when(user.getId()).thenReturn(21L);
         when(currentUser.requireUser()).thenReturn(user);
         when(currentUser.requireUserForUpdate()).thenReturn(user);
+    }
+
+    @Test
+    void quizStartUsesBoundedCandidateQueryInsteadOfLoadingEntireQuestionBank() {
+        when(questions.findPublicMcqCandidates(any())).thenReturn(new PageImpl<>(List.of()));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.startQuiz(new com.backendatlas.common.ApiDtos.QuizStartRequest(null, 30)));
+
+        verify(questions).findPublicMcqCandidates(argThat(pageable ->
+                pageable.getPageNumber() == 0 && pageable.getPageSize() == 500));
+        verify(questions, never()).findAllPublic();
     }
 
     @Test
