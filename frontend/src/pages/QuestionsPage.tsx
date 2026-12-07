@@ -119,6 +119,7 @@ export default function QuestionsPage() {
             aria-label="Search interview questions"
             placeholder="Search a concept, keyword or question..."
             value={search}
+            maxLength={120}
             onChange={(event) => updateFilter('search', event.target.value)}
           />
           {search && <button type="button" className="clear-search" aria-label="Clear search" onClick={() => updateFilter('search', '')}><X size={15} /></button>}
