@@ -66,6 +66,24 @@ public class LearningService {
                 .stream().map(p->QuestionMapper.toDto(p.getQuestion(),bookmarks.existsByUser_IdAndQuestion_Id(user.getId(),p.getQuestion().getId()),p.getStatus())).toList();
     }
 
+    @Transactional(readOnly=true)
+    public Page<QuestionDto> dueForReview(Long topicId,int page,int size){
+        if(page<0) throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, "Page index must not be negative.");
+        if(topicId!=null) topics.findPublicById(topicId)
+                .orElseThrow(()->new EntityNotFoundException("Topic not found."));
+        int safeSize=Math.max(1,Math.min(size,100));
+        AppUser user=currentUser.requireUser();
+        Page<QuestionProgress> due=progress.findDuePublicProgressPage(user.getId(),LocalDateTime.now(),
+                topicId,PageRequest.of(page,safeSize));
+        List<Long> questionIds=due.getContent().stream()
+                .map(item->item.getQuestion().getId()).distinct().toList();
+        Set<Long> bookmarkedIds=questionIds.isEmpty()?Set.of():
+                new HashSet<>(bookmarks.findQuestionIdsByUserIdAndQuestionIds(user.getId(),questionIds));
+        return due.map(item->QuestionMapper.toDto(item.getQuestion(),
+                bookmarkedIds.contains(item.getQuestion().getId()),item.getStatus()));
+    }
+
     @Transactional
     public void addBookmark(Long questionId){
         AppUser user=currentUser.requireUser();
