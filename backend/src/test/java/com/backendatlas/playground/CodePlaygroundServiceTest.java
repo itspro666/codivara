@@ -35,8 +35,8 @@ class CodePlaygroundServiceTest {
         properties.setEnabled(true);
         properties.setRunnerUrl("https://runner.example.test");
         properties.setRunnerToken("test-runner-token-that-is-longer-than-32-bytes");
-        when(runner.isReady()).thenReturn(true);
         runner = mock(DsaRunnerClient.class);
+        when(runner.isReady()).thenReturn(true);
         quota = mock(CodePlaygroundQuotaService.class);
         service = new CodePlaygroundService(currentUser, properties, runner, quota);
     }
