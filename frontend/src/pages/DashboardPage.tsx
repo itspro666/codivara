@@ -16,10 +16,35 @@ export default function DashboardPage() {
   const [recommendations,setRecommendations]=useState<LearningRecommendation[]>([])
   const [error,setError]=useState(''); const [loading,setLoading]=useState(true)
   useEffect(()=>{let active=true;get<LearningRecommendation[]>('/learning/recommendations?limit=3').then(data=>{if(active)setRecommendations(data)}).catch(()=>{});return()=>{active=false}},[])
-  useEffect(()=>{let active=true;Promise.all([
-    get<DashboardSummary>('/learning/dashboard'),get<Page<Question>>('/questions?size=4'),
-    get<Language[]>('/catalog/languages'),get<Technology[]>('/catalog/technologies'),
-  ]).then(([s,q,l,t])=>{if(!active)return;setSummary(s);setQuestions(q.content);setLanguages(l);setTechnologies(t)}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[])
+  useEffect(()=>{
+    let active=true
+    const requests=[
+      get<DashboardSummary>('/learning/dashboard'),
+      get<Page<Question>>('/questions?size=4'),
+      get<Language[]>('/catalog/languages'),
+      get<Technology[]>('/catalog/technologies'),
+    ] as const
+    Promise.allSettled(requests).then(results=>{
+      if(!active)return
+      const failures:string[]=[]
+      const read=<T,>(index:number,label:string):T|null=>{
+        const result=results[index]
+        if(result.status==='fulfilled')return result.value as T
+        failures.push(label)
+        return null
+      }
+      const s=read<DashboardSummary>(0,'learning summary')
+      const q=read<Page<Question>>(1,'recent questions')
+      const l=read<Language[]>(2,'languages')
+      const t=read<Technology[]>(3,'technologies')
+      if(s)setSummary(s)
+      if(q)setQuestions(q.content)
+      if(l)setLanguages(l)
+      if(t)setTechnologies(t)
+      if(failures.length)setError(`Some dashboard data could not be loaded: ${failures.join(', ')}. Available sections are still shown.`)
+    }).finally(()=>{if(active)setLoading(false)})
+    return()=>{active=false}
+  },[])
   if(loading)return <LoadingState/>
   return <div className="page-stack">
     {error&&<ErrorBanner message={error}/>}
