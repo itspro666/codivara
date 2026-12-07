@@ -10,9 +10,14 @@ export default function LanguagePage(){
  useEffect(()=>{
   let active=true
   setLoading(true);setError('');setLanguage(null);setTopics([])
-  Promise.all([get<Language>(`/learning-content/languages/${slug}`),get<Topic[]>(`/learning-content/languages/${slug}/topics`)])
-   .then(([l,t])=>{if(active){setLanguage(l);setTopics(t)}})
-   .catch(e=>{if(active)setError(e.message)})
+  Promise.allSettled([get<Language>(`/learning-content/languages/${slug}`),get<Topic[]>(`/learning-content/languages/${slug}/topics`)])
+   .then(([languageResult,topicsResult])=>{
+    if(!active)return
+    if(languageResult.status==='rejected'){setError(languageResult.reason?.message||'Could not load this language.');return}
+    setLanguage(languageResult.value)
+    if(topicsResult.status==='fulfilled')setTopics(topicsResult.value)
+    else setError(topicsResult.reason?.message||'The language loaded, but its topic list is temporarily unavailable.')
+   })
    .finally(()=>{if(active)setLoading(false)})
   return()=>{active=false}
  },[slug])
