@@ -146,7 +146,7 @@ export default function QuestionsPage() {
         </div>
       </section>
 
-      {loading ? <LoadingState label="Finding relevant questions…" /> : pageData?.content.length ? (
+      {loading ? <LoadingState label="Finding relevant questions…" /> : error ? null : pageData?.content.length ? (
         <>
           <div className="results-heading"><span>Showing <b>{pageData.content.length}</b> of <b>{pageData.totalElements}</b> questions</span><span>Sorted by newest</span></div>
           <div className="question-grid question-results">{pageData.content.map((question) => <QuestionCard question={question} key={question.id} />)}</div>
