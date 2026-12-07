@@ -1,6 +1,7 @@
 package com.backendatlas.learning;
 
 import com.backendatlas.auth.AppUser;
+import jakarta.persistence.EntityNotFoundException;
 import com.backendatlas.auth.CurrentUserService;
 import com.backendatlas.question.Question;
 import com.backendatlas.question.QuestionOptionRepository;
@@ -101,7 +102,7 @@ class LearningServicePublicationVisibilityTest {
     void progressStatusDoesNotExposeStateForAnUnpublishedQuestion() {
         when(questions.findPublicById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> service.progressStatus(99L));
+        assertThrows(EntityNotFoundException.class, () -> service.progressStatus(99L));
 
         verify(progress, never()).findByUser_IdAndQuestion_Id(21L, 99L);
     }
