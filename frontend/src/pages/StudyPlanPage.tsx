@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Activity, CalendarDays, Check, Clock3, Flame, Save, Target, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { get, put } from '../lib/api'
@@ -37,24 +37,36 @@ export default function StudyPlanPage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const mounted = useRef(false)
 
   const load = () => get<StudyPlan>('/learning/study-plan').then(data => {
+    if (!mounted.current) return
     setPlan(data)
     setQuestions(data.goal.dailyQuestionTarget)
     setMinutes(data.goal.dailyMinuteTarget)
   })
 
-  useEffect(() => { load().catch(e => setError(e instanceof Error ? e.message : 'Could not load your study plan.')).finally(() => setLoading(false)) }, [])
+  useEffect(() => {
+    mounted.current = true
+    load().catch(e => { if (mounted.current) setError(e instanceof Error ? e.message : 'Could not load your study plan.') }).finally(() => {
+      if (mounted.current) setLoading(false)
+    })
+    return () => { mounted.current = false }
+  }, [])
 
   const week = useMemo(() => plan?.recentActivity.slice(-7) ?? [], [plan])
   async function saveGoal() {
+    if (saving) return
     setSaving(true); setError(''); setNotice('')
     try {
       await put('/learning/study-plan/goal', { dailyQuestionTarget: questions, dailyMinuteTarget: minutes })
       await load()
-      setNotice('Your daily study goals have been updated.')
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not save your goals.') }
-    finally { setSaving(false) }
+      if (mounted.current) setNotice('Your daily study goals have been updated.')
+    } catch (e) {
+      if (mounted.current) setError(e instanceof Error ? e.message : 'Could not save your goals.')
+    } finally {
+      if (mounted.current) setSaving(false)
+    }
   }
 
   if (loading) return <LoadingState label="Preparing your study plan…" />
@@ -84,8 +96,8 @@ export default function StudyPlanPage() {
 
       <section className="panel study-goal-panel">
         <div className="section-eyebrow">PERSONALIZE YOUR ROUTINE</div><h3>Daily targets</h3><p>Choose goals that fit your schedule. You can change them whenever you need.</p>
-        <label className="field"><span>Questions per day</span><input type="number" min={1} max={100} value={questions} onChange={e=>setQuestions(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/><small>Between 1 and 100 questions</small></label>
-        <label className="field"><span>Practice minutes per day</span><input type="number" min={5} max={360} step={5} value={minutes} onChange={e=>setMinutes(Math.max(5,Math.min(360,Number(e.target.value)||5)))}/><small>Between 5 and 360 minutes</small></label>
+        <label className="field"><span>Questions per day</span><input type="number" min={1} max={100} value={questions} disabled={saving} onChange={e=>setQuestions(Math.max(1,Math.min(100,Number(e.target.value)||1)))}/><small>Between 1 and 100 questions</small></label>
+        <label className="field"><span>Practice minutes per day</span><input type="number" min={5} max={360} step={5} value={minutes} disabled={saving} onChange={e=>setMinutes(Math.max(5,Math.min(360,Number(e.target.value)||5)))}/><small>Between 5 and 360 minutes</small></label>
         <button type="button" className="button button-primary button-wide" onClick={saveGoal} disabled={saving}><Save size={15}/>{saving ? 'Saving…' : 'Save daily goals'}</button>
       </section>
     </div>
