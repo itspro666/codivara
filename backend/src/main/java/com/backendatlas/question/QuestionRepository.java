@@ -63,6 +63,8 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
         select q from Question q
         join q.topic t join t.technology tech join tech.language lang
         where q.published = true and q.questionType = 'MCQ'
+          and size(q.options) >= 2
+          and (select count(o) from QuestionOption o where o.question = q and o.correct = true) = 1
           and t.active = true and tech.active = true and lang.active = true
         """)
     Page<Question> findPublicMcqCandidates(Pageable pageable);
@@ -71,6 +73,8 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
         select q from Question q
         join q.topic t join t.technology tech join tech.language lang
         where q.published = true and q.questionType = 'MCQ'
+          and size(q.options) >= 2
+          and (select count(o) from QuestionOption o where o.question = q and o.correct = true) = 1
           and t.id = :topicId
           and t.active = true and tech.active = true and lang.active = true
         """)
