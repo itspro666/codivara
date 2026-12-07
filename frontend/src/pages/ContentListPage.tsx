@@ -12,7 +12,7 @@ export default function ContentListPage({kind}:{kind:'reference'|'tutorials'|'in
  const endpoint=kind==='reference'?'reference':kind
  useEffect(()=>{
   let active=true
-  setLoading(true);setError('')
+  setLoading(true);setError('');setItems([])
   const qs=new URLSearchParams();if(language)qs.set('language',language);if(q)qs.set('q',q);if(difficulty)qs.set('difficulty',difficulty);if(params.get('topic'))qs.set('topic',params.get('topic')!)
   get<Item[]>(`/learning-content/${endpoint}?${qs}`)
    .then(data=>{if(active)setItems(data)})
