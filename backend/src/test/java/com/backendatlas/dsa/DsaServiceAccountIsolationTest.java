@@ -32,18 +32,26 @@ class DsaServiceAccountIsolationTest {
 
     @Test
     void categoriesLoadPublishedTopicsInOneCatalogueQuery() {
-        Map<String, Object> firstTopic = Map.of(
-            "categoryId", 1L, "slug", "arrays", "title", "Arrays", "description", "Array topic",
-            "sortOrder", 10, "topicId", 11L, "topicSlug", "array-basics", "topicTitle", "Array Basics",
-            "level", "BEGINNER", "estimatedMinutes", 30, "prerequisites", "", "summary", "Intro",
-            "topicSortOrder", 1, "categorySlug", "foundations", "categoryTitle", "Foundations",
-            "lessonAvailable", true, "exerciseCount", 4L, "interviewQuestionCount", 2L);
-        Map<String, Object> secondTopic = Map.of(
-            "categoryId", 1L, "slug", "arrays", "title", "Arrays", "description", "Array topic",
-            "sortOrder", 10, "topicId", 12L, "topicSlug", "two-pointers", "topicTitle", "Two Pointers",
-            "level", "INTERMEDIATE", "estimatedMinutes", 40, "prerequisites", "Arrays", "summary", "Pointers",
-            "topicSortOrder", 2, "categorySlug", "foundations", "categoryTitle", "Foundations",
-            "lessonAvailable", false, "exerciseCount", 3L, "interviewQuestionCount", 1L);
+        Map<String, Object> firstTopic = Map.ofEntries(
+            Map.entry("categoryId", 1L), Map.entry("slug", "arrays"), Map.entry("title", "Arrays"),
+            Map.entry("description", "Array topic"), Map.entry("sortOrder", 10),
+            Map.entry("topicId", 11L), Map.entry("topicSlug", "array-basics"),
+            Map.entry("topicTitle", "Array Basics"), Map.entry("level", "BEGINNER"),
+            Map.entry("estimatedMinutes", 30), Map.entry("prerequisites", ""),
+            Map.entry("summary", "Intro"), Map.entry("topicSortOrder", 1),
+            Map.entry("categorySlug", "foundations"), Map.entry("categoryTitle", "Foundations"),
+            Map.entry("lessonAvailable", true), Map.entry("exerciseCount", 4L),
+            Map.entry("interviewQuestionCount", 2L));
+        Map<String, Object> secondTopic = Map.ofEntries(
+            Map.entry("categoryId", 1L), Map.entry("slug", "arrays"), Map.entry("title", "Arrays"),
+            Map.entry("description", "Array topic"), Map.entry("sortOrder", 10),
+            Map.entry("topicId", 12L), Map.entry("topicSlug", "two-pointers"),
+            Map.entry("topicTitle", "Two Pointers"), Map.entry("level", "INTERMEDIATE"),
+            Map.entry("estimatedMinutes", 40), Map.entry("prerequisites", "Arrays"),
+            Map.entry("summary", "Pointers"), Map.entry("topicSortOrder", 2),
+            Map.entry("categorySlug", "foundations"), Map.entry("categoryTitle", "Foundations"),
+            Map.entry("lessonAvailable", false), Map.entry("exerciseCount", 3L),
+            Map.entry("interviewQuestionCount", 1L));
         when(jdbc.queryForList(contains("FROM dsa_categories c")))
             .thenReturn(List.of(firstTopic, secondTopic));
 
