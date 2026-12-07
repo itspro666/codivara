@@ -38,6 +38,13 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
     Page<Bookmark> findPublicPageByUserId(@Param("userId") Long userId, Pageable pageable);
 
     @Query("""
+        select b.question.id from Bookmark b
+        where b.user.id = :userId and b.question.id in :questionIds
+        """)
+    List<Long> findQuestionIdsByUserIdAndQuestionIds(@Param("userId") Long userId,
+                                                      @Param("questionIds") List<Long> questionIds);
+
+    @Query("""
         select count(b.id) from Bookmark b
         join b.question q join q.topic t join t.technology tech join tech.language lang
         where b.user.id = :userId and q.published = true
