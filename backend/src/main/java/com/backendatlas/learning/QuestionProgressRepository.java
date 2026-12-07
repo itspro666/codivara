@@ -11,6 +11,9 @@ import java.util.Optional;
 public interface QuestionProgressRepository extends JpaRepository<QuestionProgress, Long> {
     Optional<QuestionProgress> findByUser_IdAndQuestion_Id(Long userId, Long questionId);
 
+    /** Fetches progress for a bounded question set in one query (e.g. bookmark pages). */
+    List<QuestionProgress> findAllByUser_IdAndQuestion_IdIn(Long userId, List<Long> questionIds);
+
     @Query("""
         select p.question.topic.id as topicId, p.status as progressStatus,
                count(p.id) as progressCount,
