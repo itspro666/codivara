@@ -55,7 +55,8 @@ class QuizSubmissionAnswerIntegrityTest {
         LocalDateTime now = LocalDateTime.now();
 
         when(currentUser.requireUser()).thenReturn(user);
-        when(sessions.findByPublicIdAndUser_Id("00000000-0000-0000-0000-000000000001", null))
+        when(user.getId()).thenReturn(42L);
+        when(sessions.findByPublicIdAndUser_Id("00000000-0000-0000-0000-000000000001", 42L))
                 .thenReturn(Optional.of(session));
         when(session.getSubmittedAt()).thenReturn(null);
         when(session.getExpiresAt()).thenReturn(now.plusMinutes(30));
