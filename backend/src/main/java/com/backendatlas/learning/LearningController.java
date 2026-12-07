@@ -21,6 +21,13 @@ public class LearningController {
     @PutMapping("/progress/{questionId}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void updateProgress(@PathVariable Long questionId,@Valid @RequestBody ProgressUpdate request){service.updateProgress(questionId,request.status());}
     @GetMapping("/revision-due") public List<QuestionDto> due(){return service.dueForReview();}
+    @GetMapping("/revision-due/page")
+    public org.springframework.data.domain.Page<QuestionDto> duePage(
+            @RequestParam(required=false) Long topicId,
+            @RequestParam(defaultValue="0") int page,
+            @RequestParam(defaultValue="20") int size){
+        return service.dueForReview(topicId,page,size);
+    }
     @GetMapping("/bookmarks") public List<QuestionDto> bookmarks(){return service.bookmarkedQuestions();}
     @GetMapping("/bookmarks/page")
     public org.springframework.data.domain.Page<QuestionDto> bookmarkPage(
