@@ -56,6 +56,7 @@ class DsaJudgeServicePrivacyTest {
         properties.setEnabled(true);
         properties.setRunnerUrl("https://runner.example.test");
         properties.setRunnerToken("test-runner-token-that-is-longer-than-32-bytes");
+        when(runner.isReady()).thenReturn(true);
         when(jdbc.queryForList(contains("SELECT input_contract AS inputContract"), eq(17L)))
             .thenReturn(List.of(Map.of("inputContract", "n followed by n values", "outputContract", "one line",
                 "supportedLanguages", "[\"python\"]", "timeLimitMs", 1000, "memoryLimitMb", 64, "status", "READY")));
