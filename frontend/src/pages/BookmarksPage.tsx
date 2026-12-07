@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Bookmark, BookOpen, Trash2 } from 'lucide-react'
 import { del, get } from '../lib/api'
 import { Link } from 'react-router-dom'
@@ -10,8 +10,10 @@ export default function BookmarksPage(){
   const [loading,setLoading]=useState(true)
   const [error,setError]=useState('')
   const [removing,setRemoving]=useState<number|null>(null)
+  const mounted=useRef(true)
 
   useEffect(()=>{
+    mounted.current=true
     let active=true
     setLoading(true)
     setError('')
@@ -19,7 +21,7 @@ export default function BookmarksPage(){
       .then(result=>{if(active)setItems(result)})
       .catch(reason=>{if(active)setError(reason instanceof Error?reason.message:'Could not load saved questions.')})
       .finally(()=>{if(active)setLoading(false)})
-    return()=>{active=false}
+    return()=>{active=false;mounted.current=false}
   },[])
 
   const remove=async(id:number)=>{
@@ -28,11 +30,11 @@ export default function BookmarksPage(){
     setError('')
     try{
       await del(`/learning/bookmarks/${id}`)
-      setItems(current=>current.filter(question=>question.id!==id))
+      if(mounted.current)setItems(current=>current.filter(question=>question.id!==id))
     }catch(reason){
-      setError(reason instanceof Error?reason.message:'Could not remove this bookmark.')
+      if(mounted.current)setError(reason instanceof Error?reason.message:'Could not remove this bookmark.')
     }finally{
-      setRemoving(null)
+      if(mounted.current)setRemoving(null)
     }
   }
 
