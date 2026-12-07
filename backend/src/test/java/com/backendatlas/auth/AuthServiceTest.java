@@ -37,14 +37,14 @@ class AuthServiceTest {
             when(persisted.getEmail()).thenReturn("info@example.com");
             when(persisted.getRole()).thenReturn("USER");
             when(persisted.getTokenVersion()).thenReturn(0L);
-            when(users.save(any(AppUser.class))).thenReturn(persisted);
+            when(users.saveAndFlush(any(AppUser.class))).thenReturn(persisted);
             when(jwtService.createToken(17L, "info@example.com", "USER", 0L)).thenReturn("test-token");
             when(jwtService.getExpirationSeconds()).thenReturn(900L);
 
             AuthResponse response = service.register(new RegisterRequest("Ada", "INFO@example.com", passwordAtByteLimit));
 
             ArgumentCaptor<AppUser> saved = ArgumentCaptor.forClass(AppUser.class);
-            verify(users).save(saved.capture());
+            verify(users).saveAndFlush(saved.capture());
             assertEquals("info@example.com", saved.getValue().getEmail());
             assertEquals("encoded-password", saved.getValue().getPasswordHash());
             assertEquals("test-token", response.accessToken());
