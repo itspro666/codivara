@@ -193,8 +193,12 @@ public class LearningService {
             Long selectedOptionId=request.answers().get(questionId);
             QuestionOption selected=null;
             if(selectedOptionId!=null) selected=options.findByIdAndQuestion_Id(selectedOptionId,q.getId()).orElseThrow(()->new IllegalArgumentException("An answer option does not belong to its question."));
-            QuestionOption correct=q.getOptions().stream().filter(QuestionOption::isCorrect).findFirst().orElse(null);
-            boolean isCorrect=selected!=null && correct!=null && selected.getId().equals(correct.getId());
+            List<QuestionOption> correctOptions=q.getOptions().stream()
+                    .filter(QuestionOption::isCorrect).toList();
+            if(correctOptions.size()!=1)
+                throw new IllegalArgumentException("A quiz question must have exactly one correct answer option.");
+            QuestionOption correct=correctOptions.get(0);
+            boolean isCorrect=selected!=null && selected.getId().equals(correct.getId());
             if(isCorrect)correctCount++;
             resultItems.add(new QuizResultItem(q.getId(),q.getTitle(),selected==null?null:selected.getId(),selected==null?null:selected.getOptionText(),
                     correct==null?null:correct.getId(),correct==null?null:correct.getOptionText(),isCorrect));
