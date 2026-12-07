@@ -111,6 +111,9 @@ for filename in ("backend/.dockerignore", "frontend/.dockerignore"):
     for fragment in (".env", ".env.*", "**/.env", "**/.env.*", "**/secrets", "**/*.pem", "**/*.key"):
         require(filename, fragment, f"{filename} excludes sensitive build-context pattern {fragment}")
 
+# Runtime image refreshes patched Alpine packages before shipping the JRE.
+require("backend/Dockerfile", "RUN apk upgrade --no-cache", "backend runtime image upgrades Alpine security packages")
+
 # Four independent CI jobs and high-value integration assertions.
 workflow = ".github/workflows/ci.yml"
 for fragment, label in [
