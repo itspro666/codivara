@@ -12,7 +12,7 @@ export default function QuestionDetailPage(){
   useEffect(()=>{
     let active=true
     ++requestVersion.current
-    setLoading(true);setError('');setQuestion(null)
+    setLoading(true);setError('');setQuestion(null);setSaving(false);setCopied(false)
     Promise.all([get<Question>(`/questions/${id}`),get<Question[]>('/learning/bookmarks'),get<{status:string|null}>(`/learning/progress/${id}`)])
       .then(([q,b,p])=>{if(!active)return;setQuestion(q);setBookmarked(b.some(x=>x.id===q.id));setStatus(p.status||q.progressStatus||'')})
       .catch(e=>{if(active)setError(e.message)})
