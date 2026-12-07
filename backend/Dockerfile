@@ -8,6 +8,9 @@ RUN mvn -B -DskipTests package
 
 # Small runtime image; the container runs as a non-root user.
 FROM eclipse-temurin:21-jre-alpine AS runtime
+# Apply the latest Alpine security fixes instead of inheriting stale packages
+# from the upstream JRE image layer.
+RUN apk upgrade --no-cache
 WORKDIR /app
 RUN addgroup -S backendatlas && adduser -S backendatlas -G backendatlas
 COPY --from=build /workspace/target/backend-atlas-api-1.0.0.jar /app/app.jar
