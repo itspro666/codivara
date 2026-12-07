@@ -22,6 +22,12 @@ public class LearningController {
     public void updateProgress(@PathVariable Long questionId,@Valid @RequestBody ProgressUpdate request){service.updateProgress(questionId,request.status());}
     @GetMapping("/revision-due") public List<QuestionDto> due(){return service.dueForReview();}
     @GetMapping("/bookmarks") public List<QuestionDto> bookmarks(){return service.bookmarkedQuestions();}
+    @GetMapping("/bookmarks/page")
+    public org.springframework.data.domain.Page<QuestionDto> bookmarkPage(
+            @RequestParam(defaultValue="0") int page,
+            @RequestParam(defaultValue="20") int size){
+        return service.bookmarkedQuestions(page,size);
+    }
     @PostMapping("/bookmarks/{questionId}") public Map<String,Object> bookmark(@PathVariable Long questionId){service.addBookmark(questionId);return Map.of("questionId",questionId,"bookmarked",true);}
     @DeleteMapping("/bookmarks/{questionId}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeBookmark(@PathVariable Long questionId){service.removeBookmark(questionId);}
