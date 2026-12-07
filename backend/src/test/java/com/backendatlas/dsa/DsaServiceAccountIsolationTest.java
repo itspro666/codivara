@@ -31,6 +31,36 @@ class DsaServiceAccountIsolationTest {
     }
 
     @Test
+    void categoriesLoadPublishedTopicsInOneCatalogueQuery() {
+        Map<String, Object> firstTopic = Map.of(
+            "categoryId", 1L, "slug", "arrays", "title", "Arrays", "description", "Array topic",
+            "sortOrder", 10, "topicId", 11L, "topicSlug", "array-basics", "topicTitle", "Array Basics",
+            "level", "BEGINNER", "estimatedMinutes", 30, "prerequisites", "", "summary", "Intro",
+            "topicSortOrder", 1, "categorySlug", "foundations", "categoryTitle", "Foundations",
+            "lessonAvailable", true, "exerciseCount", 4L, "interviewQuestionCount", 2L);
+        Map<String, Object> secondTopic = Map.of(
+            "categoryId", 1L, "slug", "arrays", "title", "Arrays", "description", "Array topic",
+            "sortOrder", 10, "topicId", 12L, "topicSlug", "two-pointers", "topicTitle", "Two Pointers",
+            "level", "INTERMEDIATE", "estimatedMinutes", 40, "prerequisites", "Arrays", "summary", "Pointers",
+            "topicSortOrder", 2, "categorySlug", "foundations", "categoryTitle", "Foundations",
+            "lessonAvailable", false, "exerciseCount", 3L, "interviewQuestionCount", 1L);
+        when(jdbc.queryForList(contains("FROM dsa_categories c")))
+            .thenReturn(List.of(firstTopic, secondTopic));
+
+        List<Map<String, Object>> result = service.categories();
+
+        assertEquals(1, result.size());
+        assertEquals(2, result.getFirst().get("topicCount"));
+        assertEquals(1, result.getFirst().get("availableLessonCount"));
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> topics = (List<Map<String, Object>>) result.getFirst().get("topics");
+        assertEquals(List.of("array-basics", "two-pointers"),
+            topics.stream().map(topic -> topic.get("slug")).toList());
+        verify(jdbc, times(1)).queryForList(contains("FROM dsa_categories c"));
+        verify(jdbc, never()).queryForList(contains("FROM dsa_topics t"));
+    }
+
+    @Test
     void progressReadIsScopedToTheAuthenticatedAccount() {
         when(jdbc.queryForList(contains("FROM dsa_user_topic_progress p"), eq(29L)))
             .thenReturn(List.of(Map.of("topicSlug", "arrays", "status", "COMPLETED")));
