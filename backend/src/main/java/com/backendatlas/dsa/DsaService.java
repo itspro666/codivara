@@ -26,21 +26,72 @@ public class DsaService {
     }
 
     public List<Map<String, Object>> categories() {
-        List<Map<String, Object>> categories = jdbc.queryForList("""
-            SELECT id, slug, title, description, sort_order AS sortOrder
-            FROM dsa_categories
-            WHERE status='PUBLISHED'
-            ORDER BY sort_order, title
+        // Fetch the complete published catalogue in one round trip. The previous
+        // category loop called topics() once per category, producing N+1 queries.
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+            SELECT c.id AS categoryId,c.slug,c.title,c.description,c.sort_order AS sortOrder,
+                   t.id AS topicId,t.slug AS topicSlug,t.title AS topicTitle,t.level,
+                   t.estimated_minutes AS estimatedMinutes,t.prerequisites,t.summary,
+                   t.sort_order AS topicSortOrder,c.slug AS categorySlug,c.title AS categoryTitle,
+                   (l.id IS NOT NULL) AS lessonAvailable,
+                   COALESCE(e.exerciseCount,0) AS exerciseCount,
+                   COALESCE(i.interviewQuestionCount,0) AS interviewQuestionCount
+            FROM dsa_categories c
+            LEFT JOIN dsa_topics t ON t.category_id=c.id AND t.status='PUBLISHED'
+            LEFT JOIN dsa_lessons l ON l.topic_id=t.id AND l.status='PUBLISHED'
+            LEFT JOIN (
+                SELECT topic_id,COUNT(*) AS exerciseCount
+                FROM dsa_exercises WHERE status='PUBLISHED' GROUP BY topic_id
+            ) e ON e.topic_id=t.id
+            LEFT JOIN (
+                SELECT topic_id,COUNT(*) AS interviewQuestionCount
+                FROM dsa_interview_questions WHERE status='PUBLISHED' GROUP BY topic_id
+            ) i ON i.topic_id=t.id
+            WHERE c.status='PUBLISHED'
+            ORDER BY c.sort_order,c.title,t.sort_order,t.title
             """);
-        for (Map<String, Object> category : categories) {
-            List<Map<String, Object>> topics = topics(
-                String.valueOf(category.get("slug")), null, null);
+
+        Map<Long, Map<String, Object>> grouped = new LinkedHashMap<>();
+        for (Map<String, Object> row : rows) {
+            Long categoryId = ((Number) row.get("categoryId")).longValue();
+            Map<String, Object> category = grouped.computeIfAbsent(categoryId, ignored -> {
+                Map<String, Object> value = new LinkedHashMap<>();
+                value.put("id", row.get("categoryId"));
+                value.put("slug", row.get("slug"));
+                value.put("title", row.get("title"));
+                value.put("description", row.get("description"));
+                value.put("sortOrder", row.get("sortOrder"));
+                value.put("topicCount", 0);
+                value.put("availableLessonCount", 0);
+                value.put("topics", new ArrayList<Map<String, Object>>());
+                return value;
+            });
+            if (row.get("topicId") == null) continue;
+
+            Map<String, Object> topic = new LinkedHashMap<>();
+            topic.put("id", row.get("topicId"));
+            topic.put("slug", row.get("topicSlug"));
+            topic.put("title", row.get("topicTitle"));
+            topic.put("level", row.get("level"));
+            topic.put("estimatedMinutes", row.get("estimatedMinutes"));
+            topic.put("prerequisites", row.get("prerequisites"));
+            topic.put("summary", row.get("summary"));
+            topic.put("sortOrder", row.get("topicSortOrder"));
+            topic.put("categorySlug", row.get("categorySlug"));
+            topic.put("categoryTitle", row.get("categoryTitle"));
+            topic.put("lessonAvailable", row.get("lessonAvailable"));
+            topic.put("exerciseCount", row.get("exerciseCount"));
+            topic.put("interviewQuestionCount", row.get("interviewQuestionCount"));
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> topics = (List<Map<String, Object>>) category.get("topics");
+            topics.add(topic);
             category.put("topicCount", topics.size());
-            category.put("availableLessonCount", topics.stream()
-                .filter(item -> Boolean.TRUE.equals(item.get("lessonAvailable"))).count());
-            category.put("topics", topics);
+            if (Boolean.TRUE.equals(row.get("lessonAvailable"))) {
+                category.put("availableLessonCount", ((Number) category.get("availableLessonCount")).intValue() + 1);
+            }
         }
-        return categories;
+        return new ArrayList<>(grouped.values());
     }
 
     public List<Map<String, Object>> topics(String categorySlug, String level, String query) {
