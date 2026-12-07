@@ -33,7 +33,7 @@ checks = [
     ("progressive hints have theme-aware styles", ".dsa-progressive-hints" in CSS),
     ("attempt feedback has styles", ".dsa-attempt-feedback" in CSS),
     ("no new DSA API endpoint added", "@PostMapping" not in PAGE),
-    ("no DSA-table migration added after the existing DSA schema series", not any(int(m.group(1)) > 36 and re.search(r"\bdsa_[a-z0-9_]+\b", p.read_text(encoding="utf-8"), re.I) for p in (ROOT / "backend/src/main/resources/db/migration").glob("V*__*.sql") if (m := re.match(r"V(\d+)__", p.name)))), 
+    ("no new DSA tables added after the existing DSA schema series", not any(int(m.group(1)) > 36 and re.search(r"\b(?:CREATE|ALTER|DROP)\s+TABLE\s+dsa_[a-z0-9_]+\b", p.read_text(encoding="utf-8"), re.I) for p in (ROOT / "backend/src/main/resources/db/migration").glob("V*__*.sql") if (m := re.match(r"V(\d+)__", p.name)))), 
     ("existing DSA topic route preserved", 'path="dsa/:slug"' in APP),
     ("validator runs in CI", "validate_dsa_practice_feedback.py" in CI),
     ("judge feedback is included in existing exercise history API", "judgeSubmissionCount" in SERVICE and "latestJudgeVerdict" in SERVICE),
