@@ -293,8 +293,14 @@ public class DsaService {
     @Transactional
     public void recordExerciseAttempt(long exerciseId, String notes) {
         AppUser user = currentUser.requireUser();
-        Integer exists = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM dsa_exercises WHERE id=? AND status='PUBLISHED'", Integer.class, exerciseId);
+        Integer exists = jdbc.queryForObject("""
+            SELECT COUNT(*)
+            FROM dsa_exercises e
+            JOIN dsa_topics t ON t.id=e.topic_id
+            JOIN dsa_categories c ON c.id=t.category_id
+            WHERE e.id=? AND e.status='PUBLISHED'
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
+            """, Integer.class, exerciseId);
         if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise was not found.");
         String safeNotes = notes == null ? "" : notes.trim();
         jdbc.update("""
@@ -338,8 +344,14 @@ public class DsaService {
 
     public Map<String, Object> exerciseSolution(long exerciseId) {
         AppUser user = currentUser.requireUser();
-        Integer exists = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM dsa_exercises WHERE id=? AND status='PUBLISHED'", Integer.class, exerciseId);
+        Integer exists = jdbc.queryForObject("""
+            SELECT COUNT(*)
+            FROM dsa_exercises e
+            JOIN dsa_topics t ON t.id=e.topic_id
+            JOIN dsa_categories c ON c.id=t.category_id
+            WHERE e.id=? AND e.status='PUBLISHED'
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
+            """, Integer.class, exerciseId);
         if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise was not found.");
         Integer attempted = jdbc.queryForObject("""
             SELECT COUNT(*) FROM dsa_user_exercise_attempts
