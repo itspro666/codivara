@@ -9,7 +9,6 @@ import com.backendatlas.question.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -85,6 +84,17 @@ class LearningServicePublicationVisibilityTest {
         service.bookmarkedQuestions();
 
         verify(bookmarks).findAllPublicByUserId(21L);
+    }
+
+    @Test
+    void paginatedBookmarkReadCapsRequestedPageSize() {
+        when(bookmarks.findPublicPageByUserId(eq(21L), any()))
+                .thenReturn(new PageImpl<>(List.of()));
+
+        service.bookmarkedQuestions(0, 1000);
+
+        verify(bookmarks).findPublicPageByUserId(eq(21L), argThat(pageable ->
+                pageable.getPageNumber() == 0 && pageable.getPageSize() == 100));
     }
 
     @Test
