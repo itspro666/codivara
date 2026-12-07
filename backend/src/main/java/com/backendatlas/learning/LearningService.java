@@ -10,7 +10,9 @@ import com.backendatlas.question.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.time.Instant;
@@ -82,6 +84,19 @@ public class LearningService {
         return bookmarks.findAllPublicByUserId(user.getId()).stream()
                 .map(b->QuestionMapper.toDto(b.getQuestion(),true,progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId()).map(QuestionProgress::getStatus).orElse(null))).toList();
     }
+    @Transactional(readOnly=true)
+    public Page<QuestionDto> bookmarkedQuestions(int page, int size){
+        if(page < 0) throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, "Page index must not be negative.");
+        int safeSize=Math.max(1,Math.min(size,100));
+        AppUser user=currentUser.requireUser();
+        Page<Bookmark> result=bookmarks.findPublicPageByUserId(user.getId(),
+                PageRequest.of(page,safeSize,Sort.by(Sort.Direction.DESC,"createdAt").and(Sort.by(Sort.Direction.DESC,"id"))));
+        return result.map(b->QuestionMapper.toDto(b.getQuestion(),true,
+                progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId())
+                        .map(QuestionProgress::getStatus).orElse(null)));
+    }
+
     @Transactional(readOnly=true)
     public DashboardSummary dashboard(){
         AppUser user=currentUser.requireUser();
