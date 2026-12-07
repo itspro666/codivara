@@ -266,6 +266,7 @@ public class DsaService {
             JOIN dsa_topics t ON t.id=p.topic_id
             JOIN dsa_categories c ON c.id=t.category_id
             WHERE p.user_id=?
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
             ORDER BY p.last_accessed_at DESC, t.title
             """, user.getId());
     }
