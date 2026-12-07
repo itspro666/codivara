@@ -99,6 +99,18 @@ class LearningServicePublicationVisibilityTest {
     }
 
     @Test
+    void paginatedDueReviewCapsPageSizeAndUsesAccountScopedQuery() {
+        when(progress.findDuePublicProgressPage(eq(21L), any(LocalDateTime.class), isNull(), any()))
+                .thenReturn(new PageImpl<>(List.of()));
+
+        service.dueForReview(null, 0, 1000);
+
+        verify(progress).findDuePublicProgressPage(eq(21L), any(LocalDateTime.class), isNull(),
+                argThat(pageable -> pageable.getPageNumber() == 0 && pageable.getPageSize() == 100));
+        verify(bookmarks, never()).findQuestionIdsByUserIdAndQuestionIds(anyLong(), anyList());
+    }
+
+    @Test
     void progressStatusDoesNotExposeStateForAnUnpublishedQuestion() {
         when(questions.findPublicById(99L)).thenReturn(Optional.empty());
 
