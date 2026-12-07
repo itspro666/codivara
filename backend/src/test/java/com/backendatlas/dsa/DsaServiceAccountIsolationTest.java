@@ -38,7 +38,8 @@ class DsaServiceAccountIsolationTest {
         List<Map<String, Object>> response = service.progress();
 
         assertEquals(1, response.size());
-        verify(jdbc).queryForList(argThat(sql -> sql.contains("WHERE p.user_id=?")), eq(29L));
+        verify(jdbc).queryForList(argThat(sql -> sql.contains("WHERE p.user_id=?") &&
+                sql.contains("t.status='PUBLISHED'") && sql.contains("c.status='PUBLISHED'")), eq(29L));
     }
 
     @Test
