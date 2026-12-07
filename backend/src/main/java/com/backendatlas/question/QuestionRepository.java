@@ -55,6 +55,27 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
         """)
     List<Question> findAllPublic();
 
+    /**
+     * Bounded quiz candidate retrieval. Quiz generation must never hydrate the
+     * entire published question bank into application memory.
+     */
+    @Query("""
+        select q from Question q
+        join q.topic t join t.technology tech join tech.language lang
+        where q.published = true and q.questionType = 'MCQ'
+          and t.active = true and tech.active = true and lang.active = true
+        """)
+    Page<Question> findPublicMcqCandidates(Pageable pageable);
+
+    @Query("""
+        select q from Question q
+        join q.topic t join t.technology tech join tech.language lang
+        where q.published = true and q.questionType = 'MCQ'
+          and t.id = :topicId
+          and t.active = true and tech.active = true and lang.active = true
+        """)
+    Page<Question> findPublicMcqCandidatesByTopicId(@Param("topicId") Long topicId, Pageable pageable);
+
     @Query("""
         select count(q.id) from Question q
         join q.topic t join t.technology tech join tech.language lang
