@@ -139,10 +139,22 @@ public class LearningService {
                 .orElseThrow(()->new EntityNotFoundException("Topic not found."));
         // Bound candidate hydration so quiz starts remain memory-safe as the question bank grows.
         // Shuffle the bounded candidate window before selecting the requested round size.
-        List<Question> source=(topic==null
-                ?questions.findPublicMcqCandidates(PageRequest.of(0,500))
-                :questions.findPublicMcqCandidatesByTopicId(topic.getId(),PageRequest.of(0,500)))
-                .getContent();
+        PageRequest firstCandidatePage=PageRequest.of(0,500,Sort.by(Sort.Direction.ASC,"id"));
+        Page<Question> candidatePage=topic==null
+                ?questions.findPublicMcqCandidates(firstCandidatePage)
+                :questions.findPublicMcqCandidatesByTopicId(topic.getId(),firstCandidatePage);
+        // Select a bounded window across the full pool rather than permanently biasing
+        // mixed/topic quizzes toward the first 500 database rows.
+        if(candidatePage.getTotalPages()>1){
+            int randomPage=java.util.concurrent.ThreadLocalRandom.current().nextInt(candidatePage.getTotalPages());
+            if(randomPage!=0){
+                PageRequest selectedPage=PageRequest.of(randomPage,500,Sort.by(Sort.Direction.ASC,"id"));
+                candidatePage=topic==null
+                        ?questions.findPublicMcqCandidates(selectedPage)
+                        :questions.findPublicMcqCandidatesByTopicId(topic.getId(),selectedPage);
+            }
+        }
+        List<Question> source=candidatePage.getContent();
         List<Question> pool=source.stream()
                 .filter(q->"MCQ".equalsIgnoreCase(q.getQuestionType()) && q.getOptions().size()>=2
                         && q.getOptions().stream().filter(QuestionOption::isCorrect).count()==1)
