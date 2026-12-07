@@ -113,6 +113,8 @@ for filename in ("backend/.dockerignore", "frontend/.dockerignore"):
 
 # Runtime image refreshes patched Alpine packages before shipping the JRE.
 require("backend/Dockerfile", "RUN apk upgrade --no-cache", "backend runtime image upgrades Alpine security packages")
+require("runner/Dockerfile.control", "apt-get upgrade -y --no-install-recommends", "runner control image upgrades Debian security packages")
+require("runner/Dockerfile.agent", "apt-get upgrade -y --no-install-recommends", "runner execution image upgrades Debian security packages")
 
 # Four independent CI jobs and high-value integration assertions.
 workflow = ".github/workflows/ci.yml"
