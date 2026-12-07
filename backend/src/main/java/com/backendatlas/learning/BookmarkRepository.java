@@ -1,6 +1,8 @@
 package com.backendatlas.learning;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -26,6 +28,14 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, Long> {
         order by b.createdAt desc
         """)
     List<Bookmark> findAllPublicByUserId(@Param("userId") Long userId);
+
+    @Query("""
+        select b from Bookmark b
+        join b.question q join q.topic t join t.technology tech join tech.language lang
+        where b.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
+        """)
+    Page<Bookmark> findPublicPageByUserId(@Param("userId") Long userId, Pageable pageable);
 
     @Query("""
         select count(b.id) from Bookmark b
