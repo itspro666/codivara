@@ -71,7 +71,7 @@ class DsaServiceAccountIsolationTest {
 
     @Test
     void solutionCannotBeUnlockedByAnotherAccountsAttempt() {
-        when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercises"), eq(Integer.class), eq(17L)))
+        when(jdbc.queryForObject(contains("FROM dsa_exercises e"), eq(Integer.class), eq(17L)))
             .thenReturn(1);
         when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_user_exercise_attempts"),
             eq(Integer.class), eq(29L), eq(17L))).thenReturn(0);
@@ -82,12 +82,15 @@ class DsaServiceAccountIsolationTest {
         assertEquals(HttpStatus.CONFLICT.value(), exception.getStatusCode().value());
         verify(jdbc).queryForObject(argThat(sql -> sql.contains("WHERE user_id=? AND exercise_id=?")),
             eq(Integer.class), eq(29L), eq(17L));
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("JOIN dsa_topics t") &&
+                sql.contains("JOIN dsa_categories c") && sql.contains("t.status='PUBLISHED'") &&
+                sql.contains("c.status='PUBLISHED'")), eq(Integer.class), eq(17L));
         verify(jdbc, never()).queryForList(contains("SELECT id, title, solution_markdown"), any(Object[].class));
     }
 
     @Test
     void selfReportedAttemptIsWrittenForAuthenticatedAccountOnly() {
-        when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercises"), eq(Integer.class), eq(17L)))
+        when(jdbc.queryForObject(contains("FROM dsa_exercises e"), eq(Integer.class), eq(17L)))
             .thenReturn(1);
 
         service.recordExerciseAttempt(17L, "  solved with a hash map  ");
@@ -95,5 +98,8 @@ class DsaServiceAccountIsolationTest {
         verify(jdbc).update(argThat(sql -> sql.contains("INSERT INTO dsa_user_exercise_attempts") &&
                 sql.contains("ON DUPLICATE KEY UPDATE")),
             eq(29L), eq(17L), eq("solved with a hash map"));
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("JOIN dsa_topics t") &&
+                sql.contains("JOIN dsa_categories c") && sql.contains("t.status='PUBLISHED'") &&
+                sql.contains("c.status='PUBLISHED'")), eq(Integer.class), eq(17L));
     }
 }
