@@ -38,6 +38,19 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
     List<QuestionProgress> findDuePublicProgress(@Param("userId") Long userId, @Param("now") LocalDateTime now);
 
     @Query("""
+        select p from QuestionProgress p
+        join p.question q join q.topic t join t.technology tech join tech.language lang
+        where p.user.id = :userId and q.published = true
+          and t.active = true and tech.active = true and lang.active = true
+          and p.nextReviewAt <= :now
+          and (:topicId is null or t.id = :topicId)
+        order by p.nextReviewAt asc
+        """)
+    org.springframework.data.domain.Page<QuestionProgress> findDuePublicProgressPage(
+            @Param("userId") Long userId, @Param("now") LocalDateTime now,
+            @Param("topicId") Long topicId, org.springframework.data.domain.Pageable pageable);
+
+    @Query("""
         select count(p.id) from QuestionProgress p
         join p.question q join q.topic t join t.technology tech join tech.language lang
         where p.user.id = :userId and q.published = true
