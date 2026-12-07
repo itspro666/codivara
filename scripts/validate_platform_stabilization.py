@@ -153,5 +153,17 @@ for fragment, label in [
 ]:
     require("docker-compose.yml", fragment, label)
 
+# DSA account-wide rolling submission limits use a matching composite index.
+for fragment, label in [
+    ("WHERE user_id=? AND submitted_at >= CURRENT_TIMESTAMP(6) - INTERVAL 1 MINUTE", "minute rate limiter scopes submissions by account and timestamp"),
+    ("WHERE user_id=? AND submitted_at >= CURRENT_TIMESTAMP(6) - INTERVAL 1 DAY", "daily rate limiter scopes submissions by account and timestamp"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaSubmissionReservationService.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_dsa_submission_user_time", "DSA rate-limit index is created"),
+    ("ON dsa_code_submissions (user_id, submitted_at)", "DSA rate-limit index matches account/time predicates"),
+]:
+    require("backend/src/main/resources/db/migration/V51__index_dsa_submission_account_rate_limits.sql", fragment, label)
+
 print(f"Platform stabilization contracts: {checks} passed, 0 failed")
 print("Static contract verification only; Docker runtime tests are a separate CI job.")
