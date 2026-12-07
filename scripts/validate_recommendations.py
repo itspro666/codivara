@@ -81,7 +81,7 @@ if practice.exists():
     require("Practice page accepts a recommended topic from the URL", "useSearchParams" in src and "useState(initialTopic)" in src and "setTopicId(initialTopic)" in src)
 if revision.exists():
     src = revision.read_text(encoding="utf-8")
-    require("Revision queue can be filtered to the recommended topic", "useSearchParams" in src and 'params.set(\"topicId\",topicId)' in src and "/learning/revision-due/page?" in src)
+    require("Revision queue can be filtered to the recommended topic", "useSearchParams" in src and "params.set('topicId',topicId)" in src and "/learning/revision-due/page?" in src)
 if api.exists():
     require("Frontend recommendation response type is declared", "export type LearningRecommendation" in api.read_text(encoding="utf-8"))
 if app.exists():
