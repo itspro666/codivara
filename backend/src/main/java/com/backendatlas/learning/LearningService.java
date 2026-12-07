@@ -81,8 +81,10 @@ public class LearningService {
     @Transactional(readOnly=true)
     public List<QuestionDto> bookmarkedQuestions(){
         AppUser user=currentUser.requireUser();
-        return bookmarks.findAllPublicByUserId(user.getId()).stream()
-                .map(b->QuestionMapper.toDto(b.getQuestion(),true,progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId()).map(QuestionProgress::getStatus).orElse(null))).toList();
+        List<Bookmark> saved=bookmarks.findAllPublicByUserId(user.getId());
+        Map<Long,ProgressStatus> statuses=bookmarkProgressStatuses(user.getId(),saved);
+        return saved.stream().map(b->QuestionMapper.toDto(b.getQuestion(),true,
+                statuses.get(b.getQuestion().getId()))).toList();
     }
     @Transactional(readOnly=true)
     public Page<QuestionDto> bookmarkedQuestions(int page, int size){
@@ -92,9 +94,18 @@ public class LearningService {
         AppUser user=currentUser.requireUser();
         Page<Bookmark> result=bookmarks.findPublicPageByUserId(user.getId(),
                 PageRequest.of(page,safeSize,Sort.by(Sort.Direction.DESC,"createdAt").and(Sort.by(Sort.Direction.DESC,"id"))));
-        return result.map(b->QuestionMapper.toDto(b.getQuestion(),true,
-                progress.findByUser_IdAndQuestion_Id(user.getId(),b.getQuestion().getId())
-                        .map(QuestionProgress::getStatus).orElse(null)));
+        Map<Long,ProgressStatus> statuses=bookmarkProgressStatuses(user.getId(),result.getContent());
+        return result.map(b->QuestionMapper.toDto(b.getQuestion(),true,statuses.get(b.getQuestion().getId())));
+    }
+
+    private Map<Long,ProgressStatus> bookmarkProgressStatuses(Long userId,List<Bookmark> saved){
+        if(saved.isEmpty()) return Map.of();
+        List<Long> questionIds=saved.stream().map(b->b.getQuestion().getId()).distinct().toList();
+        Map<Long,ProgressStatus> statuses=new HashMap<>();
+        for(QuestionProgress item:progress.findAllByUser_IdAndQuestion_IdIn(userId,questionIds)){
+            statuses.put(item.getQuestion().getId(),item.getStatus());
+        }
+        return statuses;
     }
 
     @Transactional(readOnly=true)
