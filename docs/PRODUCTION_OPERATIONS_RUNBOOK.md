@@ -94,7 +94,7 @@ Implement monitoring outside the application host so a host outage does not also
 | Host | CPU, memory, disk, inode, filesystem health | Sustained saturation or low free space |
 | Containers | Restart count, health state, OOM kills | Repeated restart, unhealthy or OOM |
 | Security | Authentication failures, authorization denials, admin actions | Abnormal rate or suspicious privilege activity |
-| DSA online judge | Count and age of `RUNNING` submissions; `RUNNER_ERROR` / `RUNNER_UNAVAILABLE` rate | Any reservation older than 10 minutes, repeated runner failures or elevated failure rate; the API reconciles abandoned `RUNNING` rows to `RUNNER_ERROR` every 60 seconds |
+| DSA online judge | Count and age of `RUNNING` submissions; `RUNNER_ERROR` / `RUNNER_UNAVAILABLE` rate | Any reservation older than 10 minutes, repeated runner failures or elevated failure rate; the API reconciles abandoned `RUNNING` rows to `RUNNER_ERROR` every 60 seconds |\n| Quiz session retention | Count of quiz sessions older than the seven-day recovery window; cleanup batch rows affected and job failures | Sustained backlog growth, cleanup errors or sessions retained beyond the expected cleanup lag; cleanup runs every five minutes in two indexed batches of at most 500 rows each |
 | Recovery | Backup age, checksum, restore exercise age | Backup missing/invalid or restore test overdue |
 
 Set numeric thresholds only after baseline measurements and service-owner approval. Avoid alerting on a single transient sample where a sustained window is more meaningful.
