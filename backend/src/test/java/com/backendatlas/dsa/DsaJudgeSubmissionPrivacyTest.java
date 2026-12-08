@@ -122,6 +122,27 @@ class DsaJudgeSubmissionPrivacyTest {
     }
 
     @Test
+    void resultPersistenceFailureKeepsGenericResponseEvenWhenRecoveryWriteAlsoFails() {
+        when(reservation.reserve(eq(29L), eq(17L), anyString(), eq("python"), anyString()))
+            .thenReturn(new DsaSubmissionReservationService.Reservation(104L,
+                Map.of("timeLimitMs", 1000, "memoryLimitMb", 64),
+                List.of(testCase(43L, "Visible example", false, "42\\n"))));
+        when(runner.execute(any())).thenReturn(new DsaRunnerClient.RunnerResponse("SUCCESS", "", List.of(
+            result(43L, "COMPLETED", "42\\n", "", 0))));
+        doThrow(new IllegalStateException("PRIVATE_DATABASE_DIAGNOSTIC"))
+            .when(jdbc).update(contains("INSERT INTO dsa_code_submission_test_results"), any(Object[].class));
+        doThrow(new IllegalStateException("PRIVATE_RECOVERY_DIAGNOSTIC"))
+            .when(jdbc).update(contains("WHERE id=? AND verdict='RUNNING'"), any(Object[].class));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+            () -> service.submit(17L, new SubmitRequest("python", "print(42)")));
+
+        assertEquals(503, exception.getStatusCode().value());
+        assertEquals("The secure code runner result could not be saved. Please retry.", exception.getReason());
+        assertFalse(exception.getReason().contains("PRIVATE_"));
+    }
+
+    @Test
     void rejectsNulSourceBeforeReservingOrCallingExternalRunner() {
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
             () -> service.submit(17L, new SubmitRequest("python", "print('safe')\u0000print('bad')")));
