@@ -79,6 +79,26 @@ class LearningServicePublicationVisibilityTest {
     }
 
     @Test
+    void dueReviewListLoadsBookmarkStateInOneAccountScopedBatch() {
+        Question question = mock(Question.class, RETURNS_DEEP_STUBS);
+        when(question.getId()).thenReturn(99L);
+        when(question.getOptions()).thenReturn(List.of());
+        when(question.getTopic().getTechnology().getLanguage().getName()).thenReturn("Java");
+        QuestionProgress item = mock(QuestionProgress.class);
+        when(item.getQuestion()).thenReturn(question);
+        when(item.getStatus()).thenReturn(ProgressStatus.REVIEW);
+        when(progress.findDuePublicProgress(eq(21L), any(LocalDateTime.class))).thenReturn(List.of(item));
+        when(bookmarks.findQuestionIdsByUserIdAndQuestionIds(21L, List.of(99L))).thenReturn(List.of(99L));
+
+        var result = service.dueForReview();
+
+        org.junit.jupiter.api.Assertions.assertEquals(1, result.size());
+        org.junit.jupiter.api.Assertions.assertTrue(result.getFirst().bookmarked());
+        verify(bookmarks).findQuestionIdsByUserIdAndQuestionIds(21L, List.of(99L));
+        verify(bookmarks, never()).existsByUser_IdAndQuestion_Id(anyLong(), anyLong());
+    }
+
+    @Test
     void bookmarkListOnlyQueriesPublishedQuestions() {
         when(bookmarks.findAllPublicByUserId(21L)).thenReturn(List.of());
 
