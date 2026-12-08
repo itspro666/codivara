@@ -13,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
@@ -45,15 +47,18 @@ public class DsaJudgeService {
     private final DsaRunnerClient runner;
     private final DsaSubmissionReservationService reservation;
     private final ObjectMapper mapper;
+    private final TransactionTemplate resultTransaction;
 
     public DsaJudgeService(JdbcTemplate jdbc, CurrentUserService currentUser, DsaJudgeProperties properties,
-                           DsaRunnerClient runner, DsaSubmissionReservationService reservation, ObjectMapper mapper) {
+                           DsaRunnerClient runner, DsaSubmissionReservationService reservation, ObjectMapper mapper,
+                           PlatformTransactionManager transactionManager) {
         this.jdbc = jdbc;
         this.currentUser = currentUser;
         this.properties = properties;
         this.runner = runner;
         this.reservation = reservation;
         this.mapper = mapper;
+        this.resultTransaction = new TransactionTemplate(transactionManager);
     }
 
     public Map<String, Object> learnerConfig(long exerciseId) {
@@ -147,7 +152,18 @@ public class DsaJudgeService {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "The secure code runner failed unexpectedly. Your submission could not be completed; please retry.");
         }
-        return persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit);
+        try {
+            // Persist all per-case rows and the terminal submission state atomically.
+            // A failed result write must not expose a partial set of visible test results.
+            return resultTransaction.execute(status ->
+                persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit));
+        } catch (RuntimeException ex) {
+            // This update is deliberately outside the failed result transaction.
+            jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=? AND verdict='RUNNING'",
+                "The execution result could not be saved safely. Please retry later.", internalId);
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner result could not be saved. Please retry.");
+        }
     }
 
     public Map<String, Object> submission(String publicId) {
