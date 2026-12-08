@@ -72,6 +72,22 @@ class DsaJudgeServicePrivacyTest {
     }
 
     @Test
+    void exerciseSubmissionHistoryUsesStableNewestFirstOrderingAndAccountScope() {
+        AppUser account = mock(AppUser.class);
+        when(account.getId()).thenReturn(29L);
+        when(currentUser.requireUser()).thenReturn(account);
+        when(jdbc.queryForList(contains("FROM dsa_code_submissions"), eq(17L), eq(29L)))
+            .thenReturn(List.of(Map.of("submissionId", "latest", "verdict", "ACCEPTED")));
+
+        List<Map<String, Object>> history = service.exerciseSubmissions(17L);
+
+        assertEquals("latest", history.getFirst().get("submissionId"));
+        verify(jdbc).queryForList(argThat(sql ->
+            sql.contains("WHERE exercise_id=? AND user_id=?")
+                && sql.contains("ORDER BY submitted_at DESC, id DESC LIMIT 20")), eq(17L), eq(29L));
+    }
+
+    @Test
     void anotherAccountsOrUnknownSubmissionIdsAreIndistinguishableAsNotFound() {
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
