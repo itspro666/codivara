@@ -369,28 +369,43 @@ public class DsaService {
         AppUser user = currentUser.requireUser();
         long topicId = topicId(topicSlug);
         return jdbc.queryForList("""
+            WITH submission_stats AS (
+                SELECT exercise_id,
+                       COUNT(CASE WHEN finished_at IS NOT NULL
+                                       AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
+                                  THEN 1 END) AS judgeSubmissionCount,
+                       COUNT(CASE WHEN verdict='ACCEPTED' THEN 1 END) AS acceptedSubmissionCount
+                FROM dsa_code_submissions
+                WHERE user_id=?
+                GROUP BY exercise_id
+            ),
+            ranked_submissions AS (
+                SELECT exercise_id, verdict, submitted_at,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY exercise_id
+                           ORDER BY submitted_at DESC, id DESC
+                       ) AS submissionRank
+                FROM dsa_code_submissions
+                WHERE user_id=? AND finished_at IS NOT NULL
+                  AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
+            )
             SELECT e.id AS exerciseId,
                    COALESCE(a.attempt_count, 0) AS attemptCount,
                    a.last_attempt_at AS lastAttemptAt,
                    a.attempt_status AS attemptStatus,
-                   (SELECT COUNT(*) FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')) AS judgeSubmissionCount,
-                   (SELECT COUNT(*) FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.verdict='ACCEPTED') AS acceptedSubmissionCount,
-                   (SELECT s.verdict FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
-                    ORDER BY s.submitted_at DESC, s.id DESC LIMIT 1) AS latestJudgeVerdict,
-                   (SELECT s.submitted_at FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
-                    ORDER BY s.submitted_at DESC, s.id DESC LIMIT 1) AS latestJudgeAt
+                   COALESCE(stats.judgeSubmissionCount, 0) AS judgeSubmissionCount,
+                   COALESCE(stats.acceptedSubmissionCount, 0) AS acceptedSubmissionCount,
+                   latest.verdict AS latestJudgeVerdict,
+                   latest.submitted_at AS latestJudgeAt
             FROM dsa_exercises e
-            LEFT JOIN dsa_user_exercise_attempts a ON a.exercise_id=e.id AND a.user_id=?
+            LEFT JOIN dsa_user_exercise_attempts a
+              ON a.exercise_id=e.id AND a.user_id=?
+            LEFT JOIN submission_stats stats ON stats.exercise_id=e.id
+            LEFT JOIN ranked_submissions latest
+              ON latest.exercise_id=e.id AND latest.submissionRank=1
             WHERE e.topic_id=? AND e.status='PUBLISHED'
             ORDER BY e.sort_order, e.id
-            """, user.getId(), user.getId(), user.getId(), user.getId(), user.getId(), topicId);
+            """, user.getId(), user.getId(), user.getId(), topicId);
     }
 
     public Map<String, Object> exerciseSolution(long exerciseId) {
