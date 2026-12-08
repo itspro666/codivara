@@ -107,7 +107,7 @@ class DsaServiceAccountIsolationTest {
             eq(Long.class), eq("arrays"));
         verify(jdbc).queryForList(argThat(sql -> sql.contains("WITH submission_stats AS") &&
                 sql.contains("ranked_submissions AS") && sql.contains("ROW_NUMBER() OVER") &&
-                sql.contains("a.user_id=?") && sql.contains("WHERE user_id=?") &&
+                sql.contains("a.user_id=?") && sql.contains("WHERE s.user_id=?") &&
                 sql.contains("scoped.topic_id=?") && sql.contains("WHERE e.topic_id=?") &&
                 sql.contains("latest.submissionRank=1")),
             eq(29L), eq(17L), eq(29L), eq(17L), eq(29L), eq(17L));
