@@ -131,15 +131,23 @@ public class DsaJudgeService {
             publicId, language, LANGUAGE_VERSIONS.get(language), request.sourceCode(), runnerCases,
             new DsaRunnerClient.RunnerLimits(timeLimit, memoryLimit, MAX_OUTPUT_BYTES, 10_000));
 
+        DsaRunnerClient.RunnerResponse result;
         try {
-            DsaRunnerClient.RunnerResponse result = runner.execute(runnerRequest);
-            return persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit);
+            result = runner.execute(runnerRequest);
         } catch (DsaRunnerClient.RunnerUnavailableException ex) {
             jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_UNAVAILABLE', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=?",
                 "The secure execution service is temporarily unavailable. Please try again later.", internalId);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "The secure code runner is temporarily unavailable. Your source was not retained; please retry.");
+        } catch (RuntimeException ex) {
+            // An unexpected adapter/runtime failure must not leave a reserved submission
+            // permanently RUNNING or expose internal exception details to the learner.
+            jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=?",
+                "The execution service failed unexpectedly. Please retry later.", internalId);
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner failed unexpectedly. Your submission could not be completed; please retry.");
         }
+        return persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit);
     }
 
     public Map<String, Object> submission(String publicId) {
