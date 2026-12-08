@@ -164,7 +164,12 @@ public class LearningService {
         // Select a bounded window across the full pool rather than permanently biasing
         // mixed/topic quizzes toward the first 500 database rows.
         if(candidatePage.getTotalPages()>1){
-            int randomPage=java.util.concurrent.ThreadLocalRandom.current().nextInt(candidatePage.getTotalPages());
+            // Choose a uniformly random candidate position, then load its bounded
+            // 500-row window. This weights the shorter final page by its actual
+            // population instead of giving it the same probability as a full page.
+            long randomCandidate=java.util.concurrent.ThreadLocalRandom.current()
+                    .nextLong(candidatePage.getTotalElements());
+            int randomPage=(int)(randomCandidate/500L);
             if(randomPage!=0){
                 PageRequest selectedPage=PageRequest.of(randomPage,500,Sort.by(Sort.Direction.ASC,"id"));
                 candidatePage=topic==null
