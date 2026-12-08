@@ -2,6 +2,7 @@ package com.backendatlas.question;
 
 import com.backendatlas.catalog.Topic;
 import jakarta.persistence.*;
+import org.hibernate.annotations.BatchSize;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +30,7 @@ public class Question {
     @Column(nullable = false) private boolean published = true;
     @Column(nullable = false) private LocalDateTime createdAt = LocalDateTime.now();
     @Column(nullable = false) private LocalDateTime updatedAt = LocalDateTime.now();
+    @BatchSize(size = 50)
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @OrderBy("sortOrder ASC") private List<QuestionOption> options = new ArrayList<>();
 
