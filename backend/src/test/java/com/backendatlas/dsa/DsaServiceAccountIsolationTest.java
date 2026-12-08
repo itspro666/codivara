@@ -109,7 +109,9 @@ class DsaServiceAccountIsolationTest {
                 sql.contains("ranked_submissions AS") && sql.contains("ROW_NUMBER() OVER") &&
                 sql.contains("a.user_id=?") && sql.contains("WHERE s.user_id=?") &&
                 sql.contains("scoped.topic_id=?") && sql.contains("WHERE e.topic_id=?") &&
-                sql.contains("latest.submissionRank=1")),
+                sql.contains("latest.submissionRank=1") &&
+                sql.contains("ORDER BY s.submitted_at DESC, s.id DESC") &&
+                sql.contains("SELECT s.exercise_id, s.verdict, s.submitted_at")),
             eq(29L), eq(17L), eq(29L), eq(17L), eq(29L), eq(17L));
     }
 
