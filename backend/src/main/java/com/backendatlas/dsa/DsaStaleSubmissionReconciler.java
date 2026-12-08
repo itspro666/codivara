@@ -27,7 +27,7 @@ public class DsaStaleSubmissionReconciler {
         this.jdbc = jdbc;
     }
 
-    @Scheduled(fixedDelayString = "${codivara.dsa.judge.stale-submission-sweep-ms:60000}")
+    @Scheduled(fixedDelay = 60_000L)
     public void reconcileStaleSubmissions() {
         jdbc.update(STALE_SUBMISSION_SQL);
     }
