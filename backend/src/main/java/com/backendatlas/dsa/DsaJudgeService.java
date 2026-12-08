@@ -188,7 +188,7 @@ public class DsaJudgeService {
                    total_execution_time_ms AS executionTimeMs, submitted_at AS submittedAt
             FROM dsa_code_submissions
             WHERE exercise_id=? AND user_id=?
-            ORDER BY submitted_at DESC LIMIT 20
+            ORDER BY submitted_at DESC, id DESC LIMIT 20
             """, exerciseId, user.getId());
     }
 
