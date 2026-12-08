@@ -48,7 +48,7 @@ public class LearningService {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime next = nextReview(status, nextReviewCount, now);
         QuestionProgress item=existing.orElseGet(()->new QuestionProgress(user,question,status));
-        item.update(status,next);progress.save(item);
+        item.update(status,next,now);progress.save(item);
     }
 
     @Transactional(readOnly=true)
