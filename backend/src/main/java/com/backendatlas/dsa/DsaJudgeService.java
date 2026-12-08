@@ -158,9 +158,17 @@ public class DsaJudgeService {
             return resultTransaction.execute(status ->
                 persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit));
         } catch (RuntimeException ex) {
-            // This update is deliberately outside the failed result transaction.
-            jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=? AND verdict='RUNNING'",
-                "The execution result could not be saved safely. Please retry later.", internalId);
+            // This update is deliberately outside the failed result transaction. If the
+            // database is itself unavailable, the stale-submission reconciler is the
+            // recovery path; never replace the learner-safe response with DB diagnostics.
+            try {
+                jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=? AND verdict='RUNNING'",
+                    "The execution result could not be saved safely. Please retry later.", internalId);
+            } catch (RuntimeException recoveryFailure) {
+                org.slf4j.LoggerFactory.getLogger(DsaJudgeService.class).warn(
+                    "Could not finalize failed judge result persistence for submission id {}; stale reconciliation will retry.",
+                    internalId, recoveryFailure);
+            }
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "The secure code runner result could not be saved. Please retry.");
         }
