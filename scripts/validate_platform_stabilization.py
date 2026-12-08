@@ -117,6 +117,27 @@ require("runner/Dockerfile.control", "apt-get upgrade -y --no-install-recommends
 require("runner/Dockerfile.agent", "apt-get upgrade -y --no-install-recommends", "runner execution image upgrades Debian security packages")
 require("runner/Dockerfile.agent", "rm -rf /usr/lib/node_modules/npm /usr/share/nodejs/npm /usr/bin/npm /usr/bin/npx", "runner execution image removes unused npm package manager and bundled dependencies")
 
+# Quiz candidate windows are sampled proportional to the number of eligible rows.
+for fragment, label in [
+    ("nextLong(candidatePage.getTotalElements())", "quiz candidate page is selected from a uniform candidate position"),
+    ("randomCandidate/500L", "quiz page probability is weighted by actual page population"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/LearningService.java", fragment, label)
+
+# Abandoned judge reservations are finalized after a bounded recovery window.
+for fragment, label in [
+    ("@Scheduled(fixedDelay = 60_000L)", "stale judge submission reconciliation runs periodically"),
+    ("WHERE verdict='RUNNING'", "reconciliation only targets running judge submissions"),
+    ("submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE", "reconciliation requires a ten-minute stale age"),
+    ("finished_at=CURRENT_TIMESTAMP(6)", "reconciliation stamps a terminal completion time"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaStaleSubmissionReconciler.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_dsa_submission_verdict_time", "stale judge reconciliation index is created"),
+    ("ON dsa_code_submissions (verdict, submitted_at)", "stale judge index matches reconciliation predicate"),
+]:
+    require("backend/src/main/resources/db/migration/V52__index_stale_dsa_submissions.sql", fragment, label)
+
 # Stable tie-breaker keeps due-review pages deterministic when timestamps collide.
 require("backend/src/main/java/com/backendatlas/learning/QuestionProgressRepository.java", "order by p.nextReviewAt asc, p.id asc", "due-review queries use a unique stable pagination order")
 
