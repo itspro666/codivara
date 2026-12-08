@@ -486,7 +486,14 @@ public class DsaService {
 
     private long topicId(String slug) {
         try {
-            Long id = jdbc.queryForObject("SELECT id FROM dsa_topics WHERE slug=? AND status='PUBLISHED'", Long.class, slug);
+            Long id = jdbc.queryForObject("""
+                SELECT id FROM dsa_topics
+                WHERE slug=? AND status='PUBLISHED'
+                  AND EXISTS (
+                      SELECT 1 FROM dsa_categories c
+                      WHERE c.id=dsa_topics.category_id AND c.status='PUBLISHED'
+                  )
+                """, Long.class, slug);
             if (id == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA topic was not found.");
             return id;
         } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
