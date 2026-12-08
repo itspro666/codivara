@@ -28,7 +28,7 @@ class DsaJudgeReviewGateTest {
         currentUser = mock(CurrentUserService.class);
         DsaJudgeProperties properties = new DsaJudgeProperties();
         service = new DsaJudgeService(jdbc, currentUser, properties, mock(DsaRunnerClient.class),
-            mock(DsaSubmissionReservationService.class), new ObjectMapper());
+            mock(DsaSubmissionReservationService.class), new ObjectMapper(), mock(org.springframework.transaction.PlatformTransactionManager.class));
 
         AppUser reviewer = mock(AppUser.class);
         when(reviewer.getId()).thenReturn(31L);
