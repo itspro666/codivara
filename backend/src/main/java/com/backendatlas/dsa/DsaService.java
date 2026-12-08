@@ -375,8 +375,9 @@ public class DsaService {
                                        AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
                                   THEN 1 END) AS judgeSubmissionCount,
                        COUNT(CASE WHEN verdict='ACCEPTED' THEN 1 END) AS acceptedSubmissionCount
-                FROM dsa_code_submissions
-                WHERE user_id=?
+                FROM dsa_code_submissions s
+                JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
+                WHERE s.user_id=? AND scoped.topic_id=? AND scoped.status='PUBLISHED'
                 GROUP BY exercise_id
             ),
             ranked_submissions AS (
@@ -385,9 +386,11 @@ public class DsaService {
                            PARTITION BY exercise_id
                            ORDER BY submitted_at DESC, id DESC
                        ) AS submissionRank
-                FROM dsa_code_submissions
-                WHERE user_id=? AND finished_at IS NOT NULL
-                  AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
+                FROM dsa_code_submissions s
+                JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
+                WHERE s.user_id=? AND scoped.topic_id=? AND scoped.status='PUBLISHED'
+                  AND s.finished_at IS NOT NULL
+                  AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
             )
             SELECT e.id AS exerciseId,
                    COALESCE(a.attempt_count, 0) AS attemptCount,
@@ -405,7 +408,7 @@ public class DsaService {
               ON latest.exercise_id=e.id AND latest.submissionRank=1
             WHERE e.topic_id=? AND e.status='PUBLISHED'
             ORDER BY e.sort_order, e.id
-            """, user.getId(), user.getId(), user.getId(), topicId);
+            """, user.getId(), topicId, user.getId(), topicId, user.getId(), topicId);
     }
 
     public Map<String, Object> exerciseSolution(long exerciseId) {
