@@ -62,8 +62,12 @@ public class LearningService {
     @Transactional(readOnly=true)
     public List<QuestionDto> dueForReview(){
         AppUser user=currentUser.requireUser();
-        return progress.findDuePublicProgress(user.getId(),LocalDateTime.now())
-                .stream().map(p->QuestionMapper.toDto(p.getQuestion(),bookmarks.existsByUser_IdAndQuestion_Id(user.getId(),p.getQuestion().getId()),p.getStatus())).toList();
+        List<QuestionProgress> due=progress.findDuePublicProgress(user.getId(),LocalDateTime.now());
+        List<Long> questionIds=due.stream().map(item->item.getQuestion().getId()).distinct().toList();
+        Set<Long> bookmarkedIds=questionIds.isEmpty()?Set.of():
+                new HashSet<>(bookmarks.findQuestionIdsByUserIdAndQuestionIds(user.getId(),questionIds));
+        return due.stream().map(item->QuestionMapper.toDto(item.getQuestion(),
+                bookmarkedIds.contains(item.getQuestion().getId()),item.getStatus())).toList();
     }
 
     @Transactional(readOnly=true)
