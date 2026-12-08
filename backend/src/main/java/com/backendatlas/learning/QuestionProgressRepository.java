@@ -1,6 +1,7 @@
 package com.backendatlas.learning;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -27,6 +28,7 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
     List<TopicProgressStats> summarizeTopicProgress(@Param("userId") Long userId,
                                                     @Param("now") LocalDateTime now);
 
+    @EntityGraph(attributePaths = {"question.topic.technology.language"})
     @Query("""
         select p from QuestionProgress p
         join p.question q join q.topic t join t.technology tech join tech.language lang
@@ -37,6 +39,7 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
         """)
     List<QuestionProgress> findDuePublicProgress(@Param("userId") Long userId, @Param("now") LocalDateTime now);
 
+    @EntityGraph(attributePaths = {"question.topic.technology.language"})
     @Query("""
         select p from QuestionProgress p
         join p.question q join q.topic t join t.technology tech join tech.language lang
