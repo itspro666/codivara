@@ -370,7 +370,7 @@ public class DsaService {
         long topicId = topicId(topicSlug);
         return jdbc.queryForList("""
             WITH submission_stats AS (
-                SELECT exercise_id,
+                SELECT s.exercise_id,
                        COUNT(CASE WHEN finished_at IS NOT NULL
                                        AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
                                   THEN 1 END) AS judgeSubmissionCount,
@@ -378,13 +378,13 @@ public class DsaService {
                 FROM dsa_code_submissions s
                 JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
                 WHERE s.user_id=? AND scoped.topic_id=? AND scoped.status='PUBLISHED'
-                GROUP BY exercise_id
+                GROUP BY s.exercise_id
             ),
             ranked_submissions AS (
-                SELECT exercise_id, verdict, submitted_at,
+                SELECT s.exercise_id, s.verdict, s.submitted_at,
                        ROW_NUMBER() OVER (
                            PARTITION BY exercise_id
-                           ORDER BY submitted_at DESC, id DESC
+                           ORDER BY s.submitted_at DESC, s.id DESC
                        ) AS submissionRank
                 FROM dsa_code_submissions s
                 JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
