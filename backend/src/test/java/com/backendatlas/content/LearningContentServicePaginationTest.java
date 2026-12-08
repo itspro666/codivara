@@ -18,7 +18,7 @@ class LearningContentServicePaginationTest {
     @Test
     void referencesPageUsesBoundedDatabaseLimitAndReturnsPageMetadata() {
         when(jdbc.queryForObject(anyString(), eq(Long.class), any(Object[].class))).thenReturn(41L);
-        when(jdbc.queryForList(anyString(), any(Object[].class))).thenReturn(List.of());
+        when(jdbc.queryForList(anyString(), any(Object[].class))).thenReturn(List.of(java.util.Map.of("id", 1L)));
 
         var result = service.referencesPage("java", "collections", "map", 2, 20);
 
