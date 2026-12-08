@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -30,7 +31,7 @@ class DsaJudgeServicePrivacyTest {
         properties = new DsaJudgeProperties();
         runner = mock(DsaRunnerClient.class);
         reservation = mock(DsaSubmissionReservationService.class);
-        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper());
+        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper(), mock(PlatformTransactionManager.class));
         when(jdbc.queryForList(contains("SELECT id,slug,title FROM dsa_exercises"), anyLong()))
             .thenReturn(List.of(Map.of("id", 17L, "slug", "arrays-1", "title", "Array example")));
     }
