@@ -42,6 +42,7 @@ if service.exists():
     require("Recommendations are scoped to the authenticated account", "currentUser.requireUser().getId()" in src)
     require("Recommendation result limit is clamped", "Math.max(1, Math.min(requestedLimit, 12))" in src)
     require("Only active technologies and topics are included", "topics.findAllPublic()" in src and topic_repo.exists() and "t.active = true and tech.active = true and lang.active = true" in topic_repo.read_text(encoding="utf-8"))
+    require("Topic technology is fetched with the catalogue query to avoid per-topic lazy-load queries", "@EntityGraph(attributePaths = \"technology\")" in topic_repo.read_text(encoding="utf-8"))
     require("Progress aggregation is bounded to published questions and the authenticated account", "summarizeTopicProgress(userId, now)" in src)
     require("Per-topic quiz performance is included", "summarizeTopicPerformance(userId)" in src)
     require("Recommendation ordering is deterministic", "Comparator.comparingInt" in src and "thenComparing" in src)
