@@ -19,6 +19,8 @@ public class DsaStaleSubmissionReconciler {
         WHERE verdict='RUNNING'
           AND finished_at IS NULL
           AND submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE
+        ORDER BY submitted_at, id
+        LIMIT 500
         """;
 
     private final JdbcTemplate jdbc;
