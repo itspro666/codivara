@@ -27,7 +27,7 @@ class DsaJudgeBulkImportServiceTest {
         jdbc = mock(JdbcTemplate.class);
         currentUser = mock(CurrentUserService.class);
         service = new DsaJudgeService(jdbc, currentUser, new DsaJudgeProperties(),
-            mock(DsaRunnerClient.class), mock(DsaSubmissionReservationService.class), new ObjectMapper());
+            mock(DsaRunnerClient.class), mock(DsaSubmissionReservationService.class), new ObjectMapper(), mock(org.springframework.transaction.PlatformTransactionManager.class));
         doReturn(List.of(17L)).when(jdbc).query(contains("SELECT id FROM dsa_exercises WHERE id=? FOR UPDATE"),
             any(RowMapper.class), eq(17L));
         when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercise_test_cases"),
