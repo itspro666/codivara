@@ -20,6 +20,8 @@ class DsaStaleSubmissionReconcilerTest {
                 && sql.contains("finished_at=CURRENT_TIMESTAMP(6)")
                 && sql.contains("WHERE verdict='RUNNING'")
                 && sql.contains("finished_at IS NULL")
-                && sql.contains("submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE")));
+                && sql.contains("submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE")
+                && sql.contains("ORDER BY submitted_at, id")
+                && sql.contains("LIMIT 500")));
     }
 }
