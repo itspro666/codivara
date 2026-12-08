@@ -138,6 +138,38 @@ for fragment, label in [
 ]:
     require("backend/src/main/resources/db/migration/V52__index_stale_dsa_submissions.sql", fragment, label)
 
+# Quiz session retention is bounded, indexed and preserves attempt history.
+for fragment, label in [
+    ("@Scheduled(fixedDelay = 300_000L)", "quiz session retention runs periodically"),
+    ("submitted_at IS NOT NULL", "submitted quiz sessions use their own retention predicate"),
+    ("submitted_at IS NULL", "abandoned quiz sessions use their own retention predicate"),
+    ("LIMIT 500", "quiz session cleanup is bounded per statement"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/ExpiredQuizSessionReconciler.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_quiz_session_submitted_retention", "submitted quiz retention index is created"),
+    ("ON quiz_sessions (submitted_at, id)", "submitted retention index matches cleanup ordering"),
+    ("CREATE INDEX idx_quiz_session_expiry_retention", "abandoned quiz retention index is created"),
+    ("ON quiz_sessions (expires_at, id)", "abandoned retention index matches cleanup ordering"),
+]:
+    require("backend/src/main/resources/db/migration/V53__index_quiz_session_retention.sql", fragment, label)
+
+# Review scheduling and last-reviewed metadata share one authoritative timestamp.
+require("backend/src/main/java/com/backendatlas/learning/LearningService.java", "item.update(status,next,now)", "review state uses the same timestamp as next-review calculation")
+for fragment, label in [
+    ("this.lastReviewedAt=Objects.requireNonNull(reviewedAt, \"reviewedAt\")", "progress stores the supplied authoritative review timestamp"),
+    ("this.nextReviewAt=Objects.requireNonNull(nextReviewAt, \"nextReviewAt\")", "progress requires a scheduled next-review timestamp"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/QuestionProgress.java", fragment, label)
+
+# Judge testcase rows and terminal submission verdict are persisted atomically.
+for fragment, label in [
+    ("new TransactionTemplate(transactionManager)", "judge result persistence has an explicit transaction boundary"),
+    ("resultTransaction.execute(status ->", "judge result writes execute in one transaction"),
+    ("WHERE id=? AND verdict='RUNNING'", "post-rollback failure marking only changes running reservations"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaJudgeService.java", fragment, label)
+
 # Stable tie-breaker keeps due-review pages deterministic when timestamps collide.
 require("backend/src/main/java/com/backendatlas/learning/QuestionProgressRepository.java", "order by p.nextReviewAt asc, p.id asc", "due-review queries use a unique stable pagination order")
 
