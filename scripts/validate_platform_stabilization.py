@@ -130,6 +130,8 @@ for fragment, label in [
     ("WHERE verdict='RUNNING'", "reconciliation only targets running judge submissions"),
     ("submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE", "reconciliation requires a ten-minute stale age"),
     ("finished_at=CURRENT_TIMESTAMP(6)", "reconciliation stamps a terminal completion time"),
+    ("ORDER BY submitted_at, id", "stale reconciliation processes oldest reservations first"),
+    ("LIMIT 500", "stale reconciliation uses bounded batches"),
 ]:
     require("backend/src/main/java/com/backendatlas/dsa/DsaStaleSubmissionReconciler.java", fragment, label)
 for fragment, label in [
