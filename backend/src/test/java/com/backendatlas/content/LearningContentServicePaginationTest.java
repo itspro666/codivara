@@ -52,4 +52,38 @@ class LearningContentServicePaginationTest {
                 () -> service.referencesPage(null, null, longTerm, 0, 20));
         verifyNoInteractions(jdbc);
     }
+
+    @Test
+    void paginatedReferenceQueriesRequireTopicToBelongToSelectedLanguage() {
+        when(jdbc.queryForObject(anyString(), eq(Long.class), any(Object[].class))).thenReturn(0L);
+        when(jdbc.queryForList(anyString(), any(Object[].class))).thenReturn(List.of());
+
+        service.referencesPage(null, null, null, 0, 20);
+
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("t.language_id=r.language_id")),
+                eq(Long.class), any(Object[].class));
+    }
+
+    @Test
+    void paginatedTutorialQueriesRequireTopicToBelongToSelectedLanguage() {
+        when(jdbc.queryForObject(anyString(), eq(Long.class), any(Object[].class))).thenReturn(0L);
+        when(jdbc.queryForList(anyString(), any(Object[].class))).thenReturn(List.of());
+
+        service.tutorialsPage(null, null, null, null, 0, 20);
+
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("t.language_id=u.language_id")),
+                eq(Long.class), any(Object[].class));
+    }
+
+    @Test
+    void paginatedInterviewQueriesRequireTopicToBelongToSelectedLanguage() {
+        when(jdbc.queryForObject(anyString(), eq(Long.class), any(Object[].class))).thenReturn(0L);
+        when(jdbc.queryForList(anyString(), any(Object[].class))).thenReturn(List.of());
+
+        service.interviewsPage(null, null, null, null, 0, 20);
+
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("t.language_id=i.language_id")),
+                eq(Long.class), any(Object[].class));
+    }
+
 }
