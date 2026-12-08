@@ -115,6 +115,7 @@ for filename in ("backend/.dockerignore", "frontend/.dockerignore"):
 require("backend/Dockerfile", "RUN apk upgrade --no-cache", "backend runtime image upgrades Alpine security packages")
 require("runner/Dockerfile.control", "apt-get upgrade -y --no-install-recommends", "runner control image upgrades Debian security packages")
 require("runner/Dockerfile.agent", "apt-get upgrade -y --no-install-recommends", "runner execution image upgrades Debian security packages")
+require("runner/Dockerfile.agent", "rm -rf /usr/lib/node_modules/npm /usr/share/nodejs/npm /usr/bin/npm /usr/bin/npx", "runner execution image removes unused npm package manager and bundled dependencies")
 
 # Four independent CI jobs and high-value integration assertions.
 workflow = ".github/workflows/ci.yml"
