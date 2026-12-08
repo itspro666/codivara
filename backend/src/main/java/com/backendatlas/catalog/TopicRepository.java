@@ -1,6 +1,7 @@
 package com.backendatlas.catalog;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
@@ -16,6 +17,7 @@ public interface TopicRepository extends JpaRepository<Topic, Long> {
         """)
     java.util.Optional<Topic> findPublicById(@Param("topicId") Long topicId);
 
+    @EntityGraph(attributePaths = "technology")
     @Query("""
         select t from Topic t
         join t.technology tech join tech.language lang
