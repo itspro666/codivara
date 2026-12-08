@@ -33,7 +33,7 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
         where p.user.id = :userId and q.published = true
           and t.active = true and tech.active = true and lang.active = true
           and p.nextReviewAt <= :now
-        order by p.nextReviewAt asc
+        order by p.nextReviewAt asc, p.id asc
         """)
     List<QuestionProgress> findDuePublicProgress(@Param("userId") Long userId, @Param("now") LocalDateTime now);
 
@@ -44,7 +44,7 @@ public interface QuestionProgressRepository extends JpaRepository<QuestionProgre
           and t.active = true and tech.active = true and lang.active = true
           and p.nextReviewAt <= :now
           and (:topicId is null or t.id = :topicId)
-        order by p.nextReviewAt asc
+        order by p.nextReviewAt asc, p.id asc
         """)
     org.springframework.data.domain.Page<QuestionProgress> findDuePublicProgressPage(
             @Param("userId") Long userId, @Param("now") LocalDateTime now,
