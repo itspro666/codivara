@@ -117,6 +117,9 @@ require("runner/Dockerfile.control", "apt-get upgrade -y --no-install-recommends
 require("runner/Dockerfile.agent", "apt-get upgrade -y --no-install-recommends", "runner execution image upgrades Debian security packages")
 require("runner/Dockerfile.agent", "rm -rf /usr/lib/node_modules/npm /usr/share/nodejs/npm /usr/bin/npm /usr/bin/npx", "runner execution image removes unused npm package manager and bundled dependencies")
 
+# Stable tie-breaker keeps due-review pages deterministic when timestamps collide.
+require("backend/src/main/java/com/backendatlas/learning/QuestionProgressRepository.java", "order by p.nextReviewAt asc, p.id asc", "due-review queries use a unique stable pagination order")
+
 # Four independent CI jobs and high-value integration assertions.
 workflow = ".github/workflows/ci.yml"
 for fragment, label in [
