@@ -555,7 +555,7 @@ def dsa_learning_and_progress() -> None:
     if any(item.get("topicSlug") == "arrays" for item in other_progress):
         raise AssertionError("DSA progress leaked across user accounts")
     status, other_attempts, _ = request("GET", "/api/dsa/topics/arrays/exercise-attempts", token=other_user["accessToken"])
-    expect(status, 200, "second user's DSA exercise-attempt endpoint")
+    expect(status, 200, "second user's DSA exercise-attempt endpoint", other_attempts)
     other_users_exercise = next(
         (row for row in other_attempts if int(row.get("exerciseId", -1)) == int(exercise_id)), None
     )
