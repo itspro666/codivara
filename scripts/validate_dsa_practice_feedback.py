@@ -37,7 +37,7 @@ checks = [
     ("existing DSA topic route preserved", 'path="dsa/:slug"' in APP),
     ("validator runs in CI", "validate_dsa_practice_feedback.py" in CI),
     ("judge feedback is included in existing exercise history API", "judgeSubmissionCount" in SERVICE and "latestJudgeVerdict" in SERVICE),
-    ("judge history query is account-scoped", SERVICE.count("s.user_id=? AND s.exercise_id=e.id") >= 4),
+    ("judge history aggregation is account-scoped", SERVICE.count("WHERE user_id=?") >= 2 and "a.user_id=?" in SERVICE and "ROW_NUMBER() OVER" in SERVICE),
     ("topic aggregate counts accepted exercises separately", "acceptedSubmissionCount" in SERVICE and "judgeSummary.accepted" in PAGE),
     ("infrastructure runner failures are excluded from learning counts", SERVICE.count("NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')") >= 2),
     ("latest completed judge verdict timestamp is available", "latestJudgeAt" in SERVICE and "latestJudgeVerdict" in SERVICE),
