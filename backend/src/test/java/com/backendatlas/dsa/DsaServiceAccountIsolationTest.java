@@ -102,6 +102,9 @@ class DsaServiceAccountIsolationTest {
         List<Map<String, Object>> response = service.exerciseAttempts("arrays");
 
         assertTrue(response.isEmpty());
+        verify(jdbc).queryForObject(argThat(sql -> sql.contains("EXISTS") &&
+                sql.contains("FROM dsa_categories c") && sql.contains("c.status='PUBLISHED'")),
+            eq(Long.class), eq("arrays"));
         verify(jdbc).queryForList(argThat(sql -> sql.contains("WITH submission_stats AS") &&
                 sql.contains("ranked_submissions AS") && sql.contains("ROW_NUMBER() OVER") &&
                 sql.contains("a.user_id=?") && sql.contains("WHERE user_id=?") &&
