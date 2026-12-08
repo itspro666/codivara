@@ -15,7 +15,7 @@ class DsaStaleSubmissionReconcilerTest {
 
         reconciler.reconcileStaleSubmissions();
 
-        verify(jdbc).update(argThat(sql ->
+        verify(jdbc).update(org.mockito.ArgumentMatchers.<String>argThat(sql ->
             sql.contains("SET verdict='RUNNER_ERROR'")
                 && sql.contains("finished_at=CURRENT_TIMESTAMP(6)")
                 && sql.contains("WHERE verdict='RUNNING'")
