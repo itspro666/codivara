@@ -53,7 +53,7 @@ public class LearningContentService {
             SELECT r.id,r.title,r.slug,r.summary,r.language_version AS languageVersion,
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
             FROM language_reference_articles r JOIN languages l ON l.id=r.language_id
-            JOIN language_topics t ON t.id=r.topic_id
+            JOIN language_topics t ON t.id=r.topic_id AND t.language_id=r.language_id
             WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
@@ -76,7 +76,7 @@ public class LearningContentService {
                    l.name AS languageName,l.slug AS languageSlug,
                    t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM language_reference_articles r JOIN languages l ON l.id=r.language_id
-            JOIN language_topics t ON t.id=r.topic_id
+            JOIN language_topics t ON t.id=r.topic_id AND t.language_id=r.language_id
             WHERE r.id=? AND r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
             """, id);
         result.put("relatedContent", relatedContent("REFERENCE", id));
@@ -89,7 +89,7 @@ public class LearningContentService {
             SELECT u.id,u.title,u.slug,u.summary,u.difficulty,u.estimated_minutes AS estimatedMinutes,
                    l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug
             FROM tutorials u JOIN languages l ON l.id=u.language_id
-            LEFT JOIN language_topics t ON t.id=u.topic_id
+            LEFT JOIN language_topics t ON t.id=u.topic_id AND t.language_id=u.language_id AND t.language_id=u.language_id
             WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
@@ -110,7 +110,7 @@ public class LearningContentService {
                    (SELECT s.source_version FROM learning_content_sources s WHERE s.content_type='TUTORIAL' AND s.content_id=u.id AND s.source_review_status='VERIFIED' ORDER BY s.id DESC LIMIT 1) AS sourceVersion,
                    l.name AS languageName,l.slug AS languageSlug,t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM tutorials u JOIN languages l ON l.id=u.language_id
-            LEFT JOIN language_topics t ON t.id=u.topic_id
+            LEFT JOIN language_topics t ON t.id=u.topic_id AND t.language_id=u.language_id AND t.language_id=u.language_id
             WHERE u.id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """, id);
         result.put("relatedContent", relatedContent("TUTORIAL", id));
@@ -124,7 +124,7 @@ public class LearningContentService {
                    i.experience_level AS experienceLevel,l.name AS languageName,l.slug AS languageSlug,
                    t.title AS topicTitle,t.slug AS topicSlug
             FROM interview_questions i JOIN languages l ON l.id=i.language_id
-            LEFT JOIN language_topics t ON t.id=i.topic_id
+            LEFT JOIN language_topics t ON t.id=i.topic_id AND t.language_id=i.language_id AND t.language_id=i.language_id
             WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """ + (language==null||language.isBlank()?"":" AND l.slug=?") +
             (topic==null||topic.isBlank()?"":" AND t.slug=?") +
@@ -147,7 +147,7 @@ public class LearningContentService {
                    l.name AS languageName,l.slug AS languageSlug,
                    t.id AS topicId,t.title AS topicTitle,t.slug AS topicSlug
             FROM interview_questions i JOIN languages l ON l.id=i.language_id
-            LEFT JOIN language_topics t ON t.id=i.topic_id
+            LEFT JOIN language_topics t ON t.id=i.topic_id AND t.language_id=i.language_id AND t.language_id=i.language_id
             WHERE i.id=? AND i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
             """, id);
         result.put("relatedContent", relatedContent("INTERVIEW", id));
@@ -159,25 +159,25 @@ public class LearningContentService {
             case "REFERENCE" -> """
                 SELECT 'TUTORIAL' AS contentType,u.id,u.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN tutorials u ON x.target_type='TUTORIAL' AND x.target_id=u.id
-                JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id
+                JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id AND t.language_id=u.language_id AND t.language_id=u.language_id
                 WHERE x.source_type='REFERENCE' AND x.source_id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 ORDER BY u.title
                 """;
             case "TUTORIAL" -> """
                 SELECT 'REFERENCE' AS contentType,r.id,r.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN language_reference_articles r ON x.source_type='REFERENCE' AND x.source_id=r.id
-                JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id
+                JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id AND t.language_id=r.language_id
                 WHERE x.target_type='TUTORIAL' AND x.target_id=? AND r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED'
                 UNION ALL
                 SELECT 'INTERVIEW' AS contentType,q.id,q.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN interview_questions q ON x.target_type='INTERVIEW_QUESTION' AND x.target_id=q.id
-                JOIN languages l ON l.id=q.language_id LEFT JOIN language_topics t ON t.id=q.topic_id
+                JOIN languages l ON l.id=q.language_id LEFT JOIN language_topics t ON t.id=q.topic_id AND t.language_id=q.language_id
                 WHERE x.source_type='TUTORIAL' AND x.source_id=? AND q.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 """;
             case "INTERVIEW" -> """
                 SELECT 'TUTORIAL' AS contentType,u.id,u.title,l.slug AS languageSlug,t.slug AS topicSlug
                 FROM learning_content_links x JOIN tutorials u ON x.source_type='TUTORIAL' AND x.source_id=u.id
-                JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id
+                JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id AND t.language_id=u.language_id AND t.language_id=u.language_id
                 WHERE x.target_type='INTERVIEW_QUESTION' AND x.target_id=? AND u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED')
                 ORDER BY u.title
                 """;
@@ -189,19 +189,19 @@ public class LearningContentService {
 
     public Map<String,Object> referencesPage(String language, String topic, String q, int page, int size) {
         String term=q==null?"":q.trim(); validateSearchTerm(term);
-        String where = " FROM language_reference_articles r JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED' AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR r.title LIKE CONCAT('%',?,'%') OR r.summary LIKE CONCAT('%',?,'%'))";
+        String where = " FROM language_reference_articles r JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id AND t.language_id=r.language_id WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED' AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR r.title LIKE CONCAT('%',?,'%') OR r.summary LIKE CONCAT('%',?,'%'))";
         Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),term,term,term};
         return pageResult("SELECT r.id,r.title,r.slug,r.summary,r.language_version AS languageVersion,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,t.sort_order,r.title","SELECT COUNT(*)"+where,args,page,size);
     }
     public Map<String,Object> tutorialsPage(String language, String topic, String q, String difficulty, int page, int size) {
         String term=q==null?"":q.trim(), level=difficulty==null?"":difficulty.trim().toUpperCase(); validateSearchTerm(term);
-        String where = " FROM tutorials u JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR u.difficulty=?) AND (?='' OR u.title LIKE CONCAT('%',?,'%') OR u.summary LIKE CONCAT('%',?,'%'))";
+        String where = " FROM tutorials u JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id AND t.language_id=u.language_id AND t.language_id=u.language_id WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR u.difficulty=?) AND (?='' OR u.title LIKE CONCAT('%',?,'%') OR u.summary LIKE CONCAT('%',?,'%'))";
         Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),level,level,term,term,term};
         return pageResult("SELECT u.id,u.title,u.slug,u.summary,u.difficulty,u.estimated_minutes AS estimatedMinutes,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,u.difficulty,u.title","SELECT COUNT(*)"+where,args,page,size);
     }
     public Map<String,Object> interviewsPage(String language, String topic, String difficulty, String q, int page, int size) {
         String term=q==null?"":q.trim(), level=difficulty==null?"":difficulty.trim().toUpperCase(); validateSearchTerm(term);
-        String where = " FROM interview_questions i JOIN languages l ON l.id=i.language_id LEFT JOIN language_topics t ON t.id=i.topic_id WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR i.difficulty=?) AND (?='' OR i.title LIKE CONCAT('%',?,'%') OR i.question_text LIKE CONCAT('%',?,'%'))";
+        String where = " FROM interview_questions i JOIN languages l ON l.id=i.language_id LEFT JOIN language_topics t ON t.id=i.topic_id AND t.language_id=i.language_id AND t.language_id=i.language_id WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR i.difficulty=?) AND (?='' OR i.title LIKE CONCAT('%',?,'%') OR i.question_text LIKE CONCAT('%',?,'%'))";
         Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),level,level,term,term,term};
         return pageResult("SELECT i.id,i.title,i.slug,i.question_text AS questionText,i.difficulty,i.experience_level AS experienceLevel,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,i.difficulty,i.title","SELECT COUNT(*)"+where,args,page,size);
     }
