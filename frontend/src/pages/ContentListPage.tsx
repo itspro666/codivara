@@ -7,7 +7,7 @@ type Item={id:number;title:string;slug:string;summary?:string;difficulty?:string
 type ContentPage={content:Item[];page:number;size:number;totalElements:number;totalPages:number;first:boolean;last:boolean}
 export default function ContentListPage({kind}:{kind:'reference'|'tutorials'|'interviews'}){
  const location=useLocation();const params=new URLSearchParams(location.search);const [items,setItems]=useState<Item[]>([]);const [page,setPage]=useState(0);const [totalPages,setTotalPages]=useState(0);const [totalElements,setTotalElements]=useState(0);const [q,setQ]=useState('');const [language,setLanguage]=useState(params.get('language')||'');const [difficulty,setDifficulty]=useState('');const [error,setError]=useState('');const [loading,setLoading]=useState(true)
- useEffect(()=>{setLanguage(params.get('language')||'')},[location.search])
+ useEffect(()=>{setLanguage(params.get('language')||'');setPage(0)},[location.search])
  const titles={reference:'Programming language reference',tutorials:'Practical tutorials',interviews:'Interview preparation'}
  const desc={reference:'Deep explanations of language semantics, syntax, runtime behavior and engineering trade-offs.',tutorials:'Guided, hands-on lessons with prerequisites, worked examples and practical exercises.',interviews:'Important topic-wise questions with detailed answers, code examples and follow-up questions.'}
  const endpoint=kind==='reference'?'reference':kind
