@@ -35,7 +35,11 @@ class DsaJudgeSubmissionPrivacyTest {
         runner = mock(DsaRunnerClient.class);
         when(runner.isReady()).thenReturn(true);
         reservation = mock(DsaSubmissionReservationService.class);
-        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper(), mock(org.springframework.transaction.PlatformTransactionManager.class));
+        org.springframework.transaction.PlatformTransactionManager transactionManager =
+            mock(org.springframework.transaction.PlatformTransactionManager.class);
+        when(transactionManager.getTransaction(any())).thenReturn(mock(org.springframework.transaction.TransactionStatus.class));
+        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation,
+            new ObjectMapper(), transactionManager);
 
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
