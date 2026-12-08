@@ -186,6 +186,34 @@ public class LearningContentService {
         return type.equals("TUTORIAL") ? jdbc.queryForList(sql,id,id) : jdbc.queryForList(sql,id);
     }
 
+
+    public Map<String,Object> referencesPage(String language, String topic, String q, int page, int size) {
+        String term=q==null?"":q.trim(); validateSearchTerm(term);
+        String where = " FROM language_reference_articles r JOIN languages l ON l.id=r.language_id JOIN language_topics t ON t.id=r.topic_id WHERE r.status='PUBLISHED' AND l.active=TRUE AND t.status='PUBLISHED' AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR r.title LIKE CONCAT('%',?,'%') OR r.summary LIKE CONCAT('%',?,'%'))";
+        Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),term,term,term};
+        return pageResult("SELECT r.id,r.title,r.slug,r.summary,r.language_version AS languageVersion,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,t.sort_order,r.title","SELECT COUNT(*)"+where,args,page,size);
+    }
+    public Map<String,Object> tutorialsPage(String language, String topic, String q, String difficulty, int page, int size) {
+        String term=q==null?"":q.trim(), level=difficulty==null?"":difficulty.trim().toUpperCase(); validateSearchTerm(term);
+        String where = " FROM tutorials u JOIN languages l ON l.id=u.language_id LEFT JOIN language_topics t ON t.id=u.topic_id WHERE u.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR u.difficulty=?) AND (?='' OR u.title LIKE CONCAT('%',?,'%') OR u.summary LIKE CONCAT('%',?,'%'))";
+        Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),level,level,term,term,term};
+        return pageResult("SELECT u.id,u.title,u.slug,u.summary,u.difficulty,u.estimated_minutes AS estimatedMinutes,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,u.difficulty,u.title","SELECT COUNT(*)"+where,args,page,size);
+    }
+    public Map<String,Object> interviewsPage(String language, String topic, String difficulty, String q, int page, int size) {
+        String term=q==null?"":q.trim(), level=difficulty==null?"":difficulty.trim().toUpperCase(); validateSearchTerm(term);
+        String where = " FROM interview_questions i JOIN languages l ON l.id=i.language_id LEFT JOIN language_topics t ON t.id=i.topic_id WHERE i.status='PUBLISHED' AND l.active=TRUE AND (t.id IS NULL OR t.status='PUBLISHED') AND (? IS NULL OR l.slug=?) AND (? IS NULL OR t.slug=?) AND (?='' OR i.difficulty=?) AND (?='' OR i.title LIKE CONCAT('%',?,'%') OR i.question_text LIKE CONCAT('%',?,'%'))";
+        Object[] args={blankToNull(language),blankToNull(language),blankToNull(topic),blankToNull(topic),level,level,term,term,term};
+        return pageResult("SELECT i.id,i.title,i.slug,i.question_text AS questionText,i.difficulty,i.experience_level AS experienceLevel,l.name AS languageName,l.slug AS languageSlug,t.title AS topicTitle,t.slug AS topicSlug"+where+" ORDER BY l.name,i.difficulty,i.title","SELECT COUNT(*)"+where,args,page,size);
+    }
+    private Map<String,Object> pageResult(String dataSql,String countSql,Object[] args,int page,int size) {
+        if(page<0||size<1||size>100) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Page must be non-negative and size must be between 1 and 100.");
+        long total=jdbc.queryForObject(countSql,Long.class,args); long offset=(long)page*size;
+        List<Map<String,Object>> content=offset>Integer.MAX_VALUE?List.of():jdbc.queryForList(dataSql+" LIMIT ? OFFSET ?",append(args,size,(int)offset));
+        Map<String,Object> result=new java.util.LinkedHashMap<>(); result.put("content",content); result.put("page",page); result.put("size",size); result.put("totalElements",total); result.put("totalPages",(int)Math.ceil((double)total/size)); result.put("first",page==0); result.put("last",offset+content.size()>=total); return result;
+    }
+    private Object[] append(Object[] args,Object... extra) { Object[] combined=java.util.Arrays.copyOf(args,args.length+extra.length); System.arraycopy(extra,0,combined,args.length,extra.length); return combined; }
+    private String blankToNull(String value) { return value==null||value.isBlank()?null:value.trim(); }
+
     private void validateSearchTerm(String term) {
         if (term.length() > 120) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
