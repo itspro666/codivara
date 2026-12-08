@@ -102,6 +102,22 @@ class DsaJudgeSubmissionPrivacyTest {
     }
 
     @Test
+    void unexpectedRunnerFailureFinalizesReservedSubmissionWithoutLeakingDetails() {
+        when(reservation.reserve(eq(29L), eq(17L), anyString(), eq("python"), anyString()))
+            .thenReturn(new DsaSubmissionReservationService.Reservation(103L,
+                Map.of("timeLimitMs", 1000, "memoryLimitMb", 64), List.of()));
+        when(runner.execute(any())).thenThrow(new IllegalStateException("PRIVATE_RUNNER_TOKEN_OR_HOST"));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+            () -> service.submit(17L, new SubmitRequest("python", "print(42)")));
+
+        assertEquals(503, exception.getStatusCode().value());
+        assertFalse(exception.getReason().contains("PRIVATE_RUNNER_TOKEN_OR_HOST"));
+        verify(jdbc).update(contains("SET verdict='RUNNER_ERROR', compiler_message=?"),
+            eq("The execution service failed unexpectedly. Please retry later."), eq(103L));
+    }
+
+    @Test
     void rejectsNulSourceBeforeReservingOrCallingExternalRunner() {
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
             () -> service.submit(17L, new SubmitRequest("python", "print('safe')\u0000print('bad')")));
