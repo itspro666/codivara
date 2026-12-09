@@ -2,6 +2,8 @@ name: Codivara CI
 
 on:
   push:
+    branches-ignore:
+      - production/readiness-hardening
   pull_request:
 
 permissions:

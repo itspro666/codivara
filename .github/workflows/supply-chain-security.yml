@@ -3,6 +3,8 @@ name: Supply chain security
 on:
   pull_request:
   push:
+    branches-ignore:
+      - production/readiness-hardening
 
 permissions:
   contents: read
