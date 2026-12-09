@@ -45,6 +45,20 @@ axe-core scans the login, registration, authenticated dashboard and DSA catalogu
 
 ## 3. Production deployment and TLS acceptance
 
+### Frontend dependency reproducibility — OPEN
+
+The current release branch has no `frontend/package-lock.json` (and no `npm-shrinkwrap.json`). Both `frontend/Dockerfile` and the frontend CI job currently run `npm install`, so exact direct dependency versions are declared in `package.json`, but the complete transitive dependency graph is not committed or reproducibly fixed. A successful build or dependency audit does not close this gap.
+
+Before release:
+- Generate the lockfile from the reviewed `frontend/package.json` using the supported Node/npm toolchain and a clean dependency install; do not hand-author or infer transitive versions.
+- Review the complete lockfile diff and confirm it corresponds to the exact package manifest and override policy.
+- Change the Docker build to copy both package manifests before dependency installation and use `npm ci`.
+- Change the frontend CI install step to `npm ci`, then retain the dependency audit, tests, typecheck and production build.
+- Verify a clean Docker build and CI install use the same lockfile without modifying it.
+
+Until these steps are completed, frontend dependency installation remains non-reproducible and this release gate stays OPEN. Do not claim deterministic frontend builds based only on exact direct dependency pins.
+
+
 Production has not been deployed. Use a separately provisioned staging/production host and operator-controlled DNS, TLS certificates, firewall and secret manager.
 
 Required evidence:
@@ -139,6 +153,7 @@ Before enabling these checks, verify their exact names in the branch-protection 
 |---|---|---|
 | Hosted CI baseline (run #56) | PASS | Five successful jobs on baseline commit |
 | Browser E2E and automated WCAG scan | ADDED; hosted result pending | Successful V93 workflow and reviewed reports/traces |
+| Frontend dependency reproducibility | OPEN — no committed npm lockfile | Reviewed package-lock.json; Docker and CI use npm ci |
 | Manual accessibility review | OPEN | Keyboard, screen-reader, zoom/reflow and visual review record |
 | Production Compose deployment | OPEN | Deployment record, health, migration and image-digest evidence |
 | Public TLS and network boundary | OPEN | External TLS, redirect, header and port-scan evidence |

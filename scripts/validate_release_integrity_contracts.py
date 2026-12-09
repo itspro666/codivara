@@ -37,6 +37,19 @@ def main() -> None:
         check(not unpinned, f"{path.name}: every GitHub Action uses a full 40-character commit SHA")
     check(bool(action_refs), "workflow action references were discovered")
 
+    frontend_package = ROOT / "frontend/package.json"
+    frontend_lock = ROOT / "frontend/package-lock.json"
+    frontend_docker = (ROOT / "frontend/Dockerfile").read_text(encoding="utf-8")
+    release_plan = (ROOT / "docs/RELEASE_ACCEPTANCE_PLAN_V93.md").read_text(encoding="utf-8")
+    if frontend_lock.is_file():
+        check("npm ci" in ci and "npm ci" in frontend_docker,
+              "committed frontend lockfile is consumed by both CI and Docker with npm ci")
+    else:
+        check("Frontend dependency reproducibility — OPEN" in release_plan
+              and "no committed npm lockfile" in release_plan.lower()
+              and "npm install --no-audit --no-fund" in ci
+              and "npm install --no-audit --no-fund" in frontend_docker,
+              "missing frontend lockfile is explicitly recorded as an open release blocker; no fake lockfile is accepted")
     check("npm audit --audit-level=high" in ci,
           "resolved frontend dependency graph is audited at HIGH severity or above")
     frontend_docker = (ROOT / "frontend/Dockerfile").read_text(encoding="utf-8")
