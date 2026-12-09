@@ -16,6 +16,8 @@ Internet
 
 The frontend is not attached to backend-data and cannot directly address data services.
 
+The production overlay also applies `no-new-privileges` and drops all Linux capabilities for the backend and frontend containers. Both images run as non-root users. The database and message/cache services are intentionally not given the same capability policy because their vendor entrypoints and storage initialization have different runtime requirements; harden those services only with service-specific validation.
+
 Do not publish port 3000 on a public interface. Do not add host port mappings for Redis, Kafka, MySQL or the backend to the production overlay. The base Compose file is for local development and intentionally retains its development mappings.
 
 The current Compose topology is a single-host, single-instance deployment: one MySQL, one Redis, one Kafka broker, one backend container and one frontend container. Health checks and restart policies improve detection/restart behavior but do not provide high availability, failover, replicated storage or host-level disaster recovery. If the service's approved availability objectives require those properties, use managed/clustered data services and a multi-instance application/orchestration platform before production launch. Do not describe this Compose topology as highly available.

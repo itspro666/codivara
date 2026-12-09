@@ -53,6 +53,10 @@ Do not assume Redis is disposable cache or Kafka is safely replayable without ch
 
 Inventory any future user uploads, generated artifacts, certificates, audit records and external object storage before production. Assign an owner, retention policy, backup mechanism and restore test to each durable data class. Never put private keys or runtime secrets into source archives or database backups without an explicit, approved design.
 
+## Production container privilege controls
+
+The production Compose overlay applies `no-new-privileges` and `cap_drop: [ALL]` to the non-root backend and frontend containers. CI's production Compose validator checks both source policy and the rendered merged configuration. Preserve these restrictions in deployment overrides; do not add capabilities or privileged mode without a reviewed service-specific requirement. MySQL, Redis and Kafka are intentionally excluded from this blanket policy pending vendor-entrypoint and storage validation.
+
 ## 3. Backup execution controls
 
 Use the deployment platform's approved secret manager and backup tooling. Do not place credentials in shell history, command-line arguments, CI logs, repository files or support bundles. Do not read or source local `.env` files.
