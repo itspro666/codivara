@@ -53,6 +53,28 @@ def expect(status: int, expected: int | tuple[int, ...], label: str, payload: ob
     print(f"PASS {label}: HTTP {status}")
 
 
+def assert_container_healthy(container_name: str, timeout_seconds: int = 45) -> None:
+    """Require Docker's own healthcheck to agree with the application probe."""
+    deadline = time.time() + timeout_seconds
+    last = "not checked"
+    while time.time() < deadline:
+        result = subprocess.run(
+            ["docker", "inspect", "--format", "{{.State.Health.Status}}", container_name],
+            text=True, capture_output=True, check=False, timeout=10,
+        )
+        if result.returncode != 0:
+            last = result.stderr.strip()
+        else:
+            last = result.stdout.strip()
+            if last == "healthy":
+                print(f"PASS Docker health state {container_name}: healthy")
+                return
+            if last == "<no value>":
+                raise AssertionError(f"Container {container_name} has no Docker healthcheck")
+        time.sleep(3)
+    raise RuntimeError(f"Container {container_name} did not become healthy: {last}")
+
+
 def wait_for_services() -> None:
     deadline = time.time() + 240
     last = "not checked"
@@ -62,6 +84,13 @@ def wait_for_services() -> None:
             if status == 200 and isinstance(payload, dict) and payload.get("status") == "UP":
                 print("PASS backend health: UP")
                 break
+                for container_name in (
+                    "backend-atlas-mysql",
+                    "backend-atlas-redis",
+                    "backend-atlas-kafka",
+                    "backend-atlas-api",
+                ):
+                    assert_container_healthy(container_name)
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:  # service may still be starting
             last = repr(exc)
@@ -74,19 +103,9 @@ def wait_for_services() -> None:
         try:
             status, payload, _ = request("GET", "/healthz", base=WEB)
             if status == 200 and payload == "ok":
-                health_deadline = time.time() + 45
-                health_state = "not checked"
-                while time.time() < health_deadline:
-                    inspected = subprocess.run(
-                        ["docker", "inspect", "--format", "{{.State.Health.Status}}", "backend-atlas-web"],
-                        text=True, capture_output=True, check=False, timeout=10,
-                    )
-                    health_state = inspected.stdout.strip() if inspected.returncode == 0 else inspected.stderr.strip()
-                    if inspected.returncode == 0 and health_state == "healthy":
-                        print("PASS frontend HTTP endpoint and Docker healthcheck: healthy")
-                        return
-                    time.sleep(3)
-                raise RuntimeError(f"Frontend HTTP endpoint responded but Docker health state did not become healthy: {health_state}")
+                assert_container_healthy("backend-atlas-web")
+                print("PASS frontend HTTP endpoint and Docker healthcheck: healthy")
+                return
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:
             last = repr(exc)

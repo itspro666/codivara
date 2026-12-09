@@ -13,6 +13,7 @@ FRONTEND_NGINX = (ROOT / "frontend/nginx.conf").read_text(encoding="utf-8")
 CHECKS = [
     ("Spring Boot availability probes are enabled", "probes:\n        enabled: true" in APP),
     ("backend container healthcheck targets the readiness group", "http://127.0.0.1:8080/actuator/health/readiness" in COMPOSE),
+    ("backend image and Compose override retain a Docker healthcheck", "HEALTHCHECK" in (ROOT / "backend/Dockerfile").read_text(encoding="utf-8") and "healthcheck:" in COMPOSE.split("  backend:\n", 1)[1].split("  frontend:\n", 1)[0]),
     ("MySQL healthcheck authenticates as the application user and executes a query against the application database", "MYSQL_PWD=" in COMPOSE and (chr(36) * 2 + "MYSQL_PASSWORD") in COMPOSE and (chr(36) * 2 + "MYSQL_USER") in COMPOSE and (chr(36) * 2 + "MYSQL_DATABASE") in COMPOSE and "SELECT 1" in COMPOSE and "mysqladmin ping" not in COMPOSE),
     ("readiness health endpoint remains accessible to the container probe", '"/actuator/health", "/actuator/health/**").permitAll()' in SECURITY),
     ("frontend startup is gated on backend health", "condition: service_healthy" in COMPOSE.split("  frontend:\n", 1)[1]),
