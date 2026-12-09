@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 from validate_learning_library import fail, lex_mysql, split_mysql_statements
@@ -11,23 +10,27 @@ from validate_learning_library import fail, lex_mysql, split_mysql_statements
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "backend/src/main/resources/db/migration"
 RECENT_VERSIONS = range(48, 55)
-EXPECTED_KINDS = {
-    48: "ALTER TABLE",
-    49: "INSERT INTO",
-    50: "CREATE INDEX",
-    51: "CREATE INDEX",
-    52: "CREATE INDEX",
-    53: "CREATE INDEX",
-    54: "CREATE INDEX",
+FORBIDDEN = re.compile(r"^\\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\\b", re.IGNORECASE)
+EXPECTED_INDEXES = {
+    50: [("idx_bookmark_user_created_id", "bookmarks", "user_id, created_at, id")],
+    51: [("idx_dsa_submission_user_time", "dsa_code_submissions", "user_id, submitted_at")],
+    52: [("idx_dsa_submission_verdict_time", "dsa_code_submissions", "verdict, submitted_at")],
+    53: [
+        ("idx_quiz_session_submitted_retention", "quiz_sessions", "submitted_at, id"),
+        ("idx_quiz_session_expiry_retention", "quiz_sessions", "expires_at, id"),
+    ],
+    54: [("idx_dsa_submission_exercise_user_time", "dsa_code_submissions", "exercise_id, user_id, submitted_at")],
 }
-FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\b", re.IGNORECASE)
+
+
+def normalized(statement: str) -> str:
+    return re.sub(r"\\s+", " ", statement.strip().rstrip(";")).lower()
 
 
 def main() -> None:
-    files = list(MIGRATIONS.glob("V*__*.sql"))
     versions: dict[int, Path] = {}
-    for path in files:
-        match = re.fullmatch(r"V(\d+)__[A-Za-z0-9_]+\.sql", path.name)
+    for path in MIGRATIONS.glob("V*__*.sql"):
+        match = re.fullmatch(r"V(\\d+)__[A-Za-z0-9_]+\\.sql", path.name)
         if not match:
             fail(f"migration filename does not follow Flyway versioned naming: {path.name}")
         version = int(match.group(1))
@@ -37,13 +40,14 @@ def main() -> None:
 
     if not versions:
         fail("no Flyway migrations found")
-    expected = set(range(1, max(versions) + 1))
-    if set(versions) != expected:
-        fail(f"Flyway version sequence has gaps: missing={sorted(expected - set(versions))}")
-    if max(versions) != 54:
-        fail(f"expected latest reviewed migration V54, found V{max(versions)}")
+    expected_versions = set(range(1, max(versions) + 1))
+    if set(versions) != expected_versions:
+        fail(f"Flyway version sequence has gaps: missing={sorted(expected_versions - set(versions))}")
+    if max(versions) < 54:
+        fail(f"expected reviewed migrations through V54, found V{max(versions)}")
 
     checks = 0
+    index_names: set[str] = set()
     for version in RECENT_VERSIONS:
         path = versions.get(version)
         if path is None:
@@ -53,29 +57,57 @@ def main() -> None:
         statements = split_mysql_statements(sql)
         if not statements:
             fail(f"V{version} contains no SQL statements")
-        for index, statement in enumerate(statements, start=1):
-            normalized = statement.lstrip()
-            if FORBIDDEN.search(normalized):
-                fail(f"V{version} statement {index} contains destructive mutation")
-            if not re.match(r"^" + re.escape(EXPECTED_KINDS[version]) + r"\b", normalized, re.IGNORECASE):
-                fail(f"V{version} statement {index} is outside its reviewed additive operation class")
+
+        for number, statement in enumerate(statements, start=1):
+            value = normalized(statement)
+            if FORBIDDEN.search(value):
+                fail(f"V{version} statement {number} contains destructive mutation")
             checks += 1
 
-        if version == 48 and not re.search(
-            r"ALTER\s+TABLE\s+app_users\s+ADD\s+COLUMN\s+token_version\s+BIGINT\s+NOT\s+NULL\s+DEFAULT\s+0",
-            sql, re.IGNORECASE | re.DOTALL
-        ):
-            fail("V48 must add the non-null token_version column with a zero default")
-        if version == 49:
-            if len(statements) != 2 or any(not re.search(r"NOT\s+EXISTS", item, re.IGNORECASE) for item in statements):
-                fail("V49 must contain exactly two insert-if-absent catalogue seeds")
-        if version >= 50:
-            for statement in statements:
-                if not re.search(r"CREATE\s+INDEX\s+\w+\s+ON\s+\w+\s*\(", statement, re.IGNORECASE | re.DOTALL):
-                    fail(f"V{version} contains an index statement without an explicit name/table/column list")
+        if version == 48:
+            if len(statements) != 1 or not re.fullmatch(
+                r"alter table app_users add column token_version bigint not null default 0",
+                normalized(statements[0]), re.IGNORECASE
+            ):
+                fail("V48 must only add app_users.token_version as BIGINT NOT NULL DEFAULT 0")
 
-    print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} additive statements.")
-    print("NOTE: Static policy only. MySQL parsing, clean-install/upgrade execution, lock duration and restore validation remain unverified.")
+        elif version == 49:
+            if len(statements) != 2:
+                fail("V49 must contain exactly two catalogue seed statements")
+            targets = [re.match(r"insert into (\\w+)", normalized(item), re.IGNORECASE) for item in statements]
+            if any(match is None for match in targets) or {match.group(1).lower() for match in targets if match} != {"technologies", "topics"}:
+                fail("V49 may seed only technologies and topics")
+            if any(not re.search(r"\\bnot exists\\s*\\(", item, re.IGNORECASE) for item in statements):
+                fail("both V49 catalogue seeds must use insert-if-absent guards")
+
+        else:
+            expected = EXPECTED_INDEXES[version]
+            if len(statements) != len(expected):
+                fail(f"V{version} expected {len(expected)} index statements, found {len(statements)}")
+            found_names: set[str] = set()
+            for statement in statements:
+                value = normalized(statement)
+                match = re.fullmatch(
+                    r"create index (\\w+) on (\\w+) \\(([^)]+)\\)", value, re.IGNORECASE
+                )
+                if not match:
+                    fail(f"V{version} contains an index statement outside the exact reviewed shape")
+                name, table, columns = (part.lower().strip() for part in match.groups())
+                found_names.add(name)
+                if name in index_names:
+                    fail(f"duplicate index name in reviewed migration range: {name}")
+                index_names.add(name)
+                if (name, table, columns) not in {
+                    (expected_name, expected_table, expected_columns)
+                    for expected_name, expected_table, expected_columns in expected
+                }:
+                    fail(f"V{version} unexpected index definition: {name} ON {table} ({columns})")
+            if found_names != {item[0] for item in expected}:
+                fail(f"V{version} index names differ from the reviewed definitions")
+
+    print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} statements.")
+    print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected named indexes and ordered columns.")
+    print("NOTE: Static policy only. MySQL parser execution, clean-install/upgrade, lock duration and restore validation remain unverified.")
 
 
 if __name__ == "__main__":
