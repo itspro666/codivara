@@ -40,4 +40,12 @@ public class KafkaQuizEventPublisher {
             }
         }
     }
+
+    @Scheduled(cron="\${app.kafka.outbox.retention-cron:0 30 3 * * *}")
+    @Transactional
+    public void prunePublishedEvents() {
+        int deleted = repository.deletePublishedBefore(LocalDateTime.now().minusDays(30));
+        if (deleted > 0) log.info("Pruned {} published quiz outbox events older than 30 days", deleted);
+    }
+
 }

@@ -16,4 +16,8 @@ public interface QuizEventOutboxRepository extends JpaRepository<QuizEventOutbox
         """)
     List<QuizEventOutbox> findPendingForUpdate(@Param("now") LocalDateTime now, Pageable pageable);
     long countByPublishedAtIsNull();
+
+    @org.springframework.data.jpa.repository.Modifying
+    @Query(value = "DELETE FROM quiz_event_outbox WHERE published_at IS NOT NULL AND published_at < :cutoff ORDER BY published_at ASC LIMIT 1000", nativeQuery = true)
+    int deletePublishedBefore(@Param("cutoff") LocalDateTime cutoff);
 }

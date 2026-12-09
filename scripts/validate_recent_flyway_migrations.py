@@ -17,7 +17,7 @@ SCHEMA_SOURCES = {
     "quiz_sessions": "V4__secure_quiz_sessions.sql",
     "dsa_code_submissions": "V12__add_dsa_online_judge.sql",
 }
-# Git blob object IDs pin the reviewed V48-V54 source bytes.
+# Git blob object IDs pin the reviewed V48-V55 source bytes.
 # Any intentional edit to an applied migration must be a new migration.
 PINNED_RECENT_MIGRATION_BLOBS = {
     48: "441001b31304baa7576fd9897646080512481ec1",
@@ -27,6 +27,7 @@ PINNED_RECENT_MIGRATION_BLOBS = {
     52: "299a6874c530451051207dd92816f99bc4107650",
     53: "472db0c8ef072baf50c3e46aaffea51b575150ba",
     54: "d57aa163f2f979158f5a31e6d553bacee7c91bad",
+    55: "99185f205bcf4062bdb2d04f029f319a839e8c09",
 }
 
 EXPECTED_INDEXES = {
@@ -172,9 +173,9 @@ def main() -> None:
                 fail(f"V{version} index names differ from the reviewed definitions")
 
     print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V55 reviewed across {checks} statements.")
-    print("PASS Migration immutability: exact reviewed V48-V54 Git blob IDs match the committed source bytes.")
+    print("PASS Migration immutability: exact reviewed V48-V55 Git blob IDs match the committed source bytes.")
     print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected indexes; V55 transactional quiz outbox.")
-    print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified. The V48-V54 immutability pin does not cover older migration files.")
+    print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified. The V48-V55 immutability pin does not cover older migration files.")
 
 
 if __name__ == "__main__":

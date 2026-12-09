@@ -179,7 +179,8 @@ SOURCE_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
     (SELECT COUNT(*) FROM backend_atlas.topics), '|',
     (SELECT COUNT(*) FROM backend_atlas.flyway_schema_history), '|',
     (SELECT COUNT(*) FROM backend_atlas.dsa_code_submissions), '|',
-    (SELECT COUNT(*) FROM backend_atlas.quiz_sessions)
+    (SELECT COUNT(*) FROM backend_atlas.quiz_sessions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.quiz_event_outbox)
   )")"
 RESTORED_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
   "SELECT CONCAT(
@@ -188,7 +189,8 @@ RESTORED_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
     (SELECT COUNT(*) FROM codivara_restore_drill.topics), '|',
     (SELECT COUNT(*) FROM codivara_restore_drill.flyway_schema_history), '|',
     (SELECT COUNT(*) FROM codivara_restore_drill.dsa_code_submissions), '|',
-    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_sessions)
+    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_sessions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_event_outbox)
   )")"
 if [ "$SOURCE_COUNTS" != "$RESTORED_COUNTS" ]; then
   printf 'Restore row-count mismatch: source=%s restored=%s\n' "$SOURCE_COUNTS" "$RESTORED_COUNTS" >&2
@@ -206,14 +208,16 @@ RESTORED_INDEXES="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
          'idx_dsa_submission_exercise_user_time'))
        OR (table_name = 'quiz_sessions' AND index_name IN (
          'idx_quiz_session_submitted_retention',
-         'idx_quiz_session_expiry_retention')))"
+         'idx_quiz_session_expiry_retention'))
+       OR (table_name = 'quiz_event_outbox' AND index_name IN (
+         'PRIMARY', 'uk_quiz_event_outbox_event_id', 'idx_quiz_event_outbox_pending')))"
 )"
-if [ "$RESTORED_INDEXES" != "6" ]; then
-  printf 'Restore index mismatch: expected 6 reviewed indexes, found %s\n' "$RESTORED_INDEXES" >&2
+if [ "$RESTORED_INDEXES" != "9" ]; then
+  printf 'Restore index mismatch: expected 9 reviewed indexes, found %s\n' "$RESTORED_INDEXES" >&2
   exit 22
 fi
 
-printf 'PASS restore drill: row counts match (%s); all 6 reviewed indexes restored\n' "$SOURCE_COUNTS"
+printf 'PASS restore drill: row counts match (%s); all 9 reviewed indexes restored\n' "$SOURCE_COUNTS"
 """
     result = subprocess.run(
         ["docker", "compose", "exec", "-T", "mysql", "sh", "-c", shell_script],
