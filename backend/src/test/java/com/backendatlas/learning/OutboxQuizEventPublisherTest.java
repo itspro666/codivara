@@ -79,4 +79,14 @@ class OutboxQuizEventPublisherTest {
         assertTrue(age >= 41.0 && age <= 43.0, "oldest pending event age should be observable");
     }
 
+
+    @Test
+    void requiresAnExistingQuizTransactionForAtomicOutboxPersistence() throws Exception {
+        var annotation = OutboxQuizEventPublisher.class
+                .getMethod("publish", QuizCompletedEvent.class)
+                .getAnnotation(org.springframework.transaction.annotation.Transactional.class);
+        assertNotNull(annotation);
+        assertEquals(org.springframework.transaction.annotation.Propagation.MANDATORY, annotation.propagation());
+    }
+
 }
