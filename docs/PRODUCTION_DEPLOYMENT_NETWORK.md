@@ -16,7 +16,7 @@ Internet
 
 The frontend is not attached to backend-data and cannot directly address data services.
 
-The production overlay also applies `no-new-privileges` and drops all Linux capabilities for the backend and frontend containers. Both images run as non-root users. The database and message/cache services are intentionally not given the same capability policy because their vendor entrypoints and storage initialization have different runtime requirements; harden those services only with service-specific validation.
+The production overlay also applies `no-new-privileges` and drops all Linux capabilities for the backend and frontend containers. Both images run as non-root users. The backend image launches the JVM with `exec`, allowing Docker's stop signal to reach Spring Boot directly and its configured graceful-shutdown handling to run. The database and message/cache services are intentionally not given the same capability policy because their vendor entrypoints and storage initialization have different runtime requirements; harden those services only with service-specific validation.
 
 Do not publish port 3000 on a public interface. Do not add host port mappings for Redis, Kafka, MySQL or the backend to the production overlay. The base Compose file is for local development and intentionally retains its development mappings.
 
