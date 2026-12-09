@@ -22,6 +22,7 @@ CHECKS = [
     ("Frontend production container blocks privilege escalation and drops Linux capabilities", "no-new-privileges:true" in OVERLAY.split("  frontend:\n", 1)[1] and "      - ALL" in OVERLAY.split("  frontend:\n", 1)[1]),
     ("Backend and frontend images declare non-root runtime users", "USER backendatlas" in (ROOT / "backend/Dockerfile").read_text(encoding="utf-8") and "USER 101:101" in (ROOT / "frontend/Dockerfile").read_text(encoding="utf-8")),
     ("Backend container replaces its shell with the JVM so SIGTERM reaches Spring Boot", 'ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]' in (ROOT / "backend/Dockerfile").read_text(encoding="utf-8")),
+    ("Backend Compose stop grace period exceeds Spring Boot's default graceful-shutdown phase", "  backend:\n    # Spring Boot graceful shutdown allows up to 30s per lifecycle phase.\n    stop_grace_period: 40s" in BASE),
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
     ("CI provides explicit non-production test values for required production interpolation", all(f"{key}:" in WORKFLOW for key in ("DB_PASSWORD", "MYSQL_ROOT_PASSWORD", "CORS_ALLOWED_ORIGINS"))),
     ("Base development Compose config validation remains in CI", "docker compose config --quiet" in WORKFLOW),

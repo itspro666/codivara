@@ -741,7 +741,7 @@ def dsa_learning_and_progress() -> None:
 
 
 def restart_backend_and_verify_flyway() -> None:
-    """Prove an ordinary backend restart validates and reuses existing migrations."""
+    """Prove SIGTERM shutdown is clean and startup reuses existing migrations."""
     history_snapshot_sql = (
         "SELECT CONCAT(COUNT(*), '|', "
         "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
@@ -752,12 +752,27 @@ def restart_backend_and_verify_flyway() -> None:
         "FROM flyway_schema_history"
     )
     history_before = mysql_scalar(history_snapshot_sql)
-    result = subprocess.run(
-        ["docker", "compose", "restart", "backend"],
-        text=True, capture_output=True, check=False, timeout=90,
+    stopped = subprocess.run(
+        ["docker", "compose", "stop", "backend"],
+        text=True, capture_output=True, check=False, timeout=60,
     )
-    if result.returncode != 0:
-        raise RuntimeError(f"Backend restart for Flyway validation failed: {result.stderr.strip()}")
+    if stopped.returncode != 0:
+        raise RuntimeError(f"Backend graceful stop failed: {stopped.stderr.strip()}")
+    exit_code = subprocess.run(
+        ["docker", "inspect", "--format", "{{.State.ExitCode}}", "backend-atlas-api"],
+        text=True, capture_output=True, check=False, timeout=15,
+    )
+    if exit_code.returncode != 0 or exit_code.stdout.strip() != "0":
+        raise AssertionError(
+            "Backend did not exit cleanly after SIGTERM: "
+            f"exit_code={exit_code.stdout.strip()!r}, error={exit_code.stderr.strip()!r}"
+        )
+    started = subprocess.run(
+        ["docker", "compose", "start", "backend"],
+        text=True, capture_output=True, check=False, timeout=60,
+    )
+    if started.returncode != 0:
+        raise RuntimeError(f"Backend start after graceful-stop test failed: {started.stderr.strip()}")
     deadline = time.time() + 180
     last = "not checked"
     while time.time() < deadline:
@@ -777,7 +792,7 @@ def restart_backend_and_verify_flyway() -> None:
             f"Flyway history changed across a no-change backend restart: {history_before} -> {history_after}"
         )
     assert_flyway_migrations_applied()
-    print("PASS backend restart: readiness recovered and Flyway history remained unchanged")
+    print("PASS backend graceful stop/start: exit code 0, readiness recovered and Flyway history remained unchanged")
 
 
 def main() -> None:
