@@ -124,6 +124,18 @@ def mysql(sql: str) -> None:
         raise RuntimeError(f"MySQL integration fixture update failed: {result.stderr.strip()}")
 
 
+def mysql_root(sql: str) -> None:
+    """Run a narrowly scoped administrative SQL fixture in the disposable CI database."""
+    command = [
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot backend_atlas -e "$1"',
+        "codivara-mysql-root-fixture", sql,
+    ]
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"MySQL administrative fixture failed: {result.stderr.strip()}")
+
+
 def mysql_scalar(sql: str) -> str:
     command = [
         "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
@@ -384,6 +396,41 @@ def auth_and_database_authorization() -> None:
         if not options:
             raise AssertionError(f"Published quiz question {question.get('id')} has no answer options")
         quiz_answers[str(question["id"])] = options[0]["id"]
+
+    # Force the outbox INSERT to fail once. The quiz attempt and session update must roll back too.
+    attempt_count_before = mysql_scalar(
+        f"SELECT COUNT(*) FROM quiz_attempts WHERE user_id = {int(user_id)}"
+    )
+    mysql_root("DROP TRIGGER IF EXISTS ci_fail_outbox_insert")
+    mysql_root(
+        "CREATE TRIGGER ci_fail_outbox_insert BEFORE INSERT ON quiz_event_outbox "
+        "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'CI outbox failure injection'"
+    )
+    try:
+        failed_status, _, _ = request("POST", "/api/quizzes/submit", token=token, body={
+            "sessionId": quiz["sessionId"],
+            "answers": quiz_answers,
+            "durationSeconds": 0,
+            "mode": "QUIZ",
+        })
+        expect(failed_status, 500, "outbox insert failure aborts quiz submission")
+    finally:
+        mysql_root("DROP TRIGGER IF EXISTS ci_fail_outbox_insert")
+
+    session_submitted = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_sessions "
+        f"WHERE public_id = '{quiz['sessionId']}' AND submitted_at IS NOT NULL"
+    )
+    attempt_count_after_failure = mysql_scalar(
+        f"SELECT COUNT(*) FROM quiz_attempts WHERE user_id = {int(user_id)}"
+    )
+    if session_submitted != "0" or attempt_count_after_failure != attempt_count_before:
+        raise AssertionError(
+            "Outbox insert failure did not roll back the quiz session and attempt together: "
+            f"submitted_sessions={session_submitted}, attempts_before={attempt_count_before}, "
+            f"attempts_after={attempt_count_after_failure}"
+        )
+    print("PASS transactional outbox: failed event insert rolled back quiz attempt and session state")
 
     status, submitted, _ = request("POST", "/api/quizzes/submit", token=token, body={
         "sessionId": quiz["sessionId"],
