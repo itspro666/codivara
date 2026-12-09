@@ -82,8 +82,7 @@ def wait_for_services() -> None:
         try:
             status, payload, _ = request("GET", "/actuator/health")
             if status == 200 and isinstance(payload, dict) and payload.get("status") == "UP":
-                print("PASS backend health: UP")
-                break
+                print("PASS backend HTTP readiness: UP")
                 for container_name in (
                     "backend-atlas-mysql",
                     "backend-atlas-redis",
@@ -91,6 +90,7 @@ def wait_for_services() -> None:
                     "backend-atlas-api",
                 ):
                     assert_container_healthy(container_name)
+                break
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:  # service may still be starting
             last = repr(exc)
