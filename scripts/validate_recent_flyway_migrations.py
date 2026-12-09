@@ -20,14 +20,14 @@ EXPECTED_KINDS = {
     53: "CREATE INDEX",
     54: "CREATE INDEX",
 }
-FORBIDDEN = re.compile(r"^\\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\\b", re.IGNORECASE)
+FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\b", re.IGNORECASE)
 
 
 def main() -> None:
     files = list(MIGRATIONS.glob("V*__*.sql"))
     versions: dict[int, Path] = {}
     for path in files:
-        match = re.fullmatch(r"V(\\d+)__[A-Za-z0-9_]+\\.sql", path.name)
+        match = re.fullmatch(r"V(\d+)__[A-Za-z0-9_]+\.sql", path.name)
         if not match:
             fail(f"migration filename does not follow Flyway versioned naming: {path.name}")
         version = int(match.group(1))
@@ -57,21 +57,21 @@ def main() -> None:
             normalized = statement.lstrip()
             if FORBIDDEN.search(normalized):
                 fail(f"V{version} statement {index} contains destructive mutation")
-            if not re.match(r"^" + re.escape(EXPECTED_KINDS[version]) + r"\\b", normalized, re.IGNORECASE):
+            if not re.match(r"^" + re.escape(EXPECTED_KINDS[version]) + r"\b", normalized, re.IGNORECASE):
                 fail(f"V{version} statement {index} is outside its reviewed additive operation class")
             checks += 1
 
         if version == 48 and not re.search(
-            r"ALTER\\s+TABLE\\s+app_users\\s+ADD\\s+COLUMN\\s+token_version\\s+BIGINT\\s+NOT\\s+NULL\\s+DEFAULT\\s+0",
+            r"ALTER\s+TABLE\s+app_users\s+ADD\s+COLUMN\s+token_version\s+BIGINT\s+NOT\s+NULL\s+DEFAULT\s+0",
             sql, re.IGNORECASE | re.DOTALL
         ):
             fail("V48 must add the non-null token_version column with a zero default")
         if version == 49:
-            if len(statements) != 2 or any(not re.search(r"NOT\\s+EXISTS", item, re.IGNORECASE) for item in statements):
+            if len(statements) != 2 or any(not re.search(r"NOT\s+EXISTS", item, re.IGNORECASE) for item in statements):
                 fail("V49 must contain exactly two insert-if-absent catalogue seeds")
         if version >= 50:
             for statement in statements:
-                if not re.search(r"CREATE\\s+INDEX\\s+\\w+\\s+ON\\s+\\w+\\s*\\(", statement, re.IGNORECASE | re.DOTALL):
+                if not re.search(r"CREATE\s+INDEX\s+\w+\s+ON\s+\w+\s*\(", statement, re.IGNORECASE | re.DOTALL):
                     fail(f"V{version} contains an index statement without an explicit name/table/column list")
 
     print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} additive statements.")
