@@ -54,5 +54,29 @@ class OutboxQuizEventPublisherTest {
         assertEquals(1, row.getAttempts());
         assertEquals(LocalDateTime.parse("2026-12-09T12:00:05"), row.getNextAttemptAt());
         assertEquals("IllegalStateException", row.getLastError());
+        for (int attempt = 1; attempt < 12; attempt++) {
+            row.markFailed(LocalDateTime.parse("2026-12-09T12:00:00"), new IllegalStateException("ignored"));
+        }
+        assertEquals(12, row.getAttempts());
+        assertEquals(LocalDateTime.parse("2026-12-09T12:15:00"), row.getNextAttemptAt());
+        row.markPublished(LocalDateTime.parse("2026-12-09T12:30:00"));
+        assertNull(row.getLastError());
     }
+
+    @Test
+    void exposesPendingCountAndOldestPendingAgeMetrics() {
+        QuizEventOutboxRepository repository = mock(QuizEventOutboxRepository.class);
+        io.micrometer.core.instrument.simple.SimpleMeterRegistry registry =
+                new io.micrometer.core.instrument.simple.SimpleMeterRegistry();
+        when(repository.countByPublishedAtIsNull()).thenReturn(3L);
+        when(repository.findOldestPendingCreatedAt()).thenReturn(
+                java.util.Optional.of(LocalDateTime.now().minusSeconds(42)));
+
+        new QuizEventOutboxMetrics(repository, registry);
+
+        assertEquals(3.0, registry.get("codivara.quiz.outbox.pending").gauge().value());
+        double age = registry.get("codivara.quiz.outbox.oldest.pending.seconds").gauge().value();
+        assertTrue(age >= 41.0 && age <= 43.0, "oldest pending event age should be observable");
+    }
+
 }

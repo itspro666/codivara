@@ -24,19 +24,22 @@ public class KafkaQuizEventPublisher {
     @Transactional
     public void dispatchPendingEvents() {
         List<QuizEventOutbox> pending=repository.findPendingForUpdate(
-            LocalDateTime.now(),org.springframework.data.domain.PageRequest.of(0,25));
+            LocalDateTime.now(),org.springframework.data.domain.PageRequest.of(0,10));
         for(QuizEventOutbox event:pending) {
             try {
-                var result=kafka.send(TOPIC,event.getEventId(),event.getPayload()).get(10,TimeUnit.SECONDS);
+                var result=kafka.send(TOPIC,event.getEventId(),event.getPayload()).get(5,TimeUnit.SECONDS);
                 RecordMetadata metadata=result.getRecordMetadata();
                 event.markPublished(LocalDateTime.now());
                 log.debug("Published outbox event {} to Kafka partition {} offset {}",
                     event.getEventId(),metadata.partition(),metadata.offset());
             } catch(Exception failure) {
-                if(failure instanceof InterruptedException) Thread.currentThread().interrupt();
                 event.markFailed(LocalDateTime.now(),failure);
                 log.warn("Kafka outbox delivery failed for event {}; retry scheduled (attempt {})",
                     event.getEventId(),event.getAttempts());
+                if(failure instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
             }
         }
     }
