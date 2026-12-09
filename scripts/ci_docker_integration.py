@@ -74,8 +74,19 @@ def wait_for_services() -> None:
         try:
             status, payload, _ = request("GET", "/healthz", base=WEB)
             if status == 200 and payload == "ok":
-                print("PASS frontend health: ok")
-                return
+                health_deadline = time.time() + 45
+                health_state = "not checked"
+                while time.time() < health_deadline:
+                    inspected = subprocess.run(
+                        ["docker", "inspect", "--format", "{{.State.Health.Status}}", "backend-atlas-web"],
+                        text=True, capture_output=True, check=False, timeout=10,
+                    )
+                    health_state = inspected.stdout.strip() if inspected.returncode == 0 else inspected.stderr.strip()
+                    if inspected.returncode == 0 and health_state == "healthy":
+                        print("PASS frontend HTTP endpoint and Docker healthcheck: healthy")
+                        return
+                    time.sleep(3)
+                raise RuntimeError(f"Frontend HTTP endpoint responded but Docker health state did not become healthy: {health_state}")
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:
             last = repr(exc)
