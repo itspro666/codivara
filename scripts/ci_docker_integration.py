@@ -212,6 +212,14 @@ def assert_flyway_migrations_applied() -> None:
     except (TypeError, ValueError) as exc:
         raise AssertionError(f"Unexpected Flyway history response: {history!r}") from exc
 
+    checksum_gaps = int(mysql_scalar(
+        "SELECT COUNT(*) FROM flyway_schema_history WHERE type = 'SQL' AND checksum IS NULL"
+    ))
+    if checksum_gaps:
+        raise AssertionError(
+            f"Flyway history contains {checksum_gaps} SQL migration rows without checksums"
+        )
+
     if migration_count < 54 or latest_version < 54 or failed_count != 0:
         raise AssertionError(
             "Flyway migration history is incomplete or contains failed entries: "
@@ -228,7 +236,8 @@ def assert_flyway_migrations_applied() -> None:
         )
     print(
         "PASS Flyway database migration: "
-        f"{migration_count} applied entries, latest V{latest_version}, no failed entries; V48–V54 successful"
+        f"{migration_count} applied entries, latest V{latest_version}, no failed entries, "
+        f"{checksum_gaps} SQL checksum gaps; V48–V54 successful"
     )
 
     mysql_version = mysql_scalar("SELECT VERSION()")
@@ -718,6 +727,45 @@ def dsa_learning_and_progress() -> None:
     print("PASS DSA progress and self-reported attempts are account-scoped")
 
 
+def restart_backend_and_verify_flyway() -> None:
+    """Prove an ordinary backend restart validates and reuses existing migrations."""
+    history_before = mysql_scalar(
+        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
+        "FROM flyway_schema_history"
+    )
+    result = subprocess.run(
+        ["docker", "compose", "restart", "backend"],
+        text=True, capture_output=True, check=False, timeout=90,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"Backend restart for Flyway validation failed: {result.stderr.strip()}")
+    deadline = time.time() + 180
+    last = "not checked"
+    while time.time() < deadline:
+        try:
+            status, payload, _ = request("GET", "/actuator/health/readiness")
+            if status == 200 and isinstance(payload, dict) and payload.get("status") == "UP":
+                break
+            last = f"HTTP {status}: {payload!r}"
+        except Exception as exc:
+            last = repr(exc)
+        time.sleep(3)
+    else:
+        raise RuntimeError(f"Backend did not become ready after restart: {last}")
+    history_after = mysql_scalar(
+        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
+        "FROM flyway_schema_history"
+    )
+    if history_after != history_before:
+        raise AssertionError(
+            f"Flyway history changed across a no-change backend restart: {history_before} -> {history_after}"
+        )
+    assert_flyway_migrations_applied()
+    print("PASS backend restart: readiness recovered and Flyway history remained unchanged")
+
+
 def main() -> None:
     wait_for_services()
     assert_flyway_migrations_applied()
@@ -726,6 +774,7 @@ def main() -> None:
     auth_and_database_authorization()
     content_review_and_search()
     dsa_learning_and_progress()
+    restart_backend_and_verify_flyway()
     print("\nCodivara Docker integration checks completed successfully.")
 
 
