@@ -7,8 +7,6 @@ import com.backendatlas.catalog.Topic;
 import com.backendatlas.catalog.TopicRepository;
 import com.backendatlas.common.ApiDtos.*;
 import com.backendatlas.question.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,7 +18,6 @@ import java.util.*;
 
 @Service
 public class LearningService {
-    private static final Logger log=LoggerFactory.getLogger(LearningService.class);
     private final CurrentUserService currentUser; private final QuestionRepository questions; private final TopicRepository topics;
     private final QuestionProgressRepository progress; private final BookmarkRepository bookmarks;
     private final QuizAttemptRepository attempts; private final QuizAttemptAnswerRepository answers;
@@ -241,8 +238,9 @@ public class LearningService {
         studyPlanService.recordQuiz(user.getId(), work.size(), durationSeconds);
         List<QuizAttemptAnswer> answerEntities=work.stream().map(w->new QuizAttemptAnswer(attempt,w.question(),w.selected(),w.correct())).toList();
         answers.saveAll(answerEntities);
-        try { eventPublisher.publish(new QuizCompletedEvent(attempt.getId(),user.getId(),topic==null?null:topic.getId(),work.size(),correctCount,attempt.getScorePercent(),Instant.now())); }
-        catch(Exception ex){log.warn("Quiz saved but event publication failed for attempt {}",attempt.getId(),ex);}
+        // The outbox writer participates in this transaction. If persistence fails,
+        // roll back the quiz rather than silently losing its analytics event.
+        eventPublisher.publish(new QuizCompletedEvent(attempt.getId(),user.getId(),topic==null?null:topic.getId(),work.size(),correctCount,attempt.getScorePercent(),Instant.now()));
         return new QuizSubmitResponse(attempt.getId(),work.size(),correctCount,Math.round(attempt.getScorePercent()*10.0)/10.0,durationSeconds,resultItems);
     }
 

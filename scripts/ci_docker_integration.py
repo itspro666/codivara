@@ -256,14 +256,14 @@ def assert_flyway_migrations_applied() -> None:
         )
 
     if (
-        history_count != 54
-        or successful_versions != 54
+        history_count != 55
+        or successful_versions != 55
         or first_version != 1
-        or latest_version != 54
+        or latest_version != 55
         or failed_count != 0
     ):
         raise AssertionError(
-            "Flyway history must contain exactly one successful SQL migration for every version V1–V54 "
+            "Flyway history must contain exactly one successful SQL migration for every version V1–V55 "
             "and no failed entries: "
             f"rows={history_count}, successful_versions={successful_versions}, "
             f"range=V{first_version}–V{latest_version}, failed={failed_count}"
@@ -271,17 +271,34 @@ def assert_flyway_migrations_applied() -> None:
 
     recent_successes = int(mysql_scalar(
         "SELECT COUNT(DISTINCT version) FROM flyway_schema_history "
-        "WHERE version IN ('48','49','50','51','52','53','54') AND success = 1"
+        "WHERE version IN ('48','49','50','51','52','53','54','55') AND success = 1"
     ))
-    if recent_successes != 7:
+    if recent_successes != 8:
         raise AssertionError(
-            f"Expected successful Flyway V48–V54 entries, found {recent_successes}/7"
+            f"Expected successful Flyway V48–V55 entries, found {recent_successes}/8"
         )
     print(
         "PASS Flyway database migration: "
         f"{history_count} history rows, {successful_versions} successful SQL versions (V{first_version}–V{latest_version}), "
-        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V54 successful"
+        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V55 successful"
     )
+
+    outbox_indexes = mysql_scalar(
+        "SELECT COUNT(DISTINCT index_name) FROM information_schema.statistics "
+        "WHERE table_schema = DATABASE() AND table_name = 'quiz_event_outbox' "
+        "AND index_name IN ('PRIMARY', 'uk_quiz_event_outbox_event_id', 'idx_quiz_event_outbox_pending')"
+    )
+    if outbox_indexes != "3":
+        raise AssertionError(f"Quiz outbox is missing expected indexes: {outbox_indexes}/3")
+    outbox_columns = mysql_scalar(
+        "SELECT COUNT(*) FROM information_schema.columns "
+        "WHERE table_schema = DATABASE() AND table_name = 'quiz_event_outbox' "
+        "AND column_name IN ('event_id', 'event_type', 'aggregate_id', 'payload', 'attempts', "
+        "'next_attempt_at', 'created_at', 'published_at', 'last_error')"
+    )
+    if outbox_columns != "9":
+        raise AssertionError(f"Quiz outbox is missing expected columns: {outbox_columns}/9")
+    print("PASS quiz transactional outbox schema: 9 columns and 3 indexes")
 
     mysql_version = mysql_scalar("SELECT VERSION()")
     if not mysql_version.startswith("8.4."):

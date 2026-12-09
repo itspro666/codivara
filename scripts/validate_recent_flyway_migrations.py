@@ -10,7 +10,7 @@ from validate_learning_library import fail, lex_mysql, split_mysql_statements
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "backend/src/main/resources/db/migration"
-RECENT_VERSIONS = range(48, 55)
+RECENT_VERSIONS = range(48, 56)
 FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\b", re.IGNORECASE)
 SCHEMA_SOURCES = {
     "bookmarks": "V1__create_backend_atlas_schema.sql",
@@ -82,8 +82,8 @@ def main() -> None:
     expected_versions = set(range(1, max(versions) + 1))
     if set(versions) != expected_versions:
         fail(f"Flyway version sequence has gaps: missing={sorted(expected_versions - set(versions))}")
-    if max(versions) < 54:
-        fail(f"expected reviewed migrations through V54, found V{max(versions)}")
+    if max(versions) < 55:
+        fail(f"expected reviewed migrations through V55, found V{max(versions)}")
     assert_recent_migration_immutability(versions)
 
     checks = 0
@@ -120,6 +120,17 @@ def main() -> None:
             if any(not re.search(r"\bnot exists\s*\(", item, re.IGNORECASE) for item in statements):
                 fail("both V49 catalogue seeds must use insert-if-absent guards")
 
+        elif version == 55:
+            expected_outbox = (
+                "create table quiz_event_outbox ( id bigint not null auto_increment, "
+                "event_id char(36) not null, event_type varchar(100) not null, aggregate_id bigint not null, "
+                "payload json not null, attempts int not null default 0, next_attempt_at datetime(6) not null, "
+                "created_at datetime(6) not null, published_at datetime(6) null, last_error varchar(1000) null, "
+                "primary key (id), unique key uk_quiz_event_outbox_event_id (event_id), "
+                "key idx_quiz_event_outbox_pending (published_at, next_attempt_at, id) ) engine=innodb"
+            )
+            if len(statements) != 1 or normalized(statements[0]) != expected_outbox:
+                fail("V55 must create only the reviewed InnoDB quiz transactional outbox table and indexes")
         else:
             expected = EXPECTED_INDEXES[version]
             if len(statements) != len(expected):
@@ -162,7 +173,7 @@ def main() -> None:
 
     print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} statements.")
     print("PASS Migration immutability: exact reviewed V48-V54 Git blob IDs match the committed source bytes.")
-    print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected named indexes and ordered columns.")
+    print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected indexes; V55 transactional quiz outbox.")
     print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified. The V48-V54 immutability pin does not cover older migration files.")
 
 
