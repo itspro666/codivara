@@ -2,6 +2,7 @@
 """Static safety gate for the recent additive Flyway migration series."""
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -16,6 +17,18 @@ SCHEMA_SOURCES = {
     "quiz_sessions": "V4__secure_quiz_sessions.sql",
     "dsa_code_submissions": "V12__add_dsa_online_judge.sql",
 }
+# Git blob object IDs pin the reviewed V48-V54 source bytes.
+# Any intentional edit to an applied migration must be a new migration.
+PINNED_RECENT_MIGRATION_BLOBS = {
+    48: "441001b31304baa7576fd9897646080512481ec1",
+    49: "8a7de9f55397d16f5f0119cd62a86c633476b25f",
+    50: "04456f8a6af46f32d97399cd774ca5894d379d56",
+    51: "13c442b17102791d202e2b0cd29ded886113a206",
+    52: "299a6874c530451051207dd92816f99bc4107650",
+    53: "472db0c8ef072baf50c3e46aaffea51b575150ba",
+    54: "d57aa163f2f979158f5a31e6d553bacee7c91bad",
+}
+
 EXPECTED_INDEXES = {
     50: [("idx_bookmark_user_created_id", "bookmarks", "user_id, created_at, id")],
     51: [("idx_dsa_submission_user_time", "dsa_code_submissions", "user_id, submitted_at")],
@@ -27,6 +40,24 @@ EXPECTED_INDEXES = {
     54: [("idx_dsa_submission_exercise_user_time", "dsa_code_submissions", "exercise_id, user_id, submitted_at")],
 }
 
+
+def git_blob_id(content: bytes) -> str:
+    """Return Git's content-addressed blob ID for exact migration bytes."""
+    header = f"blob {len(content)}\\0".encode("ascii")
+    return hashlib.sha1(header + content).hexdigest()
+
+def assert_recent_migration_immutability(versions: dict[int, Path]) -> None:
+    for version, expected_blob in PINNED_RECENT_MIGRATION_BLOBS.items():
+        path = versions.get(version)
+        if path is None:
+            fail(f"pinned Flyway migration V{version} is missing")
+        actual_blob = git_blob_id(path.read_bytes())
+        if actual_blob != expected_blob:
+            fail(
+                f"applied Flyway migration V{version} was modified: "
+                f"expected Git blob {expected_blob}, found {actual_blob}; "
+                "add a new versioned migration instead of editing history"
+            )
 
 def normalized(statement: str) -> str:
     without_comments = re.sub(r"(?m)^\s*--[^\n]*(?:\n|$)", " ", statement)
@@ -52,6 +83,7 @@ def main() -> None:
         fail(f"Flyway version sequence has gaps: missing={sorted(expected_versions - set(versions))}")
     if max(versions) < 54:
         fail(f"expected reviewed migrations through V54, found V{max(versions)}")
+    assert_recent_migration_immutability(versions)
 
     checks = 0
     index_names: set[str] = set()
@@ -128,8 +160,9 @@ def main() -> None:
                 fail(f"V{version} index names differ from the reviewed definitions")
 
     print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} statements.")
+    print("PASS Migration immutability: exact reviewed V48-V54 Git blob IDs match the committed source bytes.")
     print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected named indexes and ordered columns.")
-    print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified.")
+    print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified. The V48-V54 immutability pin does not cover older migration files.")
 
 
 if __name__ == "__main__":

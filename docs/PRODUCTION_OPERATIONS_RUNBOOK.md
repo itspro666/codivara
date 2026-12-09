@@ -37,6 +37,8 @@ Production backup design must include:
 
 A successful dump command alone is not a verified backup. Only a successful restore followed by application-level checks demonstrates recoverability.
 
+The static migration validator also pins the exact Git blob IDs of reviewed migrations V48-V54. This catches accidental edits to those already-versioned SQL files before CI proceeds; future schema changes must use a new Flyway version. The pin currently covers V48-V54 only and is not a substitute for Flyway runtime validation or a prior-release upgrade rehearsal.
+
 The repository's Docker integration suite includes a disposable CI-only logical dump/restore drill. When that job is executed successfully, it provides evidence that the current schema and selected table contents/indexes can be restored into a second ephemeral MySQL 8.4 schema. It does **not** verify production backup encryption, off-host storage, retention, point-in-time recovery, independent credentials, or restoration from an actual production backup. Keep the production restore evidence ledger OPEN until an authorized isolated restore of the deployed backup completes.
 
 ### Redis and Kafka
