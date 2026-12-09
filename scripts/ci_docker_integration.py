@@ -121,6 +121,38 @@ def tamper_role_claim(token: str, role: str) -> str:
     return f"{parts[0]}.{encoded}.{parts[2]}"
 
 
+def assert_flyway_migrations_applied() -> None:
+    """Verify the disposable Compose MySQL database completed its Flyway migration."""
+    history = mysql_scalar(
+        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
+        "FROM flyway_schema_history"
+    )
+    try:
+        migration_count, latest_version, failed_count = (int(value) for value in history.split("|"))
+    except (TypeError, ValueError) as exc:
+        raise AssertionError(f"Unexpected Flyway history response: {history!r}") from exc
+
+    if migration_count < 54 or latest_version < 54 or failed_count != 0:
+        raise AssertionError(
+            "Flyway migration history is incomplete or contains failed entries: "
+            f"count={migration_count}, latest=V{latest_version}, failed={failed_count}"
+        )
+
+    recent_successes = int(mysql_scalar(
+        "SELECT COUNT(DISTINCT version) FROM flyway_schema_history "
+        "WHERE version IN ('48','49','50','51','52','53','54') AND success = 1"
+    ))
+    if recent_successes != 7:
+        raise AssertionError(
+            f"Expected successful Flyway V48–V54 entries, found {recent_successes}/7"
+        )
+    print(
+        "PASS Flyway database migration: "
+        f"{migration_count} applied entries, latest V{latest_version}, no failed entries; V48–V54 successful"
+    )
+
+
 def assert_security_headers() -> None:
     status, body, headers = request("GET", "/", base=WEB)
     expect(status, 200, "frontend serves SPA")
@@ -578,6 +610,7 @@ def dsa_learning_and_progress() -> None:
 
 def main() -> None:
     wait_for_services()
+    assert_flyway_migrations_applied()
     assert_security_headers()
     auth_and_database_authorization()
     content_review_and_search()
