@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "backend/src/main/resources/db/migration"
 RECENT_VERSIONS = range(48, 55)
 FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\b", re.IGNORECASE)
+SCHEMA_SOURCES = {
+    "bookmarks": "V1__create_backend_atlas_schema.sql",
+    "quiz_sessions": "V4__secure_quiz_sessions.sql",
+    "dsa_code_submissions": "V12__add_dsa_online_judge.sql",
+}
 EXPECTED_INDEXES = {
     50: [("idx_bookmark_user_created_id", "bookmarks", "user_id, created_at, id")],
     51: [("idx_dsa_submission_user_time", "dsa_code_submissions", "user_id, submitted_at")],
@@ -104,6 +109,21 @@ def main() -> None:
                     for expected_name, expected_table, expected_columns in expected
                 }:
                     fail(f"V{version} unexpected index definition: {name} ON {table} ({columns})")
+                schema_path = MIGRATIONS / SCHEMA_SOURCES[table]
+                schema_sql = schema_path.read_text(encoding="utf-8")
+                table_match = re.search(
+                    rf"CREATE\\s+TABLE\\s+`?{re.escape(table)}`?\\s*\\((.*?)\\)\\s*ENGINE",
+                    schema_sql, re.IGNORECASE | re.DOTALL
+                )
+                if not table_match:
+                    fail(f"cannot locate baseline CREATE TABLE for {table} in {schema_path.name}")
+                for column in columns.split(", "):
+                    if not re.search(
+                        rf"(?m)^\\s*`?{re.escape(column)}`?\\s+",
+                        table_match.group(1), re.IGNORECASE
+                    ):
+                        fail(f"V{version} index column {table}.{column} is absent from baseline schema")
+                    checks += 1
             if found_names != {item[0] for item in expected}:
                 fail(f"V{version} index names differ from the reviewed definitions")
 
