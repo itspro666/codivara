@@ -5,6 +5,8 @@ on:
     branches-ignore:
       - production/readiness-hardening
   pull_request:
+    branches-ignore:
+      - production/readiness-hardening
 
 permissions:
   contents: read

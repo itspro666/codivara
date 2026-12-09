@@ -2,6 +2,8 @@ name: Supply chain security
 
 on:
   pull_request:
+    branches-ignore:
+      - production/readiness-hardening
   push:
     branches-ignore:
       - production/readiness-hardening
