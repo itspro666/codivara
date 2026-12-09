@@ -129,7 +129,7 @@ def main() -> None:
 
     print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} statements.")
     print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected named indexes and ordered columns.")
-    print("NOTE: Static policy only. MySQL parser execution, clean-install/upgrade, lock duration and restore validation remain unverified.")
+    print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified.")
 
 
 if __name__ == "__main__":
