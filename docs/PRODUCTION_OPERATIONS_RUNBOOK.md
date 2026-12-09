@@ -37,7 +37,7 @@ Production backup design must include:
 
 A successful dump command alone is not a verified backup. Only a successful restore followed by application-level checks demonstrates recoverability.
 
-The Docker integration suite also checks that every SQL migration-history row has a checksum, restarts the backend after its API smoke tests, waits for readiness, and confirms the Flyway history row count/version/failure state is unchanged. This is a CI-only repeat-startup validation, not a rehearsal from an older release snapshot.
+The Docker integration suite also requires exactly 54 successful SQL migration versions (V1–V54), with no gaps or failed entries and no SQL migration-history rows missing checksums. After API smoke tests it restarts the backend, waits for readiness, and confirms the complete Flyway history snapshot (row count, successful-version count and range, failed-entry count, and checksum-gap count) is unchanged. This is a CI-only clean-install/repeat-startup validation, not a rehearsal from an older release snapshot.
 
 The static migration validator also pins the exact Git blob IDs of reviewed migrations V48-V54. This catches accidental edits to those already-versioned SQL files before CI proceeds; future schema changes must use a new Flyway version. The pin currently covers V48-V54 only and is not a substitute for Flyway runtime validation or a prior-release upgrade rehearsal.
 
