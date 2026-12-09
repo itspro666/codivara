@@ -10,7 +10,7 @@ from validate_learning_library import fail, lex_mysql, split_mysql_statements
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "backend/src/main/resources/db/migration"
 RECENT_VERSIONS = range(48, 55)
-FORBIDDEN = re.compile(r"^\\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\\b", re.IGNORECASE)
+FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|DELETE|REPLACE|RENAME)\b", re.IGNORECASE)
 EXPECTED_INDEXES = {
     50: [("idx_bookmark_user_created_id", "bookmarks", "user_id, created_at, id")],
     51: [("idx_dsa_submission_user_time", "dsa_code_submissions", "user_id, submitted_at")],
@@ -24,13 +24,13 @@ EXPECTED_INDEXES = {
 
 
 def normalized(statement: str) -> str:
-    return re.sub(r"\\s+", " ", statement.strip().rstrip(";")).lower()
+    return re.sub(r"\s+", " ", statement.strip().rstrip(";")).lower()
 
 
 def main() -> None:
     versions: dict[int, Path] = {}
     for path in MIGRATIONS.glob("V*__*.sql"):
-        match = re.fullmatch(r"V(\\d+)__[A-Za-z0-9_]+\\.sql", path.name)
+        match = re.fullmatch(r"V(\d+)__[A-Za-z0-9_]+\.sql", path.name)
         if not match:
             fail(f"migration filename does not follow Flyway versioned naming: {path.name}")
         version = int(match.group(1))
@@ -74,10 +74,10 @@ def main() -> None:
         elif version == 49:
             if len(statements) != 2:
                 fail("V49 must contain exactly two catalogue seed statements")
-            targets = [re.match(r"insert into (\\w+)", normalized(item), re.IGNORECASE) for item in statements]
+            targets = [re.match(r"insert into (\w+)", normalized(item), re.IGNORECASE) for item in statements]
             if any(match is None for match in targets) or {match.group(1).lower() for match in targets if match} != {"technologies", "topics"}:
                 fail("V49 may seed only technologies and topics")
-            if any(not re.search(r"\\bnot exists\\s*\\(", item, re.IGNORECASE) for item in statements):
+            if any(not re.search(r"\bnot exists\s*\(", item, re.IGNORECASE) for item in statements):
                 fail("both V49 catalogue seeds must use insert-if-absent guards")
 
         else:
@@ -88,7 +88,7 @@ def main() -> None:
             for statement in statements:
                 value = normalized(statement)
                 match = re.fullmatch(
-                    r"create index (\\w+) on (\\w+) \\(([^)]+)\\)", value, re.IGNORECASE
+                    r"create index (\w+) on (\w+) \(([^)]+)\)", value, re.IGNORECASE
                 )
                 if not match:
                     fail(f"V{version} contains an index statement outside the exact reviewed shape")
