@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
     indexes=@Index(name="idx_quiz_event_outbox_pending", columnList="published_at,next_attempt_at,id"))
 public class QuizEventOutbox {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @Column(name="event_id", nullable=false, length=36, unique=true, columnDefinition="char(36)") private String eventId;
+    @Column(name="event_id", nullable=false, length=36, columnDefinition="char(36)") private String eventId;
     @Column(name="event_type", nullable=false, length=100) private String eventType;
     @Column(name="aggregate_id", nullable=false) private Long aggregateId;
     @Column(nullable=false, columnDefinition="json") private String payload;
