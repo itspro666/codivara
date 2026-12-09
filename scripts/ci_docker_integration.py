@@ -203,12 +203,17 @@ printf 'PASS restore drill: row counts match (%s); all 6 reviewed indexes restor
 def assert_flyway_migrations_applied() -> None:
     """Verify the disposable Compose MySQL database completed its Flyway migration."""
     history = mysql_scalar(
-        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
+        "SELECT CONCAT(COUNT(*), '|', "
+        "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
+        "COALESCE(MIN(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(MAX(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
         "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
         "FROM flyway_schema_history"
     )
     try:
-        migration_count, latest_version, failed_count = (int(value) for value in history.split("|"))
+        history_count, successful_versions, first_version, latest_version, failed_count = (
+            int(value) for value in history.split("|")
+        )
     except (TypeError, ValueError) as exc:
         raise AssertionError(f"Unexpected Flyway history response: {history!r}") from exc
 
@@ -220,10 +225,18 @@ def assert_flyway_migrations_applied() -> None:
             f"Flyway history contains {checksum_gaps} SQL migration rows without checksums"
         )
 
-    if migration_count < 54 or latest_version < 54 or failed_count != 0:
+    if (
+        history_count != 54
+        or successful_versions != 54
+        or first_version != 1
+        or latest_version != 54
+        or failed_count != 0
+    ):
         raise AssertionError(
-            "Flyway migration history is incomplete or contains failed entries: "
-            f"count={migration_count}, latest=V{latest_version}, failed={failed_count}"
+            "Flyway history must contain exactly one successful SQL migration for every version V1–V54 "
+            "and no failed entries: "
+            f"rows={history_count}, successful_versions={successful_versions}, "
+            f"range=V{first_version}–V{latest_version}, failed={failed_count}"
         )
 
     recent_successes = int(mysql_scalar(
@@ -236,8 +249,8 @@ def assert_flyway_migrations_applied() -> None:
         )
     print(
         "PASS Flyway database migration: "
-        f"{migration_count} applied entries, latest V{latest_version}, no failed entries, "
-        f"{checksum_gaps} SQL checksum gaps; V48–V54 successful"
+        f"{history_count} history rows, {successful_versions} successful SQL versions (V{first_version}–V{latest_version}), "
+        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V54 successful"
     )
 
     mysql_version = mysql_scalar("SELECT VERSION()")
