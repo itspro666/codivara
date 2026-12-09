@@ -369,6 +369,60 @@ def auth_and_database_authorization() -> None:
     status, _, _ = request("GET", "/api/auth/me", token=token)
     expect(status, 200, "newly registered user's identity endpoint")
 
+    # Exercise the real quiz transaction and prove its outbox row commits with the attempt.
+    status, quiz, _ = request("POST", "/api/quizzes/start", token=token, body={
+        "topicId": None,
+        "limit": 3,
+    })
+    expect(status, 200, "learner starts a quiz for transactional outbox smoke test")
+    quiz_questions = quiz.get("questions", [])
+    if not quiz_questions:
+        raise AssertionError("Quiz smoke test requires at least one published MCQ question")
+    quiz_answers = {}
+    for question in quiz_questions:
+        options = question.get("options", [])
+        if not options:
+            raise AssertionError(f"Published quiz question {question.get('id')} has no answer options")
+        quiz_answers[str(question["id"])] = options[0]["id"]
+
+    status, submitted, _ = request("POST", "/api/quizzes/submit", token=token, body={
+        "sessionId": quiz["sessionId"],
+        "answers": quiz_answers,
+        "durationSeconds": 0,
+        "mode": "QUIZ",
+    })
+    expect(status, 200, "quiz submission commits attempt and transactional outbox event")
+    attempt_id = int(submitted["attemptId"])
+    outbox_rows = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_event_outbox "
+        f"WHERE aggregate_id = {attempt_id} AND event_type = 'QUIZ_COMPLETED' "
+        "AND JSON_VALID(payload) "
+        f"AND JSON_UNQUOTE(JSON_EXTRACT(payload, '$.attemptId')) = '{attempt_id}' "
+        f"AND JSON_UNQUOTE(JSON_EXTRACT(payload, '$.userId')) = '{int(user_id)}'"
+    )
+    if outbox_rows != "1":
+        raise AssertionError(
+            f"Quiz attempt {attempt_id} did not produce exactly one matching durable outbox event: {outbox_rows}"
+        )
+    print("PASS transactional outbox: quiz attempt and matching JSON event persisted")
+
+    status, _, _ = request("POST", "/api/quizzes/submit", token=token, body={
+        "sessionId": quiz["sessionId"],
+        "answers": quiz_answers,
+        "durationSeconds": 0,
+        "mode": "QUIZ",
+    })
+    expect(status, 409, "duplicate quiz submission is rejected")
+    duplicate_rows = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_event_outbox "
+        f"WHERE aggregate_id = {attempt_id} AND event_type = 'QUIZ_COMPLETED'"
+    )
+    if duplicate_rows != "1":
+        raise AssertionError(
+            f"Duplicate quiz submission changed outbox event count for attempt {attempt_id}: {duplicate_rows}"
+        )
+    print("PASS transactional outbox: duplicate quiz submission did not create another event")
+
     unique_lang = {
         "name": f"CI Authorization {SUFFIX}",
         "slug": f"ci-authorization-{SUFFIX}",
