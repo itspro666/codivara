@@ -20,7 +20,7 @@ public class KafkaQuizEventPublisher {
     public KafkaQuizEventPublisher(KafkaTemplate<String,String> kafka,QuizEventOutboxRepository repository) {
         this.kafka=kafka; this.repository=repository;
     }
-    @Scheduled(fixedDelayString="\${app.kafka.outbox.poll-interval-ms:5000}")
+    @Scheduled(fixedDelayString="${app.kafka.outbox.poll-interval-ms:5000}")
     @Transactional
     public void dispatchPendingEvents() {
         List<QuizEventOutbox> pending=repository.findPendingForUpdate(
@@ -41,7 +41,7 @@ public class KafkaQuizEventPublisher {
         }
     }
 
-    @Scheduled(cron="\${app.kafka.outbox.retention-cron:0 30 3 * * *}")
+    @Scheduled(cron="${app.kafka.outbox.retention-cron:0 30 3 * * *}")
     @Transactional
     public void prunePublishedEvents() {
         int deleted = repository.deletePublishedBefore(LocalDateTime.now().minusDays(30));
