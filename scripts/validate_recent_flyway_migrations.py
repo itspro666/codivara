@@ -24,7 +24,9 @@ EXPECTED_INDEXES = {
 
 
 def normalized(statement: str) -> str:
-    return re.sub(r"\s+", " ", statement.strip().rstrip(";")).lower()
+    without_comments = re.sub(r"(?m)^\s*--[^\n]*(?:\n|$)", " ", statement)
+    without_comments = re.sub(r"/\*.*?\*/", " ", without_comments, flags=re.DOTALL)
+    return re.sub(r"\s+", " ", without_comments.strip().rstrip(";")).lower()
 
 
 def main() -> None:
