@@ -121,6 +121,85 @@ def tamper_role_claim(token: str, role: str) -> str:
     return f"{parts[0]}.{encoded}.{parts[2]}"
 
 
+def assert_disposable_mysql_restore_drill() -> None:
+    """Dump and restore the CI-only MySQL database into a separate disposable schema."""
+    shell_script = r"""
+set -eu
+DUMP_FILE="$(mktemp /tmp/codivara-restore-drill.XXXXXX.sql)"
+cleanup() {
+  MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "DROP DATABASE IF EXISTS codivara_restore_drill" >/dev/null 2>&1 || true
+  rm -f "$DUMP_FILE"
+}
+trap cleanup EXIT
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e \
+  "CREATE DATABASE codivara_restore_drill CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump \
+  --single-transaction --routines --triggers --events --hex-blob --no-tablespaces \
+  -uroot backend_atlas > "$DUMP_FILE"
+test -s "$DUMP_FILE"
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot codivara_restore_drill < "$DUMP_FILE"
+
+SOURCE_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT CONCAT(
+    (SELECT COUNT(*) FROM backend_atlas.app_users), '|',
+    (SELECT COUNT(*) FROM backend_atlas.questions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.topics), '|',
+    (SELECT COUNT(*) FROM backend_atlas.flyway_schema_history), '|',
+    (SELECT COUNT(*) FROM backend_atlas.dsa_code_submissions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.quiz_sessions)
+  )")"
+RESTORED_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT CONCAT(
+    (SELECT COUNT(*) FROM codivara_restore_drill.app_users), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.questions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.topics), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.flyway_schema_history), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.dsa_code_submissions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_sessions)
+  )")"
+if [ "$SOURCE_COUNTS" != "$RESTORED_COUNTS" ]; then
+  printf 'Restore row-count mismatch: source=%s restored=%s\n' "$SOURCE_COUNTS" "$RESTORED_COUNTS" >&2
+  exit 21
+fi
+
+RESTORED_INDEXES="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT COUNT(DISTINCT CONCAT(table_name, '.', index_name))
+   FROM information_schema.statistics
+   WHERE table_schema = 'codivara_restore_drill'
+     AND ((table_name = 'bookmarks' AND index_name = 'idx_bookmark_user_created_id')
+       OR (table_name = 'dsa_code_submissions' AND index_name IN (
+         'idx_dsa_submission_user_time',
+         'idx_dsa_submission_verdict_time',
+         'idx_dsa_submission_exercise_user_time'))
+       OR (table_name = 'quiz_sessions' AND index_name IN (
+         'idx_quiz_session_submitted_retention',
+         'idx_quiz_session_expiry_retention')))"
+)"
+if [ "$RESTORED_INDEXES" != "6" ]; then
+  printf 'Restore index mismatch: expected 6 reviewed indexes, found %s\n' "$RESTORED_INDEXES" >&2
+  exit 22
+fi
+
+printf 'PASS restore drill: row counts match (%s); all 6 reviewed indexes restored\n' "$SOURCE_COUNTS"
+"""
+    result = subprocess.run(
+        ["docker", "compose", "exec", "-T", "mysql", "sh", "-c", shell_script],
+        text=True, capture_output=True, check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Disposable MySQL backup/restore drill failed: "
+            f"{result.stderr.strip() or result.stdout.strip()}"
+        )
+    output = result.stdout.strip()
+    if "PASS restore drill:" not in output:
+        raise AssertionError(f"Restore drill did not report its success marker: {output!r}")
+    print(output)
+
+
 def assert_flyway_migrations_applied() -> None:
     """Verify the disposable Compose MySQL database completed its Flyway migration."""
     history = mysql_scalar(
@@ -642,6 +721,7 @@ def dsa_learning_and_progress() -> None:
 def main() -> None:
     wait_for_services()
     assert_flyway_migrations_applied()
+    assert_disposable_mysql_restore_drill()
     assert_security_headers()
     auth_and_database_authorization()
     content_review_and_search()
