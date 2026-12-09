@@ -43,8 +43,9 @@ EXPECTED_INDEXES = {
 
 def git_blob_id(content: bytes) -> str:
     """Return Git's content-addressed blob ID for exact migration bytes."""
-    header = f"blob {len(content)}\\0".encode("ascii")
+    header = f"blob {len(content)}\0".encode("ascii")
     return hashlib.sha1(header + content).hexdigest()
+
 
 def assert_recent_migration_immutability(versions: dict[int, Path]) -> None:
     for version, expected_blob in PINNED_RECENT_MIGRATION_BLOBS.items():
