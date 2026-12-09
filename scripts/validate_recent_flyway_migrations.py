@@ -112,14 +112,14 @@ def main() -> None:
                 schema_path = MIGRATIONS / SCHEMA_SOURCES[table]
                 schema_sql = schema_path.read_text(encoding="utf-8")
                 table_match = re.search(
-                    rf"CREATE\\s+TABLE\\s+`?{re.escape(table)}`?\\s*\\((.*?)\\)\\s*ENGINE",
+                    rf"CREATE\s+TABLE\s+`?{re.escape(table)}`?\s*\((.*?)\)\s*ENGINE",
                     schema_sql, re.IGNORECASE | re.DOTALL
                 )
                 if not table_match:
                     fail(f"cannot locate baseline CREATE TABLE for {table} in {schema_path.name}")
                 for column in columns.split(", "):
                     if not re.search(
-                        rf"(?m)^\\s*`?{re.escape(column)}`?\\s+",
+                        rf"(?m)^\s*`?{re.escape(column)}`?\s+",
                         table_match.group(1), re.IGNORECASE
                     ):
                         fail(f"V{version} index column {table}.{column} is absent from baseline schema")
