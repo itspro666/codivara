@@ -152,6 +152,37 @@ def assert_flyway_migrations_applied() -> None:
         f"{migration_count} applied entries, latest V{latest_version}, no failed entries; V48–V54 successful"
     )
 
+    mysql_version = mysql_scalar("SELECT VERSION()")
+    if not mysql_version.startswith("8.4."):
+        raise AssertionError(f"Expected the Compose MySQL 8.4 runtime, found {mysql_version!r}")
+    print(f"PASS database engine version: MySQL {mysql_version}")
+
+    expected_indexes = (
+        ("bookmarks", "idx_bookmark_user_created_id", "user_id, created_at, id"),
+        ("dsa_code_submissions", "idx_dsa_submission_user_time", "user_id, submitted_at"),
+        ("dsa_code_submissions", "idx_dsa_submission_verdict_time", "verdict, submitted_at"),
+        ("quiz_sessions", "idx_quiz_session_submitted_retention", "submitted_at, id"),
+        ("quiz_sessions", "idx_quiz_session_expiry_retention", "expires_at, id"),
+        ("dsa_code_submissions", "idx_dsa_submission_exercise_user_time", "exercise_id, user_id, submitted_at"),
+    )
+    for table, index_name, expected_columns in expected_indexes:
+        engine = mysql_scalar(
+            "SELECT COALESCE(MAX(engine), '') FROM information_schema.tables "
+            f"WHERE table_schema = DATABASE() AND table_name = '{table}'"
+        )
+        if engine.upper() != "INNODB":
+            raise AssertionError(f"Expected {table} to use InnoDB, found {engine!r}")
+        actual_columns = mysql_scalar(
+            "SELECT COALESCE(GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR ', '), '') "
+            "FROM information_schema.statistics "
+            f"WHERE table_schema = DATABASE() AND table_name = '{table}' AND index_name = '{index_name}'"
+        )
+        if actual_columns != expected_columns:
+            raise AssertionError(
+                f"Index {index_name} has columns {actual_columns!r}; expected {expected_columns!r}"
+            )
+        print(f"PASS database index: {table}.{index_name} ({actual_columns})")
+
 
 def assert_security_headers() -> None:
     status, body, headers = request("GET", "/", base=WEB)
