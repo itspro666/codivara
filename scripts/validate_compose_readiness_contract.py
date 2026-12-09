@@ -11,7 +11,7 @@ SECURITY = (ROOT / "backend/src/main/java/com/backendatlas/config/SecurityConfig
 CHECKS = [
     ("Spring Boot availability probes are enabled", "probes:\n        enabled: true" in APP),
     ("backend container healthcheck targets the readiness group", "http://127.0.0.1:8080/actuator/health/readiness" in COMPOSE),
-    ("MySQL healthcheck authenticates as the application user and executes a query against the application database", "MYSQL_PWD=" in COMPOSE and "$MYSQL_PASSWORD" in COMPOSE and "$MYSQL_USER" in COMPOSE and "$MYSQL_DATABASE" in COMPOSE and "SELECT 1" in COMPOSE and "mysqladmin ping" not in COMPOSE),
+    ("MySQL healthcheck authenticates as the application user and executes a query against the application database", "MYSQL_PWD=" in COMPOSE and (chr(36) * 2 + "MYSQL_PASSWORD") in COMPOSE and (chr(36) * 2 + "MYSQL_USER") in COMPOSE and (chr(36) * 2 + "MYSQL_DATABASE") in COMPOSE and "SELECT 1" in COMPOSE and "mysqladmin ping" not in COMPOSE),
     ("readiness health endpoint remains accessible to the container probe", '"/actuator/health", "/actuator/health/**").permitAll()' in SECURITY),
     ("frontend startup is gated on backend health", "condition: service_healthy" in COMPOSE.split("  frontend:\n", 1)[1]),
     ("healthcheck retains bounded interval, timeout and retry settings", "interval: 15s" in COMPOSE and "timeout: 6s" in COMPOSE and "retries: 15" in COMPOSE),
