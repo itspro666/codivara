@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
     indexes=@Index(name="idx_quiz_event_outbox_pending", columnList="published_at,next_attempt_at,id"))
 public class QuizEventOutbox {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
-    @Column(name="event_id", nullable=false, length=36, unique=true) private String eventId;
+    @Column(name="event_id", nullable=false, length=36, unique=true, columnDefinition="char(36)") private String eventId;
     @Column(name="event_type", nullable=false, length=100) private String eventType;
     @Column(name="aggregate_id", nullable=false) private Long aggregateId;
     @Column(nullable=false, columnDefinition="json") private String payload;
@@ -22,8 +22,9 @@ public class QuizEventOutbox {
         this.payload=payload; this.createdAt=now; this.nextAttemptAt=now;
     }
     public Long getId(){return id;} public String getEventId(){return eventId;}
-    public String getPayload(){return payload;} public int getAttempts(){return attempts;}
+    public String getPayload(){return payload;} public String getEventType(){return eventType;} public Long getAggregateId(){return aggregateId;} public int getAttempts(){return attempts;} public LocalDateTime getCreatedAt(){return createdAt;}
     public void markPublished(LocalDateTime now){publishedAt=now;lastError=null;}
+    public LocalDateTime getNextAttemptAt(){return nextAttemptAt;} public String getLastError(){return lastError;}
     public void markFailed(LocalDateTime now,Exception failure){
         attempts++;
         long delay=Math.min(900L,5L << Math.min(attempts-1,8));

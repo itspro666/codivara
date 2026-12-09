@@ -171,7 +171,7 @@ def main() -> None:
             if found_names != {item[0] for item in expected}:
                 fail(f"V{version} index names differ from the reviewed definitions")
 
-    print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V54 reviewed across {checks} statements.")
+    print(f"PASS Flyway safety: {len(versions)} contiguous versioned migrations; V48–V55 reviewed across {checks} statements.")
     print("PASS Migration immutability: exact reviewed V48-V54 Git blob IDs match the committed source bytes.")
     print("PASS Exact targets: V48 account token marker; V49 technologies/topics seeds; V50–V54 expected indexes; V55 transactional quiz outbox.")
     print("NOTE: Static policy only. CI separately exercises a disposable MySQL clean install and logical restore; prior-release upgrade, lock duration and production recovery remain unverified. The V48-V54 immutability pin does not cover older migration files.")
