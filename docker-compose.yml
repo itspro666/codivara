@@ -16,7 +16,7 @@ services:
     volumes:
       - atlas-mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", 'result=$(MYSQL_PWD="$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -Nse "SELECT 1") && [ "$result" = "1" ]']
+      test: ["CMD-SHELL", 'result=$$(MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h 127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse "SELECT 1") && [ "$$result" = "1" ]']
       interval: 10s
       timeout: 5s
       retries: 15
