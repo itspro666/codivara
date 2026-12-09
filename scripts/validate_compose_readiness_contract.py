@@ -9,7 +9,7 @@ APP = (ROOT / "backend/src/main/resources/application.yml").read_text(encoding="
 SECURITY = (ROOT / "backend/src/main/java/com/backendatlas/config/SecurityConfig.java").read_text(encoding="utf-8")
 
 CHECKS = [
-    ("Spring Boot availability probes are enabled", "probes:" in APP and "enabled: true" in APP.split("probes:", 1)[1].split("\n", 1)[0]),
+    ("Spring Boot availability probes are enabled", "probes:\n        enabled: true" in APP),
     ("backend container healthcheck targets the readiness group", "http://127.0.0.1:8080/actuator/health/readiness" in COMPOSE),
     ("readiness health endpoint remains accessible to the container probe", '"/actuator/health", "/actuator/health/**").permitAll()' in SECURITY),
     ("frontend startup is gated on backend health", "condition: service_healthy" in COMPOSE.split("  frontend:\n", 1)[1]),
