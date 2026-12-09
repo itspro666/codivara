@@ -742,11 +742,16 @@ def dsa_learning_and_progress() -> None:
 
 def restart_backend_and_verify_flyway() -> None:
     """Prove an ordinary backend restart validates and reuses existing migrations."""
-    history_before = mysql_scalar(
-        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
-        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
+    history_snapshot_sql = (
+        "SELECT CONCAT(COUNT(*), '|', "
+        "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
+        "COALESCE(MIN(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(MAX(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0), '|', "
+        "SUM(CASE WHEN type = 'SQL' AND checksum IS NULL THEN 1 ELSE 0 END)) "
         "FROM flyway_schema_history"
     )
+    history_before = mysql_scalar(history_snapshot_sql)
     result = subprocess.run(
         ["docker", "compose", "restart", "backend"],
         text=True, capture_output=True, check=False, timeout=90,
@@ -766,11 +771,7 @@ def restart_backend_and_verify_flyway() -> None:
         time.sleep(3)
     else:
         raise RuntimeError(f"Backend did not become ready after restart: {last}")
-    history_after = mysql_scalar(
-        "SELECT CONCAT(COUNT(*), '|', COALESCE(MAX(CAST(version AS UNSIGNED)), 0), '|', "
-        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
-        "FROM flyway_schema_history"
-    )
+    history_after = mysql_scalar(history_snapshot_sql)
     if history_after != history_before:
         raise AssertionError(
             f"Flyway history changed across a no-change backend restart: {history_before} -> {history_after}"
