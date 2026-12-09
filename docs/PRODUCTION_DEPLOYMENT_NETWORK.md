@@ -14,7 +14,7 @@ Internet
   -> backend-data network (internal: true)
   -> MySQL, Redis and Kafka
 
-The frontend is not attached to backend-data and cannot directly address data services.
+The frontend is not attached to backend-data and cannot directly address data services. The MySQL healthcheck authenticates with the configured application user and executes `SELECT 1` against the application database; a running MySQL process with rejected credentials is not considered ready.
 
 The production overlay also applies `no-new-privileges` and drops all Linux capabilities for the backend and frontend containers. Both images run as non-root users. The backend image launches the JVM with `exec`, allowing Docker's stop signal to reach Spring Boot directly and its configured graceful-shutdown handling to run. The base Compose service allows 40 seconds for backend shutdown, exceeding Spring Boot's default 30-second shutdown-phase timeout; the Docker integration suite stops the backend, requires exit code 0, starts it again, and verifies readiness and unchanged Flyway history. The database and message/cache services are intentionally not given the same capability policy because their vendor entrypoints and storage initialization have different runtime requirements; harden those services only with service-specific validation.
 
