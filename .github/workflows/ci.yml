@@ -90,6 +90,8 @@ jobs:
         run: python scripts/validate_production_compose_network_v88.py
       - name: Validate Compose backend readiness probe contract
         run: python scripts/validate_compose_readiness_contract.py
+      - name: Validate recent Flyway migration safety contracts
+        run: python scripts/validate_recent_flyway_migrations.py
       - name: Validate production TLS reverse-proxy deployment contract
         run: python scripts/validate_production_tls_proxy_v89.py
       - name: Validate DSA judge candidate coverage and draft-only import policy
