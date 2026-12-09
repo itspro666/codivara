@@ -81,6 +81,34 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
     checks.append(("rendered frontend/backend share the application network", bool(frontend_net) and frontend_net in frontend_members and frontend_net in backend_members))
     checks.append(("rendered frontend is absent from the data network", bool(data_net) and data_net not in frontend_members))
     checks.append(("rendered backend and all data services share the data network", bool(data_net) and data_net in backend_members and all(data_net in members for members in data_members.values())))
+    checks.append((
+        "all five rendered services have enabled Docker healthchecks",
+        all(
+            isinstance(services.get(name, {}).get("healthcheck"), dict)
+            and bool(services[name]["healthcheck"].get("test"))
+            and services[name]["healthcheck"].get("disable") is not True
+            for name in ("mysql", "redis", "kafka", "backend", "frontend")
+        ),
+    ))
+    backend_dependencies = services.get("backend", {}).get("depends_on", {}) or {}
+    checks.append((
+        "rendered backend waits for healthy MySQL, Redis and Kafka dependencies",
+        all(
+            isinstance(backend_dependencies.get(name), dict)
+            and backend_dependencies[name].get("condition") == "service_healthy"
+            for name in ("mysql", "redis", "kafka")
+        ),
+    ))
+    frontend_dependencies = services.get("frontend", {}).get("depends_on", {}) or {}
+    checks.append((
+        "rendered frontend waits for healthy backend readiness",
+        isinstance(frontend_dependencies.get("backend"), dict)
+        and frontend_dependencies["backend"].get("condition") == "service_healthy",
+    ))
+    checks.append((
+        "rendered backend retains a 40-second graceful-stop window",
+        services.get("backend", {}).get("stop_grace_period") == "40s",
+    ))
     checks.append(("rendered data network is internal", bool(data_net) and networks.get(data_net, {}).get("internal") is True))
     return checks
 
