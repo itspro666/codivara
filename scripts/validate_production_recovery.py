@@ -17,7 +17,7 @@ CHECKS = [
     ("runbook requires owner-approved RPO and RTO before launch", "Database RPO" in RUNBOOK and "Service RTO" in RUNBOOK),
     ("runbook requires encryption before off-host backup storage", "Encryption before data leaves the host" in RUNBOOK and "Off-host storage" in RUNBOOK),
     ("runbook requires isolated restore validation before production recovery", "segregated recovery environment" in RUNBOOK and "never the live database as the first test" in RUNBOOK),
-    ("runbook prohibits deleting persistent volumes during routine operations", "Never use `docker compose down -v`" in RUNBOOK),
+    ("runbook prohibits deleting persistent volumes during routine operations", "Do not use `docker compose down -v`" in RUNBOOK),
     ("runbook documents MySQL first-initialization credential behavior", "Changing Compose environment values alone does not rotate credentials" in RUNBOOK),
     ("MySQL persistent volume remains declared", "atlas-mysql-data:" in COMPOSE and "atlas-mysql-data:/var/lib/mysql" in COMPOSE),
     ("production overlay does not remove or reinitialize the MySQL volume", "atlas-mysql-data" not in OVERLAY and "down -v" not in OVERLAY),
