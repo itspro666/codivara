@@ -45,14 +45,17 @@ class ProductionEnvironmentTests(unittest.TestCase):
     def test_rejects_local_or_malformed_cors_origins(self):
         for origin in ("http://app.example.com", "*", "https://localhost", "https://127.0.0.1",
                        "https://app.example.com/path", "https://user@app.example.com",
+                       "https://app.example.com:99999", "https://app.example.com:",
                        "https://app.example.com,"):
             with self.subTest(origin=origin):
                 env = dict(VALID, CORS_ALLOWED_ORIGINS=origin)
                 self.assertTrue(any("CORS_ALLOWED_ORIGINS" in e for e in validate_environment(env)))
 
-    def test_rejects_local_admin_domain(self):
-        env = dict(VALID, ADMIN_EMAIL="admin@service.local")
-        self.assertTrue(any("non-local" in e for e in validate_environment(env)))
+    def test_rejects_local_or_ip_admin_domain(self):
+        for email in ("admin@service.local", "admin@127.0.0.1", "admin@bad_domain.com"):
+            with self.subTest(email=email):
+                env = dict(VALID, ADMIN_EMAIL=email)
+                self.assertTrue(any("DNS domain" in e for e in validate_environment(env)))
 
     def test_does_not_accept_whitespace_in_secret(self):
         env = dict(VALID, MYSQL_ROOT_PASSWORD=" " + VALID["MYSQL_ROOT_PASSWORD"])

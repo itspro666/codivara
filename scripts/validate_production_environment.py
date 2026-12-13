@@ -29,6 +29,8 @@ def _valid_https_origin(value: str) -> bool:
             return False
         if parsed.query or parsed.fragment or parsed.path not in ("",):
             return False
+        # Accessing .port also rejects malformed or out-of-range numeric ports.
+        _ = parsed.port
         try:
             ipaddress.ip_address(host)
             return False
@@ -79,10 +81,19 @@ def validate_environment(env: dict[str, str]) -> list[str]:
         errors.append("ADMIN_EMAIL must be a valid non-local email address")
     else:
         domain = email.rsplit("@", 1)[1].lower()
-        if ("." not in domain or domain.startswith(".") or domain.endswith(".")
-                or domain == "localhost" or domain.endswith((".localhost", ".local"))
-                or domain == "local"):
-            errors.append("ADMIN_EMAIL must use a non-local dotted domain")
+        try:
+            ipaddress.ip_address(domain)
+            is_ip_literal = True
+        except ValueError:
+            is_ip_literal = False
+        labels = domain.split(".")
+        valid_dns = len(labels) >= 2 and all(
+            re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+            for label in labels
+        )
+        if (not valid_dns or is_ip_literal or domain == "localhost"
+                or domain.endswith((".localhost", ".local")) or domain == "local"):
+            errors.append("ADMIN_EMAIL must use a valid non-local DNS domain")
 
     origins = [item.strip() for item in env["CORS_ALLOWED_ORIGINS"].split(",")]
     if not origins or any(not _valid_https_origin(item) for item in origins):
