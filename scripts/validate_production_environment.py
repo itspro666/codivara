@@ -31,6 +31,8 @@ def _valid_https_origin(value: str) -> bool:
             return False
         # Accessing .port also rejects malformed or out-of-range numeric ports.
         _ = parsed.port
+        if parsed.netloc.endswith(":"):
+            return False
         try:
             ipaddress.ip_address(host)
             return False
