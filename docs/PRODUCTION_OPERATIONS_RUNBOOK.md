@@ -76,6 +76,10 @@ Each backup execution should record only non-secret metadata:
 
 Failure, missed schedule, stale backup, checksum mismatch, encryption failure or inaccessible storage must raise an actionable alert.
 
+### Database credential rotation
+
+The MySQL container image applies `MYSQL_USER`, `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` initialization values when the data directory is first created. Changing Compose environment values alone does not rotate credentials inside an existing persistent MySQL volume. For an existing deployment, use an authorized, reviewed MySQL account-rotation procedure (for example, alter the application and administrative accounts through a protected administrative session), coordinate the application `DB_PASSWORD` update, verify a fresh authenticated connection and only then retire the old credential. Never delete or recreate the database volume to force initialization. Record the rotation outcome without recording secret values.
+
 ## 4. Restore and disaster-recovery exercise
 
 Perform the first restore only in a segregated recovery environment with outbound access restricted and production credentials unavailable.

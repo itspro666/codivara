@@ -31,6 +31,9 @@ CHECKS = [
     ("Data network is marked internal to prevent direct external routing", "backend-data:\n    driver: bridge\n    internal: true" in BASE),
     ("MySQL readiness verifies application credentials and database access rather than process liveness alone", "SELECT 1" in BASE and "MYSQL_USER" in BASE and "MYSQL_DATABASE" in BASE and "MYSQL_PWD=" in BASE),
     ("Frontend is not attached to the backend data network", "      - backend-data" not in BASE.split("  frontend:\n", 1)[1].split("\nnetworks:", 1)[0]),
+    ("production environment preflight validates the MySQL root secret as well as application secrets", (ROOT / "scripts/validate_production_environment.py").is_file() and "MYSQL_ROOT_PASSWORD" in (ROOT / "scripts/validate_production_environment.py").read_text(encoding="utf-8")),
+    ("production environment preflight and its tests are wired into CI", "python scripts/validate_production_environment.py" in WORKFLOW and "python scripts/test_production_environment.py" in WORKFLOW),
+
 ]
 
 

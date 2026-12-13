@@ -42,6 +42,12 @@ HSTS is included in the example with a one-year max-age. Enable it only after HT
 
 Use Docker Compose v2.24 or newer because the overlay uses !reset merge tags. Supply the required production variables through the deployment environment or secret manager; do not add defaults or commit secret values. The overlay requires DB_PASSWORD, MYSQL_ROOT_PASSWORD, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD and CORS_ALLOWED_ORIGINS.
 
+Before Compose reads those values, run the repository preflight in the same secured deployment shell after the secret manager has injected the variables:
+
+    python scripts/validate_production_environment.py
+
+The preflight checks required values, minimum lengths, distinct secret values, the production administrator email and explicit HTTPS origins. It reports variable names and policy failures only; it never prints secret contents. A successful preflight does not replace the application's startup guard or the rendered Compose/network checks.
+
     docker compose -f docker-compose.yml -f docker-compose.production.yml config --quiet
     docker compose -f docker-compose.yml -f docker-compose.production.yml up --build -d
 
