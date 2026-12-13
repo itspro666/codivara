@@ -80,6 +80,8 @@ jobs:
         run: python scripts/validate_production_security_guard_v82.py
       - name: Validate production deployment environment secrets without displaying values
         run: python scripts/validate_production_environment.py
+      - name: Validate production recovery evidence and restore boundaries
+        run: python scripts/validate_production_recovery.py
       - name: Test production deployment environment preflight policy
         run: python scripts/test_production_environment.py
       - name: Validate strict production CORS origin parsing
