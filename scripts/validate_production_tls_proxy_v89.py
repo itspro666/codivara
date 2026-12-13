@@ -22,6 +22,7 @@ checks = {
     "forwarded host is pinned to configured server name": "proxy_set_header X-Forwarded-Host $server_name;" in proxy,
     "forwarded scheme is explicitly HTTPS": "proxy_set_header X-Forwarded-Proto https;" in proxy,
     "frontend preserves forwarded public scheme": "proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;" in frontend,
+    "frontend documentation does not claim an absent forwarded scheme is synthesized": "it is not synthesized here" in frontend and "fall back to the" not in frontend,
     "login rate-limit zone is keyed by binary client IP": "limit_req_zone $binary_remote_addr zone=codivara_auth_login:10m rate=10r/m;" in rate_limits,
     "registration rate-limit zone is keyed by binary client IP": "limit_req_zone $binary_remote_addr zone=codivara_auth_register:10m rate=1r/m;" in rate_limits,
     "login endpoint applies its edge rate-limit zone": "location = /api/auth/login" in proxy and "limit_req zone=codivara_auth_login burst=10 nodelay;" in proxy,
