@@ -75,7 +75,7 @@ class DsaJudgeServicePrivacyTest {
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
         when(currentUser.requireUser()).thenReturn(account);
-        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), any(), eq(29L)))
+        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), any(Object[].class)))
             .thenReturn(List.of());
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
@@ -83,7 +83,7 @@ class DsaJudgeServicePrivacyTest {
 
         assertEquals(404, exception.getStatusCode().value());
         assertEquals("Submission not found.", exception.getReason());
-        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), any(), any());
+        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), any(Object[].class));
     }
 
     @Test
