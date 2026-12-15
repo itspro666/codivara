@@ -13,9 +13,9 @@ CHECKS = [
     ("Redis host-published development port is reset", "redis:\n    ports: !reset []" in OVERLAY),
     ("Kafka host-published development port is reset", "kafka:\n    ports: !reset []" in OVERLAY),
     ("Backend API host-published development port is reset", "backend:\n    ports: !reset []" in OVERLAY),
-    ("Frontend is bound only to loopback for a host TLS reverse proxy", 'ports: !reset ["127.0.0.1:3000:80"]' in OVERLAY),
+    ("Frontend is bound only to loopback for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:80"]' in OVERLAY),
     ("Production overlay documents TLS reverse-proxy responsibility", "Terminate TLS in a host reverse proxy" in OVERLAY),
-    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24+" in OVERLAY),
+    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24.4+" in OVERLAY),
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
     ("CI provides explicit non-production test values for required production interpolation", all(f"{key}:" in WORKFLOW for key in ("DB_PASSWORD", "MYSQL_ROOT_PASSWORD", "CORS_ALLOWED_ORIGINS"))),
     ("Base development Compose config validation remains in CI", "docker compose config --quiet" in WORKFLOW),
@@ -30,7 +30,6 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         ports = services.get(name, {}).get("ports", []) or []
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
-    print(f"DEBUG rendered frontend ports: {frontend_ports!r}")
 
     def is_expected_frontend_port(port: object) -> bool:
         # Compose JSON output may retain short syntax as a string or normalize it
