@@ -22,7 +22,12 @@ def _limits(memory_mb: int, cpu_seconds: int, language: str) -> Callable[[], Non
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024 * 1024, 8 * 1024 * 1024))
         resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
-        resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
+        # GitHub-hosted CI runs many subprocesses under one shared UID; applying
+        # RLIMIT_NPROC there can prevent javac/node/g++ from starting. Production
+        # execution Pods use the dedicated non-root UID 10001, so retain the
+        # per-UID process cap in the isolated runtime where it is meaningful.
+        if os.getuid() == 10001:
+            resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
         resource.setrlimit(resource.RLIMIT_CPU, (max(2, cpu_seconds + 1), max(3, cpu_seconds + 2)))
         # Java and Node apply heap/old-space caps with runtime flags; RLIMIT_AS is
         # appropriate for Python/C++ where virtual address-space use is predictable.
