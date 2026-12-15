@@ -58,14 +58,16 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void disabledAccountCannotUseAnAlreadyIssuedToken() throws Exception {
-        when(users.findById(42L)).thenReturn(Optional.of(account(42L, "dev@example.com", "ADMIN", false)));
+        AppUser disabled = account(42L, "dev@example.com", "ADMIN", false);
+        when(users.findById(42L)).thenReturn(Optional.of(disabled));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
     @Test
     void mismatchedTokenEmailCannotAuthenticateAnotherAccountId() throws Exception {
-        when(users.findById(42L)).thenReturn(Optional.of(account(42L, "other@example.com", "ADMIN", true)));
+        AppUser mismatchedEmail = account(42L, "other@example.com", "ADMIN", true);
+        when(users.findById(42L)).thenReturn(Optional.of(mismatchedEmail));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
@@ -80,14 +82,16 @@ class JwtAuthenticationFilterTest {
 
     @Test
     void accountIdReturnedByRepositoryMustMatchTokenIdentity() throws Exception {
-        when(users.findById(42L)).thenReturn(Optional.of(account(43L, "dev@example.com", "ADMIN", true)));
+        AppUser mismatchedId = account(43L, "dev@example.com", "ADMIN", true);
+        when(users.findById(42L)).thenReturn(Optional.of(mismatchedId));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
 
     @Test
     void unknownDatabaseRoleFailsClosed() throws Exception {
-        when(users.findById(42L)).thenReturn(Optional.of(account(42L, "dev@example.com", "SUPERUSER", true)));
+        AppUser unknownRole = account(42L, "dev@example.com", "SUPERUSER", true);
+        when(users.findById(42L)).thenReturn(Optional.of(unknownRole));
         invoke(jwt.createToken(42L, "dev@example.com", "ADMIN"));
         assertNull(SecurityContextHolder.getContext().getAuthentication());
     }
