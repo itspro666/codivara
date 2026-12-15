@@ -30,13 +30,24 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         ports = services.get(name, {}).get("ports", []) or []
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
+
+    def is_expected_frontend_port(port: object) -> bool:
+        # Compose JSON output may retain short syntax as a string or normalize it
+        # to a long-syntax object, depending on the Compose CLI version.
+        if isinstance(port, str):
+            return port in {"127.0.0.1:3000:80", "127.0.0.1:3000:80/tcp"}
+        if isinstance(port, dict):
+            return (
+                str(port.get("host_ip", "")) == "127.0.0.1"
+                and str(port.get("published", "")) == "3000"
+                and int(port.get("target", 0)) == 80
+                and port.get("protocol", "tcp") == "tcp"
+            )
+        return False
+
     checks.append((
         "rendered frontend has exactly one loopback-only HTTP port 3000 to container 80",
-        len(frontend_ports) == 1
-        and str(frontend_ports[0].get("host_ip", "")) == "127.0.0.1"
-        and str(frontend_ports[0].get("published", "")) == "3000"
-        and int(frontend_ports[0].get("target", 0)) == 80
-        and frontend_ports[0].get("protocol", "tcp") == "tcp",
+        len(frontend_ports) == 1 and is_expected_frontend_port(frontend_ports[0]),
     ))
     return checks
 
