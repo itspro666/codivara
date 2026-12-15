@@ -21,7 +21,7 @@ checks = {
     "forwarded host is pinned to configured server name": "proxy_set_header X-Forwarded-Host $server_name;" in proxy,
     "forwarded scheme is explicitly HTTPS": "proxy_set_header X-Forwarded-Proto https;" in proxy,
     "frontend preserves forwarded public scheme": "proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;" in frontend,
-    "production frontend binding remains loopback-only": 'ports: !reset ["127.0.0.1:3000:80"]' in compose,
+    "production frontend binding remains loopback-only": 'ports: !override ["127.0.0.1:3000:80"]' in compose,
     "deployment docs cover public port restrictions": "Do not expose Docker daemon, database, Redis, Kafka, backend or port 3000 publicly." in docs,
     "deployment docs retain runner and publication gates": "Keep the public runner and judge disabled and all 540 learning records DRAFT / NOT_PUBLISHED" in docs,
     "CI invokes this validator": "validate_production_tls_proxy_v89.py" in workflow,
