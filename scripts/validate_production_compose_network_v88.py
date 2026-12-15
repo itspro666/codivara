@@ -30,6 +30,7 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         ports = services.get(name, {}).get("ports", []) or []
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
+    print(f"DEBUG rendered frontend ports: {frontend_ports!r}")
 
     def is_expected_frontend_port(port: object) -> bool:
         # Compose JSON output may retain short syntax as a string or normalize it
