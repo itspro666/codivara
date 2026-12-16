@@ -43,6 +43,7 @@ export default function TypingPracticePage() {
   const [elapsed, setElapsed] = useState(0)
   const [started, setStarted] = useState(false)
   const [finished, setFinished] = useState(false)
+  const [finalResult, setFinalResult] = useState<Result | null>(null)
   const [history, setHistory] = useState<Result[]>(() => {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') as Result[] } catch { return [] }
   })
@@ -69,12 +70,16 @@ export default function TypingPracticePage() {
   function changeTheme() {
     setThemeIndex(current => (current + 1 + Math.floor(Math.random() * (THEMES.length - 1))) % THEMES.length)
   }
-  function completeTest() {
+  function completeTest(finalTyped = typed) {
     if (finished) return
     setFinished(true)
     setStarted(false)
     const finalElapsed = Math.max(1, Math.min(elapsed, duration))
-    const result: Result = { wpm: Math.round((correct / 5) / (finalElapsed / 60)), accuracy, errors, duration: finalElapsed, date: new Date().toISOString() }
+    const finalCorrect = finalTyped.split('').reduce((count, char, index) => count + (char === passage[index] ? 1 : 0), 0)
+    const finalErrors = Math.max(0, finalTyped.length - finalCorrect)
+    const finalAccuracy = finalTyped.length ? Math.round(finalCorrect / finalTyped.length * 100) : 100
+    const result: Result = { wpm: Math.round((finalCorrect / 5) / (finalElapsed / 60)), accuracy: finalAccuracy, errors: finalErrors, duration: finalElapsed, date: new Date().toISOString() }
+    setFinalResult(result)
     setHistory(current => {
       const next = [result, ...current].slice(0, 25)
       localStorage.setItem(HISTORY_KEY, JSON.stringify(next))
@@ -86,10 +91,10 @@ export default function TypingPracticePage() {
     const next = value.slice(0, passage.length)
     if (next.length > 0 && !started) setStarted(true)
     setTyped(next)
-    if (next.length >= passage.length) window.setTimeout(() => completeTest(), 0)
+    if (next.length >= passage.length) window.setTimeout(() => completeTest(next), 0)
   }
   function restart(nextPassage = false) {
-    setTyped(''); setElapsed(0); setStarted(false); setFinished(false)
+    setTyped(''); setElapsed(0); setStarted(false); setFinished(false); setFinalResult(null)
     if (nextPassage) setPassage(randomPassage())
     window.setTimeout(() => inputRef.current?.focus(), 30)
   }
@@ -124,7 +129,7 @@ export default function TypingPracticePage() {
           <div className="typing-input-divider"/>
           {finished ? (
             <div className="typing-finish-panel"><div className="typing-finish-icon"><Check size={22}/></div><span className="typing-finish-label">TEST COMPLETE</span><h3>Nice work. Keep your momentum.</h3>
-              <div className="typing-finish-stats"><div><b>{wpm}</b><span>WPM</span></div><div><b>{accuracy}%</b><span>ACCURACY</span></div><div><b>{errors}</b><span>ERRORS</span></div></div>
+              <div className="typing-finish-stats"><div><b>{finalResult?.wpm ?? wpm}</b><span>WPM</span></div><div><b>{finalResult?.accuracy ?? accuracy}%</b><span>ACCURACY</span></div><div><b>{finalResult?.errors ?? errors}</b><span>ERRORS</span></div></div>
               <div className="typing-finish-actions"><button onClick={() => restart(true)}><Zap size={14}/> New passage</button><button className="primary" onClick={() => restart()}><RotateCcw size={14}/> Try again</button></div>
             </div>
           ) : (
