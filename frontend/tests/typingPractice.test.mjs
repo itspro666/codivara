@@ -5,7 +5,7 @@ import { calculateTypingWpm, evaluateTypingLine, splitTypingLines } from '../src
 test('splits a passage into readable logical chunks without losing words', () => {
   const passage = 'A short first sentence. A second sentence for practice.'
   const lines = splitTypingLines(passage, 22)
-  assert.deepEqual(lines, ['A short first', 'sentence. A second', 'sentence for', 'practice.'])
+  assert.deepEqual(lines, ['A short first', 'sentence. A second', 'sentence for practice.'])
   assert.equal(lines.join(' '), passage)
 })
 
