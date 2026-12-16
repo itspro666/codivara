@@ -20,7 +20,7 @@ const nav = [
   ]},
   { label: 'Practice', items: [
     { to: '/practice', label: 'Quiz & interview drills', icon: BrainCircuit },
-    { to: '/typing-library', label: 'Typing practice', icon: Keyboard },
+    { to: '/typing-practice', label: 'Typing practice', icon: Keyboard },
     { to: '/playground', label: 'Code playground', icon: Code2 },
     { to: '/revision', label: 'Revision queue', icon: Target },
     { to: '/bookmarks', label: 'Saved questions', icon: Bookmark },
