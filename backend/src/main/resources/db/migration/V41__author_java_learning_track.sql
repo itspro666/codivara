@@ -120,16 +120,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='JDK, source files and program execution — Java interview',
-    x.content_markdown='# JDK, source files and program execution — Java interview guide
-
-## Interview question
-What is the difference between the JDK, `javac`, class files and the JVM, and how do you make a build target reproducible?
-
-## Short answer
-The JDK is the development kit; `javac` compiles source into class files; the `java` launcher starts the selected class/module on a JVM. Pin the JDK and dependencies, compile with `--release 21`, record flags and test the resulting artifact on the intended runtime.
-
-## Detailed answer
-Compilation and execution are separate stages. The compiler resolves source types and dependencies, then emits class files. At launch, the JVM loads, links and initializes classes as required. Class-path and module-path resolution affect both compilation and execution. A reliable pipeline starts from a clean checkout, uses a pinned JDK 21 toolchain, a deterministic dependency lock/versions policy, explicit compiler flags and the same runtime baseline used in deployment.
+    x.question_text='What is the difference between the JDK, `javac`, class files and the JVM, and how do you make a build target reproducible?',
+    x.short_answer='The JDK is the development kit; `javac` compiles source into class files; the `java` launcher starts the selected class/module on a JVM. Pin the JDK and dependencies, compile with `--release 21`, record flags and test the resulting artifact on the intended runtime.',
+    x.detailed_answer='Compilation and execution are separate stages. The compiler resolves source types and dependencies, then emits class files. At launch, the JVM loads, links and initializes classes as required. Class-path and module-path resolution affect both compilation and execution. A reliable pipeline starts from a clean checkout, uses a pinned JDK 21 toolchain, a deterministic dependency lock/versions policy, explicit compiler flags and the same runtime baseline used in deployment.
 
 ## Example to discuss
 ```java
@@ -161,8 +154,19 @@ Status: DRAFT
 - [The javac Command — Configuring a Compilation](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) — Configuring a Compilation; source files; output directory; class path and module path.
 - [The java Command — Source-File Mode](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) — Using Source-File Mode to Launch Single-File Source-Code Programs; launcher options and source-version selection.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+class HelloCodivara {
+    public static void main(String[] args) {
+        String name = args.length == 0 ? "Codivara" : args[0];
+        System.out.println("Hello, " + name);
+    }
+}
+```',
+    x.follow_up_questions='1. What does `javac --release 21` constrain?
+2. When should dependencies be placed on the class path versus module path?
+3. What is different about Java source-file mode?
+4. Why can code compile locally and still fail at launch?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jdk-source-files-and-program-execution' AND x.slug='jdk-source-files-and-program-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -309,16 +313,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Primitive types, references and operators — Java interview',
-    x.content_markdown='# Primitive types, references and operators — Java interview guide
-
-## Interview question
-Does Java pass objects by reference or by value? Demonstrate what happens when a method mutates an object and reassigns its parameter.
-
-## Short answer
-Java always passes arguments by value. For an object, the argument value is a copy of the reference. Mutations through that reference can be observed by the caller, but assigning the parameter to a new object does not change the caller’s variable.
-
-## Detailed answer
-The method receives a new local parameter variable. For primitives it contains a copied primitive value; for objects it contains a copied reference value. Both variables may initially refer to the same object. Mutating that object changes shared state, while rebinding the local parameter changes only the local variable. Strong answers also discuss unboxing null, numeric overflow and the conversion contexts defined by the JLS.
+    x.question_text='Does Java pass objects by reference or by value? Demonstrate what happens when a method mutates an object and reassigns its parameter.',
+    x.short_answer='Java always passes arguments by value. For an object, the argument value is a copy of the reference. Mutations through that reference can be observed by the caller, but assigning the parameter to a new object does not change the caller’s variable.',
+    x.detailed_answer='The method receives a new local parameter variable. For primitives it contains a copied primitive value; for objects it contains a copied reference value. Both variables may initially refer to the same object. Mutating that object changes shared state, while rebinding the local parameter changes only the local variable. Strong answers also discuss unboxing null, numeric overflow and the conversion contexts defined by the JLS.
 
 ## Example to discuss
 ```java
@@ -362,8 +359,31 @@ Status: DRAFT
 - [JLS Chapter 4 — Types, Values, and Variables](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html) — §4.1 kinds of types; §4.2 primitive types; §4.3 reference types; §4.12 variables.
 - [JLS Chapter 5 — Conversions and Contexts](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html) — §5.1 primitive/reference conversions; §5.2 assignment context; §5.6 numeric contexts.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.util.ArrayList;
+import java.util.List;
+
+class ValueSemantics {
+    static void change(int number, List<String> labels) {
+        number = 99;
+        labels.add("inside");
+        labels = new ArrayList<>();
+        labels.add("replacement");
+    }
+
+    public static void main(String[] args) {
+        int count = 3;
+        List<String> labels = new ArrayList<>();
+        change(count, labels);
+        System.out.println(count + ":" + labels);
+    }
+}
+```',
+    x.follow_up_questions='1. What does `final List<String>` guarantee and what does it not guarantee?
+2. What happens when a nullable wrapper is unboxed?
+3. How can integer overflow be detected?
+4. Why is `new BigDecimal(double)` often unsuitable for decimal money input?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='primitive-types-references-and-operators' AND x.slug='primitive-types-references-and-operators-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -506,16 +526,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Control flow, arrays and strings — Java interview',
-    x.content_markdown='# Control flow, arrays and strings — Java interview guide
-
-## Interview question
-Why does calling `String.toUpperCase()` not change the original string, and what boundary matters when iterating Unicode text?
-
-## Short answer
-`String` is immutable; transformation methods return a new String. Unicode text is encoded in UTF-16 code units in Java strings, so a `char` is not always a full code point and a code point is not necessarily a grapheme cluster.
-
-## Detailed answer
-Immutability prevents a String instance from changing after construction. Callers must keep the returned value. For user-facing text, code-point-aware iteration may be necessary, and even that may not align with grapheme clusters such as combining marks or joined emoji. Arrays are fixed length and index checked; code must handle empty inputs and bounds explicitly.
+    x.question_text='Why does calling `String.toUpperCase()` not change the original string, and what boundary matters when iterating Unicode text?',
+    x.short_answer='`String` is immutable; transformation methods return a new String. Unicode text is encoded in UTF-16 code units in Java strings, so a `char` is not always a full code point and a code point is not necessarily a grapheme cluster.',
+    x.detailed_answer='Immutability prevents a String instance from changing after construction. Callers must keep the returned value. For user-facing text, code-point-aware iteration may be necessary, and even that may not align with grapheme clusters such as combining marks or joined emoji. Arrays are fixed length and index checked; code must handle empty inputs and bounds explicitly.
 
 ## Example to discuss
 ```java
@@ -557,8 +570,28 @@ Status: DRAFT
 - [JLS Chapter 10 — Arrays](https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html) — §10.1 array component types; §10.2 array variables; §10.4 array access.
 - [String (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) — String immutability; equality, substring and character sequence methods.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.util.Arrays;
+
+class ArraysAndStrings {
+    public static void main(String[] args) {
+        int[] scores = {8, 5, 10};
+        int total = 0;
+        for (int score : scores) {
+            if (score >= 6) total += score;
+        }
+        String label = "java";
+        label.toUpperCase(); // The returned String is intentionally ignored.
+        String normalized = label.toUpperCase(java.util.Locale.ROOT);
+        System.out.println(total + ":" + normalized + ":" + Arrays.toString(scores));
+    }
+}
+```',
+    x.follow_up_questions='1. What is the difference between `==` and `equals` for String?
+2. When is StringBuilder appropriate?
+3. What does String.length count?
+4. How should a service choose a charset when reading external text?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='control-flow-arrays-and-strings' AND x.slug='control-flow-arrays-and-strings-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -705,16 +738,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Classes, objects, constructors and records — Java interview',
-    x.content_markdown='# Classes, objects, constructors and records — Java interview guide
-
-## Interview question
-What does a Java record generate, and why is it not automatically deeply immutable?
-
-## Short answer
-A record provides final component fields, accessors and value-oriented `equals`, `hashCode` and `toString` by default. Its component references are final, but referenced objects may be mutable; defensive copying is needed when deep immutability is required.
-
-## Detailed answer
-Records are nominal data carriers with a restricted class model. A compact canonical constructor can validate parameters before the compiler assigns the component fields. Records cannot extend arbitrary classes but can implement interfaces. Their final fields do not freeze mutable objects stored in those fields, so defensive copies and immutable component types matter for safe value semantics.
+    x.question_text='What does a Java record generate, and why is it not automatically deeply immutable?',
+    x.short_answer='A record provides final component fields, accessors and value-oriented `equals`, `hashCode` and `toString` by default. Its component references are final, but referenced objects may be mutable; defensive copying is needed when deep immutability is required.',
+    x.detailed_answer='Records are nominal data carriers with a restricted class model. A compact canonical constructor can validate parameters before the compiler assigns the component fields. Records cannot extend arbitrary classes but can implement interfaces. Their final fields do not freeze mutable objects stored in those fields, so defensive copies and immutable component types matter for safe value semantics.
 
 ## Example to discuss
 ```java
@@ -758,8 +784,31 @@ Status: DRAFT
 - [JLS Chapter 8 — Class Declarations and Constructors](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) — §8.1 class declarations; §8.3 fields; §8.4 methods; §8.8 constructors; §8.10 record classes.
 - [Record (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html) — Record superclass contract and generated record members.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.math.BigDecimal;
+import java.util.Objects;
+
+record Money(String currency, BigDecimal amount) {
+    Money {
+        Objects.requireNonNull(currency, "currency");
+        Objects.requireNonNull(amount, "amount");
+        if (!currency.matches("[A-Z]{3}")) throw new IllegalArgumentException("currency");
+        if (amount.signum() < 0) throw new IllegalArgumentException("amount");
+    }
+}
+
+class RecordInvariantDemo {
+    public static void main(String[] args) {
+        Money price = new Money("INR", new BigDecimal("125.00"));
+        System.out.println(price.currency() + " " + price.amount());
+    }
+}
+```',
+    x.follow_up_questions='1. When should a normal class be preferred over a record?
+2. What can a compact constructor validate?
+3. Are record components deeply immutable?
+4. How does equality differ from object identity?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='classes-objects-constructors-and-records' AND x.slug='classes-objects-constructors-and-records-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -916,16 +965,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Inheritance, interfaces and polymorphism — Java interview',
-    x.content_markdown='# Inheritance, interfaces and polymorphism — Java interview guide
-
-## Interview question
-How does dynamic dispatch work in Java, and how is overriding different from overloading and static method hiding?
-
-## Short answer
-For an overridden instance method, the runtime class determines the implementation. Overloading is resolved at compile time based on available signatures and argument types. Static methods are hidden rather than dynamically overridden.
-
-## Detailed answer
-A reference may have an interface or superclass compile-time type while pointing at a concrete subtype. A virtual instance method call dispatches to the most specific applicable override. Overload resolution occurs during compilation, and static method selection is based on the qualifying type. Safe polymorphism also requires each implementation to honor the shared behavioral contract.
+    x.question_text='How does dynamic dispatch work in Java, and how is overriding different from overloading and static method hiding?',
+    x.short_answer='For an overridden instance method, the runtime class determines the implementation. Overloading is resolved at compile time based on available signatures and argument types. Static methods are hidden rather than dynamically overridden.',
+    x.detailed_answer='A reference may have an interface or superclass compile-time type while pointing at a concrete subtype. A virtual instance method call dispatches to the most specific applicable override. Overload resolution occurs during compilation, and static method selection is based on the qualifying type. Safe polymorphism also requires each implementation to honor the shared behavioral contract.
 
 ## Example to discuss
 ```java
@@ -974,8 +1016,36 @@ Status: DRAFT
 - [JLS Chapter 8 — Inheritance and Overriding](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html) — §8.1.4 superclasses; §8.4.8 inheritance, overriding and hiding.
 - [JLS Chapter 9 — Interfaces](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html) — §9.1 interface declarations; §9.4 method declarations; §9.4.1 inheritance and overriding.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+interface PaymentMethod {
+    String authorize(int amountInPaise);
+}
+
+final class CardPayment implements PaymentMethod {
+    public String authorize(int amountInPaise) {
+        return "CARD:" + amountInPaise;
+    }
+}
+
+final class UpiPayment implements PaymentMethod {
+    public String authorize(int amountInPaise) {
+        return "UPI:" + amountInPaise;
+    }
+}
+
+class DispatchDemo {
+    static String process(PaymentMethod method) { return method.authorize(5000); }
+    public static void main(String[] args) {
+        PaymentMethod selected = new UpiPayment();
+        System.out.println(process(selected));
+    }
+}
+```',
+    x.follow_up_questions='1. Can Java classes inherit from two concrete classes?
+2. How do default interface methods participate in method conflicts?
+3. Why is composition often safer than inheritance?
+4. What is the Liskov Substitution Principle?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='inheritance-interfaces-and-polymorphism' AND x.slug='inheritance-interfaces-and-polymorphism-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -1130,16 +1200,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Exceptions, packages and access control — Java interview',
-    x.content_markdown='# Exceptions, packages and access control — Java interview guide
-
-## Interview question
-How do checked and unchecked exceptions differ, and what is the role of try-with-resources?
-
-## Short answer
-Checked exceptions are subject to compile-time handling/declaration rules; unchecked exceptions are RuntimeException or Error subtypes and are not required to be declared. Try-with-resources closes AutoCloseable resources even when the body fails, while preserving suppressed close failures.
-
-## Detailed answer
-Use checked exceptions where callers are expected to make an explicit recovery decision, and unchecked exceptions for violated preconditions or failures that callers generally cannot reasonably recover from at that level. Translate exceptions at architectural boundaries while retaining the cause. Packages and modules organise APIs and access; they do not replace runtime security controls or endpoint authorization.
+    x.question_text='How do checked and unchecked exceptions differ, and what is the role of try-with-resources?',
+    x.short_answer='Checked exceptions are subject to compile-time handling/declaration rules; unchecked exceptions are RuntimeException or Error subtypes and are not required to be declared. Try-with-resources closes AutoCloseable resources even when the body fails, while preserving suppressed close failures.',
+    x.detailed_answer='Use checked exceptions where callers are expected to make an explicit recovery decision, and unchecked exceptions for violated preconditions or failures that callers generally cannot reasonably recover from at that level. Translate exceptions at architectural boundaries while retaining the cause. Packages and modules organise APIs and access; they do not replace runtime security controls or endpoint authorization.
 
 ## Example to discuss
 ```java
@@ -1187,8 +1250,34 @@ Status: DRAFT
 - [JLS Chapter 7 — Packages and Modules](https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html) — §7.1 compilation units; §7.4 package declarations; §7.7 module declarations.
 - [JLS Chapter 6 — Names and Accessibility](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html) — §6.6 access control; accessible members and types.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.StringReader;
+
+class ExceptionBoundary {
+    static int parseFirstLine(String text) throws IOException {
+        try (BufferedReader reader = new BufferedReader(new StringReader(text))) {
+            String line = reader.readLine();
+            if (line == null) throw new IllegalArgumentException("missing value");
+            return Integer.parseInt(line);
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(parseFirstLine("42\\n"));
+        } catch (IOException ex) {
+            throw new IllegalStateException("in-memory read failed", ex);
+        }
+    }
+}
+```',
+    x.follow_up_questions='1. What is the difference between `throw` and `throws`?
+2. How are suppressed exceptions exposed?
+3. When should an exception be translated?
+4. Can Java package visibility enforce application authorization?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='exceptions-packages-and-access-control' AND x.slug='exceptions-packages-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -1327,16 +1416,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Generics and Collections Framework — Java interview',
-    x.content_markdown='# Generics and Collections Framework — Java interview guide
-
-## Interview question
-What is type erasure, and how should a developer choose between List, Set and Map?
-
-## Short answer
-Type erasure translates most generic type information into non-parameterized runtime forms while retaining compile-time checks and necessary casts. Choose List for ordered sequences/duplicates, Set for uniqueness, and Map for key-to-value associations; then select an implementation based on ordering, performance, null and concurrency contracts.
-
-## Detailed answer
-Generics move many type errors to compile time, but Java does not generally retain `List<String>` as a distinct runtime class from `List<Integer>`. This affects generic arrays, `instanceof` and overload design. Collection interfaces express behavior, while implementations define iteration/order/performance and concurrency details. A correct design documents ownership, mutation, null policy and synchronization.
+    x.question_text='What is type erasure, and how should a developer choose between List, Set and Map?',
+    x.short_answer='Type erasure translates most generic type information into non-parameterized runtime forms while retaining compile-time checks and necessary casts. Choose List for ordered sequences/duplicates, Set for uniqueness, and Map for key-to-value associations; then select an implementation based on ordering, performance, null and concurrency contracts.',
+    x.detailed_answer='Generics move many type errors to compile time, but Java does not generally retain `List<String>` as a distinct runtime class from `List<Integer>`. This affects generic arrays, `instanceof` and overload design. Collection interfaces express behavior, while implementations define iteration/order/performance and concurrency details. A correct design documents ownership, mutation, null policy and synchronization.
 
 ## Example to discuss
 ```java
@@ -1376,8 +1458,26 @@ Status: DRAFT
 - [The Collections Framework Overview](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/doc-files/coll-overview.html) — Framework interfaces, implementations, algorithms and design goals.
 - [Map (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) — Key uniqueness, value mapping, default methods and null behavior by implementation.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+class CollectionsDemo {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>(List.of("Ari", "Mina", "Ari"));
+        Map<String, Integer> counts = new HashMap<>();
+        for (String name : names) counts.merge(name, 1, Integer::sum);
+        System.out.println(counts);
+    }
+}
+```',
+    x.follow_up_questions='1. Why are generic arrays restricted?
+2. What is heap pollution?
+3. How does `? extends T` differ from `? super T`?
+4. When should ConcurrentHashMap be selected?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='generics-and-collections-framework' AND x.slug='generics-and-collections-framework-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -1514,16 +1614,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Lambdas, functional interfaces and Stream API — Java interview',
-    x.content_markdown='# Lambdas, functional interfaces and Stream API — Java interview guide
-
-## Interview question
-What makes an interface functional, and how does a Stream pipeline execute?
-
-## Short answer
-A functional interface has one logical abstract method (excluding public Object methods), so lambdas and method references can target it. A stream pipeline combines a source, lazy intermediate operations and a terminal operation that triggers traversal and produces a result or side effect.
-
-## Detailed answer
-The compiler uses target typing to determine the functional interface and its function descriptor. Stream intermediate operations build a pipeline description; a terminal operation triggers evaluation. Streams are single-use and should not be interfered with while being queried. Parallel execution changes scheduling and can expose unsafe side effects, so prefer stateless operations and measure before opting into parallelism.
+    x.question_text='What makes an interface functional, and how does a Stream pipeline execute?',
+    x.short_answer='A functional interface has one logical abstract method (excluding public Object methods), so lambdas and method references can target it. A stream pipeline combines a source, lazy intermediate operations and a terminal operation that triggers traversal and produces a result or side effect.',
+    x.detailed_answer='The compiler uses target typing to determine the functional interface and its function descriptor. Stream intermediate operations build a pipeline description; a terminal operation triggers evaluation. Streams are single-use and should not be interfered with while being queried. Parallel execution changes scheduling and can expose unsafe side effects, so prefer stateless operations and measure before opting into parallelism.
 
 ## Example to discuss
 ```java
@@ -1562,8 +1655,25 @@ Status: DRAFT
 - [JLS Chapter 15 — Lambda Expressions and Method References](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html) — §15.13 method references; §15.27 lambda expressions; target typing.
 - [Stream (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html) — Stream pipelines; intermediate/terminal operations; behavioral parameters and side-effect constraints.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.util.List;
+
+class StreamPipelineDemo {
+    public static void main(String[] args) {
+        List<Integer> scores = List.of(80, 55, 92, 80);
+        int totalPassed = scores.stream()
+                .filter(score -> score >= 60)
+                .mapToInt(Integer::intValue)
+                .sum();
+        System.out.println(totalPassed);
+    }
+}
+```',
+    x.follow_up_questions='1. What is a functional interface?
+2. Why is a stream single-use?
+3. When are intermediate operations evaluated?
+4. What makes a parallel stream operation unsafe?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='lambdas-functional-interfaces-and-stream-api' AND x.slug='lambdas-functional-interfaces-and-stream-api-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -1701,16 +1811,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Concurrency, threads and virtual threads — Java interview',
-    x.content_markdown='# Concurrency, threads and virtual threads — Java interview guide
-
-## Interview question
-When should Java 21 virtual threads be used, and what problems do they not solve?
-
-## Short answer
-Virtual threads are appropriate for high-throughput applications with many concurrent tasks that spend much of their time blocked, especially on I/O. They improve scalability/throughput rather than CPU speed or per-request latency, and they do not remove the need for resource limits, cancellation and synchronization.
-
-## Detailed answer
-A virtual thread is a `Thread` scheduled by the Java runtime and not permanently tied to one OS thread. Blocking operations can suspend the virtual thread so its carrier can do other work. Use one virtual thread per task rather than pooling them. Bound database connections, remote quotas and memory separately, usually with semaphores or resource pools. Keep shared-state access correct and make shutdown/cancellation observable.
+    x.question_text='When should Java 21 virtual threads be used, and what problems do they not solve?',
+    x.short_answer='Virtual threads are appropriate for high-throughput applications with many concurrent tasks that spend much of their time blocked, especially on I/O. They improve scalability/throughput rather than CPU speed or per-request latency, and they do not remove the need for resource limits, cancellation and synchronization.',
+    x.detailed_answer='A virtual thread is a `Thread` scheduled by the Java runtime and not permanently tied to one OS thread. Blocking operations can suspend the virtual thread so its carrier can do other work. Use one virtual thread per task rather than pooling them. Bound database connections, remote quotas and memory separately, usually with semaphores or resource pools. Keep shared-state access correct and make shutdown/cancellation observable.
 
 ## Example to discuss
 ```java
@@ -1749,8 +1852,25 @@ Status: DRAFT
 - [Virtual Threads (Java SE 21)](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) — What is a virtual thread; creation; adoption guidance; pinning; throughput versus latency.
 - [Thread (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) — Platform and virtual thread lifecycle; builders and thread state.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+class VirtualThreadDemo {
+    public static void main(String[] args) throws Exception {
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            Future<String> first = executor.submit(() -> "catalog");
+            Future<String> second = executor.submit(() -> "orders");
+            System.out.println(first.get() + ":" + second.get());
+        }
+    }
+}
+```',
+    x.follow_up_questions='1. What is a carrier thread?
+2. Why are virtual threads not a CPU speed optimization?
+3. How should a downstream connection limit be enforced?
+4. How do interruption and cancellation differ from merely timing out a caller?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='concurrency-threads-and-virtual-threads' AND x.slug='concurrency-threads-and-virtual-threads-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -1877,16 +1997,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='JVM, class loading and memory areas — Java interview',
-    x.content_markdown='# JVM, class loading and memory areas — Java interview guide
-
-## Interview question
-What are the JVM runtime data areas, and how does class loading differ from initialization?
-
-## Short answer
-The JVM specification models per-thread PC registers and JVM stacks plus shared heap and method-area/runtime-constant-pool structures. Loading obtains the class representation; linking verifies and prepares it; initialization executes class initialization code. Physical memory layout is implementation-specific.
-
-## Detailed answer
-The JVMS defines an abstract machine, not a single HotSpot memory diagram. Class loaders create runtime class identity; linking includes verification, preparation and resolution; initialization runs class initialization methods under specified synchronization rules. Heap objects are shared, while stacks and frames are per-thread. Native implementation structures and JIT code caches are not interchangeable with JVMS terms.
+    x.question_text='What are the JVM runtime data areas, and how does class loading differ from initialization?',
+    x.short_answer='The JVM specification models per-thread PC registers and JVM stacks plus shared heap and method-area/runtime-constant-pool structures. Loading obtains the class representation; linking verifies and prepares it; initialization executes class initialization code. Physical memory layout is implementation-specific.',
+    x.detailed_answer='The JVMS defines an abstract machine, not a single HotSpot memory diagram. Class loaders create runtime class identity; linking includes verification, preparation and resolution; initialization runs class initialization methods under specified synchronization rules. Heap objects are shared, while stacks and frames are per-thread. Native implementation structures and JIT code caches are not interchangeable with JVMS terms.
 
 ## Example to discuss
 ```java
@@ -1920,8 +2033,21 @@ Status: DRAFT
 - [JVM Specification Chapter 2 — Runtime Data Areas](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html) — §2.5 runtime data areas: pc register, JVM stacks, heap, method area and runtime constant pool.
 - [JVM Specification Chapter 5 — Loading, Linking and Initializing](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) — §5.3 loading; §5.4 linking/verification; §5.5 initialization.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+class ClassIdentityDemo {
+    public static void main(String[] args) {
+        Class<?> textType = String.class;
+        ClassLoader loader = textType.getClassLoader();
+        System.out.println(textType.getName());
+        System.out.println(loader == null ? "bootstrap loader" : loader.getName());
+    }
+}
+```',
+    x.follow_up_questions='1. Which data areas are per-thread?
+2. What happens during verification and preparation?
+3. Why does class-loader identity matter?
+4. Is the JVM method area the same as Metaspace?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='jvm-class-loading-and-memory-areas' AND x.slug='jvm-class-loading-and-memory-areas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -2059,16 +2185,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Garbage collection and performance tuning — Java interview',
-    x.content_markdown='# Garbage collection and performance tuning — Java interview guide
-
-## Interview question
-Why is garbage collection not a replacement for closing resources, and how should GC tuning begin?
-
-## Short answer
-GC reclaims unreachable heap objects but does not guarantee deterministic cleanup of external resources. Tuning should begin with measurable goals, representative workload, GC logs/profiling and a repeatable baseline; tune one variable and validate the whole service.
-
-## Detailed answer
-Garbage collection controls heap object reclamation, not file/socket/transaction lifecycles. Use try-with-resources and explicit close semantics for external resources. Heap-used metrics alone do not show process memory or user experience. Collect pauses, allocation rate, live-set and service latency under realistic load. Compare collector and heap settings against the same workload and preserve rollback capability.
+    x.question_text='Why is garbage collection not a replacement for closing resources, and how should GC tuning begin?',
+    x.short_answer='GC reclaims unreachable heap objects but does not guarantee deterministic cleanup of external resources. Tuning should begin with measurable goals, representative workload, GC logs/profiling and a repeatable baseline; tune one variable and validate the whole service.',
+    x.detailed_answer='Garbage collection controls heap object reclamation, not file/socket/transaction lifecycles. Use try-with-resources and explicit close semantics for external resources. Heap-used metrics alone do not show process memory or user experience. Collect pauses, allocation rate, live-set and service latency under realistic load. Compare collector and heap settings against the same workload and preserve rollback capability.
 
 ## Example to discuss
 ```java
@@ -2107,8 +2226,26 @@ Status: DRAFT
 - [Introduction to Garbage Collection Tuning (Java SE 21)](https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html) — What a garbage collector does; collector goals and selection.
 - [The java Command — Garbage Collection Options](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) — Advanced Garbage Collection Options; unified logging and diagnostic options.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.lang.management.ManagementFactory;
+
+class HeapSnapshot {
+    public static void main(String[] args) {
+        var runtime = Runtime.getRuntime();
+        long used = runtime.totalMemory() - runtime.freeMemory();
+        long max = runtime.maxMemory();
+        long gcCount = ManagementFactory.getGarbageCollectorMXBeans().stream()
+                .mapToLong(bean -> Math.max(0, bean.getCollectionCount()))
+                .sum();
+        System.out.printf("used=%d max=%d gcCount=%d%n", used, max, gcCount);
+    }
+}
+```',
+    x.follow_up_questions='1. What is the difference between heap and process memory?
+2. Why is System.gc not a reliable cleanup mechanism?
+3. Which metrics matter for GC tuning?
+4. How can Java Flight Recorder help diagnose allocation pressure?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='garbage-collection-and-performance-tuning' AND x.slug='garbage-collection-and-performance-tuning-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
@@ -2260,16 +2397,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Reflection, annotations, modules and I/O — Java interview',
-    x.content_markdown='# Reflection, annotations, modules and I/O — Java interview guide
-
-## Interview question
-How do annotation retention, reflection and the Java module system interact?
-
-## Short answer
-Reflection exposes runtime type/member metadata. Annotations are available at runtime only when retained with `RetentionPolicy.RUNTIME`. JPMS readability, exports and opens govern access to packages and reflective access; reflection is not a universal bypass.
-
-## Detailed answer
-Annotations are metadata interpreted by compilers, tools or frameworks; the annotation does not enforce authorization by itself. Reflection uses Class and member APIs subject to access checks and module encapsulation. `exports` makes public types accessible to dependent modules, while `opens` supports deep reflective access to a package. I/O should use explicit encodings and deterministic resource closure, with path validation at trust boundaries.
+    x.question_text='How do annotation retention, reflection and the Java module system interact?',
+    x.short_answer='Reflection exposes runtime type/member metadata. Annotations are available at runtime only when retained with `RetentionPolicy.RUNTIME`. JPMS readability, exports and opens govern access to packages and reflective access; reflection is not a universal bypass.',
+    x.detailed_answer='Annotations are metadata interpreted by compilers, tools or frameworks; the annotation does not enforce authorization by itself. Reflection uses Class and member APIs subject to access checks and module encapsulation. `exports` makes public types accessible to dependent modules, while `opens` supports deep reflective access to a package. I/O should use explicit encodings and deterministic resource closure, with path validation at trust boundaries.
 
 ## Example to discuss
 ```java
@@ -2315,8 +2445,32 @@ Status: DRAFT
 - [AnnotatedElement (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/AnnotatedElement.html) — Runtime-visible annotations and annotation lookup methods.
 - [Files (Java SE 21 API)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html) — File read/write APIs; resource and path handling.
 
-Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.
-',
+Source edition: Java SE 21 baseline; Oracle JLS/JVMS/API documentation; virtual threads introduced in Java 21. Sources opened and checked: 2026-11-15. Source mapping is recorded; this is not independent editorial approval. The sample is not trusted-runner evidence and the record remains unpublished.',
+    x.code_example='```java
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.reflect.Method;
+
+@Retention(RetentionPolicy.RUNTIME)
+@interface Audited { String value(); }
+
+class AccountService {
+    @Audited("read-account")
+    public void readAccount() { }
+}
+
+class ReflectionDemo {
+    public static void main(String[] args) throws Exception {
+        Method method = AccountService.class.getMethod("readAccount");
+        Audited marker = method.getAnnotation(Audited.class);
+        System.out.println(marker.value());
+    }
+}
+```',
+    x.follow_up_questions='1. What does `RetentionPolicy.RUNTIME` do?
+2. What is the difference between exports and opens?
+3. Why can setAccessible fail across modules?
+4. Why should file streams be closed explicitly?',
     x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='java' AND t.slug='reflection-annotations-modules-and-i-o' AND x.slug='reflection-annotations-modules-and-i-o-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
