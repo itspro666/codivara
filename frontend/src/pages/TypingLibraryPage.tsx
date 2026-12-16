@@ -131,16 +131,20 @@ export default function TypingLibraryPage() {
     resetSession(savedProgress[`${selectedBook.id}:${index}`] ?? 0)
   }
 
-  function finishSession(completed: boolean) {
+  function finishSession(completed: boolean, metrics?: { correctCharacters: number; errors: number; keystrokes: number }) {
     if (finished || !selectedBook || !chapter) return
     setFinished(true)
     setSessionStarted(false)
+    const finalCorrect = metrics?.correctCharacters ?? correctCharacters
+    const finalErrors = metrics?.errors ?? errors
+    const finalKeystrokes = metrics?.keystrokes ?? keystrokes
+    const finalAccuracy = finalKeystrokes ? Math.round((finalCorrect / finalKeystrokes) * 100) : 100
     const entry: HistoryEntry = {
       bookTitle: selectedBook.title,
       chapterTitle: chapter.title,
-      wpm: calculateTypingWpm(correctCharacters, Math.max(elapsedSeconds, 1)),
-      accuracy,
-      errors,
+      wpm: calculateTypingWpm(finalCorrect, Math.max(elapsedSeconds, 1)),
+      accuracy: finalAccuracy,
+      errors: finalErrors,
       completedAt: new Date().toISOString(),
     }
     if (completed) {
@@ -157,9 +161,12 @@ export default function TypingLibraryPage() {
     if (nextValue.length > typed.length) {
       const added = nextValue.slice(typed.length)
       const result = evaluateTypingLine(currentLine.slice(typed.length), added)
-      setKeystrokes(total => total + added.length)
-      setCorrectCharacters(total => total + result.correctCharacters)
-      setErrors(total => total + result.errors)
+      const nextKeystrokes = keystrokes + added.length
+      const nextCorrect = correctCharacters + result.correctCharacters
+      const nextErrors = errors + result.errors
+      setKeystrokes(nextKeystrokes)
+      setCorrectCharacters(nextCorrect)
+      setErrors(nextErrors)
       setSessionStarted(true)
     }
     if (nextValue.length >= currentLine.length) {
@@ -168,7 +175,7 @@ export default function TypingLibraryPage() {
       if (nextIndex >= lines.length) {
         setLineIndex(lines.length)
         setSavedProgress(current => ({ ...current, [progressKey]: 0 }))
-        window.setTimeout(() => finishSession(true), 0)
+        window.setTimeout(() => finishSession(true, { correctCharacters: nextCorrect, errors: nextErrors, keystrokes: nextKeystrokes }), 0)
       } else {
         setLineIndex(nextIndex)
         setSavedProgress(current => ({ ...current, [progressKey]: nextIndex }))
