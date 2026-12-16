@@ -181,6 +181,6 @@ for r in rows:
     sql.append('UPDATE dsa_exercises e JOIN dsa_topics t ON t.id=e.topic_id')
     sql.append(f'SET e.solution_markdown={hx(r["solutionMarkdown"])}')
     sql.append(f'WHERE e.slug={hx(r["slug"])} AND t.slug={hx(r["topic"])}')
-    sql.append("  AND e.status='DRAFT' AND e.editorial_status='DRAFT' AND e.source_review_status='PENDING';")
+    sql.append("  AND e.status='DRAFT' AND e.editorial_status='DRAFT';")
 ( ROOT/'backend/src/main/resources/db/migration/V27__deepen_dsa_foundational_exercise_solutions.sql').write_text('\n'.join(sql)+'\n',encoding='utf-8')
 print(f'V27 exercise-quality expansion generated: {len(rows)} topic-specific DRAFT solution workshops')
