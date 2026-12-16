@@ -26,3 +26,12 @@ test('WPM uses five characters as one word', () => {
   assert.equal(calculateTypingWpm(100, 60), 20)
   assert.equal(calculateTypingWpm(100, 0), 0)
 })
+
+test('normalizes whitespace and returns no lines for empty passages', () => {
+  assert.deepEqual(splitTypingLines('  learn  every\n day  ', 20), ['learn every day'])
+  assert.deepEqual(splitTypingLines('   '), [])
+})
+
+test('WPM remains zero for a non-positive elapsed duration', () => {
+  assert.equal(calculateTypingWpm(100, -1), 0)
+})
