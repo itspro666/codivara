@@ -397,9 +397,16 @@ def dsa_learning_and_progress() -> None:
     ]
     status, import_result, _ = request("POST", f"{judge_path}/test-cases/import", token=admin_token, body={"testCases": judge_cases})
     expect(status, 200, "admin bulk-imports bounded DSA testcase drafts")
-    imported_cases = import_result.get("testCases", [])
-    if len(imported_cases) != 2 or any(row.get("status") != "DRAFT" for row in imported_cases):
-        raise AssertionError("Bulk-imported judge testcases were not retained as DRAFT")
+    imported_inventory = import_result.get("testCases", [])
+    imported_titles = {case["title"] for case in judge_cases}
+    imported_cases = [row for row in imported_inventory if row.get("title") in imported_titles]
+    if (len(imported_cases) != len(judge_cases)
+            or {row.get("title") for row in imported_cases} != imported_titles
+            or any(row.get("status") != "DRAFT" for row in imported_cases)):
+        raise AssertionError(
+            "Bulk-imported judge testcases were not all present as DRAFT: "
+            f"{[{key: row.get(key) for key in ('id', 'title', 'status')} for row in imported_cases]!r}"
+        )
     print("PASS DSA judge bulk import: all imported rows remain DRAFT until individual review")
 
     status, normal_user, _ = request("POST", "/api/auth/register", body={
