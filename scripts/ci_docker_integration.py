@@ -539,7 +539,7 @@ def dsa_learning_and_progress() -> None:
         or other_exercise_attempt.get("attemptStatus") is not None
         or other_exercise_attempt.get("lastAttemptAt") is not None
     ):
-        raise AssertionError("DSA exercise attempt data leaked across user accounts")
+        raise AssertionError("DSA exercise attempts leaked across user accounts")
     print("PASS DSA progress and self-reported attempts are account-scoped")
 
 
