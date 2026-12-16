@@ -19,6 +19,10 @@ WEB = os.environ.get("CODIVARA_WEB", "http://127.0.0.1:3000")
 JWT_SECRET = os.environ["JWT_SECRET"].encode("utf-8")
 ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
+# Match the Compose MySQL credentials; retain the CI fixture default for workflows
+# that do not override DB_PASSWORD.
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "atlas_local_password")
+MYSQL_ENV = {**os.environ, "MYSQL_PWD": DB_PASSWORD}
 RUN_ID = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
 RUN_ATTEMPT = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
 SUFFIX = f"{RUN_ID}-{RUN_ATTEMPT}"
@@ -88,9 +92,9 @@ def wait_for_services() -> None:
 def mysql(sql: str) -> None:
     command = [
         "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
-    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, text=True, capture_output=True, check=False, env=MYSQL_ENV)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration fixture update failed: {result.stderr.strip()}")
 
@@ -98,9 +102,9 @@ def mysql(sql: str) -> None:
 def mysql_scalar(sql: str) -> str:
     command = [
         "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
-    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    result = subprocess.run(command, text=True, capture_output=True, check=False, env=MYSQL_ENV)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration query failed: {result.stderr.strip()}")
     return result.stdout.strip()
