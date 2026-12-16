@@ -183,7 +183,7 @@ export default function TypingPracticePage() {
         </div>
         <div className="typing-theme-caption"><span className="typing-theme-swatch" style={{ background: theme.accent }}/><span>Current palette: <b>{theme.name}</b></span><span>{themeIndex + 1} / {THEMES.length} premium themes</span><button onClick={changeTheme}>Surprise me <ArrowRight size={13}/></button></div>
       </section>}
-      {testStarted && <section className="typing-history-strip"><div><div className="typing-stage-kicker"><span/> YOUR PRACTICE</div><h3>Recent sessions</h3></div>{history.length ? <div className="typing-history-items">{history.slice(0, 4).map((item, index) => <div key={`${item.date}-${index}`}><b>{item.wpm} <small>WPM</small></b><span>{item.accuracy}% accuracy</span></div>)}</div> : <p>Your completed test results will appear here, saved on this device.</p>}</section>
+      {testStarted && <section className="typing-history-strip"><div><div className="typing-stage-kicker"><span/> YOUR PRACTICE</div><h3>Recent sessions</h3></div>{history.length ? <div className="typing-history-items">{history.slice(0, 4).map((item, index) => <div key={`${item.date}-${index}`}><b>{item.wpm} <small>WPM</small></b><span>{item.accuracy}% accuracy</span></div>)}</div> : <p>Your completed test results will appear here, saved on this device.</p>}</section>}
       {testStarted && <div className="typing-practice-footer"><span>Codivara Typing Studio</span><span>Practice a little. Improve a lot. <Sparkles size={13}/></span></div>}
       </div>
     </div>
