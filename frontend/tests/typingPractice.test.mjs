@@ -35,3 +35,25 @@ test('normalizes whitespace and returns no lines for empty passages', () => {
 test('WPM remains zero for a non-positive elapsed duration', () => {
   assert.equal(calculateTypingWpm(100, -1), 0)
 })
+
+
+test('Normal and Phone modes allow corrections while Pro mode locks deletion', async () => {
+  const { applyTypingModeInput } = await import('../src/lib/typingPractice.ts')
+  assert.equal(applyTypingModeInput('abc', 'ab', 10, 'Normal'), 'ab')
+  assert.equal(applyTypingModeInput('abc', 'ab', 10, 'Phone'), 'ab')
+  assert.equal(applyTypingModeInput('abc', 'ab', 10, 'Pro'), 'abc')
+})
+
+test('typing input is capped at the passage length in every mode', async () => {
+  const { applyTypingModeInput } = await import('../src/lib/typingPractice.ts')
+  assert.equal(applyTypingModeInput('', 'abcdef', 3, 'Normal'), 'abc')
+  assert.equal(applyTypingModeInput('', 'abcdef', 3, 'Pro'), 'abc')
+  assert.equal(applyTypingModeInput('', 'abcdef', 3, 'Phone'), 'abc')
+})
+
+test('Pro mode disables paste while Normal and Phone modes allow it', async () => {
+  const { allowsTypingPaste } = await import('../src/lib/typingPractice.ts')
+  assert.equal(allowsTypingPaste('Normal'), true)
+  assert.equal(allowsTypingPaste('Phone'), true)
+  assert.equal(allowsTypingPaste('Pro'), false)
+})
