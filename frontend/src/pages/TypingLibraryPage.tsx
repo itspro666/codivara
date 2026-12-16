@@ -158,12 +158,14 @@ export default function TypingLibraryPage() {
   function handleTyping(value: string) {
     if (!currentLine || finished) return
     const nextValue = value.slice(0, currentLine.length)
+    let finalMetrics = { correctCharacters, errors, keystrokes }
     if (nextValue.length > typed.length) {
       const added = nextValue.slice(typed.length)
       const result = evaluateTypingLine(currentLine.slice(typed.length), added)
       const nextKeystrokes = keystrokes + added.length
       const nextCorrect = correctCharacters + result.correctCharacters
       const nextErrors = errors + result.errors
+      finalMetrics = { correctCharacters: nextCorrect, errors: nextErrors, keystrokes: nextKeystrokes }
       setKeystrokes(nextKeystrokes)
       setCorrectCharacters(nextCorrect)
       setErrors(nextErrors)
@@ -175,7 +177,7 @@ export default function TypingLibraryPage() {
       if (nextIndex >= lines.length) {
         setLineIndex(lines.length)
         setSavedProgress(current => ({ ...current, [progressKey]: 0 }))
-        window.setTimeout(() => finishSession(true, { correctCharacters: nextCorrect, errors: nextErrors, keystrokes: nextKeystrokes }), 0)
+        window.setTimeout(() => finishSession(true, finalMetrics), 0)
       } else {
         setLineIndex(nextIndex)
         setSavedProgress(current => ({ ...current, [progressKey]: nextIndex }))
