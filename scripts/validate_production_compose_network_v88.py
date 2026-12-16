@@ -13,9 +13,9 @@ CHECKS = [
     ("Redis host-published development port is reset", "redis:\n    ports: !reset []" in OVERLAY),
     ("Kafka host-published development port is reset", "kafka:\n    ports: !reset []" in OVERLAY),
     ("Backend API host-published development port is reset", "backend:\n    ports: !reset []" in OVERLAY),
-    ("Frontend is bound only to loopback for a host TLS reverse proxy", 'ports: !reset ["127.0.0.1:3000:80"]' in OVERLAY),
+    ("Frontend is bound only to loopback for a host TLS reverse proxy", 'ports: !override ["127.0.0.1:3000:80"]' in OVERLAY),
     ("Production overlay documents TLS reverse-proxy responsibility", "Terminate TLS in a host reverse proxy" in OVERLAY),
-    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24+" in OVERLAY),
+    ("Production overlay documents minimum Compose merge-tag version", "Docker Compose v2.24.4+" in OVERLAY),
     ("CI renders the real two-file production Compose merge", "docker compose -f docker-compose.yml -f docker-compose.production.yml config --format json" in WORKFLOW),
     ("CI provides explicit non-production test values for required production interpolation", all(f"{key}:" in WORKFLOW for key in ("DB_PASSWORD", "MYSQL_ROOT_PASSWORD", "CORS_ALLOWED_ORIGINS"))),
     ("Base development Compose config validation remains in CI", "docker compose config --quiet" in WORKFLOW),
@@ -30,13 +30,24 @@ def rendered_checks(path: Path) -> list[tuple[str, bool]]:
         ports = services.get(name, {}).get("ports", []) or []
         checks.append((f"rendered {name} service has no host-published ports", len(ports) == 0))
     frontend_ports = services.get("frontend", {}).get("ports", []) or []
+
+    def is_expected_frontend_port(port: object) -> bool:
+        # Compose JSON output may retain short syntax as a string or normalize it
+        # to a long-syntax object, depending on the Compose CLI version.
+        if isinstance(port, str):
+            return port in {"127.0.0.1:3000:80", "127.0.0.1:3000:80/tcp"}
+        if isinstance(port, dict):
+            return (
+                str(port.get("host_ip", "")) == "127.0.0.1"
+                and str(port.get("published", "")) == "3000"
+                and int(port.get("target", 0)) == 80
+                and port.get("protocol", "tcp") == "tcp"
+            )
+        return False
+
     checks.append((
         "rendered frontend has exactly one loopback-only HTTP port 3000 to container 80",
-        len(frontend_ports) == 1
-        and str(frontend_ports[0].get("host_ip", "")) == "127.0.0.1"
-        and str(frontend_ports[0].get("published", "")) == "3000"
-        and int(frontend_ports[0].get("target", 0)) == 80
-        and frontend_ports[0].get("protocol", "tcp") == "tcp",
+        len(frontend_ports) == 1 and is_expected_frontend_port(frontend_ports[0]),
     ))
     return checks
 

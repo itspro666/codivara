@@ -56,7 +56,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -121,20 +121,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation model and translation units — C interview', x.content_markdown='# Compilation model and translation units — C interview guide
-
-## Core question
-What is the difference between a translation unit, a declaration, a definition and a linked program?
-
-## Short answer
-A translation unit is the source after preprocessing. A declaration introduces an identifier and its type/linkage; a definition supplies the entity or function body. Multiple translation units are compiled and then linked, with externally linked entities requiring compatible declarations and the required definition count.
-
-## Detailed answer
-Preprocessing handles directives and includes before translation. The compiler translates each translation unit independently, while the linker resolves external symbols and constructs the executable or library. Headers usually contain declarations, types, macros and carefully designed inline definitions. Include guards solve repeated inclusion in one translation unit, not duplicate definitions across translation units. Build flags, ABI, linker diagnostics and startup behavior depend on the selected toolchain and target.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation model and translation units — C interview', x.question_text='What is the difference between a translation unit, a declaration, a definition and a linked program?',
+    x.short_answer='A translation unit is the source after preprocessing. A declaration introduces an identifier and its type/linkage; a definition supplies the entity or function body. Multiple translation units are compiled and then linked, with externally linked entities requiring compatible declarations and the required definition count.',
+    x.detailed_answer='Preprocessing handles directives and includes before translation. The compiler translates each translation unit independently, while the linker resolves external symbols and constructs the executable or library. Headers usually contain declarations, types, macros and carefully designed inline definitions. Include guards solve repeated inclusion in one translation unit, not duplicate definitions across translation units. Build flags, ABI, linker diagnostics and startup behavior depend on the selected toolchain and target.
 
 ## Code to reason about
 ```c
@@ -173,8 +166,18 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+/* main.c */
+#include <stdio.h>
+int add(int, int); /* declaration shared with another translation unit */
+int main(void) { printf("%d\\n", add(2, 3)); return 0; }
+/* add.c: int add(int a, int b) { return a + b; } */
+```',
+    x.follow_up_questions='1. Why does an include guard not prevent duplicate symbols across .c files?
+2. What does static mean at file scope?
+3. Why can a missing prototype be a serious defect?
+4. What belongs in a header versus one .c definition?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases and source-file processing', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -239,7 +242,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -311,20 +314,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, declarations and conversions — C interview', x.content_markdown='# Types, declarations and conversions — C interview guide
-
-## Core question
-How do integer promotions and the usual arithmetic conversions affect mixed signed and unsigned expressions?
-
-## Short answer
-Integer types narrower than int are usually promoted before arithmetic. The usual arithmetic conversions then choose a common type; a signed operand may be converted to unsigned, changing comparisons involving negative values. Signed overflow is undefined, while unsigned arithmetic wraps modulo 2 to the type width.
-
-## Detailed answer
-Declarations specify object and expression types, but the type of an expression is determined by the language conversion rules. Integer promotions apply to many small integer types. The usual arithmetic conversions select a common real or integer type for binary operators. This can make `-1 < 1u` false on common implementations because -1 converts to a large unsigned value. Explicit casts do not prove range safety; validate before narrowing. Exact-width integer typedefs are available only when supported by the implementation.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, declarations and conversions — C interview', x.question_text='How do integer promotions and the usual arithmetic conversions affect mixed signed and unsigned expressions?',
+    x.short_answer='Integer types narrower than int are usually promoted before arithmetic. The usual arithmetic conversions then choose a common type; a signed operand may be converted to unsigned, changing comparisons involving negative values. Signed overflow is undefined, while unsigned arithmetic wraps modulo 2 to the type width.',
+    x.detailed_answer='Declarations specify object and expression types, but the type of an expression is determined by the language conversion rules. Integer promotions apply to many small integer types. The usual arithmetic conversions select a common real or integer type for binary operators. This can make `-1 < 1u` false on common implementations because -1 converts to a large unsigned value. Explicit casts do not prove range safety; validate before narrowing. Exact-width integer typedefs are available only when supported by the implementation.
 
 ## Code to reason about
 ```c
@@ -370,8 +366,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <inttypes.h>
+#include <stdint.h>
+#include <stdio.h>
+int main(void) {
+    uint8_t small = 250;
+    uint8_t wrapped = (uint8_t)(small + 10u);
+    int signed_value = -3;
+    unsigned int unsigned_value = 1u;
+    printf("wrapped=%" PRIu8 " comparison=%d\\n", wrapped,
+           signed_value < (int)unsigned_value);
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Why can -1 compare greater than 1u?
+2. What is the difference between signed overflow and unsigned wraparound?
+3. Are uint32_t and uint_fast32_t interchangeable?
+4. Why is a cast not a substitute for a range check?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.5 Types', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Integer types, ranges and representations', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -436,7 +449,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -508,20 +521,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Expressions, operators and control flow — C interview', x.content_markdown='# Expressions, operators and control flow — C interview guide
-
-## Core question
-Why do operator precedence and evaluation order describe different properties in C?
-
-## Short answer
-Precedence and associativity determine how tokens are grouped into an expression. Sequencing rules determine when side effects and value computations occur. Parentheses can change grouping but do not generally sequence operands. Logical && and || provide left-to-right sequencing and short-circuit evaluation.
-
-## Detailed answer
-C has a formal expression grammar, but not every operator guarantees left-to-right operand evaluation. The language defines sequence points and, in modern wording, sequenced-before relationships. Modifying a scalar object more than once without an intervening sequence point can cause undefined behavior. Use explicit statements to express order. Short-circuit operators are special: the left operand is evaluated first, and the right operand is conditionally evaluated only when needed.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Expressions, operators and control flow — C interview', x.question_text='Why do operator precedence and evaluation order describe different properties in C?',
+    x.short_answer='Precedence and associativity determine how tokens are grouped into an expression. Sequencing rules determine when side effects and value computations occur. Parentheses can change grouping but do not generally sequence operands. Logical && and || provide left-to-right sequencing and short-circuit evaluation.',
+    x.detailed_answer='C has a formal expression grammar, but not every operator guarantees left-to-right operand evaluation. The language defines sequence points and, in modern wording, sequenced-before relationships. Modifying a scalar object more than once without an intervening sequence point can cause undefined behavior. Use explicit statements to express order. Short-circuit operators are special: the left operand is evaluated first, and the right operand is conditionally evaluated only when needed.
 
 ## Code to reason about
 ```c
@@ -567,8 +573,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+int main(void) {
+    int value = 0;
+    if (value != 0 && 10 / value > 1) {
+        puts("unreachable");
+    } else {
+        puts("short-circuited safely");
+    }
+    for (int i = 0; i < 3; ++i) printf("%d ", i);
+    putchar(''\\n'');
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Does `f() + g()` guarantee which function runs first?
+2. What does short-circuit evaluation guarantee?
+3. Can parentheses fix unsequenced side effects?
+4. What is the difference between `&&` and bitwise `&`?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5 Expressions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Operator precedence, sequencing and expression semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -633,7 +656,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -705,20 +728,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, linkage and storage duration — C interview', x.content_markdown='# Functions, linkage and storage duration — C interview guide
-
-## Core question
-How are scope, linkage and storage duration different, and how does C pass function arguments?
-
-## Short answer
-Scope controls where an identifier can be used; linkage determines whether declarations in different scopes or translation units denote the same entity; storage duration determines an object’s lifetime. C passes every argument by value, including pointer values.
-
-## Detailed answer
-Function APIs should specify valid inputs, output behavior, side effects, ownership and failure signaling. A pointer parameter is a copied address value; mutation through it affects the designated object, but rebinding the local pointer does not change the caller pointer. Automatic objects normally end their lifetime when the block exits. Static storage duration lasts for the entire execution. Returning pointers to expired automatic objects is invalid. External linkage requires compatible declarations and a coherent definition strategy.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, linkage and storage duration — C interview', x.question_text='How are scope, linkage and storage duration different, and how does C pass function arguments?',
+    x.short_answer='Scope controls where an identifier can be used; linkage determines whether declarations in different scopes or translation units denote the same entity; storage duration determines an object’s lifetime. C passes every argument by value, including pointer values.',
+    x.detailed_answer='Function APIs should specify valid inputs, output behavior, side effects, ownership and failure signaling. A pointer parameter is a copied address value; mutation through it affects the designated object, but rebinding the local pointer does not change the caller pointer. Automatic objects normally end their lifetime when the block exits. Static storage duration lasts for the entire execution. Returning pointers to expired automatic objects is invalid. External linkage requires compatible declarations and a coherent definition strategy.
 
 ## Code to reason about
 ```c
@@ -764,8 +780,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stddef.h>
+#include <stdio.h>
+static int add_checked(int a, int b, int *out) {
+    if (out == NULL) return 0;
+    *out = a + b;
+    return 1;
+}
+int main(void) {
+    int total = 0;
+    if (add_checked(4, 5, &total)) printf("%d\\n", total);
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Does C have pass-by-reference?
+2. Can a static local variable be accessed from another function?
+3. What is the difference between static storage duration and internal linkage?
+4. Why is returning a pointer to a local array invalid?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.1 Scopes of identifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Block, file and function scope', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -830,7 +863,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -902,20 +935,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and pointer arithmetic — C interview', x.content_markdown='# Arrays, strings and pointer arithmetic — C interview guide
-
-## Core question
-Why are arrays and pointers related in C but not interchangeable?
-
-## Short answer
-An array is an object containing a fixed number of contiguous elements. In most expressions it converts to a pointer to its first element, but it retains array type in contexts such as sizeof and unary &. A pointer is a separate object that stores an address.
-
-## Detailed answer
-Array-to-pointer conversion explains many C interfaces, but does not erase the array’s object bounds. Function parameters written with array syntax are adjusted to pointer types. Pointer arithmetic must stay within the same array object or one past it; dereferencing one past is undefined. Strings add a convention: a null terminator marks the end, so all operations require a valid terminator within accessible storage. Pass lengths and capacities explicitly when possible.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and pointer arithmetic — C interview', x.question_text='Why are arrays and pointers related in C but not interchangeable?',
+    x.short_answer='An array is an object containing a fixed number of contiguous elements. In most expressions it converts to a pointer to its first element, but it retains array type in contexts such as sizeof and unary &. A pointer is a separate object that stores an address.',
+    x.detailed_answer='Array-to-pointer conversion explains many C interfaces, but does not erase the array’s object bounds. Function parameters written with array syntax are adjusted to pointer types. Pointer arithmetic must stay within the same array object or one past it; dereferencing one past is undefined. Strings add a convention: a null terminator marks the end, so all operations require a valid terminator within accessible storage. Pass lengths and capacities explicitly when possible.
 
 ## Code to reason about
 ```c
@@ -961,8 +987,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    int values[] = {4, 8, 15, 16};
+    size_t count = sizeof values / sizeof values[0];
+    int *begin = values;
+    int *end = values + count;
+    for (int *p = begin; p != end; ++p) printf("%d ", *p);
+    char name[6] = "Codex";
+    printf("\\nlen=%zu\\n", strlen(name));
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Why does sizeof behave differently inside a function parameter?
+2. Is a one-past pointer valid to compare or dereference?
+3. What is the difference between a character array and a string?
+4. Why must a destination capacity include space for the null terminator?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.5.2.1 Array subscripting', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Array subscripting semantics', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1027,7 +1070,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1099,20 +1142,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, unions, enums and bit-fields — C interview', x.content_markdown='# Structs, unions, enums and bit-fields — C interview guide
-
-## Core question
-Why should C structures and bit-fields not be treated as portable serialized wire formats?
-
-## Short answer
-Compilers may insert padding, align members differently and choose implementation-defined bit-field layout. Endianness and integer representation also affect raw bytes. Portable serialization requires explicit field encoding, widths, byte order and versioning.
-
-## Detailed answer
-Structures provide a source-level aggregate contract, not a fixed cross-platform byte layout. Unions overlap storage and require a protocol for which member is meaningful. Enums are integer types with named constants, but untrusted integer values still need validation. Bit-field layout is implementation-defined. `offsetof`, sizeof and static assertions help document a particular ABI but do not make it universal.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, unions, enums and bit-fields — C interview', x.question_text='Why should C structures and bit-fields not be treated as portable serialized wire formats?',
+    x.short_answer='Compilers may insert padding, align members differently and choose implementation-defined bit-field layout. Endianness and integer representation also affect raw bytes. Portable serialization requires explicit field encoding, widths, byte order and versioning.',
+    x.detailed_answer='Structures provide a source-level aggregate contract, not a fixed cross-platform byte layout. Unions overlap storage and require a protocol for which member is meaningful. Enums are integer types with named constants, but untrusted integer values still need validation. Bit-field layout is implementation-defined. `offsetof`, sizeof and static assertions help document a particular ABI but do not make it universal.
 
 ## Code to reason about
 ```c
@@ -1158,8 +1194,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+enum OrderState { ORDER_NEW, ORDER_PAID, ORDER_CANCELLED };
+struct Order { unsigned id; enum OrderState state; double total; };
+union Payload { unsigned number; unsigned char bytes[sizeof(unsigned)]; };
+int main(void) {
+    struct Order order = { .id = 7u, .state = ORDER_PAID, .total = 19.50 };
+    union Payload payload = { .number = 0x1234u };
+    const unsigned char *raw = (const unsigned char *)&payload.number;
+    printf("%u %d %.2f first-byte=%u\\n", order.id, order.state,
+           order.total, (unsigned)raw[0]);
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Can a struct contain padding?
+2. What does a union guarantee about storage?
+3. Can an enum object contain a value not listed as an enumerator?
+4. Why are bit-fields risky for hardware registers or network protocols?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.7.2.1 Structure and union specifiers', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Structure, union, padding and bit-field rules', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1225,7 +1278,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1298,20 +1351,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dynamic allocation and object lifetime — C interview', x.content_markdown='# Dynamic allocation and object lifetime — C interview guide
-
-## Core question
-Why should realloc be assigned to a temporary pointer, and what ownership invariants should surround malloc/free?
-
-## Short answer
-realloc can fail and return NULL while leaving the original allocation valid. Assigning directly to the only owning pointer would lose the address and leak the original block. Ownership requires exactly one clear release responsibility, no use after free and no double free.
-
-## Detailed answer
-C allocation APIs operate on raw storage and do not track ownership or object aliases. Validate multiplication before calculating byte counts, check every allocation result, and keep the old pointer until realloc succeeds. A successful realloc may move the block, invalidating old aliases. Functions should document whether they borrow, mutate or consume ownership. Cleanup should cover all error exits; sanitizers can detect many memory errors but do not prove correctness.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dynamic allocation and object lifetime — C interview', x.question_text='Why should realloc be assigned to a temporary pointer, and what ownership invariants should surround malloc/free?',
+    x.short_answer='realloc can fail and return NULL while leaving the original allocation valid. Assigning directly to the only owning pointer would lose the address and leak the original block. Ownership requires exactly one clear release responsibility, no use after free and no double free.',
+    x.detailed_answer='C allocation APIs operate on raw storage and do not track ownership or object aliases. Validate multiplication before calculating byte counts, check every allocation result, and keep the old pointer until realloc succeeds. A successful realloc may move the block, invalidating old aliases. Functions should document whether they borrow, mutate or consume ownership. Cleanup should cover all error exits; sanitizers can detect many memory errors but do not prove correctness.
 
 ## Code to reason about
 ```c
@@ -1358,8 +1404,26 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    size_t count = 4;
+    int *items = malloc(count * sizeof *items);
+    if (items == NULL) return EXIT_FAILURE;
+    for (size_t i = 0; i < count; ++i) items[i] = (int)(i * 10u);
+    for (size_t i = 0; i < count; ++i) printf("%d ", items[i]);
+    putchar(''\\n'');
+    free(items);
+    items = NULL;
+    return EXIT_SUCCESS;
+}
+```',
+    x.follow_up_questions='1. What happens to the original block when realloc fails?
+2. Why can count * sizeof(T) overflow?
+3. Does setting one pointer to NULL invalidate other aliases?
+4. What is the difference between a memory leak and use-after-free?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.2.4 Storage durations of objects', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Allocated storage duration and lifetime', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1420,7 +1484,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1488,20 +1552,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Preprocessor, headers and macros — C interview', x.content_markdown='# Preprocessor, headers and macros — C interview guide
-
-## Core question
-Why can a function-like macro behave differently from an inline function even when their expressions look identical?
-
-## Short answer
-A macro substitutes tokens and may evaluate an argument multiple times without type checking. An inline function has typed parameters and evaluates each argument once before entering the function.
-
-## Detailed answer
-Macro expansion is lexical and occurs before ordinary semantic analysis. Parentheses reduce precedence surprises but cannot prevent repeated evaluation. Use `do { ... } while (0)` for statement-like macros only when a macro is justified, and avoid side effects in arguments. Include guards protect against repeated inclusion in a translation unit; external definitions still belong in one implementation file or a standards-compliant inline design.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Preprocessor, headers and macros — C interview', x.question_text='Why can a function-like macro behave differently from an inline function even when their expressions look identical?',
+    x.short_answer='A macro substitutes tokens and may evaluate an argument multiple times without type checking. An inline function has typed parameters and evaluates each argument once before entering the function.',
+    x.detailed_answer='Macro expansion is lexical and occurs before ordinary semantic analysis. Parentheses reduce precedence surprises but cannot prevent repeated evaluation. Use `do { ... } while (0)` for statement-like macros only when a macro is justified, and avoid side effects in arguments. Include guards protect against repeated inclusion in a translation unit; external definitions still belong in one implementation file or a standards-compliant inline design.
 
 ## Code to reason about
 ```c
@@ -1543,8 +1600,21 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+#define SQUARE(x) ((x) * (x))
+static inline int square_int(int value) { return value * value; }
+int main(void) {
+    int n = 4;
+    printf("macro=%d function=%d\\n", SQUARE(n), square_int(n));
+    return 0;
+}
+```',
+    x.follow_up_questions='1. What does the preprocessor do before compilation?
+2. Why is `SQUARE(i++)` unsafe?
+3. What problem does `do { ... } while (0)` solve?
+4. Do include guards prevent duplicate linker symbols?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.10 Preprocessing directives', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Macro replacement, conditional inclusion and include directives', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1609,7 +1679,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1681,20 +1751,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='File I/O and standard library — C interview', x.content_markdown='# File I/O and standard library — C interview guide
-
-## Core question
-Why must robust C file I/O check fclose as well as fopen and fprintf?
-
-## Short answer
-Buffered output may not be written to the underlying stream until flush or close. A write error can therefore be reported by fclose even when fprintf appeared to succeed. Each operation’s return value is part of the I/O contract.
-
-## Detailed answer
-Standard I/O streams buffer data and abstract host files, but they do not guarantee that all writes succeed. Check fopen, read/write operations, flush and close. For parsing, read bounded records first and use conversion functions such as strtol with errno, end-pointer and range checks. Define whether the format is text or binary, specify encoding and delimiters, and handle partial records and I/O errors. Filesystem permissions, path syntax and durability are not fully specified by ISO C.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='File I/O and standard library — C interview', x.question_text='Why must robust C file I/O check fclose as well as fopen and fprintf?',
+    x.short_answer='Buffered output may not be written to the underlying stream until flush or close. A write error can therefore be reported by fclose even when fprintf appeared to succeed. Each operation’s return value is part of the I/O contract.',
+    x.detailed_answer='Standard I/O streams buffer data and abstract host files, but they do not guarantee that all writes succeed. Check fopen, read/write operations, flush and close. For parsing, read bounded records first and use conversion functions such as strtol with errno, end-pointer and range checks. Define whether the format is text or binary, specify encoding and delimiters, and handle partial records and I/O errors. Filesystem permissions, path syntax and durability are not fully specified by ISO C.
 
 ## Code to reason about
 ```c
@@ -1740,8 +1803,25 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    const char *path = "codivara-lab.txt";
+    FILE *file = fopen(path, "w");
+    if (file == NULL) { perror("fopen"); return EXIT_FAILURE; }
+    if (fprintf(file, "%s %d\\n", "items", 3) < 0) {
+        perror("fprintf"); fclose(file); return EXIT_FAILURE;
+    }
+    if (fclose(file) == EOF) { perror("fclose"); return EXIT_FAILURE; }
+    return EXIT_SUCCESS;
+}
+```',
+    x.follow_up_questions='1. Why is fgets often safer than an unbounded line read?
+2. What do errno, endptr and ERANGE tell you for strtol?
+3. Can fclose report a write failure?
+4. Does fflush guarantee durable storage?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 7.21 Input/output', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Streams, buffering, formatted and file I/O', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1808,7 +1888,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -1882,20 +1962,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, alignment and portability — C interview', x.content_markdown='# Undefined behavior, alignment and portability — C interview guide
-
-## Core question
-What is the difference between undefined behavior, implementation-defined behavior and unspecified behavior?
-
-## Short answer
-Undefined behavior has no requirements imposed by the standard. Implementation-defined behavior must be documented by the implementation. Unspecified behavior is one of several permitted possibilities and the implementation need not document which one is chosen each time.
-
-## Detailed answer
-Undefined behavior invalidates assumptions about the affected execution; compilers optimize based on the premise that defined programs do not trigger it. Implementation-defined behavior is a documented choice such as aspects of integer representation or plain char signedness. Unspecified behavior permits a choice among alternatives without requiring documentation. Sanitizers are dynamic detectors, not proofs. Alignment, effective type, object lifetime, integer overflow and pointer bounds all require careful reasoning.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, alignment and portability — C interview', x.question_text='What is the difference between undefined behavior, implementation-defined behavior and unspecified behavior?',
+    x.short_answer='Undefined behavior has no requirements imposed by the standard. Implementation-defined behavior must be documented by the implementation. Unspecified behavior is one of several permitted possibilities and the implementation need not document which one is chosen each time.',
+    x.detailed_answer='Undefined behavior invalidates assumptions about the affected execution; compilers optimize based on the premise that defined programs do not trigger it. Implementation-defined behavior is a documented choice such as aspects of integer representation or plain char signedness. Unspecified behavior permits a choice among alternatives without requiring documentation. Sanitizers are dynamic detectors, not proofs. Alignment, effective type, object lifetime, integer overflow and pointer bounds all require careful reasoning.
 
 ## Code to reason about
 ```c
@@ -1943,8 +2016,26 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <limits.h>
+#include <stdint.h>
+#include <stdio.h>
+int main(void) {
+    unsigned int value = 1u;
+    unsigned int bits = (unsigned int)(sizeof value * CHAR_BIT);
+    if (bits > 1u) {
+        unsigned int top_bit = value << (bits - 1u);
+        printf("bits=%u top=%u\\n", bits, top_bit);
+    }
+    printf("CHAR_BIT=%d sizeof(unsigned int)=%zu\\n", CHAR_BIT, sizeof value);
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Does a sanitizer prove a program has no undefined behavior?
+2. What is the difference between unspecified and implementation-defined?
+3. Why can an unaligned load fault on one target but work on another?
+4. When can memcpy be safer than pointer type-punning?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 3.4.1, 3.4.3 and 3.4.4 Behavior definitions', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Implementation-defined, undefined and unspecified behavior', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2013,7 +2104,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2089,20 +2180,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Function pointers and callbacks — C interview', x.content_markdown='# Function pointers and callbacks — C interview guide
-
-## Core question
-How can a C callback carry state, and what lifetime rule must its context pointer obey?
-
-## Short answer
-C passes a function pointer and a separate context pointer, often void *. The context must remain valid for every callback invocation; synchronous calls may borrow a stack object, while retained/asynchronous callbacks need longer-lived owned or otherwise guaranteed storage.
-
-## Detailed answer
-Function pointer compatibility is based on the function type, including parameter and return types. A callback contract must state invocation timing, reentrancy, thread behavior, cancellation and ownership. `void *` can transport an object pointer, but it is not a closure and does not manage the pointed-to object. Avoid storing borrowed stack contexts beyond their lifetime. Do not cast incompatible callback signatures to suppress diagnostics.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Function pointers and callbacks — C interview', x.question_text='How can a C callback carry state, and what lifetime rule must its context pointer obey?',
+    x.short_answer='C passes a function pointer and a separate context pointer, often void *. The context must remain valid for every callback invocation; synchronous calls may borrow a stack object, while retained/asynchronous callbacks need longer-lived owned or otherwise guaranteed storage.',
+    x.detailed_answer='Function pointer compatibility is based on the function type, including parameter and return types. A callback contract must state invocation timing, reentrancy, thread behavior, cancellation and ownership. `void *` can transport an object pointer, but it is not a closure and does not manage the pointed-to object. Avoid storing borrowed stack contexts beyond their lifetime. Do not cast incompatible callback signatures to suppress diagnostics.
 
 ## Code to reason about
 ```c
@@ -2152,8 +2236,29 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+#include <stddef.h>
+#include <stdio.h>
+typedef int (*Transform)(int value, void *context);
+static int add_offset(int value, void *context) {
+    const int *offset = context;
+    return value + *offset;
+}
+static int apply(int value, Transform transform, void *context) {
+    if (transform == NULL) return value;
+    return transform(value, context);
+}
+int main(void) {
+    int offset = 5;
+    printf("%d\\n", apply(7, add_offset, &offset));
+    return 0;
+}
+```',
+    x.follow_up_questions='1. Can object pointers and function pointers be freely interchanged?
+2. Why is a void * context useful?
+3. What changes when a callback is asynchronous?
+4. Why is calling through an incompatible function pointer undefined?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 6.3.2.1 Lvalues, arrays and function designators', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Function designator conversion', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2217,7 +2322,7 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-reference') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -2289,20 +2394,13 @@ Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-practical-lab') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Build systems, debugging and sanitizers — C interview', x.content_markdown='# Build systems, debugging and sanitizers — C interview guide
-
-## Core question
-Which build facts must be pinned to make a C executable reproducible, and what do sanitizers actually establish?
-
-## Short answer
-Record compiler/version, target, language mode, flags, dependencies, build commands and environment. Sanitizers detect selected classes of defects on executed paths; they do not prove the absence of all bugs or undefined behavior.
-
-## Detailed answer
-The build pipeline preprocesses, compiles, assembles and links, although drivers may combine stages. `-c` stops before linking; link errors therefore differ from compile diagnostics. Debug symbols and optimization influence debugging. Sanitizers instrument code and runtime checks but only observe executed paths and may not detect every invalid behavior. Pin toolchain versions and dependency inputs, clean generated outputs, and preserve artifacts/logs for reproducibility.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Build systems, debugging and sanitizers — C interview', x.question_text='Which build facts must be pinned to make a C executable reproducible, and what do sanitizers actually establish?',
+    x.short_answer='Record compiler/version, target, language mode, flags, dependencies, build commands and environment. Sanitizers detect selected classes of defects on executed paths; they do not prove the absence of all bugs or undefined behavior.',
+    x.detailed_answer='The build pipeline preprocesses, compiles, assembles and links, although drivers may combine stages. `-c` stops before linking; link errors therefore differ from compile diagnostics. Debug symbols and optimization influence debugging. Sanitizers instrument code and runtime checks but only observe executed paths and may not detect every invalid behavior. Pin toolchain versions and dependency inputs, clean generated outputs, and preserve artifacts/logs for reproducibility.
 
 ## Code to reason about
 ```c
@@ -2347,7 +2445,22 @@ Version baseline: C17 portable baseline; identify C23-only features separately; 
 Primary source: https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf
 Source sections: mapped; independent review pending
 Code verification: PENDING_TRUSTED_RUNNER
-Editorial review: PENDING_INDEPENDENT_REVIEW
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Editorial review: PENDING_INDEPENDENT_REVIEW',
+    x.code_example='```c
+/* build_probe.c */
+#include <stdio.h>
+int main(void) {
+    puts("build probe: C17");
+    return 0;
+}
+/* Reproducible baseline command:
+   gcc -std=c17 -Wall -Wextra -Wpedantic -Werror -O0 -g \\
+       -fno-omit-frame-pointer build_probe.c -o build_probe
+*/
+```',
+    x.follow_up_questions='1. What does -c do?
+2. Why can debug and optimized builds behave differently during debugging?
+3. What is the difference between a warning and a linker error?
+4. Why is a sanitizer pass not a proof?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s SET s.source_title='WG14 N2176 — 5.1.1.1 Program structure', s.source_url='https://teaching.csse.uwa.edu.au/units/CITS2002/resources/n2176.pdf', s.source_section_hint='Translation phases', s.source_version='C17 baseline; WG14 N2176 clause navigation and current tool docs as applicable', s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-interview') AND s.source_review_status='PENDING' AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';

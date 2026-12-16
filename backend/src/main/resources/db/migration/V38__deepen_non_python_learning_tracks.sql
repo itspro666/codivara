@@ -3934,13 +3934,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Compilation model and translation units — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -3955,7 +3955,7 @@ int main(void) { printf("%d\\n", parse_status()); return 0; }', x.expected_outpu
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4011,13 +4011,13 @@ Design a small **Compilation model and translation units** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Compilation model and translation units — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -4031,7 +4031,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4053,7 +4053,7 @@ SET x.title='Compilation model and translation units — C interview', x.questio
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4100,13 +4100,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Types, declarations and conversions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4122,7 +4122,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4179,13 +4179,13 @@ Design a small **Types, declarations and conversions** scenario from a realistic
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Types, declarations and conversions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4200,7 +4200,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4222,7 +4222,7 @@ SET x.title='Types, declarations and conversions — C interview', x.question_te
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4267,13 +4267,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Expressions, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4287,7 +4287,7 @@ if (quantity > 0) {
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4342,13 +4342,13 @@ Design a small **Expressions, operators and control flow** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Expressions, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4361,7 +4361,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4383,7 +4383,7 @@ SET x.title='Expressions, operators and control flow — C interview', x.questio
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4429,13 +4429,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Functions, linkage and storage duration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4450,7 +4450,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4506,13 +4506,13 @@ Design a small **Functions, linkage and storage duration** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Functions, linkage and storage duration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4526,7 +4526,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4548,7 +4548,7 @@ SET x.title='Functions, linkage and storage duration — C interview', x.questio
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4601,13 +4601,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Arrays, strings and pointer arithmetic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4629,7 +4629,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4692,13 +4692,13 @@ Design a small **Arrays, strings and pointer arithmetic** scenario from a realis
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Arrays, strings and pointer arithmetic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4719,7 +4719,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4741,7 +4741,7 @@ SET x.title='Arrays, strings and pointer arithmetic — C interview', x.question
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4785,13 +4785,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Structs, unions, enums and bit-fields — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.explanation='Structures, unions and enumerations model aggregate, overlapping and named integer-constant data; padding and bit-field layout can be implementation-defined. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -4804,7 +4804,7 @@ printf("%.2f\\n", order.total);', x.expected_output=NULL,
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4858,13 +4858,13 @@ Design a small **Structs, unions, enums and bit-fields** scenario from a realist
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Structs, unions, enums and bit-fields — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -4876,7 +4876,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4898,7 +4898,7 @@ SET x.title='Structs, unions, enums and bit-fields — C interview', x.question_
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4952,13 +4952,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Dynamic allocation and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -4981,7 +4981,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5045,13 +5045,13 @@ Design a small **Dynamic allocation and object lifetime** scenario from a realis
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Dynamic allocation and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -5073,7 +5073,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5095,7 +5095,7 @@ SET x.title='Dynamic allocation and object lifetime — C interview', x.question
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5141,13 +5141,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Preprocessor, headers and macros — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5162,7 +5162,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5218,13 +5218,13 @@ Design a small **Preprocessor, headers and macros** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Preprocessor, headers and macros — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5238,7 +5238,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5260,7 +5260,7 @@ SET x.title='Preprocessor, headers and macros — C interview', x.question_text=
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5304,13 +5304,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: File I/O and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.explanation='Standard I/O uses streams and library functions; check return values and distinguish text from binary data where portability matters. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -5323,7 +5323,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5377,13 +5377,13 @@ Design a small **File I/O and standard library** scenario from a realistic appli
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: File I/O and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -5395,7 +5395,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5417,7 +5417,7 @@ SET x.title='File I/O and standard library — C interview', x.question_text='Yo
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5467,13 +5467,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Undefined behavior, alignment and portability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5492,7 +5492,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5552,13 +5552,13 @@ Design a small **Undefined behavior, alignment and portability** scenario from a
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Undefined behavior, alignment and portability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5576,7 +5576,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5598,7 +5598,7 @@ SET x.title='Undefined behavior, alignment and portability — C interview', x.q
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5646,13 +5646,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Function pointers and callbacks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5669,7 +5669,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5727,13 +5727,13 @@ Design a small **Function pointers and callbacks** scenario from a realistic app
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Function pointers and callbacks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5749,7 +5749,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5771,7 +5771,7 @@ SET x.title='Function pointers and callbacks — C interview', x.question_text='
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5817,13 +5817,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Build systems, debugging and sanitizers — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5838,7 +5838,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5894,13 +5894,13 @@ Design a small **Build systems, debugging and sanitizers** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Build systems, debugging and sanitizers — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5914,7 +5914,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5936,7 +5936,7 @@ SET x.title='Build systems, debugging and sanitizers — C interview', x.questio
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5981,13 +5981,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Compilation, translation units and build model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 int main() {
     std::cout << "Codivara\\n";
 }', x.expected_output=NULL,
@@ -6001,7 +6001,7 @@ int main() {
 WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='compilation-translation-units-and-build-model-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6056,13 +6056,13 @@ Design a small **Compilation, translation units and build model** scenario from 
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Compilation, translation units and build model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 int main() {
     std::cout << "Codivara\\n";
 }', x.expected_output=NULL,
@@ -6075,7 +6075,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='compilation-translation-units-and-build-model-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6097,7 +6097,7 @@ SET x.title='Compilation, translation units and build model — C++ interview', 
 WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, translation units and build model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='compilation-translation-units-and-build-model-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6142,13 +6142,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Types, initialization and expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='const int quantity = 3;
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='const int quantity = 3;
 if (quantity > 0) {
     std::cout << quantity << "\\n";
 }', x.expected_output=NULL,
@@ -6162,7 +6162,7 @@ if (quantity > 0) {
 WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='types-initialization-and-expressions-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6217,13 +6217,13 @@ Design a small **Types, initialization and expressions** scenario from a realist
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Types, initialization and expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='const int quantity = 3;
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='const int quantity = 3;
 if (quantity > 0) {
     std::cout << quantity << "\\n";
 }', x.expected_output=NULL,
@@ -6236,7 +6236,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='types-initialization-and-expressions-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6258,7 +6258,7 @@ SET x.title='Types, initialization and expressions — C++ interview', x.questio
 WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, initialization and expressions', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='types-initialization-and-expressions-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6301,13 +6301,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: References, pointers and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='auto order = std::make_unique<Order>(25.0);
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='auto order = std::make_unique<Order>(25.0);
 std::cout << order->total << "\\n";', x.expected_output=NULL,
     x.explanation='Pointers and references have distinct semantics; object lifetime and ownership must be reasoned about independently of a variable’s scope. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
 - Assuming garbage collection or RAII makes every resource lifecycle automatic.
@@ -6319,7 +6319,7 @@ std::cout << order->total << "\\n";', x.expected_output=NULL,
 WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='references-pointers-and-object-lifetime-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6372,13 +6372,13 @@ Design a small **References, pointers and object lifetime** scenario from a real
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: References, pointers and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='auto order = std::make_unique<Order>(25.0);
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='auto order = std::make_unique<Order>(25.0);
 std::cout << order->total << "\\n";', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
 Implement the smallest safe acquisition/use/release path for the topic.
@@ -6389,7 +6389,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='references-pointers-and-object-lifetime-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6411,7 +6411,7 @@ SET x.title='References, pointers and object lifetime — C++ interview', x.ques
 WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: References, pointers and object lifetime', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='references-pointers-and-object-lifetime-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6460,13 +6460,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Classes, constructors, destructors and RAII — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <memory>
 struct Session {
     ~Session() { std::cout << "closed\\n"; }
@@ -6484,7 +6484,7 @@ int main() {
 WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='classes-constructors-destructors-and-raii-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6543,13 +6543,13 @@ Design a small **Classes, constructors, destructors and RAII** scenario from a r
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Classes, constructors, destructors and RAII — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <memory>
 struct Session {
     ~Session() { std::cout << "closed\\n"; }
@@ -6566,7 +6566,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='classes-constructors-destructors-and-raii-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6588,7 +6588,7 @@ SET x.title='Classes, constructors, destructors and RAII — C++ interview', x.q
 WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, constructors, destructors and RAII', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='classes-constructors-destructors-and-raii-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6634,13 +6634,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Inheritance, polymorphism and virtual dispatch — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='struct Order {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='struct Order {
     explicit Order(double value) : total(value) {}
     double total;
 };
@@ -6655,7 +6655,7 @@ Order order{25.0};', x.expected_output=NULL,
 WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='inheritance-polymorphism-and-virtual-dispatch-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6711,13 +6711,13 @@ Design a small **Inheritance, polymorphism and virtual dispatch** scenario from 
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Inheritance, polymorphism and virtual dispatch — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='struct Order {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='struct Order {
     explicit Order(double value) : total(value) {}
     double total;
 };
@@ -6731,7 +6731,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6753,7 +6753,7 @@ SET x.title='Inheritance, polymorphism and virtual dispatch — C++ interview', 
 WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and virtual dispatch', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='inheritance-polymorphism-and-virtual-dispatch-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6796,13 +6796,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Templates, concepts and generic programming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='template <typename T>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='template <typename T>
 T twice(const T& value) { return value + value; }', x.expected_output=NULL,
     x.explanation='Templates are instantiated with types and values; concepts constrain template arguments and improve diagnostics for generic interfaces. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
@@ -6814,7 +6814,7 @@ T twice(const T& value) { return value + value; }', x.expected_output=NULL,
 WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='templates-concepts-and-generic-programming-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6867,13 +6867,13 @@ Design a small **Templates, concepts and generic programming** scenario from a r
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Templates, concepts and generic programming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='template <typename T>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='template <typename T>
 T twice(const T& value) { return value + value; }', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
@@ -6884,7 +6884,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='templates-concepts-and-generic-programming-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6906,7 +6906,7 @@ SET x.title='Templates, concepts and generic programming — C++ interview', x.q
 WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Templates, concepts and generic programming', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='templates-concepts-and-generic-programming-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -6955,13 +6955,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: STL containers, iterators and algorithms — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <algorithm>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <algorithm>
 #include <iostream>
 #include <vector>
 int main() {
@@ -6979,7 +6979,7 @@ int main() {
 WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='stl-containers-iterators-and-algorithms-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7038,13 +7038,13 @@ Design a small **STL containers, iterators and algorithms** scenario from a real
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: STL containers, iterators and algorithms — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <algorithm>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <algorithm>
 #include <iostream>
 #include <vector>
 int main() {
@@ -7061,7 +7061,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='stl-containers-iterators-and-algorithms-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7083,7 +7083,7 @@ SET x.title='STL containers, iterators and algorithms — C++ interview', x.ques
 WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: STL containers, iterators and algorithms', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='stl-containers-iterators-and-algorithms-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7132,13 +7132,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Move semantics and value categories — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <string>
 #include <utility>
 int main() {
@@ -7156,7 +7156,7 @@ int main() {
 WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='move-semantics-and-value-categories-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7215,13 +7215,13 @@ Design a small **Move semantics and value categories** scenario from a realistic
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Move semantics and value categories — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <string>
 #include <utility>
 int main() {
@@ -7238,7 +7238,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='move-semantics-and-value-categories-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7260,7 +7260,7 @@ SET x.title='Move semantics and value categories — C++ interview', x.question_
 WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Move semantics and value categories', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='move-semantics-and-value-categories-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7304,13 +7304,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Lambdas, ranges and modern C++ features — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='int subtotal(const std::vector<int>& values) {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='int subtotal(const std::vector<int>& values) {
     return std::accumulate(values.begin(), values.end(), 0);
 }', x.expected_output=NULL,
     x.explanation='Lambdas are closure objects; ranges compose views and algorithms while lifetime and borrowing rules remain important. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -7323,7 +7323,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='lambdas-ranges-and-modern-c-features-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7377,13 +7377,13 @@ Design a small **Lambdas, ranges and modern C++ features** scenario from a reali
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Lambdas, ranges and modern C++ features — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='int subtotal(const std::vector<int>& values) {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='int subtotal(const std::vector<int>& values) {
     return std::accumulate(values.begin(), values.end(), 0);
 }', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -7395,7 +7395,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='lambdas-ranges-and-modern-c-features-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7417,7 +7417,7 @@ SET x.title='Lambdas, ranges and modern C++ features — C++ interview', x.quest
 WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Lambdas, ranges and modern C++ features', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='lambdas-ranges-and-modern-c-features-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7464,13 +7464,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Exceptions, error handling and resource safety — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <stdexcept>
 int main() {
     try { throw std::runtime_error("invalid order"); }
@@ -7486,7 +7486,7 @@ int main() {
 WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='exceptions-error-handling-and-resource-safety-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7543,13 +7543,13 @@ Design a small **Exceptions, error handling and resource safety** scenario from 
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Exceptions, error handling and resource safety — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='#include <iostream>
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='#include <iostream>
 #include <stdexcept>
 int main() {
     try { throw std::runtime_error("invalid order"); }
@@ -7564,7 +7564,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='exceptions-error-handling-and-resource-safety-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7586,7 +7586,7 @@ SET x.title='Exceptions, error handling and resource safety — C++ interview', 
 WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, error handling and resource safety', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='exceptions-error-handling-and-resource-safety-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7630,13 +7630,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Concurrency and memory model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::jthread worker([] {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='std::jthread worker([] {
     std::cout << "worker\\n";
 });', x.expected_output=NULL,
     x.explanation='The C++ memory model defines data races and atomic ordering; unsynchronized conflicting accesses can produce undefined behavior. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Equating asynchronous execution with parallel execution.
@@ -7649,7 +7649,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='concurrency-and-memory-model-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7703,13 +7703,13 @@ Design a small **Concurrency and memory model** scenario from a realistic applic
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Concurrency and memory model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::jthread worker([] {
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='std::jthread worker([] {
     std::cout << "worker\\n";
 });', x.expected_output=NULL,
     x.walkthrough='Identify the scheduler, unit of concurrency, shared state and cancellation/termination owner.
@@ -7721,7 +7721,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='concurrency-and-memory-model-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7743,7 +7743,7 @@ SET x.title='Concurrency and memory model — C++ interview', x.question_text='Y
 WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency and memory model', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='concurrency-and-memory-model-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7786,13 +7786,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 21 — C++ Standardization Commit
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Undefined behavior, optimization and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::string message = "Codivara";
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='std::string message = "Codivara";
 std::cout << message << "\\n";', x.expected_output=NULL,
     x.explanation='Compiler optimization assumes the program has no undefined behavior; sanitizers and static analysis complement tests but do not prove correctness. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned G++ or Clang++ in an explicitly selected C++ language mode version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
@@ -7804,7 +7804,7 @@ std::cout << message << "\\n";', x.expected_output=NULL,
 WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='undefined-behavior-optimization-and-tooling-reference') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7857,13 +7857,13 @@ Design a small **Undefined behavior, optimization and tooling** scenario from a 
 ---
 Status: DRAFT
 Language: C++
-Version baseline: C++20 baseline for examples; identify C++23 additions and compiler support explicitly
+Version baseline: C++20 baseline; label C++23 features and compiler support
 Primary source: https://eel.is/c++draft/
 Topic section to verify: Undefined behavior, optimization and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C++', x.language_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly', x.code_example='std::string message = "Codivara";
+    x.code_language='C++', x.language_version='C++20 baseline; label C++23 features and compiler support', x.code_example='std::string message = "Codivara";
 std::cout << message << "\\n";', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
@@ -7874,7 +7874,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='undefined-behavior-optimization-and-tooling-practical-lab') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7896,7 +7896,7 @@ SET x.title='Undefined behavior, optimization and tooling — C++ interview', x.
 WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, optimization and tooling', s.source_version='C++20 baseline; label C++23 features and compiler support',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='cpp') AND slug='undefined-behavior-optimization-and-tooling-interview') AND s.source_url='https://eel.is/c++draft/';
 
@@ -7943,13 +7943,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Compilation, project model and .NET runtime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -7965,7 +7965,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='csharp' AND t.slug='compilation-project-model-and-net-runtime' AND x.slug='compilation-project-model-and-net-runtime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='compilation-project-model-and-net-runtime-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8022,13 +8022,13 @@ Design a small **Compilation, project model and .NET runtime** scenario from a r
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Compilation, project model and .NET runtime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -8043,7 +8043,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='csharp' AND t.slug='compilation-project-model-and-net-runtime' AND x.slug='compilation-project-model-and-net-runtime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='compilation-project-model-and-net-runtime-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8065,7 +8065,7 @@ SET x.title='Compilation, project model and .NET runtime — C# interview', x.qu
 WHERE l.slug='csharp' AND t.slug='compilation-project-model-and-net-runtime' AND x.slug='compilation-project-model-and-net-runtime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation, project model and .NET runtime', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='compilation-project-model-and-net-runtime-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8111,13 +8111,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Types, variables, conversions and operators — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='int quantity = 3;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='int quantity = 3;
 if (quantity > 0)
 {
     Console.WriteLine(quantity);
@@ -8132,7 +8132,7 @@ if (quantity > 0)
 WHERE l.slug='csharp' AND t.slug='types-variables-conversions-and-operators' AND x.slug='types-variables-conversions-and-operators-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='types-variables-conversions-and-operators-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8188,13 +8188,13 @@ Design a small **Types, variables, conversions and operators** scenario from a r
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Types, variables, conversions and operators — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='int quantity = 3;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='int quantity = 3;
 if (quantity > 0)
 {
     Console.WriteLine(quantity);
@@ -8208,7 +8208,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='csharp' AND t.slug='types-variables-conversions-and-operators' AND x.slug='types-variables-conversions-and-operators-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='types-variables-conversions-and-operators-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8230,7 +8230,7 @@ SET x.title='Types, variables, conversions and operators — C# interview', x.qu
 WHERE l.slug='csharp' AND t.slug='types-variables-conversions-and-operators' AND x.slug='types-variables-conversions-and-operators-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, variables, conversions and operators', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='types-variables-conversions-and-operators-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8277,13 +8277,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Control flow, methods and parameters — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
 {
     if (total < 0m || rate is < 0m or > 1m)
         throw new ArgumentOutOfRangeException();
@@ -8299,7 +8299,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='csharp' AND t.slug='control-flow-methods-and-parameters' AND x.slug='control-flow-methods-and-parameters-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='control-flow-methods-and-parameters-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8356,13 +8356,13 @@ Design a small **Control flow, methods and parameters** scenario from a realisti
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Control flow, methods and parameters — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static decimal ApplyDiscount(decimal total, decimal rate)
 {
     if (total < 0m || rate is < 0m or > 1m)
         throw new ArgumentOutOfRangeException();
@@ -8377,7 +8377,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='csharp' AND t.slug='control-flow-methods-and-parameters' AND x.slug='control-flow-methods-and-parameters-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='control-flow-methods-and-parameters-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8399,7 +8399,7 @@ SET x.title='Control flow, methods and parameters — C# interview', x.question_
 WHERE l.slug='csharp' AND t.slug='control-flow-methods-and-parameters' AND x.slug='control-flow-methods-and-parameters-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and parameters', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='control-flow-methods-and-parameters-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8445,13 +8445,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Classes, structs, records and interfaces — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public interface ITotal { decimal Total { get; } }
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='public interface ITotal { decimal Total { get; } }
 public sealed class Invoice : ITotal {
     public decimal Total { get; }
     public Invoice(decimal total) => Total = total;
@@ -8466,7 +8466,7 @@ public sealed class Invoice : ITotal {
 WHERE l.slug='csharp' AND t.slug='classes-structs-records-and-interfaces' AND x.slug='classes-structs-records-and-interfaces-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='classes-structs-records-and-interfaces-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8522,13 +8522,13 @@ Design a small **Classes, structs, records and interfaces** scenario from a real
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Classes, structs, records and interfaces — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public interface ITotal { decimal Total { get; } }
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='public interface ITotal { decimal Total { get; } }
 public sealed class Invoice : ITotal {
     public decimal Total { get; }
     public Invoice(decimal total) => Total = total;
@@ -8542,7 +8542,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='csharp' AND t.slug='classes-structs-records-and-interfaces' AND x.slug='classes-structs-records-and-interfaces-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='classes-structs-records-and-interfaces-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8564,7 +8564,7 @@ SET x.title='Classes, structs, records and interfaces — C# interview', x.quest
 WHERE l.slug='csharp' AND t.slug='classes-structs-records-and-interfaces' AND x.slug='classes-structs-records-and-interfaces-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, structs, records and interfaces', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='classes-structs-records-and-interfaces-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8608,13 +8608,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Inheritance, polymorphism and pattern matching — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public sealed record Order(decimal Total);
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='public sealed record Order(decimal Total);
 var order = new Order(25m);
 Console.WriteLine(order.Total);', x.expected_output=NULL,
     x.explanation='Virtual dispatch and pattern matching support polymorphism and expressive control flow; exhaustiveness depends on the construct and type shape. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -8627,7 +8627,7 @@ Console.WriteLine(order.Total);', x.expected_output=NULL,
 WHERE l.slug='csharp' AND t.slug='inheritance-polymorphism-and-pattern-matching' AND x.slug='inheritance-polymorphism-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='inheritance-polymorphism-and-pattern-matching-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8681,13 +8681,13 @@ Design a small **Inheritance, polymorphism and pattern matching** scenario from 
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Inheritance, polymorphism and pattern matching — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='public sealed record Order(decimal Total);
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='public sealed record Order(decimal Total);
 var order = new Order(25m);
 Console.WriteLine(order.Total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -8699,7 +8699,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='csharp' AND t.slug='inheritance-polymorphism-and-pattern-matching' AND x.slug='inheritance-polymorphism-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='inheritance-polymorphism-and-pattern-matching-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8721,7 +8721,7 @@ SET x.title='Inheritance, polymorphism and pattern matching — C# interview', x
 WHERE l.slug='csharp' AND t.slug='inheritance-polymorphism-and-pattern-matching' AND x.slug='inheritance-polymorphism-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, polymorphism and pattern matching', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='inheritance-polymorphism-and-pattern-matching-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8768,13 +8768,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Generics, collections and LINQ — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
 {
     foreach (var value in values)
         if (match(value)) return value;
@@ -8790,7 +8790,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='csharp' AND t.slug='generics-collections-and-linq' AND x.slug='generics-collections-and-linq-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='generics-collections-and-linq-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8847,13 +8847,13 @@ Design a small **Generics, collections and LINQ** scenario from a realistic appl
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Generics, collections and LINQ — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static T? FindFirst<T>(IEnumerable<T> values, Predicate<T> match)
 {
     foreach (var value in values)
         if (match(value)) return value;
@@ -8868,7 +8868,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='csharp' AND t.slug='generics-collections-and-linq' AND x.slug='generics-collections-and-linq-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='generics-collections-and-linq-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8890,7 +8890,7 @@ SET x.title='Generics, collections and LINQ — C# interview', x.question_text='
 WHERE l.slug='csharp' AND t.slug='generics-collections-and-linq' AND x.slug='generics-collections-and-linq-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, collections and LINQ', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='generics-collections-and-linq-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -8933,13 +8933,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Delegates, events and lambda expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Func<int, int> square = value => value * value;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Func<int, int> square = value => value * value;
 Console.WriteLine(square(6));', x.expected_output=NULL,
     x.explanation='Delegates represent callable references, events provide publisher/subscriber patterns, and lambdas create function objects. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
 - Ignoring lifetime and mutation of captured/shared values.
@@ -8951,7 +8951,7 @@ Console.WriteLine(square(6));', x.expected_output=NULL,
 WHERE l.slug='csharp' AND t.slug='delegates-events-and-lambda-expressions' AND x.slug='delegates-events-and-lambda-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='delegates-events-and-lambda-expressions-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9004,13 +9004,13 @@ Design a small **Delegates, events and lambda expressions** scenario from a real
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Delegates, events and lambda expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Func<int, int> square = value => value * value;
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Func<int, int> square = value => value * value;
 Console.WriteLine(square(6));', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
 Implement the smallest function that demonstrates the topic and annotate captured state, parameter passing or callback type where relevant.
@@ -9021,7 +9021,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='csharp' AND t.slug='delegates-events-and-lambda-expressions' AND x.slug='delegates-events-and-lambda-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='delegates-events-and-lambda-expressions-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9043,7 +9043,7 @@ SET x.title='Delegates, events and lambda expressions — C# interview', x.quest
 WHERE l.slug='csharp' AND t.slug='delegates-events-and-lambda-expressions' AND x.slug='delegates-events-and-lambda-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Delegates, events and lambda expressions', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='delegates-events-and-lambda-expressions-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9093,13 +9093,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Exceptions, resource disposal and using — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='try
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='try
 {
     using var reader = File.OpenText("notes.txt");
     Console.WriteLine(reader.ReadLine());
@@ -9118,7 +9118,7 @@ catch (IOException error)
 WHERE l.slug='csharp' AND t.slug='exceptions-resource-disposal-and-using' AND x.slug='exceptions-resource-disposal-and-using-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='exceptions-resource-disposal-and-using-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9178,13 +9178,13 @@ Design a small **Exceptions, resource disposal and using** scenario from a reali
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Exceptions, resource disposal and using — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='try
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='try
 {
     using var reader = File.OpenText("notes.txt");
     Console.WriteLine(reader.ReadLine());
@@ -9202,7 +9202,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='csharp' AND t.slug='exceptions-resource-disposal-and-using' AND x.slug='exceptions-resource-disposal-and-using-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='exceptions-resource-disposal-and-using-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9224,7 +9224,7 @@ SET x.title='Exceptions, resource disposal and using — C# interview', x.questi
 WHERE l.slug='csharp' AND t.slug='exceptions-resource-disposal-and-using' AND x.slug='exceptions-resource-disposal-and-using-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, resource disposal and using', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='exceptions-resource-disposal-and-using-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9273,13 +9273,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Tasks, async/await and concurrency — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
 {
     await Task.Delay(10, token);
     return 3;
@@ -9297,7 +9297,7 @@ Console.WriteLine(count);', x.expected_output=NULL,
 WHERE l.slug='csharp' AND t.slug='tasks-async-await-and-concurrency' AND x.slug='tasks-async-await-and-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='tasks-async-await-and-concurrency-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9356,13 +9356,13 @@ Design a small **Tasks, async/await and concurrency** scenario from a realistic 
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Tasks, async/await and concurrency — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static async Task<int> ReadCountAsync(CancellationToken token)
 {
     await Task.Delay(10, token);
     return 3;
@@ -9379,7 +9379,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='csharp' AND t.slug='tasks-async-await-and-concurrency' AND x.slug='tasks-async-await-and-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='tasks-async-await-and-concurrency-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9401,7 +9401,7 @@ SET x.title='Tasks, async/await and concurrency — C# interview', x.question_te
 WHERE l.slug='csharp' AND t.slug='tasks-async-await-and-concurrency' AND x.slug='tasks-async-await-and-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Tasks, async/await and concurrency', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='tasks-async-await-and-concurrency-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9444,13 +9444,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Nullable reference types and type system — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
     values.Count == 0 ? throw new ArgumentException("empty") : values[0];', x.expected_output=NULL,
     x.explanation='Nullable reference types are compile-time analysis annotations; runtime null checks and API validation are still needed at boundaries. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
@@ -9462,7 +9462,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='csharp' AND t.slug='nullable-reference-types-and-type-system' AND x.slug='nullable-reference-types-and-type-system-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='nullable-reference-types-and-type-system-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9515,13 +9515,13 @@ Design a small **Nullable reference types and type system** scenario from a real
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Nullable reference types and type system — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='static T First<T>(IReadOnlyList<T> values) =>
     values.Count == 0 ? throw new ArgumentException("empty") : values[0];', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
@@ -9532,7 +9532,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='csharp' AND t.slug='nullable-reference-types-and-type-system' AND x.slug='nullable-reference-types-and-type-system-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='nullable-reference-types-and-type-system-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9554,7 +9554,7 @@ SET x.title='Nullable reference types and type system — C# interview', x.quest
 WHERE l.slug='csharp' AND t.slug='nullable-reference-types-and-type-system' AND x.slug='nullable-reference-types-and-type-system-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Nullable reference types and type system', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='nullable-reference-types-and-type-system-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9600,13 +9600,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Garbage collection, spans and memory — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Span<int> window = stackalloc int[3];
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Span<int> window = stackalloc int[3];
 window[0] = 4;
 window[1] = 5;
 window[2] = 6;
@@ -9621,7 +9621,7 @@ Console.WriteLine(window[1]);', x.expected_output=NULL,
 WHERE l.slug='csharp' AND t.slug='garbage-collection-spans-and-memory' AND x.slug='garbage-collection-spans-and-memory-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='garbage-collection-spans-and-memory-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9677,13 +9677,13 @@ Design a small **Garbage collection, spans and memory** scenario from a realisti
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Garbage collection, spans and memory — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Span<int> window = stackalloc int[3];
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Span<int> window = stackalloc int[3];
 window[0] = 4;
 window[1] = 5;
 window[2] = 6;
@@ -9697,7 +9697,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='csharp' AND t.slug='garbage-collection-spans-and-memory' AND x.slug='garbage-collection-spans-and-memory-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='garbage-collection-spans-and-memory-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9719,7 +9719,7 @@ SET x.title='Garbage collection, spans and memory — C# interview', x.question_
 WHERE l.slug='csharp' AND t.slug='garbage-collection-spans-and-memory' AND x.slug='garbage-collection-spans-and-memory-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Garbage collection, spans and memory', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='garbage-collection-spans-and-memory-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9761,13 +9761,13 @@ Primary documentation: [Microsoft C# Language Reference](https://learn.microsoft
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Reflection, attributes and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
     x.explanation='Reflection and attributes expose metadata; performance work should measure allocations, JIT behavior and hot paths. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned .NET SDK / Roslyn compiler version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
 - Treating a tool-specific option as a language guarantee.', x.best_practices='- Pin .NET SDK / Roslyn compiler and record the complete version/build mode before comparing behavior.
@@ -9778,7 +9778,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='csharp' AND t.slug='reflection-attributes-and-performance' AND x.slug='reflection-attributes-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='reflection-attributes-and-performance-reference') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9830,13 +9830,13 @@ Design a small **Reflection, attributes and performance** scenario from a realis
 ---
 Status: DRAFT
 Language: C#
-Version baseline: C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently
+Version baseline: C# 14 / .NET 10; pin LangVersion, target framework and SDK
 Primary source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/
 Topic section to verify: Reflection, attributes and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C#', x.language_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
+    x.code_language='C#', x.language_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK', x.code_example='Console.WriteLine("Codivara");', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
 Repeat from a second working directory to expose hidden path assumptions, undeclared dependencies or environment coupling.
@@ -9846,7 +9846,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='csharp' AND t.slug='reflection-attributes-and-performance' AND x.slug='reflection-attributes-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='reflection-attributes-and-performance-practical-lab') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9868,7 +9868,7 @@ SET x.title='Reflection, attributes and performance — C# interview', x.questio
 WHERE l.slug='csharp' AND t.slug='reflection-attributes-and-performance' AND x.slug='reflection-attributes-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Reflection, attributes and performance', s.source_version='C# 14 / .NET 10; pin LangVersion, target framework and SDK',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='csharp') AND slug='reflection-attributes-and-performance-interview') AND s.source_url='https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/';
 
@@ -9911,13 +9911,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: TypeScript setup, compiler and project configuration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const projectName: string = "Codivara";
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const projectName: string = "Codivara";
 console.log(projectName);', x.expected_output=NULL,
     x.explanation='The TypeScript compiler checks source types and emits JavaScript; type annotations and most type-only constructs are erased and are not runtime validation. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -9929,7 +9929,7 @@ console.log(projectName);', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -9982,13 +9982,13 @@ Design a small **TypeScript setup, compiler and project configuration** scenario
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: TypeScript setup, compiler and project configuration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const projectName: string = "Codivara";
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const projectName: string = "Codivara";
 console.log(projectName);', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -9999,7 +9999,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10021,7 +10021,7 @@ SET x.title='TypeScript setup, compiler and project configuration — TypeScript
 WHERE l.slug='typescript' AND t.slug='typescript-setup-compiler-and-project-configuration' AND x.slug='typescript-setup-compiler-and-project-configuration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: TypeScript setup, compiler and project configuration', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='typescript-setup-compiler-and-project-configuration-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10066,13 +10066,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Everyday types and type inference — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const retryLimit = 3;
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const retryLimit = 3;
 const label = "ready";
 const isReady = label === "ready";
 console.log(retryLimit, isReady);', x.expected_output=NULL,
@@ -10086,7 +10086,7 @@ console.log(retryLimit, isReady);', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10141,13 +10141,13 @@ Design a small **Everyday types and type inference** scenario from a realistic a
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Everyday types and type inference — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const retryLimit = 3;
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const retryLimit = 3;
 const label = "ready";
 const isReady = label === "ready";
 console.log(retryLimit, isReady);', x.expected_output=NULL,
@@ -10160,7 +10160,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10182,7 +10182,7 @@ SET x.title='Everyday types and type inference — TypeScript interview', x.ques
 WHERE l.slug='typescript' AND t.slug='everyday-types-and-type-inference' AND x.slug='everyday-types-and-type-inference-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Everyday types and type inference', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='everyday-types-and-type-inference-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10227,13 +10227,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Functions, object types and arrays — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Line = { sku: string; quantity: number };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type Line = { sku: string; quantity: number };
 function total(lines: readonly Line[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }', x.expected_output=NULL,
@@ -10247,7 +10247,7 @@ function total(lines: readonly Line[]): number {
 WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10302,13 +10302,13 @@ Design a small **Functions, object types and arrays** scenario from a realistic 
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Functions, object types and arrays — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Line = { sku: string; quantity: number };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type Line = { sku: string; quantity: number };
 function total(lines: readonly Line[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }', x.expected_output=NULL,
@@ -10321,7 +10321,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10343,7 +10343,7 @@ SET x.title='Functions, object types and arrays — TypeScript interview', x.que
 WHERE l.slug='typescript' AND t.slug='functions-object-types-and-arrays' AND x.slug='functions-object-types-and-arrays-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, object types and arrays', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='functions-object-types-and-arrays-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10386,13 +10386,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Unions, intersections and narrowing — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const message = "Codivara";
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const message = "Codivara";
 console.log(message.toUpperCase());', x.expected_output=NULL,
     x.explanation='Union types model alternatives; narrowing uses control-flow analysis and runtime checks to refine what the compiler can safely assume. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
@@ -10404,7 +10404,7 @@ console.log(message.toUpperCase());', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10457,13 +10457,13 @@ Design a small **Unions, intersections and narrowing** scenario from a realistic
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Unions, intersections and narrowing — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='const message = "Codivara";
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='const message = "Codivara";
 console.log(message.toUpperCase());', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
@@ -10474,7 +10474,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10496,7 +10496,7 @@ SET x.title='Unions, intersections and narrowing — TypeScript interview', x.qu
 WHERE l.slug='typescript' AND t.slug='unions-intersections-and-narrowing' AND x.slug='unions-intersections-and-narrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Unions, intersections and narrowing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='unions-intersections-and-narrowing-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10540,13 +10540,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Interfaces, type aliases and structural typing — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='interface HasId { id: string }
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='interface HasId { id: string }
 type HasName = { name: string };
 const user: HasId & HasName = { id: "u-1", name: "Ada" };', x.expected_output=NULL,
     x.explanation='TypeScript is structurally typed for most object compatibility; interfaces and type aliases are compile-time descriptions with different extension capabilities. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -10559,7 +10559,7 @@ const user: HasId & HasName = { id: "u-1", name: "Ada" };', x.expected_output=NU
 WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10613,13 +10613,13 @@ Design a small **Interfaces, type aliases and structural typing** scenario from 
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Interfaces, type aliases and structural typing — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='interface HasId { id: string }
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='interface HasId { id: string }
 type HasName = { name: string };
 const user: HasId & HasName = { id: "u-1", name: "Ada" };', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -10631,7 +10631,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10653,7 +10653,7 @@ SET x.title='Interfaces, type aliases and structural typing — TypeScript inter
 WHERE l.slug='typescript' AND t.slug='interfaces-type-aliases-and-structural-typing' AND x.slug='interfaces-type-aliases-and-structural-typing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, type aliases and structural typing', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='interfaces-type-aliases-and-structural-typing-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10698,13 +10698,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Generics and reusable type-safe APIs — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 const item = pair("order", 7);', x.expected_output=NULL,
@@ -10718,7 +10718,7 @@ const item = pair("order", 7);', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10773,13 +10773,13 @@ Design a small **Generics and reusable type-safe APIs** scenario from a realisti
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Generics and reusable type-safe APIs — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function pair<T, U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 const item = pair("order", 7);', x.expected_output=NULL,
@@ -10792,7 +10792,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10814,7 +10814,7 @@ SET x.title='Generics and reusable type-safe APIs — TypeScript interview', x.q
 WHERE l.slug='typescript' AND t.slug='generics-and-reusable-type-safe-apis' AND x.slug='generics-and-reusable-type-safe-apis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics and reusable type-safe APIs', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='generics-and-reusable-type-safe-apis-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10858,13 +10858,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Classes, access modifiers and abstract classes — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Order = { readonly total: number };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type Order = { readonly total: number };
 const order: Order = { total: 25 };
 console.log(order.total);', x.expected_output=NULL,
     x.explanation='Classes emit JavaScript class behavior while access modifiers mostly affect static checking; private fields with # have runtime privacy semantics. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -10877,7 +10877,7 @@ console.log(order.total);', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10931,13 +10931,13 @@ Design a small **Classes, access modifiers and abstract classes** scenario from 
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Classes, access modifiers and abstract classes — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type Order = { readonly total: number };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type Order = { readonly total: number };
 const order: Order = { total: 25 };
 console.log(order.total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -10949,7 +10949,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -10971,7 +10971,7 @@ SET x.title='Classes, access modifiers and abstract classes — TypeScript inter
 WHERE l.slug='typescript' AND t.slug='classes-access-modifiers-and-abstract-classes' AND x.slug='classes-access-modifiers-and-abstract-classes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, access modifiers and abstract classes', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='classes-access-modifiers-and-abstract-classes-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11016,13 +11016,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Modules, declaration files and module resolution — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
 export function invoiceId(value: string): InvoiceId {
   return value as InvoiceId;
 }', x.expected_output=NULL,
@@ -11036,7 +11036,7 @@ export function invoiceId(value: string): InvoiceId {
 WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11091,13 +11091,13 @@ Design a small **Modules, declaration files and module resolution** scenario fro
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Modules, declaration files and module resolution — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='export type InvoiceId = string & { readonly __brand: "InvoiceId" };
 export function invoiceId(value: string): InvoiceId {
   return value as InvoiceId;
 }', x.expected_output=NULL,
@@ -11110,7 +11110,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11132,7 +11132,7 @@ SET x.title='Modules, declaration files and module resolution — TypeScript int
 WHERE l.slug='typescript' AND t.slug='modules-declaration-files-and-module-resolution' AND x.slug='modules-declaration-files-and-module-resolution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, declaration files and module resolution', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='modules-declaration-files-and-module-resolution-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11176,13 +11176,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Conditional, mapped and template literal types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
 type UserResult = ApiResult<{ id: string }>;
 type ErrorResult = ApiResult<Error>;', x.expected_output=NULL,
     x.explanation='Conditional and mapped types transform types at compile time; recursive and distributive behavior can increase checker complexity. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -11195,7 +11195,7 @@ type ErrorResult = ApiResult<Error>;', x.expected_output=NULL,
 WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11249,13 +11249,13 @@ Design a small **Conditional, mapped and template literal types** scenario from 
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Conditional, mapped and template literal types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type ApiResult<T> = T extends Error ? { ok: false; error: T } : { ok: true; value: T };
 type UserResult = ApiResult<{ id: string }>;
 type ErrorResult = ApiResult<Error>;', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -11267,7 +11267,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11289,7 +11289,7 @@ SET x.title='Conditional, mapped and template literal types — TypeScript inter
 WHERE l.slug='typescript' AND t.slug='conditional-mapped-and-template-literal-types' AND x.slug='conditional-mapped-and-template-literal-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Conditional, mapped and template literal types', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='conditional-mapped-and-template-literal-types-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11333,13 +11333,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Utility types and type-level programming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type User = { id: string; email: string; displayName?: string };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type User = { id: string; email: string; displayName?: string };
 type UserPatch = Partial<Pick<User, "email" | "displayName">>;
 const patch: UserPatch = { email: "ada@example.test" };', x.expected_output=NULL,
     x.explanation='Utility types compose existing type transformations; type-level programming should remain readable and avoid excessive compile-time complexity. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned TypeScript compiler plus JavaScript runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
@@ -11352,7 +11352,7 @@ const patch: UserPatch = { email: "ada@example.test" };', x.expected_output=NULL
 WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11406,13 +11406,13 @@ Design a small **Utility types and type-level programming** scenario from a real
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Utility types and type-level programming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='type User = { id: string; email: string; displayName?: string };
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='type User = { id: string; email: string; displayName?: string };
 type UserPatch = Partial<Pick<User, "email" | "displayName">>;
 const patch: UserPatch = { email: "ada@example.test" };', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
@@ -11424,7 +11424,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11446,7 +11446,7 @@ SET x.title='Utility types and type-level programming — TypeScript interview',
 WHERE l.slug='typescript' AND t.slug='utility-types-and-type-level-programming' AND x.slug='utility-types-and-type-level-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Utility types and type-level programming', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='utility-types-and-type-level-programming-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11493,13 +11493,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: JavaScript interoperability and runtime validation — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parsePayload(value: unknown): { id: string } {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function parsePayload(value: unknown): { id: string } {
   if (typeof value !== "object" || value === null || !("id" in value) || typeof value.id !== "string") {
     throw new TypeError("Invalid payload");
   }
@@ -11515,7 +11515,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11572,13 +11572,13 @@ Design a small **JavaScript interoperability and runtime validation** scenario f
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: JavaScript interoperability and runtime validation — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parsePayload(value: unknown): { id: string } {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function parsePayload(value: unknown): { id: string } {
   if (typeof value !== "object" || value === null || !("id" in value) || typeof value.id !== "string") {
     throw new TypeError("Invalid payload");
   }
@@ -11593,7 +11593,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11615,7 +11615,7 @@ SET x.title='JavaScript interoperability and runtime validation — TypeScript i
 WHERE l.slug='typescript' AND t.slug='javascript-interoperability-and-runtime-validation' AND x.slug='javascript-interoperability-and-runtime-validation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: JavaScript interoperability and runtime validation', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='javascript-interoperability-and-runtime-validation-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11662,13 +11662,13 @@ Primary documentation: [TypeScript Handbook](https://www.typescriptlang.org/docs
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Compiler options, build and project references — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parseAmount(value: unknown): number {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function parseAmount(value: unknown): number {
   if (typeof value !== "string") throw new TypeError("expected string");
   const amount = Number(value);
   if (!Number.isFinite(amount)) throw new Error("invalid amount");
@@ -11684,7 +11684,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-reference') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11741,13 +11741,13 @@ Design a small **Compiler options, build and project references** scenario from 
 ---
 Status: DRAFT
 Language: TypeScript
-Version baseline: Pin TypeScript compiler version, ECMAScript target and module mode for each verified example
+Version baseline: Pin TypeScript version, ECMAScript target and module mode
 Primary source: https://www.typescriptlang.org/docs/handbook/intro.html
 Topic section to verify: Compiler options, build and project references — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='TypeScript', x.language_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', x.code_example='function parseAmount(value: unknown): number {
+    x.code_language='TypeScript', x.language_version='Pin TypeScript version, ECMAScript target and module mode', x.code_example='function parseAmount(value: unknown): number {
   if (typeof value !== "string") throw new TypeError("expected string");
   const amount = Number(value);
   if (!Number.isFinite(amount)) throw new Error("invalid amount");
@@ -11762,7 +11762,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-practical-lab') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -11784,7 +11784,7 @@ SET x.title='Compiler options, build and project references — TypeScript inter
 WHERE l.slug='typescript' AND t.slug='compiler-options-build-and-project-references' AND x.slug='compiler-options-build-and-project-references-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compiler options, build and project references', s.source_version='Pin TypeScript version, ECMAScript target and module mode',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='typescript') AND slug='compiler-options-build-and-project-references-interview') AND s.source_url='https://www.typescriptlang.org/docs/handbook/intro.html';
 
@@ -13790,13 +13790,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Go toolchain, workspace and package structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     fmt.Println("module entry point")
@@ -13811,7 +13811,7 @@ func main() {
 WHERE l.slug='go' AND t.slug='go-toolchain-workspace-and-package-structure' AND x.slug='go-toolchain-workspace-and-package-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='go-toolchain-workspace-and-package-structure-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -13867,13 +13867,13 @@ Design a small **Go toolchain, workspace and package structure** scenario from a
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Go toolchain, workspace and package structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     fmt.Println("module entry point")
@@ -13887,7 +13887,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='go' AND t.slug='go-toolchain-workspace-and-package-structure' AND x.slug='go-toolchain-workspace-and-package-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='go-toolchain-workspace-and-package-structure-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -13909,7 +13909,7 @@ SET x.title='Go toolchain, workspace and package structure — Go interview', x.
 WHERE l.slug='go' AND t.slug='go-toolchain-workspace-and-package-structure' AND x.slug='go-toolchain-workspace-and-package-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Go toolchain, workspace and package structure', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='go-toolchain-workspace-and-package-structure-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -13954,13 +13954,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Declarations, types and zero values — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='quantity := 3
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='quantity := 3
 if quantity > 0 {
     fmt.Println(quantity)
 }', x.expected_output=NULL,
@@ -13974,7 +13974,7 @@ if quantity > 0 {
 WHERE l.slug='go' AND t.slug='declarations-types-and-zero-values' AND x.slug='declarations-types-and-zero-values-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='declarations-types-and-zero-values-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14029,13 +14029,13 @@ Design a small **Declarations, types and zero values** scenario from a realistic
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Declarations, types and zero values — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='quantity := 3
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='quantity := 3
 if quantity > 0 {
     fmt.Println(quantity)
 }', x.expected_output=NULL,
@@ -14048,7 +14048,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='go' AND t.slug='declarations-types-and-zero-values' AND x.slug='declarations-types-and-zero-values-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='declarations-types-and-zero-values-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14070,7 +14070,7 @@ SET x.title='Declarations, types and zero values — Go interview', x.question_t
 WHERE l.slug='go' AND t.slug='declarations-types-and-zero-values' AND x.slug='declarations-types-and-zero-values-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Declarations, types and zero values', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='declarations-types-and-zero-values-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14116,13 +14116,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Control flow, functions and multiple returns — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='func subtotal(prices []int) int {
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='func subtotal(prices []int) int {
     total := 0
     for _, price := range prices { total += price }
     return total
@@ -14137,7 +14137,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='go' AND t.slug='control-flow-functions-and-multiple-returns' AND x.slug='control-flow-functions-and-multiple-returns-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='control-flow-functions-and-multiple-returns-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14193,13 +14193,13 @@ Design a small **Control flow, functions and multiple returns** scenario from a 
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Control flow, functions and multiple returns — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='func subtotal(prices []int) int {
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='func subtotal(prices []int) int {
     total := 0
     for _, price := range prices { total += price }
     return total
@@ -14213,7 +14213,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='go' AND t.slug='control-flow-functions-and-multiple-returns' AND x.slug='control-flow-functions-and-multiple-returns-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='control-flow-functions-and-multiple-returns-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14235,7 +14235,7 @@ SET x.title='Control flow, functions and multiple returns — Go interview', x.q
 WHERE l.slug='go' AND t.slug='control-flow-functions-and-multiple-returns' AND x.slug='control-flow-functions-and-multiple-returns-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and multiple returns', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='control-flow-functions-and-multiple-returns-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14279,13 +14279,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Arrays, slices, maps and strings — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='prices := []int{12, 7, 5}
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='prices := []int{12, 7, 5}
 total := 0
 for _, price := range prices { total += price }', x.expected_output=NULL,
     x.explanation='Arrays have fixed length and are values; slices describe a segment of an underlying array and may share backing storage. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
@@ -14298,7 +14298,7 @@ for _, price := range prices { total += price }', x.expected_output=NULL,
 WHERE l.slug='go' AND t.slug='arrays-slices-maps-and-strings' AND x.slug='arrays-slices-maps-and-strings-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='arrays-slices-maps-and-strings-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14352,13 +14352,13 @@ Design a small **Arrays, slices, maps and strings** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Arrays, slices, maps and strings — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='prices := []int{12, 7, 5}
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='prices := []int{12, 7, 5}
 total := 0
 for _, price := range prices { total += price }', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
@@ -14370,7 +14370,7 @@ Document the expected complexity and iterator invalidation/ownership rules only 
 WHERE l.slug='go' AND t.slug='arrays-slices-maps-and-strings' AND x.slug='arrays-slices-maps-and-strings-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='arrays-slices-maps-and-strings-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14392,7 +14392,7 @@ SET x.title='Arrays, slices, maps and strings — Go interview', x.question_text
 WHERE l.slug='go' AND t.slug='arrays-slices-maps-and-strings' AND x.slug='arrays-slices-maps-and-strings-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, slices, maps and strings', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='arrays-slices-maps-and-strings-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14435,13 +14435,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Structs, methods and embedding — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='type Order struct { Total int }
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='type Order struct { Total int }
 func (o Order) IsFree() bool { return o.Total == 0 }', x.expected_output=NULL,
     x.explanation='Structs compose fields and methods; embedding promotes selectors but is not inheritance in the class-based sense. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
 - Assuming inheritance is always preferable to composition.
@@ -14453,7 +14453,7 @@ func (o Order) IsFree() bool { return o.Total == 0 }', x.expected_output=NULL,
 WHERE l.slug='go' AND t.slug='structs-methods-and-embedding' AND x.slug='structs-methods-and-embedding-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='structs-methods-and-embedding-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14506,13 +14506,13 @@ Design a small **Structs, methods and embedding** scenario from a realistic appl
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Structs, methods and embedding — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='type Order struct { Total int }
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='type Order struct { Total int }
 func (o Order) IsFree() bool { return o.Total == 0 }', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
 Create a minimal implementation with one normal instance and one alternate implementation or state.
@@ -14523,7 +14523,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='go' AND t.slug='structs-methods-and-embedding' AND x.slug='structs-methods-and-embedding-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='structs-methods-and-embedding-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14545,7 +14545,7 @@ SET x.title='Structs, methods and embedding — Go interview', x.question_text='
 WHERE l.slug='go' AND t.slug='structs-methods-and-embedding' AND x.slug='structs-methods-and-embedding-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, methods and embedding', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='structs-methods-and-embedding-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14592,13 +14592,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Interfaces and type assertions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 type Stringer interface { String() string }
 type Invoice struct{ ID int }
@@ -14614,7 +14614,7 @@ func main() { var value Stringer = Invoice{ID: 7}; fmt.Println(value.String()) }
 WHERE l.slug='go' AND t.slug='interfaces-and-type-assertions' AND x.slug='interfaces-and-type-assertions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='interfaces-and-type-assertions-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14671,13 +14671,13 @@ Design a small **Interfaces and type assertions** scenario from a realistic appl
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Interfaces and type assertions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 type Stringer interface { String() string }
 type Invoice struct{ ID int }
@@ -14692,7 +14692,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='go' AND t.slug='interfaces-and-type-assertions' AND x.slug='interfaces-and-type-assertions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='interfaces-and-type-assertions-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14714,7 +14714,7 @@ SET x.title='Interfaces and type assertions — Go interview', x.question_text='
 WHERE l.slug='go' AND t.slug='interfaces-and-type-assertions' AND x.slug='interfaces-and-type-assertions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces and type assertions', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='interfaces-and-type-assertions-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14760,13 +14760,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Errors, panic and recover — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='value, err := strconv.Atoi("12")
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='value, err := strconv.Atoi("12")
 if err != nil {
     return err
 }
@@ -14781,7 +14781,7 @@ _ = value', x.expected_output=NULL,
 WHERE l.slug='go' AND t.slug='errors-panic-and-recover' AND x.slug='errors-panic-and-recover-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='errors-panic-and-recover-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14837,13 +14837,13 @@ Design a small **Errors, panic and recover** scenario from a realistic applicati
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Errors, panic and recover — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='value, err := strconv.Atoi("12")
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='value, err := strconv.Atoi("12")
 if err != nil {
     return err
 }
@@ -14857,7 +14857,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='go' AND t.slug='errors-panic-and-recover' AND x.slug='errors-panic-and-recover-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='errors-panic-and-recover-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14879,7 +14879,7 @@ SET x.title='Errors, panic and recover — Go interview', x.question_text='You a
 WHERE l.slug='go' AND t.slug='errors-panic-and-recover' AND x.slug='errors-panic-and-recover-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Errors, panic and recover', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='errors-panic-and-recover-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -14925,13 +14925,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Packages, modules and dependency management — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara/billing
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='module example.com/codivara/billing
 
 go 1.27
 
@@ -14946,7 +14946,7 @@ require example.com/codivara/money v1.2.0', x.expected_output=NULL,
 WHERE l.slug='go' AND t.slug='packages-modules-and-dependency-management' AND x.slug='packages-modules-and-dependency-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='packages-modules-and-dependency-management-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15002,13 +15002,13 @@ Design a small **Packages, modules and dependency management** scenario from a r
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Packages, modules and dependency management — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara/billing
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='module example.com/codivara/billing
 
 go 1.27
 
@@ -15022,7 +15022,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='go' AND t.slug='packages-modules-and-dependency-management' AND x.slug='packages-modules-and-dependency-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='packages-modules-and-dependency-management-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15044,7 +15044,7 @@ SET x.title='Packages, modules and dependency management — Go interview', x.qu
 WHERE l.slug='go' AND t.slug='packages-modules-and-dependency-management' AND x.slug='packages-modules-and-dependency-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Packages, modules and dependency management', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='packages-modules-and-dependency-management-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15092,13 +15092,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Goroutines, channels and select — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     result := make(chan int, 1)
@@ -15115,7 +15115,7 @@ func main() {
 WHERE l.slug='go' AND t.slug='goroutines-channels-and-select' AND x.slug='goroutines-channels-and-select-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='goroutines-channels-and-select-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15173,13 +15173,13 @@ Design a small **Goroutines, channels and select** scenario from a realistic app
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Goroutines, channels and select — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import "fmt"
 func main() {
     result := make(chan int, 1)
@@ -15195,7 +15195,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='go' AND t.slug='goroutines-channels-and-select' AND x.slug='goroutines-channels-and-select-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='goroutines-channels-and-select-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15217,7 +15217,7 @@ SET x.title='Goroutines, channels and select — Go interview', x.question_text=
 WHERE l.slug='go' AND t.slug='goroutines-channels-and-select' AND x.slug='goroutines-channels-and-select-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Goroutines, channels and select', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='goroutines-channels-and-select-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15271,13 +15271,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Synchronization and memory model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import ("fmt"; "sync")
 func main() {
     var wg sync.WaitGroup
@@ -15300,7 +15300,7 @@ func main() {
 WHERE l.slug='go' AND t.slug='synchronization-and-memory-model' AND x.slug='synchronization-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='synchronization-and-memory-model-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15364,13 +15364,13 @@ Design a small **Synchronization and memory model** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Synchronization and memory model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package main
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package main
 import ("fmt"; "sync")
 func main() {
     var wg sync.WaitGroup
@@ -15392,7 +15392,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='go' AND t.slug='synchronization-and-memory-model' AND x.slug='synchronization-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='synchronization-and-memory-model-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15414,7 +15414,7 @@ SET x.title='Synchronization and memory model — Go interview', x.question_text
 WHERE l.slug='go' AND t.slug='synchronization-and-memory-model' AND x.slug='synchronization-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Synchronization and memory model', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='synchronization-and-memory-model-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15458,13 +15458,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Context, networking and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='module example.com/codivara
 
 go 1.23', x.expected_output=NULL,
     x.explanation='Context carries cancellation, deadlines and request-scoped values; networking APIs should propagate cancellation through work. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Go toolchain version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -15477,7 +15477,7 @@ go 1.23', x.expected_output=NULL,
 WHERE l.slug='go' AND t.slug='context-networking-and-standard-library' AND x.slug='context-networking-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='context-networking-and-standard-library-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15531,13 +15531,13 @@ Design a small **Context, networking and standard library** scenario from a real
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Context, networking and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='module example.com/codivara
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='module example.com/codivara
 
 go 1.23', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -15549,7 +15549,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='go' AND t.slug='context-networking-and-standard-library' AND x.slug='context-networking-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='context-networking-and-standard-library-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15571,7 +15571,7 @@ SET x.title='Context, networking and standard library — Go interview', x.quest
 WHERE l.slug='go' AND t.slug='context-networking-and-standard-library' AND x.slug='context-networking-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Context, networking and standard library', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='context-networking-and-standard-library-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15618,13 +15618,13 @@ Primary documentation: [The Go Programming Language Specification](https://go.de
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Testing, profiling and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package billing
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package billing
 
 func Add(a, b int) int { return a + b }
 
@@ -15640,7 +15640,7 @@ func Add(a, b int) int { return a + b }
 WHERE l.slug='go' AND t.slug='testing-profiling-and-tooling' AND x.slug='testing-profiling-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='testing-profiling-and-tooling-reference') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15697,13 +15697,13 @@ Design a small **Testing, profiling and tooling** scenario from a realistic appl
 ---
 Status: DRAFT
 Language: Go
-Version baseline: Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing
+Version baseline: Go 1.27 spec snapshot; pin compiler/toolchain and go directive
 Primary source: https://go.dev/ref/spec
 Topic section to verify: Testing, profiling and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Go', x.language_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', x.code_example='package billing
+    x.code_language='Go', x.language_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive', x.code_example='package billing
 
 func Add(a, b int) int { return a + b }
 
@@ -15718,7 +15718,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='go' AND t.slug='testing-profiling-and-tooling' AND x.slug='testing-profiling-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='testing-profiling-and-tooling-practical-lab') AND s.source_url='https://go.dev/ref/spec';
 
@@ -15740,7 +15740,7 @@ SET x.title='Testing, profiling and tooling — Go interview', x.question_text='
 WHERE l.slug='go' AND t.slug='testing-profiling-and-tooling' AND x.slug='testing-profiling-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and tooling', s.source_version='Go 1.27 spec snapshot; pin compiler/toolchain and go directive',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='go') AND slug='testing-profiling-and-tooling-interview') AND s.source_url='https://go.dev/ref/spec';
 
@@ -17716,13 +17716,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Toolchain, syntax and Kotlin project model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun main() {
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun main() {
     println("Codivara")
 }', x.expected_output=NULL,
     x.explanation='Kotlin source is compiled for a selected target; JVM, JavaScript and Native behavior must not be treated as one identical runtime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -17735,7 +17735,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='toolchain-syntax-and-kotlin-project-model-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -17789,13 +17789,13 @@ Design a small **Toolchain, syntax and Kotlin project model** scenario from a re
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Toolchain, syntax and Kotlin project model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun main() {
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun main() {
     println("Codivara")
 }', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -17807,7 +17807,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='toolchain-syntax-and-kotlin-project-model-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -17829,7 +17829,7 @@ SET x.title='Toolchain, syntax and Kotlin project model — Kotlin interview', x
 WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, syntax and Kotlin project model', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='toolchain-syntax-and-kotlin-project-model-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -17874,13 +17874,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Variables, types, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val quantity = 3
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val quantity = 3
 if (quantity > 0) {
     println(quantity)
 }', x.expected_output=NULL,
@@ -17894,7 +17894,7 @@ if (quantity > 0) {
 WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='variables-types-operators-and-control-flow-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -17949,13 +17949,13 @@ Design a small **Variables, types, operators and control flow** scenario from a 
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Variables, types, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val quantity = 3
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val quantity = 3
 if (quantity > 0) {
     println(quantity)
 }', x.expected_output=NULL,
@@ -17968,7 +17968,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='variables-types-operators-and-control-flow-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -17990,7 +17990,7 @@ SET x.title='Variables, types, operators and control flow — Kotlin interview',
 WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Variables, types, operators and control flow', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='variables-types-operators-and-control-flow-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18032,13 +18032,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Functions, default arguments and lambdas — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
     x.explanation='Functions support default arguments, named calls and lambdas; trailing-lambda syntax is a call-site convenience. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
 - Ignoring lifetime and mutation of captured/shared values.
 - Treating an exception or callback failure as impossible because the happy path works.', x.best_practices='- Pin Kotlin compiler and selected target runtime and record the complete version/build mode before comparing behavior.
@@ -18049,7 +18049,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='functions-default-arguments-and-lambdas-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18101,13 +18101,13 @@ Design a small **Functions, default arguments and lambdas** scenario from a real
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Functions, default arguments and lambdas — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun subtotal(prices: List<Int>): Int = prices.sum()', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
 Implement the smallest function that demonstrates the topic and annotate captured state, parameter passing or callback type where relevant.
 Call it with a normal input and record the return value and state changes.
@@ -18117,7 +18117,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='functions-default-arguments-and-lambdas-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18139,7 +18139,7 @@ SET x.title='Functions, default arguments and lambdas — Kotlin interview', x.q
 WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, default arguments and lambdas', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='functions-default-arguments-and-lambdas-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18182,13 +18182,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Null safety and type checks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val raw = "12"
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val raw = "12"
 val amount = raw.toIntOrNull() ?: error("invalid integer")', x.expected_output=NULL,
     x.explanation='Nullable and non-nullable types are distinct in the type system; Java interop and platform types create boundary cases. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
 - Catching or suppressing errors without preserving context.
@@ -18200,7 +18200,7 @@ val amount = raw.toIntOrNull() ?: error("invalid integer")', x.expected_output=N
 WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='null-safety-and-type-checks-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18253,13 +18253,13 @@ Design a small **Null safety and type checks** scenario from a realistic applica
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Null safety and type checks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val raw = "12"
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val raw = "12"
 val amount = raw.toIntOrNull() ?: error("invalid integer")', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
 Implement the success path and check the failure discriminator before using the result.
@@ -18270,7 +18270,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='null-safety-and-type-checks-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18292,7 +18292,7 @@ SET x.title='Null safety and type checks — Kotlin interview', x.question_text=
 WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Null safety and type checks', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='null-safety-and-type-checks-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18336,13 +18336,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Classes, objects, data classes and inheritance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='open class Account(val id: String)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='open class Account(val id: String)
 class SavingsAccount(id: String, val rate: Double) : Account(id)
 val account: Account = SavingsAccount("A-1", 0.02)', x.expected_output=NULL,
     x.explanation='Classes, data classes, objects and inheritance are explicit language constructs; data classes generate component and copy operations. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -18355,7 +18355,7 @@ val account: Account = SavingsAccount("A-1", 0.02)', x.expected_output=NULL,
 WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='classes-objects-data-classes-and-inheritance-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18409,13 +18409,13 @@ Design a small **Classes, objects, data classes and inheritance** scenario from 
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Classes, objects, data classes and inheritance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='open class Account(val id: String)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='open class Account(val id: String)
 class SavingsAccount(id: String, val rate: Double) : Account(id)
 val account: Account = SavingsAccount("A-1", 0.02)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -18427,7 +18427,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='classes-objects-data-classes-and-inheritance-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18449,7 +18449,7 @@ SET x.title='Classes, objects, data classes and inheritance — Kotlin interview
 WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, objects, data classes and inheritance', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='classes-objects-data-classes-and-inheritance-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18493,13 +18493,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Interfaces, delegation and sealed hierarchies — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='data class Order(val total: Int)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='data class Order(val total: Int)
 val order = Order(25)
 println(order.total)', x.expected_output=NULL,
     x.explanation='Interfaces and delegation support composition; sealed hierarchies constrain known subclasses within language rules. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -18512,7 +18512,7 @@ println(order.total)', x.expected_output=NULL,
 WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='interfaces-delegation-and-sealed-hierarchies-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18566,13 +18566,13 @@ Design a small **Interfaces, delegation and sealed hierarchies** scenario from a
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Interfaces, delegation and sealed hierarchies — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='data class Order(val total: Int)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='data class Order(val total: Int)
 val order = Order(25)
 println(order.total)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -18584,7 +18584,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='interfaces-delegation-and-sealed-hierarchies-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18606,7 +18606,7 @@ SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin interview'
 WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Interfaces, delegation and sealed hierarchies', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='interfaces-delegation-and-sealed-hierarchies-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18652,13 +18652,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Collections, sequences and higher-order functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
     .filter { it % 2 == 0 }
     .map { it * it }
     .toList()
@@ -18673,7 +18673,7 @@ println(result)', x.expected_output=NULL,
 WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='collections-sequences-and-higher-order-functions-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18729,13 +18729,13 @@ Design a small **Collections, sequences and higher-order functions** scenario fr
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Collections, sequences and higher-order functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val result = sequenceOf(1, 2, 3, 4)
     .filter { it % 2 == 0 }
     .map { it * it }
     .toList()
@@ -18749,7 +18749,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='collections-sequences-and-higher-order-functions-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18771,7 +18771,7 @@ SET x.title='Collections, sequences and higher-order functions — Kotlin interv
 WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Collections, sequences and higher-order functions', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='collections-sequences-and-higher-order-functions-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18813,13 +18813,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Generics, variance and type erasure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
     x.explanation='Variance and type erasure affect generic APIs; use-site and declaration-site variance solve different problems. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
 - Treating compiler acceptance as proof of business-invariant correctness.', x.best_practices='- Pin Kotlin compiler and selected target runtime and record the complete version/build mode before comparing behavior.
@@ -18830,7 +18830,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='generics-variance-and-type-erasure-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18882,13 +18882,13 @@ Design a small **Generics, variance and type erasure** scenario from a realistic
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Generics, variance and type erasure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun <T> first(items: List<T>): T? = items.firstOrNull()', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
 Add a valid value and a value that should be rejected at compile time or at a runtime validation boundary.
@@ -18898,7 +18898,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='generics-variance-and-type-erasure-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18920,7 +18920,7 @@ SET x.title='Generics, variance and type erasure — Kotlin interview', x.questi
 WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, variance and type erasure', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='generics-variance-and-type-erasure-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -18964,13 +18964,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Exceptions, scope functions and DSLs — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
     ?.takeIf { it in 1..65535 }
     ?: throw IllegalArgumentException("invalid port")', x.expected_output=NULL,
     x.explanation='Scope functions are ordinary inline library functions with different receiver/argument conventions; they do not change object lifetime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -18983,7 +18983,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='exceptions-scope-functions-and-dsls-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19037,13 +19037,13 @@ Design a small **Exceptions, scope functions and DSLs** scenario from a realisti
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Exceptions, scope functions and DSLs — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='fun parsePort(raw: String): Int = raw.toIntOrNull()
     ?.takeIf { it in 1..65535 }
     ?: throw IllegalArgumentException("invalid port")', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -19055,7 +19055,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='exceptions-scope-functions-and-dsls-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19077,7 +19077,7 @@ SET x.title='Exceptions, scope functions and DSLs — Kotlin interview', x.quest
 WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, scope functions and DSLs', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='exceptions-scope-functions-and-dsls-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19130,13 +19130,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Coroutines, cancellation and structured concurrency — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='import kotlinx.coroutines.delay
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
@@ -19158,7 +19158,7 @@ suspend fun loadValue(): Int {
 WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='coroutines-cancellation-and-structured-concurrency-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19221,13 +19221,13 @@ Design a small **Coroutines, cancellation and structured concurrency** scenario 
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Coroutines, cancellation and structured concurrency — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='import kotlinx.coroutines.delay
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
@@ -19248,7 +19248,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='coroutines-cancellation-and-structured-concurrency-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19270,7 +19270,7 @@ SET x.title='Coroutines, cancellation and structured concurrency — Kotlin inte
 WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Coroutines, cancellation and structured concurrency', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='coroutines-cancellation-and-structured-concurrency-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19314,13 +19314,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Java interoperability and JVM behavior — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='package com.codivara.billing
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='package com.codivara.billing
 
 class Invoice(val total: Int)', x.expected_output=NULL,
     x.explanation='Java interoperability introduces platform types, nullability and JVM signature constraints that must be considered at API boundaries. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -19333,7 +19333,7 @@ class Invoice(val total: Int)', x.expected_output=NULL,
 WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='java-interoperability-and-jvm-behavior-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19387,13 +19387,13 @@ Design a small **Java interoperability and JVM behavior** scenario from a realis
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Java interoperability and JVM behavior — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='package com.codivara.billing
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='package com.codivara.billing
 
 class Invoice(val total: Int)', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -19405,7 +19405,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='java-interoperability-and-jvm-behavior-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19427,7 +19427,7 @@ SET x.title='Java interoperability and JVM behavior — Kotlin interview', x.que
 WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Java interoperability and JVM behavior', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='java-interoperability-and-jvm-behavior-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19470,13 +19470,13 @@ Primary documentation: [Kotlin Official Documentation](https://kotlinlang.org/do
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Multiplatform source sets and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
 val total = prices.filter { it > 0 }.sum()', x.expected_output=NULL,
     x.explanation='Multiplatform source sets separate common code from platform-specific implementations; build tooling determines which code is compiled. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Kotlin compiler and selected target runtime version.', x.common_mistakes='- Assuming every collection preserves insertion order or permits duplicates.
 - Confusing a view/iterator with a snapshot or copy.
@@ -19488,7 +19488,7 @@ val total = prices.filter { it > 0 }.sum()', x.expected_output=NULL,
 WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='multiplatform-source-sets-and-tooling-reference') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19541,13 +19541,13 @@ Design a small **Multiplatform source sets and tooling** scenario from a realist
 ---
 Status: DRAFT
 Language: Kotlin
-Version baseline: Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)
+Version baseline: Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)
 Primary source: https://kotlinlang.org/docs/home.html
 Topic section to verify: Multiplatform source sets and tooling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
+    x.code_language='Kotlin', x.language_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)', x.code_example='val prices = listOf(12, 7, 5)
 val total = prices.filter { it > 0 }.sum()', x.expected_output=NULL,
     x.walkthrough='Choose the collection/view from its required ordering, uniqueness, key semantics and mutability; state whether iteration materializes data.
 Insert a normal set of values and exercise the exact lookup, traversal or transformation from the topic.
@@ -19558,7 +19558,7 @@ Document the expected complexity and iterator invalidation/ownership rules only 
 WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='multiplatform-source-sets-and-tooling-practical-lab') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19580,7 +19580,7 @@ SET x.title='Multiplatform source sets and tooling — Kotlin interview', x.ques
 WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Multiplatform source sets and tooling', s.source_version='Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='kotlin') AND slug='multiplatform-source-sets-and-tooling-interview') AND s.source_url='https://kotlinlang.org/docs/home.html';
 
@@ -19623,13 +19623,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Toolchain, packages and program structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='import Foundation
 print("Codivara")', x.expected_output=NULL,
     x.explanation='Swift packages and targets define module structure; build behavior depends on the selected Swift toolchain and platform. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
@@ -19641,7 +19641,7 @@ print("Codivara")', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='toolchain-packages-and-program-structure-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19694,13 +19694,13 @@ Design a small **Toolchain, packages and program structure** scenario from a rea
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Toolchain, packages and program structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='import Foundation
 print("Codivara")', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
@@ -19711,7 +19711,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='toolchain-packages-and-program-structure-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19733,7 +19733,7 @@ SET x.title='Toolchain, packages and program structure — Swift interview', x.q
 WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Toolchain, packages and program structure', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='toolchain-packages-and-program-structure-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19778,13 +19778,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Constants, variables and basic types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='let quantity = 3
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='let quantity = 3
 if quantity > 0 {
     print(quantity)
 }', x.expected_output=NULL,
@@ -19798,7 +19798,7 @@ if quantity > 0 {
 WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='constants-variables-and-basic-types-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19853,13 +19853,13 @@ Design a small **Constants, variables and basic types** scenario from a realisti
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Constants, variables and basic types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='let quantity = 3
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='let quantity = 3
 if quantity > 0 {
     print(quantity)
 }', x.expected_output=NULL,
@@ -19872,7 +19872,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='constants-variables-and-basic-types-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19894,7 +19894,7 @@ SET x.title='Constants, variables and basic types — Swift interview', x.questi
 WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constants, variables and basic types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='constants-variables-and-basic-types-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -19940,13 +19940,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Control flow, functions and closures — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
     return { value in value * factor }
 }
 let triple = makeMultiplier(3)
@@ -19961,7 +19961,7 @@ print(triple(7))', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='control-flow-functions-and-closures-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20017,13 +20017,13 @@ Design a small **Control flow, functions and closures** scenario from a realisti
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Control flow, functions and closures — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func makeMultiplier(_ factor: Int) -> (Int) -> Int {
     return { value in value * factor }
 }
 let triple = makeMultiplier(3)
@@ -20037,7 +20037,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='control-flow-functions-and-closures-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20059,7 +20059,7 @@ SET x.title='Control flow, functions and closures — Swift interview', x.questi
 WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, functions and closures', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='control-flow-functions-and-closures-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20105,13 +20105,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Optionals and safe unwrapping — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
 func parse(_ text: String) throws -> Int {
     guard let value = Int(text) else { throw AmountError.invalid }
     return value
@@ -20126,7 +20126,7 @@ func parse(_ text: String) throws -> Int {
 WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='optionals-and-safe-unwrapping-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20182,13 +20182,13 @@ Design a small **Optionals and safe unwrapping** scenario from a realistic appli
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Optionals and safe unwrapping — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='enum AmountError: Error { case invalid }
 func parse(_ text: String) throws -> Int {
     guard let value = Int(text) else { throw AmountError.invalid }
     return value
@@ -20202,7 +20202,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='optionals-and-safe-unwrapping-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20224,7 +20224,7 @@ SET x.title='Optionals and safe unwrapping — Swift interview', x.question_text
 WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Optionals and safe unwrapping', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='optionals-and-safe-unwrapping-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20268,13 +20268,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Structures, classes and enumerations — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Order { let total: Int }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='struct Order { let total: Int }
 let order = Order(total: 25)
 print(order.total)', x.expected_output=NULL,
     x.explanation='Structures and enumerations are value types while classes are reference types; copying and identity therefore differ. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -20287,7 +20287,7 @@ print(order.total)', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='structures-classes-and-enumerations-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20341,13 +20341,13 @@ Design a small **Structures, classes and enumerations** scenario from a realisti
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Structures, classes and enumerations — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Order { let total: Int }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='struct Order { let total: Int }
 let order = Order(total: 25)
 print(order.total)', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -20359,7 +20359,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='structures-classes-and-enumerations-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20381,7 +20381,7 @@ SET x.title='Structures, classes and enumerations — Swift interview', x.questi
 WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structures, classes and enumerations', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='structures-classes-and-enumerations-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20425,13 +20425,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Properties, methods and access control — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
     prices.reduce(0, +)
 }', x.expected_output=NULL,
     x.explanation='Properties and methods can have observers and access control; property wrappers are library/compiler features with specific expansion rules. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -20444,7 +20444,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='properties-methods-and-access-control-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20498,13 +20498,13 @@ Design a small **Properties, methods and access control** scenario from a realis
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Properties, methods and access control — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func subtotal(_ prices: [Int]) -> Int {
     prices.reduce(0, +)
 }', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -20516,7 +20516,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='properties-methods-and-access-control-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20538,7 +20538,7 @@ SET x.title='Properties, methods and access control — Swift interview', x.ques
 WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Properties, methods and access control', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='properties-methods-and-access-control-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20585,13 +20585,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Protocols, extensions and protocol-oriented design — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
 extension IdentifiableOrder {
     func label() -> String { "order:\\(id)" }
 }
@@ -20607,7 +20607,7 @@ print(Order(id: "A-1").label())', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='protocols-extensions-and-protocol-oriented-design-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20664,13 +20664,13 @@ Design a small **Protocols, extensions and protocol-oriented design** scenario f
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Protocols, extensions and protocol-oriented design — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='protocol IdentifiableOrder { var id: String { get } }
 extension IdentifiableOrder {
     func label() -> String { "order:\\(id)" }
 }
@@ -20685,7 +20685,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='protocols-extensions-and-protocol-oriented-design-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20707,7 +20707,7 @@ SET x.title='Protocols, extensions and protocol-oriented design — Swift interv
 WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Protocols, extensions and protocol-oriented design', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='protocols-extensions-and-protocol-oriented-design-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20749,13 +20749,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Generics, associated types and opaque types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
     x.explanation='Generics preserve type relationships; associated types and opaque types express different forms of abstraction. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a static type annotation validates untrusted runtime input.
 - Ignoring inference, variance or conversion boundaries.
 - Treating compiler acceptance as proof of business-invariant correctness.', x.best_practices='- Pin Swift compiler / Swift Package Manager and record the complete version/build mode before comparing behavior.
@@ -20766,7 +20766,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='generics-associated-types-and-opaque-types-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20818,13 +20818,13 @@ Design a small **Generics, associated types and opaque types** scenario from a r
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Generics, associated types and opaque types — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='func first<T>(_ items: [T]) -> T? { items.first }', x.expected_output=NULL,
     x.walkthrough='State the intended input/output types and the invariant the type system should preserve.
 Implement a minimal generic/union/inferred/nullable example that exercises the topic.
 Add a valid value and a value that should be rejected at compile time or at a runtime validation boundary.
@@ -20834,7 +20834,7 @@ Keep runtime validation for untrusted data; a static type declaration is not a s
 WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='generics-associated-types-and-opaque-types-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20856,7 +20856,7 @@ SET x.title='Generics, associated types and opaque types — Swift interview', x
 WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Generics, associated types and opaque types', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='generics-associated-types-and-opaque-types-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20899,13 +20899,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Error handling and memory management — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
 let store = OrderStore()', x.expected_output=NULL,
     x.explanation='Swift uses ARC for class instances; value types and copy-on-write standard-library collections require separate memory explanations. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Assuming a pointer/reference is valid for as long as its variable remains in scope.
 - Assuming garbage collection or RAII makes every resource lifecycle automatic.
@@ -20917,7 +20917,7 @@ let store = OrderStore()', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='error-handling-and-memory-management-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -20970,13 +20970,13 @@ Design a small **Error handling and memory management** scenario from a realisti
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Error handling and memory management — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='final class OrderStore { var total = 25 }
 let store = OrderStore()', x.expected_output=NULL,
     x.walkthrough='Draw the ownership/aliasing relationships and mark the lifetime of every pointer, reference, buffer or resource.
 Implement the smallest safe acquisition/use/release path for the topic.
@@ -20987,7 +20987,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='error-handling-and-memory-management-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21009,7 +21009,7 @@ SET x.title='Error handling and memory management — Swift interview', x.questi
 WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Error handling and memory management', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='error-handling-and-memory-management-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21054,13 +21054,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Concurrency: tasks, actors and isolation — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='actor Counter {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='actor Counter {
     private var value = 0
     func increment() { value += 1 }
 }', x.expected_output=NULL,
@@ -21074,7 +21074,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='concurrency-tasks-actors-and-isolation-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21129,13 +21129,13 @@ Design a small **Concurrency: tasks, actors and isolation** scenario from a real
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Concurrency: tasks, actors and isolation — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='actor Counter {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='actor Counter {
     private var value = 0
     func increment() { value += 1 }
 }', x.expected_output=NULL,
@@ -21148,7 +21148,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='concurrency-tasks-actors-and-isolation-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21170,7 +21170,7 @@ SET x.title='Concurrency: tasks, actors and isolation — Swift interview', x.qu
 WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Concurrency: tasks, actors and isolation', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='concurrency-tasks-actors-and-isolation-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21218,13 +21218,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Ownership features and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Buffer {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='struct Buffer {
     var bytes: [UInt8]
 }
 
@@ -21241,7 +21241,7 @@ func checksum(_ buffer: borrowing Buffer) -> Int {
 WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='ownership-features-and-performance-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21299,13 +21299,13 @@ Design a small **Ownership features and performance** scenario from a realistic 
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Ownership features and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='struct Buffer {
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='struct Buffer {
     var bytes: [UInt8]
 }
 
@@ -21321,7 +21321,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='ownership-features-and-performance-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21343,7 +21343,7 @@ SET x.title='Ownership features and performance — Swift interview', x.question
 WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ownership features and performance', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='ownership-features-and-performance-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21386,13 +21386,13 @@ Primary documentation: [The Swift Programming Language](https://www.swift.org/do
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Modules, Swift Package Manager and interoperability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='import Foundation
 let url = URL(fileURLWithPath: "/tmp/codivara.txt")', x.expected_output=NULL,
     x.explanation='Swift Package Manager handles packages and dependencies; interoperability has distinct rules for C, Objective-C and platform APIs. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Swift compiler / Swift Package Manager version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
 - Relying on the current working directory or undeclared global dependencies.
@@ -21404,7 +21404,7 @@ let url = URL(fileURLWithPath: "/tmp/codivara.txt")', x.expected_output=NULL,
 WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='modules-swift-package-manager-and-interoperability-reference') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21457,13 +21457,13 @@ Design a small **Modules, Swift Package Manager and interoperability** scenario 
 ---
 Status: DRAFT
 Language: Swift
-Version baseline: Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks
+Version baseline: Pin Swift compiler and language mode; separate Apple frameworks
 Primary source: https://www.swift.org/documentation/tspl/
 Topic section to verify: Modules, Swift Package Manager and interoperability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Swift', x.language_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', x.code_example='import Foundation
+    x.code_language='Swift', x.language_version='Pin Swift compiler and language mode; separate Apple frameworks', x.code_example='import Foundation
 let url = URL(fileURLWithPath: "/tmp/codivara.txt")', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
 Create a small producer module/package and import it using the documented project configuration.
@@ -21474,7 +21474,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='modules-swift-package-manager-and-interoperability-practical-lab') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21496,7 +21496,7 @@ SET x.title='Modules, Swift Package Manager and interoperability — Swift inter
 WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Modules, Swift Package Manager and interoperability', s.source_version='Pin Swift compiler and language mode; separate Apple frameworks',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='swift') AND slug='modules-swift-package-manager-and-interoperability-interview') AND s.source_url='https://www.swift.org/documentation/tspl/';
 
@@ -21540,13 +21540,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Ruby installation, IRB and script execution — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='#!/usr/bin/env ruby
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='#!/usr/bin/env ruby
 puts RUBY_VERSION
 ', x.expected_output=NULL,
     x.explanation='Ruby programs can be run as scripts or in IRB; runtime version and implementation affect available features and performance. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
@@ -21559,7 +21559,7 @@ puts RUBY_VERSION
 WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='ruby-installation-irb-and-script-execution-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21613,13 +21613,13 @@ Design a small **Ruby installation, IRB and script execution** scenario from a r
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Ruby installation, IRB and script execution — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='#!/usr/bin/env ruby
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='#!/usr/bin/env ruby
 puts RUBY_VERSION
 ', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
@@ -21631,7 +21631,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='ruby-installation-irb-and-script-execution-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21653,7 +21653,7 @@ SET x.title='Ruby installation, IRB and script execution — Ruby interview', x.
 WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Ruby installation, IRB and script execution', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='ruby-installation-irb-and-script-execution-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21698,13 +21698,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Objects, literals, variables and expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='state = :queued
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='state = :queued
 label = "queued"
 puts state == label
 puts state.to_s == label', x.expected_output=NULL,
@@ -21718,7 +21718,7 @@ puts state.to_s == label', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='objects-literals-variables-and-expressions-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21773,13 +21773,13 @@ Design a small **Objects, literals, variables and expressions** scenario from a 
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Objects, literals, variables and expressions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='state = :queued
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='state = :queued
 label = "queued"
 puts state == label
 puts state.to_s == label', x.expected_output=NULL,
@@ -21792,7 +21792,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='objects-literals-variables-and-expressions-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21814,7 +21814,7 @@ SET x.title='Objects, literals, variables and expressions — Ruby interview', x
 WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Objects, literals, variables and expressions', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='objects-literals-variables-and-expressions-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21859,13 +21859,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Control flow, methods and blocks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def subtotal(prices)
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='def subtotal(prices)
   prices.sum
 end
 puts subtotal([12, 7, 5])', x.expected_output=NULL,
@@ -21879,7 +21879,7 @@ puts subtotal([12, 7, 5])', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='control-flow-methods-and-blocks-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21934,13 +21934,13 @@ Design a small **Control flow, methods and blocks** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Control flow, methods and blocks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def subtotal(prices)
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='def subtotal(prices)
   prices.sum
 end
 puts subtotal([12, 7, 5])', x.expected_output=NULL,
@@ -21953,7 +21953,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='control-flow-methods-and-blocks-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -21975,7 +21975,7 @@ SET x.title='Control flow, methods and blocks — Ruby interview', x.question_te
 WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Control flow, methods and blocks', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='control-flow-methods-and-blocks-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22019,13 +22019,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Arrays, hashes, ranges and enumerables — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='prices = {"book" => 12, "pen" => 3}
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='prices = {"book" => 12, "pen" => 3}
 selected = prices.select { |_name, price| price >= 5 }
 puts selected.keys.join(",")', x.expected_output=NULL,
     x.explanation='Arrays and hashes are core collection types; Enumerable methods build on each and commonly use blocks for transformation. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -22038,7 +22038,7 @@ puts selected.keys.join(",")', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='arrays-hashes-ranges-and-enumerables-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22092,13 +22092,13 @@ Design a small **Arrays, hashes, ranges and enumerables** scenario from a realis
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Arrays, hashes, ranges and enumerables — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='prices = {"book" => 12, "pen" => 3}
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='prices = {"book" => 12, "pen" => 3}
 selected = prices.select { |_name, price| price >= 5 }
 puts selected.keys.join(",")', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -22110,7 +22110,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='arrays-hashes-ranges-and-enumerables-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22132,7 +22132,7 @@ SET x.title='Arrays, hashes, ranges and enumerables — Ruby interview', x.quest
 WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, hashes, ranges and enumerables', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='arrays-hashes-ranges-and-enumerables-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22180,13 +22180,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Classes, modules and mixins — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='module Auditable
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='module Auditable
   def audit_label = "recorded"
 end
 class Invoice
@@ -22203,7 +22203,7 @@ puts Invoice.new.audit_label', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='classes-modules-and-mixins-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22261,13 +22261,13 @@ Design a small **Classes, modules and mixins** scenario from a realistic applica
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Classes, modules and mixins — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='module Auditable
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='module Auditable
   def audit_label = "recorded"
 end
 class Invoice
@@ -22283,7 +22283,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='classes-modules-and-mixins-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22305,7 +22305,7 @@ SET x.title='Classes, modules and mixins — Ruby interview', x.question_text='Y
 WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Classes, modules and mixins', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='classes-modules-and-mixins-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22353,13 +22353,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Inheritance, method lookup and visibility — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class BasePrice
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='class BasePrice
   def total = 10
 end
 class DiscountedPrice < BasePrice
@@ -22376,7 +22376,7 @@ puts DiscountedPrice.new.total', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='inheritance-method-lookup-and-visibility-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22434,13 +22434,13 @@ Design a small **Inheritance, method lookup and visibility** scenario from a rea
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Inheritance, method lookup and visibility — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class BasePrice
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='class BasePrice
   def total = 10
 end
 class DiscountedPrice < BasePrice
@@ -22456,7 +22456,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='inheritance-method-lookup-and-visibility-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22478,7 +22478,7 @@ SET x.title='Inheritance, method lookup and visibility — Ruby interview', x.qu
 WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Inheritance, method lookup and visibility', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='inheritance-method-lookup-and-visibility-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22523,13 +22523,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Blocks, Procs, lambdas and closures — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def apply_twice(value)
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='def apply_twice(value)
   yield(value) + yield(value)
 end
 puts apply_twice(3) { |number| number * 2 }', x.expected_output=NULL,
@@ -22543,7 +22543,7 @@ puts apply_twice(3) { |number| number * 2 }', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='blocks-procs-lambdas-and-closures-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22598,13 +22598,13 @@ Design a small **Blocks, Procs, lambdas and closures** scenario from a realistic
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Blocks, Procs, lambdas and closures — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='def apply_twice(value)
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='def apply_twice(value)
   yield(value) + yield(value)
 end
 puts apply_twice(3) { |number| number * 2 }', x.expected_output=NULL,
@@ -22617,7 +22617,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='blocks-procs-lambdas-and-closures-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22639,7 +22639,7 @@ SET x.title='Blocks, Procs, lambdas and closures — Ruby interview', x.question
 WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Blocks, Procs, lambdas and closures', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='blocks-procs-lambdas-and-closures-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22684,13 +22684,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Exceptions, files and resource handling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='order = { total: 25 }
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='order = { total: 25 }
 view = order
 view[:total] = 30
 puts order[:total]', x.expected_output=NULL,
@@ -22704,7 +22704,7 @@ puts order[:total]', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='exceptions-files-and-resource-handling-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22759,13 +22759,13 @@ Design a small **Exceptions, files and resource handling** scenario from a reali
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Exceptions, files and resource handling — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='order = { total: 25 }
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='order = { total: 25 }
 view = order
 view[:total] = 30
 puts order[:total]', x.expected_output=NULL,
@@ -22778,7 +22778,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='exceptions-files-and-resource-handling-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22800,7 +22800,7 @@ SET x.title='Exceptions, files and resource handling — Ruby interview', x.ques
 WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Exceptions, files and resource handling', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='exceptions-files-and-resource-handling-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22846,13 +22846,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Symbols, reflection and metaprogramming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class Metric
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='class Metric
   define_method(:double) { |value| value * 2 }
 end
 
@@ -22867,7 +22867,7 @@ puts Metric.new.double(21)', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='symbols-reflection-and-metaprogramming-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22923,13 +22923,13 @@ Design a small **Symbols, reflection and metaprogramming** scenario from a reali
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Symbols, reflection and metaprogramming — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='class Metric
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='class Metric
   define_method(:double) { |value| value * 2 }
 end
 
@@ -22943,7 +22943,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='symbols-reflection-and-metaprogramming-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -22965,7 +22965,7 @@ SET x.title='Symbols, reflection and metaprogramming — Ruby interview', x.ques
 WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Symbols, reflection and metaprogramming', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='symbols-reflection-and-metaprogramming-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23009,13 +23009,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Fibers, threads and concurrency model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
 puts fiber.resume
 puts fiber.resume', x.expected_output=NULL,
     x.explanation='Threads and fibers serve different scheduling models; MRI implementation details and the Global VM Lock must not be generalized to every Ruby runtime. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Equating asynchronous execution with parallel execution.
@@ -23028,7 +23028,7 @@ puts fiber.resume', x.expected_output=NULL,
 WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='fibers-threads-and-concurrency-model-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23082,13 +23082,13 @@ Design a small **Fibers, threads and concurrency model** scenario from a realist
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Fibers, threads and concurrency model — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='fiber = Fiber.new { Fiber.yield(:paused); :done }
 puts fiber.resume
 puts fiber.resume', x.expected_output=NULL,
     x.walkthrough='Identify the scheduler, unit of concurrency, shared state and cancellation/termination owner.
@@ -23100,7 +23100,7 @@ Explain which synchronization guarantee prevents a race; do not infer it merely 
 WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='fibers-threads-and-concurrency-model-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23122,7 +23122,7 @@ SET x.title='Fibers, threads and concurrency model — Ruby interview', x.questi
 WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Fibers, threads and concurrency model', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='fibers-threads-and-concurrency-model-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23168,13 +23168,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Gems, Bundler and project structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='# Gemfile:
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='# Gemfile:
 # source "https://rubygems.org"
 # gem "rake", "~> 13.2"
 
@@ -23189,7 +23189,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='gems-bundler-and-project-structure-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23245,13 +23245,13 @@ Design a small **Gems, Bundler and project structure** scenario from a realistic
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Gems, Bundler and project structure — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='# Gemfile:
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='# Gemfile:
 # source "https://rubygems.org"
 # gem "rake", "~> 13.2"
 
@@ -23265,7 +23265,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='gems-bundler-and-project-structure-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23287,7 +23287,7 @@ SET x.title='Gems, Bundler and project structure — Ruby interview', x.question
 WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Gems, Bundler and project structure', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='gems-bundler-and-project-structure-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23329,13 +23329,13 @@ Primary documentation: [Ruby 4.0 Documentation](https://docs.ruby-lang.org/en/4.
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Testing, profiling and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='puts "Codivara"', x.expected_output=NULL,
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='puts "Codivara"', x.expected_output=NULL,
     x.explanation='Tests, benchmarks and profilers answer different questions; optimize measured bottlenecks instead of relying on microbenchmark guesses. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned Ruby interpreter (implementation specified per example) version.', x.common_mistakes='- Assuming the compiler, interpreter, build tool and runtime are interchangeable.
 - Assuming a successful local build proves reproducibility on a clean machine.
 - Treating a tool-specific option as a language guarantee.', x.best_practices='- Pin Ruby interpreter (implementation specified per example) and record the complete version/build mode before comparing behavior.
@@ -23346,7 +23346,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='testing-profiling-and-performance-reference') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23398,13 +23398,13 @@ Design a small **Testing, profiling and performance** scenario from a realistic 
 ---
 Status: DRAFT
 Language: Ruby
-Version baseline: Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant
+Version baseline: Ruby 4.0 docs; identify MRI or another implementation
 Primary source: https://docs.ruby-lang.org/en/4.0/
 Topic section to verify: Testing, profiling and performance — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='Ruby', x.language_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', x.code_example='puts "Codivara"', x.expected_output=NULL,
+    x.code_language='Ruby', x.language_version='Ruby 4.0 docs; identify MRI or another implementation', x.code_example='puts "Codivara"', x.expected_output=NULL,
     x.walkthrough='Inspect the source file, project manifest and declared language/toolchain version; record which part is language syntax and which part belongs to the build or host tool.
 Run the documented compile/build command in a clean project directory and inspect the generated artifact or runtime entry point.
 Repeat from a second working directory to expose hidden path assumptions, undeclared dependencies or environment coupling.
@@ -23414,7 +23414,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='testing-profiling-and-performance-practical-lab') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -23436,7 +23436,7 @@ SET x.title='Testing, profiling and performance — Ruby interview', x.question_
 WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Testing, profiling and performance', s.source_version='Ruby 4.0 docs; identify MRI or another implementation',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='ruby') AND slug='testing-profiling-and-performance-interview') AND s.source_url='https://docs.ruby-lang.org/en/4.0/';
 
@@ -25408,13 +25408,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Relational model, tables and SQL dialects — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.explanation='SQL is declarative: a query describes the desired result and the database optimizer chooses an execution plan. Relational theory and SQL’s bag semantics are not identical. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25427,7 +25427,7 @@ SELECT customer_id, email FROM customer;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25481,13 +25481,13 @@ Design a small **Relational model, tables and SQL dialects** scenario from a rea
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Relational model, tables and SQL dialects — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25499,7 +25499,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25521,7 +25521,7 @@ SET x.title='Relational model, tables and SQL dialects — SQL interview', x.que
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25565,13 +25565,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: SELECT, projection, filtering and ordering — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.explanation='SELECT projects expressions from table expressions; WHERE filters rows before grouping and ORDER BY controls presentation order. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25584,7 +25584,7 @@ SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25638,13 +25638,13 @@ Design a small **SELECT, projection, filtering and ordering** scenario from a re
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: SELECT, projection, filtering and ordering — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25656,7 +25656,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25678,7 +25678,7 @@ SET x.title='SELECT, projection, filtering and ordering — SQL interview', x.qu
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25722,13 +25722,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: NULL semantics and three-valued logic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.explanation='NULL represents an unknown or missing value and ordinary comparisons with NULL yield UNKNOWN; use IS NULL and explicit three-valued logic. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -25741,7 +25741,7 @@ SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_a
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25795,13 +25795,13 @@ Design a small **NULL semantics and three-valued logic** scenario from a realist
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: NULL semantics and three-valued logic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -25813,7 +25813,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25835,7 +25835,7 @@ SET x.title='NULL semantics and three-valued logic — SQL interview', x.questio
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25881,13 +25881,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Joins, set operations and relationships — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -25902,7 +25902,7 @@ SELECT c.name, o.id FROM customer AS c LEFT JOIN orders AS o ON o.customer_id = 
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25958,13 +25958,13 @@ Design a small **Joins, set operations and relationships** scenario from a reali
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Joins, set operations and relationships — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -25978,7 +25978,7 @@ Document the expected complexity and iterator invalidation/ownership rules only 
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26000,7 +26000,7 @@ SET x.title='Joins, set operations and relationships — SQL interview', x.quest
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26044,13 +26044,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.explanation='Aggregate functions operate on groups; COUNT(*) counts rows while COUNT(expr) excludes NULL values, and HAVING filters groups. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -26063,7 +26063,7 @@ SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING 
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26117,13 +26117,13 @@ Design a small **Aggregate functions, GROUP BY and HAVING** scenario from a real
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -26135,7 +26135,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26157,7 +26157,7 @@ SET x.title='Aggregate functions, GROUP BY and HAVING — SQL interview', x.ques
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26199,13 +26199,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Subqueries, CTEs and recursive queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.explanation='Subqueries can be scalar, row-valued or table-valued; CTEs name query expressions and recursive CTE behavior varies by dialect. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
 - Inferring expected output without executing the exact example.', x.best_practices='- Pin MySQL 8.4 server/client and record the complete version/build mode before comparing behavior.
@@ -26216,7 +26216,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26268,13 +26268,13 @@ Design a small **Subqueries, CTEs and recursive queries** scenario from a realis
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Subqueries, CTEs and recursive queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
 Trace one ordinary input from start to finish.
@@ -26284,7 +26284,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26306,7 +26306,7 @@ SET x.title='Subqueries, CTEs and recursive queries — SQL interview', x.questi
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26351,13 +26351,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26371,7 +26371,7 @@ SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26426,13 +26426,13 @@ Design a small **INSERT, UPDATE, DELETE and MERGE** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26445,7 +26445,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26467,7 +26467,7 @@ SET x.title='INSERT, UPDATE, DELETE and MERGE — SQL interview', x.question_tex
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26511,13 +26511,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Constraints, keys and data integrity — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.explanation='Constraints enforce data integrity at the database boundary; primary, unique, foreign-key and check constraints have different purposes. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
@@ -26530,7 +26530,7 @@ SELECT account_id, balance FROM account;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26584,13 +26584,13 @@ Design a small **Constraints, keys and data integrity** scenario from a realisti
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Constraints, keys and data integrity — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
@@ -26602,7 +26602,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26624,7 +26624,7 @@ SET x.title='Constraints, keys and data integrity — SQL interview', x.question
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26672,13 +26672,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Transactions, isolation and locking — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26695,7 +26695,7 @@ SELECT balance FROM wallet WHERE id = 1;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26753,13 +26753,13 @@ Design a small **Transactions, isolation and locking** scenario from a realistic
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Transactions, isolation and locking — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26775,7 +26775,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26797,7 +26797,7 @@ SET x.title='Transactions, isolation and locking — SQL interview', x.question_
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26841,13 +26841,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Indexes, query plans and optimization — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.explanation='Indexes trade write/storage cost for access paths; EXPLAIN output and optimizer choices are database-specific. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -26860,7 +26860,7 @@ EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.exp
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26914,13 +26914,13 @@ Design a small **Indexes, query plans and optimization** scenario from a realist
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Indexes, query plans and optimization — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -26932,7 +26932,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26954,7 +26954,7 @@ SET x.title='Indexes, query plans and optimization — SQL interview', x.questio
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27004,13 +27004,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Views, procedures, triggers and functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27029,7 +27029,7 @@ DROP TABLE codivara_demo_orders;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27089,13 +27089,13 @@ Design a small **Views, procedures, triggers and functions** scenario from a rea
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Views, procedures, triggers and functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27113,7 +27113,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27135,7 +27135,7 @@ SET x.title='Views, procedures, triggers and functions — SQL interview', x.que
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27179,13 +27179,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Window functions and analytical queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.explanation='Window functions calculate across related rows without collapsing them into one row per group; frames and ordering semantics must be explicit. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -27198,7 +27198,7 @@ SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORD
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27252,13 +27252,13 @@ Design a small **Window functions and analytical queries** scenario from a reali
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Window functions and analytical queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -27270,7 +27270,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27292,6 +27292,6 @@ SET x.title='Window functions and analytical queries — SQL interview', x.quest
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';

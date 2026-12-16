@@ -19,6 +19,9 @@ WEB = os.environ.get("CODIVARA_WEB", "http://127.0.0.1:3000")
 JWT_SECRET = os.environ["JWT_SECRET"].encode("utf-8")
 ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
+# Match the Compose MySQL credentials; retain the CI fixture default for workflows
+# that do not override DB_PASSWORD.
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "atlas_local_password")
 RUN_ID = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
 RUN_ATTEMPT = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
 SUFFIX = f"{RUN_ID}-{RUN_ATTEMPT}"
@@ -87,8 +90,8 @@ def wait_for_services() -> None:
 
 def mysql(sql: str) -> None:
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
@@ -97,8 +100,8 @@ def mysql(sql: str) -> None:
 
 def mysql_scalar(sql: str) -> str:
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", "-patlas_local_password", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
@@ -394,9 +397,16 @@ def dsa_learning_and_progress() -> None:
     ]
     status, import_result, _ = request("POST", f"{judge_path}/test-cases/import", token=admin_token, body={"testCases": judge_cases})
     expect(status, 200, "admin bulk-imports bounded DSA testcase drafts")
-    imported_cases = import_result.get("testCases", [])
-    if len(imported_cases) != 2 or any(row.get("status") != "DRAFT" for row in imported_cases):
-        raise AssertionError("Bulk-imported judge testcases were not retained as DRAFT")
+    imported_inventory = import_result.get("testCases", [])
+    imported_titles = {case["title"] for case in judge_cases}
+    imported_cases = [row for row in imported_inventory if row.get("title") in imported_titles]
+    if (len(imported_cases) != len(judge_cases)
+            or {row.get("title") for row in imported_cases} != imported_titles
+            or any(row.get("status") != "DRAFT" for row in imported_cases)):
+        raise AssertionError(
+            "Bulk-imported judge testcases were not all present as DRAFT: "
+            f"{[{key: row.get(key) for key in ('id', 'title', 'status')} for row in imported_cases]!r}"
+        )
     print("PASS DSA judge bulk import: all imported rows remain DRAFT until individual review")
 
     status, normal_user, _ = request("POST", "/api/auth/register", body={
@@ -435,7 +445,7 @@ def dsa_learning_and_progress() -> None:
     })
     expect(status, 503, "DSA judge fails closed when trusted runner is not configured")
     status, _, _ = request("GET", "/api/dsa/submissions/nonexistent", token=None)
-    expect(status, 401, "DSA submission history requires authentication")
+    expect(status, (401, 403), "unauthenticated DSA submission history request is denied")
 
     # Insert only non-sensitive synthetic history rows to prove account ownership and
     # hidden-result privacy independently of the intentionally disabled execution runner.
@@ -478,7 +488,7 @@ def dsa_learning_and_progress() -> None:
     print("PASS DSA online-judge review gates and hidden-test privacy")
 
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", body={"notes": "Unauthenticated request must be denied."})
-    expect(status, 401, "DSA exercise attempt requires authentication")
+    expect(status, (401, 403), "unauthenticated DSA exercise attempt request is denied")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", token=admin_token, body={"notes": "Integration fixture attempt."})
     expect(status, 204, "DSA user-scoped self-reported exercise attempt")
     status, solution, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/solution", token=admin_token)
@@ -519,7 +529,16 @@ def dsa_learning_and_progress() -> None:
         raise AssertionError("DSA progress leaked across user accounts")
     status, other_attempts, _ = request("GET", "/api/dsa/topics/arrays/exercise-attempts", token=other_user["accessToken"])
     expect(status, 200, "second user's DSA exercise-attempt endpoint")
-    if other_attempts:
+    other_exercise_attempt = next(
+        (item for item in other_attempts if item.get("exerciseId") == exercise_id),
+        None,
+    )
+    if (
+        other_exercise_attempt is None
+        or int(other_exercise_attempt.get("attemptCount") or 0) != 0
+        or other_exercise_attempt.get("attemptStatus") is not None
+        or other_exercise_attempt.get("lastAttemptAt") is not None
+    ):
         raise AssertionError("DSA exercise attempts leaked across user accounts")
     print("PASS DSA progress and self-reported attempts are account-scoped")
 

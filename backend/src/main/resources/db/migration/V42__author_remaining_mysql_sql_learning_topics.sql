@@ -65,7 +65,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -137,7 +137,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -149,16 +149,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Relational model, tables and SQL dialects — MySQL 8.4 interview',
-    x.content_markdown='# Relational model, tables and SQL dialects — MySQL 8.4 interview guide
-
-## Interview question
-What is the difference between relational concepts and SQL dialect behavior, and why is an ORDER BY clause required for deterministic result ordering?
-
-## Short answer
-Relational theory supplies logical concepts such as relations, attributes and keys; SQL engines implement additional typing, constraint, collation, transaction and query features. Without ORDER BY, row order is not guaranteed. Dialect and version are part of a reproducible query contract.
-
-## Detailed answer
-A schema must encode identity and invariants rather than rely only on application checks. SQL commonly preserves duplicate result rows unless DISTINCT is requested. Physical storage order is not a presentation guarantee. MySQL syntax and behavior—such as data types, upsert forms, collations and InnoDB locking—must be labelled and tested against the declared server version.
+    x.question_text='What is the difference between relational concepts and SQL dialect behavior, and why is an ORDER BY clause required for deterministic result ordering?',
+    x.short_answer='Relational theory supplies logical concepts such as relations, attributes and keys; SQL engines implement additional typing, constraint, collation, transaction and query features. Without ORDER BY, row order is not guaranteed. Dialect and version are part of a reproducible query contract.',
+    x.detailed_answer='A schema must encode identity and invariants rather than rely only on application checks. SQL commonly preserves duplicate result rows unless DISTINCT is requested. Physical storage order is not a presentation guarantee. MySQL syntax and behavior—such as data types, upsert forms, collations and InnoDB locking—must be labelled and tested against the declared server version.
 
 ## SQL to reason about
 ```sql
@@ -206,9 +199,26 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Data Types](https://dev.mysql.com/doc/refman/8.4/en/data-types.html) — Chapter 13 Data Types: numeric, date/time, string, spatial and JSON categories.
 - [MySQL 8.4 Reference Manual — CREATE TABLE Statement](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) — 15.1.20 CREATE TABLE Statement; column definitions, indexes, foreign keys and CHECK constraints.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+CREATE TEMPORARY TABLE product_demo (
+  product_id BIGINT PRIMARY KEY,
+  sku VARCHAR(32) NOT NULL UNIQUE,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  price DECIMAL(10,2) NOT NULL CHECK (price >= 0)
+) ENGINE=InnoDB;
+
+INSERT INTO product_demo (product_id, sku, active, price) VALUES
+  (1, ''SKU-001'', TRUE, 19.90),
+  (2, ''SKU-002'', TRUE, 25.00);
+
+SELECT sku, price FROM product_demo WHERE active = TRUE ORDER BY sku;
+```',
+    x.follow_up_questions='1. What does bag semantics mean in SQL?
+2. Does a primary key guarantee display order?
+3. Why use DECIMAL rather than FLOAT for money?
+4. Which features in this example are engine-specific?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -272,7 +282,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -341,7 +351,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -353,16 +363,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Joins, set operations and relationships — MySQL 8.4 interview',
-    x.content_markdown='# Joins, set operations and relationships — MySQL 8.4 interview guide
-
-## Interview question
-Why can moving a filter from the ON clause to WHERE change a LEFT JOIN result?
-
-## Short answer
-A LEFT JOIN preserves unmatched left rows by adding NULLs for right-side columns. A right-side filter in WHERE runs after that NULL extension and may reject the unmatched rows. Keeping an optional-side matching condition in ON preserves those rows.
-
-## Detailed answer
-The ON predicate defines which right-side rows match a left row. For a left row with no match, the database emits one row with NULL right-side columns. A WHERE predicate that requires a right-side value to be true removes that row. Cardinality must also be understood: joining to multiple matches yields multiple output rows, which can inflate aggregates unless the query groups or pre-aggregates at the correct grain.
+    x.question_text='Why can moving a filter from the ON clause to WHERE change a LEFT JOIN result?',
+    x.short_answer='A LEFT JOIN preserves unmatched left rows by adding NULLs for right-side columns. A right-side filter in WHERE runs after that NULL extension and may reject the unmatched rows. Keeping an optional-side matching condition in ON preserves those rows.',
+    x.detailed_answer='The ON predicate defines which right-side rows match a left row. For a left row with no match, the database emits one row with NULL right-side columns. A WHERE predicate that requires a right-side value to be true removes that row. Cardinality must also be understood: joining to multiple matches yields multiple output rows, which can inflate aggregates unless the query groups or pre-aggregates at the correct grain.
 
 ## SQL to reason about
 ```sql
@@ -407,9 +410,24 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Set Operations with UNION, INTERSECT, and EXCEPT](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) — 15.2.14 Set Operations with UNION, INTERSECT, and EXCEPT; result ordering and parentheses.
 - [MySQL 8.4 Reference Manual — FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) — 15.1.20.5 FOREIGN KEY Constraints; referential actions and enforcement.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+CREATE TEMPORARY TABLE customer_demo (id INT PRIMARY KEY, name VARCHAR(40));
+CREATE TEMPORARY TABLE order_demo (id INT PRIMARY KEY, customer_id INT, status VARCHAR(12));
+INSERT INTO customer_demo VALUES (1,''Ari''),(2,''Mina''),(3,''Noor'');
+INSERT INTO order_demo VALUES (10,1,''PAID''),(11,1,''VOID''),(12,2,''VOID'');
+
+SELECT c.id, c.name, o.id AS paid_order_id
+FROM customer_demo AS c
+LEFT JOIN order_demo AS o
+  ON o.customer_id = c.id AND o.status = ''PAID''
+ORDER BY c.id, o.id;
+```',
+    x.follow_up_questions='1. When should UNION ALL be preferred?
+2. What is a many-to-many join?
+3. How can joins inflate aggregate totals?
+4. Does a foreign key imply uniqueness on the referencing column?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -475,7 +493,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -546,7 +564,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -558,16 +576,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Aggregate functions, GROUP BY and HAVING — MySQL 8.4 interview',
-    x.content_markdown='# Aggregate functions, GROUP BY and HAVING — MySQL 8.4 interview guide
-
-## Interview question
-What is the difference between WHERE and HAVING, and how do COUNT(*) and COUNT(column) differ?
-
-## Short answer
-WHERE filters rows before grouping; HAVING filters groups after aggregate calculations. COUNT(*) counts input rows, while COUNT(expression) counts rows where that expression is not NULL.
-
-## Detailed answer
-Aggregation is correct only when the input rows have the intended grain. A join can duplicate facts and inflate SUM/COUNT. WHERE belongs to row-level filtering; HAVING belongs to aggregate conditions. MySQL SQL mode ONLY_FULL_GROUP_BY rejects ambiguous nonaggregated selected values unless grouping or functional dependency makes them deterministic.
+    x.question_text='What is the difference between WHERE and HAVING, and how do COUNT(*) and COUNT(column) differ?',
+    x.short_answer='WHERE filters rows before grouping; HAVING filters groups after aggregate calculations. COUNT(*) counts input rows, while COUNT(expression) counts rows where that expression is not NULL.',
+    x.detailed_answer='Aggregation is correct only when the input rows have the intended grain. A join can duplicate facts and inflate SUM/COUNT. WHERE belongs to row-level filtering; HAVING belongs to aggregate conditions. MySQL SQL mode ONLY_FULL_GROUP_BY rejects ambiguous nonaggregated selected values unless grouping or functional dependency makes them deterministic.
 
 ## SQL to reason about
 ```sql
@@ -614,9 +625,26 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — MySQL Handling of GROUP BY](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html) — 14.19.3 MySQL Handling of GROUP BY; ONLY_FULL_GROUP_BY and functional dependence.
 - [MySQL 8.4 Reference Manual — GROUP BY Modifiers](https://dev.mysql.com/doc/refman/8.4/en/group-by-modifiers.html) — 14.19.2 GROUP BY Modifiers; WITH ROLLUP and GROUPING().
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+CREATE TEMPORARY TABLE sales_demo (id INT PRIMARY KEY, region VARCHAR(16), amount DECIMAL(10,2), refunded_at DATETIME NULL);
+INSERT INTO sales_demo VALUES
+  (1,''NORTH'',100.00,NULL),(2,''NORTH'',50.00,NULL),
+  (3,''SOUTH'',75.00,NULL),(4,''SOUTH'',20.00,''2026-01-01 00:00:00'');
+
+SELECT region, COUNT(*) AS row_count, COUNT(refunded_at) AS refunded_count,
+       SUM(amount) AS gross_amount
+FROM sales_demo
+WHERE amount > 0
+GROUP BY region
+HAVING SUM(amount) >= 100
+ORDER BY region;
+```',
+    x.follow_up_questions='1. What does ONLY_FULL_GROUP_BY protect against?
+2. How does COUNT(DISTINCT value) behave?
+3. Why can a many-to-many join inflate sums?
+4. What does SUM return when no non-NULL values exist?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -680,7 +708,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -749,7 +777,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -761,16 +789,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Subqueries, CTEs and recursive queries — MySQL 8.4 interview',
-    x.content_markdown='# Subqueries, CTEs and recursive queries — MySQL 8.4 interview guide
-
-## Interview question
-What are the anchor and recursive members of a recursive CTE, and why is termination essential?
-
-## Short answer
-The anchor member seeds the initial rows. The recursive member derives the next rows from the current CTE result. A stopping predicate or engine recursion limit is essential to prevent unbounded expansion, especially when graph data can contain cycles.
-
-## Detailed answer
-CTEs name query expressions and can improve readability. Recursive CTE evaluation repeatedly combines an anchor result with rows produced from the previous iteration according to the engine’s recursion rules. A correct hierarchy query needs stable keys, a deliberate traversal direction, termination bounds and a cycle policy. The optimizer may merge or materialize CTEs depending on the query and server version.
+    x.question_text='What are the anchor and recursive members of a recursive CTE, and why is termination essential?',
+    x.short_answer='The anchor member seeds the initial rows. The recursive member derives the next rows from the current CTE result. A stopping predicate or engine recursion limit is essential to prevent unbounded expansion, especially when graph data can contain cycles.',
+    x.detailed_answer='CTEs name query expressions and can improve readability. Recursive CTE evaluation repeatedly combines an anchor result with rows produced from the previous iteration according to the engine’s recursion rules. A correct hierarchy query needs stable keys, a deliberate traversal direction, termination bounds and a cycle policy. The optimizer may merge or materialize CTEs depending on the query and server version.
 
 ## SQL to reason about
 ```sql
@@ -815,9 +836,25 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Subqueries](https://dev.mysql.com/doc/refman/8.4/en/subqueries.html) — 15.2.15 Subqueries; scalar, row, table and correlated subqueries.
 - [MySQL 8.4 Reference Manual — WITH (Common Table Expressions)](https://dev.mysql.com/doc/refman/8.4/en/with.html) — 15.2.20 WITH; Common Table Expressions; Recursive Common Table Expressions; recursion limits.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+CREATE TEMPORARY TABLE employee_demo (id INT PRIMARY KEY, manager_id INT NULL, name VARCHAR(30));
+INSERT INTO employee_demo VALUES (1,NULL,''Ari''),(2,1,''Mina''),(3,1,''Noor''),(4,2,''Zed'');
+
+WITH RECURSIVE org AS (
+  SELECT id, manager_id, name, 0 AS depth FROM employee_demo WHERE id = 1
+  UNION ALL
+  SELECT e.id, e.manager_id, e.name, o.depth + 1
+  FROM employee_demo AS e JOIN org AS o ON e.manager_id = o.id
+  WHERE o.depth < 20
+)
+SELECT id, manager_id, name, depth FROM org ORDER BY depth, id;
+```',
+    x.follow_up_questions='1. When is EXISTS clearer than a JOIN?
+2. What happens when a scalar subquery returns multiple rows?
+3. How do cycles affect recursive traversal?
+4. Does WITH guarantee materialization?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -882,7 +919,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -952,7 +989,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -964,16 +1001,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='INSERT, UPDATE, DELETE and MERGE — MySQL 8.4 interview',
-    x.content_markdown='# INSERT, UPDATE, DELETE and MERGE — MySQL 8.4 interview guide
-
-## Interview question
-Does MySQL 8.4 support MERGE, and how is INSERT ... ON DUPLICATE KEY UPDATE different from REPLACE?
-
-## Short answer
-MySQL 8.4 does not have a general MERGE statement. `INSERT ... ON DUPLICATE KEY UPDATE` inserts a row or updates the conflicting row; `REPLACE` deletes conflicting rows then inserts a new row, which can trigger different referential and trigger effects.
-
-## Detailed answer
-The upsert path is driven by a primary or unique-key conflict. The update branch changes the existing row; its effect on columns and triggers must be designed deliberately. REPLACE is not an update alias: its delete-then-insert behavior can invoke delete/insert effects and interact with foreign keys. For safe service writes, use explicit transaction boundaries, bounded predicates, concurrency tests and idempotency keys.
+    x.question_text='Does MySQL 8.4 support MERGE, and how is INSERT ... ON DUPLICATE KEY UPDATE different from REPLACE?',
+    x.short_answer='MySQL 8.4 does not have a general MERGE statement. `INSERT ... ON DUPLICATE KEY UPDATE` inserts a row or updates the conflicting row; `REPLACE` deletes conflicting rows then inserts a new row, which can trigger different referential and trigger effects.',
+    x.detailed_answer='The upsert path is driven by a primary or unique-key conflict. The update branch changes the existing row; its effect on columns and triggers must be designed deliberately. REPLACE is not an update alias: its delete-then-insert behavior can invoke delete/insert effects and interact with foreign keys. For safe service writes, use explicit transaction boundaries, bounded predicates, concurrency tests and idempotency keys.
 
 ## SQL to reason about
 ```sql
@@ -1019,9 +1049,23 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — DELETE Statement](https://dev.mysql.com/doc/refman/8.4/en/delete.html) — 15.2.2 DELETE Statement; single-table and multiple-table syntax.
 - [MySQL 8.4 Reference Manual — REPLACE Statement](https://dev.mysql.com/doc/refman/8.4/en/replace.html) — 15.2.12 REPLACE Statement; MySQL extension with delete-then-insert behavior.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+CREATE TEMPORARY TABLE daily_total_demo (day_key DATE PRIMARY KEY, amount DECIMAL(12,2) NOT NULL);
+
+INSERT INTO daily_total_demo (day_key, amount)
+VALUES (''2026-11-15'', 12.50) AS incoming
+ON DUPLICATE KEY UPDATE amount = daily_total_demo.amount + incoming.amount;
+
+UPDATE daily_total_demo SET amount = amount + 1.00 WHERE day_key = ''2026-11-15'';
+DELETE FROM daily_total_demo WHERE day_key < ''2026-01-01'';
+SELECT day_key, amount FROM daily_total_demo ORDER BY day_key;
+```',
+    x.follow_up_questions='1. What unique key controls an upsert conflict?
+2. Why can REPLACE break foreign-key expectations?
+3. How do you make a write endpoint idempotent?
+4. Why should destructive DML be tested with rollback first?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1098,7 +1142,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1180,7 +1224,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1192,16 +1236,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Constraints, keys and data integrity — MySQL 8.4 interview',
-    x.content_markdown='# Constraints, keys and data integrity — MySQL 8.4 interview guide
-
-## Interview question
-Why are database constraints required even when an application validates the same inputs?
-
-## Short answer
-Application checks improve user feedback but can race or be bypassed by other writers. Constraints enforce invariants atomically at the database boundary. Primary/unique keys, foreign keys, NOT NULL and CHECK each protect different properties.
-
-## Detailed answer
-A service can validate an email before insert, but concurrent requests can both pass the check; the unique constraint resolves the race. A foreign key prevents dangling child references, while CHECK protects row-local conditions and NOT NULL rejects missing values. Deletion actions must reflect retention and ownership rules, not convenience alone.
+    x.question_text='Why are database constraints required even when an application validates the same inputs?',
+    x.short_answer='Application checks improve user feedback but can race or be bypassed by other writers. Constraints enforce invariants atomically at the database boundary. Primary/unique keys, foreign keys, NOT NULL and CHECK each protect different properties.',
+    x.detailed_answer='A service can validate an email before insert, but concurrent requests can both pass the check; the unique constraint resolves the race. A foreign key prevents dangling child references, while CHECK protects row-local conditions and NOT NULL rejects missing values. Deletion actions must reflect retention and ownership rules, not convenience alone.
 
 ## SQL to reason about
 ```sql
@@ -1259,9 +1296,35 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) — 15.1.20.5 FOREIGN KEY Constraints; foreign_key_checks and referential actions.
 - [MySQL 8.4 Reference Manual — CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) — 15.1.20.6 CHECK Constraints; permitted expressions and enforcement.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+-- Run only in a disposable schema; these are persistent InnoDB tables because MySQL does not allow foreign keys on TEMPORARY tables.
+DROP TABLE IF EXISTS invoice_integrity_demo;
+DROP TABLE IF EXISTS customer_integrity_demo;
+CREATE TABLE customer_integrity_demo (
+  customer_id BIGINT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  credit_limit DECIMAL(12,2) NOT NULL CHECK (credit_limit >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE invoice_integrity_demo (
+  invoice_id BIGINT PRIMARY KEY,
+  customer_id BIGINT NOT NULL,
+  total DECIMAL(12,2) NOT NULL CHECK (total >= 0),
+  CONSTRAINT fk_invoice_customer FOREIGN KEY (customer_id)
+    REFERENCES customer_integrity_demo(customer_id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+INSERT INTO customer_integrity_demo VALUES (1, ''ari@example.test'', 500.00);
+INSERT INTO invoice_integrity_demo VALUES (100, 1, 49.95);
+SELECT c.email, i.invoice_id, i.total FROM customer_integrity_demo c
+JOIN invoice_integrity_demo i ON i.customer_id = c.customer_id;
+```',
+    x.follow_up_questions='1. Can a CHECK constraint replace NOT NULL?
+2. What happens on a foreign-key violation?
+3. When is ON DELETE CASCADE appropriate?
+4. Why does a uniqueness check in application code have a race?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1332,7 +1395,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1408,7 +1471,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1420,16 +1483,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Transactions, isolation and locking — MySQL 8.4 interview',
-    x.content_markdown='# Transactions, isolation and locking — MySQL 8.4 interview guide
-
-## Interview question
-What does SELECT ... FOR UPDATE do in an InnoDB transaction, and why do deadlocks still occur?
-
-## Short answer
-It performs a locking read for rows selected by the query so competing transactions cannot modify them in conflicting ways until the transaction ends. Deadlocks can still occur when transactions acquire overlapping locks in different orders; applications need short transactions and bounded safe retries.
-
-## Detailed answer
-Isolation governs visibility and locking governs conflicting operations. InnoDB uses MVCC for consistent reads and locks for writes/locking reads. The selected index and predicate influence the locked records/ranges. Keep transactions short, access shared resources in a consistent order, inspect deadlock reports and retry only transactions that can be safely replayed without duplicate external side effects.
+    x.question_text='What does SELECT ... FOR UPDATE do in an InnoDB transaction, and why do deadlocks still occur?',
+    x.short_answer='It performs a locking read for rows selected by the query so competing transactions cannot modify them in conflicting ways until the transaction ends. Deadlocks can still occur when transactions acquire overlapping locks in different orders; applications need short transactions and bounded safe retries.',
+    x.detailed_answer='Isolation governs visibility and locking governs conflicting operations. InnoDB uses MVCC for consistent reads and locks for writes/locking reads. The selected index and predicate influence the locked records/ranges. Keep transactions short, access shared resources in a consistent order, inspect deadlock reports and retry only transactions that can be safely replayed without duplicate external side effects.
 
 ## SQL to reason about
 ```sql
@@ -1481,9 +1537,30 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) — 17.7.2.1 Transaction Isolation Levels; InnoDB isolation behavior and locking differences.
 - [MySQL 8.4 Reference Manual — Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) — 17.7.2.3 Consistent Nonlocking Reads; MVCC snapshots and REPEATABLE READ.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+-- Run in a disposable schema so two sessions can test the same InnoDB row.
+DROP TABLE IF EXISTS inventory_lock_demo;
+CREATE TABLE inventory_lock_demo (
+  sku VARCHAR(32) PRIMARY KEY,
+  available INT NOT NULL CHECK (available >= 0)
+) ENGINE=InnoDB;
+INSERT INTO inventory_lock_demo VALUES (''SKU-001'', 1);
+
+START TRANSACTION;
+SELECT available FROM inventory_lock_demo WHERE sku = ''SKU-001'' FOR UPDATE;
+UPDATE inventory_lock_demo
+SET available = available - 1
+WHERE sku = ''SKU-001'' AND available > 0;
+-- Read ROW_COUNT() immediately; ROLLBACK if it is not exactly 1.
+SELECT ROW_COUNT() AS rows_changed;
+COMMIT;
+```',
+    x.follow_up_questions='1. What is the difference between a consistent read and a locking read?
+2. How can an index change lock footprint?
+3. What is a deadlock and how should applications react?
+4. Why should external HTTP requests not occur inside a long transaction?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1555,7 +1632,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1632,7 +1709,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1644,16 +1721,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Indexes, query plans and optimization — MySQL 8.4 interview',
-    x.content_markdown='# Indexes, query plans and optimization — MySQL 8.4 interview guide
-
-## Interview question
-How should a composite index be designed and verified in MySQL 8.4?
-
-## Short answer
-Start from the query predicates and ordering, select a composite column order that supports the most useful leftmost prefix, then confirm with EXPLAIN and measured workloads. Indexes improve some reads but add space and write costs.
-
-## Detailed answer
-A query plan depends on data distribution, statistics, selectivity and available access paths. Put equality columns and range/order columns in an order that matches actual query patterns, but verify rather than following simplistic recipes. Compare estimated and actual row counts, examine filesort/temporary-table use, and measure p95 latency, write amplification and index size on representative data.
+    x.question_text='How should a composite index be designed and verified in MySQL 8.4?',
+    x.short_answer='Start from the query predicates and ordering, select a composite column order that supports the most useful leftmost prefix, then confirm with EXPLAIN and measured workloads. Indexes improve some reads but add space and write costs.',
+    x.detailed_answer='A query plan depends on data distribution, statistics, selectivity and available access paths. Put equality columns and range/order columns in an order that matches actual query patterns, but verify rather than following simplistic recipes. Compare estimated and actual row counts, examine filesort/temporary-table use, and measure p95 latency, write amplification and index size on representative data.
 
 ## SQL to reason about
 ```sql
@@ -1706,9 +1776,32 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Optimization and Indexes](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html) — 10.3.1 How MySQL Uses Indexes; 10.3.6 Multiple-Column Indexes; 10.3.7 Verifying Index Usage.
 - [MySQL 8.4 Reference Manual — Optimizing Queries with EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/using-explain.html) — 10.8.1 Optimizing Queries with EXPLAIN; 10.8.2 EXPLAIN Output Format.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+DROP TEMPORARY TABLE IF EXISTS order_plan_demo;
+CREATE TEMPORARY TABLE order_plan_demo (
+  id BIGINT PRIMARY KEY, tenant_id BIGINT NOT NULL,
+  status VARCHAR(16) NOT NULL, created_at DATETIME NOT NULL, total DECIMAL(12,2) NOT NULL,
+  KEY ix_tenant_status_created (tenant_id, status, created_at)
+) ENGINE=InnoDB;
+INSERT INTO order_plan_demo VALUES
+  (1,42,''PAID'',''2026-11-14 09:00:00'',18.50),
+  (2,42,''PAID'',''2026-11-14 10:00:00'',27.25),
+  (3,42,''VOID'',''2026-11-14 11:00:00'',12.00),
+  (4,99,''PAID'',''2026-11-14 12:00:00'',44.00);
+
+EXPLAIN
+SELECT id, total, created_at
+FROM order_plan_demo
+WHERE tenant_id = 42 AND status = ''PAID''
+ORDER BY created_at DESC
+LIMIT 20;
+```',
+    x.follow_up_questions='1. What is the leftmost-prefix principle?
+2. Why might the optimizer ignore an index?
+3. What is the difference between EXPLAIN and EXPLAIN ANALYZE?
+4. Why can too many indexes hurt writes?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1784,7 +1877,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1866,7 +1959,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -1878,16 +1971,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Views, procedures, triggers and functions — MySQL 8.4 interview',
-    x.content_markdown='# Views, procedures, triggers and functions — MySQL 8.4 interview guide
-
-## Interview question
-Why is SQL SECURITY INVOKER important, and what risks do triggers introduce?
-
-## Short answer
-INVOKER evaluates object access using the caller’s privileges, while DEFINER uses the definer security context. Triggers add implicit effects to DML, which can complicate ordering, locking, auditability and retries. Neither views nor triggers alone implement complete application authorization.
-
-## Detailed answer
-Views encapsulate a query contract. Their security mode and grants determine who can use them and under what privilege context. Stored programs have explicit parameter and characteristic rules, and triggers execute as part of row changes. Security and operations reviews should include definer account lifecycle, privilege minimization, trigger side effects, transaction coupling, migration ordering and recovery behavior.
+    x.question_text='Why is SQL SECURITY INVOKER important, and what risks do triggers introduce?',
+    x.short_answer='INVOKER evaluates object access using the caller’s privileges, while DEFINER uses the definer security context. Triggers add implicit effects to DML, which can complicate ordering, locking, auditability and retries. Neither views nor triggers alone implement complete application authorization.',
+    x.detailed_answer='Views encapsulate a query contract. Their security mode and grants determine who can use them and under what privilege context. Stored programs have explicit parameter and characteristic rules, and triggers execute as part of row changes. Security and operations reviews should include definer account lifecycle, privilege minimization, trigger side effects, transaction coupling, migration ordering and recovery behavior.
 
 ## SQL to reason about
 ```sql
@@ -1944,9 +2030,34 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — CREATE TRIGGER Statement](https://dev.mysql.com/doc/refman/8.4/en/create-trigger.html) — 15.1.22 CREATE TRIGGER Statement; timing, events and OLD/NEW row references.
 - [MySQL 8.4 Reference Manual — Stored Program Restrictions](https://dev.mysql.com/doc/refman/8.4/en/stored-program-restrictions.html) — 27.8 Restrictions on Stored Programs; transaction, dynamic SQL and trigger restrictions.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+-- Run only in a disposable schema. Views use regular base tables, not TEMPORARY tables.
+DROP VIEW IF EXISTS paid_order_summary_demo;
+DROP TABLE IF EXISTS view_order_demo;
+CREATE TABLE view_order_demo (
+  order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL,
+  status VARCHAR(16) NOT NULL, total DECIMAL(12,2) NOT NULL
+) ENGINE=InnoDB;
+INSERT INTO view_order_demo VALUES (1,10,''PAID'',25.00),(2,10,''VOID'',5.00),(3,20,''PAID'',40.00);
+
+CREATE OR REPLACE
+SQL SECURITY INVOKER
+VIEW paid_order_summary_demo AS
+SELECT customer_id, COUNT(*) AS paid_orders, SUM(total) AS paid_total
+FROM view_order_demo
+WHERE status = ''PAID''
+GROUP BY customer_id;
+
+-- Inspect the view definition and its security mode before granting access.
+SHOW CREATE VIEW paid_order_summary_demo;
+SELECT * FROM paid_order_summary_demo ORDER BY customer_id;
+```',
+    x.follow_up_questions='1. What is the difference between SQL SECURITY DEFINER and INVOKER?
+2. Can a view replace tenant authorization?
+3. Why can triggers complicate a retryable API write?
+4. What should be reviewed before deploying stored routines?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2025,7 +2136,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2109,7 +2220,7 @@ Status: DRAFT
 
 Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
 ',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2121,16 +2232,9 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='Window functions and analytical queries — MySQL 8.4 interview',
-    x.content_markdown='# Window functions and analytical queries — MySQL 8.4 interview guide
-
-## Interview question
-How do window functions differ from GROUP BY, and why should frame and ordering rules be explicit?
-
-## Short answer
-GROUP BY collapses rows into one result per group; window functions calculate across a partition while preserving detail rows. PARTITION BY groups rows, ORDER BY defines window sequence and the frame specifies which rows contribute to frame-sensitive calculations.
-
-## Detailed answer
-A ranking function can number detail rows within a partition, while aggregate windows can calculate running or rolling measures. The window order does not guarantee final output order, so the outer query still needs ORDER BY. For deterministic ranking, add a unique tie-breaker. Explicit ROWS frames prevent ambiguity when a row-by-row running total is intended. Filter window output in an outer query or CTE.
+    x.question_text='How do window functions differ from GROUP BY, and why should frame and ordering rules be explicit?',
+    x.short_answer='GROUP BY collapses rows into one result per group; window functions calculate across a partition while preserving detail rows. PARTITION BY groups rows, ORDER BY defines window sequence and the frame specifies which rows contribute to frame-sensitive calculations.',
+    x.detailed_answer='A ranking function can number detail rows within a partition, while aggregate windows can calculate running or rolling measures. The window order does not guarantee final output order, so the outer query still needs ORDER BY. For deterministic ranking, add a unique tie-breaker. Explicit ROWS frames prevent ambiguity when a row-by-row running total is intended. Filter window output in an outer query or CTE.
 
 ## SQL to reason about
 ```sql
@@ -2190,9 +2294,37 @@ Status: DRAFT
 - [MySQL 8.4 Reference Manual — Window Function Frame Specification](https://dev.mysql.com/doc/refman/8.4/en/window-functions-frames.html) — 14.20.3 Window Function Frame Specification; ROWS and RANGE frame boundaries.
 - [MySQL 8.4 Reference Manual — Named Windows](https://dev.mysql.com/doc/refman/8.4/en/window-functions-named-windows.html) — 14.20.4 Named Windows; WINDOW clause and reuse.
 
-Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.
-',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+Source edition: MySQL 8.4 Reference Manual; MySQL 8.4.13 documentation snapshot; SQL behavior labelled as MySQL-specific where required. Sources opened and mapped: 2026-11-15. Source mapping is not independent editorial approval. SQL examples have not been executed in this environment.',
+    x.code_example='```sql
+DROP TEMPORARY TABLE IF EXISTS order_window_demo;
+CREATE TEMPORARY TABLE order_window_demo (
+  order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL,
+  placed_at DATETIME NOT NULL, total DECIMAL(12,2) NOT NULL
+);
+INSERT INTO order_window_demo VALUES
+  (1,10,''2026-11-14 09:00:00'',25.00),
+  (2,10,''2026-11-14 09:00:00'',10.00),
+  (3,10,''2026-11-14 10:00:00'',5.00),
+  (4,20,''2026-11-14 11:00:00'',7.50);
+
+SELECT customer_id, order_id, placed_at, total,
+       ROW_NUMBER() OVER (
+         PARTITION BY customer_id
+         ORDER BY placed_at DESC, order_id DESC
+       ) AS newest_rank,
+       SUM(total) OVER (
+         PARTITION BY customer_id
+         ORDER BY placed_at, order_id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_total
+FROM order_window_demo
+ORDER BY customer_id, placed_at, order_id;
+```',
+    x.follow_up_questions='1. Does a window function reduce row count?
+2. What is the difference between ROW_NUMBER and RANK?
+3. Why is a unique tie-breaker important?
+4. How does ROWS differ conceptually from RANGE?',
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2532,19 +2664,13 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
   AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
-SET x.content_markdown='# SQL interview: projection, filtering, ordering and stable pagination
-
-## Interview question
-
-An API returns a customer''s paid orders, sorted by shipment time, and exposes page-based pagination. The implementation currently uses `SELECT *`, filters with a mixture of `AND` and `OR`, and orders only by `shipped_at`. Explain the correctness and maintainability risks, then propose a safer MySQL 8.4 query and a test strategy.
+SET x.question_text='An API returns a customer''s paid orders, sorted by shipment time, and exposes page-based pagination. The implementation currently uses `SELECT *`, filters with a mixture of `AND` and `OR`, and orders only by `shipped_at`. Explain the correctness and maintainability risks, then propose a safer MySQL 8.4 query and a test strategy.
 
 ## Interview-ready answer
 
-Use an explicit select list, parameterized predicates with deliberate parentheses, and a deterministic `ORDER BY` that ends with a unique key. Add `LIMIT` only after defining the sort order. Handle `NULL` with `IS NULL`/`IS NOT NULL`, not `= NULL`. For frequently changing datasets or deep pages, evaluate keyset pagination rather than relying on large offsets. Validate the plan with `EXPLAIN` on representative data; do not infer performance from query syntax alone.
-
-## Detailed answer
-
-### 1. Define the output contract
+Use an explicit select list, parameterized predicates with deliberate parentheses, and a deterministic `ORDER BY` that ends with a unique key. Add `LIMIT` only after defining the sort order. Handle `NULL` with `IS NULL`/`IS NOT NULL`, not `= NULL`. For frequently changing datasets or deep pages, evaluate keyset pagination rather than relying on large offsets. Validate the plan with `EXPLAIN` on representative data; do not infer performance from query syntax alone.',
+    x.short_answer='### 1. Define the output contract',
+    x.detailed_answer='### 1. Define the output contract
 
 `SELECT *` couples the API response to the table''s current physical columns. A schema change can expose an unintended field, increase payload size or alter the response shape. Explicit projection makes the returned fields and calculated expressions reviewable.
 
@@ -2621,8 +2747,50 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 - Independent technical/editorial review: PENDING.
 - MySQL 8.4 trusted-runner execution: PENDING; no execution result is claimed in this authoring environment.
 - Flyway migration validation on a clean database and an existing V41 database: PENDING.
-- Source-section approval: PENDING independent review.
-', x.status='DRAFT', x.review_status='DRAFT'
+- Source-section approval: PENDING independent review.',
+    x.code_example='```sql
+SELECT order_id, shipped_at, total_amount
+FROM orders
+WHERE customer_id = ?
+  AND status = ?
+ORDER BY shipped_at DESC, order_id DESC
+LIMIT ? OFFSET ?;
+```',
+    x.follow_up_questions='1. Why does `ORDER BY created_at` alone fail to define a total order when timestamps can collide?
+2. What is the difference between a deterministic sort for one database snapshot and stable pagination across concurrent writes?
+3. Why can a placeholder bind a value but generally cannot stand in for a column identifier or `ASC`/`DESC` keyword?
+4. What happens when `shipped_at = NULL` is used in a `WHERE` predicate, and what predicate should replace it?
+5. How would you design a keyset cursor when the first ordering column is nullable?
+6. What evidence would you collect before adding a composite index?
+
+## Interviewer intent
+
+The question tests whether the candidate can reason about result shape, predicate precedence, NULL semantics, ordering guarantees, pagination consistency and evidence-based optimization. It is a scenario-based assessment, not a claim that a particular employer asks this exact question.
+
+## Source references
+
+- [15.2.13 SELECT Statement](https://dev.mysql.com/doc/refman/8.4/en/select.html)
+- [5.3.4.6 Working with NULL Values](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html)
+- [14.4.2 Comparison Functions and Operators](https://dev.mysql.com/doc/refman/8.4/en/comparison-operators.html)
+- [10.8.1 Optimizing Queries with EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/using-explain.html)
+
+---
+
+Status: DRAFT
+Language: SQL
+Dialect: MySQL 8.4
+Source review: Exact official sections identified and opened; independent editorial review pending
+Code verification: PENDING_TRUSTED_RUNNER
+Editorial review: PENDING_INDEPENDENT_REVIEW
+
+
+## Release and verification gates
+
+- Content status: DRAFT; not published.
+- Independent technical/editorial review: PENDING.
+- MySQL 8.4 trusted-runner execution: PENDING; no execution result is claimed in this authoring environment.
+- Flyway migration validation on a clean database and an existing V41 database: PENDING.
+- Source-section approval: PENDING independent review.', x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
@@ -2946,19 +3114,13 @@ WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE
   AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
 UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
-SET x.content_markdown='# SQL interview: NULL, three-valued logic and anti-joins
-
-## Interview question
-
-A customer table contains nullable email addresses. A developer uses `email = NULL` to find missing addresses and uses `customer_id NOT IN (SELECT customer_id FROM blocked_customers)` to exclude blocked customers. The subquery can contain NULL. Explain both defects and propose safer queries and tests.
+SET x.question_text='A customer table contains nullable email addresses. A developer uses `email = NULL` to find missing addresses and uses `customer_id NOT IN (SELECT customer_id FROM blocked_customers)` to exclude blocked customers. The subquery can contain NULL. Explain both defects and propose safer queries and tests.
 
 ## Interview-ready answer
 
-Use `IS NULL` to test for missing values; ordinary equality with NULL evaluates to UNKNOWN, not TRUE. SQL predicates use TRUE, FALSE and UNKNOWN, and WHERE retains only TRUE rows. A NULL in a `NOT IN` result can make nonmatching comparisons UNKNOWN, unexpectedly filtering rows. Use `NOT EXISTS` with a carefully defined correlation and explicit business rules for nullable keys. Distinguish `COUNT(*)` from `COUNT(nullable_column)`, and label MySQL''s `<=>` as a dialect-specific NULL-safe equality operator.
-
-## Detailed answer
-
-### 1. NULL is not an ordinary value
+Use `IS NULL` to test for missing values; ordinary equality with NULL evaluates to UNKNOWN, not TRUE. SQL predicates use TRUE, FALSE and UNKNOWN, and WHERE retains only TRUE rows. A NULL in a `NOT IN` result can make nonmatching comparisons UNKNOWN, unexpectedly filtering rows. Use `NOT EXISTS` with a carefully defined correlation and explicit business rules for nullable keys. Distinguish `COUNT(*)` from `COUNT(nullable_column)`, and label MySQL''s `<=>` as a dialect-specific NULL-safe equality operator.',
+    x.short_answer='### 1. NULL is not an ordinary value',
+    x.detailed_answer='### 1. NULL is not an ordinary value
 
 NULL represents a missing or unknown value. It is not interchangeable with zero, false or an empty string. A comparison such as `email = NULL` does not evaluate to TRUE for a NULL email; it evaluates to UNKNOWN. Therefore the correct predicate for missing emails is `email IS NULL`.
 
@@ -3027,8 +3189,50 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 - Independent technical/editorial review: PENDING.
 - MySQL 8.4 trusted-runner execution: PENDING; no execution result is claimed in this authoring environment.
 - Flyway migration validation on a clean database and an existing V41 database: PENDING.
-- Source-section approval: PENDING independent review.
-', x.status='DRAFT', x.review_status='DRAFT'
+- Source-section approval: PENDING independent review.',
+    x.code_example='```sql
+SELECT c.customer_id
+FROM customers AS c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM blocked_customers AS b
+    WHERE b.customer_id = c.customer_id
+);
+```',
+    x.follow_up_questions='1. Why does `NULL = NULL` not evaluate to TRUE under ordinary SQL equality?
+2. Why does `NOT UNKNOWN` remain UNKNOWN?
+3. When can `NOT IN` and `NOT EXISTS` produce different results?
+4. If both join keys are nullable, what exact business rule determines whether NULL should match NULL?
+5. Why can `COUNT(*)` and `COUNT(column)` return different values?
+6. What portability issue arises if an application uses MySQL''s `<=>` operator?
+
+## Interviewer intent
+
+Tests precise reasoning about NULL semantics, three-valued logic, anti-join correctness, aggregate counting and dialect portability. It is a scenario-based question and is not attributed to a named employer.
+
+## Sources
+
+- [5.3.4.6 Working with NULL Values](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html)
+- [14.4.2 Comparison Functions and Operators](https://dev.mysql.com/doc/refman/8.4/en/comparison-operators.html)
+- [14.19.1 Aggregate Function Descriptions](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
+
+---
+
+Status: DRAFT
+Language: SQL
+Dialect: MySQL 8.4
+Source review: Exact official sections identified and opened; independent editorial review pending
+Code verification: PENDING_TRUSTED_RUNNER
+Editorial review: PENDING_INDEPENDENT_REVIEW
+
+
+## Release and verification gates
+
+- Content status: DRAFT; not published.
+- Independent technical/editorial review: PENDING.
+- MySQL 8.4 trusted-runner execution: PENDING; no execution result is claimed in this authoring environment.
+- Flyway migration validation on a clean database and an existing V41 database: PENDING.
+- Source-section approval: PENDING independent review.', x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s

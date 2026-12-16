@@ -54,7 +54,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ tutorial', x.content_markdown='# Practical lab — Compilation, translation units and build model (C++)
 
@@ -118,18 +118,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ interview', x.content_markdown='# Compilation, translation units and build model — C++ interview guide
-
-## Core question
-How does compilation, translation units and build model work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Compilation, translation units and build model is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Compilation, translation units and build model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Compilation, translation units and build model — C++ interview', x.question_text='How does compilation, translation units and build model work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Compilation, translation units and build model is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Compilation, translation units and build model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -165,8 +158,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <iostream>
+int add(int, int); // declaration; definition belongs in add.cpp
+int main() { std::cout << "link the translation units\\n"; }
+```',
+    x.follow_up_questions='1. Which part of compilation, translation units and build model is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='compilation-translation-units-and-build-model' AND x.slug='compilation-translation-units-and-build-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ reference', x.content_markdown='# Types, initialization and expressions — C++ reference
 
@@ -219,7 +220,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ tutorial', x.content_markdown='# Practical lab — Types, initialization and expressions (C++)
 
@@ -282,18 +283,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ interview', x.content_markdown='# Types, initialization and expressions — C++ interview guide
-
-## Core question
-How does types, initialization and expressions work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Types, initialization and expressions is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Types, initialization and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, initialization and expressions — C++ interview', x.question_text='How does types, initialization and expressions work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Types, initialization and expressions is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Types, initialization and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -328,8 +322,15 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <iostream>
+int main() { const int count{3}; double ratio = static_cast<double>(count) / 2; std::cout << ratio << "\\n"; }
+```',
+    x.follow_up_questions='1. Which part of types, initialization and expressions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='types-initialization-and-expressions' AND x.slug='types-initialization-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ reference', x.content_markdown='# References, pointers and object lifetime — C++ reference
 
@@ -384,7 +385,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ tutorial', x.content_markdown='# Practical lab — References, pointers and object lifetime (C++)
 
@@ -449,18 +450,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ interview', x.content_markdown='# References, pointers and object lifetime — C++ interview guide
-
-## Core question
-How does references, pointers and object lifetime work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-References, pointers and object lifetime is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-References, pointers and object lifetime is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, pointers and object lifetime — C++ interview', x.question_text='How does references, pointers and object lifetime work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='References, pointers and object lifetime is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='References, pointers and object lifetime is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -497,8 +491,17 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <string>
+#include <string_view>
+std::string_view view_of(const std::string& value) { return value; } // caller must keep value alive
+int main() { std::string name{"Codivara"}; auto view = view_of(name); return static_cast<int>(view.size()); }
+```',
+    x.follow_up_questions='1. Which part of references, pointers and object lifetime is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='references-pointers-and-object-lifetime' AND x.slug='references-pointers-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ reference', x.content_markdown='# Classes, constructors, destructors and RAII — C++ reference
 
@@ -551,7 +554,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ tutorial', x.content_markdown='# Practical lab — Classes, constructors, destructors and RAII (C++)
 
@@ -614,18 +617,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ interview', x.content_markdown='# Classes, constructors, destructors and RAII — C++ interview guide
-
-## Core question
-How does classes, constructors, destructors and raii work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Classes, constructors, destructors and RAII is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Classes, constructors, destructors and RAII is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, constructors, destructors and RAII — C++ interview', x.question_text='How does classes, constructors, destructors and raii work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Classes, constructors, destructors and RAII is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Classes, constructors, destructors and RAII is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -660,8 +656,15 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <fstream>
+int main() { std::ofstream out{"lab.txt"}; if (!out) return 1; out << "RAII\\n"; } // destructor closes stream
+```',
+    x.follow_up_questions='1. Which part of classes, constructors, destructors and raii is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='classes-constructors-destructors-and-raii' AND x.slug='classes-constructors-destructors-and-raii-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ reference', x.content_markdown='# Inheritance, polymorphism and virtual dispatch — C++ reference
 
@@ -716,7 +719,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ tutorial', x.content_markdown='# Practical lab — Inheritance, polymorphism and virtual dispatch (C++)
 
@@ -781,18 +784,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ interview', x.content_markdown='# Inheritance, polymorphism and virtual dispatch — C++ interview guide
-
-## Core question
-How does inheritance, polymorphism and virtual dispatch work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Inheritance, polymorphism and virtual dispatch is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Inheritance, polymorphism and virtual dispatch is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, polymorphism and virtual dispatch — C++ interview', x.question_text='How does inheritance, polymorphism and virtual dispatch work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Inheritance, polymorphism and virtual dispatch is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Inheritance, polymorphism and virtual dispatch is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -829,8 +825,17 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <iostream>
+struct Shape { virtual ~Shape() = default; virtual int sides() const = 0; };
+struct Triangle final : Shape { int sides() const override { return 3; } };
+int main() { Triangle t; Shape& s=t; std::cout << s.sides(); }
+```',
+    x.follow_up_questions='1. Which part of inheritance, polymorphism and virtual dispatch is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='inheritance-polymorphism-and-virtual-dispatch' AND x.slug='inheritance-polymorphism-and-virtual-dispatch-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ reference', x.content_markdown='# Templates, concepts and generic programming — C++ reference
 
@@ -884,7 +889,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ tutorial', x.content_markdown='# Practical lab — Templates, concepts and generic programming (C++)
 
@@ -948,18 +953,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ interview', x.content_markdown='# Templates, concepts and generic programming — C++ interview guide
-
-## Core question
-How does templates, concepts and generic programming work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Templates, concepts and generic programming is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Templates, concepts and generic programming is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Templates, concepts and generic programming — C++ interview', x.question_text='How does templates, concepts and generic programming work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Templates, concepts and generic programming is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Templates, concepts and generic programming is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -995,8 +993,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <concepts>
+template <std::integral T> T twice(T value) { return value + value; }
+int main() { return twice(4) == 8 ? 0 : 1; }
+```',
+    x.follow_up_questions='1. Which part of templates, concepts and generic programming is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='templates-concepts-and-generic-programming' AND x.slug='templates-concepts-and-generic-programming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ reference', x.content_markdown='# STL containers, iterators and algorithms — C++ reference
 
@@ -1050,7 +1056,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ tutorial', x.content_markdown='# Practical lab — STL containers, iterators and algorithms (C++)
 
@@ -1114,18 +1120,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ interview', x.content_markdown='# STL containers, iterators and algorithms — C++ interview guide
-
-## Core question
-How does stl containers, iterators and algorithms work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-STL containers, iterators and algorithms is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-STL containers, iterators and algorithms is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='STL containers, iterators and algorithms — C++ interview', x.question_text='How does stl containers, iterators and algorithms work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='STL containers, iterators and algorithms is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='STL containers, iterators and algorithms is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1161,8 +1160,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <algorithm>
+#include <vector>
+int main() { std::vector<int> values{4, 1, 3}; std::sort(values.begin(), values.end()); return values.front() == 1 ? 0 : 1; }
+```',
+    x.follow_up_questions='1. Which part of stl containers, iterators and algorithms is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='stl-containers-iterators-and-algorithms' AND x.slug='stl-containers-iterators-and-algorithms-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ reference', x.content_markdown='# Move semantics and value categories — C++ reference
 
@@ -1216,7 +1223,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ tutorial', x.content_markdown='# Practical lab — Move semantics and value categories (C++)
 
@@ -1280,18 +1287,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ interview', x.content_markdown='# Move semantics and value categories — C++ interview guide
-
-## Core question
-How does move semantics and value categories work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Move semantics and value categories is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Move semantics and value categories is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Move semantics and value categories — C++ interview', x.question_text='How does move semantics and value categories work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Move semantics and value categories is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Move semantics and value categories is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1327,8 +1327,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <string>
+#include <utility>
+int main() { std::string source{"data"}; std::string target = std::move(source); return target.empty(); }
+```',
+    x.follow_up_questions='1. Which part of move semantics and value categories is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='move-semantics-and-value-categories' AND x.slug='move-semantics-and-value-categories-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ reference', x.content_markdown='# Lambdas, ranges and modern C++ features — C++ reference
 
@@ -1382,7 +1390,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ tutorial', x.content_markdown='# Practical lab — Lambdas, ranges and modern C++ features (C++)
 
@@ -1446,18 +1454,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ interview', x.content_markdown='# Lambdas, ranges and modern C++ features — C++ interview guide
-
-## Core question
-How does lambdas, ranges and modern c++ features work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Lambdas, ranges and modern C++ features is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Lambdas, ranges and modern C++ features is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Lambdas, ranges and modern C++ features — C++ interview', x.question_text='How does lambdas, ranges and modern c++ features work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Lambdas, ranges and modern C++ features is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Lambdas, ranges and modern C++ features is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1493,8 +1494,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <algorithm>
+#include <vector>
+int main() { std::vector<int> v{1,2,3}; auto count = std::count_if(v.begin(), v.end(), [](int n){ return n % 2 == 1; }); return count == 2 ? 0 : 1; }
+```',
+    x.follow_up_questions='1. Which part of lambdas, ranges and modern c++ features is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='lambdas-ranges-and-modern-c-features' AND x.slug='lambdas-ranges-and-modern-c-features-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ reference', x.content_markdown='# Exceptions, error handling and resource safety — C++ reference
 
@@ -1548,7 +1557,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ tutorial', x.content_markdown='# Practical lab — Exceptions, error handling and resource safety (C++)
 
@@ -1612,18 +1621,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ interview', x.content_markdown='# Exceptions, error handling and resource safety — C++ interview guide
-
-## Core question
-How does exceptions, error handling and resource safety work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Exceptions, error handling and resource safety is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Exceptions, error handling and resource safety is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, error handling and resource safety — C++ interview', x.question_text='How does exceptions, error handling and resource safety work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Exceptions, error handling and resource safety is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Exceptions, error handling and resource safety is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1659,8 +1661,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <stdexcept>
+int positive(int n) { if (n < 0) throw std::invalid_argument{"negative"}; return n; }
+int main() { try { return positive(2)-2; } catch (...) { return 1; } }
+```',
+    x.follow_up_questions='1. Which part of exceptions, error handling and resource safety is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='exceptions-error-handling-and-resource-safety' AND x.slug='exceptions-error-handling-and-resource-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ reference', x.content_markdown='# Concurrency and memory model — C++ reference
 
@@ -1714,7 +1724,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ tutorial', x.content_markdown='# Practical lab — Concurrency and memory model (C++)
 
@@ -1778,18 +1788,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ interview', x.content_markdown='# Concurrency and memory model — C++ interview guide
-
-## Core question
-How does concurrency and memory model work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Concurrency and memory model is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Concurrency and memory model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency and memory model — C++ interview', x.question_text='How does concurrency and memory model work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Concurrency and memory model is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Concurrency and memory model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1825,8 +1828,16 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <thread>
+#include <iostream>
+int main() { int value=0; std::jthread worker([&]{ value=7; }); worker.join(); std::cout << value; }
+```',
+    x.follow_up_questions='1. Which part of concurrency and memory model is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='concurrency-and-memory-model' AND x.slug='concurrency-and-memory-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ reference', x.content_markdown='# Undefined behavior, optimization and tooling — C++ reference
 
@@ -1879,7 +1890,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ tutorial', x.content_markdown='# Practical lab — Undefined behavior, optimization and tooling (C++)
 
@@ -1942,18 +1953,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ interview', x.content_markdown='# Undefined behavior, optimization and tooling — C++ interview guide
-
-## Core question
-How does undefined behavior, optimization and tooling work in C++, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Undefined behavior, optimization and tooling is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Undefined behavior, optimization and tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Undefined behavior, optimization and tooling — C++ interview', x.question_text='How does undefined behavior, optimization and tooling work in C++, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Undefined behavior, optimization and tooling is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected C++20 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Undefined behavior, optimization and tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```cpp
@@ -1988,8 +1992,15 @@ Primary source portal: https://eel.is/c++draft/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```cpp
+#include <array>
+int main() { std::array<int,2> values{1,2}; return values[1] == 2 ? 0 : 1; }
+```',
+    x.follow_up_questions='1. Which part of undefined behavior, optimization and tooling is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='cpp' AND t.slug='undefined-behavior-optimization-and-tooling' AND x.slug='undefined-behavior-optimization-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart reference', x.content_markdown='# Dart SDK, project structure and execution — Dart reference
 
@@ -2041,7 +2052,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart tutorial', x.content_markdown='# Practical lab — Dart SDK, project structure and execution (Dart)
 
@@ -2103,18 +2114,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart interview', x.content_markdown='# Dart SDK, project structure and execution — Dart interview guide
-
-## Core question
-How does dart sdk, project structure and execution work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Dart SDK, project structure and execution is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Dart SDK, project structure and execution is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Dart SDK, project structure and execution — Dart interview', x.question_text='How does dart sdk, project structure and execution work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Dart SDK, project structure and execution is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Dart SDK, project structure and execution is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2148,8 +2152,14 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+void main() { assert(2 + 2 == 4); print(''verified''); }
+```',
+    x.follow_up_questions='1. Which part of dart sdk, project structure and execution is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='dart-sdk-project-structure-and-execution' AND x.slug='dart-sdk-project-structure-and-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart reference', x.content_markdown='# Variables, built-in types and null safety — Dart reference
 
@@ -2201,7 +2211,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart tutorial', x.content_markdown='# Practical lab — Variables, built-in types and null safety (Dart)
 
@@ -2263,18 +2273,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart interview', x.content_markdown='# Variables, built-in types and null safety — Dart interview guide
-
-## Core question
-How does variables, built-in types and null safety work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Variables, built-in types and null safety is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Variables, built-in types and null safety is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, built-in types and null safety — Dart interview', x.question_text='How does variables, built-in types and null safety work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Variables, built-in types and null safety is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Variables, built-in types and null safety is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2308,8 +2311,14 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+void main() { String? name; name ??= ''Codivara''; print(name.length); }
+```',
+    x.follow_up_questions='1. Which part of variables, built-in types and null safety is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='variables-built-in-types-and-null-safety' AND x.slug='variables-built-in-types-and-null-safety-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart reference', x.content_markdown='# Operators, control flow and pattern matching — Dart reference
 
@@ -2362,7 +2371,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart tutorial', x.content_markdown='# Practical lab — Operators, control flow and pattern matching (Dart)
 
@@ -2425,18 +2434,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart interview', x.content_markdown='# Operators, control flow and pattern matching — Dart interview guide
-
-## Core question
-How does operators, control flow and pattern matching work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Operators, control flow and pattern matching is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Operators, control flow and pattern matching is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Operators, control flow and pattern matching — Dart interview', x.question_text='How does operators, control flow and pattern matching work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Operators, control flow and pattern matching is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Operators, control flow and pattern matching is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2471,8 +2473,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+String describe(Object value) => switch (value) { int n when n > 0 => ''positive'', String s => s, _ => ''other'' };
+void main() { print(describe(3)); }
+```',
+    x.follow_up_questions='1. Which part of operators, control flow and pattern matching is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='operators-control-flow-and-pattern-matching' AND x.slug='operators-control-flow-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart reference', x.content_markdown='# Functions, lexical scope and closures — Dart reference
 
@@ -2525,7 +2534,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart tutorial', x.content_markdown='# Practical lab — Functions, lexical scope and closures (Dart)
 
@@ -2588,18 +2597,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart interview', x.content_markdown='# Functions, lexical scope and closures — Dart interview guide
-
-## Core question
-How does functions, lexical scope and closures work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Functions, lexical scope and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Functions, lexical scope and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, lexical scope and closures — Dart interview', x.question_text='How does functions, lexical scope and closures work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Functions, lexical scope and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Functions, lexical scope and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2634,8 +2636,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+int Function(int) makeAdder(int x) => (int y) => x + y;
+void main() { print(makeAdder(2)(3)); }
+```',
+    x.follow_up_questions='1. Which part of functions, lexical scope and closures is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='functions-lexical-scope-and-closures' AND x.slug='functions-lexical-scope-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart reference', x.content_markdown='# Collections, records and iterables — Dart reference
 
@@ -2687,7 +2696,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart tutorial', x.content_markdown='# Practical lab — Collections, records and iterables (Dart)
 
@@ -2749,18 +2758,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart interview', x.content_markdown='# Collections, records and iterables — Dart interview guide
-
-## Core question
-How does collections, records and iterables work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Collections, records and iterables is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Collections, records and iterables is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, records and iterables — Dart interview', x.question_text='How does collections, records and iterables work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Collections, records and iterables is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Collections, records and iterables is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2794,8 +2796,14 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+void main() { final values = [1,2,3]; final doubled = values.where((n) => n > 1).map((n) => n * 2).toList(); print(doubled); }
+```',
+    x.follow_up_questions='1. Which part of collections, records and iterables is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='collections-records-and-iterables' AND x.slug='collections-records-and-iterables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart reference', x.content_markdown='# Classes, mixins, extensions and enums — Dart reference
 
@@ -2849,7 +2857,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart tutorial', x.content_markdown='# Practical lab — Classes, mixins, extensions and enums (Dart)
 
@@ -2913,18 +2921,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart interview', x.content_markdown='# Classes, mixins, extensions and enums — Dart interview guide
-
-## Core question
-How does classes, mixins, extensions and enums work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Classes, mixins, extensions and enums is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Classes, mixins, extensions and enums is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, mixins, extensions and enums — Dart interview', x.question_text='How does classes, mixins, extensions and enums work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Classes, mixins, extensions and enums is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Classes, mixins, extensions and enums is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -2960,8 +2961,16 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+enum State { ready, running }
+class Job { final State state; const Job(this.state); }
+void main() { print(const Job(State.ready).state); }
+```',
+    x.follow_up_questions='1. Which part of classes, mixins, extensions and enums is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='classes-mixins-extensions-and-enums' AND x.slug='classes-mixins-extensions-and-enums-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart reference', x.content_markdown='# Generics and type system — Dart reference
 
@@ -3014,7 +3023,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart tutorial', x.content_markdown='# Practical lab — Generics and type system (Dart)
 
@@ -3077,18 +3086,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart interview', x.content_markdown='# Generics and type system — Dart interview guide
-
-## Core question
-How does generics and type system work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Generics and type system is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Generics and type system is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics and type system — Dart interview', x.question_text='How does generics and type system work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Generics and type system is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Generics and type system is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3123,8 +3125,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+T first<T>(List<T> values) => values.first;
+void main() { print(first<int>([7,8])); }
+```',
+    x.follow_up_questions='1. Which part of generics and type system is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='generics-and-type-system' AND x.slug='generics-and-type-system-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart reference', x.content_markdown='# Exceptions and asynchronous errors — Dart reference
 
@@ -3177,7 +3186,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart tutorial', x.content_markdown='# Practical lab — Exceptions and asynchronous errors (Dart)
 
@@ -3240,18 +3249,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart interview', x.content_markdown='# Exceptions and asynchronous errors — Dart interview guide
-
-## Core question
-How does exceptions and asynchronous errors work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Exceptions and asynchronous errors is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Exceptions and asynchronous errors is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions and asynchronous errors — Dart interview', x.question_text='How does exceptions and asynchronous errors work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Exceptions and asynchronous errors is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Exceptions and asynchronous errors is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3286,8 +3288,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+Future<int> load() async => 42;
+Future<void> main() async { final value = await load(); print(value); }
+```',
+    x.follow_up_questions='1. Which part of exceptions and asynchronous errors is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='exceptions-and-asynchronous-errors' AND x.slug='exceptions-and-asynchronous-errors-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart reference', x.content_markdown='# Futures, async/await and streams — Dart reference
 
@@ -3340,7 +3349,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart tutorial', x.content_markdown='# Practical lab — Futures, async/await and streams (Dart)
 
@@ -3403,18 +3412,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart interview', x.content_markdown='# Futures, async/await and streams — Dart interview guide
-
-## Core question
-How does futures, async/await and streams work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Futures, async/await and streams is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Futures, async/await and streams is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Futures, async/await and streams — Dart interview', x.question_text='How does futures, async/await and streams work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Futures, async/await and streams is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Futures, async/await and streams is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3449,8 +3451,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+Future<int> load() async => 42;
+Future<void> main() async { final value = await load(); print(value); }
+```',
+    x.follow_up_questions='1. Which part of futures, async/await and streams is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='futures-async-await-and-streams' AND x.slug='futures-async-await-and-streams-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart reference', x.content_markdown='# Isolates and concurrency — Dart reference
 
@@ -3504,7 +3513,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart tutorial', x.content_markdown='# Practical lab — Isolates and concurrency (Dart)
 
@@ -3568,18 +3577,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart interview', x.content_markdown='# Isolates and concurrency — Dart interview guide
-
-## Core question
-How does isolates and concurrency work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Isolates and concurrency is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Isolates and concurrency is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Isolates and concurrency — Dart interview', x.question_text='How does isolates and concurrency work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Isolates and concurrency is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Isolates and concurrency is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3615,8 +3617,16 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+import ''dart:isolate'';
+void worker(SendPort port) => port.send(''done'');
+Future<void> main() async { final receive = ReceivePort(); await Isolate.spawn(worker, receive.sendPort); print(await receive.first); receive.close(); }
+```',
+    x.follow_up_questions='1. Which part of isolates and concurrency is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='isolates-and-concurrency' AND x.slug='isolates-and-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart reference', x.content_markdown='# Libraries, packages and pub tooling — Dart reference
 
@@ -3669,7 +3679,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart tutorial', x.content_markdown='# Practical lab — Libraries, packages and pub tooling (Dart)
 
@@ -3732,18 +3742,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart interview', x.content_markdown='# Libraries, packages and pub tooling — Dart interview guide
-
-## Core question
-How does libraries, packages and pub tooling work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Libraries, packages and pub tooling is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Libraries, packages and pub tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Libraries, packages and pub tooling — Dart interview', x.question_text='How does libraries, packages and pub tooling work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Libraries, packages and pub tooling is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Libraries, packages and pub tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3778,8 +3781,15 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+import ''dart:convert'';
+void main() { final data = jsonEncode({''ok'': true}); print(jsonDecode(data)); }
+```',
+    x.follow_up_questions='1. Which part of libraries, packages and pub tooling is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='libraries-packages-and-pub-tooling' AND x.slug='libraries-packages-and-pub-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart reference', x.content_markdown='# Interop, performance and testing — Dart reference
 
@@ -3831,7 +3841,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart tutorial', x.content_markdown='# Practical lab — Interop, performance and testing (Dart)
 
@@ -3893,18 +3903,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart interview', x.content_markdown='# Interop, performance and testing — Dart interview guide
-
-## Core question
-How does interop, performance and testing work in Dart, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Interop, performance and testing is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Interop, performance and testing is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interop, performance and testing — Dart interview', x.question_text='How does interop, performance and testing work in Dart, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Interop, performance and testing is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Dart 3 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Interop, performance and testing is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```dart
@@ -3938,8 +3941,14 @@ Primary source portal: https://dart.dev/language
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```dart
+void main() { assert(2 + 2 == 4); print(''verified''); }
+```',
+    x.follow_up_questions='1. Which part of interop, performance and testing is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='dart' AND t.slug='interop-performance-and-testing' AND x.slug='interop-performance-and-testing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin reference', x.content_markdown='# Toolchain, syntax and Kotlin project model — Kotlin reference
 
@@ -3991,7 +4000,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin tutorial', x.content_markdown='# Practical lab — Toolchain, syntax and Kotlin project model (Kotlin)
 
@@ -4053,18 +4062,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin interview', x.content_markdown='# Toolchain, syntax and Kotlin project model — Kotlin interview guide
-
-## Core question
-How does toolchain, syntax and kotlin project model work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Toolchain, syntax and Kotlin project model is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Toolchain, syntax and Kotlin project model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, syntax and Kotlin project model — Kotlin interview', x.question_text='How does toolchain, syntax and kotlin project model work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Toolchain, syntax and Kotlin project model is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Toolchain, syntax and Kotlin project model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4098,8 +4100,14 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun main() { println("Kotlin") }
+```',
+    x.follow_up_questions='1. Which part of toolchain, syntax and kotlin project model is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='toolchain-syntax-and-kotlin-project-model' AND x.slug='toolchain-syntax-and-kotlin-project-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin reference', x.content_markdown='# Variables, types, operators and control flow — Kotlin reference
 
@@ -4151,7 +4159,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin tutorial', x.content_markdown='# Practical lab — Variables, types, operators and control flow (Kotlin)
 
@@ -4213,18 +4221,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin interview', x.content_markdown='# Variables, types, operators and control flow — Kotlin interview guide
-
-## Core question
-How does variables, types, operators and control flow work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Variables, types, operators and control flow is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Variables, types, operators and control flow is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and control flow — Kotlin interview', x.question_text='How does variables, types, operators and control flow work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Variables, types, operators and control flow is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Variables, types, operators and control flow is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4258,8 +4259,14 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun main() { val limit = 3; for (n in 0 until limit) println(n) }
+```',
+    x.follow_up_questions='1. Which part of variables, types, operators and control flow is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='variables-types-operators-and-control-flow' AND x.slug='variables-types-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin reference', x.content_markdown='# Functions, default arguments and lambdas — Kotlin reference
 
@@ -4312,7 +4319,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin tutorial', x.content_markdown='# Practical lab — Functions, default arguments and lambdas (Kotlin)
 
@@ -4375,18 +4382,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin interview', x.content_markdown='# Functions, default arguments and lambdas — Kotlin interview guide
-
-## Core question
-How does functions, default arguments and lambdas work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Functions, default arguments and lambdas is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Functions, default arguments and lambdas is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Functions, default arguments and lambdas — Kotlin interview', x.question_text='How does functions, default arguments and lambdas work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Functions, default arguments and lambdas is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Functions, default arguments and lambdas is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4421,8 +4421,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun apply(value: Int, transform: (Int) -> Int) = transform(value)
+fun main() { println(apply(3) { it * 2 }) }
+```',
+    x.follow_up_questions='1. Which part of functions, default arguments and lambdas is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='functions-default-arguments-and-lambdas' AND x.slug='functions-default-arguments-and-lambdas-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin reference', x.content_markdown='# Null safety and type checks — Kotlin reference
 
@@ -4475,7 +4482,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin tutorial', x.content_markdown='# Practical lab — Null safety and type checks (Kotlin)
 
@@ -4538,18 +4545,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin interview', x.content_markdown='# Null safety and type checks — Kotlin interview guide
-
-## Core question
-How does null safety and type checks work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Null safety and type checks is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Null safety and type checks is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Null safety and type checks — Kotlin interview', x.question_text='How does null safety and type checks work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Null safety and type checks is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Null safety and type checks is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4584,8 +4584,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun length(value: String?): Int = value?.length ?: 0
+fun main() { println(length(null)) }
+```',
+    x.follow_up_questions='1. Which part of null safety and type checks is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='null-safety-and-type-checks' AND x.slug='null-safety-and-type-checks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin reference', x.content_markdown='# Classes, objects, data classes and inheritance — Kotlin reference
 
@@ -4638,7 +4645,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin tutorial', x.content_markdown='# Practical lab — Classes, objects, data classes and inheritance (Kotlin)
 
@@ -4701,18 +4708,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin interview', x.content_markdown='# Classes, objects, data classes and inheritance — Kotlin interview guide
-
-## Core question
-How does classes, objects, data classes and inheritance work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Classes, objects, data classes and inheritance is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Classes, objects, data classes and inheritance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, data classes and inheritance — Kotlin interview', x.question_text='How does classes, objects, data classes and inheritance work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Classes, objects, data classes and inheritance is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Classes, objects, data classes and inheritance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4747,8 +4747,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+data class User(val id: Int, val name: String)
+fun main() { val user = User(1, "Ada"); println(user.copy(name = "Grace")) }
+```',
+    x.follow_up_questions='1. Which part of classes, objects, data classes and inheritance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='classes-objects-data-classes-and-inheritance' AND x.slug='classes-objects-data-classes-and-inheritance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin reference', x.content_markdown='# Interfaces, delegation and sealed hierarchies — Kotlin reference
 
@@ -4803,7 +4810,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin tutorial', x.content_markdown='# Practical lab — Interfaces, delegation and sealed hierarchies (Kotlin)
 
@@ -4868,18 +4875,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin interview', x.content_markdown='# Interfaces, delegation and sealed hierarchies — Kotlin interview guide
-
-## Core question
-How does interfaces, delegation and sealed hierarchies work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Interfaces, delegation and sealed hierarchies is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Interfaces, delegation and sealed hierarchies is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Interfaces, delegation and sealed hierarchies — Kotlin interview', x.question_text='How does interfaces, delegation and sealed hierarchies work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Interfaces, delegation and sealed hierarchies is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Interfaces, delegation and sealed hierarchies is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -4916,8 +4916,17 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+sealed interface ResultState
+data object Ready : ResultState
+data class Failed(val reason: String) : ResultState
+fun label(s: ResultState) = when(s) { Ready -> "ready"; is Failed -> s.reason }
+```',
+    x.follow_up_questions='1. Which part of interfaces, delegation and sealed hierarchies is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='interfaces-delegation-and-sealed-hierarchies' AND x.slug='interfaces-delegation-and-sealed-hierarchies-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin reference', x.content_markdown='# Collections, sequences and higher-order functions — Kotlin reference
 
@@ -4970,7 +4979,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin tutorial', x.content_markdown='# Practical lab — Collections, sequences and higher-order functions (Kotlin)
 
@@ -5033,18 +5042,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin interview', x.content_markdown='# Collections, sequences and higher-order functions — Kotlin interview guide
-
-## Core question
-How does collections, sequences and higher-order functions work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Collections, sequences and higher-order functions is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Collections, sequences and higher-order functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, sequences and higher-order functions — Kotlin interview', x.question_text='How does collections, sequences and higher-order functions work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Collections, sequences and higher-order functions is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Collections, sequences and higher-order functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5079,8 +5081,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun apply(value: Int, transform: (Int) -> Int) = transform(value)
+fun main() { println(apply(3) { it * 2 }) }
+```',
+    x.follow_up_questions='1. Which part of collections, sequences and higher-order functions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='collections-sequences-and-higher-order-functions' AND x.slug='collections-sequences-and-higher-order-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin reference', x.content_markdown='# Generics, variance and type erasure — Kotlin reference
 
@@ -5133,7 +5142,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin tutorial', x.content_markdown='# Practical lab — Generics, variance and type erasure (Kotlin)
 
@@ -5196,18 +5205,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin interview', x.content_markdown='# Generics, variance and type erasure — Kotlin interview guide
-
-## Core question
-How does generics, variance and type erasure work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Generics, variance and type erasure is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Generics, variance and type erasure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, variance and type erasure — Kotlin interview', x.question_text='How does generics, variance and type erasure work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Generics, variance and type erasure is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Generics, variance and type erasure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5242,8 +5244,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun <T> first(values: List<T>): T = values.first()
+fun main() { println(first(listOf("a", "b"))) }
+```',
+    x.follow_up_questions='1. Which part of generics, variance and type erasure is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='generics-variance-and-type-erasure' AND x.slug='generics-variance-and-type-erasure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin reference', x.content_markdown='# Exceptions, scope functions and DSLs — Kotlin reference
 
@@ -5296,7 +5305,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin tutorial', x.content_markdown='# Practical lab — Exceptions, scope functions and DSLs (Kotlin)
 
@@ -5359,18 +5368,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin interview', x.content_markdown='# Exceptions, scope functions and DSLs — Kotlin interview guide
-
-## Core question
-How does exceptions, scope functions and dsls work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Exceptions, scope functions and DSLs is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Exceptions, scope functions and DSLs is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, scope functions and DSLs — Kotlin interview', x.question_text='How does exceptions, scope functions and dsls work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Exceptions, scope functions and DSLs is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Exceptions, scope functions and DSLs is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5405,8 +5407,15 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun apply(value: Int, transform: (Int) -> Int) = transform(value)
+fun main() { println(apply(3) { it * 2 }) }
+```',
+    x.follow_up_questions='1. Which part of exceptions, scope functions and dsls is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='exceptions-scope-functions-and-dsls' AND x.slug='exceptions-scope-functions-and-dsls-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin reference', x.content_markdown='# Coroutines, cancellation and structured concurrency — Kotlin reference
 
@@ -5460,7 +5469,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin tutorial', x.content_markdown='# Practical lab — Coroutines, cancellation and structured concurrency (Kotlin)
 
@@ -5524,18 +5533,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin interview', x.content_markdown='# Coroutines, cancellation and structured concurrency — Kotlin interview guide
-
-## Core question
-How does coroutines, cancellation and structured concurrency work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Coroutines, cancellation and structured concurrency is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Coroutines, cancellation and structured concurrency is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Coroutines, cancellation and structured concurrency — Kotlin interview', x.question_text='How does coroutines, cancellation and structured concurrency work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Coroutines, cancellation and structured concurrency is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Coroutines, cancellation and structured concurrency is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5571,8 +5573,16 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+// Requires kotlinx-coroutines-core dependency
+// suspend fun load(): Int = 42
+// coroutineScope { val value = async { load() }; println(value.await()) }
+```',
+    x.follow_up_questions='1. Which part of coroutines, cancellation and structured concurrency is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='coroutines-cancellation-and-structured-concurrency' AND x.slug='coroutines-cancellation-and-structured-concurrency-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin reference', x.content_markdown='# Java interoperability and JVM behavior — Kotlin reference
 
@@ -5624,7 +5634,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin tutorial', x.content_markdown='# Practical lab — Java interoperability and JVM behavior (Kotlin)
 
@@ -5686,18 +5696,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin interview', x.content_markdown='# Java interoperability and JVM behavior — Kotlin interview guide
-
-## Core question
-How does java interoperability and jvm behavior work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Java interoperability and JVM behavior is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Java interoperability and JVM behavior is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Java interoperability and JVM behavior — Kotlin interview', x.question_text='How does java interoperability and jvm behavior work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Java interoperability and JVM behavior is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Java interoperability and JVM behavior is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5731,8 +5734,14 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+fun main() { val builder = StringBuilder().append("Kotlin + JVM"); println(builder.toString()) }
+```',
+    x.follow_up_questions='1. Which part of java interoperability and jvm behavior is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='java-interoperability-and-jvm-behavior' AND x.slug='java-interoperability-and-jvm-behavior-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin reference', x.content_markdown='# Multiplatform source sets and tooling — Kotlin reference
 
@@ -5786,7 +5795,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin tutorial', x.content_markdown='# Practical lab — Multiplatform source sets and tooling (Kotlin)
 
@@ -5850,18 +5859,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin interview', x.content_markdown='# Multiplatform source sets and tooling — Kotlin interview guide
-
-## Core question
-How does multiplatform source sets and tooling work in Kotlin, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Multiplatform source sets and tooling is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Multiplatform source sets and tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Multiplatform source sets and tooling — Kotlin interview', x.question_text='How does multiplatform source sets and tooling work in Kotlin, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Multiplatform source sets and tooling is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected Kotlin 2.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Multiplatform source sets and tooling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```kotlin
@@ -5897,8 +5899,16 @@ Primary source portal: https://kotlinlang.org/docs/home.html
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```kotlin
+// commonMain: expect fun platformName(): String
+// platformMain: actual fun platformName() = "JVM"
+fun main() { println("common code") }
+```',
+    x.follow_up_questions='1. Which part of multiplatform source sets and tooling is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='kotlin' AND t.slug='multiplatform-source-sets-and-tooling' AND x.slug='multiplatform-source-sets-and-tooling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP reference', x.content_markdown='# PHP runtime, CLI and web execution model — PHP reference
 
@@ -5952,7 +5962,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP tutorial', x.content_markdown='# Practical lab — PHP runtime, CLI and web execution model (PHP)
 
@@ -6016,18 +6026,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP interview', x.content_markdown='# PHP runtime, CLI and web execution model — PHP interview guide
-
-## Core question
-How does php runtime, cli and web execution model work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-PHP runtime, CLI and web execution model is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-PHP runtime, CLI and web execution model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PHP runtime, CLI and web execution model — PHP interview', x.question_text='How does php runtime, cli and web execution model work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='PHP runtime, CLI and web execution model is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='PHP runtime, CLI and web execution model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6063,8 +6066,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+$ok = true;
+var_dump($ok);
+```',
+    x.follow_up_questions='1. Which part of php runtime, cli and web execution model is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='php-runtime-cli-and-web-execution-model' AND x.slug='php-runtime-cli-and-web-execution-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP reference', x.content_markdown='# Variables, types, operators and expressions — PHP reference
 
@@ -6118,7 +6129,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP tutorial', x.content_markdown='# Practical lab — Variables, types, operators and expressions (PHP)
 
@@ -6182,18 +6193,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP interview', x.content_markdown='# Variables, types, operators and expressions — PHP interview guide
-
-## Core question
-How does variables, types, operators and expressions work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Variables, types, operators and expressions is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Variables, types, operators and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, types, operators and expressions — PHP interview', x.question_text='How does variables, types, operators and expressions work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Variables, types, operators and expressions is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Variables, types, operators and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6229,8 +6233,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+function display(int|string $value): string { return (string)$value; }
+echo display(42);
+```',
+    x.follow_up_questions='1. Which part of variables, types, operators and expressions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='variables-types-operators-and-expressions' AND x.slug='variables-types-operators-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP reference', x.content_markdown='# Control structures and functions — PHP reference
 
@@ -6284,7 +6296,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP tutorial', x.content_markdown='# Practical lab — Control structures and functions (PHP)
 
@@ -6348,18 +6360,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP interview', x.content_markdown='# Control structures and functions — PHP interview guide
-
-## Core question
-How does control structures and functions work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Control structures and functions is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Control structures and functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control structures and functions — PHP interview', x.question_text='How does control structures and functions work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Control structures and functions is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Control structures and functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6395,8 +6400,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+$ok = true;
+var_dump($ok);
+```',
+    x.follow_up_questions='1. Which part of control structures and functions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='control-structures-and-functions' AND x.slug='control-structures-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP reference', x.content_markdown='# Arrays, strings and common library functions — PHP reference
 
@@ -6451,7 +6464,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP tutorial', x.content_markdown='# Practical lab — Arrays, strings and common library functions (PHP)
 
@@ -6516,18 +6529,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP interview', x.content_markdown='# Arrays, strings and common library functions — PHP interview guide
-
-## Core question
-How does arrays, strings and common library functions work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Arrays, strings and common library functions is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Arrays, strings and common library functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, strings and common library functions — PHP interview', x.question_text='How does arrays, strings and common library functions work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Arrays, strings and common library functions is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Arrays, strings and common library functions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6564,8 +6570,17 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+$values = [1, 2, 3];
+$even = array_values(array_filter($values, fn(int $n): bool => $n % 2 === 0));
+print_r($even);
+```',
+    x.follow_up_questions='1. Which part of arrays, strings and common library functions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='arrays-strings-and-common-library-functions' AND x.slug='arrays-strings-and-common-library-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP reference', x.content_markdown='# Classes, objects, traits and interfaces — PHP reference
 
@@ -6619,7 +6634,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP tutorial', x.content_markdown='# Practical lab — Classes, objects, traits and interfaces (PHP)
 
@@ -6683,18 +6698,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP interview', x.content_markdown='# Classes, objects, traits and interfaces — PHP interview guide
-
-## Core question
-How does classes, objects, traits and interfaces work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Classes, objects, traits and interfaces is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Classes, objects, traits and interfaces is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, objects, traits and interfaces — PHP interview', x.question_text='How does classes, objects, traits and interfaces work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Classes, objects, traits and interfaces is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Classes, objects, traits and interfaces is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6730,8 +6738,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+interface Clock { public function now(): int; }
+final class FixedClock implements Clock { public function now(): int { return 123; } }
+```',
+    x.follow_up_questions='1. Which part of classes, objects, traits and interfaces is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='classes-objects-traits-and-interfaces' AND x.slug='classes-objects-traits-and-interfaces-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP reference', x.content_markdown='# Namespaces, autoloading and Composer — PHP reference
 
@@ -6785,7 +6801,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP tutorial', x.content_markdown='# Practical lab — Namespaces, autoloading and Composer (PHP)
 
@@ -6849,18 +6865,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP interview', x.content_markdown='# Namespaces, autoloading and Composer — PHP interview guide
-
-## Core question
-How does namespaces, autoloading and composer work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Namespaces, autoloading and Composer is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Namespaces, autoloading and Composer is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Namespaces, autoloading and Composer — PHP interview', x.question_text='How does namespaces, autoloading and composer work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Namespaces, autoloading and Composer is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Namespaces, autoloading and Composer is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -6896,8 +6905,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+namespace App\\Domain;
+final class UserId { public function __construct(public readonly int $value) {} }
+```',
+    x.follow_up_questions='1. Which part of namespaces, autoloading and composer is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='namespaces-autoloading-and-composer' AND x.slug='namespaces-autoloading-and-composer-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP reference', x.content_markdown='# Exceptions, errors and error handling — PHP reference
 
@@ -6950,7 +6967,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP tutorial', x.content_markdown='# Practical lab — Exceptions, errors and error handling (PHP)
 
@@ -7013,18 +7030,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP interview', x.content_markdown='# Exceptions, errors and error handling — PHP interview guide
-
-## Core question
-How does exceptions, errors and error handling work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Exceptions, errors and error handling is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Exceptions, errors and error handling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, errors and error handling — PHP interview', x.question_text='How does exceptions, errors and error handling work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Exceptions, errors and error handling is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Exceptions, errors and error handling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7059,8 +7069,15 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+try { throw new RuntimeException("failure"); } catch (RuntimeException $e) { echo $e->getMessage(); }
+```',
+    x.follow_up_questions='1. Which part of exceptions, errors and error handling is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='exceptions-errors-and-error-handling' AND x.slug='exceptions-errors-and-error-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP reference', x.content_markdown='# Generators, iterators and attributes — PHP reference
 
@@ -7114,7 +7131,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP tutorial', x.content_markdown='# Practical lab — Generators, iterators and attributes (PHP)
 
@@ -7178,18 +7195,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP interview', x.content_markdown='# Generators, iterators and attributes — PHP interview guide
-
-## Core question
-How does generators, iterators and attributes work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Generators, iterators and attributes is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Generators, iterators and attributes is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generators, iterators and attributes — PHP interview', x.question_text='How does generators, iterators and attributes work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Generators, iterators and attributes is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Generators, iterators and attributes is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7225,8 +7235,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+function ids(): Generator { yield 10; yield 20; }
+foreach (ids() as $id) { echo $id, "\\n"; }
+```',
+    x.follow_up_questions='1. Which part of generators, iterators and attributes is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='generators-iterators-and-attributes' AND x.slug='generators-iterators-and-attributes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP reference', x.content_markdown='# Types, union types and static analysis — PHP reference
 
@@ -7280,7 +7298,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP tutorial', x.content_markdown='# Practical lab — Types, union types and static analysis (PHP)
 
@@ -7344,18 +7362,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP interview', x.content_markdown='# Types, union types and static analysis — PHP interview guide
-
-## Core question
-How does types, union types and static analysis work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Types, union types and static analysis is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Types, union types and static analysis is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Types, union types and static analysis — PHP interview', x.question_text='How does types, union types and static analysis work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Types, union types and static analysis is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Types, union types and static analysis is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7391,8 +7402,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+function display(int|string $value): string { return (string)$value; }
+echo display(42);
+```',
+    x.follow_up_questions='1. Which part of types, union types and static analysis is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='types-union-types-and-static-analysis' AND x.slug='types-union-types-and-static-analysis-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP reference', x.content_markdown='# HTTP input, sessions and security boundaries — PHP reference
 
@@ -7447,7 +7466,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP tutorial', x.content_markdown='# Practical lab — HTTP input, sessions and security boundaries (PHP)
 
@@ -7512,18 +7531,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP interview', x.content_markdown='# HTTP input, sessions and security boundaries — PHP interview guide
-
-## Core question
-How does http input, sessions and security boundaries work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-HTTP input, sessions and security boundaries is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-HTTP input, sessions and security boundaries is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='HTTP input, sessions and security boundaries — PHP interview', x.question_text='How does http input, sessions and security boundaries work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='HTTP input, sessions and security boundaries is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='HTTP input, sessions and security boundaries is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7560,8 +7572,17 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+$id = filter_input(INPUT_GET, ''id'', FILTER_VALIDATE_INT);
+if ($id === false || $id === null) { http_response_code(400); exit; }
+echo htmlspecialchars((string)$id, ENT_QUOTES | ENT_SUBSTITUTE, ''UTF-8'');
+```',
+    x.follow_up_questions='1. Which part of http input, sessions and security boundaries is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='http-input-sessions-and-security-boundaries' AND x.slug='http-input-sessions-and-security-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP reference', x.content_markdown='# PDO, database access and transactions — PHP reference
 
@@ -7617,7 +7638,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP tutorial', x.content_markdown='# Practical lab — PDO, database access and transactions (PHP)
 
@@ -7683,18 +7704,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP interview', x.content_markdown='# PDO, database access and transactions — PHP interview guide
-
-## Core question
-How does pdo, database access and transactions work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-PDO, database access and transactions is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-PDO, database access and transactions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='PDO, database access and transactions — PHP interview', x.question_text='How does pdo, database access and transactions work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='PDO, database access and transactions is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='PDO, database access and transactions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7732,8 +7746,18 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+// $pdo is a configured PDO connection; bind values, never concatenate user input.
+$stmt = $pdo->prepare(''SELECT id FROM users WHERE email = :email'');
+$stmt->execute([''email'' => $email]);
+$row = $stmt->fetch(PDO::FETCH_ASSOC);
+```',
+    x.follow_up_questions='1. Which part of pdo, database access and transactions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='pdo-database-access-and-transactions' AND x.slug='pdo-database-access-and-transactions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP reference', x.content_markdown='# OPcache, performance and deployment concerns — PHP reference
 
@@ -7787,7 +7811,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP tutorial', x.content_markdown='# Practical lab — OPcache, performance and deployment concerns (PHP)
 
@@ -7851,18 +7875,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP interview', x.content_markdown='# OPcache, performance and deployment concerns — PHP interview guide
-
-## Core question
-How does opcache, performance and deployment concerns work in PHP, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-OPcache, performance and deployment concerns is best understood through its explicit contract: Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-OPcache, performance and deployment concerns is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. Then trace a normal execution path and a failure path. Flaky tests, environment drift, misleading microbenchmarks, nondeterminism and tests that assert implementation details. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='OPcache, performance and deployment concerns — PHP interview', x.question_text='How does opcache, performance and deployment concerns work in PHP, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='OPcache, performance and deployment concerns is best understood through its explicit contract: Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. The selected PHP 8.x baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='OPcache, performance and deployment concerns is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. Then trace a normal execution path and a failure path. Flaky tests, environment drift, misleading microbenchmarks, nondeterminism and tests that assert implementation details. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```php
@@ -7898,8 +7915,16 @@ Primary source portal: https://www.php.net/manual/en/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```php
+<?php
+$ok = true;
+var_dump($ok);
+```',
+    x.follow_up_questions='1. Which part of opcache, performance and deployment concerns is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='php' AND t.slug='opcache-performance-and-deployment-concerns' AND x.slug='opcache-performance-and-deployment-concerns-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby reference', x.content_markdown='# Ruby installation, IRB and script execution — Ruby reference
 
@@ -7952,7 +7977,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby tutorial', x.content_markdown='# Practical lab — Ruby installation, IRB and script execution (Ruby)
 
@@ -8015,18 +8040,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby interview', x.content_markdown='# Ruby installation, IRB and script execution — Ruby interview guide
-
-## Core question
-How does ruby installation, irb and script execution work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Ruby installation, IRB and script execution is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Ruby installation, IRB and script execution is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ruby installation, IRB and script execution — Ruby interview', x.question_text='How does ruby installation, irb and script execution work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Ruby installation, IRB and script execution is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Ruby installation, IRB and script execution is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8061,8 +8079,15 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+name = "Ruby"
+puts name
+```',
+    x.follow_up_questions='1. Which part of ruby installation, irb and script execution is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='ruby-installation-irb-and-script-execution' AND x.slug='ruby-installation-irb-and-script-execution-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby reference', x.content_markdown='# Objects, literals, variables and expressions — Ruby reference
 
@@ -8115,7 +8140,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby tutorial', x.content_markdown='# Practical lab — Objects, literals, variables and expressions (Ruby)
 
@@ -8178,18 +8203,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby interview', x.content_markdown='# Objects, literals, variables and expressions — Ruby interview guide
-
-## Core question
-How does objects, literals, variables and expressions work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Objects, literals, variables and expressions is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Objects, literals, variables and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Objects, literals, variables and expressions — Ruby interview', x.question_text='How does objects, literals, variables and expressions work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Objects, literals, variables and expressions is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Objects, literals, variables and expressions is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8224,8 +8242,15 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+name = "Ruby"
+puts name
+```',
+    x.follow_up_questions='1. Which part of objects, literals, variables and expressions is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='objects-literals-variables-and-expressions' AND x.slug='objects-literals-variables-and-expressions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby reference', x.content_markdown='# Control flow, methods and blocks — Ruby reference
 
@@ -8279,7 +8304,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby tutorial', x.content_markdown='# Practical lab — Control flow, methods and blocks (Ruby)
 
@@ -8343,18 +8368,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby interview', x.content_markdown='# Control flow, methods and blocks — Ruby interview guide
-
-## Core question
-How does control flow, methods and blocks work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Control flow, methods and blocks is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Control flow, methods and blocks is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, methods and blocks — Ruby interview', x.question_text='How does control flow, methods and blocks work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Control flow, methods and blocks is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Control flow, methods and blocks is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8390,8 +8408,16 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+factor = 3
+doubler = ->(n) { n * factor }
+puts doubler.call(4)
+```',
+    x.follow_up_questions='1. Which part of control flow, methods and blocks is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='control-flow-methods-and-blocks' AND x.slug='control-flow-methods-and-blocks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby reference', x.content_markdown='# Arrays, hashes, ranges and enumerables — Ruby reference
 
@@ -8445,7 +8471,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby tutorial', x.content_markdown='# Practical lab — Arrays, hashes, ranges and enumerables (Ruby)
 
@@ -8509,18 +8535,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby interview', x.content_markdown='# Arrays, hashes, ranges and enumerables — Ruby interview guide
-
-## Core question
-How does arrays, hashes, ranges and enumerables work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Arrays, hashes, ranges and enumerables is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Arrays, hashes, ranges and enumerables is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Arrays, hashes, ranges and enumerables — Ruby interview', x.question_text='How does arrays, hashes, ranges and enumerables work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Arrays, hashes, ranges and enumerables is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Arrays, hashes, ranges and enumerables is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8556,8 +8575,16 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+values = [1, 2, 3, 4]
+result = values.select { |n| n.even? }.map { |n| n * 10 }
+p result
+```',
+    x.follow_up_questions='1. Which part of arrays, hashes, ranges and enumerables is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='arrays-hashes-ranges-and-enumerables' AND x.slug='arrays-hashes-ranges-and-enumerables-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby reference', x.content_markdown='# Classes, modules and mixins — Ruby reference
 
@@ -8615,7 +8642,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby tutorial', x.content_markdown='# Practical lab — Classes, modules and mixins (Ruby)
 
@@ -8683,18 +8710,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby interview', x.content_markdown='# Classes, modules and mixins — Ruby interview guide
-
-## Core question
-How does classes, modules and mixins work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Classes, modules and mixins is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Classes, modules and mixins is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Classes, modules and mixins — Ruby interview', x.question_text='How does classes, modules and mixins work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Classes, modules and mixins is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Classes, modules and mixins is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8734,8 +8754,20 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+module Labelled
+  def label = "item"
+end
+class Record
+  include Labelled
+end
+puts Record.new.label
+```',
+    x.follow_up_questions='1. Which part of classes, modules and mixins is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='classes-modules-and-mixins' AND x.slug='classes-modules-and-mixins-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby reference', x.content_markdown='# Inheritance, method lookup and visibility — Ruby reference
 
@@ -8793,7 +8825,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby tutorial', x.content_markdown='# Practical lab — Inheritance, method lookup and visibility (Ruby)
 
@@ -8861,18 +8893,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby interview', x.content_markdown='# Inheritance, method lookup and visibility — Ruby interview guide
-
-## Core question
-How does inheritance, method lookup and visibility work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Inheritance, method lookup and visibility is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Inheritance, method lookup and visibility is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Inheritance, method lookup and visibility — Ruby interview', x.question_text='How does inheritance, method lookup and visibility work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Inheritance, method lookup and visibility is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Inheritance, method lookup and visibility is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -8912,8 +8937,20 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+module Labelled
+  def label = "item"
+end
+class Record
+  include Labelled
+end
+puts Record.new.label
+```',
+    x.follow_up_questions='1. Which part of inheritance, method lookup and visibility is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='inheritance-method-lookup-and-visibility' AND x.slug='inheritance-method-lookup-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby reference', x.content_markdown='# Blocks, Procs, lambdas and closures — Ruby reference
 
@@ -8967,7 +9004,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby tutorial', x.content_markdown='# Practical lab — Blocks, Procs, lambdas and closures (Ruby)
 
@@ -9031,18 +9068,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby interview', x.content_markdown='# Blocks, Procs, lambdas and closures — Ruby interview guide
-
-## Core question
-How does blocks, procs, lambdas and closures work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Blocks, Procs, lambdas and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Blocks, Procs, lambdas and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Blocks, Procs, lambdas and closures — Ruby interview', x.question_text='How does blocks, procs, lambdas and closures work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Blocks, Procs, lambdas and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Blocks, Procs, lambdas and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9078,8 +9108,16 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+factor = 3
+doubler = ->(n) { n * factor }
+puts doubler.call(4)
+```',
+    x.follow_up_questions='1. Which part of blocks, procs, lambdas and closures is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='blocks-procs-lambdas-and-closures' AND x.slug='blocks-procs-lambdas-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby reference', x.content_markdown='# Exceptions, files and resource handling — Ruby reference
 
@@ -9135,7 +9173,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby tutorial', x.content_markdown='# Practical lab — Exceptions, files and resource handling (Ruby)
 
@@ -9201,18 +9239,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby interview', x.content_markdown='# Exceptions, files and resource handling — Ruby interview guide
-
-## Core question
-How does exceptions, files and resource handling work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Exceptions, files and resource handling is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Exceptions, files and resource handling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Exceptions, files and resource handling — Ruby interview', x.question_text='How does exceptions, files and resource handling work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Exceptions, files and resource handling is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Exceptions, files and resource handling is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9250,8 +9281,18 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+begin
+  File.open("input.txt", "r") { |file| puts file.read(100) }
+rescue Errno::ENOENT => error
+  warn error.message
+end
+```',
+    x.follow_up_questions='1. Which part of exceptions, files and resource handling is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='exceptions-files-and-resource-handling' AND x.slug='exceptions-files-and-resource-handling-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby reference', x.content_markdown='# Symbols, reflection and metaprogramming — Ruby reference
 
@@ -9307,7 +9348,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby tutorial', x.content_markdown='# Practical lab — Symbols, reflection and metaprogramming (Ruby)
 
@@ -9373,18 +9414,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby interview', x.content_markdown='# Symbols, reflection and metaprogramming — Ruby interview guide
-
-## Core question
-How does symbols, reflection and metaprogramming work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Symbols, reflection and metaprogramming is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Symbols, reflection and metaprogramming is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Symbols, reflection and metaprogramming — Ruby interview', x.question_text='How does symbols, reflection and metaprogramming work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Symbols, reflection and metaprogramming is best understood through its explicit contract: Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Symbols, reflection and metaprogramming is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat external boundaries as untrusted. Validate shape, size, encoding, authorization and resource limits before using data; define timeouts and failure semantics. Then trace a normal execution path and a failure path. Malformed input, oversized payloads, partial reads/writes, timeouts, duplicate requests and authorization bypass. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9422,8 +9456,18 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+class Metric
+  attr_reader :value
+  def initialize(value) = @value = value
+end
+puts Metric.instance_methods(false).include?(:value)
+```',
+    x.follow_up_questions='1. Which part of symbols, reflection and metaprogramming is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='symbols-reflection-and-metaprogramming' AND x.slug='symbols-reflection-and-metaprogramming-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby reference', x.content_markdown='# Fibers, threads and concurrency model — Ruby reference
 
@@ -9476,7 +9520,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby tutorial', x.content_markdown='# Practical lab — Fibers, threads and concurrency model (Ruby)
 
@@ -9539,18 +9583,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby interview', x.content_markdown='# Fibers, threads and concurrency model — Ruby interview guide
-
-## Core question
-How does fibers, threads and concurrency model work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Fibers, threads and concurrency model is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Fibers, threads and concurrency model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Fibers, threads and concurrency model — Ruby interview', x.question_text='How does fibers, threads and concurrency model work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Fibers, threads and concurrency model is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Fibers, threads and concurrency model is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9585,8 +9622,15 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+thread = Thread.new { 2 + 3 }
+puts thread.value
+```',
+    x.follow_up_questions='1. Which part of fibers, threads and concurrency model is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='fibers-threads-and-concurrency-model' AND x.slug='fibers-threads-and-concurrency-model-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby reference', x.content_markdown='# Gems, Bundler and project structure — Ruby reference
 
@@ -9639,7 +9683,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby tutorial', x.content_markdown='# Practical lab — Gems, Bundler and project structure (Ruby)
 
@@ -9702,18 +9746,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby interview', x.content_markdown='# Gems, Bundler and project structure — Ruby interview guide
-
-## Core question
-How does gems, bundler and project structure work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Gems, Bundler and project structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Gems, Bundler and project structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Gems, Bundler and project structure — Ruby interview', x.question_text='How does gems, bundler and project structure work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Gems, Bundler and project structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Gems, Bundler and project structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9748,8 +9785,15 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+# Gem dependencies belong in Gemfile and Gemfile.lock
+puts RUBY_VERSION
+```',
+    x.follow_up_questions='1. Which part of gems, bundler and project structure is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='gems-bundler-and-project-structure' AND x.slug='gems-bundler-and-project-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby reference', x.content_markdown='# Testing, profiling and performance — Ruby reference
 
@@ -9806,7 +9850,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby tutorial', x.content_markdown='# Practical lab — Testing, profiling and performance (Ruby)
 
@@ -9873,18 +9917,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby interview', x.content_markdown='# Testing, profiling and performance — Ruby interview guide
-
-## Core question
-How does testing, profiling and performance work in Ruby, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Testing, profiling and performance is best understood through its explicit contract: Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Testing, profiling and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. Then trace a normal execution path and a failure path. Flaky tests, environment drift, misleading microbenchmarks, nondeterminism and tests that assert implementation details. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Testing, profiling and performance — Ruby interview', x.question_text='How does testing, profiling and performance work in Ruby, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Testing, profiling and performance is best understood through its explicit contract: Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. The selected Ruby 4.0 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Testing, profiling and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Build an observable feedback loop: isolate the behavior, reproduce it, measure it, and retain the smallest test that distinguishes correct from incorrect behavior. Then trace a normal execution path and a failure path. Flaky tests, environment drift, misleading microbenchmarks, nondeterminism and tests that assert implementation details. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```ruby
@@ -9923,8 +9960,19 @@ Primary source portal: https://docs.ruby-lang.org/en/4.0/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```ruby
+require "minitest/autorun"
+class ExampleTest < Minitest::Test
+  def test_sum
+    assert_equal 4, 2 + 2
+  end
+end
+```',
+    x.follow_up_questions='1. Which part of testing, profiling and performance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='ruby' AND t.slug='testing-profiling-and-performance' AND x.slug='testing-profiling-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust reference', x.content_markdown='# Toolchain, Cargo and crate structure — Rust reference
 
@@ -9977,7 +10025,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust tutorial', x.content_markdown='# Practical lab — Toolchain, Cargo and crate structure (Rust)
 
@@ -10040,18 +10088,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust interview', x.content_markdown='# Toolchain, Cargo and crate structure — Rust interview guide
-
-## Core question
-How does toolchain, cargo and crate structure work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Toolchain, Cargo and crate structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Toolchain, Cargo and crate structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, Cargo and crate structure — Rust interview', x.question_text='How does toolchain, cargo and crate structure work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Toolchain, Cargo and crate structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Toolchain, Cargo and crate structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10086,8 +10127,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+enum State { Ready, Failed(String) }
+fn main() { let state = State::Ready; match state { State::Ready => println!("ready"), State::Failed(reason) => println!("{reason}") } }
+```',
+    x.follow_up_questions='1. Which part of toolchain, cargo and crate structure is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='toolchain-cargo-and-crate-structure' AND x.slug='toolchain-cargo-and-crate-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust reference', x.content_markdown='# Variables, mutability and scalar types — Rust reference
 
@@ -10139,7 +10187,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust tutorial', x.content_markdown='# Practical lab — Variables, mutability and scalar types (Rust)
 
@@ -10201,18 +10249,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust interview', x.content_markdown='# Variables, mutability and scalar types — Rust interview guide
-
-## Core question
-How does variables, mutability and scalar types work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Variables, mutability and scalar types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Variables, mutability and scalar types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Variables, mutability and scalar types — Rust interview', x.question_text='How does variables, mutability and scalar types work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Variables, mutability and scalar types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Variables, mutability and scalar types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10246,8 +10287,14 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+fn main() { println!("Rust"); }
+```',
+    x.follow_up_questions='1. Which part of variables, mutability and scalar types is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='variables-mutability-and-scalar-types' AND x.slug='variables-mutability-and-scalar-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust reference', x.content_markdown='# Ownership, moves and borrowing — Rust reference
 
@@ -10300,7 +10347,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust tutorial', x.content_markdown='# Practical lab — Ownership, moves and borrowing (Rust)
 
@@ -10363,18 +10410,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust interview', x.content_markdown='# Ownership, moves and borrowing — Rust interview guide
-
-## Core question
-How does ownership, moves and borrowing work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Ownership, moves and borrowing is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Ownership, moves and borrowing is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership, moves and borrowing — Rust interview', x.question_text='How does ownership, moves and borrowing work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Ownership, moves and borrowing is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Ownership, moves and borrowing is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10409,8 +10449,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+fn length(value: &String) -> usize { value.len() }
+fn main() { let name = String::from("Rust"); println!("{}", length(&name)); }
+```',
+    x.follow_up_questions='1. Which part of ownership, moves and borrowing is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='ownership-moves-and-borrowing' AND x.slug='ownership-moves-and-borrowing-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust reference', x.content_markdown='# References, slices and lifetimes — Rust reference
 
@@ -10463,7 +10510,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust tutorial', x.content_markdown='# Practical lab — References, slices and lifetimes (Rust)
 
@@ -10526,18 +10573,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust interview', x.content_markdown='# References, slices and lifetimes — Rust interview guide
-
-## Core question
-How does references, slices and lifetimes work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-References, slices and lifetimes is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-References, slices and lifetimes is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='References, slices and lifetimes — Rust interview', x.question_text='How does references, slices and lifetimes work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='References, slices and lifetimes is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='References, slices and lifetimes is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10572,8 +10612,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+fn length(value: &String) -> usize { value.len() }
+fn main() { let name = String::from("Rust"); println!("{}", length(&name)); }
+```',
+    x.follow_up_questions='1. Which part of references, slices and lifetimes is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='references-slices-and-lifetimes' AND x.slug='references-slices-and-lifetimes-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust reference', x.content_markdown='# Structs, enums and pattern matching — Rust reference
 
@@ -10626,7 +10673,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust tutorial', x.content_markdown='# Practical lab — Structs, enums and pattern matching (Rust)
 
@@ -10689,18 +10736,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust interview', x.content_markdown='# Structs, enums and pattern matching — Rust interview guide
-
-## Core question
-How does structs, enums and pattern matching work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Structs, enums and pattern matching is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Structs, enums and pattern matching is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structs, enums and pattern matching — Rust interview', x.question_text='How does structs, enums and pattern matching work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Structs, enums and pattern matching is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Structs, enums and pattern matching is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10735,8 +10775,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+enum State { Ready, Failed(String) }
+fn main() { let state = State::Ready; match state { State::Ready => println!("ready"), State::Failed(reason) => println!("{reason}") } }
+```',
+    x.follow_up_questions='1. Which part of structs, enums and pattern matching is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='structs-enums-and-pattern-matching' AND x.slug='structs-enums-and-pattern-matching-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust reference', x.content_markdown='# Traits, generics and trait bounds — Rust reference
 
@@ -10791,7 +10838,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust tutorial', x.content_markdown='# Practical lab — Traits, generics and trait bounds (Rust)
 
@@ -10856,18 +10903,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust interview', x.content_markdown='# Traits, generics and trait bounds — Rust interview guide
-
-## Core question
-How does traits, generics and trait bounds work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Traits, generics and trait bounds is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Traits, generics and trait bounds is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Traits, generics and trait bounds — Rust interview', x.question_text='How does traits, generics and trait bounds work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Traits, generics and trait bounds is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Traits, generics and trait bounds is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -10904,8 +10944,17 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+trait Area { fn area(&self) -> u32; }
+struct Square(u32);
+impl Area for Square { fn area(&self) -> u32 { self.0 * self.0 } }
+fn main() { println!("{}", Square(3).area()); }
+```',
+    x.follow_up_questions='1. Which part of traits, generics and trait bounds is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='traits-generics-and-trait-bounds' AND x.slug='traits-generics-and-trait-bounds-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust reference', x.content_markdown='# Error handling: Result, Option and ? — Rust reference
 
@@ -10958,7 +11007,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust tutorial', x.content_markdown='# Practical lab — Error handling: Result, Option and ? (Rust)
 
@@ -11021,18 +11070,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust interview', x.content_markdown='# Error handling: Result, Option and ? — Rust interview guide
-
-## Core question
-How does error handling: result, option and ? work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Error handling: Result, Option and ? is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Error handling: Result, Option and ? is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling: Result, Option and ? — Rust interview', x.question_text='How does error handling: result, option and ? work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Error handling: Result, Option and ? is best understood through its explicit contract: Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Error handling: Result, Option and ? is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Model failure as part of the API contract. Decide which errors are recoverable, which must propagate, and which resources must be released on every path. Then trace a normal execution path and a failure path. Partial success, nested causes, cleanup during failure, retry safety and accidental swallowing of errors. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11067,8 +11109,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+fn parse(value: &str) -> Result<i32, std::num::ParseIntError> { value.parse() }
+fn main() { println!("{:?}", parse("42")); }
+```',
+    x.follow_up_questions='1. Which part of error handling: result, option and ? is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='error-handling-result-option-and' AND x.slug='error-handling-result-option-and-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust reference', x.content_markdown='# Collections, iterators and closures — Rust reference
 
@@ -11120,7 +11169,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust tutorial', x.content_markdown='# Practical lab — Collections, iterators and closures (Rust)
 
@@ -11182,18 +11231,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust interview', x.content_markdown='# Collections, iterators and closures — Rust interview guide
-
-## Core question
-How does collections, iterators and closures work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Collections, iterators and closures is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Collections, iterators and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Collections, iterators and closures — Rust interview', x.question_text='How does collections, iterators and closures work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Collections, iterators and closures is best understood through its explicit contract: Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Collections, iterators and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Choose a data structure by its invariants, ordering, mutation model and complexity. State whether operations are eager or lazy and whether iteration invalidates references or iterators. Then trace a normal execution path and a failure path. Empty collections, duplicate keys, mutation during iteration, ordering assumptions, large inputs and iterator invalidation. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11227,8 +11269,14 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+fn main() { let values = vec![1,2,3,4]; let result: Vec<_> = values.into_iter().filter(|n| n % 2 == 0).map(|n| n * 2).collect(); println!("{:?}", result); }
+```',
+    x.follow_up_questions='1. Which part of collections, iterators and closures is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='collections-iterators-and-closures' AND x.slug='collections-iterators-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust reference', x.content_markdown='# Modules, crates and visibility — Rust reference
 
@@ -11281,7 +11329,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust tutorial', x.content_markdown='# Practical lab — Modules, crates and visibility (Rust)
 
@@ -11344,18 +11392,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust interview', x.content_markdown='# Modules, crates and visibility — Rust interview guide
-
-## Core question
-How does modules, crates and visibility work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Modules, crates and visibility is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Modules, crates and visibility is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, crates and visibility — Rust interview', x.question_text='How does modules, crates and visibility work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Modules, crates and visibility is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Modules, crates and visibility is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11390,8 +11431,15 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+mod domain { pub struct User { pub id: u64 } }
+fn main() { let user = domain::User { id: 7 }; println!("{}", user.id); }
+```',
+    x.follow_up_questions='1. Which part of modules, crates and visibility is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='modules-crates-and-visibility' AND x.slug='modules-crates-and-visibility-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust reference', x.content_markdown='# Concurrency, Send and Sync — Rust reference
 
@@ -11445,7 +11493,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust tutorial', x.content_markdown='# Practical lab — Concurrency, Send and Sync (Rust)
 
@@ -11509,18 +11557,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust interview', x.content_markdown='# Concurrency, Send and Sync — Rust interview guide
-
-## Core question
-How does concurrency, send and sync work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Concurrency, Send and Sync is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Concurrency, Send and Sync is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency, Send and Sync — Rust interview', x.question_text='How does concurrency, send and sync work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Concurrency, Send and Sync is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Concurrency, Send and Sync is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11556,8 +11597,16 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
+fn main() { let n = Arc::new(Mutex::new(0)); let c = Arc::clone(&n); let t = thread::spawn(move || *c.lock().unwrap() += 1); t.join().unwrap(); println!("{}", *n.lock().unwrap()); }
+```',
+    x.follow_up_questions='1. Which part of concurrency, send and sync is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='concurrency-send-and-sync' AND x.slug='concurrency-send-and-sync-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust reference', x.content_markdown='# Unsafe Rust and FFI boundaries — Rust reference
 
@@ -11612,7 +11661,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust tutorial', x.content_markdown='# Practical lab — Unsafe Rust and FFI boundaries (Rust)
 
@@ -11677,18 +11726,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust interview', x.content_markdown='# Unsafe Rust and FFI boundaries — Rust interview guide
-
-## Core question
-How does unsafe rust and ffi boundaries work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Unsafe Rust and FFI boundaries is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Unsafe Rust and FFI boundaries is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Unsafe Rust and FFI boundaries — Rust interview', x.question_text='How does unsafe rust and ffi boundaries work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Unsafe Rust and FFI boundaries is best understood through its explicit contract: Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Unsafe Rust and FFI boundaries is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define the language-level contract, identify the runtime/toolchain responsibilities, and trace a small example through its observable behavior. Then trace a normal execution path and a failure path. Boundary values, invalid input, resource limits, target/runtime differences and changes between language editions. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11725,8 +11767,17 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+trait Area { fn area(&self) -> u32; }
+struct Square(u32);
+impl Area for Square { fn area(&self) -> u32 { self.0 * self.0 } }
+fn main() { println!("{}", Square(3).area()); }
+```',
+    x.follow_up_questions='1. Which part of unsafe rust and ffi boundaries is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='unsafe-rust-and-ffi-boundaries' AND x.slug='unsafe-rust-and-ffi-boundaries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust reference', x.content_markdown='# Macros, async Rust and performance — Rust reference
 
@@ -11780,7 +11831,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust tutorial', x.content_markdown='# Practical lab — Macros, async Rust and performance (Rust)
 
@@ -11844,18 +11895,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust interview', x.content_markdown='# Macros, async Rust and performance — Rust interview guide
-
-## Core question
-How does macros, async rust and performance work in Rust, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Macros, async Rust and performance is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Macros, async Rust and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Macros, async Rust and performance — Rust interview', x.question_text='How does macros, async rust and performance work in Rust, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Macros, async Rust and performance is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Rust 2024 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Macros, async Rust and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```rust
@@ -11891,8 +11935,16 @@ Primary source portal: https://doc.rust-lang.org/stable/reference/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
+fn main() { let n = Arc::new(Mutex::new(0)); let c = Arc::clone(&n); let t = thread::spawn(move || *c.lock().unwrap() += 1); t.join().unwrap(); println!("{}", *n.lock().unwrap()); }
+```',
+    x.follow_up_questions='1. Which part of macros, async rust and performance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='rust' AND t.slug='macros-async-rust-and-performance' AND x.slug='macros-async-rust-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift reference', x.content_markdown='# Toolchain, packages and program structure — Swift reference
 
@@ -11946,7 +11998,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift tutorial', x.content_markdown='# Practical lab — Toolchain, packages and program structure (Swift)
 
@@ -12010,18 +12062,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift interview', x.content_markdown='# Toolchain, packages and program structure — Swift interview guide
-
-## Core question
-How does toolchain, packages and program structure work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Toolchain, packages and program structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Toolchain, packages and program structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Toolchain, packages and program structure — Swift interview', x.question_text='How does toolchain, packages and program structure work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Toolchain, packages and program structure is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Toolchain, packages and program structure is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12057,8 +12102,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+struct Point { let x: Int; let y: Int }
+enum Direction { case north, south }
+print(Point(x: 2, y: 3).x)
+```',
+    x.follow_up_questions='1. Which part of toolchain, packages and program structure is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='toolchain-packages-and-program-structure' AND x.slug='toolchain-packages-and-program-structure-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift reference', x.content_markdown='# Constants, variables and basic types — Swift reference
 
@@ -12111,7 +12164,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift tutorial', x.content_markdown='# Practical lab — Constants, variables and basic types (Swift)
 
@@ -12174,18 +12227,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift interview', x.content_markdown='# Constants, variables and basic types — Swift interview guide
-
-## Core question
-How does constants, variables and basic types work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Constants, variables and basic types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Constants, variables and basic types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Constants, variables and basic types — Swift interview', x.question_text='How does constants, variables and basic types work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Constants, variables and basic types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Constants, variables and basic types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12220,8 +12266,15 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+let language = "Swift"
+print(language)
+```',
+    x.follow_up_questions='1. Which part of constants, variables and basic types is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='constants-variables-and-basic-types' AND x.slug='constants-variables-and-basic-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift reference', x.content_markdown='# Control flow, functions and closures — Swift reference
 
@@ -12275,7 +12328,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift tutorial', x.content_markdown='# Practical lab — Control flow, functions and closures (Swift)
 
@@ -12339,18 +12392,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift interview', x.content_markdown='# Control flow, functions and closures — Swift interview guide
-
-## Core question
-How does control flow, functions and closures work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Control flow, functions and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Control flow, functions and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Control flow, functions and closures — Swift interview', x.question_text='How does control flow, functions and closures work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Control flow, functions and closures is best understood through its explicit contract: Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Control flow, functions and closures is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat a function as a contract over inputs, outputs, side effects and failure. Trace evaluation order, scope, capture and return behavior rather than relying on syntax resemblance. Then trace a normal execution path and a failure path. Empty or boundary inputs, side-effect ordering, captured mutable state, recursion depth and invalid arguments. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12386,8 +12432,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+let values = [1,2,3]
+let doubled = values.map { $0 * 2 }
+print(doubled)
+```',
+    x.follow_up_questions='1. Which part of control flow, functions and closures is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='control-flow-functions-and-closures' AND x.slug='control-flow-functions-and-closures-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift reference', x.content_markdown='# Optionals and safe unwrapping — Swift reference
 
@@ -12440,7 +12494,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift tutorial', x.content_markdown='# Practical lab — Optionals and safe unwrapping (Swift)
 
@@ -12503,18 +12557,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift interview', x.content_markdown='# Optionals and safe unwrapping — Swift interview guide
-
-## Core question
-How does optionals and safe unwrapping work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Optionals and safe unwrapping is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Optionals and safe unwrapping is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Optionals and safe unwrapping — Swift interview', x.question_text='How does optionals and safe unwrapping work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Optionals and safe unwrapping is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Optionals and safe unwrapping is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12549,8 +12596,15 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+func display(_ value: String?) -> String { guard let value else { return "(missing)" }; return value }
+print(display(nil))
+```',
+    x.follow_up_questions='1. Which part of optionals and safe unwrapping is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='optionals-and-safe-unwrapping' AND x.slug='optionals-and-safe-unwrapping-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift reference', x.content_markdown='# Structures, classes and enumerations — Swift reference
 
@@ -12604,7 +12658,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift tutorial', x.content_markdown='# Practical lab — Structures, classes and enumerations (Swift)
 
@@ -12668,18 +12722,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift interview', x.content_markdown='# Structures, classes and enumerations — Swift interview guide
-
-## Core question
-How does structures, classes and enumerations work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Structures, classes and enumerations is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Structures, classes and enumerations is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Structures, classes and enumerations — Swift interview', x.question_text='How does structures, classes and enumerations work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Structures, classes and enumerations is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Structures, classes and enumerations is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12715,8 +12762,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+struct Point { let x: Int; let y: Int }
+enum Direction { case north, south }
+print(Point(x: 2, y: 3).x)
+```',
+    x.follow_up_questions='1. Which part of structures, classes and enumerations is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='structures-classes-and-enumerations' AND x.slug='structures-classes-and-enumerations-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift reference', x.content_markdown='# Properties, methods and access control — Swift reference
 
@@ -12769,7 +12824,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift tutorial', x.content_markdown='# Practical lab — Properties, methods and access control (Swift)
 
@@ -12832,18 +12887,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift interview', x.content_markdown='# Properties, methods and access control — Swift interview guide
-
-## Core question
-How does properties, methods and access control work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Properties, methods and access control is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Properties, methods and access control is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Properties, methods and access control — Swift interview', x.question_text='How does properties, methods and access control work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Properties, methods and access control is best understood through its explicit contract: Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Properties, methods and access control is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Define object invariants and make invalid states difficult to represent. Distinguish identity from value semantics, initialization from mutation, and public API from implementation detail. Then trace a normal execution path and a failure path. Partially initialized objects, invalid state transitions, aliasing, subclass invariants and accidental API exposure. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -12878,8 +12926,15 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+struct Account { private(set) var balance = 0; mutating func deposit(_ amount: Int) { balance += amount } }
+var account = Account(); account.deposit(10); print(account.balance)
+```',
+    x.follow_up_questions='1. Which part of properties, methods and access control is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='properties-methods-and-access-control' AND x.slug='properties-methods-and-access-control-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift reference', x.content_markdown='# Protocols, extensions and protocol-oriented design — Swift reference
 
@@ -12933,7 +12988,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift tutorial', x.content_markdown='# Practical lab — Protocols, extensions and protocol-oriented design (Swift)
 
@@ -12997,18 +13052,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift interview', x.content_markdown='# Protocols, extensions and protocol-oriented design — Swift interview guide
-
-## Core question
-How does protocols, extensions and protocol-oriented design work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Protocols, extensions and protocol-oriented design is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Protocols, extensions and protocol-oriented design is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Protocols, extensions and protocol-oriented design — Swift interview', x.question_text='How does protocols, extensions and protocol-oriented design work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Protocols, extensions and protocol-oriented design is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Protocols, extensions and protocol-oriented design is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -13044,8 +13092,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+protocol IdentifiableName { var name: String { get } }
+struct User: IdentifiableName { let name: String }
+print(User(name: "Ada").name)
+```',
+    x.follow_up_questions='1. Which part of protocols, extensions and protocol-oriented design is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='protocols-extensions-and-protocol-oriented-design' AND x.slug='protocols-extensions-and-protocol-oriented-design-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift reference', x.content_markdown='# Generics, associated types and opaque types — Swift reference
 
@@ -13098,7 +13154,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift tutorial', x.content_markdown='# Practical lab — Generics, associated types and opaque types (Swift)
 
@@ -13161,18 +13217,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift interview', x.content_markdown='# Generics, associated types and opaque types — Swift interview guide
-
-## Core question
-How does generics, associated types and opaque types work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Generics, associated types and opaque types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Generics, associated types and opaque types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Generics, associated types and opaque types — Swift interview', x.question_text='How does generics, associated types and opaque types work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Generics, associated types and opaque types is best understood through its explicit contract: Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Generics, associated types and opaque types is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Treat the type system as a set of compile-time contracts. Identify what is statically known, what requires runtime validation, and where conversion or type erasure changes guarantees. Then trace a normal execution path and a failure path. Invalid external data, implicit conversions, null/absence, generic constraints, variance or erased runtime information. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -13207,8 +13256,15 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+func first<T>(_ values: [T]) -> T? { values.first }
+print(first([1,2,3]) as Any)
+```',
+    x.follow_up_questions='1. Which part of generics, associated types and opaque types is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='generics-associated-types-and-opaque-types' AND x.slug='generics-associated-types-and-opaque-types-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift reference', x.content_markdown='# Error handling and memory management — Swift reference
 
@@ -13262,7 +13318,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift tutorial', x.content_markdown='# Practical lab — Error handling and memory management (Swift)
 
@@ -13326,18 +13382,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift interview', x.content_markdown='# Error handling and memory management — Swift interview guide
-
-## Core question
-How does error handling and memory management work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Error handling and memory management is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Error handling and memory management is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Error handling and memory management — Swift interview', x.question_text='How does error handling and memory management work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Error handling and memory management is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Error handling and memory management is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -13373,8 +13422,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+enum LookupError: Error { case missing }
+func lookup(_ found: Bool) throws -> Int { guard found else { throw LookupError.missing }; return 7 }
+do { print(try lookup(true)) } catch { print(error) }
+```',
+    x.follow_up_questions='1. Which part of error handling and memory management is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='error-handling-and-memory-management' AND x.slug='error-handling-and-memory-management-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift reference', x.content_markdown='# Concurrency: tasks, actors and isolation — Swift reference
 
@@ -13428,7 +13485,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift tutorial', x.content_markdown='# Practical lab — Concurrency: tasks, actors and isolation (Swift)
 
@@ -13492,18 +13549,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift interview', x.content_markdown='# Concurrency: tasks, actors and isolation — Swift interview guide
-
-## Core question
-How does concurrency: tasks, actors and isolation work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Concurrency: tasks, actors and isolation is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Concurrency: tasks, actors and isolation is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Concurrency: tasks, actors and isolation — Swift interview', x.question_text='How does concurrency: tasks, actors and isolation work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Concurrency: tasks, actors and isolation is best understood through its explicit contract: Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Concurrency: tasks, actors and isolation is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Make concurrency boundaries explicit: identify shared state, task ownership, cancellation, ordering and error propagation. Never infer thread safety merely from an async syntax marker. Then trace a normal execution path and a failure path. Races, deadlocks, cancellation arriving during work, unobserved failures, executor/thread assumptions and resource exhaustion. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -13539,8 +13589,16 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+actor Counter { var value = 0; func increment() { value += 1 } }
+func run() async { let counter = Counter(); await counter.increment() }
+Task { await run() }
+```',
+    x.follow_up_questions='1. Which part of concurrency: tasks, actors and isolation is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='concurrency-tasks-actors-and-isolation' AND x.slug='concurrency-tasks-actors-and-isolation-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift reference', x.content_markdown='# Ownership features and performance — Swift reference
 
@@ -13594,7 +13652,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift tutorial', x.content_markdown='# Practical lab — Ownership features and performance (Swift)
 
@@ -13658,9 +13716,16 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift interview', x.content_markdown='# Ownership features and performance — Swift interview guide
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Ownership features and performance — Swift interview', x.question_text='How does ownership features and performance work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Ownership features and performance is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Ownership features and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+
+## Code to reason about
+```swift
+struct Buffer { var bytes: [UInt8] }
+func checksum(_ buffer: borrowing Buffer) -> Int { buffer.bytes.reduce(0) { $0 + Int(# Ownership features and performance — Swift interview guide
 
 ## Core question
 How does ownership features and performance work in Swift, and what guarantees or trade-offs should an engineer account for?
@@ -13706,7 +13771,93 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+) } }
+print(checksum(Buffer(bytes: [1,2,3])))
+```
+
+Discuss what the snippet demonstrates and, more importantly, what it does not prove about the full topic.
+
+## Follow-up questions
+1. Which part of ownership features and performance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?
+
+## Practical scenario
+A production component relies on ownership features and performance. A defect appears only at a boundary or under a different runtime/target. Explain how you would reproduce it, inspect the language contract, isolate the failing assumption and add a regression test. Include observability and rollback considerations where relevant.
+
+## Evaluation rubric
+A strong answer: (1) accurately states the language/API contract; (2) distinguishes language rules from compiler, runtime, library and platform behavior; (3) explains a concrete edge case; (4) proposes deterministic tests; (5) considers resource, security and maintainability impact; and (6) avoids claiming that one local run proves correctness. Award no credit for unsupported claims about behavior outside the stated version/target.
+
+
+## Source sections pending
+The official documentation portal is identified, but the exact topic-specific subsection and normative edition have not yet been verified. Exact section mapping remains pending. Do not treat this landing page as an exact citation.
+
+---
+Status: DRAFT
+Language: Swift
+Version baseline: Swift 6 language baseline; pin compiler, language mode, platform and package dependencies
+Toolchain policy: swift --version, swift build and swift test on declared target
+Primary source portal: https://www.swift.org/documentation/tspl/
+Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
+Code verification: PENDING_TRUSTED_RUNNER
+Editorial review: PENDING_INDEPENDENT_REVIEW
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+struct Buffer { var bytes: [UInt8] }
+func checksum(_ buffer: borrowing Buffer) -> Int { buffer.bytes.reduce(0) { $0 + Int(# Ownership features and performance — Swift interview guide
+
+## Core question
+How does ownership features and performance work in Swift, and what guarantees or trade-offs should an engineer account for?
+
+## Short answer
+Ownership features and performance is best understood through its explicit contract: Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
+
+## Detailed answer
+Ownership features and performance is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Track who may access a value, for how long, and who is responsible for releasing or mutating it. Draw the ownership/alias graph before changing code. Then trace a normal execution path and a failure path. Use-after-lifetime, aliasing, mutation conflicts, dangling references, premature release and accidental copies. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+
+## Code to reason about
+```swift
+struct Buffer { var bytes: [UInt8] }
+func checksum(_ buffer: borrowing Buffer) -> Int { buffer.bytes.reduce(0) { $0 + Int($1) } }
+print(checksum(Buffer(bytes: [1,2,3])))
+```
+
+Discuss what the snippet demonstrates and, more importantly, what it does not prove about the full topic.
+
+## Follow-up questions
+1. Which part of ownership features and performance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?
+
+## Practical scenario
+A production component relies on ownership features and performance. A defect appears only at a boundary or under a different runtime/target. Explain how you would reproduce it, inspect the language contract, isolate the failing assumption and add a regression test. Include observability and rollback considerations where relevant.
+
+## Evaluation rubric
+A strong answer: (1) accurately states the language/API contract; (2) distinguishes language rules from compiler, runtime, library and platform behavior; (3) explains a concrete edge case; (4) proposes deterministic tests; (5) considers resource, security and maintainability impact; and (6) avoids claiming that one local run proves correctness. Award no credit for unsupported claims about behavior outside the stated version/target.
+
+
+## Source sections pending
+The official documentation portal is identified, but the exact topic-specific subsection and normative edition have not yet been verified. Exact section mapping remains pending. Do not treat this landing page as an exact citation.
+
+---
+Status: DRAFT
+Language: Swift
+Version baseline: Swift 6 language baseline; pin compiler, language mode, platform and package dependencies
+Toolchain policy: swift --version, swift build and swift test on declared target
+Primary source portal: https://www.swift.org/documentation/tspl/
+Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
+Code verification: PENDING_TRUSTED_RUNNER
+Editorial review: PENDING_INDEPENDENT_REVIEW
+Publication: NOT_PUBLISHED
+) } }
+print(checksum(Buffer(bytes: [1,2,3])))
+```',
+    x.follow_up_questions='1. Which part of ownership features and performance is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='ownership-features-and-performance' AND x.slug='ownership-features-and-performance-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE language_reference_articles x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift reference', x.content_markdown='# Modules, Swift Package Manager and interoperability — Swift reference
 
@@ -13760,7 +13911,7 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE tutorials x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift tutorial', x.content_markdown='# Practical lab — Modules, Swift Package Manager and interoperability (Swift)
 
@@ -13824,18 +13975,11 @@ Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
+', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
-UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift interview', x.content_markdown='# Modules, Swift Package Manager and interoperability — Swift interview guide
-
-## Core question
-How does modules, swift package manager and interoperability work in Swift, and what guarantees or trade-offs should an engineer account for?
-
-## Short answer
-Modules, Swift Package Manager and interoperability is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.
-
-## Detailed answer
-Modules, Swift Package Manager and interoperability is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
+UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id SET x.title='Modules, Swift Package Manager and interoperability — Swift interview', x.question_text='How does modules, swift package manager and interoperability work in Swift, and what guarantees or trade-offs should an engineer account for?',
+    x.short_answer='Modules, Swift Package Manager and interoperability is best understood through its explicit contract: Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. The selected Swift 6 baseline and target toolchain must be stated before relying on implementation-specific behavior.',
+    x.detailed_answer='Modules, Swift Package Manager and interoperability is not just syntax. Start by identifying the language rule and the API or runtime boundary involved. Separate source organization, dependency resolution, compilation, linking/loading and runtime startup. Reproducibility depends on pinned toolchains and dependency graphs. Then trace a normal execution path and a failure path. Missing or conflicting dependencies, target mismatch, stale artifacts, module visibility and environment-specific behavior. A reliable implementation records the exact compiler/runtime, target, dependency versions and test inputs. Do not infer a language guarantee from one implementation or one successful run.
 
 ## Code to reason about
 ```swift
@@ -13871,5 +14015,13 @@ Primary source portal: https://www.swift.org/documentation/tspl/
 Exact topic section: PENDING_EDITORIAL_SOURCE_VERIFICATION
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
-Publication: NOT_PUBLISHED
-', x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
+Publication: NOT_PUBLISHED',
+    x.code_example='```swift
+import Foundation
+let url = URL(string: "https://example.com")!
+print(url.host ?? "missing")
+```',
+    x.follow_up_questions='1. Which part of modules, swift package manager and interoperability is guaranteed by the language specification, and which part belongs to the runtime or toolchain?
+2. What is the most important boundary or invalid-input case?
+3. How would you test failure behavior deterministically?
+4. What changes if the target platform or language edition changes?', x.status='DRAFT', x.review_status='DRAFT' WHERE l.slug='swift' AND t.slug='modules-swift-package-manager-and-interoperability' AND x.slug='modules-swift-package-manager-and-interoperability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';

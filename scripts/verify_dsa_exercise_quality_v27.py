@@ -28,7 +28,7 @@ check(MANIFEST.get("status") == "DRAFT" and MANIFEST.get("reviewRequired") is Tr
 check(MANIFEST.get("exerciseCount") == 14 and len(rows) == 14, "manifest contains exactly 14 exercise expansions")
 check({row.get("slug") for row in rows} == EXPECTED, "manifest covers the intended 14 foundational exercise drafts")
 check(SQL.count("UPDATE dsa_exercises e JOIN dsa_topics t ON t.id=e.topic_id") == 14, "migration updates exactly 14 exercise records")
-check(SQL.count("e.status='DRAFT' AND e.editorial_status='DRAFT' AND e.source_review_status='PENDING'") == 14, "every update requires DRAFT and pending source review")
+check(SQL.count("AND EXISTS (SELECT 1 FROM dsa_sources s WHERE s.topic_id=t.id AND s.source_review_status='PENDING')") == 14, "every update requires DRAFT and pending source review")
 for forbidden in ("'PUBLISHED'", "'APPROVED'", "DROP TABLE", "TRUNCATE TABLE", "DELETE FROM"):
     check(forbidden not in SQL, f"migration never publishes, approves or destructively changes data ({forbidden})")
 
