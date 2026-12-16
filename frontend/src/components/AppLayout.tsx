@@ -20,7 +20,7 @@ const nav = [
   ]},
   { label: 'Practice', items: [
     { to: '/practice', label: 'Quiz & interview drills', icon: BrainCircuit },
-    { to: '/typing-library', label: 'Typing library', icon: Keyboard },
+    { to: '/typing-library', label: 'Typing practice', icon: Keyboard },
     { to: '/playground', label: 'Code playground', icon: Code2 },
     { to: '/revision', label: 'Revision queue', icon: Target },
     { to: '/bookmarks', label: 'Saved questions', icon: Bookmark },
@@ -50,7 +50,7 @@ export default function AppLayout() {
 
   const titles: Record<string, string> = {
     '/': 'Overview', '/library': 'Knowledge library', '/questions': 'Question bank',
-    '/practice': 'Practice studio', '/typing-library': 'Typing library', '/playground': 'Code playground', '/revision': 'Revision queue', '/bookmarks': 'Saved questions',
+    '/practice': 'Practice studio', '/typing-practice': 'Typing Practice', '/playground': 'Code playground', '/revision': 'Revision queue', '/bookmarks': 'Saved questions',
     '/analytics': 'Performance analytics', '/study-plan': 'Study plan & streaks', '/recommendations': 'Recommended next', '/projects': 'Project workspace', '/interview-journal': 'Interview journal', '/interview-readiness': 'Interview readiness', '/dsa': 'Data structures & algorithms', '/admin': 'Content administration', '/admin/content': 'Learning content studio', '/languages': 'Programming languages', '/reference': 'Language reference', '/tutorials': 'Practical tutorials', '/interviews': 'Interview preparation',
   }
   const title = location.pathname === '/search' ? 'Search Codivara' : location.pathname.startsWith('/questions/') ? 'Question details' : location.pathname.startsWith('/dsa/') ? 'DSA topic' : location.pathname.startsWith('/languages/') ? 'Language curriculum' : location.pathname.startsWith('/reference/') ? 'Reference article' : location.pathname.startsWith('/tutorials/') ? 'Tutorial' : location.pathname.startsWith('/interviews/') ? 'Interview question' : titles[location.pathname] || 'Codivara'
