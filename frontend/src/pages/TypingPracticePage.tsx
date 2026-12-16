@@ -105,7 +105,7 @@ export default function TypingPracticePage() {
   function closePractice() { restart(); setPanelOpen(true); setTestStarted(false) }
   function beginTest() {
     const source = randomPassage()
-    const selected = textLength === 'Short Text' ? source.slice(0, 150).replace(/\\s+\\S*$/, '') : textLength === 'Long Text' ? source + ' ' + randomPassage() : source
+    const selected = textLength === 'Short Text' ? source.slice(0, 150).replace(/\s+\S*$/, '') : textLength === 'Long Text' ? source + ' ' + randomPassage() : source
     setDuration(testLength)
     setPassage(selected)
     setTyped(''); setElapsed(0); setStarted(false); setFinished(false); setFinalResult(null)
