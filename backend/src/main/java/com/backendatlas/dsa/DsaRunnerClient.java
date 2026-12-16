@@ -1,6 +1,7 @@
 package com.backendatlas.dsa;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
@@ -32,6 +33,7 @@ public class DsaRunnerClient {
     private volatile long lastReadinessCheckNanos = Long.MIN_VALUE;
     private volatile boolean lastReadinessResult;
 
+    @Autowired
     public DsaRunnerClient(DsaJudgeProperties properties, ObjectMapper mapper) {
         this(properties, mapper, null);
     }
