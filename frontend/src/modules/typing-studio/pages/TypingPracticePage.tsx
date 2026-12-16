@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { allowsTypingPaste, applyTypingModeInput, calculateTypingWpm, evaluateTypingLine } from '../lib/typingPractice'
+import { allowsTypingPaste, applyTypingModeInput, calculateTypingWpm, evaluateTypingLine } from '../utils/typingPractice'
 import type { CSSProperties } from 'react'
 import { ArrowRight, BookOpen, Check, Clock3, Keyboard, Palette, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
-import './TypingPracticePage.css'
+import '../styles/TypingPracticePage.css'
 
 type Mode = 'Normal' | 'Pro' | 'Phone'
 type Theme = { id: string; name: string; bg: string; panel: string; panelAlt: string; accent: string; accentSoft: string; text: string; muted: string; correct: string; error: string; border: string; header: string; input: string }
