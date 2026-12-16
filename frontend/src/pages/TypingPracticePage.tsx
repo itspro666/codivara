@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { ArrowRight, Check, Clock3, Keyboard, Palette, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Clock3, Keyboard, Palette, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
 import './TypingPracticePage.css'
 
 type Mode = 'Normal' | 'Pro' | 'Phone'
@@ -37,6 +37,9 @@ export default function TypingPracticePage() {
     return found >= 0 ? found : 0
   })
   const [mode, setMode] = useState<Mode>('Normal')
+  const [testStarted, setTestStarted] = useState(false)
+  const [testLength, setTestLength] = useState(60)
+  const [textLength, setTextLength] = useState('Medium Text')
   const [duration, setDuration] = useState(60)
   const [passage, setPassage] = useState(randomPassage)
   const [typed, setTyped] = useState('')
@@ -99,7 +102,16 @@ export default function TypingPracticePage() {
     if (nextPassage) setPassage(randomPassage())
     window.setTimeout(() => inputRef.current?.focus(), 30)
   }
-  function closePractice() { restart(); setPanelOpen(false) }
+  function closePractice() { restart(); setPanelOpen(true); setTestStarted(false) }
+  function beginTest() {
+    const source = randomPassage()
+    const selected = textLength === 'Short Text' ? source.slice(0, 150).replace(/\\s+\\S*$/, '') : textLength === 'Long Text' ? source + ' ' + randomPassage() : source
+    setDuration(testLength)
+    setPassage(selected)
+    setTyped(''); setElapsed(0); setStarted(false); setFinished(false); setFinalResult(null)
+    setPanelOpen(true); setTestStarted(true)
+    window.setTimeout(() => inputRef.current?.focus(), 80)
+  }
 
   const style = {
     '--tp-bg': theme.bg, '--tp-panel': theme.panel, '--tp-panel-alt': theme.panelAlt, '--tp-accent': theme.accent,
@@ -108,12 +120,35 @@ export default function TypingPracticePage() {
   } as CSSProperties
 
   return (
-    <div className="typing-practice-page" style={style}>
-      <div className="typing-practice-topline">
+    <div className="typing-app-shell">
+      <aside className="typing-side-nav">
+        <div className="typing-side-brand"><span><Keyboard size={22}/></span><b>Typing<span>Studio</span></b></div>
+        <div className="typing-side-caption">YOUR PRACTICE SPACE</div>
+        <button className="typing-side-link active"><Keyboard size={17}/> Typing Test</button>
+        <button className="typing-side-link" onClick={() => { setTestStarted(true); setPanelOpen(true); restart() }}><Zap size={17}/> Typing Practice</button>
+        <div className="typing-side-caption secondary">LEARN & IMPROVE</div>
+        <button className="typing-side-link soon" disabled><BookOpen size={17}/> Typing Lessons <small>SOON</small></button>
+        <button className="typing-side-link soon" disabled><Keyboard size={17}/> Tricky Keys <small>SOON</small></button>
+        <button className="typing-side-link soon" disabled><Check size={17}/> Typing Benchmark <small>SOON</small></button>
+        <button className="typing-side-link soon" disabled><Sparkles size={17}/> Typing Certification <small>SOON</small></button>
+        <button className="typing-side-link soon" disabled><Zap size={17}/> Bigram Blitz <small>SOON</small></button>
+        <div className="typing-side-bottom"><span>CODIVARA TYPING</span><small>Practice a little. Improve a lot.</small></div>
+      </aside>
+      <div className="typing-practice-page" style={style}>
+      {testStarted && <div className="typing-practice-topline">
         <div className="typing-practice-brand"><span className="typing-brand-mark"><Keyboard size={18}/></span><span>CODIVARA <b>TYPE</b></span><small>FOCUS · FLOW · FLUENCY</small></div>
         <div className="typing-practice-actions"><button className="typing-theme-button" onClick={changeTheme} title="Switch to a different premium theme"><Palette size={15}/><span>Change theme</span><b>{theme.name}</b><Sparkles size={13}/></button></div>
-      </div>
-      <section className="typing-practice-stage">
+      </div>}
+      {!testStarted ? (
+        <section className="typing-home-stage">
+          <div className="typing-home-hero">
+            <div className="typing-home-copy"><div className="typing-home-kicker"><span/> CODIVARA TYPING STUDIO</div><h1>Check your typing skills<br/><em>one keystroke at a time.</em></h1><p>Build speed, accuracy and confidence with focused typing tests designed around your progress.</p><div className="typing-home-trust"><span><Check size={14}/> Live accuracy tracking</span><span><Clock3 size={14}/> Timed practice</span><span><Palette size={14}/> Premium themes</span></div></div>
+            <div className="typing-home-illustration" aria-hidden="true"><div className="typing-illustration-orbit"/><div className="typing-illustration-person person-left"><div className="person-head"/><div className="person-body"/><div className="person-laptop"><Keyboard size={38}/></div></div><div className="typing-illustration-person person-right"><div className="person-head"/><div className="person-body"/><div className="person-laptop"><Keyboard size={38}/></div></div><div className="typing-float-chip chip-one">TYPE</div><div className="typing-float-chip chip-two">FOCUS</div></div>
+          </div>
+          <div className="typing-home-config"><div className="typing-config-heading"><span>SELECT YOUR TEST</span><h2>Ready to find your rhythm?</h2><p>Choose a time and passage length to begin.</p></div><div className="typing-config-controls"><label><span>TEST DURATION</span><select value={testLength} onChange={event => setTestLength(Number(event.target.value))}><option value={30}>30 Second Test</option><option value={60}>1 Minute Test</option><option value={120}>2 Minute Test</option><option value={300}>5 Minute Test</option><option value={600}>10 Minute Test</option></select></label><label><span>PASSAGE LENGTH</span><select value={textLength} onChange={event => setTextLength(event.target.value)}><option>Short Text</option><option>Medium Text</option><option>Long Text</option></select></label></div><button className="typing-start-button" onClick={beginTest}>START TEST <ArrowRight size={17}/></button><div className="typing-home-theme"><span>Make it yours</span><button onClick={changeTheme}><Palette size={15}/> Change theme <b>{theme.name}</b><Sparkles size={13}/></button><small>{THEMES.length} curated premium palettes · a new colour every click</small></div></div>
+          <div className="typing-home-features"><div><Keyboard size={19}/><b>Real-time feedback</b><span>See every correct and missed character.</span></div><div><Zap size={19}/><b>Three typing modes</b><span>Normal, Pro and Phone layouts.</span></div><div><Check size={19}/><b>Personal progress</b><span>Keep your recent results on this device.</span></div></div>
+        </section>
+      ) : <section className="typing-practice-stage">
         <div className="typing-stage-heading"><div className="typing-stage-kicker"><span/> CODIVARA TYPING STUDIO</div><h2>Typing Practice</h2><p>Find your rhythm. Build your speed. Make every keystroke count.</p></div>
         {panelOpen ? <div className={`typing-test-window mode-${mode.toLowerCase()}`}>
           <div className="typing-test-controls">
@@ -147,9 +182,10 @@ export default function TypingPracticePage() {
           <div className="typing-duration-control"><span>TEST TIME</span><div>{[30, 60, 120, 300].map(value => <button key={value} className={duration === value ? 'active' : ''} disabled={started || finished} onClick={() => setDuration(value)}>{value < 60 ? `${value}s` : `${value / 60}m`}</button>)}</div></div>
         </div>
         <div className="typing-theme-caption"><span className="typing-theme-swatch" style={{ background: theme.accent }}/><span>Current palette: <b>{theme.name}</b></span><span>{themeIndex + 1} / {THEMES.length} premium themes</span><button onClick={changeTheme}>Surprise me <ArrowRight size={13}/></button></div>
-      </section>
-      <section className="typing-history-strip"><div><div className="typing-stage-kicker"><span/> YOUR PRACTICE</div><h3>Recent sessions</h3></div>{history.length ? <div className="typing-history-items">{history.slice(0, 4).map((item, index) => <div key={`${item.date}-${index}`}><b>{item.wpm} <small>WPM</small></b><span>{item.accuracy}% accuracy</span></div>)}</div> : <p>Your completed test results will appear here, saved on this device.</p>}</section>
-      <div className="typing-practice-footer"><span>Codivara Typing Studio</span><span>Practice a little. Improve a lot. <Sparkles size={13}/></span></div>
+      </section>}
+      {testStarted && <section className="typing-history-strip"><div><div className="typing-stage-kicker"><span/> YOUR PRACTICE</div><h3>Recent sessions</h3></div>{history.length ? <div className="typing-history-items">{history.slice(0, 4).map((item, index) => <div key={`${item.date}-${index}`}><b>{item.wpm} <small>WPM</small></b><span>{item.accuracy}% accuracy</span></div>)}</div> : <p>Your completed test results will appear here, saved on this device.</p>}</section>
+      {testStarted && <div className="typing-practice-footer"><span>Codivara Typing Studio</span><span>Practice a little. Improve a lot. <Sparkles size={13}/></span></div>}
+      </div>
     </div>
   )
 }
