@@ -3934,13 +3934,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Compilation model and translation units — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -3955,7 +3955,7 @@ int main(void) { printf("%d\\n", parse_status()); return 0; }', x.expected_outpu
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4011,13 +4011,13 @@ Design a small **Compilation model and translation units** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Compilation model and translation units — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 /* This function has internal linkage in this translation unit. */
 static int parse_status(void) { return 0; }
@@ -4031,7 +4031,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4053,7 +4053,7 @@ SET x.title='Compilation model and translation units — C interview', x.questio
 WHERE l.slug='c' AND t.slug='compilation-model-and-translation-units' AND x.slug='compilation-model-and-translation-units-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Compilation model and translation units', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='compilation-model-and-translation-units-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4100,13 +4100,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Types, declarations and conversions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4122,7 +4122,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4179,13 +4179,13 @@ Design a small **Types, declarations and conversions** scenario from a realistic
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Types, declarations and conversions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     int completed = 3, total = 4;
     double ratio = (double)completed / (double)total;
@@ -4200,7 +4200,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4222,7 +4222,7 @@ SET x.title='Types, declarations and conversions — C interview', x.question_te
 WHERE l.slug='c' AND t.slug='types-declarations-and-conversions' AND x.slug='types-declarations-and-conversions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Types, declarations and conversions', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='types-declarations-and-conversions-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4267,13 +4267,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Expressions, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4287,7 +4287,7 @@ if (quantity > 0) {
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4342,13 +4342,13 @@ Design a small **Expressions, operators and control flow** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Expressions, operators and control flow — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int quantity = 3;
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int quantity = 3;
 if (quantity > 0) {
     printf("quantity=%d\\n", quantity);
 }', x.expected_output=NULL,
@@ -4361,7 +4361,7 @@ Turn the observed rule into an assertion so a future refactor cannot silently ch
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4383,7 +4383,7 @@ SET x.title='Expressions, operators and control flow — C interview', x.questio
 WHERE l.slug='c' AND t.slug='expressions-operators-and-control-flow' AND x.slug='expressions-operators-and-control-flow-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Expressions, operators and control flow', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='expressions-operators-and-control-flow-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4429,13 +4429,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Functions, linkage and storage duration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4450,7 +4450,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4506,13 +4506,13 @@ Design a small **Functions, linkage and storage duration** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Functions, linkage and storage duration — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int subtotal(const int *values, size_t count) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int subtotal(const int *values, size_t count) {
     int sum = 0;
     for (size_t i = 0; i < count; ++i) sum += values[i];
     return sum;
@@ -4526,7 +4526,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4548,7 +4548,7 @@ SET x.title='Functions, linkage and storage duration — C interview', x.questio
 WHERE l.slug='c' AND t.slug='functions-linkage-and-storage-duration' AND x.slug='functions-linkage-and-storage-duration-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Functions, linkage and storage duration', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='functions-linkage-and-storage-duration-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4601,13 +4601,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Arrays, strings and pointer arithmetic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4629,7 +4629,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4692,13 +4692,13 @@ Design a small **Arrays, strings and pointer arithmetic** scenario from a realis
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Arrays, strings and pointer arithmetic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stddef.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stddef.h>
 #include <stdio.h>
 
 static size_t count_chars(const char *text) {
@@ -4719,7 +4719,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4741,7 +4741,7 @@ SET x.title='Arrays, strings and pointer arithmetic — C interview', x.question
 WHERE l.slug='c' AND t.slug='arrays-strings-and-pointer-arithmetic' AND x.slug='arrays-strings-and-pointer-arithmetic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Arrays, strings and pointer arithmetic', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='arrays-strings-and-pointer-arithmetic-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4785,13 +4785,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Structs, unions, enums and bit-fields — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.explanation='Structures, unions and enumerations model aggregate, overlapping and named integer-constant data; padding and bit-field layout can be implementation-defined. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Assuming a value type and a reference type have identical copy/identity behavior.
@@ -4804,7 +4804,7 @@ printf("%.2f\\n", order.total);', x.expected_output=NULL,
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4858,13 +4858,13 @@ Design a small **Structs, unions, enums and bit-fields** scenario from a realist
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Structs, unions, enums and bit-fields — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='struct Order { int item_count; double total; };
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='struct Order { int item_count; double total; };
 struct Order order = { .item_count = 2, .total = 25.0 };
 printf("%.2f\\n", order.total);', x.expected_output=NULL,
     x.walkthrough='Identify the type contract, instance state, construction path and dispatch rule involved in the topic.
@@ -4876,7 +4876,7 @@ Explain when composition, value types or an interface is preferable to adding an
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4898,7 +4898,7 @@ SET x.title='Structs, unions, enums and bit-fields — C interview', x.question_
 WHERE l.slug='c' AND t.slug='structs-unions-enums-and-bit-fields' AND x.slug='structs-unions-enums-and-bit-fields-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Structs, unions, enums and bit-fields', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='structs-unions-enums-and-bit-fields-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -4952,13 +4952,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Dynamic allocation and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -4981,7 +4981,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5045,13 +5045,13 @@ Design a small **Dynamic allocation and object lifetime** scenario from a realis
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Dynamic allocation and object lifetime — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdlib.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdlib.h>
 #include <stdio.h>
 int main(void) {
     size_t count = 3;
@@ -5073,7 +5073,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5095,7 +5095,7 @@ SET x.title='Dynamic allocation and object lifetime — C interview', x.question
 WHERE l.slug='c' AND t.slug='dynamic-allocation-and-object-lifetime' AND x.slug='dynamic-allocation-and-object-lifetime-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Dynamic allocation and object lifetime', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='dynamic-allocation-and-object-lifetime-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5141,13 +5141,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Preprocessor, headers and macros — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5162,7 +5162,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5218,13 +5218,13 @@ Design a small **Preprocessor, headers and macros** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Preprocessor, headers and macros — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='int main(void) {
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='int main(void) {
     const char *message = "Codivara";
     puts(message);
     return 0;
@@ -5238,7 +5238,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5260,7 +5260,7 @@ SET x.title='Preprocessor, headers and macros — C interview', x.question_text=
 WHERE l.slug='c' AND t.slug='preprocessor-headers-and-macros' AND x.slug='preprocessor-headers-and-macros-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Preprocessor, headers and macros', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='preprocessor-headers-and-macros-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5304,13 +5304,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: File I/O and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.explanation='Standard I/O uses streams and library functions; check return values and distinguish text from binary data where portability matters. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned GCC or Clang in an explicitly selected C language mode version.', x.common_mistakes='- Confusing a language module/namespace with a package manager or runtime loader.
@@ -5323,7 +5323,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5377,13 +5377,13 @@ Design a small **File I/O and standard library** scenario from a realistic appli
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: File I/O and standard library — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 #include "order.h"
 /* Declarations belong in headers; one definition belongs in a source file. */', x.expected_output=NULL,
     x.walkthrough='Separate source-level names, package/module identity and runtime loading or dependency resolution.
@@ -5395,7 +5395,7 @@ Pin dependency versions and keep import-time side effects out of reusable module
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5417,7 +5417,7 @@ SET x.title='File I/O and standard library — C interview', x.question_text='Yo
 WHERE l.slug='c' AND t.slug='file-i-o-and-standard-library' AND x.slug='file-i-o-and-standard-library-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: File I/O and standard library', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='file-i-o-and-standard-library-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5467,13 +5467,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Undefined behavior, alignment and portability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5492,7 +5492,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5552,13 +5552,13 @@ Design a small **Undefined behavior, alignment and portability** scenario from a
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Undefined behavior, alignment and portability — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <limits.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <limits.h>
 #include <stdio.h>
 int main(void) {
     unsigned int value = 1u;
@@ -5576,7 +5576,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5598,7 +5598,7 @@ SET x.title='Undefined behavior, alignment and portability — C interview', x.q
 WHERE l.slug='c' AND t.slug='undefined-behavior-alignment-and-portability' AND x.slug='undefined-behavior-alignment-and-portability-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Undefined behavior, alignment and portability', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='undefined-behavior-alignment-and-portability-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5646,13 +5646,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Function pointers and callbacks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5669,7 +5669,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5727,13 +5727,13 @@ Design a small **Function pointers and callbacks** scenario from a realistic app
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Function pointers and callbacks — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 
 static int twice(int value) { return value * 2; }
 static int apply(int value, int (*transform)(int)) { return transform(value); }
@@ -5749,7 +5749,7 @@ State which guarantees come from the language and which depend on the compiler, 
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5771,7 +5771,7 @@ SET x.title='Function pointers and callbacks — C interview', x.question_text='
 WHERE l.slug='c' AND t.slug='function-pointers-and-callbacks' AND x.slug='function-pointers-and-callbacks-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Function pointers and callbacks', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='function-pointers-and-callbacks-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5817,13 +5817,13 @@ Primary documentation: [ISO/IEC JTC 1/SC 22/WG 14 — C language standardization
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Build systems, debugging and sanitizers — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5838,7 +5838,7 @@ int main(void) {
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-reference') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5894,13 +5894,13 @@ Design a small **Build systems, debugging and sanitizers** scenario from a reali
 ---
 Status: DRAFT
 Language: C
-Version baseline: C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded
+Version baseline: C17 baseline; identify C23 features and compiler flags separately
 Primary source: https://www.open-std.org/jtc1/sc22/wg14/
 Topic section to verify: Build systems, debugging and sanitizers — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='C', x.language_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', x.code_example='#include <stdio.h>
+    x.code_language='C', x.language_version='C17 baseline; identify C23 features and compiler flags separately', x.code_example='#include <stdio.h>
 int main(void) {
     puts("Codivara");
     return 0;
@@ -5914,7 +5914,7 @@ Restore the intended configuration and verify the artifact starts through the do
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-practical-lab') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -5936,7 +5936,7 @@ SET x.title='Build systems, debugging and sanitizers — C interview', x.questio
 WHERE l.slug='c' AND t.slug='build-systems-debugging-and-sanitizers' AND x.slug='build-systems-debugging-and-sanitizers-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Build systems, debugging and sanitizers', s.source_version='C17 baseline; identify C23 features and compiler flags separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='c') AND slug='build-systems-debugging-and-sanitizers-interview') AND s.source_url='https://www.open-std.org/jtc1/sc22/wg14/';
 
@@ -25408,13 +25408,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Relational model, tables and SQL dialects — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.explanation='SQL is declarative: a query describes the desired result and the database optimizer chooses an execution plan. Relational theory and SQL’s bag semantics are not identical. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25427,7 +25427,7 @@ SELECT customer_id, email FROM customer;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25481,13 +25481,13 @@ Design a small **Relational model, tables and SQL dialects** scenario from a rea
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Relational model, tables and SQL dialects — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (customer_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE);
 INSERT INTO customer VALUES (1, ''ada@example.test'');
 SELECT customer_id, email FROM customer;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25499,7 +25499,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25521,7 +25521,7 @@ SET x.title='Relational model, tables and SQL dialects — SQL interview', x.que
 WHERE l.slug='sql' AND t.slug='relational-model-tables-and-sql-dialects' AND x.slug='relational-model-tables-and-sql-dialects-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Relational model, tables and SQL dialects', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='relational-model-tables-and-sql-dialects-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25565,13 +25565,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: SELECT, projection, filtering and ordering — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.explanation='SELECT projects expressions from table expressions; WHERE filters rows before grouping and ORDER BY controls presentation order. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -25584,7 +25584,7 @@ SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25638,13 +25638,13 @@ Design a small **SELECT, projection, filtering and ordering** scenario from a re
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: SELECT, projection, filtering and ordering — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (order_id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, total DECIMAL(10,2) NOT NULL);
 INSERT INTO orders VALUES (1, 7, 19.50), (2, 8, 5.00), (3, 7, 30.00);
 SELECT order_id, total FROM orders WHERE total >= 10 ORDER BY total DESC, order_id;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -25656,7 +25656,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25678,7 +25678,7 @@ SET x.title='SELECT, projection, filtering and ordering — SQL interview', x.qu
 WHERE l.slug='sql' AND t.slug='select-projection-filtering-and-ordering' AND x.slug='select-projection-filtering-and-ordering-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: SELECT, projection, filtering and ordering', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='select-projection-filtering-and-ordering-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25722,13 +25722,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: NULL semantics and three-valued logic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.explanation='NULL represents an unknown or missing value and ordinary comparisons with NULL yield UNKNOWN; use IS NULL and explicit three-valued logic. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Treating absence, invalid input and infrastructure failure as one condition.
@@ -25741,7 +25741,7 @@ SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_a
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25795,13 +25795,13 @@ Design a small **NULL semantics and three-valued logic** scenario from a realist
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: NULL semantics and three-valued logic — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE shipment (order_id BIGINT PRIMARY KEY, shipped_at DATETIME NULL);
 INSERT INTO shipment VALUES (1, NULL), (2, ''2026-01-01 10:00:00'');
 SELECT order_id, shipped_at IS NULL AS not_shipped FROM shipment WHERE shipped_at IS NULL OR shipped_at >= ''2026-01-01'';', x.expected_output=NULL,
     x.walkthrough='List the failure conditions and decide whether each is represented by an exception, result/option, error value, null state or database condition.
@@ -25813,7 +25813,7 @@ Write assertions for both success and failure paths; do not replace a meaningful
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25835,7 +25835,7 @@ SET x.title='NULL semantics and three-valued logic — SQL interview', x.questio
 WHERE l.slug='sql' AND t.slug='null-semantics-and-three-valued-logic' AND x.slug='null-semantics-and-three-valued-logic-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: NULL semantics and three-valued logic', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='null-semantics-and-three-valued-logic-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25881,13 +25881,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Joins, set operations and relationships — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -25902,7 +25902,7 @@ SELECT c.name, o.id FROM customer AS c LEFT JOIN orders AS o ON o.customer_id = 
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -25958,13 +25958,13 @@ Design a small **Joins, set operations and relationships** scenario from a reali
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Joins, set operations and relationships — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE customer (id INT PRIMARY KEY, name VARCHAR(30));
 CREATE TEMPORARY TABLE orders (id INT PRIMARY KEY, customer_id INT NULL);
 INSERT INTO customer VALUES (1, ''Ada''), (2, ''Lin'');
 INSERT INTO orders VALUES (10, 1);
@@ -25978,7 +25978,7 @@ Document the expected complexity and iterator invalidation/ownership rules only 
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26000,7 +26000,7 @@ SET x.title='Joins, set operations and relationships — SQL interview', x.quest
 WHERE l.slug='sql' AND t.slug='joins-set-operations-and-relationships' AND x.slug='joins-set-operations-and-relationships-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Joins, set operations and relationships', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='joins-set-operations-and-relationships-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26044,13 +26044,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.explanation='Aggregate functions operate on groups; COUNT(*) counts rows while COUNT(expr) excludes NULL values, and HAVING filters groups. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -26063,7 +26063,7 @@ SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING 
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26117,13 +26117,13 @@ Design a small **Aggregate functions, GROUP BY and HAVING** scenario from a real
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Aggregate functions, GROUP BY and HAVING — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (customer_id INT, total DECIMAL(10,2));
 INSERT INTO orders VALUES (1, 10.00), (1, 15.00), (2, 4.00);
 SELECT customer_id, SUM(total) AS spend FROM orders GROUP BY customer_id HAVING SUM(total) >= 10 ORDER BY customer_id;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -26135,7 +26135,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26157,7 +26157,7 @@ SET x.title='Aggregate functions, GROUP BY and HAVING — SQL interview', x.ques
 WHERE l.slug='sql' AND t.slug='aggregate-functions-group-by-and-having' AND x.slug='aggregate-functions-group-by-and-having-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Aggregate functions, GROUP BY and HAVING', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='aggregate-functions-group-by-and-having-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26199,13 +26199,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Subqueries, CTEs and recursive queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.explanation='Subqueries can be scalar, row-valued or table-valued; CTEs name query expressions and recursive CTE behavior varies by dialect. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
 - Omitting version and host assumptions.
 - Inferring expected output without executing the exact example.', x.best_practices='- Pin MySQL 8.4 server/client and record the complete version/build mode before comparing behavior.
@@ -26216,7 +26216,7 @@ Editorial review: PENDING_INDEPENDENT_REVIEW
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26268,13 +26268,13 @@ Design a small **Subqueries, CTEs and recursive queries** scenario from a realis
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Subqueries, CTEs and recursive queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='WITH RECURSIVE sequence_numbers(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM sequence_numbers WHERE n < 5) SELECT n FROM sequence_numbers ORDER BY n;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
 Build the smallest example that expresses the invariant and state the host/runtime assumptions.
 Trace one ordinary input from start to finish.
@@ -26284,7 +26284,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26306,7 +26306,7 @@ SET x.title='Subqueries, CTEs and recursive queries — SQL interview', x.questi
 WHERE l.slug='sql' AND t.slug='subqueries-ctes-and-recursive-queries' AND x.slug='subqueries-ctes-and-recursive-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Subqueries, CTEs and recursive queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='subqueries-ctes-and-recursive-queries-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26351,13 +26351,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26371,7 +26371,7 @@ SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26426,13 +26426,13 @@ Design a small **INSERT, UPDATE, DELETE and MERGE** scenario from a realistic ap
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: INSERT, UPDATE, DELETE and MERGE — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE inventory (sku VARCHAR(20) PRIMARY KEY, quantity INT NOT NULL);
 INSERT INTO inventory VALUES (''A-1'', 5);
 UPDATE inventory SET quantity = quantity - 1 WHERE sku = ''A-1'' AND quantity > 0;
 SELECT sku, quantity FROM inventory;', x.expected_output=NULL,
@@ -26445,7 +26445,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26467,7 +26467,7 @@ SET x.title='INSERT, UPDATE, DELETE and MERGE — SQL interview', x.question_tex
 WHERE l.slug='sql' AND t.slug='insert-update-delete-and-merge' AND x.slug='insert-update-delete-and-merge-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: INSERT, UPDATE, DELETE and MERGE', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='insert-update-delete-and-merge-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26511,13 +26511,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Constraints, keys and data integrity — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.explanation='Constraints enforce data integrity at the database boundary; primary, unique, foreign-key and check constraints have different purposes. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Applying rules from a neighboring language without checking this language’s specification.
@@ -26530,7 +26530,7 @@ SELECT account_id, balance FROM account;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26584,13 +26584,13 @@ Design a small **Constraints, keys and data integrity** scenario from a realisti
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Constraints, keys and data integrity — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE account (account_id BIGINT PRIMARY KEY, email VARCHAR(200) NOT NULL UNIQUE, balance DECIMAL(12,2) NOT NULL CHECK (balance >= 0));
 INSERT INTO account VALUES (1, ''ada@example.test'', 0.00);
 SELECT account_id, balance FROM account;', x.expected_output=NULL,
     x.walkthrough='Write the behavior as an invariant before choosing syntax.
@@ -26602,7 +26602,7 @@ Summarize what is guaranteed and what must be verified in the concrete toolchain
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26624,7 +26624,7 @@ SET x.title='Constraints, keys and data integrity — SQL interview', x.question
 WHERE l.slug='sql' AND t.slug='constraints-keys-and-data-integrity' AND x.slug='constraints-keys-and-data-integrity-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Constraints, keys and data integrity', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='constraints-keys-and-data-integrity-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26672,13 +26672,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Transactions, isolation and locking — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26695,7 +26695,7 @@ SELECT balance FROM wallet WHERE id = 1;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26753,13 +26753,13 @@ Design a small **Transactions, isolation and locking** scenario from a realistic
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Transactions, isolation and locking — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE wallet (id INT PRIMARY KEY, balance DECIMAL(10,2) NOT NULL);
 INSERT INTO wallet VALUES (1, 100.00);
 START TRANSACTION;
 SELECT balance FROM wallet WHERE id = 1 FOR UPDATE;
@@ -26775,7 +26775,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26797,7 +26797,7 @@ SET x.title='Transactions, isolation and locking — SQL interview', x.question_
 WHERE l.slug='sql' AND t.slug='transactions-isolation-and-locking' AND x.slug='transactions-isolation-and-locking-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Transactions, isolation and locking', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='transactions-isolation-and-locking-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26841,13 +26841,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Indexes, query plans and optimization — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.explanation='Indexes trade write/storage cost for access paths; EXPLAIN output and optimizer choices are database-specific. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming SQL result order without ORDER BY.
@@ -26860,7 +26860,7 @@ EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.exp
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26914,13 +26914,13 @@ Design a small **Indexes, query plans and optimization** scenario from a realist
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Indexes, query plans and optimization — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE orders (id BIGINT PRIMARY KEY, customer_id BIGINT NOT NULL, created_at DATETIME NOT NULL, KEY idx_orders_customer_created (customer_id, created_at));
 INSERT INTO orders VALUES (1, 7, ''2026-01-01 10:00:00'');
 EXPLAIN SELECT id FROM orders WHERE customer_id = 7 ORDER BY created_at;', x.expected_output=NULL,
     x.walkthrough='Create a minimal MySQL 8.4 schema and insert representative rows; use only the declared MySQL dialect in this lab.
@@ -26932,7 +26932,7 @@ Repeat after resetting the fixture so the test is reproducible and does not depe
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -26954,7 +26954,7 @@ SET x.title='Indexes, query plans and optimization — SQL interview', x.questio
 WHERE l.slug='sql' AND t.slug='indexes-query-plans-and-optimization' AND x.slug='indexes-query-plans-and-optimization-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Indexes, query plans and optimization', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='indexes-query-plans-and-optimization-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27004,13 +27004,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Views, procedures, triggers and functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27029,7 +27029,7 @@ DROP TABLE codivara_demo_orders;', x.expected_output=NULL,
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27089,13 +27089,13 @@ Design a small **Views, procedures, triggers and functions** scenario from a rea
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Views, procedures, triggers and functions — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='-- Run only in a disposable MySQL 8.4 schema; the demo objects are deliberately cleaned up.
 DROP VIEW IF EXISTS codivara_demo_customer_totals;
 DROP TABLE IF EXISTS codivara_demo_orders;
 CREATE TABLE codivara_demo_orders (customer_id INT NOT NULL, total DECIMAL(10,2) NOT NULL);
@@ -27113,7 +27113,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27135,7 +27135,7 @@ SET x.title='Views, procedures, triggers and functions — SQL interview', x.que
 WHERE l.slug='sql' AND t.slug='views-procedures-triggers-and-functions' AND x.slug='views-procedures-triggers-and-functions-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Views, procedures, triggers and functions', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='views-procedures-triggers-and-functions-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27179,13 +27179,13 @@ Primary documentation: [MySQL 8.4 Reference Manual (SQL examples use MySQL diale
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Window functions and analytical queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.explanation='Window functions calculate across related rows without collapsing them into one row per group; frames and ordering semantics must be explicit. The sample is a starting point; the exact rule and its boundary cases must be checked against the cited primary source and the pinned MySQL 8.4 server/client version.', x.common_mistakes='- Assuming parameter passing or closure capture works the same across languages.
@@ -27198,7 +27198,7 @@ SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORD
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-reference' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='REFERENCE' AND s.content_id=(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-reference') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27252,13 +27252,13 @@ Design a small **Window functions and analytical queries** scenario from a reali
 ---
 Status: DRAFT
 Language: SQL
-Version baseline: MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately
+Version baseline: MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately
 Primary source: https://dev.mysql.com/doc/refman/8.4/en/
 Topic section to verify: Window functions and analytical queries — exact clause/API entry not yet verified
 Code verification: PENDING_TRUSTED_RUNNER
 Editorial review: PENDING_INDEPENDENT_REVIEW
 ',
-    x.code_language='SQL', x.language_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
+    x.code_language='SQL', x.language_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately', x.code_example='CREATE TEMPORARY TABLE sales (seller_id INT, sale_id INT, amount DECIMAL(10,2));
 INSERT INTO sales VALUES (1, 10, 5.00), (1, 11, 8.00), (2, 12, 7.00);
 SELECT seller_id, sale_id, amount, ROW_NUMBER() OVER (PARTITION BY seller_id ORDER BY amount DESC, sale_id) AS seller_rank FROM sales ORDER BY seller_id, seller_rank;', x.expected_output=NULL,
     x.walkthrough='Define the input contract, return contract and side effects before writing the function or callback.
@@ -27270,7 +27270,7 @@ Add a focused test for the contract rather than testing implementation details.'
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-practical-lab' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='TUTORIAL' AND s.content_id=(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-practical-lab') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
 
@@ -27292,6 +27292,6 @@ SET x.title='Window functions and analytical queries — SQL interview', x.quest
 WHERE l.slug='sql' AND t.slug='window-functions-and-analytical-queries' AND x.slug='window-functions-and-analytical-queries-interview' AND x.status='DRAFT' AND x.review_status='DRAFT';
 
 UPDATE learning_content_sources s
-SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+SET s.source_section_hint='EXACT_SECTION_RESEARCH_PENDING: Window functions and analytical queries', s.source_version='MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
     s.source_review_status='PENDING', s.source_reviewed_by=NULL, s.source_reviewed_at=NULL, s.source_review_notes=NULL
 WHERE s.content_type='INTERVIEW' AND s.content_id=(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug='sql') AND slug='window-functions-and-analytical-queries-interview') AND s.source_url='https://dev.mysql.com/doc/refman/8.4/en/';
