@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { calculateTypingWpm, evaluateTypingLine } from '../lib/typingPractice'
 import type { CSSProperties } from 'react'
 import { ArrowRight, BookOpen, Check, Clock3, Keyboard, Palette, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
 import './TypingPracticePage.css'
@@ -52,11 +53,13 @@ export default function TypingPracticePage() {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') as Result[] } catch { return [] }
   })
   const inputRef = useRef<HTMLTextAreaElement>(null)
+  const completionRef = useRef(false)
   const theme = THEMES[themeIndex]
-  const correct = useMemo(() => typed.split('').reduce((count, char, index) => count + (char === passage[index] ? 1 : 0), 0), [typed, passage])
-  const errors = Math.max(0, typed.length - correct)
-  const accuracy = typed.length ? Math.round(correct / typed.length * 100) : 100
-  const wpm = elapsed > 0 ? Math.round((correct / 5) / (elapsed / 60)) : 0
+  const evaluation = evaluateTypingLine(passage, typed)
+  const correct = evaluation.correctCharacters
+  const errors = evaluation.errors
+  const accuracy = evaluation.accuracy
+  const wpm = calculateTypingWpm(correct, elapsed)
   const remaining = Math.max(0, duration - elapsed)
   const currentIndex = typed.length
 
@@ -75,14 +78,13 @@ export default function TypingPracticePage() {
     setThemeIndex(current => (current + 1 + Math.floor(Math.random() * (THEMES.length - 1))) % THEMES.length)
   }
   function completeTest(finalTyped = typed) {
-    if (finished) return
+    if (completionRef.current) return
+    completionRef.current = true
     setFinished(true)
     setStarted(false)
     const finalElapsed = Math.max(1, Math.min(elapsed, duration))
-    const finalCorrect = finalTyped.split('').reduce((count, char, index) => count + (char === passage[index] ? 1 : 0), 0)
-    const finalErrors = Math.max(0, finalTyped.length - finalCorrect)
-    const finalAccuracy = finalTyped.length ? Math.round(finalCorrect / finalTyped.length * 100) : 100
-    const result: Result = { wpm: Math.round((finalCorrect / 5) / (finalElapsed / 60)), accuracy: finalAccuracy, errors: finalErrors, duration: finalElapsed, date: new Date().toISOString() }
+    const finalEvaluation = evaluateTypingLine(passage, finalTyped)
+    const result: Result = { wpm: calculateTypingWpm(finalEvaluation.correctCharacters, finalElapsed), accuracy: finalEvaluation.accuracy, errors: finalEvaluation.errors, duration: finalElapsed, date: new Date().toISOString() }
     setFinalResult(result)
     setHistory(current => {
       const next = [result, ...current].slice(0, 25)
@@ -98,6 +100,7 @@ export default function TypingPracticePage() {
     if (next.length >= passage.length) window.setTimeout(() => completeTest(next), 0)
   }
   function restart(nextPassage = false) {
+    completionRef.current = false
     setTyped(''); setElapsed(0); setStarted(false); setFinished(false); setFinalResult(null)
     if (nextPassage) setPassage(randomPassage())
     window.setTimeout(() => inputRef.current?.focus(), 30)
@@ -106,6 +109,7 @@ export default function TypingPracticePage() {
   function beginTest() {
     const source = randomPassage()
     const selected = textLength === 'Short Text' ? source.slice(0, 150).replace(/\s+\S*$/, '') : textLength === 'Long Text' ? source + ' ' + randomPassage() : source
+    completionRef.current = false
     setDuration(testLength)
     setPassage(selected)
     setTyped(''); setElapsed(0); setStarted(false); setFinished(false); setFinalResult(null)
@@ -179,7 +183,7 @@ export default function TypingPracticePage() {
           <div><span>YOUR SPEED</span><b>{started || finished ? wpm : '—'} <small>WPM</small></b></div>
           <div><span>ACCURACY</span><b className="metric-correct">{started || finished ? accuracy : '—'}<small>{started || finished ? '%' : ''}</small></b></div>
           <div><span>ERRORS</span><b className="metric-error">{errors}</b></div>
-          <div className="typing-duration-control"><span>TEST TIME</span><div>{[30, 60, 120, 300].map(value => <button key={value} className={duration === value ? 'active' : ''} disabled={started || finished} onClick={() => setDuration(value)}>{value < 60 ? `${value}s` : `${value / 60}m`}</button>)}</div></div>
+          <div className="typing-duration-control"><span>TEST TIME</span><div>{[30, 60, 120, 300, 600].map(value => <button key={value} className={duration === value ? 'active' : ''} disabled={started || finished} onClick={() => setDuration(value)}>{value < 60 ? `${value}s` : `${value / 60}m`}</button>)}</div></div>
         </div>
         <div className="typing-theme-caption"><span className="typing-theme-swatch" style={{ background: theme.accent }}/><span>Current palette: <b>{theme.name}</b></span><span>{themeIndex + 1} / {THEMES.length} premium themes</span><button onClick={changeTheme}>Surprise me <ArrowRight size={13}/></button></div>
       </section>}
