@@ -68,7 +68,7 @@ LANG = {
  ]},
 'c': {
  'name':'C','source':'https://www.open-std.org/jtc1/sc22/wg14/','source_title':'ISO/IEC JTC 1/SC 22/WG 14 — C language standardization group',
- 'source_version':'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+ 'source_version':'C17 baseline; identify C23 features and compiler flags separately',
  'tool':'GCC or Clang in an explicitly selected C language mode','notes':[
   'A C program is translated through preprocessing, compilation, assembly and linking; a translation unit is the result after preprocessing one source file.',
   'Declarations specify types and identifiers; integer conversions, integer promotions and effective type rules affect expression behavior.',
@@ -255,7 +255,7 @@ LANG = {
  ]},
 'sql': {
  'name':'SQL','source':'https://dev.mysql.com/doc/refman/8.4/en/','source_title':'MySQL 8.4 Reference Manual (SQL examples use MySQL dialect)',
- 'source_version':'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately',
+ 'source_version':'MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately',
  'tool':'MySQL 8.4 server/client','notes':[
   'SQL is declarative: a query describes the desired result and the database optimizer chooses an execution plan. Relational theory and SQL’s bag semantics are not identical.',
   'SELECT projects expressions from table expressions; WHERE filters rows before grouping and ORDER BY controls presentation order.',
