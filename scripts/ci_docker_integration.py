@@ -529,8 +529,17 @@ def dsa_learning_and_progress() -> None:
         raise AssertionError("DSA progress leaked across user accounts")
     status, other_attempts, _ = request("GET", "/api/dsa/topics/arrays/exercise-attempts", token=other_user["accessToken"])
     expect(status, 200, "second user's DSA exercise-attempt endpoint")
-    if other_attempts:
-        raise AssertionError("DSA exercise attempts leaked across user accounts")
+    other_exercise_attempt = next(
+        (item for item in other_attempts if item.get("exerciseId") == exercise_id),
+        None,
+    )
+    if (
+        other_exercise_attempt is None
+        or int(other_exercise_attempt.get("attemptCount") or 0) != 0
+        or other_exercise_attempt.get("attemptStatus") is not None
+        or other_exercise_attempt.get("lastAttemptAt") is not None
+    ):
+        raise AssertionError("DSA exercise attempt data leaked across user accounts")
     print("PASS DSA progress and self-reported attempts are account-scoped")
 
 
