@@ -43,6 +43,7 @@ export default function TypingPracticePage() {
   const [elapsed, setElapsed] = useState(0)
   const [started, setStarted] = useState(false)
   const [finished, setFinished] = useState(false)
+  const [panelOpen, setPanelOpen] = useState(true)
   const [finalResult, setFinalResult] = useState<Result | null>(null)
   const [history, setHistory] = useState<Result[]>(() => {
     try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') as Result[] } catch { return [] }
@@ -98,7 +99,7 @@ export default function TypingPracticePage() {
     if (nextPassage) setPassage(randomPassage())
     window.setTimeout(() => inputRef.current?.focus(), 30)
   }
-  function closePractice() { restart() }
+  function closePractice() { restart(); setPanelOpen(false) }
 
   const style = {
     '--tp-bg': theme.bg, '--tp-panel': theme.panel, '--tp-panel-alt': theme.panelAlt, '--tp-accent': theme.accent,
@@ -114,7 +115,7 @@ export default function TypingPracticePage() {
       </div>
       <section className="typing-practice-stage">
         <div className="typing-stage-heading"><div className="typing-stage-kicker"><span/> CODIVARA TYPING STUDIO</div><h2>Typing Practice</h2><p>Find your rhythm. Build your speed. Make every keystroke count.</p></div>
-        <div className={`typing-test-window mode-${mode.toLowerCase()}`}>
+        {panelOpen ? <div className={`typing-test-window mode-${mode.toLowerCase()}`}>
           <div className="typing-test-controls">
             <div className="typing-countdown"><Clock3 size={15}/><strong>{formatTime(remaining)}</strong></div>
             <div className="typing-mode-control"><span>MODE</span><div className="typing-mode-switch">{(['Normal', 'Pro', 'Phone'] as Mode[]).map(item => <button key={item} className={mode === item ? 'active' : ''} onClick={() => setMode(item)}>{item}</button>)}</div></div>
@@ -138,7 +139,7 @@ export default function TypingPracticePage() {
               <div className="typing-input-foot"><span>{started ? 'Stay focused — your timer is running.' : 'The timer starts with your first keystroke.'}</span><button onClick={() => restart()}><RotateCcw size={13}/> Restart</button></div>
             </div>
           )}
-        </div>
+        </div> : <button className="typing-reopen-button" onClick={() => { setPanelOpen(true); restart() }}>OPEN TYPING PRACTICE <ArrowRight size={15}/></button>}
         <div className="typing-live-metrics">
           <div><span>YOUR SPEED</span><b>{started || finished ? wpm : '—'} <small>WPM</small></b></div>
           <div><span>ACCURACY</span><b className="metric-correct">{started || finished ? accuracy : '—'}<small>{started || finished ? '%' : ''}</small></b></div>
