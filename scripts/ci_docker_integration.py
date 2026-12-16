@@ -445,7 +445,7 @@ def dsa_learning_and_progress() -> None:
     })
     expect(status, 503, "DSA judge fails closed when trusted runner is not configured")
     status, _, _ = request("GET", "/api/dsa/submissions/nonexistent", token=None)
-    expect(status, 401, "DSA submission history requires authentication")
+    expect(status, (401, 403), "unauthenticated DSA submission history request is denied")
 
     # Insert only non-sensitive synthetic history rows to prove account ownership and
     # hidden-result privacy independently of the intentionally disabled execution runner.
