@@ -90,8 +90,8 @@ def wait_for_services() -> None:
 
 def mysql(sql: str) -> None:
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", f"-p{DB_PASSWORD}", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
@@ -100,8 +100,8 @@ def mysql(sql: str) -> None:
 
 def mysql_scalar(sql: str) -> str:
     command = [
-        "docker", "compose", "exec", "-T", "mysql", "mysql",
-        "-uatlas", f"-p{DB_PASSWORD}", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
+        "-uatlas", "backend_atlas", "-Nse", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
