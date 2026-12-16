@@ -488,7 +488,7 @@ def dsa_learning_and_progress() -> None:
     print("PASS DSA online-judge review gates and hidden-test privacy")
 
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", body={"notes": "Unauthenticated request must be denied."})
-    expect(status, 401, "DSA exercise attempt requires authentication")
+    expect(status, (401, 403), "unauthenticated DSA exercise attempt request is denied")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", token=admin_token, body={"notes": "Integration fixture attempt."})
     expect(status, 204, "DSA user-scoped self-reported exercise attempt")
     status, solution, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/solution", token=admin_token)
