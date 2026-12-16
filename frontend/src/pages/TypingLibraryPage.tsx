@@ -156,7 +156,7 @@ export default function TypingLibraryPage() {
     const nextValue = value.slice(0, currentLine.length)
     if (nextValue.length > typed.length) {
       const added = nextValue.slice(typed.length)
-      const result = evaluateTypingLine(currentLine, added)
+      const result = evaluateTypingLine(currentLine.slice(typed.length), added)
       setKeystrokes(total => total + added.length)
       setCorrectCharacters(total => total + result.correctCharacters)
       setErrors(total => total + result.errors)
