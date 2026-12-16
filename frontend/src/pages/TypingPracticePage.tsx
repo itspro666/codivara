@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { calculateTypingWpm, evaluateTypingLine } from '../lib/typingPractice'
+import { allowsTypingPaste, applyTypingModeInput, calculateTypingWpm, evaluateTypingLine } from '../lib/typingPractice'
 import type { CSSProperties } from 'react'
 import { ArrowRight, BookOpen, Check, Clock3, Keyboard, Palette, RotateCcw, Sparkles, X, Zap } from 'lucide-react'
 import './TypingPracticePage.css'
@@ -94,7 +94,7 @@ export default function TypingPracticePage() {
   }
   function handleInput(value: string) {
     if (finished) return
-    const next = value.slice(0, passage.length)
+    const next = applyTypingModeInput(typed, value, passage.length, mode)
     if (next.length > 0 && !started) setStarted(true)
     setTyped(next)
     if (next.length >= passage.length) window.setTimeout(() => completeTest(next), 0)
@@ -174,8 +174,8 @@ export default function TypingPracticePage() {
             </div>
           ) : (
             <div className="typing-input-area"><label htmlFor="typing-practice-input">START TYPING HERE <span>{typed.length} / {passage.length}</span></label>
-              <textarea ref={inputRef} id="typing-practice-input" value={typed} onChange={event => handleInput(event.target.value)} onPaste={event => { event.preventDefault(); handleInput(event.clipboardData.getData('text')) }} placeholder="Start typing the text above..." spellCheck={false} autoCorrect="off" autoCapitalize="off" autoFocus/>
-              <div className="typing-input-foot"><span>{started ? 'Stay focused — your timer is running.' : 'The timer starts with your first keystroke.'}</span><button onClick={() => restart()}><RotateCcw size={13}/> Restart</button></div>
+              <textarea ref={inputRef} id="typing-practice-input" value={typed} onChange={event => handleInput(event.target.value)} onPaste={event => { event.preventDefault(); if (allowsTypingPaste(mode)) handleInput(event.clipboardData.getData('text')) }} placeholder={mode === 'Pro' ? 'Pro mode: type every character; deletion and paste are disabled.' : 'Start typing the text above...'} spellCheck={false} autoCorrect="off" autoCapitalize="off" inputMode="text" enterKeyHint={mode === 'Phone' ? 'done' : 'enter'} autoFocus/>
+              <div className="typing-input-foot"><span>{mode === 'Pro' ? 'Pro mode: no backspace or paste. Every keystroke counts.' : mode === 'Phone' ? 'Phone mode: use your device keyboard for touch-friendly typing.' : started ? 'Stay focused — your timer is running.' : 'The timer starts with your first keystroke.'}</span><button onClick={() => restart()}><RotateCcw size={13}/> Restart</button></div>
             </div>
           )}
         </div> : <button className="typing-reopen-button" onClick={() => { setPanelOpen(true); restart() }}>OPEN TYPING PRACTICE <ArrowRight size={15}/></button>}
