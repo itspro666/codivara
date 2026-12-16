@@ -7,6 +7,7 @@ import LibraryPage from './pages/LibraryPage'
 import QuestionsPage from './pages/QuestionsPage'
 import QuestionDetailPage from './pages/QuestionDetailPage'
 import PracticePage from './pages/PracticePage'
+import TypingPracticePage from './pages/TypingPracticePage'
 import RevisionPage from './pages/RevisionPage'
 import BookmarksPage from './pages/BookmarksPage'
 import AnalyticsPage from './pages/AnalyticsPage'
@@ -60,6 +61,7 @@ export default function App() {
       <Route path="questions" element={<QuestionsPage />} />
       <Route path="questions/:id" element={<QuestionDetailPage />} />
       <Route path="practice" element={<PracticePage />} />
+      <Route path="typing-practice" element={<TypingPracticePage />} />
       <Route path="study-plan" element={<StudyPlanPage />} />
       <Route path="recommendations" element={<RecommendationsPage />} />
       <Route path="projects" element={<ProjectsPage />} />

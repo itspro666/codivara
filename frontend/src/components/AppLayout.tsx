@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Activity, Bookmark, BookOpen, BrainCircuit, Binary, FolderKanban, ClipboardList, ChevronRight, CircleHelp, Command, Gauge, Layers3, LogOut, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Target, X, Code2, GraduationCap, FileQuestion } from 'lucide-react'
+import { Activity, Bookmark, BookOpen, BrainCircuit, Binary, FolderKanban, ClipboardList, ChevronRight, CircleHelp, Command, Gauge, Layers3, LogOut, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Target, X, Code2, GraduationCap, FileQuestion, Keyboard } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { get } from '../lib/api'
 
@@ -20,6 +20,7 @@ const nav = [
   ]},
   { label: 'Practice', items: [
     { to: '/practice', label: 'Quiz & interview drills', icon: BrainCircuit },
+    { to: '/typing-practice', label: 'Typing practice', icon: Keyboard },
     { to: '/playground', label: 'Code playground', icon: Code2 },
     { to: '/revision', label: 'Revision queue', icon: Target },
     { to: '/bookmarks', label: 'Saved questions', icon: Bookmark },
@@ -49,7 +50,7 @@ export default function AppLayout() {
 
   const titles: Record<string, string> = {
     '/': 'Overview', '/library': 'Knowledge library', '/questions': 'Question bank',
-    '/practice': 'Practice studio', '/playground': 'Code playground', '/revision': 'Revision queue', '/bookmarks': 'Saved questions',
+    '/practice': 'Practice studio', '/typing-practice': 'Typing Practice', '/playground': 'Code playground', '/revision': 'Revision queue', '/bookmarks': 'Saved questions',
     '/analytics': 'Performance analytics', '/study-plan': 'Study plan & streaks', '/recommendations': 'Recommended next', '/projects': 'Project workspace', '/interview-journal': 'Interview journal', '/interview-readiness': 'Interview readiness', '/dsa': 'Data structures & algorithms', '/admin': 'Content administration', '/admin/content': 'Learning content studio', '/languages': 'Programming languages', '/reference': 'Language reference', '/tutorials': 'Practical tutorials', '/interviews': 'Interview preparation',
   }
   const title = location.pathname === '/search' ? 'Search Codivara' : location.pathname.startsWith('/questions/') ? 'Question details' : location.pathname.startsWith('/dsa/') ? 'DSA topic' : location.pathname.startsWith('/languages/') ? 'Language curriculum' : location.pathname.startsWith('/reference/') ? 'Reference article' : location.pathname.startsWith('/tutorials/') ? 'Tutorial' : location.pathname.startsWith('/interviews/') ? 'Interview question' : titles[location.pathname] || 'Codivara'
