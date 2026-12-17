@@ -69,7 +69,7 @@ export default function ContentDetailPage({ kind }: { kind: ContentKind }) {
   if (!item) return <div className="page-stack">{error && <ErrorBanner message={error} />}<Link to={`/${kind}`} className="text-link"><ArrowLeft size={15} /> Back to {kind}</Link></div>
 
   const typeLabel = kind === 'reference' ? 'Programming language reference' : kind === 'tutorials' ? 'Practical tutorial' : 'Interview preparation'
-  const back = kind === 'reference' ? '/reference' : `/${kind}`
+  const back = `${kind === 'reference' ? '/reference' : `/${kind}`}${item.languageSlug ? `?language=${encodeURIComponent(item.languageSlug)}` : ''}`
 
   return <div className="page-stack">
     <div className="learning-workspace">
@@ -111,7 +111,7 @@ export default function ContentDetailPage({ kind }: { kind: ContentKind }) {
         </section>)}
         {item.relatedContent?.length ? <section className="answer-section" id="related-learning">
           <h3><Link2 size={16} /> Related learning</h3>
-          <div className="related-learning-list">{item.relatedContent.map(related => <Link className="related-learning-item" key={`${related.contentType}-${related.id}`} to={`/${detailPath(related.contentType)}/${related.id}`}><span>{related.contentType}</span><strong>{related.title}</strong></Link>)}</div>
+          <div className="related-learning-list">{item.relatedContent.map(related => <Link className="related-learning-item" key={`${related.contentType}-${related.id}`} to={`/${detailPath(related.contentType)}/${related.id}?language=${encodeURIComponent(related.languageSlug || item.languageSlug)}`}><span>{related.contentType}</span><strong>{related.title}</strong></Link>)}</div>
         </section> : null}
         <div className="learning-detail-nav"><Link to={back}><ArrowLeft size={14} /> All {kind}</Link><Link to={`/languages/${item.languageSlug}`}>Explore {item.languageName} curriculum <BookOpen size={14} /></Link></div>
       </main>
