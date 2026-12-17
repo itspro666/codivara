@@ -38,3 +38,14 @@
 @media(max-width:1120px){.learning-workspace{grid-template-columns:210px minmax(0,1fr)}.learning-toc{position:static;grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;max-height:none}.learning-toc-title{width:100%;margin-bottom:2px}.learning-toc a{border:1px solid var(--border)}}
 @media(max-width:720px){.learning-workspace{grid-template-columns:minmax(0,1fr)}.learning-rail{position:static;max-height:260px}.learning-toc{grid-column:auto}.learning-main{padding:18px}.learning-detail-nav{flex-direction:column}.learning-detail-nav a{justify-content:center}}
 :root[data-theme="dark"] .learning-rail,:root[data-theme="dark"] .learning-toc,:root[data-theme="dark"] .learning-main{background:#141e31;border-color:#2b3952;box-shadow:none}
+
+/* Focus mode: remove the global dashboard chrome while studying a language. */
+.learning-focus-shell{min-height:100vh}
+.learning-focus-shell>.main-shell{width:100%;min-width:0;margin-left:0}
+.learning-focus-shell .learning-focus-topbar{position:sticky;top:0;z-index:30;min-height:76px}
+.learning-focus-shell .learning-focus-topbar .topbar-left{gap:18px}
+.learning-exit-button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface,#fff);color:var(--text);font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
+.learning-exit-button:hover{background:var(--surface-soft);color:var(--accent)}
+.learning-focus-shell .page-content{width:100%;max-width:none;padding-left:clamp(18px,2.8vw,42px);padding-right:clamp(18px,2.8vw,42px)}
+.learning-focus-shell .app-footer{padding-left:clamp(18px,2.8vw,42px);padding-right:clamp(18px,2.8vw,42px)}
+@media(max-width:720px){.learning-focus-shell .learning-focus-topbar .topbar-left{gap:8px}.learning-exit-button{padding:8px}.learning-exit-button span{display:none}}
