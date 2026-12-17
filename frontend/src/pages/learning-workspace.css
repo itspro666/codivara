@@ -49,3 +49,12 @@
 .learning-focus-shell .page-content{width:100%;max-width:none;padding-left:clamp(18px,2.8vw,42px);padding-right:clamp(18px,2.8vw,42px)}
 .learning-focus-shell .app-footer{padding-left:clamp(18px,2.8vw,42px);padding-right:clamp(18px,2.8vw,42px)}
 @media(max-width:720px){.learning-focus-shell .learning-focus-topbar .topbar-left{gap:8px}.learning-exit-button{padding:8px}.learning-exit-button span{display:none}}
+
+
+/* Nested chapter/subtopic curriculum */
+.learning-subtopic-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.learning-subtopic-list>li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)}
+.learning-subtopic-list>li>span{font-size:12px;font-weight:700;color:var(--text-muted);padding-top:2px}
+.learning-subtopic-list strong{display:block;font-size:14px;color:var(--text)}
+.learning-subtopic-list small{display:block;margin-top:4px;color:var(--text-muted);line-height:1.5}
+.learning-subtopic-list .learning-topic-actions{margin-top:8px}

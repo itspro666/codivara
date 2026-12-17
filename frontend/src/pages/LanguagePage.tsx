@@ -5,7 +5,7 @@ import { get } from '../lib/api'
 import { ErrorBanner, LoadingState } from '../components/Ui'
 import './learning-workspace.css'
 
-type Topic = { id: number; title: string; slug: string; description: string; learningLevel: string; sortOrder: number; referenceCount: number; tutorialCount: number; interviewCount: number }
+type Topic = { id: number; parentId: number | null; title: string; slug: string; description: string; learningLevel: string; sortOrder: number; referenceCount: number; tutorialCount: number; interviewCount: number }
 type Language = { id: number; name: string; slug: string; description: string; versionLabel: string; overview: string; audience: string; officialDocsUrl: string }
 
 export default function LanguagePage() {
@@ -36,7 +36,7 @@ export default function LanguagePage() {
         <h3 className="learning-rail-title">{language.name} · Chapters</h3>
         <Link to="/languages" className="learning-rail-link"><ArrowLeft size={14} /> All languages</Link>
         {groups.map(level => {
-          const group = topics.filter(topic => topic.learningLevel === level)
+          const group = topics.filter(topic => topic.learningLevel === level && topic.parentId == null)
           return group.length ? <div key={level}>
             <span className="learning-rail-subtitle">{level.toLowerCase()}</span>
             {group.map(topic => <a className="learning-rail-link" key={topic.id} href={`#topic-${topic.slug}`}>{topic.title}</a>)}
@@ -57,21 +57,22 @@ export default function LanguagePage() {
           <div><h2>{language.name} chapters</h2><p>Choose a chapter, then open its reference, practical tutorial or interview preparation resources.</p></div>
         </div>
         {groups.map(level => {
-          const group = topics.filter(topic => topic.learningLevel === level)
+          const group = topics.filter(topic => topic.learningLevel === level && topic.parentId == null)
           return group.length ? <section className="answer-section" key={level}>
             <h3>{level[0] + level.slice(1).toLowerCase()} chapters <small>· {group.length} topics</small></h3>
-            {group.map((topic, index) => <article className="learning-topic-card" id={`topic-${topic.slug}`} key={topic.id}>
+            {group.map((topic, index) => { const children = topics.filter(child => child.parentId === topic.id).sort((a,b) => a.sortOrder-b.sortOrder); return <article className="learning-topic-card" id={`topic-${topic.slug}`} key={topic.id}>
               <div className="learning-topic-number">{String(index + 1).padStart(2, '0')}</div>
               <div>
                 <h3>{topic.title}</h3>
                 <p>{topic.description}</p>
+                {children.length > 0 && <ol className="learning-subtopic-list">{children.map((child, childIndex) => <li key={child.id}><span>{String(childIndex + 1).padStart(2, '0')}</span><div><strong>{child.title}</strong><small>{child.description}</small><div className="learning-topic-actions"><Link to={`/reference?language=${language.slug}&topic=${child.slug}`}><BookOpen size={13} /> Reference · {child.referenceCount}</Link><Link to={`/tutorials?language=${language.slug}&topic=${child.slug}`}><GraduationCap size={13} /> Tutorials · {child.tutorialCount}</Link><Link to={`/interviews?language=${language.slug}&topic=${child.slug}`}><FileQuestion size={13} /> Interview · {child.interviewCount}</Link></div></div></li>)}</ol>}
                 <div className="learning-topic-actions">
                   <Link to={`/reference?language=${language.slug}&topic=${topic.slug}`}><BookOpen size={13} /> Reference · {topic.referenceCount}</Link>
                   <Link to={`/tutorials?language=${language.slug}&topic=${topic.slug}`}><GraduationCap size={13} /> Tutorials · {topic.tutorialCount}</Link>
                   <Link to={`/interviews?language=${language.slug}&topic=${topic.slug}`}><FileQuestion size={13} /> Interview · {topic.interviewCount}</Link>
                 </div>
               </div>
-            </article>)}
+            </article>})}
           </section> : null
         })}
       </main>
