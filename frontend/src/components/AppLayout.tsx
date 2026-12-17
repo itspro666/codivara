@@ -54,7 +54,7 @@ export default function AppLayout() {
     '/analytics': 'Performance analytics', '/study-plan': 'Study plan & streaks', '/recommendations': 'Recommended next', '/projects': 'Project workspace', '/interview-journal': 'Interview journal', '/interview-readiness': 'Interview readiness', '/dsa': 'Data structures & algorithms', '/admin': 'Content administration', '/admin/content': 'Learning content studio', '/languages': 'Programming languages', '/reference': 'Language reference', '/tutorials': 'Practical tutorials', '/interviews': 'Interview preparation',
   }
   const languageQuery = new URLSearchParams(location.search).get('language') || ''
-  const languageDetailPath = /^\\/(reference|tutorials|interviews)\\/\\d+$/.test(location.pathname)
+  const languageDetailPath = /^\/(reference|tutorials|interviews)\/\d+$/.test(location.pathname)
   const isLanguageWorkspace = location.pathname.startsWith('/languages/') || Boolean(languageQuery) || languageDetailPath
   const focusedLanguageSlug = location.pathname.startsWith('/languages/') ? location.pathname.split('/')[2] : languageQuery
   const title = location.pathname === '/search' ? 'Search Codivara' : location.pathname.startsWith('/questions/') ? 'Question details' : location.pathname.startsWith('/dsa/') ? 'DSA topic' : location.pathname.startsWith('/languages/') ? 'Language curriculum' : location.pathname.startsWith('/reference/') ? 'Reference article' : location.pathname.startsWith('/tutorials/') ? 'Tutorial' : location.pathname.startsWith('/interviews/') ? 'Interview question' : titles[location.pathname] || 'Codivara'
