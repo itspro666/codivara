@@ -41,7 +41,7 @@
 
 /* Focus mode: remove the global dashboard chrome while studying a language. */
 .learning-focus-shell{min-height:100vh}
-.learning-focus-shell>.main-shell{width:100%;min-width:0;margin-left:0}
+.learning-focus-shell>.main-shell{width:100%;min-width:0;margin-left:0}.learning-focus-shell .mobile-menu{display:none}
 .learning-focus-shell .learning-focus-topbar{position:sticky;top:0;z-index:30;min-height:76px}
 .learning-focus-shell .learning-focus-topbar .topbar-left{gap:18px}
 .learning-exit-button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface,#fff);color:var(--text);font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap}
