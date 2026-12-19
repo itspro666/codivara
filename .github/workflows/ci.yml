@@ -13,6 +13,16 @@ jobs:
   content-validation:
     name: Content structure and publication policy
     runs-on: ubuntu-latest
+    # These are deliberately non-production values used only to exercise the
+    # fail-closed environment preflight. Production values remain external to
+    # source control and are required by the production Compose overlay.
+    env:
+      DB_PASSWORD: Codivara-CI-Only-Database-Password-2026
+      MYSQL_ROOT_PASSWORD: Codivara-CI-Only-Root-Password-2026
+      JWT_SECRET: Codivara-CI-Only-JWT-Secret-2026-Long-Enough
+      ADMIN_PASSWORD: Codivara-CI-Only-Admin-Password-2026
+      ADMIN_EMAIL: codivara-ci-admin-${{ github.run_id }}@example.invalid
+      CORS_ALLOWED_ORIGINS: https://codivara-ci.example.invalid
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
