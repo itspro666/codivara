@@ -35,7 +35,7 @@ public class LearningContentService {
     }
     public List<Map<String,Object>> topics(String slug, String level) {
         String sql = """
-            SELECT t.id,t.title,t.slug,t.description,t.learning_level AS learningLevel,t.sort_order AS sortOrder,
+            SELECT t.id,t.parent_id AS parentId,t.title,t.slug,t.description,t.learning_level AS learningLevel,t.sort_order AS sortOrder,
                    (SELECT COUNT(*) FROM language_reference_articles r WHERE r.topic_id=t.id AND r.status='PUBLISHED') AS referenceCount,
                    (SELECT COUNT(*) FROM tutorials u WHERE u.topic_id=t.id AND u.status='PUBLISHED') AS tutorialCount,
                    (SELECT COUNT(*) FROM interview_questions q WHERE q.topic_id=t.id AND q.status='PUBLISHED') AS interviewCount
