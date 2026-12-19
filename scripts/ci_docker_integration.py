@@ -248,6 +248,7 @@ printf 'PASS restore drill: row counts match (%s); all 9 reviewed indexes restor
 
 def assert_flyway_migrations_applied() -> None:
     """Verify the disposable Compose MySQL database completed its Flyway migration."""
+    expected_flyway_max_version = 56
     history = mysql_scalar(
         "SELECT CONCAT(COUNT(*), '|', "
         "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
@@ -272,31 +273,34 @@ def assert_flyway_migrations_applied() -> None:
         )
 
     if (
-        history_count != 55
-        or successful_versions != 55
+        history_count != expected_flyway_max_version
+        or successful_versions != expected_flyway_max_version
         or first_version != 1
-        or latest_version != 55
+        or latest_version != expected_flyway_max_version
         or failed_count != 0
     ):
         raise AssertionError(
-            "Flyway history must contain exactly one successful SQL migration for every version V1–V55 "
+            f"Flyway history must contain exactly one successful SQL migration for every version V1–V{expected_flyway_max_version} "
             "and no failed entries: "
             f"rows={history_count}, successful_versions={successful_versions}, "
             f"range=V{first_version}–V{latest_version}, failed={failed_count}"
         )
 
+    recent_versions = tuple(str(version) for version in range(48, expected_flyway_max_version + 1))
+    recent_version_sql = ",".join(f"'{version}'" for version in recent_versions)
     recent_successes = int(mysql_scalar(
         "SELECT COUNT(DISTINCT version) FROM flyway_schema_history "
-        "WHERE version IN ('48','49','50','51','52','53','54','55') AND success = 1"
+        f"WHERE version IN ({recent_version_sql}) AND success = 1"
     ))
-    if recent_successes != 8:
+    if recent_successes != len(recent_versions):
         raise AssertionError(
-            f"Expected successful Flyway V48–V55 entries, found {recent_successes}/8"
+            f"Expected successful Flyway V48–V{expected_flyway_max_version} entries, "
+            f"found {recent_successes}/{len(recent_versions)}"
         )
     print(
         "PASS Flyway database migration: "
         f"{history_count} history rows, {successful_versions} successful SQL versions (V{first_version}–V{latest_version}), "
-        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V55 successful"
+        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V{expected_flyway_max_version} successful"
     )
 
     outbox_indexes = mysql_scalar(
