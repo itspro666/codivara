@@ -41,6 +41,11 @@ defaults in `application.yml` and `docker-compose.yml`. The new
 `SecurityConfigCorsTest` proves that the isolated frontend origin is accepted
 and an unlisted origin remains 403.
 
+Hosted Docker validation also exposed a separate merge-only startup conflict:
+two Jackson 2 mapper beans were both candidates for DSA services. The shared
+compatibility mapper is now explicitly `@Primary`, preserving the existing
+runner serialization behavior while allowing the full Spring context to start.
+
 ## Protected worktrees and excluded local state
 
 These worktrees were preserved and not reset, deleted, rebased, or force-pushed:
