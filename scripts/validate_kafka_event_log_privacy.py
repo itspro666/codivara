@@ -15,9 +15,14 @@ checks = {
     "Kafka consumer does not interpolate the raw event payload into logs": "log.info(\"Analytics consumer received quiz completion event\");" in CONSUMER
         and "eventJson);" not in CONSUMER and "eventJson," not in CONSUMER,
     "Kafka consumer retains its explicit feature flag": '@ConditionalOnProperty(prefix="app.kafka", name="enabled", havingValue="true")' in CONSUMER,
-    "publisher serializes events for transport without logging serialized payloads": "mapper.writeValueAsString(event)" in PUBLISHER
-        and "log.error(\"Kafka publish failed for quiz attempt {}\", event.attemptId(), failure);" in PUBLISHER
-        and "log.error(\"Kafka publish failed: {}\", json" not in PUBLISHER,
+    # The current implementation uses a transactional outbox: the quiz event is
+    # serialized before it is stored, and this publisher sends the stored payload.
+    # Keep the older direct-publisher shape accepted for historical branches too.
+    "publisher transports serialized events without logging serialized payloads": (
+        ("mapper.writeValueAsString(event)" in PUBLISHER
+         and "log.error(\"Kafka publish failed for quiz attempt {}\", event.attemptId(), failure);" in PUBLISHER)
+        or ("event.getPayload()" in PUBLISHER and "log.warn(\"Kafka outbox delivery failed for event {}; retry scheduled (attempt {})\"" in PUBLISHER)
+    ) and "log.error(\"Kafka publish failed: {}\", json" not in PUBLISHER,
 }
 failed = [name for name, passed in checks.items() if not passed]
 for name, passed in checks.items():

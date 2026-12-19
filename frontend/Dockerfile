@@ -1,7 +1,8 @@
 FROM node:22-alpine AS build
 WORKDIR /workspace
 COPY package.json ./
-RUN npm install --no-audit --no-fund
+COPY package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 

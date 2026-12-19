@@ -96,7 +96,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-BackendAtlas-Local-Development-Secret-Change-Before-Production-2026}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@backendatlas.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe#2026}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:23000,http://localhost:3000,http://localhost:5173}
       TZ: UTC
     networks:
       - frontend-backend

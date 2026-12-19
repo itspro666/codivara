@@ -44,6 +44,10 @@ EXPECTED_INDEXES = {
 
 def git_blob_id(content: bytes) -> str:
     """Return Git's content-addressed blob ID for exact migration bytes."""
+    # Git's default Windows checkout can expose tracked LF blobs as CRLF in the
+    # worktree. Hash the clean, repository-normalized bytes so this safety gate
+    # behaves identically on Windows and Linux.
+    content = content.replace(b"\r\n", b"\n")
     header = f"blob {len(content)}\0".encode("ascii")
     return hashlib.sha1(header + content).hexdigest()
 
