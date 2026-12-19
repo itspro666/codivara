@@ -20,7 +20,7 @@ check(manifest.get('status')=='DRAFT' and manifest.get('reviewRequired') is True
 check(manifest.get('exerciseCount')==14 and len(rows)==14,'manifest contains exactly 14 records')
 check({x.get('slug') for x in rows}==expected,'manifest covers intended advanced exercise batch')
 check(sql.count('UPDATE dsa_exercises e JOIN dsa_topics t ON t.id=e.topic_id')==14,'migration contains 14 guarded updates')
-check(sql.count("AND EXISTS (SELECT 1 FROM dsa_sources s WHERE s.topic_id=t.id AND s.source_review_status='PENDING')")==14,'all updates require DRAFT and pending source review')
+check(sql.count("e.status='DRAFT' AND e.editorial_status='DRAFT' AND EXISTS (SELECT 1 FROM dsa_sources s WHERE s.topic_id=e.topic_id AND s.source_review_status='PENDING')")==14,'all updates require DRAFT and pending source review')
 for forbidden in ("'PUBLISHED'", "'APPROVED'",'DROP TABLE','TRUNCATE TABLE','DELETE FROM'):
     check(forbidden not in sql,f'migration does not approve, publish or destructively mutate ({forbidden})')
 for row in rows:

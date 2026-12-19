@@ -22,6 +22,18 @@ class ApiExceptionHandlerStatusTest {
     }
 
     @Test
+    void unexpectedExceptionsAreLoggedButReturnOnlyGenericServerMessage() {
+        ApiExceptionHandler handler = new ApiExceptionHandler();
+
+        var response = handler.unexpected(new IllegalStateException("private diagnostic detail"));
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
+        assertEquals("An unexpected server error occurred.", response.getBody().get("message"));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                response.getBody().get("message").toString().contains("private diagnostic detail"));
+    }
+
+    @Test
     void preservesExplicitHttpStatusForRateLimitAndRunnerErrors() {
         ApiExceptionHandler handler = new ApiExceptionHandler();
 

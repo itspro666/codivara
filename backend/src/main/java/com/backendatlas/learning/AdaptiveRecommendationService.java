@@ -58,8 +58,7 @@ public class AdaptiveRecommendationService {
         }
 
         List<RankedRecommendation> ranked = new ArrayList<>();
-        for (Topic topic : topics.findAllByActiveTrueOrderByTitleAsc()) {
-            if (!topic.getTechnology().isActive()) continue;
+        for (Topic topic : topics.findAllPublic()) {
             Long topicId = topic.getId();
             int available = questionCounts.getOrDefault(topicId, 0);
             if (available == 0) continue;

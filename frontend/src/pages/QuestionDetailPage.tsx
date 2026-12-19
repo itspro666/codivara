@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Bookmark, BookmarkCheck, Check, CheckCircle2, ChevronRight, Code2, Copy, ExternalLink, Lightbulb, RotateCcw, Sparkles } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { del, get, post, put } from '../lib/api'
@@ -8,19 +8,39 @@ import { ErrorBanner, LoadingState } from '../components/Ui'
 function isSafeExternalUrl(value?: string){if(!value)return false;try{const url=new URL(value);return url.protocol==='https:'||url.protocol==='http:'}catch{return false}}
 
 export default function QuestionDetailPage(){
-  const {id}=useParams();const [question,setQuestion]=useState<Question|null>(null);const [bookmarked,setBookmarked]=useState(false);const [status,setStatus]=useState('');const [loading,setLoading]=useState(true);const [error,setError]=useState('');const [copied,setCopied]=useState(false);const [saving,setSaving]=useState(false)
+  const {id}=useParams();const requestVersion=useRef(0);const copyTimer=useRef<number|null>(null);const [question,setQuestion]=useState<Question|null>(null);const [bookmarked,setBookmarked]=useState(false);const [status,setStatus]=useState('');const [loading,setLoading]=useState(true);const [error,setError]=useState('');const [copied,setCopied]=useState(false);const [saving,setSaving]=useState(false)
   useEffect(()=>{
     let active=true
-    setLoading(true);setError('');setQuestion(null)
+    ++requestVersion.current
+    setLoading(true);setError('');setQuestion(null);setSaving(false);setCopied(false)
     Promise.all([get<Question>(`/questions/${id}`),get<Question[]>('/learning/bookmarks'),get<{status:string|null}>(`/learning/progress/${id}`)])
       .then(([q,b,p])=>{if(!active)return;setQuestion(q);setBookmarked(b.some(x=>x.id===q.id));setStatus(p.status||q.progressStatus||'')})
       .catch(e=>{if(active)setError(e.message)})
       .finally(()=>{if(active)setLoading(false)})
-    return()=>{active=false}
+    return()=>{
+      active=false
+      requestVersion.current++
+      if(copyTimer.current!==null){window.clearTimeout(copyTimer.current);copyTimer.current=null}
+    }
   },[id])
-  const updateStatus=async(value:string)=>{if(!question)return;setSaving(true);try{await put(`/learning/progress/${question.id}`,{status:value});setStatus(value)}catch(e){setError((e as Error).message)}finally{setSaving(false)}}
-  const toggleBookmark=async()=>{if(!question)return;setSaving(true);try{if(bookmarked){await del(`/learning/bookmarks/${question.id}`);setBookmarked(false)}else{await post(`/learning/bookmarks/${question.id}`);setBookmarked(true)}}catch(e){setError((e as Error).message)}finally{setSaving(false)}}
-  const copyCode=async()=>{if(!question?.codeExample)return;try{await navigator.clipboard.writeText(question.codeExample);setCopied(true);window.setTimeout(()=>setCopied(false),1500)}catch{setError('Clipboard access is unavailable in this browser. Select and copy the code manually.')}}
+  const updateStatus=async(value:string)=>{if(!question||saving)return;const version=requestVersion.current;const questionId=question.id;setSaving(true);setError('');try{await put(`/learning/progress/${questionId}`,{status:value});if(requestVersion.current===version)setStatus(value)}catch(e){if(requestVersion.current===version)setError((e as Error).message)}finally{if(requestVersion.current===version)setSaving(false)}}
+  const toggleBookmark=async()=>{if(!question||saving)return;const version=requestVersion.current;const questionId=question.id;setSaving(true);setError('');try{if(bookmarked){await del(`/learning/bookmarks/${questionId}`);if(requestVersion.current===version)setBookmarked(false)}else{await post(`/learning/bookmarks/${questionId}`);if(requestVersion.current===version)setBookmarked(true)}}catch(e){if(requestVersion.current===version)setError((e as Error).message)}finally{if(requestVersion.current===version)setSaving(false)}}
+  const copyCode=async()=>{
+    if(!question?.codeExample)return
+    const version=requestVersion.current
+    try{
+      await navigator.clipboard.writeText(question.codeExample)
+      if(requestVersion.current!==version)return
+      setCopied(true)
+      if(copyTimer.current!==null)window.clearTimeout(copyTimer.current)
+      copyTimer.current=window.setTimeout(()=>{
+        if(requestVersion.current===version)setCopied(false)
+        copyTimer.current=null
+      },1500)
+    }catch{
+      if(requestVersion.current===version)setError('Clipboard access is unavailable in this browser. Select and copy the code manually.')
+    }
+  }
   if(loading)return <LoadingState label="Opening the concept…"/>
   if(!question)return <div className="page-stack">{error&&<ErrorBanner message={error}/>}<Link to="/questions" className="text-link"><ArrowLeft size={15}/> Back to questions</Link><h2>Question unavailable</h2></div>
   return <div className="page-stack detail-page">

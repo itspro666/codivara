@@ -26,18 +26,29 @@ export default function AnalyticsPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([
+    let active = true
+    Promise.allSettled([
       get<DashboardSummary>('/learning/dashboard'),
       get<ProgressSummary>('/learning/progress/summary'),
       get<QuizAttempt[]>('/learning/quiz-history'),
-    ])
-      .then(([dashboard, progressSummary, history]) => {
-        setSummary(dashboard)
-        setProgress(progressSummary)
-        setAttempts(history)
-      })
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'Could not load learning analytics.'))
-      .finally(() => setLoading(false))
+    ]).then(results => {
+      if (!active) return
+      const failures: string[] = []
+      const read = <T,>(index: number, label: string): T | null => {
+        const result = results[index]
+        if (result.status === 'fulfilled') return result.value as T
+        failures.push(label)
+        return null
+      }
+      const dashboard = read<DashboardSummary>(0, 'learning summary')
+      const progressSummary = read<ProgressSummary>(1, 'concept mastery')
+      const history = read<QuizAttempt[]>(2, 'quiz history')
+      if (dashboard) setSummary(dashboard)
+      if (progressSummary) setProgress(progressSummary)
+      if (history) setAttempts(history)
+      if (failures.length) setError(`Some analytics data could not be loaded: ${failures.join(', ')}. Available sections are still shown.`)
+    }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
   }, [])
 
   const averageRecent = useMemo(() => {

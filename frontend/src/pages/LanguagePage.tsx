@@ -7,7 +7,20 @@ type Topic={id:number;title:string;slug:string;description:string;learningLevel:
 type Language={id:number;name:string;slug:string;description:string;versionLabel:string;overview:string;audience:string;officialDocsUrl:string}
 export default function LanguagePage(){
  const {slug=''}=useParams();const [language,setLanguage]=useState<Language|null>(null);const [topics,setTopics]=useState<Topic[]>([]);const [error,setError]=useState('');const [loading,setLoading]=useState(true)
- useEffect(()=>{setLoading(true);Promise.all([get<Language>(`/learning-content/languages/${slug}`),get<Topic[]>(`/learning-content/languages/${slug}/topics`)]).then(([l,t])=>{setLanguage(l);setTopics(t)}).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[slug])
+ useEffect(()=>{
+  let active=true
+  setLoading(true);setError('');setLanguage(null);setTopics([])
+  Promise.allSettled([get<Language>(`/learning-content/languages/${slug}`),get<Topic[]>(`/learning-content/languages/${slug}/topics`)])
+   .then(([languageResult,topicsResult])=>{
+    if(!active)return
+    if(languageResult.status==='rejected'){setError(languageResult.reason?.message||'Could not load this language.');return}
+    setLanguage(languageResult.value)
+    if(topicsResult.status==='fulfilled')setTopics(topicsResult.value)
+    else setError(topicsResult.reason?.message||'The language loaded, but its topic list is temporarily unavailable.')
+   })
+   .finally(()=>{if(active)setLoading(false)})
+  return()=>{active=false}
+ },[slug])
  if(loading)return <LoadingState label="Opening language reference…"/>
  if(!language)return <div className="page-stack">{error&&<ErrorBanner message={error}/>}<Link to="/languages">Back to languages</Link></div>
  const groups=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT']

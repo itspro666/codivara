@@ -1,3 +1,22 @@
+# Build contexts must never include local environment secrets or cryptographic material.
+.env
+.env.*
+**/.env
+**/.env.*
+**/secrets
+**/secrets/**
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.crt
+**/*.cer
+**/id_rsa
+**/id_ed25519
+**/credentials.json
+
+# Generated and machine-specific files.
 **/node_modules
 **/dist
 **/target

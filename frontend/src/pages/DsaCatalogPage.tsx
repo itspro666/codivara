@@ -42,13 +42,17 @@ export default function DsaCatalogPage() {
 
   useEffect(() => {
     let active = true
-    Promise.all([get<DsaCategory[]>('/dsa/categories'), get<DsaProgress[]>('/dsa/progress')])
-      .then(([catalog, learnerProgress]) => {
+    Promise.allSettled([get<DsaCategory[]>('/dsa/categories'), get<DsaProgress[]>('/dsa/progress')])
+      .then(([catalogResult, progressResult]) => {
         if (!active) return
-        setCategories(catalog)
-        setProgress(learnerProgress)
+        if (catalogResult.status === 'rejected') {
+          setError(catalogResult.reason?.message || 'Could not load the DSA curriculum.')
+          return
+        }
+        setCategories(catalogResult.value)
+        if (progressResult.status === 'fulfilled') setProgress(progressResult.value)
+        else setError(progressResult.reason?.message || 'The curriculum loaded, but saved progress is temporarily unavailable.')
       })
-      .catch(err => { if (active) setError(err.message || 'Could not load the DSA curriculum.') })
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])

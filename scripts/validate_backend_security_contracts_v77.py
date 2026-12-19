@@ -21,8 +21,8 @@ SOURCE = {key: path.read_text(encoding="utf-8") for key, path in FILES.items()}
 
 CHECKS = [
     ("admin API requires ADMIN role", lambda: '.requestMatchers("/api/admin/**").hasRole("ADMIN")' in SOURCE["security"]),
-    ("JWT identity is loaded from the current database record", lambda: "users.findById(accountId).filter(AppUser::isEnabled)" in SOURCE["jwt"]),
-    ("JWT authorization role comes from the database", lambda: "grantDatabaseRole(account)" in SOURCE["jwt"] and '"ADMIN"' in SOURCE["jwt"] and '"USER"' in SOURCE["jwt"]),
+    ("JWT identity is loaded from the current database record", lambda: "users.findById(accountId)" in SOURCE["jwt"] and ".filter(AppUser::isEnabled)" in SOURCE["jwt"]),
+    ("JWT authorization role comes from the database", lambda: ".ifPresent(this::grantDatabaseRole)" in SOURCE["jwt"] and 'List.of("USER", "ADMIN")' in SOURCE["jwt"]),
     ("submission details are scoped by public id and owner id", lambda: "WHERE s.public_id=? AND s.user_id=?" in SOURCE["judge"]),
     ("learner submission results exclude hidden rows", lambda: "r.is_hidden=FALSE" in SOURCE["judge"]),
     ("hidden testcase output and diagnostics are discarded before persistence", lambda: "hidden ? null : actualOutput, hidden ? null : failure, hidden" in SOURCE["judge"]),

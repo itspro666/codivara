@@ -33,8 +33,13 @@ class DsaJudgeSubmissionPrivacyTest {
         properties.setRunnerUrl("https://runner.example.test");
         properties.setRunnerToken("unit-test-runner-token-with-at-least-32-bytes");
         runner = mock(DsaRunnerClient.class);
+        when(runner.isReady()).thenReturn(true);
         reservation = mock(DsaSubmissionReservationService.class);
-        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper());
+        org.springframework.transaction.PlatformTransactionManager transactionManager =
+            mock(org.springframework.transaction.PlatformTransactionManager.class);
+        when(transactionManager.getTransaction(any())).thenReturn(mock(org.springframework.transaction.TransactionStatus.class));
+        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation,
+            new ObjectMapper(), transactionManager);
 
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
@@ -98,6 +103,43 @@ class DsaJudgeSubmissionPrivacyTest {
         assertFalse(response.toString().contains("PRIVATE_SOURCE_EXCERPT_FROM_COMPILER"));
         verify(jdbc).update(contains("SET verdict='COMPILE_ERROR',compiler_message=?"),
             eq("Compilation failed. Review your code and try again."), eq(102L));
+    }
+
+    @Test
+    void unexpectedRunnerFailureFinalizesReservedSubmissionWithoutLeakingDetails() {
+        when(reservation.reserve(eq(29L), eq(17L), anyString(), eq("python"), anyString()))
+            .thenReturn(new DsaSubmissionReservationService.Reservation(103L,
+                Map.of("timeLimitMs", 1000, "memoryLimitMb", 64), List.of()));
+        when(runner.execute(any())).thenThrow(new IllegalStateException("PRIVATE_RUNNER_TOKEN_OR_HOST"));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+            () -> service.submit(17L, new SubmitRequest("python", "print(42)")));
+
+        assertEquals(503, exception.getStatusCode().value());
+        assertFalse(exception.getReason().contains("PRIVATE_RUNNER_TOKEN_OR_HOST"));
+        verify(jdbc).update(contains("SET verdict='RUNNER_ERROR', compiler_message=?"),
+            eq("The execution service failed unexpectedly. Please retry later."), eq(103L));
+    }
+
+    @Test
+    void resultPersistenceFailureKeepsGenericResponseEvenWhenRecoveryWriteAlsoFails() {
+        when(reservation.reserve(eq(29L), eq(17L), anyString(), eq("python"), anyString()))
+            .thenReturn(new DsaSubmissionReservationService.Reservation(104L,
+                Map.of("timeLimitMs", 1000, "memoryLimitMb", 64),
+                List.of(testCase(43L, "Visible example", false, "42\\n"))));
+        when(runner.execute(any())).thenReturn(new DsaRunnerClient.RunnerResponse("SUCCESS", "", List.of(
+            result(43L, "COMPLETED", "42\\n", "", 0))));
+        doThrow(new IllegalStateException("PRIVATE_DATABASE_DIAGNOSTIC"))
+            .when(jdbc).update(contains("INSERT INTO dsa_code_submission_test_results"), any(Object[].class));
+        doThrow(new IllegalStateException("PRIVATE_RECOVERY_DIAGNOSTIC"))
+            .when(jdbc).update(contains("WHERE id=? AND verdict='RUNNING'"), any(Object[].class));
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+            () -> service.submit(17L, new SubmitRequest("python", "print(42)")));
+
+        assertEquals(503, exception.getStatusCode().value());
+        assertEquals("The secure code runner result could not be saved. Please retry.", exception.getReason());
+        assertFalse(exception.getReason().contains("PRIVATE_"));
     }
 
     @Test

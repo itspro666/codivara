@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import hmac
 import json
 import os
 import subprocess
@@ -16,12 +15,8 @@ from datetime import datetime, timezone
 
 API = os.environ.get("CODIVARA_API", "http://127.0.0.1:8085")
 WEB = os.environ.get("CODIVARA_WEB", "http://127.0.0.1:3000")
-JWT_SECRET = os.environ["JWT_SECRET"].encode("utf-8")
 ADMIN_EMAIL = os.environ["ADMIN_EMAIL"]
 ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
-# Match the Compose MySQL credentials; retain the CI fixture default for workflows
-# that do not override DB_PASSWORD.
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "atlas_local_password")
 RUN_ID = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
 RUN_ATTEMPT = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
 SUFFIX = f"{RUN_ID}-{RUN_ATTEMPT}"
@@ -58,6 +53,28 @@ def expect(status: int, expected: int | tuple[int, ...], label: str, payload: ob
     print(f"PASS {label}: HTTP {status}")
 
 
+def assert_container_healthy(container_name: str, timeout_seconds: int = 45) -> None:
+    """Require Docker's own healthcheck to agree with the application probe."""
+    deadline = time.time() + timeout_seconds
+    last = "not checked"
+    while time.time() < deadline:
+        result = subprocess.run(
+            ["docker", "inspect", "--format", "{{.State.Health.Status}}", container_name],
+            text=True, capture_output=True, check=False, timeout=10,
+        )
+        if result.returncode != 0:
+            last = result.stderr.strip()
+        else:
+            last = result.stdout.strip()
+            if last == "healthy":
+                print(f"PASS Docker health state {container_name}: healthy")
+                return
+            if last == "<no value>":
+                raise AssertionError(f"Container {container_name} has no Docker healthcheck")
+        time.sleep(3)
+    raise RuntimeError(f"Container {container_name} did not become healthy: {last}")
+
+
 def wait_for_services() -> None:
     deadline = time.time() + 240
     last = "not checked"
@@ -65,7 +82,14 @@ def wait_for_services() -> None:
         try:
             status, payload, _ = request("GET", "/actuator/health")
             if status == 200 and isinstance(payload, dict) and payload.get("status") == "UP":
-                print("PASS backend health: UP")
+                print("PASS backend HTTP readiness: UP")
+                for container_name in (
+                    "backend-atlas-mysql",
+                    "backend-atlas-redis",
+                    "backend-atlas-kafka",
+                    "backend-atlas-api",
+                ):
+                    assert_container_healthy(container_name)
                 break
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:  # service may still be starting
@@ -79,7 +103,8 @@ def wait_for_services() -> None:
         try:
             status, payload, _ = request("GET", "/healthz", base=WEB)
             if status == 200 and payload == "ok":
-                print("PASS frontend health: ok")
+                assert_container_healthy("backend-atlas-web")
+                print("PASS frontend HTTP endpoint and Docker healthcheck: healthy")
                 return
             last = f"HTTP {status}: {payload!r}"
         except Exception as exc:
@@ -90,18 +115,32 @@ def wait_for_services() -> None:
 
 def mysql(sql: str) -> None:
     command = [
-        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
-        "-uatlas", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" backend_atlas -Nse "$1"',
+        "codivara-mysql-fixture", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"MySQL integration fixture update failed: {result.stderr.strip()}")
 
 
+def mysql_root(sql: str) -> None:
+    """Run a narrowly scoped administrative SQL fixture in the disposable CI database."""
+    command = [
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot backend_atlas -e "$1"',
+        "codivara-mysql-root-fixture", sql,
+    ]
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"MySQL administrative fixture failed: {result.stderr.strip()}")
+
+
 def mysql_scalar(sql: str) -> str:
     command = [
-        "docker", "compose", "exec", "-T", "-e", f"MYSQL_PWD={DB_PASSWORD}", "mysql", "mysql",
-        "-uatlas", "backend_atlas", "-Nse", sql,
+        "docker", "compose", "exec", "-T", "mysql", "sh", "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" backend_atlas -Nse "$1"',
+        "codivara-mysql-fixture", sql,
     ]
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     if result.returncode != 0:
@@ -113,17 +152,200 @@ def sql_string(value: str) -> str:
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
-def forge_role(token: str, role: str) -> str:
+def tamper_role_claim(token: str, role: str) -> str:
+    """Change a JWT claim without its signing key; the API must reject the signature."""
     parts = token.split(".")
     if len(parts) != 3:
         raise AssertionError("Application returned a malformed JWT")
     payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
     payload["role"] = role
     encoded = base64.urlsafe_b64encode(json.dumps(payload, separators=(",", ":")).encode()).rstrip(b"=").decode()
-    unsigned = f"{parts[0]}.{encoded}"
-    signature = hmac.new(JWT_SECRET, unsigned.encode("ascii"), hashlib.sha256).digest()
-    signature_text = base64.urlsafe_b64encode(signature).rstrip(b"=").decode()
-    return f"{unsigned}.{signature_text}"
+    return f"{parts[0]}.{encoded}.{parts[2]}"
+
+
+def assert_disposable_mysql_restore_drill() -> None:
+    """Dump and restore the CI-only MySQL database into a separate disposable schema."""
+    shell_script = r"""
+set -eu
+DUMP_FILE="$(mktemp /tmp/codivara-restore-drill.XXXXXX.sql)"
+cleanup() {
+  MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "DROP DATABASE IF EXISTS codivara_restore_drill" >/dev/null 2>&1 || true
+  rm -f "$DUMP_FILE"
+}
+trap cleanup EXIT
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e \
+  "CREATE DATABASE codivara_restore_drill CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysqldump \
+  --single-transaction --routines --triggers --events --hex-blob --no-tablespaces \
+  -uroot backend_atlas > "$DUMP_FILE"
+test -s "$DUMP_FILE"
+
+MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot codivara_restore_drill < "$DUMP_FILE"
+
+SOURCE_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT CONCAT(
+    (SELECT COUNT(*) FROM backend_atlas.app_users), '|',
+    (SELECT COUNT(*) FROM backend_atlas.questions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.topics), '|',
+    (SELECT COUNT(*) FROM backend_atlas.flyway_schema_history), '|',
+    (SELECT COUNT(*) FROM backend_atlas.dsa_code_submissions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.quiz_sessions), '|',
+    (SELECT COUNT(*) FROM backend_atlas.quiz_event_outbox)
+  )")"
+RESTORED_COUNTS="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT CONCAT(
+    (SELECT COUNT(*) FROM codivara_restore_drill.app_users), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.questions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.topics), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.flyway_schema_history), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.dsa_code_submissions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_sessions), '|',
+    (SELECT COUNT(*) FROM codivara_restore_drill.quiz_event_outbox)
+  )")"
+if [ "$SOURCE_COUNTS" != "$RESTORED_COUNTS" ]; then
+  printf 'Restore row-count mismatch: source=%s restored=%s\n' "$SOURCE_COUNTS" "$RESTORED_COUNTS" >&2
+  exit 21
+fi
+
+RESTORED_INDEXES="$(MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -Nse \
+  "SELECT COUNT(DISTINCT CONCAT(table_name, '.', index_name))
+   FROM information_schema.statistics
+   WHERE table_schema = 'codivara_restore_drill'
+     AND ((table_name = 'bookmarks' AND index_name = 'idx_bookmark_user_created_id')
+       OR (table_name = 'dsa_code_submissions' AND index_name IN (
+         'idx_dsa_submission_user_time',
+         'idx_dsa_submission_verdict_time',
+         'idx_dsa_submission_exercise_user_time'))
+       OR (table_name = 'quiz_sessions' AND index_name IN (
+         'idx_quiz_session_submitted_retention',
+         'idx_quiz_session_expiry_retention'))
+       OR (table_name = 'quiz_event_outbox' AND index_name IN (
+         'PRIMARY', 'uk_quiz_event_outbox_event_id', 'idx_quiz_event_outbox_pending')))"
+)"
+if [ "$RESTORED_INDEXES" != "9" ]; then
+  printf 'Restore index mismatch: expected 9 reviewed indexes, found %s\n' "$RESTORED_INDEXES" >&2
+  exit 22
+fi
+
+printf 'PASS restore drill: row counts match (%s); all 9 reviewed indexes restored\n' "$SOURCE_COUNTS"
+"""
+    result = subprocess.run(
+        ["docker", "compose", "exec", "-T", "mysql", "sh", "-c", shell_script],
+        text=True, capture_output=True, check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Disposable MySQL backup/restore drill failed: "
+            f"{result.stderr.strip() or result.stdout.strip()}"
+        )
+    output = result.stdout.strip()
+    if "PASS restore drill:" not in output:
+        raise AssertionError(f"Restore drill did not report its success marker: {output!r}")
+    print(output)
+
+
+def assert_flyway_migrations_applied() -> None:
+    """Verify the disposable Compose MySQL database completed its Flyway migration."""
+    history = mysql_scalar(
+        "SELECT CONCAT(COUNT(*), '|', "
+        "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
+        "COALESCE(MIN(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(MAX(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0)) "
+        "FROM flyway_schema_history"
+    )
+    try:
+        history_count, successful_versions, first_version, latest_version, failed_count = (
+            int(value) for value in history.split("|")
+        )
+    except (TypeError, ValueError) as exc:
+        raise AssertionError(f"Unexpected Flyway history response: {history!r}") from exc
+
+    checksum_gaps = int(mysql_scalar(
+        "SELECT COUNT(*) FROM flyway_schema_history WHERE type = 'SQL' AND checksum IS NULL"
+    ))
+    if checksum_gaps:
+        raise AssertionError(
+            f"Flyway history contains {checksum_gaps} SQL migration rows without checksums"
+        )
+
+    if (
+        history_count != 55
+        or successful_versions != 55
+        or first_version != 1
+        or latest_version != 55
+        or failed_count != 0
+    ):
+        raise AssertionError(
+            "Flyway history must contain exactly one successful SQL migration for every version V1–V55 "
+            "and no failed entries: "
+            f"rows={history_count}, successful_versions={successful_versions}, "
+            f"range=V{first_version}–V{latest_version}, failed={failed_count}"
+        )
+
+    recent_successes = int(mysql_scalar(
+        "SELECT COUNT(DISTINCT version) FROM flyway_schema_history "
+        "WHERE version IN ('48','49','50','51','52','53','54','55') AND success = 1"
+    ))
+    if recent_successes != 8:
+        raise AssertionError(
+            f"Expected successful Flyway V48–V55 entries, found {recent_successes}/8"
+        )
+    print(
+        "PASS Flyway database migration: "
+        f"{history_count} history rows, {successful_versions} successful SQL versions (V{first_version}–V{latest_version}), "
+        f"no failed entries, {checksum_gaps} SQL checksum gaps; V48–V55 successful"
+    )
+
+    outbox_indexes = mysql_scalar(
+        "SELECT COUNT(DISTINCT index_name) FROM information_schema.statistics "
+        "WHERE table_schema = DATABASE() AND table_name = 'quiz_event_outbox' "
+        "AND index_name IN ('PRIMARY', 'uk_quiz_event_outbox_event_id', 'idx_quiz_event_outbox_pending')"
+    )
+    if outbox_indexes != "3":
+        raise AssertionError(f"Quiz outbox is missing expected indexes: {outbox_indexes}/3")
+    outbox_columns = mysql_scalar(
+        "SELECT COUNT(*) FROM information_schema.columns "
+        "WHERE table_schema = DATABASE() AND table_name = 'quiz_event_outbox' "
+        "AND column_name IN ('event_id', 'event_type', 'aggregate_id', 'payload', 'attempts', "
+        "'next_attempt_at', 'created_at', 'published_at', 'last_error')"
+    )
+    if outbox_columns != "9":
+        raise AssertionError(f"Quiz outbox is missing expected columns: {outbox_columns}/9")
+    print("PASS quiz transactional outbox schema: 9 columns and 3 indexes")
+
+    mysql_version = mysql_scalar("SELECT VERSION()")
+    if not mysql_version.startswith("8.4."):
+        raise AssertionError(f"Expected the Compose MySQL 8.4 runtime, found {mysql_version!r}")
+    print(f"PASS database engine version: MySQL {mysql_version}")
+
+    expected_indexes = (
+        ("bookmarks", "idx_bookmark_user_created_id", "user_id, created_at, id"),
+        ("dsa_code_submissions", "idx_dsa_submission_user_time", "user_id, submitted_at"),
+        ("dsa_code_submissions", "idx_dsa_submission_verdict_time", "verdict, submitted_at"),
+        ("quiz_sessions", "idx_quiz_session_submitted_retention", "submitted_at, id"),
+        ("quiz_sessions", "idx_quiz_session_expiry_retention", "expires_at, id"),
+        ("dsa_code_submissions", "idx_dsa_submission_exercise_user_time", "exercise_id, user_id, submitted_at"),
+    )
+    for table, index_name, expected_columns in expected_indexes:
+        engine = mysql_scalar(
+            "SELECT COALESCE(MAX(engine), '') FROM information_schema.tables "
+            f"WHERE table_schema = DATABASE() AND table_name = '{table}'"
+        )
+        if engine.upper() != "INNODB":
+            raise AssertionError(f"Expected {table} to use InnoDB, found {engine!r}")
+        actual_columns = mysql_scalar(
+            "SELECT COALESCE(GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR ', '), '') "
+            "FROM information_schema.statistics "
+            f"WHERE table_schema = DATABASE() AND table_name = '{table}' AND index_name = '{index_name}'"
+        )
+        if actual_columns != expected_columns:
+            raise AssertionError(
+                f"Index {index_name} has columns {actual_columns!r}; expected {expected_columns!r}"
+            )
+        print(f"PASS database index: {table}.{index_name} ({actual_columns})")
 
 
 def assert_security_headers() -> None:
@@ -159,14 +381,109 @@ def auth_and_database_authorization() -> None:
     status, _, _ = request("GET", "/api/auth/me", token=token)
     expect(status, 200, "newly registered user's identity endpoint")
 
+    # Exercise the real quiz transaction and prove its outbox row commits with the attempt.
+    status, quiz, _ = request("POST", "/api/quizzes/start", token=token, body={
+        "topicId": None,
+        "limit": 3,
+    })
+    expect(status, 200, "learner starts a quiz for transactional outbox smoke test")
+    quiz_questions = quiz.get("questions", [])
+    if not quiz_questions:
+        raise AssertionError("Quiz smoke test requires at least one published MCQ question")
+    quiz_answers = {}
+    for question in quiz_questions:
+        options = question.get("options", [])
+        if not options:
+            raise AssertionError(f"Published quiz question {question.get('id')} has no answer options")
+        quiz_answers[str(question["id"])] = options[0]["id"]
+
+    # Force the outbox INSERT to fail once. The quiz attempt and session update must roll back too.
+    attempt_count_before = mysql_scalar(
+        f"SELECT COUNT(*) FROM quiz_attempts WHERE user_id = {int(user_id)}"
+    )
+    mysql_root("DROP TRIGGER IF EXISTS ci_fail_outbox_insert")
+    mysql_root(
+        "CREATE TRIGGER ci_fail_outbox_insert BEFORE INSERT ON quiz_event_outbox "
+        "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'CI outbox failure injection'"
+    )
+    try:
+        failed_status, _, _ = request("POST", "/api/quizzes/submit", token=token, body={
+            "sessionId": quiz["sessionId"],
+            "answers": quiz_answers,
+            "durationSeconds": 0,
+            "mode": "QUIZ",
+        })
+        expect(failed_status, 500, "outbox insert failure aborts quiz submission")
+    finally:
+        mysql_root("DROP TRIGGER IF EXISTS ci_fail_outbox_insert")
+
+    session_submitted = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_sessions "
+        f"WHERE public_id = '{quiz['sessionId']}' AND submitted_at IS NOT NULL"
+    )
+    attempt_count_after_failure = mysql_scalar(
+        f"SELECT COUNT(*) FROM quiz_attempts WHERE user_id = {int(user_id)}"
+    )
+    if session_submitted != "0" or attempt_count_after_failure != attempt_count_before:
+        raise AssertionError(
+            "Outbox insert failure did not roll back the quiz session and attempt together: "
+            f"submitted_sessions={session_submitted}, attempts_before={attempt_count_before}, "
+            f"attempts_after={attempt_count_after_failure}"
+        )
+    print("PASS transactional outbox: failed event insert rolled back quiz attempt and session state")
+
+    status, submitted, _ = request("POST", "/api/quizzes/submit", token=token, body={
+        "sessionId": quiz["sessionId"],
+        "answers": quiz_answers,
+        "durationSeconds": 0,
+        "mode": "QUIZ",
+    })
+    expect(status, 200, "quiz submission commits attempt and transactional outbox event")
+    attempt_id = int(submitted["attemptId"])
+    outbox_rows = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_event_outbox "
+        f"WHERE aggregate_id = {attempt_id} AND event_type = 'QUIZ_COMPLETED' "
+        "AND JSON_VALID(payload) "
+        f"AND JSON_UNQUOTE(JSON_EXTRACT(payload, '$.attemptId')) = '{attempt_id}' "
+        f"AND JSON_UNQUOTE(JSON_EXTRACT(payload, '$.userId')) = '{int(user_id)}'"
+    )
+    if outbox_rows != "1":
+        raise AssertionError(
+            f"Quiz attempt {attempt_id} did not produce exactly one matching durable outbox event: {outbox_rows}"
+        )
+    print("PASS transactional outbox: quiz attempt and matching JSON event persisted")
+
+    status, _, _ = request("POST", "/api/quizzes/submit", token=token, body={
+        "sessionId": quiz["sessionId"],
+        "answers": quiz_answers,
+        "durationSeconds": 0,
+        "mode": "QUIZ",
+    })
+    expect(status, 409, "duplicate quiz submission is rejected")
+    duplicate_rows = mysql_scalar(
+        "SELECT COUNT(*) FROM quiz_event_outbox "
+        f"WHERE aggregate_id = {attempt_id} AND event_type = 'QUIZ_COMPLETED'"
+    )
+    if duplicate_rows != "1":
+        raise AssertionError(
+            f"Duplicate quiz submission changed outbox event count for attempt {attempt_id}: {duplicate_rows}"
+        )
+    print("PASS transactional outbox: duplicate quiz submission did not create another event")
+
     unique_lang = {
         "name": f"CI Authorization {SUFFIX}",
         "slug": f"ci-authorization-{SUFFIX}",
         "description": "Ephemeral Docker integration fixture.",
     }
-    forged = forge_role(token, "ADMIN")
-    status, payload, _ = request("POST", "/api/admin/languages", token=forged, body=unique_lang)
-    expect(status, 403, "forged ADMIN role claim is ignored")
+    tampered = tamper_role_claim(token, "ADMIN")
+    status, _, _ = request("GET", "/api/auth/me", token=tampered)
+    expect(status, 401, "JWT with modified role claim and unchanged signature is rejected")
+
+    # A valid USER token must be authenticated but cannot access ADMIN-only endpoints.
+    # The backend unit test separately verifies a correctly signed ADMIN claim is ignored
+    # when the account's current database role is USER.
+    status, payload, _ = request("POST", "/api/admin/languages", token=token, body=unique_lang)
+    expect(status, 403, "valid USER token cannot invoke administrator endpoint")
 
     # The same already-issued token must pick up a database promotion immediately.
     mysql(f"UPDATE app_users SET role='ADMIN' WHERE id={int(user_id)}")
@@ -397,15 +714,20 @@ def dsa_learning_and_progress() -> None:
     ]
     status, import_result, _ = request("POST", f"{judge_path}/test-cases/import", token=admin_token, body={"testCases": judge_cases})
     expect(status, 200, "admin bulk-imports bounded DSA testcase drafts")
-    imported_inventory = import_result.get("testCases", [])
-    imported_titles = {case["title"] for case in judge_cases}
-    imported_cases = [row for row in imported_inventory if row.get("title") in imported_titles]
-    if (len(imported_cases) != len(judge_cases)
-            or {row.get("title") for row in imported_cases} != imported_titles
-            or any(row.get("status") != "DRAFT" for row in imported_cases)):
+    existing_testcase_ids = {
+        str(row.get("id")) for row in judge_admin.get("testCases", [])
+    }
+    imported_cases = import_result.get("testCases", [])
+    newly_imported_cases = [
+        row for row in imported_cases if str(row.get("id")) not in existing_testcase_ids
+    ]
+    if (len(newly_imported_cases) != len(judge_cases)
+            or any(row.get("status") != "DRAFT" for row in newly_imported_cases)):
+        imported_statuses = [row.get("status") for row in newly_imported_cases]
         raise AssertionError(
-            "Bulk-imported judge testcases were not all present as DRAFT: "
-            f"{[{key: row.get(key) for key in ('id', 'title', 'status')} for row in imported_cases]!r}"
+            "Bulk-imported judge testcases were not retained as DRAFT "
+            f"(expected {len(judge_cases)} new rows; received {len(newly_imported_cases)}; "
+            f"statuses={imported_statuses!r})"
         )
     print("PASS DSA judge bulk import: all imported rows remain DRAFT until individual review")
 
@@ -418,7 +740,14 @@ def dsa_learning_and_progress() -> None:
     status, _, _ = request("GET", judge_path, token=normal_user["accessToken"])
     expect(status, 403, "non-admin cannot read administrator judge inventory")
 
-    judge_cases.append({"title": "CONFIDENTIAL hidden edge case", "stdin": "5\n1 2 3 4 5\n", "expectedStdout": "5\n", "hidden": True, "sortOrder": 3})
+    hidden_case = {
+        "title": f"CI_SECRET_HIDDEN_{SUFFIX}",
+        "stdin": "5\n-987654321 0 987654321 1234567890 -1234567890\n",
+        "expectedStdout": "1234567890\n",
+        "hidden": True,
+        "sortOrder": 3,
+    }
+    judge_cases.append(hidden_case)
     created_cases = imported_cases
     status, created_case, _ = request("POST", f"{judge_path}/test-cases", token=admin_token, body=judge_cases[-1])
     expect(status, 201, "admin creates hidden DSA testcase draft")
@@ -438,14 +767,28 @@ def dsa_learning_and_progress() -> None:
     expect(status, 200, "admin activates DSA judge after required testcase review")
     status, public_judge, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/judge-config")
     expect(status, 200, "learner can view reviewed public judge contract")
-    if len(public_judge.get("sampleCases", [])) != 2 or "CONFIDENTIAL" in json.dumps(public_judge) or "1 2 3 4 5" in json.dumps(public_judge):
-        raise AssertionError("Hidden DSA testcase details leaked through the public judge configuration")
+    expected_public_samples = {
+        (row.get("title"), row.get("stdin"), row.get("expectedStdout"))
+        for row in created_cases if not row.get("hidden")
+    }
+    actual_public_samples = {
+        (row.get("title"), row.get("stdin"), row.get("expectedStdout"))
+        for row in public_judge.get("sampleCases", [])
+    }
+    serialized_public_judge = json.dumps(public_judge)
+    if expected_public_samples != actual_public_samples:
+        raise AssertionError(
+            "Public judge configuration must contain exactly the approved non-hidden testcase inventory "
+            f"(expected {len(expected_public_samples)} visible cases; received {len(actual_public_samples)})."
+        )
+    if hidden_case["title"] in serialized_public_judge or hidden_case["stdin"] in serialized_public_judge:
+        raise AssertionError("Hidden DSA testcase title or input leaked through the public judge configuration")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/submissions", token=admin_token, body={
         "language": "python", "sourceCode": "print(max([8, 3, 11, 5]))\n",
     })
     expect(status, 503, "DSA judge fails closed when trusted runner is not configured")
     status, _, _ = request("GET", "/api/dsa/submissions/nonexistent", token=None)
-    expect(status, (401, 403), "unauthenticated DSA submission history request is denied")
+    expect(status, 401, "DSA submission history requires authentication")
 
     # Insert only non-sensitive synthetic history rows to prove account ownership and
     # hidden-result privacy independently of the intentionally disabled execution runner.
@@ -488,7 +831,7 @@ def dsa_learning_and_progress() -> None:
     print("PASS DSA online-judge review gates and hidden-test privacy")
 
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", body={"notes": "Unauthenticated request must be denied."})
-    expect(status, (401, 403), "unauthenticated DSA exercise attempt request is denied")
+    expect(status, 401, "DSA exercise attempt requires authentication")
     status, _, _ = request("POST", f"/api/dsa/exercises/{exercise_id}/attempt", token=admin_token, body={"notes": "Integration fixture attempt."})
     expect(status, 204, "DSA user-scoped self-reported exercise attempt")
     status, solution, _ = request("GET", f"/api/dsa/exercises/{exercise_id}/solution", token=admin_token)
@@ -528,27 +871,91 @@ def dsa_learning_and_progress() -> None:
     if any(item.get("topicSlug") == "arrays" for item in other_progress):
         raise AssertionError("DSA progress leaked across user accounts")
     status, other_attempts, _ = request("GET", "/api/dsa/topics/arrays/exercise-attempts", token=other_user["accessToken"])
-    expect(status, 200, "second user's DSA exercise-attempt endpoint")
-    other_exercise_attempt = next(
-        (item for item in other_attempts if item.get("exerciseId") == exercise_id),
-        None,
+    expect(status, 200, "second user's DSA exercise-attempt endpoint", other_attempts)
+    other_users_exercise = next(
+        (row for row in other_attempts if int(row.get("exerciseId", -1)) == int(exercise_id)), None
     )
-    if (
-        other_exercise_attempt is None
-        or int(other_exercise_attempt.get("attemptCount") or 0) != 0
-        or other_exercise_attempt.get("attemptStatus") is not None
-        or other_exercise_attempt.get("lastAttemptAt") is not None
-    ):
-        raise AssertionError("DSA exercise attempts leaked across user accounts")
+    if other_users_exercise is None:
+        raise AssertionError("Second user's exercise-attempt view omitted a published exercise")
+    leaked_activity = [
+        row for row in other_attempts
+        if int(row.get("attemptCount") or 0) > 0
+        or row.get("lastAttemptAt") is not None
+        or row.get("attemptStatus") is not None
+        or int(row.get("judgeSubmissionCount") or 0) > 0
+        or int(row.get("acceptedSubmissionCount") or 0) > 0
+        or row.get("latestJudgeVerdict") is not None
+        or row.get("latestJudgeAt") is not None
+    ]
+    if leaked_activity:
+        raise AssertionError("DSA exercise attempts or submission aggregates leaked across user accounts")
     print("PASS DSA progress and self-reported attempts are account-scoped")
+
+
+def restart_backend_and_verify_flyway() -> None:
+    """Prove SIGTERM shutdown is clean and startup reuses existing migrations."""
+    history_snapshot_sql = (
+        "SELECT CONCAT(COUNT(*), '|', "
+        "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
+        "COALESCE(MIN(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(MAX(CASE WHEN type = 'SQL' AND success = 1 THEN CAST(version AS UNSIGNED) END), 0), '|', "
+        "COALESCE(SUM(CASE WHEN success = 0 THEN 1 ELSE 0 END), 0), '|', "
+        "SUM(CASE WHEN type = 'SQL' AND checksum IS NULL THEN 1 ELSE 0 END)) "
+        "FROM flyway_schema_history"
+    )
+    history_before = mysql_scalar(history_snapshot_sql)
+    stopped = subprocess.run(
+        ["docker", "compose", "stop", "backend"],
+        text=True, capture_output=True, check=False, timeout=60,
+    )
+    if stopped.returncode != 0:
+        raise RuntimeError(f"Backend graceful stop failed: {stopped.stderr.strip()}")
+    exit_code = subprocess.run(
+        ["docker", "inspect", "--format", "{{.State.ExitCode}}", "backend-atlas-api"],
+        text=True, capture_output=True, check=False, timeout=15,
+    )
+    if exit_code.returncode != 0 or exit_code.stdout.strip() != "0":
+        raise AssertionError(
+            "Backend did not exit cleanly after SIGTERM: "
+            f"exit_code={exit_code.stdout.strip()!r}, error={exit_code.stderr.strip()!r}"
+        )
+    started = subprocess.run(
+        ["docker", "compose", "start", "backend"],
+        text=True, capture_output=True, check=False, timeout=60,
+    )
+    if started.returncode != 0:
+        raise RuntimeError(f"Backend start after graceful-stop test failed: {started.stderr.strip()}")
+    deadline = time.time() + 180
+    last = "not checked"
+    while time.time() < deadline:
+        try:
+            status, payload, _ = request("GET", "/actuator/health/readiness")
+            if status == 200 and isinstance(payload, dict) and payload.get("status") == "UP":
+                break
+            last = f"HTTP {status}: {payload!r}"
+        except Exception as exc:
+            last = repr(exc)
+        time.sleep(3)
+    else:
+        raise RuntimeError(f"Backend did not become ready after restart: {last}")
+    history_after = mysql_scalar(history_snapshot_sql)
+    if history_after != history_before:
+        raise AssertionError(
+            f"Flyway history changed across a no-change backend restart: {history_before} -> {history_after}"
+        )
+    assert_flyway_migrations_applied()
+    print("PASS backend graceful stop/start: exit code 0, readiness recovered and Flyway history remained unchanged")
 
 
 def main() -> None:
     wait_for_services()
+    assert_flyway_migrations_applied()
+    assert_disposable_mysql_restore_drill()
     assert_security_headers()
     auth_and_database_authorization()
     content_review_and_search()
     dsa_learning_and_progress()
+    restart_backend_and_verify_flyway()
     print("\nCodivara Docker integration checks completed successfully.")
 
 

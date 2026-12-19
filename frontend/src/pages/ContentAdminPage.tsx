@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BookOpen, CheckCircle2, ClipboardList, FileText, RefreshCw, Save, ShieldCheck, Upload } from 'lucide-react'
 import { get, post } from '../lib/api'
@@ -15,6 +15,7 @@ type Draft = {
 }
 
 export default function ContentAdminPage() {
+  const mounted = useRef(false)
   const [kind, setKind] = useState<Kind>('reference')
   const [languages, setLanguages] = useState<Lang[]>([])
   const [topics, setTopics] = useState<Topic[]>([])
@@ -41,25 +42,31 @@ export default function ContentAdminPage() {
 
   const refreshDrafts = useCallback(async () => {
     const records = await get<Draft[]>('/admin/learning-content/drafts?limit=1000')
-    setDrafts(records)
+    if (mounted.current) setDrafts(records)
   }, [])
 
   useEffect(() => {
+    mounted.current = true
+    let active = true
     Promise.all([
       get<Lang[]>('/catalog/languages'),
       refreshDrafts(),
     ]).then(([items]) => {
+      if (!active) return
       setLanguages(items)
       if (items[0]) setLanguageId(String(items[0].id))
-    }).catch(e => setError((e as Error).message)).finally(() => setLoading(false))
+    }).catch(e => { if (active) setError((e as Error).message) }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false; mounted.current = false }
   }, [refreshDrafts])
 
   const selected = languages.find(l => String(l.id) === languageId)
   useEffect(() => {
+    let active = true
     if (!selected) { setTopics([]); return }
     get<Topic[]>(`/learning-content/languages/${selected.slug}/topics`)
-      .then(items => { setTopics(items); setTopicId(items[0] ? String(items[0].id) : '') })
-      .catch(e => setError((e as Error).message))
+      .then(items => { if (active) { setTopics(items); setTopicId(items[0] ? String(items[0].id) : '') } })
+      .catch(e => { if (active) setError((e as Error).message) })
+    return () => { active = false }
   }, [selected?.slug])
 
   const makeSlug = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -91,11 +98,12 @@ export default function ContentAdminPage() {
         codeExample: code, expectedOutput: output, experienceLevel: 'FRESHER',
       }
       const result = await post<{ id: number; contentType: string; status: string }>(`/admin/learning-content/${kind}`, payload)
+      if (!mounted.current) return
       setSuccess(`${result.contentType} saved as ${result.status.toLowerCase()} · ID ${result.id}.`)
       setTitle(''); setSlug(''); setSummary(''); setContent(''); setCode(''); setOutput('')
       setLanguageVersion(''); setShortAnswer(''); setSourceUrl(''); setSourceSectionHint('')
       setSourceVersion(''); setLicenceNotes(''); await refreshDrafts()
-    } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+    } catch (e) { if (mounted.current) setError((e as Error).message) } finally { if (mounted.current) setBusy(false) }
   }
 
   const verifySource = async (record: Draft) => {
@@ -113,8 +121,9 @@ export default function ContentAdminPage() {
         contentType: record.contentType, contentId: record.id, sourceRecordUrl: record.sourceUrl, sourceUrl, exactSection,
         sourceVersion, reviewNotes,
       })
+      if (!mounted.current) return
       setSuccess(`Exact source reviewed for ${record.title}.`); await refreshDrafts()
-    } catch (e) { setError((e as Error).message) }
+    } catch (e) { if (mounted.current) setError((e as Error).message) }
   }
 
   const markReviewed = async (record: Draft) => {
@@ -126,8 +135,9 @@ export default function ContentAdminPage() {
         reviewStatus: 'VERIFIED',
         reviewNotes: 'Editorial review confirmed by an administrator in the Codivara review queue.',
       })
+      if (!mounted.current) return
       setSuccess(`Editorial review recorded for ${record.title}.`); await refreshDrafts()
-    } catch (e) { setError((e as Error).message) }
+    } catch (e) { if (mounted.current) setError((e as Error).message) }
   }
 
   const publish = async (record: Draft) => {
@@ -135,8 +145,9 @@ export default function ContentAdminPage() {
     setError(''); setSuccess('')
     try {
       await post('/admin/learning-content/publish', { contentType: record.contentType, contentId: record.id })
+      if (!mounted.current) return
       setSuccess(`Published: ${record.title}`); await refreshDrafts()
-    } catch (e) { setError((e as Error).message) }
+    } catch (e) { if (mounted.current) setError((e as Error).message) }
   }
 
   if (loading) return <LoadingState label="Loading content studio…" />

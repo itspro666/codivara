@@ -14,8 +14,9 @@ function safeDifficulty(value: string | null) {
 }
 
 function safePage(value: string | null) {
-  const parsed = Number.parseInt(value ?? '0', 10)
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0
+  if (value == null || !/^\d+$/.test(value)) return 0
+  const parsed = Number(value)
+  return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : 0
 }
 
 export default function QuestionsPage() {
@@ -52,7 +53,7 @@ export default function QuestionsPage() {
 
   const requestQuery = useMemo(() => {
     const query = new URLSearchParams()
-    if (search.trim()) query.set('search', search.trim())
+    if (search.trim()) query.set('search', search.trim().slice(0, 120))
     if (technologyId) query.set('technologyId', technologyId)
     if (topicId) query.set('topicId', topicId)
     if (difficulty) query.set('difficulty', difficulty)
@@ -118,6 +119,7 @@ export default function QuestionsPage() {
             aria-label="Search interview questions"
             placeholder="Search a concept, keyword or question..."
             value={search}
+            maxLength={120}
             onChange={(event) => updateFilter('search', event.target.value)}
           />
           {search && <button type="button" className="clear-search" aria-label="Clear search" onClick={() => updateFilter('search', '')}><X size={15} /></button>}
@@ -145,7 +147,7 @@ export default function QuestionsPage() {
         </div>
       </section>
 
-      {loading ? <LoadingState label="Finding relevant questions…" /> : pageData?.content.length ? (
+      {loading ? <LoadingState label="Finding relevant questions…" /> : error ? null : pageData?.content.length ? (
         <>
           <div className="results-heading"><span>Showing <b>{pageData.content.length}</b> of <b>{pageData.totalElements}</b> questions</span><span>Sorted by newest</span></div>
           <div className="question-grid question-results">{pageData.content.map((question) => <QuestionCard question={question} key={question.id} />)}</div>

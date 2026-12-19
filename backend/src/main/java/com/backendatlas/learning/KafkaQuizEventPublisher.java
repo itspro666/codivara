@@ -1,55 +1,54 @@
 package com.backendatlas.learning;
-
-import tools.jackson.databind.ObjectMapper;
+import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.support.TransactionSynchronization;
-import org.springframework.transaction.support.TransactionSynchronizationManager;
-
+import org.springframework.transaction.annotation.Transactional;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 @Component
 @ConditionalOnProperty(prefix="app.kafka", name="enabled", havingValue="true")
-public class KafkaQuizEventPublisher implements QuizEventPublisher {
-    private static final Logger log = LoggerFactory.getLogger(KafkaQuizEventPublisher.class);
-    private final KafkaTemplate<String, String> kafka;
-    private final ObjectMapper mapper;
-
-    public KafkaQuizEventPublisher(KafkaTemplate<String, String> kafka, ObjectMapper mapper) {
-        this.kafka = kafka;
-        this.mapper = mapper;
+public class KafkaQuizEventPublisher {
+    private static final Logger log=LoggerFactory.getLogger(KafkaQuizEventPublisher.class);
+    private static final String TOPIC="atlas.quiz.completed";
+    private final KafkaTemplate<String,String> kafka;
+    private final QuizEventOutboxRepository repository;
+    public KafkaQuizEventPublisher(KafkaTemplate<String,String> kafka,QuizEventOutboxRepository repository) {
+        this.kafka=kafka; this.repository=repository;
     }
-
-    @Override
-    public void publish(QuizCompletedEvent event) {
-        // Publish only after the quiz transaction commits, so consumers never see an event
-        // for a quiz attempt that later rolls back in MySQL.
-        if (TransactionSynchronizationManager.isSynchronizationActive()) {
-            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-                @Override
-                public void afterCommit() {
-                    send(event);
+    @Scheduled(fixedDelayString="${app.kafka.outbox.poll-interval-ms:5000}")
+    @Transactional
+    public void dispatchPendingEvents() {
+        List<QuizEventOutbox> pending=repository.findPendingForUpdate(
+            LocalDateTime.now(),org.springframework.data.domain.PageRequest.of(0,10));
+        for(QuizEventOutbox event:pending) {
+            try {
+                var result=kafka.send(TOPIC,event.getEventId(),event.getPayload()).get(5,TimeUnit.SECONDS);
+                RecordMetadata metadata=result.getRecordMetadata();
+                event.markPublished(LocalDateTime.now());
+                log.debug("Published outbox event {} to Kafka partition {} offset {}",
+                    event.getEventId(),metadata.partition(),metadata.offset());
+            } catch(Exception failure) {
+                event.markFailed(LocalDateTime.now(),failure);
+                log.warn("Kafka outbox delivery failed for event {}; retry scheduled (attempt {})",
+                    event.getEventId(),event.getAttempts());
+                if(failure instanceof InterruptedException) {
+                    Thread.currentThread().interrupt();
+                    break;
                 }
-            });
-        } else {
-            send(event);
+            }
         }
     }
 
-    private void send(QuizCompletedEvent event) {
-        try {
-            String json = mapper.writeValueAsString(event);
-            kafka.send("atlas.quiz.completed", String.valueOf(event.attemptId()), json)
-                    .whenComplete((result, failure) -> {
-                        if (failure != null) {
-                            log.error("Kafka publish failed for quiz attempt {}", event.attemptId(), failure);
-                        } else {
-                            log.debug("Published quiz completion event for attempt {}", event.attemptId());
-                        }
-                    });
-        } catch (Exception ex) {
-            log.error("Unable to publish quiz completion event for attempt {}", event.attemptId(), ex);
-        }
+    @Scheduled(cron="${app.kafka.outbox.retention-cron:0 30 3 * * *}")
+    @Transactional
+    public void prunePublishedEvents() {
+        int deleted = repository.deletePublishedBefore(LocalDateTime.now().minusDays(30));
+        if (deleted > 0) log.info("Pruned {} published quiz outbox events older than 30 days", deleted);
     }
+
 }

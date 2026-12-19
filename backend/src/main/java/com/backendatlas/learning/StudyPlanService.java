@@ -25,6 +25,9 @@ public class StudyPlanService {
 
     @Transactional
     public void recordQuiz(Long userId, int questions, int durationSeconds) {
+        if (userId == null || userId <= 0) {
+            throw new IllegalArgumentException("A valid account is required to record quiz activity.");
+        }
         int safeQuestions = Math.max(0, Math.min(questions, 100));
         int safeSeconds = Math.max(0, Math.min(durationSeconds, 21600));
         jdbc.update("""
@@ -53,7 +56,7 @@ public class StudyPlanService {
         jdbc.query("""
                 SELECT activity_date, questions_completed, seconds_practiced, quiz_attempts
                 FROM learning_daily_activity
-                WHERE user_id = ? AND activity_date <= ?
+                WHERE user_id = ? AND activity_date BETWEEN ? AND ?
                 ORDER BY activity_date ASC
                 """, rs -> {
             LocalDate date = rs.getDate("activity_date").toLocalDate();
@@ -62,15 +65,15 @@ public class StudyPlanService {
             int attempts = rs.getInt("quiz_attempts");
             activity.put(date, new ActivityDayDto(date, questions, minutes, attempts,
                     questions >= goal.dailyQuestionTarget() && minutes >= goal.dailyMinuteTarget()));
-        }, userId, Date.valueOf(today));
+        }, userId, Date.valueOf(today.minusDays(29)), Date.valueOf(today));
 
         ActivityDayDto todayActivity = activity.getOrDefault(today, new ActivityDayDto(today, 0, 0, 0, false));
-        List<LocalDate> activeDates = activity.values().stream()
+        List<LocalDate> recentActiveDates = activity.values().stream()
                 .filter(day -> day.quizAttempts() > 0)
                 .map(ActivityDayDto::date).sorted().toList();
-        Streaks streaks = calculateStreaks(activeDates, today);
-        int activeWeek = (int) activeDates.stream().filter(d -> !d.isBefore(today.minusDays(6))).count();
-        int active30 = (int) activeDates.stream().filter(d -> !d.isBefore(today.minusDays(29))).count();
+        Streaks streaks = loadStreaks(userId, today);
+        int activeWeek = (int) recentActiveDates.stream().filter(d -> !d.isBefore(today.minusDays(6))).count();
+        int active30 = recentActiveDates.size();
         List<ActivityDayDto> recent = new ArrayList<>();
         for (int offset = 29; offset >= 0; offset--) {
             LocalDate date = today.minusDays(offset);
@@ -101,6 +104,35 @@ public class StudyPlanService {
                     (user_id, daily_question_target, daily_minute_target, updated_at)
                 VALUES (?, ?, ?, CURRENT_TIMESTAMP(6))
                 """, userId, DEFAULT_QUESTION_TARGET, DEFAULT_MINUTE_TARGET);
+    }
+
+    private Streaks loadStreaks(Long userId, LocalDate today) {
+        return jdbc.queryForObject("""
+                WITH active_days AS (
+                    SELECT activity_date,
+                           ROW_NUMBER() OVER (ORDER BY activity_date) AS sequence_number
+                    FROM learning_daily_activity
+                    WHERE user_id = ? AND activity_date <= ? AND quiz_attempts > 0
+                ),
+                streak_groups AS (
+                    SELECT activity_date,
+                           DATE_SUB(activity_date, INTERVAL sequence_number DAY) AS streak_group
+                    FROM active_days
+                ),
+                streak_runs AS (
+                    SELECT MAX(activity_date) AS end_date, COUNT(*) AS run_length
+                    FROM streak_groups
+                    GROUP BY streak_group
+                )
+                SELECT COALESCE(MAX(run_length), 0) AS longest_streak,
+                       COALESCE(MAX(CASE
+                           WHEN end_date = ? OR end_date = ? THEN run_length
+                           ELSE 0
+                       END), 0) AS current_streak
+                FROM streak_runs
+                """,
+                (rs, row) -> new Streaks(rs.getInt("current_streak"), rs.getInt("longest_streak")),
+                userId, Date.valueOf(today), Date.valueOf(today), Date.valueOf(today.minusDays(1)));
     }
 
     static Streaks calculateStreaks(List<LocalDate> activeDates, LocalDate today) {

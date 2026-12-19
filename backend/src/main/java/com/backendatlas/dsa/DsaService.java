@@ -26,21 +26,72 @@ public class DsaService {
     }
 
     public List<Map<String, Object>> categories() {
-        List<Map<String, Object>> categories = jdbc.queryForList("""
-            SELECT id, slug, title, description, sort_order AS sortOrder
-            FROM dsa_categories
-            WHERE status='PUBLISHED'
-            ORDER BY sort_order, title
+        // Fetch the complete published catalogue in one round trip. The previous
+        // category loop called topics() once per category, producing N+1 queries.
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+            SELECT c.id AS categoryId,c.slug,c.title,c.description,c.sort_order AS sortOrder,
+                   t.id AS topicId,t.slug AS topicSlug,t.title AS topicTitle,t.level,
+                   t.estimated_minutes AS estimatedMinutes,t.prerequisites,t.summary,
+                   t.sort_order AS topicSortOrder,c.slug AS categorySlug,c.title AS categoryTitle,
+                   (l.id IS NOT NULL) AS lessonAvailable,
+                   COALESCE(e.exerciseCount,0) AS exerciseCount,
+                   COALESCE(i.interviewQuestionCount,0) AS interviewQuestionCount
+            FROM dsa_categories c
+            LEFT JOIN dsa_topics t ON t.category_id=c.id AND t.status='PUBLISHED'
+            LEFT JOIN dsa_lessons l ON l.topic_id=t.id AND l.status='PUBLISHED'
+            LEFT JOIN (
+                SELECT topic_id,COUNT(*) AS exerciseCount
+                FROM dsa_exercises WHERE status='PUBLISHED' GROUP BY topic_id
+            ) e ON e.topic_id=t.id
+            LEFT JOIN (
+                SELECT topic_id,COUNT(*) AS interviewQuestionCount
+                FROM dsa_interview_questions WHERE status='PUBLISHED' GROUP BY topic_id
+            ) i ON i.topic_id=t.id
+            WHERE c.status='PUBLISHED'
+            ORDER BY c.sort_order,c.title,t.sort_order,t.title
             """);
-        for (Map<String, Object> category : categories) {
-            List<Map<String, Object>> topics = topics(
-                String.valueOf(category.get("slug")), null, null);
+
+        Map<Long, Map<String, Object>> grouped = new LinkedHashMap<>();
+        for (Map<String, Object> row : rows) {
+            Long categoryId = ((Number) row.get("categoryId")).longValue();
+            Map<String, Object> category = grouped.computeIfAbsent(categoryId, ignored -> {
+                Map<String, Object> value = new LinkedHashMap<>();
+                value.put("id", row.get("categoryId"));
+                value.put("slug", row.get("slug"));
+                value.put("title", row.get("title"));
+                value.put("description", row.get("description"));
+                value.put("sortOrder", row.get("sortOrder"));
+                value.put("topicCount", 0);
+                value.put("availableLessonCount", 0);
+                value.put("topics", new ArrayList<Map<String, Object>>());
+                return value;
+            });
+            if (row.get("topicId") == null) continue;
+
+            Map<String, Object> topic = new LinkedHashMap<>();
+            topic.put("id", row.get("topicId"));
+            topic.put("slug", row.get("topicSlug"));
+            topic.put("title", row.get("topicTitle"));
+            topic.put("level", row.get("level"));
+            topic.put("estimatedMinutes", row.get("estimatedMinutes"));
+            topic.put("prerequisites", row.get("prerequisites"));
+            topic.put("summary", row.get("summary"));
+            topic.put("sortOrder", row.get("topicSortOrder"));
+            topic.put("categorySlug", row.get("categorySlug"));
+            topic.put("categoryTitle", row.get("categoryTitle"));
+            topic.put("lessonAvailable", row.get("lessonAvailable"));
+            topic.put("exerciseCount", row.get("exerciseCount"));
+            topic.put("interviewQuestionCount", row.get("interviewQuestionCount"));
+
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> topics = (List<Map<String, Object>>) category.get("topics");
+            topics.add(topic);
             category.put("topicCount", topics.size());
-            category.put("availableLessonCount", topics.stream()
-                .filter(item -> Boolean.TRUE.equals(item.get("lessonAvailable"))).count());
-            category.put("topics", topics);
+            if (Boolean.TRUE.equals(row.get("lessonAvailable"))) {
+                category.put("availableLessonCount", ((Number) category.get("availableLessonCount")).intValue() + 1);
+            }
         }
-        return categories;
+        return new ArrayList<>(grouped.values());
     }
 
     public List<Map<String, Object>> topics(String categorySlug, String level, String query) {
@@ -49,7 +100,9 @@ public class DsaService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported DSA level.");
         }
         String term = query == null ? "" : query.trim();
-        if (term.length() > 100) term = term.substring(0, 100);
+        if (term.length() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Search query must not exceed 100 characters.");
+        }
         String sql = """
             SELECT t.id, t.slug, t.title, t.level, t.estimated_minutes AS estimatedMinutes,
                    t.prerequisites, t.summary, t.sort_order AS sortOrder,
@@ -169,7 +222,7 @@ public class DsaService {
     @Transactional
     public void reviewSource(String topicSlug, long sourceId, String exactSection, String reviewNotes) {
         AppUser reviewer = currentUser.requireUser();
-        long topicId = topicId(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         String section = exactSection == null ? "" : exactSection.trim();
         String notes = reviewNotes == null ? "" : reviewNotes.trim();
         if (section.length() < 4 || notes.length() < 12) {
@@ -190,7 +243,7 @@ public class DsaService {
     @Transactional
     public void reviewEditorial(String topicSlug, String resourceType, long resourceId, String decision, String reviewNotes) {
         AppUser reviewer = currentUser.requireUser();
-        long topicId = topicId(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         String type = resourceType == null ? "" : resourceType.trim().toUpperCase(Locale.ROOT);
         String choice = decision == null ? "" : decision.trim().toUpperCase(Locale.ROOT);
         String notes = reviewNotes == null ? "" : reviewNotes.trim();
@@ -217,7 +270,7 @@ public class DsaService {
 
     @Transactional
     public Map<String, Object> publishTopic(String topicSlug) {
-        long topicId = topicId(topicSlug);
+        long topicId = lockTopicForUpdate(topicSlug);
         if (!hasVerifiedSources(topicId)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Publication requires every source to have a recorded VERIFIED review.");
         }
@@ -233,6 +286,7 @@ public class DsaService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                 "Publication requires an approved lesson and editorial approval for every exercise and interview question.");
         }
+        jdbc.update("UPDATE dsa_topics SET status='PUBLISHED' WHERE id=?", topicId);
         jdbc.update("UPDATE dsa_lessons SET source_review_status='VERIFIED',status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
         jdbc.update("UPDATE dsa_exercises SET status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
         jdbc.update("UPDATE dsa_interview_questions SET status='PUBLISHED' WHERE topic_id=? AND editorial_status='EDITORIALLY_REVIEWED'", topicId);
@@ -263,6 +317,7 @@ public class DsaService {
             JOIN dsa_topics t ON t.id=p.topic_id
             JOIN dsa_categories c ON c.id=t.category_id
             WHERE p.user_id=?
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
             ORDER BY p.last_accessed_at DESC, t.title
             """, user.getId());
     }
@@ -289,8 +344,14 @@ public class DsaService {
     @Transactional
     public void recordExerciseAttempt(long exerciseId, String notes) {
         AppUser user = currentUser.requireUser();
-        Integer exists = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM dsa_exercises WHERE id=? AND status='PUBLISHED'", Integer.class, exerciseId);
+        Integer exists = jdbc.queryForObject("""
+            SELECT COUNT(*)
+            FROM dsa_exercises e
+            JOIN dsa_topics t ON t.id=e.topic_id
+            JOIN dsa_categories c ON c.id=t.category_id
+            WHERE e.id=? AND e.status='PUBLISHED'
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
+            """, Integer.class, exerciseId);
         if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise was not found.");
         String safeNotes = notes == null ? "" : notes.trim();
         jdbc.update("""
@@ -308,34 +369,58 @@ public class DsaService {
         AppUser user = currentUser.requireUser();
         long topicId = topicId(topicSlug);
         return jdbc.queryForList("""
+            WITH submission_stats AS (
+                SELECT s.exercise_id,
+                       COUNT(CASE WHEN finished_at IS NOT NULL
+                                       AND verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
+                                  THEN 1 END) AS judgeSubmissionCount,
+                       COUNT(CASE WHEN verdict='ACCEPTED' THEN 1 END) AS acceptedSubmissionCount
+                FROM dsa_code_submissions s
+                JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
+                WHERE s.user_id=? AND scoped.topic_id=? AND scoped.status='PUBLISHED'
+                GROUP BY s.exercise_id
+            ),
+            ranked_submissions AS (
+                SELECT s.exercise_id, s.verdict, s.submitted_at,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY exercise_id
+                           ORDER BY s.submitted_at DESC, s.id DESC
+                       ) AS submissionRank
+                FROM dsa_code_submissions s
+                JOIN dsa_exercises scoped ON scoped.id=s.exercise_id
+                WHERE s.user_id=? AND scoped.topic_id=? AND scoped.status='PUBLISHED'
+                  AND s.finished_at IS NOT NULL
+                  AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
+            )
             SELECT e.id AS exerciseId,
                    COALESCE(a.attempt_count, 0) AS attemptCount,
                    a.last_attempt_at AS lastAttemptAt,
                    a.attempt_status AS attemptStatus,
-                   (SELECT COUNT(*) FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')) AS judgeSubmissionCount,
-                   (SELECT COUNT(*) FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.verdict='ACCEPTED') AS acceptedSubmissionCount,
-                   (SELECT s.verdict FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
-                    ORDER BY s.submitted_at DESC, s.id DESC LIMIT 1) AS latestJudgeVerdict,
-                   (SELECT s.submitted_at FROM dsa_code_submissions s
-                    WHERE s.user_id=? AND s.exercise_id=e.id AND s.finished_at IS NOT NULL
-                      AND s.verdict NOT IN ('RUNNER_ERROR','RUNNER_UNAVAILABLE')
-                    ORDER BY s.submitted_at DESC, s.id DESC LIMIT 1) AS latestJudgeAt
+                   COALESCE(stats.judgeSubmissionCount, 0) AS judgeSubmissionCount,
+                   COALESCE(stats.acceptedSubmissionCount, 0) AS acceptedSubmissionCount,
+                   latest.verdict AS latestJudgeVerdict,
+                   latest.submitted_at AS latestJudgeAt
             FROM dsa_exercises e
-            LEFT JOIN dsa_user_exercise_attempts a ON a.exercise_id=e.id AND a.user_id=?
+            LEFT JOIN dsa_user_exercise_attempts a
+              ON a.exercise_id=e.id AND a.user_id=?
+            LEFT JOIN submission_stats stats ON stats.exercise_id=e.id
+            LEFT JOIN ranked_submissions latest
+              ON latest.exercise_id=e.id AND latest.submissionRank=1
             WHERE e.topic_id=? AND e.status='PUBLISHED'
             ORDER BY e.sort_order, e.id
-            """, user.getId(), user.getId(), user.getId(), user.getId(), user.getId(), topicId);
+            """, user.getId(), topicId, user.getId(), topicId, user.getId(), topicId);
     }
 
     public Map<String, Object> exerciseSolution(long exerciseId) {
         AppUser user = currentUser.requireUser();
-        Integer exists = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM dsa_exercises WHERE id=? AND status='PUBLISHED'", Integer.class, exerciseId);
+        Integer exists = jdbc.queryForObject("""
+            SELECT COUNT(*)
+            FROM dsa_exercises e
+            JOIN dsa_topics t ON t.id=e.topic_id
+            JOIN dsa_categories c ON c.id=t.category_id
+            WHERE e.id=? AND e.status='PUBLISHED'
+              AND t.status='PUBLISHED' AND c.status='PUBLISHED'
+            """, Integer.class, exerciseId);
         if (exists == null || exists == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Exercise was not found.");
         Integer attempted = jdbc.queryForObject("""
             SELECT COUNT(*) FROM dsa_user_exercise_attempts
@@ -385,9 +470,33 @@ public class DsaService {
             """, topicId);
     }
 
+    /**
+     * Serializes source review, editorial approval, and publication for one topic, including draft topics.
+     * Each admin mutation acquires this row lock before evaluating publication gates,
+     * preventing concurrent reviews from racing a publish decision.
+     */
+    private long lockTopicForUpdate(String slug) {
+        try {
+            Long id = jdbc.queryForObject(
+                "SELECT id FROM dsa_topics WHERE slug=? FOR UPDATE",
+                Long.class, slug);
+            if (id == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA topic was not found.");
+            return id;
+        } catch (org.springframework.dao.EmptyResultDataAccessException ex) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA topic was not found.");
+        }
+    }
+
     private long topicId(String slug) {
         try {
-            Long id = jdbc.queryForObject("SELECT id FROM dsa_topics WHERE slug=? AND status='PUBLISHED'", Long.class, slug);
+            Long id = jdbc.queryForObject("""
+                SELECT id FROM dsa_topics
+                WHERE slug=? AND status='PUBLISHED'
+                  AND EXISTS (
+                      SELECT 1 FROM dsa_categories c
+                      WHERE c.id=dsa_topics.category_id AND c.status='PUBLISHED'
+                  )
+                """, Long.class, slug);
             if (id == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "DSA topic was not found.");
             return id;
         } catch (org.springframework.dao.EmptyResultDataAccessException ex) {

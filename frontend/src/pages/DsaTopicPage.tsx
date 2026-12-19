@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, Clock3, Code2, ExternalLink, FileQuestion, Flag, LockKeyhole, PlayCircle, ShieldCheck, Target } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -42,6 +42,7 @@ function parseHints(value: Exercise['hints']): string[] {
 }
 
 export default function DsaTopicPage() {
+  const requestVersion = useRef(0)
   const { slug = '' } = useParams()
   const { user } = useAuth()
   const isAdmin = user?.role === 'ADMIN'
@@ -64,6 +65,7 @@ export default function DsaTopicPage() {
 
   useEffect(() => {
     let active = true
+    ++requestVersion.current
     setLoading(true); setError(''); setTopic(null); setAdminReview(null); setSolutions({})
     const coreRequests = Promise.all([
       get<Topic>(`/dsa/topics/${encodeURIComponent(slug)}`),
@@ -87,42 +89,48 @@ export default function DsaTopicPage() {
       }
     }).catch(reason => { if (active) setError(reason instanceof Error ? reason.message : 'Unable to load this DSA topic.') })
       .finally(() => { if (active) setLoading(false) })
-    return () => { active = false }
+    return () => { active = false; requestVersion.current++ }
   }, [slug, isAdmin, refreshKey])
 
   const attemptedIds = useMemo(() => new Set(attempts.filter(item => item.attemptCount > 0 || item.attemptStatus).map(item => item.exerciseId)), [attempts])
   const judgeSummary = useMemo(() => ({ submitted: attempts.filter(item => (item.judgeSubmissionCount || 0) > 0).length, accepted: attempts.filter(item => (item.acceptedSubmissionCount || 0) > 0).length }), [attempts])
 
   const updateProgress = async (status: 'IN_PROGRESS' | 'COMPLETED') => {
+    const version = requestVersion.current
     setSavingProgress(true); setError(''); setNotice('')
     try {
       await put<void>(`/dsa/topics/${encodeURIComponent(slug)}/progress`, { status })
+      if (requestVersion.current !== version) return
       setProgress({ topicSlug: slug, status }); setNotice(status === 'COMPLETED' ? 'Topic marked as completed.' : 'Progress saved as in progress.')
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not save progress.') }
-    finally { setSavingProgress(false) }
+    } catch (reason) { if (requestVersion.current === version) setError(reason instanceof Error ? reason.message : 'Could not save progress.') }
+    finally { if (requestVersion.current === version) setSavingProgress(false) }
   }
 
   const recordAttempt = async (exerciseId: number) => {
+    const version = requestVersion.current
     setBusyExercise(exerciseId); setError(''); setNotice('')
     try {
       await post<void>(`/dsa/exercises/${exerciseId}/attempt`, { notes: notes[exerciseId] || '' })
+      if (requestVersion.current !== version) return
       setAttempts(current => {
         const existing = current.find(item => item.exerciseId === exerciseId)
         const now = new Date().toISOString()
         return existing ? current.map(item => item.exerciseId === exerciseId ? { ...item, attemptCount: item.attemptCount + 1, attemptStatus: 'SELF_REPORTED_ATTEMPTED', lastAttemptAt: now } : item) : [...current, { exerciseId, attemptCount: 1, attemptStatus: 'SELF_REPORTED_ATTEMPTED', lastAttemptAt: now }]
       })
       setNotice('Your attempt was recorded. This is a self-reported practice record, not an online-judge result.')
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not record the attempt.') }
-    finally { setBusyExercise(null) }
+    } catch (reason) { if (requestVersion.current === version) setError(reason instanceof Error ? reason.message : 'Could not record the attempt.') }
+    finally { if (requestVersion.current === version) setBusyExercise(null) }
   }
 
   const revealSolution = async (exerciseId: number) => {
+    const version = requestVersion.current
     setBusyExercise(exerciseId); setError('')
     try {
       const solution = await get<Solution>(`/dsa/exercises/${exerciseId}/solution`)
+      if (requestVersion.current !== version) return
       setSolutions(current => ({ ...current, [exerciseId]: solution }))
-    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not load the solution.') }
-    finally { setBusyExercise(null) }
+    } catch (reason) { if (requestVersion.current === version) setError(reason instanceof Error ? reason.message : 'Could not load the solution.') }
+    finally { if (requestVersion.current === version) setBusyExercise(null) }
   }
 
   const reviewSource = async (source: Source) => {

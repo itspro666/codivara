@@ -11,5 +11,5 @@ import org.springframework.stereotype.Component;
 public class KafkaQuizEventConsumer {
     private static final Logger log=LoggerFactory.getLogger(KafkaQuizEventConsumer.class);
     @KafkaListener(topics="atlas.quiz.completed", groupId="backend-atlas-analytics")
-    public void consume(String eventJson){log.info("Analytics consumer received quiz event: {}",eventJson);}
+    public void consume(String eventJson){log.info("Analytics consumer received quiz completion event");}
 }

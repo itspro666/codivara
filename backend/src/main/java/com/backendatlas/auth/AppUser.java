@@ -13,6 +13,7 @@ public class AppUser {
     @Column(nullable = false, length = 20) private String role = "USER";
     @Column(nullable = false) private LocalDateTime createdAt = LocalDateTime.now();
     @Column(nullable = false) private boolean enabled = true;
+    @Column(name = "token_version", nullable = false) private long tokenVersion = 0L;
 
     protected AppUser() {}
     public AppUser(String displayName, String email, String passwordHash, String role) {
@@ -25,4 +26,5 @@ public class AppUser {
     public String getRole() { return role; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public boolean isEnabled() { return enabled; }
+    public long getTokenVersion() { return tokenVersion; }
 }

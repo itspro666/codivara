@@ -113,6 +113,19 @@ require("scripts/build_dsa_migration.py", "ISOLATED_BUILD_ENV", "local evidence 
 
 v13 = "backend/src/main/resources/db/migration/V13__expand_dsa_curriculum.sql"
 v13_sql = (ROOT / v13).read_text(encoding="utf-8")
+
+# Keep generated complexity labels within the widths declared by V11. MySQL 8.4
+# strict mode rejects overlong seed values instead of silently truncating them.
+complexity_widths = {"best": 120, "average": 120, "worst": 120, "space": 160}
+for label, lessons in (("V2", seed.LESSONS), ("V13", expansion.LESSONS)):
+    for slug, lesson in lessons.items():
+        for field, width in complexity_widths.items():
+            value = str(lesson.get(field, ""))
+            if len(value) > width:
+                raise SystemExit(
+                    f"FAIL: {label} DSA lesson {slug} {field} complexity exceeds VARCHAR({width}): {len(value)} characters"
+                )
+            checks += 1
 for table, expected in (("dsa_lessons", 24), ("dsa_sources", 24), ("dsa_exercises", 48), ("dsa_interview_questions", 24)):
     found = v13_sql.count("INSERT INTO " + table)
     if found != expected:
@@ -217,7 +230,7 @@ require("scripts/ci_docker_integration.py", "DSA public catalog hides unpublishe
 require("scripts/ci_docker_integration.py", "DSA source review and editorial publication gates", "Docker integration checks DSA review gates")
 require("scripts/ci_docker_integration.py", "DSA progress and self-reported attempts are account-scoped", "Docker integration checks DSA learner state")
 require("scripts/ci_docker_integration.py", "progress reset left a contradictory completion flag", "Docker integration checks progress state transitions")
-require("scripts/ci_docker_integration.py", "exercise attempts leaked across user accounts", "Docker integration checks attempt privacy")
+require("scripts/ci_docker_integration.py", "exercise attempts or submission aggregates leaked across user accounts", "Docker integration checks attempt and judge-submission privacy")
 
 print(f"Codivara DSA static contracts: {checks} passed, 0 failed")
 print("This validates source structure and policy only; Maven/MySQL/Docker runtime tests remain separate.")

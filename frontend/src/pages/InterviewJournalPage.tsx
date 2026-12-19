@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarClock, Check, ClipboardList, Clock3, Plus, Star, Trash2 } from 'lucide-react'
 import { del, get, post, put } from '../lib/api'
@@ -13,13 +13,13 @@ function localDateTime(value:string){return value?value.slice(0,16):''}
 function displayDate(value:string){return new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
 export default function InterviewJournalPage(){
  const [items,setItems]=useState<Session[]>([]),[draft,setDraft]=useState<Draft>(blank),[editing,setEditing]=useState<number|null>(null)
- const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
- const load=()=>get<Session[]>('/learning/interview-journal').then(setItems)
- useEffect(()=>{load().catch(e=>setError(e.message||'Could not load interview journal.')).finally(()=>setLoading(false))},[])
+ const mounted=useRef(false);const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('')
+ const load=async()=>{const data=await get<Session[]>('/learning/interview-journal');if(mounted.current)setItems(data)}
+ useEffect(()=>{mounted.current=true;load().catch(e=>{if(mounted.current)setError(e.message||'Could not load interview journal.')}).finally(()=>{if(mounted.current)setLoading(false)});return()=>{mounted.current=false}},[])
  const stats=useMemo(()=>({planned:items.filter(x=>x.status==='PLANNED').length,completed:items.filter(x=>x.status==='COMPLETED').length,avg:(()=>{const a=items.filter(x=>x.status==='COMPLETED'&&x.confidenceRating);return a.length?a.reduce((s,x)=>s+(x.confidenceRating||0),0)/a.length:0})(),next:items.filter(x=>x.status==='PLANNED'&&new Date(x.scheduledAt)>=new Date()).sort((a,b)=>a.scheduledAt.localeCompare(b.scheduledAt))[0]}),[items])
  function edit(x:Session){setEditing(x.id);setDraft({...x,scheduledAt:localDateTime(x.scheduledAt),confidenceRating:x.confidenceRating||3,outcome:x.outcome||'',companyName:x.companyName||'',topicsCovered:x.topicsCovered||'',preparationNotes:x.preparationNotes||'',reflectionNotes:x.reflectionNotes||''});window.scrollTo({top:0,behavior:'smooth'})}
- async function save(e:FormEvent){e.preventDefault();setSaving(true);setError('');setNotice('');try{const payload={...draft,scheduledAt:draft.scheduledAt.length===16?`${draft.scheduledAt}:00`:draft.scheduledAt,confidenceRating:draft.status==='COMPLETED'?draft.confidenceRating:null};if(editing)await put(`/learning/interview-journal/${editing}`,payload);else await post('/learning/interview-journal',payload);setDraft(blank);setEditing(null);await load();setNotice(editing?'Interview entry updated.':'Interview added to your journal.')}catch(e){setError(e instanceof Error?e.message:'Could not save interview.')}finally{setSaving(false)}}
- async function remove(x:Session){if(!window.confirm(`Delete the interview entry for ${x.roleTitle}?`))return;try{await del(`/learning/interview-journal/${x.id}`);await load();setNotice('Interview entry deleted.')}catch(e){setError(e instanceof Error?e.message:'Could not delete interview.')}}
+ async function save(e:FormEvent){e.preventDefault();setSaving(true);setError('');setNotice('');try{const payload={...draft,scheduledAt:draft.scheduledAt.length===16?`${draft.scheduledAt}:00`:draft.scheduledAt,confidenceRating:draft.status==='COMPLETED'?draft.confidenceRating:null};if(editing)await put(`/learning/interview-journal/${editing}`,payload);else await post('/learning/interview-journal',payload);if(!mounted.current)return;setDraft(blank);setEditing(null);await load();if(mounted.current)setNotice(editing?'Interview entry updated.':'Interview added to your journal.')}catch(e){if(mounted.current)setError(e instanceof Error?e.message:'Could not save interview.')}finally{if(mounted.current)setSaving(false)}}
+ async function remove(x:Session){if(!window.confirm(`Delete the interview entry for ${x.roleTitle}?`))return;try{await del(`/learning/interview-journal/${x.id}`);if(!mounted.current)return;await load();if(mounted.current)setNotice('Interview entry deleted.')}catch(e){if(mounted.current)setError(e instanceof Error?e.message:'Could not delete interview.')}}
  if(loading)return <LoadingState label="Loading your interview journal…"/>
  return <div className="page-stack interview-journal-page">
   <PageHeading eyebrow="PREPARE · REFLECT · IMPROVE" title="Interview journal" description="Plan upcoming interviews, keep preparation notes, and capture what you learned after each round. Your journal is private to your account."/>

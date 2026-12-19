@@ -18,19 +18,21 @@ public final class ApiDtos {
     public record AuthResponse(String accessToken, String tokenType, long expiresInSeconds, UserDto user) {}
     public record UserDto(Long id, String displayName, String email, String role) {}
 
-    public record LanguageCreate(@NotBlank @Size(max=100) String name, @NotBlank @Size(max=110) String slug, String description) {}
+    public record LanguageCreate(@NotBlank @Size(max=100) String name, @NotBlank @Size(max=110) String slug, @Size(max=2000) String description) {}
     public record TechnologyCreate(@NotNull Long languageId, @NotBlank @Size(max=120) String name,
-                                   @NotBlank @Size(max=140) String slug, String description) {}
+                                   @NotBlank @Size(max=140) String slug, @Size(max=2000) String description) {}
     public record TopicCreate(@NotNull Long technologyId, @NotBlank @Size(max=160) String title,
-                              @NotBlank @Size(max=180) String slug, String description, int sortOrder) {}
+                              @NotBlank @Size(max=180) String slug, @Size(max=3000) String description, int sortOrder) {}
     public record OptionInput(@NotBlank @Size(max=700) String optionText, boolean correct, int sortOrder) {}
-    public record QuestionCreate(@NotNull Long topicId, @NotBlank @Size(max=500) String title,
-                                 @NotNull Difficulty difficulty, @NotBlank String experienceLevel,
-                                 @NotBlank String questionType, @NotBlank String shortAnswer,
-                                 @NotBlank String detailedAnswer, String codeExample, String codeLanguage,
-                                 String realWorldExample, String commonMistakes, String followUpQuestions,
-                                 String officialResources, String tags, boolean published,
-                                 List<@NotNull @Valid OptionInput> options) {}
+    public record QuestionCreate(@NotNull @Positive Long topicId, @NotBlank @Size(max=500) String title,
+                                 @NotNull Difficulty difficulty, @NotBlank @Size(max=30) String experienceLevel,
+                                 @NotBlank @Size(max=30) String questionType, @NotBlank @Size(max=10000) String shortAnswer,
+                                 @NotBlank @Size(max=100000) String detailedAnswer,
+                                 @Size(max=100000) String codeExample, @Size(max=80) String codeLanguage,
+                                 @Size(max=10000) String realWorldExample, @Size(max=10000) String commonMistakes,
+                                 @Size(max=10000) String followUpQuestions, @Size(max=10000) String officialResources,
+                                 @Size(max=3000) String tags, boolean published,
+                                 @Size(max=10) List<@NotNull @Valid OptionInput> options) {}
 
     public record LanguageDto(Long id, String name, String slug, String description) implements java.io.Serializable {}
     public record TechnologyDto(Long id, Long languageId, String languageName, String name, String slug, String description) implements java.io.Serializable {}
@@ -49,11 +51,14 @@ public final class ApiDtos {
                                    long bookmarkedQuestions, double averageQuizScore, long quizAttempts) {}
     public record ProgressSummary(long learning, long review, long gotIt, long dueToday) {}
     // A null topicId requests a mixed-topic round across all published MCQs.
-    public record QuizStartRequest(Long topicId, @Min(3) @Max(30) int limit) {}
+    public record QuizStartRequest(@Positive Long topicId, @Min(3) @Max(30) int limit) {}
     public record QuizQuestionDto(Long id, String title, Difficulty difficulty, List<OptionDto> options) {}
     public record QuizStartResponse(String sessionId, Long topicId, String topicTitle, List<QuizQuestionDto> questions) {}
-    public record QuizSubmitRequest(@NotBlank @Pattern(regexp="[0-9a-fA-F-]{36}") String sessionId, @NotNull Map<Long, Long> answers,
-                                    @Min(0) @Max(7200) int durationSeconds, String mode) {}
+    // A round may contain fewer questions than requested when the published pool is small.
+    // A null selected option represents an intentionally unanswered question.
+    public record QuizSubmitRequest(@NotBlank @Pattern(regexp="[0-9a-fA-F-]{36}") String sessionId, @NotNull @Size(min=1, max=30) Map<@NotNull @Positive Long, Long> answers,
+                                    @Min(0) @Max(7200) int durationSeconds,
+                                    @Pattern(regexp="QUIZ|MOCK_INTERVIEW|PRACTICE") String mode) {}
     public record QuizSubmitResponse(Long attemptId, int totalQuestions, int correctAnswers,
                                      double scorePercent, int durationSeconds, List<QuizResultItem> results) {}
     public record QuizResultItem(Long questionId, String questionTitle, Long selectedOptionId,

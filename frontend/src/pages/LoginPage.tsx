@@ -13,7 +13,10 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const from = (location.state as { from?: string } | null)?.from || '/'
+  const requestedFrom = (location.state as { from?: string } | null)?.from
+  const from = requestedFrom?.startsWith('/') && !requestedFrom.startsWith('//') && !requestedFrom.includes('\\')
+    ? requestedFrom
+    : '/'
   const submit = async (event: FormEvent) => {
     event.preventDefault(); setBusy(true); setError('')
     try { await login(email.trim(), password); navigate(from, { replace: true }) }

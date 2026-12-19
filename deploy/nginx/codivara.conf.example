@@ -1,12 +1,13 @@
 # Host-managed Nginx TLS reverse proxy example for Codivara.
 # Replace codivara.example.com and certificate paths before enabling this site.
+# Install codivara-rate-limits.conf.example into Nginx's http-context conf.d
+# directory before loading this server configuration.
 # The upstream is intentionally loopback-only, matching docker-compose.production.yml.
 
 server {
     listen 80;
     listen [::]:80;
     server_name codivara.example.com;
-
     return 301 https://$server_name$request_uri;
 }
 
@@ -22,8 +23,62 @@ server {
     ssl_session_cache shared:CodivaraTLS:10m;
     ssl_session_tickets off;
 
-    # Enable HSTS only after HTTPS is working reliably for this hostname.
     add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # Public-edge IP-based limits; the client address is set by this trust boundary.
+    location = /api/auth/login {
+        limit_req zone=codivara_auth_login burst=10 nodelay;
+        limit_req_status 429;
+        error_page 429 = @codivara_login_rate_limited;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $server_name;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $server_name;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    location @codivara_login_rate_limited {
+        default_type application/json;
+        add_header Retry-After "60" always;
+        add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        return 429 '{"status":429,"error":"Too Many Requests","message":"Too many login attempts. Please wait before trying again."}';
+    }
+
+    location = /api/auth/register {
+        limit_req zone=codivara_auth_register burst=2 nodelay;
+        limit_req_status 429;
+        error_page 429 = @codivara_register_rate_limited;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $server_name;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $server_name;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    location @codivara_register_rate_limited {
+        default_type application/json;
+        add_header Retry-After "60" always;
+        add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        return 429 '{"status":429,"error":"Too Many Requests","message":"Too many registration attempts. Please wait before trying again."}';
+    }
 
     location / {
         proxy_pass http://127.0.0.1:3000;
