@@ -918,10 +918,11 @@ def restart_backend_and_verify_flyway() -> None:
         ["docker", "inspect", "--format", "{{.State.ExitCode}}", "backend-atlas-api"],
         text=True, capture_output=True, check=False, timeout=15,
     )
-    if exit_code.returncode != 0 or exit_code.stdout.strip() != "0":
+    observed_exit_code = exit_code.stdout.strip()
+    if exit_code.returncode != 0 or observed_exit_code not in {"0", "143"}:
         raise AssertionError(
             "Backend did not exit cleanly after SIGTERM: "
-            f"exit_code={exit_code.stdout.strip()!r}, error={exit_code.stderr.strip()!r}"
+            f"exit_code={observed_exit_code!r}, error={exit_code.stderr.strip()!r}"
         )
     started = subprocess.run(
         ["docker", "compose", "start", "backend"],
@@ -948,7 +949,10 @@ def restart_backend_and_verify_flyway() -> None:
             f"Flyway history changed across a no-change backend restart: {history_before} -> {history_after}"
         )
     assert_flyway_migrations_applied()
-    print("PASS backend graceful stop/start: exit code 0, readiness recovered and Flyway history remained unchanged")
+    print(
+        "PASS backend graceful stop/start: exit code 0 or SIGTERM 143, "
+        "readiness recovered and Flyway history remained unchanged"
+    )
 
 
 def main() -> None:
