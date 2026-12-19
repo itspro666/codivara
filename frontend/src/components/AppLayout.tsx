@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Activity, Bookmark, BookOpen, BrainCircuit, Binary, FolderKanban, ClipboardList, ChevronRight, CircleHelp, Command, Gauge, Layers3, LogOut, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Target, X, Code2, GraduationCap, FileQuestion, Keyboard, ArrowLeft } from 'lucide-react'
+import { Activity, Bookmark, BookOpen, BrainCircuit, Binary, FolderKanban, ClipboardList, ChevronRight, CircleHelp, Command, FileUp, Gauge, Layers3, LogOut, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Target, X, Code2, GraduationCap, FileQuestion, Keyboard, ArrowLeft } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { get } from '../lib/api'
 
@@ -116,7 +116,7 @@ export default function AppLayout() {
     <div className="workspace-switch"><div className="workspace-icon"><Layers3 size={16}/></div><div><b>Developer learning hub</b><small>Knowledge · Tutorials · Practice</small></div><ChevronRight size={15} className="muted-icon"/></div>
     <nav className="side-nav" aria-label="Main navigation">
       {nav.map(group => <div className="nav-group" key={group.label}><div className="nav-label">{group.label}</div>{group.items.map(item => <NavLink onClick={()=>setMobileOpen(false)} end={item.to==='/'} className={({isActive})=>`nav-item ${isActive?'active':''}`} to={item.to} key={item.to}><item.icon size={18}/><span>{item.label}</span></NavLink>)}</div>)}
-      {user?.role==='ADMIN' && <div className="nav-group"><div className="nav-label">Platform</div><NavLink onClick={()=>setMobileOpen(false)} className={({isActive})=>`nav-item ${isActive?'active':''}`} to="/admin"><ShieldCheck size={18}/><span>Admin studio</span><span className="admin-pill">ADMIN</span></NavLink><NavLink onClick={()=>setMobileOpen(false)} className={({isActive})=>`nav-item ${isActive?'active':''}`} to="/admin/content"><BookOpen size={18}/><span>Learning content CMS</span></NavLink></div>}
+      {user?.role==='ADMIN' && <div className="nav-group"><div className="nav-label">Platform</div><NavLink onClick={()=>setMobileOpen(false)} className={({isActive})=>`nav-item ${isActive?'active':''}`} to="/admin"><ShieldCheck size={18}/><span>Admin studio</span><span className="admin-pill">ADMIN</span></NavLink><NavLink onClick={()=>setMobileOpen(false)} className={({isActive})=>`nav-item ${isActive?'active':''}`} to="/admin/content"><BookOpen size={18}/><span>Learning content CMS</span></NavLink><NavLink onClick={()=>setMobileOpen(false)} className={({isActive})=>`nav-item ${isActive?'active':''}`} to="/admin/curriculum-importer"><FileUp size={18}/><span>Universal PDF importer</span></NavLink></div>}
     </nav>
     <div className="sidebar-bottom"><div className="sidebar-tip"><div className="tip-icon"><Sparkles size={16}/></div><b>Small steps, strong recall.</b><p>Review a few concepts every day to keep your knowledge interview-ready.</p><div className="tip-progress"><span/></div><small>Consistency beats cramming</small></div><div className="side-user"><div className="avatar">{user?.displayName?.slice(0,1).toUpperCase() || 'U'}</div><div className="user-copy"><b>{user?.displayName}</b><small>{user?.role==='ADMIN'?'Administrator':'Learner'}</small></div><button className="icon-button logout-button" title="Sign out" aria-label="Sign out" onClick={logout}><LogOut size={16}/></button></div></div>
   </>

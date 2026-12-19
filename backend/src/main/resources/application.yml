@@ -51,6 +51,11 @@ spring:
   jackson:
     default-property-inclusion: non_null
 
+  servlet:
+    multipart:
+      max-file-size: ${CURRICULUM_IMPORT_MAX_FILE_SIZE:25MB}
+      max-request-size: ${CURRICULUM_IMPORT_MAX_REQUEST_SIZE:26MB}
+
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
@@ -106,6 +111,10 @@ app:
     playground-memory-limit-mb: 128
     playground-output-limit-bytes: 16384
     playground-compile-timeout-ms: 10000
+
+  curriculum-import:
+    storage-path: ${CURRICULUM_IMPORT_STORAGE_PATH:./data/curriculum-imports}
+    max-file-size-bytes: ${CURRICULUM_IMPORT_MAX_FILE_SIZE_BYTES:26214400}
 
 logging:
   level:

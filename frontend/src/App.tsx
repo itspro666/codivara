@@ -29,6 +29,7 @@ import RecommendationsPage from './pages/RecommendationsPage'
 import ProjectsPage from './pages/ProjectsPage'
 import InterviewJournalPage from './pages/InterviewJournalPage'
 import InterviewReadinessPage from './pages/InterviewReadinessPage'
+import CurriculumImporterPage from './pages/CurriculumImporterPage'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth(); const location = useLocation()
@@ -73,6 +74,7 @@ export default function App() {
       <Route path="analytics" element={<AnalyticsPage />} />
       <Route path="admin" element={<RequireAdmin><AdminPage /></RequireAdmin>} />
       <Route path="admin/content" element={<RequireAdmin><ContentAdminPage /></RequireAdmin>} />
+      <Route path="admin/curriculum-importer" element={<RequireAdmin><CurriculumImporterPage /></RequireAdmin>} />
       <Route path="*" element={<NotFoundPage />} />
     </Route>
   </Routes>

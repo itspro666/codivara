@@ -206,10 +206,15 @@ public class LearningContentAdminController {
     public Map<String,Object> reviewSource(@Valid @RequestBody SourceReviewRequest r) {
         String type = contentType(r.contentType());
         String table = tableFor(type);
-        String recordUrl = safeUrl(r.sourceRecordUrl());
-        String exactUrl = safeUrl(r.sourceUrl());
+        String recordUrl = reviewableSourceReference(r.sourceRecordUrl());
+        String exactUrl = reviewableSourceReference(r.sourceUrl());
         if (recordUrl.length() > 1000 || exactUrl.length() > 500)
             throw new IllegalArgumentException("The reviewed source URL must be 500 characters or fewer.");
+        if (isUploadedSource(exactUrl)) {
+            Integer uploadedSource = jdbc.queryForObject("SELECT COUNT(*) FROM learning_content_sources WHERE content_type=? AND content_id=? AND source_url=? AND source_kind='UPLOADED_PDF'", Integer.class, type, r.contentId(), exactUrl);
+            if (uploadedSource == null || uploadedSource != 1)
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "The uploaded PDF source record was not found for this content item.");
+        }
         if (r.exactSection().trim().length() < 5)
             throw new IllegalArgumentException("Provide the exact documentation heading, section, clause or API entry that was checked.");
         if (r.sourceVersion().trim().length() < 2)
@@ -248,8 +253,8 @@ public class LearningContentAdminController {
         if (!"VERIFIED".equalsIgnoreCase((String) content.get("reviewStatus")))
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Editorial review must be VERIFIED before publication.");
         String sourceUrl=(String) content.get("sourceUrl");
-        if (sourceUrl==null || !sourceUrl.startsWith("https://"))
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "A verified HTTPS source is required before publication.");
+        if (sourceUrl==null || (!sourceUrl.startsWith("https://") && !isUploadedSource(sourceUrl)))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A verified HTTPS or uploaded-PDF source is required before publication.");
         Integer sourceCount=jdbc.queryForObject("""
             SELECT COUNT(*) FROM learning_content_sources
             WHERE content_type=? AND content_id=? AND source_url=?
@@ -404,6 +409,16 @@ public class LearningContentAdminController {
         String url = value.trim();
         if (!url.startsWith("https://")) throw new IllegalArgumentException("Source URL must use HTTPS.");
         return url;
+    }
+    private String reviewableSourceReference(String value) {
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("A source reference is required.");
+        String url = value.trim();
+        if (url.startsWith("https://")) return url;
+        if (url.matches("codivara://curriculum-import/[0-9]+")) return url;
+        throw new IllegalArgumentException("Source URL must use HTTPS or reference a stored Codivara PDF import.");
+    }
+    private boolean isUploadedSource(String value) {
+        return value != null && value.matches("codivara://curriculum-import/[0-9]+");
     }
     private String slug(String value) {
         String result = value == null ? "" : value.trim().toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");

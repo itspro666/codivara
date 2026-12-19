@@ -18,3 +18,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Uploaded curriculum sources are runtime data, never repository content.
+data/curriculum-imports/
+scripts/__pycache__/
