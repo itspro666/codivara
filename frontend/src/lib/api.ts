@@ -32,13 +32,15 @@ export function clearSession() { localStorage.removeItem(TOKEN_KEY); localStorag
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers)
   if (!(options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
-  const token = getToken()
-  if (token) headers.set('Authorization', `Bearer ${token}`)
+  // Bind the authorization header and any 401 cleanup to the same token.
+  // A delayed response from an older session must never erase a newer login.
+  const requestToken = getToken()
+  if (requestToken) headers.set('Authorization', `Bearer ${requestToken}`)
   const response = await fetch(`${API_ROOT}${path}`, { ...options, headers })
   if (response.status === 204) return undefined as T
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) {
-    if (response.status === 401) {
+    if (response.status === 401 && requestToken && getToken() === requestToken) {
       clearSession()
       if (typeof window !== 'undefined') window.dispatchEvent(new Event('backendatlas:unauthorized'))
     }

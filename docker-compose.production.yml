@@ -1,6 +1,6 @@
 # Production overlay. Use with:
 # docker compose -f docker-compose.yml -f docker-compose.production.yml up --build
-# Requires Docker Compose v2.24.4+ for !reset merge tags.
+# Requires Docker Compose v2.24.4+ for !reset and !override merge tags.
 # Required values are supplied by the deployment environment/secret manager; no local defaults are allowed.
 services:
   # Internal infrastructure must never inherit development host-published ports.
@@ -11,12 +11,18 @@ services:
     ports: !reset []
 
   mysql:
+    ports: !reset []
     environment:
       MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set for production}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set for production}
 
   backend:
     ports: !reset []
+    # The backend image already runs as an unprivileged UID; remove privilege escalation paths.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     environment:
       SPRING_PROFILES_ACTIVE: production
       DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set for production}
@@ -28,5 +34,10 @@ services:
       JUDGE_ENABLED: "false"
 
   frontend:
+    # The nginx-unprivileged image runs as UID 101 and needs no Linux capabilities.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     # Terminate TLS in a host reverse proxy and forward to this loopback-only port.
-    ports: !override ["127.0.0.1:3000:80"]
+    ports: !override ["127.0.0.1:3000:8080"]

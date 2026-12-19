@@ -1,0 +1,8 @@
+# Codivara public-edge authentication rate limits.
+# Install this file in a directory included from Nginx's http {} context,
+# typically /etc/nginx/conf.d/codivara-rate-limits.conf.
+# Keys use the actual remote client IP at the public TLS proxy.
+# Do not put these directives inside a server {} block.
+
+limit_req_zone $binary_remote_addr zone=codivara_auth_login:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=codivara_auth_register:10m rate=1r/m;

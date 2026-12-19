@@ -82,7 +82,9 @@ app:
     password: ${ADMIN_PASSWORD:ChangeMe#2026}
 
   cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
+    # The isolated Docker frontend is served on 23000; keep the explicit allowlist
+    # so same-browser registration requests are not rejected by Spring's CORS filter.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:23000,http://localhost:3000,http://localhost:5173,http://localhost:4173}
 
   kafka:
     enabled: ${APP_KAFKA_ENABLED:true}

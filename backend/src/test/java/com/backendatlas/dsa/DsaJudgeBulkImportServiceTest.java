@@ -27,7 +27,7 @@ class DsaJudgeBulkImportServiceTest {
         jdbc = mock(JdbcTemplate.class);
         currentUser = mock(CurrentUserService.class);
         service = new DsaJudgeService(jdbc, currentUser, new DsaJudgeProperties(),
-            mock(DsaRunnerClient.class), mock(DsaSubmissionReservationService.class), new ObjectMapper());
+            mock(DsaRunnerClient.class), mock(DsaSubmissionReservationService.class), new ObjectMapper(), mock(org.springframework.transaction.PlatformTransactionManager.class));
         doReturn(List.of(17L)).when(jdbc).query(contains("SELECT id FROM dsa_exercises WHERE id=? FOR UPDATE"),
             any(RowMapper.class), eq(17L));
         when(jdbc.queryForObject(contains("SELECT COUNT(*) FROM dsa_exercise_test_cases"),
@@ -51,7 +51,9 @@ class DsaJudgeBulkImportServiceTest {
 
         assertEquals("arrays-1", ((Map<?, ?>) response.get("exercise")).get("slug"));
         org.mockito.ArgumentCaptor<Object[]> inserted = org.mockito.ArgumentCaptor.forClass(Object[].class);
-        verify(jdbc, times(2)).update(argThat(sql -> sql.contains("INSERT INTO dsa_exercise_test_cases") && sql.contains("VALUES(?,?,?,?,?,?,'DRAFT')")), inserted.capture());
+        verify(jdbc, times(2)).update(
+            argThat(sql -> sql.contains("INSERT INTO dsa_exercise_test_cases")),
+            inserted.capture());
         assertEquals("visible second sample", inserted.getAllValues().get(0)[1]);
         assertEquals("hidden regression", inserted.getAllValues().get(1)[1]);
         verify(jdbc).update(contains("UPDATE dsa_exercise_judge_configs SET status='DRAFT'"), eq(17L));

@@ -15,6 +15,7 @@ dto = ROOT / "backend/src/main/java/com/backendatlas/learning/AdaptiveRecommenda
 progress_repo = ROOT / "backend/src/main/java/com/backendatlas/learning/QuestionProgressRepository.java"
 attempt_repo = ROOT / "backend/src/main/java/com/backendatlas/learning/QuizAttemptRepository.java"
 question_repo = ROOT / "backend/src/main/java/com/backendatlas/question/QuestionRepository.java"
+topic_repo = ROOT / "backend/src/main/java/com/backendatlas/catalog/TopicRepository.java"
 test = ROOT / "backend/src/test/java/com/backendatlas/learning/RecommendationPolicyTest.java"
 page = ROOT / "frontend/src/pages/RecommendationsPage.tsx"
 dashboard = ROOT / "frontend/src/pages/DashboardPage.tsx"
@@ -40,7 +41,8 @@ if service.exists():
     src = service.read_text(encoding="utf-8")
     require("Recommendations are scoped to the authenticated account", "currentUser.requireUser().getId()" in src)
     require("Recommendation result limit is clamped", "Math.max(1, Math.min(requestedLimit, 12))" in src)
-    require("Only active technologies and topics are included", "findAllByActiveTrueOrderByTitleAsc" in src and "!topic.getTechnology().isActive()" in src)
+    require("Only active technologies and topics are included", "topics.findAllPublic()" in src and topic_repo.exists() and "t.active = true and tech.active = true and lang.active = true" in topic_repo.read_text(encoding="utf-8"))
+    require("Topic technology is fetched with the catalogue query to avoid per-topic lazy-load queries", "@EntityGraph(attributePaths = \"technology\")" in topic_repo.read_text(encoding="utf-8"))
     require("Progress aggregation is bounded to published questions and the authenticated account", "summarizeTopicProgress(userId, now)" in src)
     require("Per-topic quiz performance is included", "summarizeTopicPerformance(userId)" in src)
     require("Recommendation ordering is deterministic", "Comparator.comparingInt" in src and "thenComparing" in src)
@@ -55,7 +57,7 @@ if controller.exists():
     require("Recommendation endpoint exposes a bounded limit parameter", "@GetMapping" in src and 'defaultValue = "6"' in src)
 if progress_repo.exists():
     src = progress_repo.read_text(encoding="utf-8")
-    require("Progress aggregation is account-scoped and filters unpublished questions", "p.user.id = :userId" in src and "p.question.published = true" in src and "group by p.question.topic.id, p.status" in src)
+    require("Progress aggregation is account-scoped and filters unpublished questions", "p.user.id = :userId" in src and "summarizeTopicProgress(userId, now)" in service.read_text(encoding="utf-8") and "q.published = true" in src and "t.active = true" in src and "group by p.question.topic.id, p.status" in src)
     require("Progress aggregation returns grouped due-review counts", "sum(case when p.nextReviewAt <= :now" in src and "TopicProgressStats" in src)
 if attempt_repo.exists():
     src = attempt_repo.read_text(encoding="utf-8")
@@ -80,7 +82,7 @@ if practice.exists():
     require("Practice page accepts a recommended topic from the URL", "useSearchParams" in src and "useState(initialTopic)" in src and "setTopicId(initialTopic)" in src)
 if revision.exists():
     src = revision.read_text(encoding="utf-8")
-    require("Revision queue can be filtered to the recommended topic", "useSearchParams" in src and "String(question.topicId) === topicId" in src)
+    require("Revision queue can be filtered to the recommended topic", "useSearchParams" in src and "params.set('topicId',topicId)" in src and "/learning/revision-due/page?" in src)
 if api.exists():
     require("Frontend recommendation response type is declared", "export type LearningRecommendation" in api.read_text(encoding="utf-8"))
 if app.exists():

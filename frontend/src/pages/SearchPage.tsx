@@ -46,9 +46,9 @@ export default function SearchPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (!query.trim()) { setResponse(null); setLoading(false); return }
+    if (!query.trim()) { setResponse(null); setError(''); setLoading(false); return }
     let active = true
-    setLoading(true); setError('')
+    setLoading(true); setError(''); setResponse(null)
     const qs = new URLSearchParams({ q: query, limit: '50' })
     if (filter !== 'ALL') qs.set('type', filter)
     get<SearchResponse>(`/search?${qs.toString()}`)

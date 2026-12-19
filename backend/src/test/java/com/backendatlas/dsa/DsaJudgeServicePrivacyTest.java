@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -30,7 +31,7 @@ class DsaJudgeServicePrivacyTest {
         properties = new DsaJudgeProperties();
         runner = mock(DsaRunnerClient.class);
         reservation = mock(DsaSubmissionReservationService.class);
-        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper());
+        service = new DsaJudgeService(jdbc, currentUser, properties, runner, reservation, new ObjectMapper(), mock(PlatformTransactionManager.class));
         when(jdbc.queryForList(contains("SELECT id,slug,title FROM dsa_exercises"), anyLong()))
             .thenReturn(List.of(Map.of("id", 17L, "slug", "arrays-1", "title", "Array example")));
     }
@@ -56,6 +57,7 @@ class DsaJudgeServicePrivacyTest {
         properties.setEnabled(true);
         properties.setRunnerUrl("https://runner.example.test");
         properties.setRunnerToken("test-runner-token-that-is-longer-than-32-bytes");
+        when(runner.isReady()).thenReturn(true);
         when(jdbc.queryForList(contains("SELECT input_contract AS inputContract"), eq(17L)))
             .thenReturn(List.of(Map.of("inputContract", "n followed by n values", "outputContract", "one line",
                 "supportedLanguages", "[\"python\"]", "timeLimitMs", 1000, "memoryLimitMb", 64, "status", "READY")));
@@ -71,11 +73,27 @@ class DsaJudgeServicePrivacyTest {
     }
 
     @Test
+    void exerciseSubmissionHistoryUsesStableNewestFirstOrderingAndAccountScope() {
+        AppUser account = mock(AppUser.class);
+        when(account.getId()).thenReturn(29L);
+        when(currentUser.requireUser()).thenReturn(account);
+        when(jdbc.queryForList(contains("FROM dsa_code_submissions"), eq(17L), eq(29L)))
+            .thenReturn(List.of(Map.of("submissionId", "latest", "verdict", "ACCEPTED")));
+
+        List<Map<String, Object>> history = service.exerciseSubmissions(17L);
+
+        assertEquals("latest", history.getFirst().get("submissionId"));
+        verify(jdbc).queryForList(argThat(sql ->
+            sql.contains("WHERE exercise_id=? AND user_id=?")
+                && sql.contains("ORDER BY submitted_at DESC, id DESC LIMIT 20")), eq(17L), eq(29L));
+    }
+
+    @Test
     void anotherAccountsOrUnknownSubmissionIdsAreIndistinguishableAsNotFound() {
         AppUser account = mock(AppUser.class);
         when(account.getId()).thenReturn(29L);
         when(currentUser.requireUser()).thenReturn(account);
-        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), any(Object[].class)))
+        when(jdbc.queryForList(contains("FROM dsa_code_submissions s"), (Object) any(), eq(29L)))
             .thenReturn(List.of());
 
         ResponseStatusException exception = assertThrows(ResponseStatusException.class,
@@ -83,7 +101,7 @@ class DsaJudgeServicePrivacyTest {
 
         assertEquals(404, exception.getStatusCode().value());
         assertEquals("Submission not found.", exception.getReason());
-        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), any(Object[].class));
+        verify(jdbc, never()).queryForList(contains("SELECT r.test_case_title"), (Object) any(), any());
     }
 
     @Test

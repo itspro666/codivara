@@ -43,6 +43,14 @@ for fragment, label in [
 ]:
     require("backend/src/main/java/com/backendatlas/security/JwtService.java", fragment, label)
 
+# Stateless API authentication and authorization status semantics.
+for fragment, label in [
+    (".authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))", "unauthenticated requests return 401"),
+    (".accessDeniedHandler((request, response, accessDeniedException)", "authenticated authorization failures use a dedicated 403 handler"),
+    ("response.setStatus(HttpStatus.FORBIDDEN.value())", "authenticated authorization failures return 403"),
+]:
+    require("backend/src/main/java/com/backendatlas/config/SecurityConfig.java", fragment, label)
+
 # Per-request database account state and authority resolution.
 for fragment, label in [
     ("private final AppUserRepository users", "JWT filter depends on account repository"),
@@ -103,6 +111,70 @@ for filename in ("backend/.dockerignore", "frontend/.dockerignore"):
     for fragment in (".env", ".env.*", "**/.env", "**/.env.*", "**/secrets", "**/*.pem", "**/*.key"):
         require(filename, fragment, f"{filename} excludes sensitive build-context pattern {fragment}")
 
+# Runtime image refreshes patched Alpine packages before shipping the JRE.
+require("backend/Dockerfile", "RUN apk upgrade --no-cache", "backend runtime image upgrades Alpine security packages")
+require("runner/Dockerfile.control", "apt-get upgrade -y --no-install-recommends", "runner control image upgrades Debian security packages")
+require("runner/Dockerfile.agent", "apt-get upgrade -y --no-install-recommends", "runner execution image upgrades Debian security packages")
+require("runner/Dockerfile.agent", "rm -rf /usr/lib/node_modules/npm /usr/share/nodejs/npm /usr/bin/npm /usr/bin/npx", "runner execution image removes unused npm package manager and bundled dependencies")
+
+# Quiz candidate windows are sampled proportional to the number of eligible rows.
+for fragment, label in [
+    ("nextLong(candidatePage.getTotalElements())", "quiz candidate page is selected from a uniform candidate position"),
+    ("randomCandidate/500L", "quiz page probability is weighted by actual page population"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/LearningService.java", fragment, label)
+
+# Abandoned judge reservations are finalized after a bounded recovery window.
+for fragment, label in [
+    ("@Scheduled(fixedDelay = 60_000L)", "stale judge submission reconciliation runs periodically"),
+    ("WHERE verdict='RUNNING'", "reconciliation only targets running judge submissions"),
+    ("submitted_at < CURRENT_TIMESTAMP(6) - INTERVAL 10 MINUTE", "reconciliation requires a ten-minute stale age"),
+    ("finished_at=CURRENT_TIMESTAMP(6)", "reconciliation stamps a terminal completion time"),
+    ("ORDER BY submitted_at, id", "stale reconciliation processes oldest reservations first"),
+    ("LIMIT 500", "stale reconciliation uses bounded batches"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaStaleSubmissionReconciler.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_dsa_submission_verdict_time", "stale judge reconciliation index is created"),
+    ("ON dsa_code_submissions (verdict, submitted_at)", "stale judge index matches reconciliation predicate"),
+]:
+    require("backend/src/main/resources/db/migration/V52__index_stale_dsa_submissions.sql", fragment, label)
+
+# Quiz session retention is bounded, indexed and preserves attempt history.
+for fragment, label in [
+    ("@Scheduled(fixedDelay = 300_000L)", "quiz session retention runs periodically"),
+    ("submitted_at IS NOT NULL", "submitted quiz sessions use their own retention predicate"),
+    ("submitted_at IS NULL", "abandoned quiz sessions use their own retention predicate"),
+    ("LIMIT 500", "quiz session cleanup is bounded per statement"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/ExpiredQuizSessionReconciler.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_quiz_session_submitted_retention", "submitted quiz retention index is created"),
+    ("ON quiz_sessions (submitted_at, id)", "submitted retention index matches cleanup ordering"),
+    ("CREATE INDEX idx_quiz_session_expiry_retention", "abandoned quiz retention index is created"),
+    ("ON quiz_sessions (expires_at, id)", "abandoned retention index matches cleanup ordering"),
+]:
+    require("backend/src/main/resources/db/migration/V53__index_quiz_session_retention.sql", fragment, label)
+
+# Review scheduling and last-reviewed metadata share one authoritative timestamp.
+require("backend/src/main/java/com/backendatlas/learning/LearningService.java", "item.update(status,next,now)", "review state uses the same timestamp as next-review calculation")
+for fragment, label in [
+    ("this.lastReviewedAt=Objects.requireNonNull(reviewedAt, \"reviewedAt\")", "progress stores the supplied authoritative review timestamp"),
+    ("this.nextReviewAt=Objects.requireNonNull(nextReviewAt, \"nextReviewAt\")", "progress requires a scheduled next-review timestamp"),
+]:
+    require("backend/src/main/java/com/backendatlas/learning/QuestionProgress.java", fragment, label)
+
+# Judge testcase rows and terminal submission verdict are persisted atomically.
+for fragment, label in [
+    ("new TransactionTemplate(transactionManager)", "judge result persistence has an explicit transaction boundary"),
+    ("resultTransaction.execute(status ->", "judge result writes execute in one transaction"),
+    ("WHERE id=? AND verdict='RUNNING'", "post-rollback failure marking only changes running reservations"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaJudgeService.java", fragment, label)
+
+# Stable tie-breaker keeps due-review pages deterministic when timestamps collide.
+require("backend/src/main/java/com/backendatlas/learning/QuestionProgressRepository.java", "order by p.nextReviewAt asc, p.id asc", "due-review queries use a unique stable pagination order")
+
 # Four independent CI jobs and high-value integration assertions.
 workflow = ".github/workflows/ci.yml"
 for fragment, label in [
@@ -113,7 +185,7 @@ for fragment, label in [
     ("mvn --batch-mode --no-transfer-progress verify", "CI runs Maven verification"),
     ("npm run typecheck", "CI runs frontend type-check"),
     ("npm run build", "CI builds frontend for production"),
-    ("docker compose up --build -d", "CI starts the Compose stack"),
+    ("codivara-no-restart.yml", "CI starts the Compose stack with a one-shot backend failure diagnostic"),
     ("docker compose down --remove-orphans", "CI shuts down without deleting named volumes"),
 ]:
     require(workflow, fragment, label)
@@ -121,7 +193,8 @@ for fragment, label in [
 integration = "scripts/ci_docker_integration.py"
 for fragment, label in [
     ("/api/auth/register", "registration integration coverage exists"),
-    ("forged ADMIN role claim is ignored", "JWT role-claim forgery integration coverage exists"),
+    ("JWT with modified role claim and unchanged signature is rejected", "JWT signature-tampering integration coverage exists"),
+    ("valid USER token cannot invoke administrator endpoint", "valid USER authorization integration coverage exists"),
     ("database role downgrade removes ADMIN access on next request", "role downgrade integration coverage exists"),
     ("disabled account cannot use an existing token", "disabled-token integration coverage exists"),
     ("/api/admin/learning-content/reference", "admin content creation integration coverage exists"),
@@ -143,6 +216,18 @@ for fragment, label in [
     ("atlas-kafka-data-v2:", "Kafka data volume is preserved"),
 ]:
     require("docker-compose.yml", fragment, label)
+
+# DSA account-wide rolling submission limits use a matching composite index.
+for fragment, label in [
+    ("WHERE user_id=? AND submitted_at >= CURRENT_TIMESTAMP(6) - INTERVAL 1 MINUTE", "minute rate limiter scopes submissions by account and timestamp"),
+    ("WHERE user_id=? AND submitted_at >= CURRENT_TIMESTAMP(6) - INTERVAL 1 DAY", "daily rate limiter scopes submissions by account and timestamp"),
+]:
+    require("backend/src/main/java/com/backendatlas/dsa/DsaSubmissionReservationService.java", fragment, label)
+for fragment, label in [
+    ("CREATE INDEX idx_dsa_submission_user_time", "DSA rate-limit index is created"),
+    ("ON dsa_code_submissions (user_id, submitted_at)", "DSA rate-limit index matches account/time predicates"),
+]:
+    require("backend/src/main/resources/db/migration/V51__index_dsa_submission_account_rate_limits.sql", fragment, label)
 
 print(f"Platform stabilization contracts: {checks} passed, 0 failed")
 print("Static contract verification only; Docker runtime tests are a separate CI job.")

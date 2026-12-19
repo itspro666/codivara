@@ -74,6 +74,13 @@ public class CodePlaygroundService {
                 "The secure code playground is not configured in this deployment.");
         }
 
+        // Confirm the runner preflight before charging a user's quota. The readiness
+        // result is briefly cached by the runner client to avoid a probe on every request.
+        if (!runner.isReady()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner is not ready. Your playground quota was not used.");
+        }
+
         // Reserve before entering the external runner. No user source or stdin is recorded.
         quota.reserve(user.getId());
         int timeLimit = clamp(properties.getPlaygroundTimeLimitMs(), 100, 10_000);

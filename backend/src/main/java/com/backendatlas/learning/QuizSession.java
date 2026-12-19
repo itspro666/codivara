@@ -3,7 +3,9 @@ package com.backendatlas.learning;
 import com.backendatlas.auth.AppUser;
 import com.backendatlas.catalog.Topic;
 import jakarta.persistence.*;
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,11 +47,25 @@ public class QuizSession {
     protected QuizSession() {}
 
     public QuizSession(String publicId, AppUser user, Topic topic, List<Long> questionIds, LocalDateTime expiresAt) {
+        this(publicId, user, topic, questionIds, expiresAt, LocalDateTime.now());
+    }
+
+    QuizSession(String publicId, AppUser user, Topic topic, List<Long> questionIds,
+                LocalDateTime expiresAt, LocalDateTime createdAt) {
         this.publicId = publicId;
         this.user = user;
         this.topic = topic;
         this.questionIds = new ArrayList<>(questionIds);
         this.expiresAt = expiresAt;
+        this.createdAt = Objects.requireNonNull(createdAt, "createdAt");
+    }
+
+    static final int MAX_RECORDED_DURATION_SECONDS = 7200;
+
+    /** Returns server-measured elapsed time, bounded to the accepted session duration. */
+    int elapsedDurationSeconds(LocalDateTime submittedAt) {
+        long elapsed = Duration.between(createdAt, Objects.requireNonNull(submittedAt, "submittedAt")).getSeconds();
+        return (int) Math.max(0, Math.min(elapsed, MAX_RECORDED_DURATION_SECONDS));
     }
 
     public String getPublicId() { return publicId; }
@@ -58,5 +74,5 @@ public class QuizSession {
     public LocalDateTime getExpiresAt() { return expiresAt; }
     public LocalDateTime getSubmittedAt() { return submittedAt; }
     public List<Long> getQuestionIds() { return List.copyOf(questionIds); }
-    public void markSubmitted() { this.submittedAt = LocalDateTime.now(); }
+    public void markSubmitted(LocalDateTime submittedAt) { this.submittedAt = Objects.requireNonNull(submittedAt, "submittedAt"); }
 }

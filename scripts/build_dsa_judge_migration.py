@@ -10,6 +10,8 @@ SUITE = ROOT / "content/dsa/judge-boundary-cases.json"
 OUT = ROOT / "backend/src/main/resources/db/migration/V16__add_dsa_judge_boundary_cases.sql"
 
 def sql_text(value: str) -> str:
+    if value == "":
+        return "''"
     return "CONVERT(0x" + value.encode("utf-8").hex() + " USING utf8mb4)"
 
 def main() -> None:

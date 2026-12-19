@@ -5,9 +5,15 @@
 
 Codivara is an expandable developer-learning platform. Its existing interview-preparation workspace remains available, while the learning architecture adds a source-led catalogue for 15 programming languages and keeps three educational content domains independent: Programming Language Reference, Practical Tutorials, and Interview Preparation.
 
-## Session 1 learning-content progress (V73)
+## Current Session 1 learning-content and release status (V75/V98 browser acceptance)
 
-The library contains 15 language tracks, 180 topics and 540 Reference/Tutorial/Interview records. All 540 remain DRAFT / NOT_PUBLISHED; none is published. V73 adds a whole-library structural/traceability audit for all 540 records and all 180 topic mappings, validates 439 source candidates and 14 dedicated non-Python source maps (168 topics), and confirms zero duplicate first reference examples within a track. All 12 PHP and 12 Kotlin interview guides now have question-specific answer criteria (84 criteria total); one duplicated Swift interoperability explanation was removed. V73 structural and metadata audits pass. These checks do not replace claim-level source verification, independent editorial review, legal clearance or trusted-runner testing. V70 closed the measured publication-annotation and source-section-marker gaps (540/540 each). V71 adds an author-side preliminary claim-to-source review of 15 first-topic reference records across the 15 tracks (15/180 topics; tutorial/interview records and the remaining 165 topics are not reviewed) and a primary-source-family licensing triage register for all 15 tracks. The V70 audit reports zero reusable authoring-scaffold flags and zero cross-topic duplicate reference-code reuses; these are heuristic/content-structure checks, not editorial approval. Full claim-to-source, edition/platform, source-specific licensing and independent editorial review remain pending. The 439 candidate references are inventoried, not individually legally cleared or all URL-liveness checked. Ruby uses a Ruby 3.3-compatible syntax/API target; Ruby 3.3.8 CLI syntax and runtime smoke checks passed 12/12 (24,586 words across 36 records). Other Ruby versions, implementations, Bundler integration and trusted-runner execution were not tested. Swift V69 examples were compiled and executed locally with Swift 6.2.1 on x86_64 Linux (12/12); this is not trusted-runner evidence or Apple-platform validation. See `docs/SESSION_1_V73_WHOLE_LIBRARY_QA_REPORT.md`, `docs/SESSION_1_METADATA_VALIDATION_V73.json`, `content/v73-session1-content-quality-audit.json`, and the historical V71/V72 review reports. V72 expands the author-side preliminary claim-to-source sample to the first two unique reference topics in each track (30/180 topics; 30/540 reference records; tutorials/interviews remain unreviewed), with no review-state promotion. V72 reconciles all Ruby versioned topic source links to the existing Ruby 3.3-compatible curriculum and Ruby 3.3.8 historical local smoke baseline; Ruby 4.0.9 is current stable and Ruby 3.3.13 is in security maintenance, neither was tested in V72. The V72 structural validator confirms 540/540 records DRAFT, NOT_PUBLISHED and source-section marked. See `docs/SESSION_1_PROGRESS_V72.md`. See `docs/SESSION_1_SOURCE_REVIEW_EXPANSION_V72.md` and `docs/SESSION_1_RUBY_VERSION_RECONCILIATION_V72.md`.
+The current author-side claim-to-source review maps all **867 factual claims across 180/180 language-reference topics and 15/15 tracks** to 524 topic-specific source entries and 434 unique URLs. This review covers the 180 reference records only; it does not claim equivalent claim-level review for the separate tutorial and interview records, independent editorial approval, or legal clearance. Of the 524 source entries, 417 are mapped to a URL and section but have not had their page bodies verified. Partial-access and cached-version findings are explicitly recorded. See `docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_SUMMARY_V75.md` and `docs/SESSION_1_CLAIM_TO_SOURCE_REVIEW_V75.md`.
+
+All **540 learning records remain DRAFT / NOT_PUBLISHED**. No language-reference, tutorial, interview or DSA content is automatically published. Judge testcase candidates remain unapproved and the public judge stays disabled until trusted-runner isolation and administrator approval are independently verified.
+
+The latest cumulative implementation baseline is `ci/fix-first-run-failures` at `24e0bf0445823d9b100177ae2dd94bb8df7ed84c`. The release branch adds real Chromium browser journeys and automated WCAG A/AA checks. Run #80 found one critical ARIA issue and 57 serious contrast findings. V95 corrected both; V96 aligned the keyboard test with the accessible search combobox. Run #84 passed the five CI jobs but trace review exposed four CSP console errors caused by inline theme initialization. V97 moved theme initialization to a same-origin external asset. Run #86 on commit `76f828e04fcfe23a18d4fd030c268d3f1bf0113c` then passed all five jobs. Its report shows zero axe violations on login, registration, dashboard and DSA; the persisted dark-theme test passed with zero console errors, and all learner journeys completed with zero uncaught JavaScript errors. Each route has one axe incomplete result that still requires human evaluation. V98 adds the incomplete rule/node/check explanations to the report artifact so that review can be performed from evidence rather than counts alone; hosted V98 verification is pending.
+
+**Release status: NOT READY.** Browser/manual accessibility review, real production deployment/TLS/network verification, live Kubernetes/gVisor/CNI hostile-workload isolation, outstanding source-body review, independent editorial/licensing/legal review, and administrator content/judge approval remain outstanding. See `docs/RELEASE_ACCEPTANCE_PLAN_V93.md` for the authoritative acceptance ledger. Session 1 feature implementation remains closed; do not add speculative features or publish content to bypass these gates.
 
 ## Current foundation
 
@@ -48,6 +54,38 @@ docker compose ps
 Open the frontend at **http://localhost:3000**. The backend health endpoint is **http://localhost:8085/actuator/health**.
 
 The first build needs internet access to download container images and application dependencies.
+
+## Run the frontend locally (Vite development server)
+
+Use this workflow when you want to run the React frontend directly from your Windows checkout instead of the Docker frontend container.
+
+1. Make sure the Codivara backend and its required services are already running and reachable at **http://localhost:8085**. Check the backend health endpoint at **http://localhost:8085/actuator/health**; it should report `UP`.
+2. Open PowerShell in the repository's `frontend` directory:
+   ```powershell
+   cd D:\\codivar-github\\frontend
+   ```
+   Adjust the path if your checkout is stored elsewhere.
+3. Start Vite on the documented development port:
+   ```powershell
+   npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+   ```
+4. Open **http://localhost:5173** in the browser. Use `localhost` (not `127.0.0.1`) so the browser origin matches the default local backend CORS allowlist.
+5. Keep the PowerShell terminal open while developing. Press **Ctrl+C** in that terminal to stop Vite.
+
+The Vite proxy in `frontend/vite.config.ts` forwards `/api/*` requests to **http://localhost:8085**. Port **5173** is the frontend development server; port **8085** is the backend API. Port **8080 is not the Codivara API port** on this workstation and may belong to another local project.
+
+If Vite reports that port 5173 is already in use, identify the listener before stopping anything:
+```powershell
+Get-NetTCPConnection -LocalPort 5173 -State Listen |
+  Select-Object LocalAddress, LocalPort, OwningProcess
+Get-CimInstance Win32_Process -Filter "ProcessId = <PID>" |
+  Select-Object ProcessId, Name, CommandLine
+```
+Replace `<PID>` with the reported process ID. Stop it only after confirming that its command line belongs to this Codivara Vite checkout:
+```powershell
+Stop-Process -Id <PID>
+```
+Do not terminate unrelated Node.js processes or Docker containers. If the backend is not already running, follow the Docker Compose setup above only after checking the existing Docker projects and volumes; do not start a second Compose stack against an existing data volume.
 
 ## Existing administrator account
 

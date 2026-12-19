@@ -24,19 +24,44 @@ public class AuthService {
         String email = normalizeEmail(request.email());
         validateBcryptPasswordLength(request.password());
         if (users.existsByEmailIgnoreCase(email)) throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
-        AppUser user=users.save(new AppUser(request.displayName().trim(), email, passwordEncoder.encode(request.password()), "USER"));
+        AppUser user;
+        try {
+            // Flush here so the database unique constraint resolves concurrent registrations
+            // inside this request instead of leaking a late commit-time persistence exception.
+            user = users.saveAndFlush(new AppUser(
+                    request.displayName().trim(), email, passwordEncoder.encode(request.password()), "USER"));
+        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
+            // The pre-check is only a friendly fast path; the unique index is authoritative.
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "An account with this email already exists.", ex);
+        }
         return response(user);
     }
     @Transactional(readOnly=true)
     public AuthResponse login(LoginRequest request) {
+        // BCrypt only processes the first 72 UTF-8 bytes. Apply the same bound on login
+        // as registration so overlong input cannot be silently truncated by the encoder.
+        validateBcryptPasswordLength(request.password());
         AppUser user=users.findByEmailIgnoreCase(normalizeEmail(request.email()))
-                .orElseThrow(() -> new IllegalArgumentException("Email or password is incorrect."));
+                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email or password is incorrect."));
         if (!user.isEnabled() || !passwordEncoder.matches(request.password(), user.getPasswordHash()))
-            throw new IllegalArgumentException("Email or password is incorrect.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email or password is incorrect.");
         return response(user);
     }
+
+    /**
+     * Revokes all access tokens for the account, including the token used for this request.
+     * The database update is atomic and is checked on every subsequent authenticated request.
+     */
+    @Transactional
+    public void logout(Long userId) {
+        if (userId == null || userId <= 0 || users.incrementTokenVersion(userId) != 1) {
+            throw new IllegalStateException("Unable to invalidate the authenticated account session.");
+        }
+    }
+
     public AuthResponse response(AppUser user) {
-        return new AuthResponse(jwtService.createToken(user.getId(), user.getEmail(), user.getRole()), "Bearer",
+        return new AuthResponse(jwtService.createToken(user.getId(), user.getEmail(), user.getRole(), user.getTokenVersion()), "Bearer",
                 jwtService.getExpirationSeconds(), new UserDto(user.getId(), user.getDisplayName(), user.getEmail(), user.getRole()));
     }
 
@@ -47,7 +72,7 @@ public class AuthService {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-    /** BCrypt only incorporates the first 72 UTF-8 bytes; reject longer new passwords to avoid prefix collisions. */
+    /** BCrypt only incorporates the first 72 UTF-8 bytes; reject longer passwords consistently. */
     private void validateBcryptPasswordLength(String password) {
         if (password == null || password.getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new IllegalArgumentException("Password must not exceed 72 UTF-8 bytes.");

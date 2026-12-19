@@ -13,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.charset.StandardCharsets;
@@ -45,15 +47,18 @@ public class DsaJudgeService {
     private final DsaRunnerClient runner;
     private final DsaSubmissionReservationService reservation;
     private final ObjectMapper mapper;
+    private final TransactionTemplate resultTransaction;
 
     public DsaJudgeService(JdbcTemplate jdbc, CurrentUserService currentUser, DsaJudgeProperties properties,
-                           DsaRunnerClient runner, DsaSubmissionReservationService reservation, ObjectMapper mapper) {
+                           DsaRunnerClient runner, DsaSubmissionReservationService reservation, ObjectMapper mapper,
+                           PlatformTransactionManager transactionManager) {
         this.jdbc = jdbc;
         this.currentUser = currentUser;
         this.properties = properties;
         this.runner = runner;
         this.reservation = reservation;
         this.mapper = mapper;
+        this.resultTransaction = new TransactionTemplate(transactionManager);
     }
 
     public Map<String, Object> learnerConfig(long exerciseId) {
@@ -75,8 +80,12 @@ public class DsaJudgeService {
             return response;
         }
         Map<String, Object> config = configRows.getFirst();
-        response.put("enabled", properties.isRunnerConfigured());
-        response.put("message", properties.isRunnerConfigured() ? "Secure judge is ready." : "The secure runner is not configured in this deployment.");
+        boolean runnerReady = properties.isRunnerConfigured() && runner.isReady();
+        response.put("runnerReady", runnerReady);
+        response.put("enabled", runnerReady);
+        response.put("message", runnerReady
+            ? "Secure judge is ready."
+            : "The secure runner is not configured or has not passed its readiness check.");
         response.put("inputContract", config.get("inputContract"));
         response.put("outputContract", config.get("outputContract"));
         response.put("supportedLanguages", parseLanguages(config.get("supportedLanguages")));
@@ -103,6 +112,12 @@ public class DsaJudgeService {
         if (!properties.isRunnerConfigured()) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "The secure code runner is not configured. Submissions are temporarily unavailable.");
         }
+        // Do not create a submission row or increment a learner's attempt count while
+        // the isolated runner has failed its authenticated deployment readiness check.
+        if (!runner.isReady()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner is not ready. Your submission was not reserved; please retry later.");
+        }
 
         String publicId = UUID.randomUUID().toString();
         String digest = sha256(source);
@@ -121,14 +136,41 @@ public class DsaJudgeService {
             publicId, language, LANGUAGE_VERSIONS.get(language), request.sourceCode(), runnerCases,
             new DsaRunnerClient.RunnerLimits(timeLimit, memoryLimit, MAX_OUTPUT_BYTES, 10_000));
 
+        DsaRunnerClient.RunnerResponse result;
         try {
-            DsaRunnerClient.RunnerResponse result = runner.execute(runnerRequest);
-            return persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit);
+            result = runner.execute(runnerRequest);
         } catch (DsaRunnerClient.RunnerUnavailableException ex) {
             jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_UNAVAILABLE', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=?",
                 "The secure execution service is temporarily unavailable. Please try again later.", internalId);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 "The secure code runner is temporarily unavailable. Your source was not retained; please retry.");
+        } catch (RuntimeException ex) {
+            // An unexpected adapter/runtime failure must not leave a reserved submission
+            // permanently RUNNING or expose internal exception details to the learner.
+            jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=?",
+                "The execution service failed unexpectedly. Please retry later.", internalId);
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner failed unexpectedly. Your submission could not be completed; please retry.");
+        }
+        try {
+            // Persist all per-case rows and the terminal submission state atomically.
+            // A failed result write must not expose a partial set of visible test results.
+            return resultTransaction.execute(status ->
+                persistRunnerResult(internalId, publicId, cases, result, timeLimit, memoryLimit));
+        } catch (RuntimeException ex) {
+            // This update is deliberately outside the failed result transaction. If the
+            // database is itself unavailable, the stale-submission reconciler is the
+            // recovery path; never replace the learner-safe response with DB diagnostics.
+            try {
+                jdbc.update("UPDATE dsa_code_submissions SET verdict='RUNNER_ERROR', compiler_message=?, finished_at=CURRENT_TIMESTAMP(6) WHERE id=? AND verdict='RUNNING'",
+                    "The execution result could not be saved safely. Please retry later.", internalId);
+            } catch (RuntimeException recoveryFailure) {
+                org.slf4j.LoggerFactory.getLogger(DsaJudgeService.class).warn(
+                    "Could not finalize failed judge result persistence for submission id {}; stale reconciliation will retry.",
+                    internalId, recoveryFailure);
+            }
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                "The secure code runner result could not be saved. Please retry.");
         }
     }
 
@@ -170,7 +212,7 @@ public class DsaJudgeService {
                    total_execution_time_ms AS executionTimeMs, submitted_at AS submittedAt
             FROM dsa_code_submissions
             WHERE exercise_id=? AND user_id=?
-            ORDER BY submitted_at DESC LIMIT 20
+            ORDER BY submitted_at DESC, id DESC LIMIT 20
             """, exerciseId, user.getId());
     }
 

@@ -15,6 +15,6 @@ public class Topic {
     public Topic(Technology technology, String title, String slug, String description, int sortOrder) {
         this.technology=technology; this.title=title; this.slug=slug; this.description=description; this.sortOrder=sortOrder;
     }
-    public Long getId(){return id;} public Technology getTechnology(){return technology;} public String getTitle(){return title;}
+    public Long getId(){return id;} public Technology getTechnology(){return technology;} public boolean isActive(){return active;} public String getTitle(){return title;}
     public String getSlug(){return slug;} public String getDescription(){return description;} public int getSortOrder(){return sortOrder;}
 }

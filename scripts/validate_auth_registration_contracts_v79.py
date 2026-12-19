@@ -22,9 +22,9 @@ SOURCE = {key: path.read_text(encoding="utf-8") for key, path in FILES.items()}
 CHECKS = [
     ("email normalization uses Locale.ROOT", "toLowerCase(Locale.ROOT)" in SOURCE["auth"]),
     ("registration validates password UTF-8 byte length", "getBytes(StandardCharsets.UTF_8).length > 72" in SOURCE["auth"]),
-    ("registration applies byte validation before persistence and hashing", SOURCE["auth"].index("validateBcryptPasswordLength(request.password())") < SOURCE["auth"].index("users.save(")),
+    ("registration applies byte validation before persistence and hashing", SOURCE["auth"].index("validateBcryptPasswordLength(request.password())") < SOURCE["auth"].index("users.saveAndFlush(") and SOURCE["auth"].index("validateBcryptPasswordLength(request.password())") < SOURCE["auth"].index("passwordEncoder.encode(")),
     ("registration keeps the existing 8–72 character DTO constraints", "@NotBlank @Size(min=8,max=72) String password" in SOURCE["dtos"]),
-    ("backend unit tests cover exact 72-byte and over-limit Unicode cases", "72 UTF-8 bytes" in SOURCE["auth_test"] and "76 UTF-8 bytes" in SOURCE["auth_test"]),
+    ("backend unit tests cover exact 72-byte and over-limit Unicode cases", "registrationNormalizesEmailIndependentOfDefaultLocaleAndAcceptsExactBcryptByteLimit" in SOURCE["auth_test"] and "registrationRejectsPasswordWhoseUtf8EncodingWouldExceedBcryptLimit" in SOURCE["auth_test"]),
     ("frontend policy uses TextEncoder byte counts", "new TextEncoder().encode(password).byteLength" in SOURCE["policy"]),
     ("registration UI blocks over-limit passwords before API submission", "isPasswordWithinBcryptByteLimit(password)" in SOURCE["register"]),
     ("frontend tests cover ASCII and multibyte byte boundaries", "'a'.repeat(72)" in SOURCE["frontend_test"] and "'😀'.repeat(19)" in SOURCE["frontend_test"]),

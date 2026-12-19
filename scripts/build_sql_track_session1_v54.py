@@ -164,6 +164,49 @@ statements=['-- Codivara V42: substantive MySQL 8.4 SQL learning drafts for the 
 '-- Rehearse on clean and existing MySQL 8.4 schemas after verified backup.',
 'SET NAMES utf8mb4;']
 def esc(s): return s.replace('\\','\\\\').replace("'","''")
+
+def interview_fields(body):
+    """Extract structured fields from the DRAFT interview guide Markdown."""
+    def take(headings, stops, label):
+        candidates = [(body.find(heading), heading) for heading in headings if body.find(heading) >= 0]
+        if not candidates:
+            raise ValueError(f'interview Markdown is missing {label}')
+        position, heading = min(candidates, key=lambda item: item[0])
+        start = position + len(heading)
+        endings = [body.find(stop, start) for stop in stops]
+        endings = [end for end in endings if end >= 0]
+        end = min(endings) if endings else len(body)
+        value = body[start:end].strip()
+        if not value:
+            raise ValueError(f'interview Markdown has an empty {label}')
+        return value
+
+    question = take(('## Interview question\n', '## Core question\n'),
+                    ('## Short answer\n',), 'question')
+    short = take(('## Short answer\n',), ('## Detailed answer\n',), 'short answer')
+    detailed = take(('## Detailed answer\n',),
+                    ('## Example to discuss\n', '## SQL to reason about\n', '## Code to reason about\n'),
+                    'detailed answer')
+    follow = take(('## Follow-up questions\n',),
+                  ('## Evaluation rubric\n', '## Practical scenario\n'), 'follow-up questions')
+    intent = take(('## Evaluation rubric\n',),
+                  ('## Verification and safety gates\n', '## Dialect and safety boundary\n',
+                   '## Source sections checked\n', '## Source sections pending\n',
+                   '## Source research\n', '\n---\nStatus: DRAFT'),
+                  'interviewer intent')
+    fence = chr(96) * 3
+    opening = body.find(fence)
+    if opening < 0:
+        raise ValueError('interview Markdown is missing its code example')
+    language_end = body.find('\n', opening + len(fence))
+    closing = body.find('\n' + fence, language_end + 1)
+    if language_end < 0 or closing < 0:
+        raise ValueError('interview Markdown contains an unterminated code example')
+    code_language = body[opening + len(fence):language_end].strip()
+    code_example = body[language_end + 1:closing].strip()
+    if not code_language or not code_example:
+        raise ValueError('interview Markdown code example is empty')
+    return question, short, detailed, follow, intent, code_language, code_example
 def refs_text(slug): return '\n'.join(f"- [{r['title']}]({r['url']}) — {r['section']}." for r in source_map['topics'][slug])
 def slugid(kind,slug): return {'reference':slug+'-reference','tutorial':slug+'-practical-lab','interview':slug+'-interview'}[kind]
 for slug,item in T.items():
@@ -181,10 +224,24 @@ for slug,item in T.items():
         path=LIB/slug/(kind+'.md'); path.write_text(text,encoding='utf-8')
         table={'reference':'language_reference_articles','tutorial':'tutorials','interview':'interview_questions'}[kind]
         primary=refs[0]
-        statements.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
+        if kind == 'interview':
+            question, short, detailed, follow, intent, code_language, code_example = interview_fields(text)
+            statements.append(f"""UPDATE interview_questions x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
+SET x.title='{esc(title)} — MySQL 8.4 interview',
+    x.question_text='{esc(question)}',
+    x.short_answer='{esc(short)}',
+    x.detailed_answer='{esc(detailed)}',
+    x.follow_up_questions='{esc(follow)}',
+    x.interviewer_intent='{esc(intent)}',
+    x.code_language='{esc(code_language)}',
+    x.code_example='{esc(code_example)}',
+    x.status='DRAFT', x.review_status='DRAFT', x.code_verification_status='PENDING'
+WHERE l.slug='sql' AND t.slug='{slug}' AND x.slug='{slugid(kind,slug)}' AND x.status='DRAFT' AND x.review_status='DRAFT';""")
+        else:
+            statements.append(f"""UPDATE {table} x JOIN languages l ON l.id=x.language_id JOIN language_topics t ON t.id=x.topic_id
 SET x.title='{esc(title)} — MySQL 8.4 {kind}',
     x.content_markdown='{esc(text)}',
-    x.status='DRAFT', x.review_status='DRAFT', x.published_at=NULL
+    x.status='DRAFT', x.review_status='DRAFT'
 WHERE l.slug='sql' AND t.slug='{slug}' AND x.slug='{slugid(kind,slug)}' AND x.status='DRAFT' AND x.review_status='DRAFT';""")
         statements.append(f"""UPDATE learning_content_sources s
 SET s.source_title='{esc(primary['title'])}', s.source_url='{esc(primary['url'])}', s.source_section_hint='{esc(primary['section'])}',

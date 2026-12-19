@@ -318,6 +318,24 @@ SUPPLEMENTAL_SOURCES = {
     }
 }
 
+DB_LANGUAGE_VERSIONS = {
+    'python': 'Python 3',
+    'javascript': 'ECMAScript 2026',
+    'java': 'Java SE 21',
+    'c': 'C17; label C23 features separately',
+    'cpp': 'C++20; label C++23 additions separately',
+    'csharp': 'C# 14 / .NET 10',
+    'typescript': 'TypeScript; pin compiler and target',
+    'php': 'PHP 8.x; pin runtime and extensions',
+    'go': 'Go 1.27; pin toolchain and go directive',
+    'rust': 'Rust 2024 edition; pin rustc and Cargo',
+    'kotlin': 'Kotlin; pin compiler and target platform',
+    'swift': 'Swift; pin compiler and language mode',
+    'ruby': 'Ruby 4.0; specify implementation',
+    'dart': 'Dart 3.x; pin SDK and target',
+    'sql': 'MySQL 8.4 dialect; label dialect-specific behavior',
+}
+
 EXAMPLES = {
 'python': {
  'tooling':('from pathlib import Path\n\nproject_file = Path("notes.txt")\nprint(project_file.suffix)', 'A small standard-library example that uses pathlib rather than manual path concatenation.'),
@@ -621,17 +639,17 @@ ALTER TABLE interview_questions ADD COLUMN code_sha256 CHAR(64) NULL;\nALTER TAB
         lang=r['lang']; topic=r['topic']; typ=r['type']
         if typ=='REFERENCE':
             lines += [f"INSERT INTO language_reference_articles(language_id,topic_id,title,slug,summary,content_markdown,code_language,language_version,code_example,expected_output,explanation,common_mistakes,best_practices,official_source_url,review_status,code_verification_status,status,code_sha256)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['markdown'])},{q(r['code_language'])},{q(r['version'])},{q(r['code'])},NULL,{q(r['explanation'])},{q(r['common'])},{q(r['best'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['markdown'])},{q(r['code_language'])},{q(DB_LANGUAGE_VERSIONS[lang])},{q(r['code'])},NULL,{q(r['explanation'])},{q(r['common'])},{q(r['best'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM language_reference_articles x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='REFERENCE'; source_id=f"(SELECT id FROM language_reference_articles WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         elif typ=='TUTORIAL':
             lines += [f"INSERT INTO tutorials(language_id,topic_id,title,slug,summary,difficulty,estimated_minutes,prerequisites,content_markdown,code_language,language_version,code_example,expected_output,walkthrough,project_exercise,official_source_url,review_status,code_verification_status,status,code_sha256)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['difficulty'])},30,{q('Read the companion Programming Language Reference for this topic.')},{q(r['markdown'])},{q(r['code_language'])},{q(r['version'])},{q(r['code'])},NULL,{q(r['walkthrough'])},{q(r['exercise'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['summary'])},{q(r['difficulty'])},30,{q('Read the companion Programming Language Reference for this topic.')},{q(r['markdown'])},{q(r['code_language'])},{q(DB_LANGUAGE_VERSIONS[lang])},{q(r['code'])},NULL,{q(r['walkthrough'])},{q(r['exercise'])},{q(r['source'])},'DRAFT','PENDING','DRAFT',{q(r['code_hash'])}",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM tutorials x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='TUTORIAL'; source_id=f"(SELECT id FROM tutorials WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         else:
             lines += [f"INSERT INTO interview_questions(language_id,topic_id,title,slug,question_text,short_answer,detailed_answer,difficulty,experience_level,code_language,language_version,code_example,expected_output,follow_up_questions,interviewer_intent,official_source_url,review_status,code_verification_status,status)",
-                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['question'])},{q(r['short'])},{q(r['detailed'])},{q(r['difficulty'])},{q(r['experience'])},{q(LANG[lang]['name'])},{q(r['source_version'])},NULL,NULL,{q(r['follow'])},{q(r['intent'])},{q(r['source'])},'DRAFT','NOT_APPLICABLE','DRAFT'",
+                      f"SELECT l.id,t.id,{q(r['title'])},{q(r['slug'])},{q(r['question'])},{q(r['short'])},{q(r['detailed'])},{q(r['difficulty'])},{q(r['experience'])},{q(LANG[lang]['name'])},{q(DB_LANGUAGE_VERSIONS[lang])},NULL,NULL,{q(r['follow'])},{q(r['intent'])},{q(r['source'])},'DRAFT','NOT_APPLICABLE','DRAFT'",
                       f"FROM languages l JOIN language_topics t ON t.language_id=l.id WHERE l.slug={q(lang)} AND t.slug={q(topic)} AND NOT EXISTS (SELECT 1 FROM interview_questions x WHERE x.language_id=l.id AND x.slug={q(r['slug'])});"]
             source_type='INTERVIEW'; source_id=f"(SELECT id FROM interview_questions WHERE language_id=(SELECT id FROM languages WHERE slug={q(lang)}) AND slug={q(r['slug'])})"
         # Add exact source traceability metadata after the content row exists.
