@@ -248,7 +248,7 @@ printf 'PASS restore drill: row counts match (%s); all 9 reviewed indexes restor
 
 def assert_flyway_migrations_applied() -> None:
     """Verify the disposable Compose MySQL database completed its Flyway migration."""
-    expected_flyway_max_version = 57
+    expected_flyway_max_version = 58
     history = mysql_scalar(
         "SELECT CONCAT(COUNT(*), '|', "
         "COUNT(DISTINCT CASE WHEN type = 'SQL' AND success = 1 THEN version END), '|', "
