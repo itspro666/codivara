@@ -13,6 +13,8 @@ FROM eclipse-temurin:21-jre-alpine AS runtime
 RUN apk upgrade --no-cache
 WORKDIR /app
 RUN addgroup -S backendatlas && adduser -S backendatlas -G backendatlas
+# Prepare persistent import storage with ownership for the non-root runtime user.
+RUN mkdir -p /app/data/curriculum-imports && chown -R backendatlas:backendatlas /app/data
 COPY --from=build /workspace/target/backend-atlas-api-1.0.0.jar /app/app.jar
 USER backendatlas
 EXPOSE 8080
