@@ -98,6 +98,8 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe#2026}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:23000,http://localhost:3000,http://localhost:5173}
       TZ: UTC
+    volumes:
+      - atlas-curriculum-import-data:/app/data/curriculum-imports
     networks:
       - frontend-backend
       - backend-data
@@ -151,3 +153,4 @@ volumes:
   atlas-redis-data:
   atlas-kafka-data:
   atlas-kafka-data-v2:
+  atlas-curriculum-import-data:
