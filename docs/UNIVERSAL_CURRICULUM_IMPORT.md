@@ -22,3 +22,7 @@ The frontend importer loads the language and technology catalog dynamically, so 
 - Publication requires the normal source review and code-verification gates. Uploaded-PDF provenance is accepted by those gates, but it is not treated as a public URL.
 
 Migration `V57__add_universal_curriculum_imports.sql` adds only the generic job/item staging tables. It does not add a table, migration, or endpoint for any specific programming language.
+
+## Container persistence
+
+The backend stores original uploaded PDFs under `/app/data/curriculum-imports` by default. Docker Compose mounts this directory at the named volume `atlas-curriculum-import-data`, so original source PDFs survive backend container recreation and image updates. Back up this volume together with the database volume; database rows retain the generated file path and SHA-256 fingerprint.
