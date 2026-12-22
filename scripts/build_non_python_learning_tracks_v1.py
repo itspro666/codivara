@@ -522,6 +522,48 @@ def build_sql(records):
         ])
     return '\n'.join(lines)
 
+
+# V38 is immutable after application. Keep its historical baseline values here;
+# V58 carries the later wording corrections as a forward-only data migration.
+V38_VERSION_TEXT_UPDATES = (
+    ("C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded", "C17 baseline; identify C23 features and compiler flags separately"),
+    ("C++20 baseline for examples; identify C++23 additions and compiler support explicitly", "C++20 baseline; label C++23 features and compiler support"),
+    ("C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently", "C# 14 / .NET 10; pin LangVersion, target framework and SDK"),
+    ("Pin TypeScript compiler version, ECMAScript target and module mode for each verified example", "Pin TypeScript version, ECMAScript target and module mode"),
+    ("Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing", "Go 1.27 spec snapshot; pin compiler/toolchain and go directive"),
+    ("Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)", "Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)"),
+    ("Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks", "Pin Swift compiler and language mode; separate Apple frameworks"),
+    ("Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant", "Ruby 4.0 docs; identify MRI or another implementation"),
+    ("MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately", "MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately"),
+)
+
+def build_v38_legacy_sql(records):
+    sql = build_sql(records)
+    for historical, current in V38_VERSION_TEXT_UPDATES:
+        if current not in sql:
+            raise ValueError(f'V38 generated SQL is missing current version text: {current}')
+        sql = sql.replace(current, historical)
+    return sql
+
+def build_v58_sql():
+    lines = [
+        '-- V58: apply the post-V38 wording corrections as a forward-only data migration.',
+        '-- V38 is restored to the exact checksum already recorded by existing databases.',
+        'SET NAMES utf8mb4;',
+        ''
+    ]
+    for historical, current in V38_VERSION_TEXT_UPDATES:
+        old_q, new_q = sql_quote(historical), sql_quote(current)
+        lines.append(f'UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, {old_q}, {new_q}) WHERE LOCATE({old_q}, content_markdown) > 0;')
+        lines.append(f'UPDATE tutorials SET content_markdown = REPLACE(content_markdown, {old_q}, {new_q}) WHERE LOCATE({old_q}, content_markdown) > 0;')
+    lines.extend(['', 'UPDATE learning_content_sources', 'SET source_version = CASE source_version'])
+    for historical, current in V38_VERSION_TEXT_UPDATES:
+        lines.append(f'  WHEN {sql_quote(historical)} THEN {sql_quote(current)}')
+    lines.extend(['  ELSE source_version', 'END', 'WHERE source_version IN ('])
+    lines.append(',\n'.join(f'  {sql_quote(historical)}' for historical, _ in V38_VERSION_TEXT_UPDATES))
+    lines.extend([');', ''])
+    return '\n'.join(lines)
+
 def write_files(records):
     for r in records:
       p=LIBRARY/r['language']/r['topic']
@@ -534,7 +576,7 @@ def main():
     # Refuse to overwrite a pre-existing V38 migration with different content.
     migration=MIGRATIONS/'V38__deepen_non_python_learning_tracks.sql'
     if migration.exists(): raise SystemExit('V38 migration already exists; inspect before replacing')
-    migration.write_text(build_sql(records),encoding='utf-8')
+    migration.write_text(build_v38_legacy_sql(records),encoding='utf-8')
     write_files(records)
     catalogue=json.loads(CATALOGUE.read_text(encoding='utf-8'))
     for item in catalogue['languages']:

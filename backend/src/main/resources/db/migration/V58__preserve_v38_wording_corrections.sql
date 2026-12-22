@@ -1,0 +1,47 @@
+-- V58: apply the post-V38 wording corrections as a forward-only data migration.
+-- V38 is restored to the exact checksum already recorded by existing databases.
+SET NAMES utf8mb4;
+
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', 'C17 baseline; identify C23 features and compiler flags separately') WHERE LOCATE('C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', 'C17 baseline; identify C23 features and compiler flags separately') WHERE LOCATE('C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'C++20 baseline for examples; identify C++23 additions and compiler support explicitly', 'C++20 baseline; label C++23 features and compiler support') WHERE LOCATE('C++20 baseline for examples; identify C++23 additions and compiler support explicitly', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'C++20 baseline for examples; identify C++23 additions and compiler support explicitly', 'C++20 baseline; label C++23 features and compiler support') WHERE LOCATE('C++20 baseline for examples; identify C++23 additions and compiler support explicitly', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', 'C# 14 / .NET 10; pin LangVersion, target framework and SDK') WHERE LOCATE('C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', 'C# 14 / .NET 10; pin LangVersion, target framework and SDK') WHERE LOCATE('C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', 'Pin TypeScript version, ECMAScript target and module mode') WHERE LOCATE('Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', 'Pin TypeScript version, ECMAScript target and module mode') WHERE LOCATE('Pin TypeScript compiler version, ECMAScript target and module mode for each verified example', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', 'Go 1.27 spec snapshot; pin compiler/toolchain and go directive') WHERE LOCATE('Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', 'Go 1.27 spec snapshot; pin compiler/toolchain and go directive') WHERE LOCATE('Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', 'Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)') WHERE LOCATE('Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', 'Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)') WHERE LOCATE('Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', 'Pin Swift compiler and language mode; separate Apple frameworks') WHERE LOCATE('Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', 'Pin Swift compiler and language mode; separate Apple frameworks') WHERE LOCATE('Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', 'Ruby 4.0 docs; identify MRI or another implementation') WHERE LOCATE('Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', 'Ruby 4.0 docs; identify MRI or another implementation') WHERE LOCATE('Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant', content_markdown) > 0;
+UPDATE language_reference_articles SET content_markdown = REPLACE(content_markdown, 'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', 'MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately') WHERE LOCATE('MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', content_markdown) > 0;
+UPDATE tutorials SET content_markdown = REPLACE(content_markdown, 'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', 'MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately') WHERE LOCATE('MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately', content_markdown) > 0;
+
+UPDATE learning_content_sources
+SET source_version = CASE source_version
+  WHEN 'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded' THEN 'C17 baseline; identify C23 features and compiler flags separately'
+  WHEN 'C++20 baseline for examples; identify C++23 additions and compiler support explicitly' THEN 'C++20 baseline; label C++23 features and compiler support'
+  WHEN 'C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently' THEN 'C# 14 / .NET 10; pin LangVersion, target framework and SDK'
+  WHEN 'Pin TypeScript compiler version, ECMAScript target and module mode for each verified example' THEN 'Pin TypeScript version, ECMAScript target and module mode'
+  WHEN 'Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing' THEN 'Go 1.27 spec snapshot; pin compiler/toolchain and go directive'
+  WHEN 'Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)' THEN 'Pin Kotlin compiler and target platform (JVM, JS, Native, Multiplatform)'
+  WHEN 'Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks' THEN 'Pin Swift compiler and language mode; separate Apple frameworks'
+  WHEN 'Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant' THEN 'Ruby 4.0 docs; identify MRI or another implementation'
+  WHEN 'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately' THEN 'MySQL 8.4 dialect; label standard SQL and vendor-specific behavior separately'
+  ELSE source_version
+END
+WHERE source_version IN (
+  'C17 baseline for portable examples; identify C23 features separately; compiler flags must be recorded',
+  'C++20 baseline for examples; identify C++23 additions and compiler support explicitly',
+  'C# 14 / .NET 10 baseline; pin LangVersion, target framework and SDK independently',
+  'Pin TypeScript compiler version, ECMAScript target and module mode for each verified example',
+  'Go 1.27 specification snapshot; verify exact compiler/toolchain and go directive before publishing',
+  'Pin Kotlin compiler version and target platform (JVM, JS, Native or Multiplatform)',
+  'Pin Swift compiler version and Swift language mode; distinguish language from Apple frameworks',
+  'Ruby 4.0 documentation baseline; identify MRI or another implementation where relevant',
+  'MySQL 8.4 dialect for executable examples; standard SQL and vendor-specific behavior must be labelled separately'
+);

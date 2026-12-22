@@ -191,13 +191,19 @@ def main() -> None:
     v38_builder = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(v38_builder)
     v38_records = v38_builder.make_records()
-    expected_v38 = v38_builder.build_sql(v38_records)
+    expected_v38 = v38_builder.build_v38_legacy_sql(v38_records)
     v38_path = MIG/'V38__deepen_non_python_learning_tracks.sql'
     if not v38_path.is_file():
         fail('V38 migration is missing')
     v38_sql = v38_path.read_text(encoding='utf-8')
     if v38_sql != expected_v38:
         fail('V38 migration is not synchronized with its deterministic content generator')
+    v58_path = MIG/'V58__preserve_v38_wording_corrections.sql'
+    if not v58_path.is_file():
+        fail('V58 forward wording migration is missing')
+    v58_sql = v58_path.read_text(encoding='utf-8')
+    if v58_sql != v38_builder.build_v58_sql():
+        fail('V58 wording migration is not synchronized with its deterministic generator')
     v5_sql = (MIG/'V5__separate_learning_content_domains.sql').read_text(encoding='utf-8')
     language_widths = {int(value) for value in re.findall(r'\blanguage_version\s+VARCHAR\((\d+)\)', v5_sql, re.I)}
     if len(language_widths) != 1:
