@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn -B -DskipTests package
 
 # Small runtime image; the container runs as a non-root user.
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM eclipse-temurin:25-jre-alpine AS runtime
 # Apply the latest Alpine security fixes instead of inheriting stale packages
 # from the upstream JRE image layer.
 RUN apk upgrade --no-cache
