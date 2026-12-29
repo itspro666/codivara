@@ -1,4 +1,4 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 # The execution agent invokes Node directly; npm is not needed at runtime.
 # Remove npm's bundled dependency tree to reduce the shipped attack surface.
